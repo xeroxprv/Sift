@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sift" />
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Sift</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Install Tip Banner (shown only in mobile browser before Add to Home Screen) -->
+    <div id="install-banner" class="install-banner hidden" role="region" aria-label="Install app">
+      <div class="install-banner-text">
+        <strong>Install Sift on your phone</strong>
+        <span id="install-banner-hint">Tap Share, then "Add to Home Screen" for full-screen reading.</span>
+      </div>
+      <button id="dismiss-install" class="icon-close-btn" aria-label="Dismiss install tip">×</button>
+    </div>
+
+    <!-- TODAY VIEW -->
+    <main id="view-today" class="tab-view active">
+      <header class="masthead">
+        <div>
+          <div id="today-date" class="meta-label tracked"></div>
+          <h1 class="masthead-title">Sift</h1>
+        </div>
+        <div class="masthead-actions">
+          <button id="refresh-btn" class="circle-btn" aria-label="Refresh feed" title="Refresh">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+          <button id="settings-btn" class="circle-btn" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+              <circle cx="9" cy="6" r="2" fill="var(--elevated)" />
+              <circle cx="15" cy="12" r="2" fill="var(--elevated)" />
+              <circle cx="10" cy="18" r="2" fill="var(--elevated)" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <nav id="filter-strip" class="filter-strip" aria-label="Categories"></nav>
+      <div class="hairline-divider"></div>
+
+      <section id="today-list" class="story-list"></section>
+    </main>
+
+    <!-- SAVED VIEW -->
+    <main id="view-saved" class="tab-view">
+      <header class="page-header">
+        <h1 class="masthead-title">Saved</h1>
+      </header>
+      <section id="reading-balance-card" class="balance-card-wrap"></section>
+      <div class="hairline-divider"></div>
+      <section id="saved-list" class="story-list"></section>
+    </main>
+
+    <!-- SEARCH VIEW -->
+    <main id="view-search" class="tab-view">
+      <header class="page-header search-header">
+        <h1 class="masthead-title">Search</h1>
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.5" y1="16.5" x2="21" y2="21" />
+          </svg>
+          <input id="search-input" type="search" placeholder="Topics, headlines, or outlets" autocomplete="off" />
+          <button id="search-clear" class="search-clear hidden" aria-label="Clear search">×</button>
+        </div>
+        <div id="search-pills" class="pill-strip"></div>
+      </header>
+      <div class="hairline-divider"></div>
+      <section id="search-list" class="story-list"></section>
+    </main>
+
+    <!-- BOTTOM TAB BAR -->
+    <nav class="bottom-tabs" aria-label="Main navigation">
+      <button class="tab-btn active" data-tab="today">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+          <path d="M18 14h-8" />
+          <path d="M15 18h-5" />
+          <path d="M10 6h8v4h-8V6Z" />
+        </svg>
+        <span>Today</span>
+      </button>
+      <button class="tab-btn" data-tab="saved">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+        </svg>
+        <span>Saved</span>
+      </button>
+      <button class="tab-btn" data-tab="search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+        <span>Search</span>
+      </button>
+    </nav>
+
+    <!-- STORY DETAIL SLIDE-OVER -->
+    <section id="story-detail" class="detail-overlay hidden" aria-hidden="true">
+      <header class="detail-topbar">
+        <button id="detail-back" class="nav-text-btn" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Back</span>
+        </button>
+        <div class="detail-topbar-actions">
+          <button id="detail-share" class="icon-btn" aria-label="Share story">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+              <polyline points="16 6 12 2 8 6" />
+              <line x1="12" y1="2" x2="12" y2="15" />
+            </svg>
+          </button>
+          <button id="detail-bookmark" class="icon-btn" aria-label="Bookmark story">
+            <svg id="detail-bookmark-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div id="detail-scroll" class="detail-scroll"></div>
+    </section>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="sheet-backdrop hidden" aria-hidden="true">
+      <div class="sheet-panel">
+        <header class="sheet-header">
+          <h2>Settings</h2>
+          <button id="settings-close" class="done-btn">Done</button>
+        </header>
+        <div class="sheet-body">
+          <div class="sheet-group-label">READING EXPERIENCE</div>
+          <div class="sheet-card">
+            <label class="sheet-row toggle-row">
+              <span>Subtle bias indicator in feed</span>
+              <input id="toggle-bias" type="checkbox" />
+            </label>
+            <div class="hairline-divider"></div>
+            <label class="sheet-row toggle-row">
+              <span>Include French sources</span>
+              <input id="toggle-french" type="checkbox" />
+            </label>
+            <div class="hairline-divider"></div>
+            <div class="sheet-row">
+              <span>Appearance</span>
+              <select id="theme-select" class="theme-select">
+                <option value="auto">Auto</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+            <div class="hairline-divider"></div>
+            <button id="open-guide-from-settings" class="sheet-row action-row">
+              <span>Left, Center &amp; Right Guide</span>
+              <span class="chevron">›</span>
+            </button>
+          </div>
+
+          <div class="sheet-group-label">SHARE &amp; INSTALL</div>
+          <div class="sheet-card">
+            <button id="share-app-btn" class="sheet-row action-row">
+              <span>Share Sift link with a friend</span>
+              <span class="chevron">↗</span>
+            </button>
+            <div class="hairline-divider"></div>
+            <div class="sheet-note">
+              On iPhone Safari: tap <strong>Share</strong> → <strong>Add to Home Screen</strong>. On Android Chrome: tap <strong>⋮</strong> → <strong>Install app</strong>.
+            </div>
+          </div>
+
+          <div class="sheet-group-label">FEED STATUS</div>
+          <div class="sheet-card">
+            <div class="sheet-row">
+              <span>Stories loaded</span>
+              <span id="status-count" class="muted-val">0</span>
+            </div>
+            <div class="hairline-divider"></div>
+            <div class="sheet-row">
+              <span>Last updated</span>
+              <span id="status-updated" class="muted-val">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GUIDE MODAL -->
+    <div id="guide-modal" class="sheet-backdrop hidden" aria-hidden="true">
+      <div class="sheet-panel">
+        <header class="sheet-header">
+          <h2>Editorial Lenses</h2>
+          <button id="guide-close" class="done-btn">Done</button>
+        </header>
+        <div class="sheet-body guide-body">
+          <h3 class="detail-headline">How Left, Center &amp; Right See the News</h3>
+          <p class="guide-intro">
+            News outlets rarely invent facts out of thin air—more often, they choose which facts to lead with, which values to prioritize, and which trade-offs matter most.
+          </p>
+
+          <div class="lens-card">
+            <div class="lens-bar left"></div>
+            <div>
+              <h4>The Left</h4>
+              <div class="micro-head">CORE PRIORITIES</div>
+              <p>Social equality, public services, collective rights, consumer &amp; worker protections, environmental regulation.</p>
+              <div class="micro-head">TYPICAL FOCUS</div>
+              <p>Asks how a policy or event affects vulnerable groups, wages, civil liberties, or long-term systemic fairness.</p>
+            </div>
+          </div>
+
+          <div class="lens-card">
+            <div class="lens-bar center"></div>
+            <div>
+              <h4>The Center</h4>
+              <div class="micro-head">CORE PRIORITIES</div>
+              <p>Institutional stability, rule of law, consensus facts, measurable trade-offs, diplomatic balance.</p>
+              <div class="micro-head">TYPICAL FOCUS</div>
+              <p>Emphasizes legal procedure, expert consensus, economic feasibility, and bridging competing viewpoints.</p>
+            </div>
+          </div>
+
+          <div class="lens-card">
+            <div class="lens-bar right"></div>
+            <div>
+              <h4>The Right</h4>
+              <div class="micro-head">CORE PRIORITIES</div>
+              <p>Individual responsibility, fiscal discipline, free markets, public order, national sovereignty.</p>
+              <div class="micro-head">TYPICAL FOCUS</div>
+              <p>Asks whether a measure respects taxpayers, rewards initiative, preserves order, or expands state reach too far.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

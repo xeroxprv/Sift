@@ -1,0 +1,662 @@
+[
+  {
+    "id": "bbc-world",
+    "name": "BBC News",
+    "domain": "bbc.com",
+    "rssUrl": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "npr-news",
+    "name": "NPR",
+    "domain": "npr.org",
+    "rssUrl": "https://feeds.npr.org/1001/rss.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "pbs-world",
+    "name": "PBS NewsHour",
+    "domain": "pbs.org",
+    "rssUrl": "https://www.pbs.org/newshour/feeds/rss/world",
+    "category": "world",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "aljazeera",
+    "name": "Al Jazeera",
+    "domain": "aljazeera.com",
+    "rssUrl": "https://www.aljazeera.com/xml/rss/all.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "dw-world",
+    "name": "DW News",
+    "domain": "dw.com",
+    "rssUrl": "https://rss.dw.com/rdf/rss-en-world",
+    "category": "world",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "france24-en",
+    "name": "France 24",
+    "domain": "france24.com",
+    "rssUrl": "https://www.france24.com/en/rss",
+    "category": "world",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "guardian-world",
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "rssUrl": "https://www.theguardian.com/world/rss",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "guardian-us",
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "rssUrl": "https://www.theguardian.com/us-news/rss",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "nyt-world",
+    "name": "The New York Times",
+    "domain": "nytimes.com",
+    "rssUrl": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "nyt-home",
+    "name": "The New York Times",
+    "domain": "nytimes.com",
+    "rssUrl": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "propublica",
+    "name": "ProPublica",
+    "domain": "propublica.org",
+    "rssUrl": "https://feeds.propublica.org/propublica/main",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "wsj-world",
+    "name": "The Wall Street Journal",
+    "domain": "wsj.com",
+    "rssUrl": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_right",
+    "factuality": "high"
+  },
+  {
+    "id": "cbs-world",
+    "name": "CBS News",
+    "domain": "cbsnews.com",
+    "rssUrl": "https://www.cbsnews.com/latest/rss/world",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "nbc-news",
+    "name": "NBC News",
+    "domain": "nbcnews.com",
+    "rssUrl": "https://feeds.nbcnews.com/nbcnews/public/news",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "abc-intl",
+    "name": "ABC News",
+    "domain": "abcnews.go.com",
+    "rssUrl": "https://abcnews.go.com/abcnews/internationalheadlines",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "sky-world",
+    "name": "Sky News",
+    "domain": "news.sky.com",
+    "rssUrl": "https://feeds.skynews.com/feeds/rss/world.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "independent-world",
+    "name": "The Independent",
+    "domain": "independent.co.uk",
+    "rssUrl": "https://www.independent.co.uk/news/world/rss",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "euronews",
+    "name": "Euronews",
+    "domain": "euronews.com",
+    "rssUrl": "https://www.euronews.com/rss?level=theme&name=news",
+    "category": "world",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "axios",
+    "name": "Axios",
+    "domain": "axios.com",
+    "rssUrl": "https://api.axios.com/feed/",
+    "category": "world",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "time-mag",
+    "name": "Time",
+    "domain": "time.com",
+    "rssUrl": "https://time.com/feed/",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "the-hill",
+    "name": "The Hill",
+    "domain": "thehill.com",
+    "rssUrl": "https://thehill.com/feed/",
+    "category": "world",
+    "region": "global",
+    "bias": "center",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "politico",
+    "name": "Politico",
+    "domain": "politico.com",
+    "rssUrl": "https://rss.politico.com/politics-news.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "vox",
+    "name": "Vox",
+    "domain": "vox.com",
+    "rssUrl": "https://www.vox.com/rss/index.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "left",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "huffpost-world",
+    "name": "HuffPost",
+    "domain": "huffpost.com",
+    "rssUrl": "https://www.huffpost.com/section/world-news/feed",
+    "category": "world",
+    "region": "global",
+    "bias": "left",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "mother-jones",
+    "name": "Mother Jones",
+    "domain": "motherjones.com",
+    "rssUrl": "https://www.motherjones.com/feed/",
+    "category": "world",
+    "region": "global",
+    "bias": "left",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "jacobin",
+    "name": "Jacobin",
+    "domain": "jacobin.com",
+    "rssUrl": "https://jacobin.com/feed/",
+    "category": "world",
+    "region": "global",
+    "bias": "left",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "reason",
+    "name": "Reason",
+    "domain": "reason.com",
+    "rssUrl": "https://reason.com/feed/",
+    "category": "world",
+    "region": "global",
+    "bias": "lean_right",
+    "factuality": "high"
+  },
+  {
+    "id": "national-review",
+    "name": "National Review",
+    "domain": "nationalreview.com",
+    "rssUrl": "https://www.nationalreview.com/feed/",
+    "category": "world",
+    "region": "global",
+    "bias": "right",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "american-conservative",
+    "name": "The American Conservative",
+    "domain": "theamericanconservative.com",
+    "rssUrl": "https://www.theamericanconservative.com/feed/",
+    "category": "world",
+    "region": "global",
+    "bias": "right",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "fox-world",
+    "name": "Fox News",
+    "domain": "foxnews.com",
+    "rssUrl": "https://moxie.foxnews.com/google-publisher/world.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "right",
+    "factuality": "mixed"
+  },
+  {
+    "id": "fox-politics",
+    "name": "Fox News",
+    "domain": "foxnews.com",
+    "rssUrl": "https://moxie.foxnews.com/google-publisher/politics.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "right",
+    "factuality": "mixed"
+  },
+  {
+    "id": "fox-latest",
+    "name": "Fox News",
+    "domain": "foxnews.com",
+    "rssUrl": "https://moxie.foxnews.com/google-publisher/latest.xml",
+    "category": "world",
+    "region": "global",
+    "bias": "right",
+    "factuality": "mixed"
+  },
+  {
+    "id": "nypost",
+    "name": "New York Post",
+    "domain": "nypost.com",
+    "rssUrl": "https://nypost.com/feed/",
+    "category": "world",
+    "region": "global",
+    "bias": "right",
+    "factuality": "mixed"
+  },
+  {
+    "id": "washington-examiner",
+    "name": "Washington Examiner",
+    "domain": "washingtonexaminer.com",
+    "rssUrl": "https://www.washingtonexaminer.com/feed",
+    "category": "world",
+    "region": "global",
+    "bias": "right",
+    "factuality": "mixed"
+  },
+  {
+    "id": "cnbc-top",
+    "name": "CNBC",
+    "domain": "cnbc.com",
+    "rssUrl": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+    "category": "business",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "ft-world",
+    "name": "Financial Times",
+    "domain": "ft.com",
+    "rssUrl": "https://www.ft.com/world?format=rss",
+    "category": "business",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "wsj-business",
+    "name": "The Wall Street Journal",
+    "domain": "wsj.com",
+    "rssUrl": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness",
+    "category": "business",
+    "region": "global",
+    "bias": "lean_right",
+    "factuality": "high"
+  },
+  {
+    "id": "economist-intl",
+    "name": "The Economist",
+    "domain": "economist.com",
+    "rssUrl": "https://www.economist.com/international/rss.xml",
+    "category": "business",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "marketwatch",
+    "name": "MarketWatch",
+    "domain": "marketwatch.com",
+    "rssUrl": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+    "category": "business",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "business-insider",
+    "name": "Business Insider",
+    "domain": "businessinsider.com",
+    "rssUrl": "https://markets.businessinsider.com/rss/news",
+    "category": "business",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "fox-business",
+    "name": "Fox Business",
+    "domain": "foxbusiness.com",
+    "rssUrl": "https://moxie.foxbusiness.com/google-publisher/latest.xml",
+    "category": "business",
+    "region": "global",
+    "bias": "right",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "ars-technica",
+    "name": "Ars Technica",
+    "domain": "arstechnica.com",
+    "rssUrl": "https://feeds.arstechnica.com/arstechnica/index",
+    "category": "tech",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "the-verge",
+    "name": "The Verge",
+    "domain": "theverge.com",
+    "rssUrl": "https://www.theverge.com/rss/index.xml",
+    "category": "tech",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "techcrunch",
+    "name": "TechCrunch",
+    "domain": "techcrunch.com",
+    "rssUrl": "https://techcrunch.com/feed/",
+    "category": "tech",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "wired",
+    "name": "Wired",
+    "domain": "wired.com",
+    "rssUrl": "https://www.wired.com/feed/rss",
+    "category": "tech",
+    "region": "global",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "theregister",
+    "name": "The Register",
+    "domain": "theregister.com",
+    "rssUrl": "https://www.theregister.com/headlines.atom",
+    "category": "tech",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "venturebeat",
+    "name": "VentureBeat",
+    "domain": "venturebeat.com",
+    "rssUrl": "https://venturebeat.com/feed/",
+    "category": "tech",
+    "region": "global",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "hacker-news",
+    "name": "Hacker News",
+    "domain": "news.ycombinator.com",
+    "rssUrl": "https://hnrss.org/frontpage?count=20",
+    "category": "tech",
+    "region": "global",
+    "bias": "center",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "le-monde",
+    "name": "Le Monde",
+    "domain": "lemonde.fr",
+    "rssUrl": "https://www.lemonde.fr/rss/une.xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "le-monde-intl",
+    "name": "Le Monde",
+    "domain": "lemonde.fr",
+    "rssUrl": "https://www.lemonde.fr/international/rss_full.xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "le-monde-pol",
+    "name": "Le Monde",
+    "domain": "lemonde.fr",
+    "rssUrl": "https://www.lemonde.fr/politique/rss_full.xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "lean_left",
+    "factuality": "high"
+  },
+  {
+    "id": "franceinfo",
+    "name": "Franceinfo",
+    "domain": "francetvinfo.fr",
+    "rssUrl": "https://www.francetvinfo.fr/titres.rss",
+    "category": "france",
+    "region": "fr",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "franceinfo-monde",
+    "name": "Franceinfo",
+    "domain": "francetvinfo.fr",
+    "rssUrl": "https://www.francetvinfo.fr/monde.rss",
+    "category": "france",
+    "region": "fr",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "le-figaro",
+    "name": "Le Figaro",
+    "domain": "lefigaro.fr",
+    "rssUrl": "https://www.lefigaro.fr/rss/figaro_actualites.xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "lean_right",
+    "factuality": "high"
+  },
+  {
+    "id": "le-figaro-intl",
+    "name": "Le Figaro",
+    "domain": "lefigaro.fr",
+    "rssUrl": "https://www.lefigaro.fr/rss/figaro_international.xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "lean_right",
+    "factuality": "high"
+  },
+  {
+    "id": "le-figaro-pol",
+    "name": "Le Figaro",
+    "domain": "lefigaro.fr",
+    "rssUrl": "https://www.lefigaro.fr/rss/figaro_politique.xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "lean_right",
+    "factuality": "high"
+  },
+  {
+    "id": "liberation",
+    "name": "Libération",
+    "domain": "liberation.fr",
+    "rssUrl": "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "left",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "la-croix",
+    "name": "La Croix",
+    "domain": "la-croix.com",
+    "rssUrl": "https://www.la-croix.com/RSS/UNIVERS",
+    "category": "france",
+    "region": "fr",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "rfi-fr",
+    "name": "RFI",
+    "domain": "rfi.fr",
+    "rssUrl": "https://www.rfi.fr/fr/rss",
+    "category": "france",
+    "region": "fr",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "france24-fr",
+    "name": "France 24",
+    "domain": "france24.com",
+    "rssUrl": "https://www.france24.com/fr/rss",
+    "category": "france",
+    "region": "fr",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "bfmtv",
+    "name": "BFMTV",
+    "domain": "bfmtv.com",
+    "rssUrl": "https://www.bfmtv.com/rss/news-24-7/",
+    "category": "france",
+    "region": "fr",
+    "bias": "lean_right",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "20minutes",
+    "name": "20 Minutes",
+    "domain": "20minutes.fr",
+    "rssUrl": "https://www.20minutes.fr/feeds/rss-une.xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "center",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "ouest-france",
+    "name": "Ouest-France",
+    "domain": "ouest-france.fr",
+    "rssUrl": "https://www.ouest-france.fr/rss/une",
+    "category": "france",
+    "region": "fr",
+    "bias": "center",
+    "factuality": "high"
+  },
+  {
+    "id": "marianne",
+    "name": "Marianne",
+    "domain": "marianne.net",
+    "rssUrl": "https://www.marianne.net/rss.xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "lean_left",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "humanite",
+    "name": "L'Humanité",
+    "domain": "humanite.fr",
+    "rssUrl": "https://www.humanite.fr/feed",
+    "category": "france",
+    "region": "fr",
+    "bias": "left",
+    "factuality": "mostly_factual"
+  },
+  {
+    "id": "numerama",
+    "name": "Numerama",
+    "domain": "numerama.com",
+    "rssUrl": "https://www.numerama.com/feed/",
+    "category": "tech",
+    "region": "fr",
+    "bias": "lean_left",
+    "factuality": "high"
+  }
+]

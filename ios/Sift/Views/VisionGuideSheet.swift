@@ -1,0 +1,110 @@
+import SwiftUI
+
+struct VisionGuideSheet: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text("How Left, Center & Right See the News")
+                        .font(EditorialTheme.detailHeadline())
+                        .foregroundStyle(EditorialTheme.ink)
+                        .lineSpacing(3)
+
+                    Text("News outlets rarely invent facts out of thin air—more often, they choose which facts to lead with, which values to prioritize, and which trade-offs matter most.")
+                        .font(EditorialTheme.bodyCopy())
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .lineSpacing(4)
+
+                    lensCard(
+                        title: "The Left",
+                        color: EditorialTheme.biasLeft,
+                        priorities: "Social equality, public services, collective rights, consumer & worker protections, environmental regulation.",
+                        focus: "Tends to ask how a policy or event affects vulnerable groups, wages, civil liberties, or long-term systemic fairness.",
+                        blindspot: "Can sometimes underestimate budget constraints, market incentives, or execution friction."
+                    )
+
+                    lensCard(
+                        title: "The Center",
+                        color: EditorialTheme.biasCenter,
+                        priorities: "Institutional stability, rule of law, consensus facts, measurable trade-offs, diplomatic balance.",
+                        focus: "Tends to emphasize legal procedure, expert consensus, economic feasibility, and bridging competing viewpoints.",
+                        blindspot: "Can sometimes favor the status quo or understate urgency felt by voters on either side."
+                    )
+
+                    lensCard(
+                        title: "The Right",
+                        color: EditorialTheme.biasRight,
+                        priorities: "Individual responsibility, fiscal discipline, free markets, public order, national sovereignty.",
+                        focus: "Tends to ask whether a measure respects taxpayers, rewards initiative, preserves order, or expands state reach too far.",
+                        blindspot: "Can sometimes understate structural barriers, inequality, or the need for coordinated public action."
+                    )
+
+                    Text("Inside every Sift story, the Left · Center · Right section applies these lenses directly to that topic—using multi-source outlet framing and on-device analysis when available.")
+                        .font(EditorialTheme.caption())
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .lineSpacing(3)
+                        .padding(.top, 4)
+                }
+                .padding(20)
+            }
+            .background(EditorialTheme.canvas.ignoresSafeArea())
+            .navigationTitle("Editorial Lenses")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") {
+                        dismiss()
+                    }
+                    .fontWeight(.semibold)
+                }
+            }
+        }
+    }
+
+    private func lensCard(
+        title: String,
+        color: Color,
+        priorities: String,
+        focus: String,
+        blindspot: String
+    ) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            RoundedRectangle(cornerRadius: 2)
+                .fill(color)
+                .frame(width: 3)
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(title)
+                    .font(.system(size: 16, weight: .semibold, design: .serif))
+                    .foregroundStyle(EditorialTheme.ink)
+
+                detailLine(label: "Core Priorities", value: priorities)
+                detailLine(label: "Typical Focus", value: focus)
+                detailLine(label: "Common Blindspot", value: blindspot)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(EditorialTheme.elevatedSurface)
+        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+        )
+    }
+
+    private func detailLine(label: String, value: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label.uppercased())
+                .font(.system(size: 10, weight: .semibold))
+                .tracking(0.8)
+                .foregroundStyle(EditorialTheme.tertiaryInk)
+            Text(value)
+                .font(.system(size: 13.5, weight: .regular))
+                .foregroundStyle(EditorialTheme.ink.opacity(0.9))
+                .lineSpacing(2.5)
+        }
+    }
+}

@@ -1,0 +1,6 @@
+backend/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+ios/Sift.xcodeproj/xcuserdata/
+ios/Sift.xcodeproj/project.xcworkspace/xcuserdata/

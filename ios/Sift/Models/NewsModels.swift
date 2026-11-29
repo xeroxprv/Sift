@@ -1,0 +1,355 @@
+import Foundation
+import SwiftUI
+
+enum BiasBucket: String, Codable, Hashable {
+    case left
+    case center
+    case right
+
+    var label: String {
+        switch self {
+        case .left: return "Left"
+        case .center: return "Center"
+        case .right: return "Right"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .left: return EditorialTheme.biasLeft
+        case .center: return EditorialTheme.biasCenter
+        case .right: return EditorialTheme.biasRight
+        }
+    }
+}
+
+enum BiasRating: String, Codable, Hashable, CaseIterable {
+    case left
+    case leanLeft = "lean_left"
+    case center
+    case leanRight = "lean_right"
+    case right
+
+    var bucket: BiasBucket {
+        switch self {
+        case .left, .leanLeft: return .left
+        case .center: return .center
+        case .leanRight, .right: return .right
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .left: return "Left"
+        case .leanLeft: return "Lean Left"
+        case .center: return "Center"
+        case .leanRight: return "Lean Right"
+        case .right: return "Right"
+        }
+    }
+
+    var shortCode: String {
+        switch self {
+        case .left: return "L"
+        case .leanLeft: return "L−"
+        case .center: return "C"
+        case .leanRight: return "R−"
+        case .right: return "R"
+        }
+    }
+
+    var color: Color {
+        bucket.color
+    }
+}
+
+enum FactualityRating: String, Codable, Hashable {
+    case high
+    case mostlyFactual = "mostly_factual"
+    case mixed
+
+    var label: String {
+        switch self {
+        case .high: return "High Factuality"
+        case .mostlyFactual: return "Mostly Factual"
+        case .mixed: return "Mixed Factuality"
+        }
+    }
+}
+
+enum FeedFilter: String, CaseIterable, Identifiable {
+    case all = "All"
+    case perspectives = "Perspectives"
+    case world = "World"
+    case business = "Business"
+    case tech = "Tech"
+    case france = "France"
+
+    var id: String { rawValue }
+}
+
+struct SourceConfig: Codable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let domain: String
+    let rssUrl: String
+    let category: String
+    let region: String
+    let bias: BiasRating
+    let factuality: FactualityRating
+
+    var summary: SourceSummary {
+        SourceSummary(
+            id: id,
+            name: name,
+            domain: domain,
+            bias: bias,
+            factuality: factuality
+        )
+    }
+}
+
+struct SourceSummary: Codable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let domain: String
+    let bias: BiasRating
+    let factuality: FactualityRating
+}
+
+struct ArticleItem: Codable, Identifiable, Hashable {
+    let id: String
+    let title: String
+    let summary: String
+    let url: String
+    let publishedAt: String
+    let imageUrl: String?
+    let source: SourceSummary
+
+    var parsedDate: Date {
+        EditorialDateParser.parse(publishedAt) ?? .distantPast
+    }
+
+    var relativeTime: String {
+        EditorialDateParser.relativeString(from: publishedAt)
+    }
+}
+
+struct BiasBreakdown: Codable, Hashable {
+    let leftCount: Int
+    let centerCount: Int
+    let rightCount: Int
+    let leftShare: Double
+    let centerShare: Double
+    let rightShare: Double
+    let totalSources: Int
+    let isBlindspot: Bool
+    let blindspotLabel: String?
+}
+
+struct PerspectiveSummary: Codable, Hashable {
+    let neutralOverview: String
+    let leftAngle: String?
+    let centerAngle: String?
+    let rightAngle: String?
+}
+
+struct VisionComparison: Codable, Hashable {
+    let placedBias: BiasRating
+    let keyDifference: String
+    let leftVision: String?
+    let centerVision: String?
+    let rightVision: String?
+    let isAIGenerated: Bool?
+}
+
+enum ImageURLUpgrader {
+    static func upgrade(_ raw: String?) -> String? {
+        guard let raw else { return nil }
+        var url = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard url.hasPrefix("https://") else { return nil }
+
+        let lower = url.lowercased()
+        let badTokens = ["1x1", "pixel", "tracker", "avatar", "favicon", "/150x", "/200x", "/240x", "thumbsmall", "moth"]
+        if badTokens.contains(where: { lower.contains($0) }) && !lower.contains("ichef.bbci.co.uk") {
+            return nil
+        }
+
+        if url.contains("%3F") || url.contains("%3D") {
+            if let decoded = url.removingPercentEncoding, decoded.hasPrefix("https://") {
+                url = decoded
+            }
+        }
+
+        if url.contains("ichef.bbci.co.uk") {
+            for size in ["/240/", "/320/", "/480/", "/640/", "/800/"] {
+                url = url.replacingOccurrences(of: size, with: "/1024/")
+            }
+        }
+
+        if url.contains("img.lemde.fr") {
+            url = url.replacingOccurrences(
+                of: #"/\d+/\d+/60/0/"#,
+                with: "/1408/704/75/0/",
+                options: .regularExpression
+            )
+            url = url.replacingOccurrences(of: "/644/322/", with: "/1408/704/")
+        }
+
+        url = url.replacingOccurrences(
+            of: #"-\d{2,3}x\d{2,3}(\.(?:jpg|jpeg|png|webp))$"#,
+            with: "$1",
+            options: [.regularExpression, .caseInsensitive]
+        )
+
+        url = url.replacingOccurrences(
+            of: #"([?&])w=\d{2,3}\b"#,
+            with: "$1w=1200",
+            options: .regularExpression
+        )
+        url = url.replacingOccurrences(
+            of: #"([?&])width=\d{2,3}\b"#,
+            with: "$1width=1200",
+            options: .regularExpression
+        )
+
+        return url
+    }
+}
+
+struct StoryItem: Codable, Identifiable, Hashable {
+    let id: String
+    let title: String
+    let summary: String
+    let resume: [String]?
+    let category: String
+    let region: String
+    let publishedAt: String
+    let imageUrl: String?
+    let leadSource: SourceSummary
+    let articles: [ArticleItem]
+    let biasBreakdown: BiasBreakdown
+    let perspective: PerspectiveSummary?
+    let visionComparison: VisionComparison?
+
+    var parsedDate: Date {
+        EditorialDateParser.parse(publishedAt) ?? .distantPast
+    }
+
+    var relativeTime: String {
+        EditorialDateParser.relativeString(from: publishedAt)
+    }
+
+    var categoryDisplay: String {
+        switch category.lowercased() {
+        case "world": return "WORLD"
+        case "business": return "BUSINESS"
+        case "tech": return "TECH"
+        case "france": return "FRANCE"
+        default: return category.uppercased()
+        }
+    }
+
+    var leadArticleURL: URL? {
+        if let first = articles.first, let url = URL(string: first.url) {
+            return url
+        }
+        return nil
+    }
+}
+
+struct FeedPayload: Codable {
+    let generatedAt: String
+    let storyCount: Int
+    let stories: [StoryItem]
+}
+
+struct ReadingBalance: Codable, Equatable {
+    var leftReads: Int = 0
+    var centerReads: Int = 0
+    var rightReads: Int = 0
+
+    var totalReads: Int {
+        leftReads + centerReads + rightReads
+    }
+
+    var leftShare: Double {
+        totalReads > 0 ? Double(leftReads) / Double(totalReads) : 0
+    }
+
+    var centerShare: Double {
+        totalReads > 0 ? Double(centerReads) / Double(totalReads) : 0
+    }
+
+    var rightShare: Double {
+        totalReads > 0 ? Double(rightReads) / Double(totalReads) : 0
+    }
+
+    mutating func record(bias: BiasRating) {
+        switch bias.bucket {
+        case .left: leftReads += 1
+        case .center: centerReads += 1
+        case .right: rightReads += 1
+        }
+    }
+}
+
+enum EditorialDateParser {
+    private static let isoFormatter: ISO8601DateFormatter = {
+        let fmt = ISO8601DateFormatter()
+        fmt.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return fmt
+    }()
+
+    private static let isoBasicFormatter: ISO8601DateFormatter = {
+        let fmt = ISO8601DateFormatter()
+        fmt.formatOptions = [.withInternetDateTime]
+        return fmt
+    }()
+
+    private static let rfc822Formatters: [DateFormatter] = {
+        let formats = [
+            "EEE, dd MMM yyyy HH:mm:ss zzz",
+            "EEE, dd MMM yyyy HH:mm:ss Z",
+            "dd MMM yyyy HH:mm:ss zzz",
+            "EEE, d MMM yyyy HH:mm:ss Z",
+            "yyyy-MM-dd'T'HH:mm:ssZ",
+            "yyyy-MM-dd'T'HH:mm:ss.SSSZ"
+        ]
+        return formats.map { format in
+            let df = DateFormatter()
+            df.locale = Locale(identifier: "en_US_POSIX")
+            df.dateFormat = format
+            return df
+        }
+    }()
+
+    static func parse(_ string: String) -> Date? {
+        let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let date = isoFormatter.date(from: trimmed) ?? isoBasicFormatter.date(from: trimmed) {
+            return date
+        }
+        for df in rfc822Formatters {
+            if let date = df.date(from: trimmed) {
+                return date
+            }
+        }
+        return nil
+    }
+
+    static func isoString(from date: Date) -> String {
+        isoBasicFormatter.string(from: date)
+    }
+
+    static func relativeString(from isoString: String) -> String {
+        guard let date = parse(isoString) else { return "Now" }
+        let seconds = max(0, Int(Date().timeIntervalSince(date)))
+        if seconds < 60 { return "Just now" }
+        let minutes = seconds / 60
+        if minutes < 60 { return "\(minutes)m" }
+        let hours = minutes / 60
+        if hours < 24 { return "\(hours)h" }
+        let days = hours / 24
+        return "\(days)d"
+    }
+}

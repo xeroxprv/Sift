@@ -1,0 +1,801 @@
+import Foundation
+
+enum OnDeviceRSSService {
+    private static let stopWords: Set<String> = [
+        "that", "this", "with", "from", "have", "will", "what", "when", "where", "which",
+        "about", "after", "amid", "into", "over", "says", "said", "more", "than", "their",
+        "there", "they", "were", "been", "being", "also", "could", "would", "should",
+        "dans", "pour", "avec", "plus", "vous", "nous", "elles", "sont", "cette", "apres",
+        "avant", "contre", "fait", "face", "comme", "entre", "sous", "tout", "tous", "tres"
+    ]
+
+    private static let googleNewsFeeds: [(region: String, category: String, url: String)] = [
+        ("global", "world", "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"),
+        ("global", "world", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en"),
+        ("global", "business", "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en"),
+        ("global", "tech", "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en"),
+        ("fr", "france", "https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr"),
+        ("fr", "france", "https://news.google.com/rss/headlines/section/topic/NATION?hl=fr&gl=FR&ceid=FR:fr"),
+        ("fr", "world", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=fr&gl=FR&ceid=FR:fr"),
+        ("fr", "business", "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=fr&gl=FR&ceid=FR:fr")
+    ]
+
+    static func loadBundledSources() -> [SourceConfig] {
+        guard let url = Bundle.main.url(forResource: "sources", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode([SourceConfig].self, from: data) else {
+            return []
+        }
+        return decoded
+    }
+
+    static func loadOutletDirectory() -> [String: DirectoryOutlet] {
+        guard let url = Bundle.main.url(forResource: "outlet_directory", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode([String: DirectoryOutlet].self, from: data) else {
+            return [:]
+        }
+        return decoded
+    }
+
+    static func fetchLiveFeed(includeFrench: Bool) async -> FeedPayload {
+        let allSources = loadBundledSources()
+        let activeSources = allSources.filter { includeFrench || $0.region != "fr" }
+        let directory = loadOutletDirectory()
+        let activeGNews = googleNewsFeeds.filter { includeFrench || $0.region != "fr" }
+        let now = Date()
+        let cutoff = now.addingTimeInterval(-48 * 3600)
+
+        let rawArticles: [RawRSSArticle] = await withTaskGroup(of: [RawRSSArticle].self) { group in
+            for source in activeSources {
+                group.addTask {
+                    await fetchFeed(source: source, now: now, cutoff: cutoff)
+                }
+            }
+            for feed in activeGNews {
+                group.addTask {
+                    await fetchGoogleNewsClusterFeed(
+                        region: feed.region,
+                        category: feed.category,
+                        rssURL: feed.url,
+                        directory: directory,
+                        now: now,
+                        cutoff: cutoff
+                    )
+                }
+            }
+
+            var collected: [RawRSSArticle] = []
+            for await batch in group {
+                collected.append(contentsOf: batch)
+            }
+            return collected
+        }
+
+        let deduped = deduplicate(rawArticles)
+        var clusters: [[RawRSSArticle]] = []
+        for region in ["global", "fr"] {
+            let subset = deduped.filter { $0.region == region }
+            clusters.append(contentsOf: cluster(articles: subset))
+        }
+
+        let stories = buildStories(from: clusters, now: now)
+        return FeedPayload(
+            generatedAt: EditorialDateParser.isoString(from: now),
+            storyCount: stories.count,
+            stories: stories
+        )
+    }
+
+    private static func fetchFeed(source: SourceConfig, now: Date, cutoff: Date) async -> [RawRSSArticle] {
+        guard let url = URL(string: source.rssUrl) else { return [] }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 7.0)
+        request.setValue("Mozilla/5.0 SiftNewsReader/1.0", forHTTPHeaderField: "User-Agent")
+
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
+                return []
+            }
+            let parser = RSSXMLParser(source: source.summary, category: source.category, region: source.region, fallbackDate: now)
+            return parser.parse(data: data).filter { $0.publishedAt >= cutoff }
+        } catch {
+            return []
+        }
+    }
+
+    private static func fetchGoogleNewsClusterFeed(
+        region: String,
+        category: String,
+        rssURL: String,
+        directory: [String: DirectoryOutlet],
+        now: Date,
+        cutoff: Date
+    ) async -> [RawRSSArticle] {
+        guard let url = URL(string: rssURL) else { return [] }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 7.0)
+        request.setValue("Mozilla/5.0 SiftNewsReader/1.0", forHTTPHeaderField: "User-Agent")
+
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
+                return []
+            }
+            let parser = GoogleNewsClusterParser(
+                region: region,
+                category: category,
+                directory: directory,
+                fallbackDate: now
+            )
+            return parser.parse(data: data).filter { $0.publishedAt >= cutoff }
+        } catch {
+            return []
+        }
+    }
+
+    private static func deduplicate(_ articles: [RawRSSArticle]) -> [RawRSSArticle] {
+        var seenURLs = Set<String>()
+        var seenTitles: [String: Int] = [:]
+        var result: [RawRSSArticle] = []
+
+        let ordered = articles.sorted { a, b in
+            let aDirect = !a.url.contains("news.google.com")
+            let bDirect = !b.url.contains("news.google.com")
+            if aDirect != bDirect { return aDirect }
+            return a.publishedAt > b.publishedAt
+        }
+
+        for article in ordered {
+            let normTitle = article.title
+                .lowercased()
+                .components(separatedBy: CharacterSet.alphanumerics.inverted)
+                .filter { !$0.isEmpty }
+                .joined(separator: " ")
+            if seenURLs.contains(article.url) { continue }
+            if !normTitle.isEmpty, let existingIdx = seenTitles[normTitle] {
+                if result[existingIdx].gnewsClusterID == nil, let gid = article.gnewsClusterID {
+                    result[existingIdx].gnewsClusterID = gid
+                    result[existingIdx].gnewsIsLead = result[existingIdx].gnewsIsLead || article.gnewsIsLead
+                }
+                continue
+            }
+            seenURLs.insert(article.url)
+            if !normTitle.isEmpty {
+                seenTitles[normTitle] = result.count
+            }
+            result.append(article)
+        }
+        return result
+    }
+
+    private static func tokens(for article: RawRSSArticle) -> Set<String> {
+        let combined = "\(article.title) \(article.title) \(article.summary.prefix(120))"
+            .folding(options: .diacriticInsensitive, locale: .current)
+            .lowercased()
+        let parts = combined.components(separatedBy: CharacterSet.alphanumerics.inverted)
+        return Set(parts.filter { $0.count >= 4 && !stopWords.contains($0) })
+    }
+
+    private static func jaccard(_ a: Set<String>, _ b: Set<String>) -> Double {
+        guard !a.isEmpty, !b.isEmpty else { return 0 }
+        let intersection = a.intersection(b).count
+        if intersection < 2 { return 0 }
+        let union = a.count + b.count - intersection
+        return union > 0 ? Double(intersection) / Double(union) : 0
+    }
+
+    private static func cluster(articles: [RawRSSArticle]) -> [[RawRSSArticle]] {
+        guard !articles.isEmpty else { return [] }
+
+        let clusterables = articles.filter { $0.gnewsClusterID == nil || $0.gnewsIsLead }
+        var siblingsByGid: [String: [RawRSSArticle]] = [:]
+        for art in articles where art.gnewsClusterID != nil && !art.gnewsIsLead {
+            if let gid = art.gnewsClusterID {
+                siblingsByGid[gid, default: []].append(art)
+            }
+        }
+
+        let tokenSets = clusterables.map { tokens(for: $0) }
+        var clusterIndices: [[Int]] = []
+        var clusterRepTokens: [Set<String>] = []
+
+        for idx in clusterables.indices {
+            let candidate = tokenSets[idx]
+            var bestCluster: Int?
+            var bestScore: Double = 0
+
+            for cIdx in clusterIndices.indices {
+                let score = jaccard(candidate, clusterRepTokens[cIdx])
+                if score >= 0.30 && score > bestScore {
+                    bestScore = score
+                    bestCluster = cIdx
+                }
+            }
+
+            if let match = bestCluster {
+                clusterIndices[match].append(idx)
+                clusterRepTokens[match].formUnion(candidate)
+            } else {
+                clusterIndices.append([idx])
+                clusterRepTokens.append(candidate)
+            }
+        }
+
+        var groups: [[RawRSSArticle]] = clusterIndices.map { group in
+            var expanded = group.map { clusterables[$0] }
+            let gids = Set(expanded.compactMap(\.gnewsClusterID))
+            for gid in gids {
+                if let sibs = siblingsByGid.removeValue(forKey: gid) {
+                    expanded.append(contentsOf: sibs)
+                }
+            }
+
+            var byOutlet: [String: RawRSSArticle] = [:]
+            let ordered = expanded.sorted { a, b in
+                let aDirect = !a.url.contains("news.google.com")
+                let bDirect = !b.url.contains("news.google.com")
+                if aDirect != bDirect { return aDirect }
+                return a.publishedAt > b.publishedAt
+            }
+            for art in ordered {
+                let key = art.source.name.lowercased()
+                if byOutlet[key] == nil {
+                    byOutlet[key] = art
+                }
+            }
+            return Array(byOutlet.values)
+        }
+
+        for leftover in siblingsByGid.values where !leftover.isEmpty {
+            groups.append(leftover)
+        }
+
+        return groups
+    }
+
+    private static func buildStories(from clusters: [[RawRSSArticle]], now: Date) -> [StoryItem] {
+        var ranked: [(Double, StoryItem)] = []
+
+        for cluster in clusters {
+            let sorted = cluster.sorted { a, b in
+                let aDirect = !a.url.contains("news.google.com")
+                let bDirect = !b.url.contains("news.google.com")
+                if aDirect != bDirect { return aDirect }
+                return a.publishedAt > b.publishedAt
+            }
+            guard let lead = pickLead(in: sorted) else { continue }
+            let latest = sorted.map(\.publishedAt).max() ?? lead.publishedAt
+
+            var categoryCounts: [String: Int] = [:]
+            for art in sorted {
+                categoryCounts[art.category, default: 0] += 1
+            }
+            let primaryCategory = categoryCounts.max(by: { $0.value < $1.value })?.key ?? lead.category
+
+            let summary = !lead.summary.isEmpty
+                ? lead.summary
+                : (sorted.first(where: { !$0.summary.isEmpty })?.summary ?? "")
+            let allImages = sorted.compactMap(\.imageUrl)
+            let hdImage = allImages.first { !$0.lowercased().contains("432x243") && !$0.lowercased().contains("/240/") }
+            let imageUrl = hdImage ?? lead.imageUrl ?? allImages.first
+
+            let leftCount = sorted.filter { $0.source.bias.bucket == .left }.count
+            let centerCount = sorted.filter { $0.source.bias.bucket == .center }.count
+            let rightCount = sorted.filter { $0.source.bias.bucket == .right }.count
+            let total = sorted.count
+            let leftShare = Double(leftCount) / Double(max(1, total))
+            let centerShare = Double(centerCount) / Double(max(1, total))
+            let rightShare = Double(rightCount) / Double(max(1, total))
+
+            var isBlindspot = false
+            var blindspotLabel: String?
+            if total >= 4 {
+                if leftShare == 0 && rightShare >= 0.5 {
+                    isBlindspot = true
+                    blindspotLabel = "Low Left Coverage"
+                } else if rightShare == 0 && leftShare >= 0.5 {
+                    isBlindspot = true
+                    blindspotLabel = "Low Right Coverage"
+                }
+            }
+
+            let breakdown = BiasBreakdown(
+                leftCount: leftCount,
+                centerCount: centerCount,
+                rightCount: rightCount,
+                leftShare: leftShare,
+                centerShare: centerShare,
+                rightShare: rightShare,
+                totalSources: total,
+                isBlindspot: isBlindspot,
+                blindspotLabel: blindspotLabel
+            )
+
+            let perspective = buildPerspective(for: sorted, lead: lead)
+            let articles = sorted.map { art in
+                ArticleItem(
+                    id: art.id,
+                    title: art.title,
+                    summary: art.summary,
+                    url: art.url,
+                    publishedAt: EditorialDateParser.isoString(from: art.publishedAt),
+                    imageUrl: art.imageUrl,
+                    source: art.source
+                )
+            }
+
+            let resumeParagraphs = buildInitialResume(from: sorted, fallbackSummary: summary)
+            let storyID = sorted.map(\.url).sorted().joined(separator: "|")
+            let ageHours = max(0.0, now.timeIntervalSince(latest) / 3600.0)
+            let score = exp(-ageHours / 10.0) * (1.0 + 0.30 * log2(Double(max(1, total))))
+
+            let item = StoryItem(
+                id: String(storyID.hashValue),
+                title: lead.title,
+                summary: summary,
+                resume: resumeParagraphs.isEmpty ? nil : resumeParagraphs,
+                category: primaryCategory,
+                region: lead.region,
+                publishedAt: EditorialDateParser.isoString(from: latest),
+                imageUrl: imageUrl,
+                leadSource: lead.source,
+                articles: articles,
+                biasBreakdown: breakdown,
+                perspective: perspective,
+                visionComparison: nil
+            )
+            ranked.append((score, item))
+        }
+
+        return ranked
+            .sorted(by: { $0.0 > $1.0 })
+            .prefix(130)
+            .map(\.1)
+    }
+
+    private static func buildInitialResume(from cluster: [RawRSSArticle], fallbackSummary: String) -> [String] {
+        var paragraphs: [String] = []
+        var seenPrefixes = Set<String>()
+
+        for article in cluster {
+            let sourceText = article.fullText.isEmpty ? article.summary : article.fullText
+            let sentences = sourceText.components(separatedBy: ". ")
+            var buf = ""
+            for sentence in sentences {
+                let trimmed = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !trimmed.isEmpty else { continue }
+                let piece = trimmed.hasSuffix(".") || trimmed.hasSuffix("!") || trimmed.hasSuffix("?") ? trimmed : "\(trimmed)."
+                if buf.isEmpty {
+                    buf = piece
+                } else if buf.count + piece.count < 280 {
+                    buf += " \(piece)"
+                } else {
+                    let sig = String(buf.lowercased().prefix(56))
+                    if !seenPrefixes.contains(sig) {
+                        seenPrefixes.insert(sig)
+                        paragraphs.append(buf)
+                    }
+                    buf = piece
+                }
+            }
+            if !buf.isEmpty {
+                let sig = String(buf.lowercased().prefix(56))
+                if !seenPrefixes.contains(sig) {
+                    seenPrefixes.insert(sig)
+                    paragraphs.append(buf)
+                }
+            }
+            if paragraphs.count >= 4 { break }
+        }
+
+        if paragraphs.isEmpty && !fallbackSummary.isEmpty {
+            return [fallbackSummary]
+        }
+        return Array(paragraphs.prefix(4))
+    }
+
+    private static func pickLead(in cluster: [RawRSSArticle]) -> RawRSSArticle? {
+        cluster.min { a, b in
+            let aDirect = !a.url.contains("news.google.com") ? 0 : 1
+            let bDirect = !b.url.contains("news.google.com") ? 0 : 1
+            if aDirect != bDirect { return aDirect < bDirect }
+            let biasA = a.source.bias == .center ? 0 : (a.source.bias == .leanLeft || a.source.bias == .leanRight ? 1 : 2)
+            let biasB = b.source.bias == .center ? 0 : (b.source.bias == .leanLeft || b.source.bias == .leanRight ? 1 : 2)
+            if biasA != biasB { return biasA < biasB }
+            return a.publishedAt > b.publishedAt
+        }
+    }
+
+    private static func buildPerspective(for cluster: [RawRSSArticle], lead: RawRSSArticle) -> PerspectiveSummary? {
+        guard cluster.count >= 2 else { return nil }
+        let left = cluster.first { $0.source.bias.bucket == .left }
+        let center = cluster.first { $0.source.bias.bucket == .center }
+        let right = cluster.first { $0.source.bias.bucket == .right }
+        let buckets = [left, center, right].compactMap { $0 }.count
+        guard buckets >= 2 || cluster.count >= 3 else { return nil }
+
+        return PerspectiveSummary(
+            neutralOverview: lead.summary.isEmpty ? "Reported across \(cluster.count) outlets." : lead.summary,
+            leftAngle: left.map { "\($0.source.name): “\($0.title)”" },
+            centerAngle: center.map { "\($0.source.name): “\($0.title)”" },
+            rightAngle: right.map { "\($0.source.name): “\($0.title)”" }
+        )
+    }
+
+    static func lookupOutlet(_ name: String, in directory: [String: DirectoryOutlet]) -> SourceSummary {
+        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let key = clean.lowercased()
+        if let entry = directory[key] {
+            return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality)
+        }
+        let stripped = key
+            .replacingOccurrences(of: ".com", with: "")
+            .replacingOccurrences(of: ".fr", with: "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        if let entry = directory[stripped] {
+            return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality)
+        }
+        for (dirKey, entry) in directory where dirKey.count >= 5 {
+            if dirKey.contains(key) || key.contains(dirKey) {
+                return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality)
+            }
+        }
+
+        let inferred: BiasRating
+        if key.contains("fox") || key.contains("breitbart") || key.contains("newsmax") || key.contains("daily mail") || key.contains("valeurs") || key.contains("cnews") {
+            inferred = .right
+        } else if key.contains("msnbc") || key.contains("huffpost") || key.contains("vox") || key.contains("libération") || key.contains("humanité") {
+            inferred = .left
+        } else if key.contains("figaro") || key.contains("echos") || key.contains("échos") || key.contains("wsj") {
+            inferred = .leanRight
+        } else if key.contains("guardian") || key.contains("nytimes") || key.contains("lemonde") || key.contains("le monde") || key.contains("cnn") {
+            inferred = .leanLeft
+        } else {
+            inferred = .center
+        }
+
+        let slug = key.components(separatedBy: CharacterSet.alphanumerics.inverted).joined()
+        return SourceSummary(
+            id: slug.isEmpty ? clean : slug,
+            name: clean,
+            domain: "\(slug.isEmpty ? "outlet" : slug).news",
+            bias: inferred,
+            factuality: .mostlyFactual
+        )
+    }
+
+    static func isPromotionalOrJunk(title: String, summary: String, url: String, outletName: String) -> Bool {
+        let outletLower = outletName.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let blockedOutlets = [
+            "lifehacker", "wirecutter", "vogue", "gq", "cosmopolitan",
+            "rolling stone", "buzzfeed", "tom's guide", "tomsguide", "macrumors",
+            "9to5mac", "9to5toys", "dealabs", "clubic", "journal du geek",
+            "les numériques", "01net", "frandroid"
+        ]
+        if blockedOutlets.contains(where: { outletLower.contains($0) }) {
+            return true
+        }
+
+        let urlLower = url.lowercased()
+        let blockedURLParts = [
+            "/deals/", "/shopping/", "/coupons/", "/bons-plans/", "/bon-plan/",
+            "/guide-achat/", "/guides-d-achat/", "/comparatif/", "/sponsored/",
+            "/partner/", "/affiliat", "/black-friday", "/cyber-monday",
+            "/prime-day", "/horoscope", "/loterie", "/euromillions", "/quinte"
+        ]
+        if blockedURLParts.contains(where: { urlLower.contains($0) }) {
+            return true
+        }
+
+        let promoPattern = #"black friday|cyber monday|prime day|french days|\bbons?\s+plans?\b|ventes?\s+flash|codes?\s+promo|gift guide|buying guide|guide d['’]achat|sélection shopping|steeply discounted|\bon sale\b|save \$\d|\d+%\s*off\b|lowest price|price drop|best .* deals|apple deals|official .* offer|à saisir|prix cassé|à petit prix|à moins de \d+\s*€|à \d+\s*€|en promotion|profite d['’]une remise|\bsoldé|\bsponsored\b|sponsorisé|partenariat|contenu partenaire|advertorial|\bhoroscope\b|euromillions|\bloto\b|\bquinté\b"#
+        let combined = "\(title) \(summary)"
+        if combined.range(of: promoPattern, options: [.regularExpression, .caseInsensitive]) != nil {
+            return true
+        }
+        return false
+    }
+}
+
+struct DirectoryOutlet: Codable {
+    let name: String
+    let domain: String
+    let bias: BiasRating
+    let factuality: FactualityRating
+}
+
+private struct RawRSSArticle {
+    let id: String
+    let title: String
+    let summary: String
+    let fullText: String
+    let url: String
+    let publishedAt: Date
+    let imageUrl: String?
+    let source: SourceSummary
+    let category: String
+    let region: String
+    var gnewsClusterID: String?
+    var gnewsIsLead: Bool
+}
+
+private final class RSSXMLParser: NSObject, XMLParserDelegate {
+    private let source: SourceSummary
+    private let category: String
+    private let region: String
+    private let fallbackDate: Date
+    private var articles: [RawRSSArticle] = []
+
+    private var insideItem = false
+    private var isAtom = false
+    private var currentElement = ""
+    private var currentTitle = ""
+    private var currentSummary = ""
+    private var currentLink = ""
+    private var currentDate = ""
+    private var imageCandidates: [(width: Int, url: String)] = []
+
+    init(source: SourceSummary, category: String, region: String, fallbackDate: Date) {
+        self.source = source
+        self.category = category
+        self.region = region
+        self.fallbackDate = fallbackDate
+    }
+
+    func parse(data: Data) -> [RawRSSArticle] {
+        let parser = XMLParser(data: data)
+        parser.delegate = self
+        parser.parse()
+        return articles
+    }
+
+    func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?, qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
+        let name = elementName.lowercased()
+        currentElement = name
+
+        if name == "item" || name == "entry" {
+            insideItem = true
+            isAtom = (name == "entry")
+            currentTitle = ""
+            currentSummary = ""
+            currentLink = ""
+            currentDate = ""
+            imageCandidates = []
+            return
+        }
+
+        guard insideItem else { return }
+
+        if isAtom && name == "link" {
+            let rel = attributeDict["rel"] ?? "alternate"
+            if rel == "alternate", let href = attributeDict["href"], currentLink.isEmpty {
+                currentLink = href
+            }
+        }
+
+        if name == "media:content" || name == "media:thumbnail" || name == "enclosure" {
+            if let rawURL = attributeDict["url"], let upgraded = ImageURLUpgrader.upgrade(rawURL) {
+                let type = (attributeDict["type"] ?? "").lowercased()
+                if type.isEmpty || type.hasPrefix("image/") || name != "enclosure" {
+                    let width = Int(attributeDict["width"] ?? "") ?? 600
+                    if width >= 360 || attributeDict["width"] == nil {
+                        imageCandidates.append((width, upgraded))
+                    }
+                }
+            }
+        }
+    }
+
+    func parser(_ parser: XMLParser, foundCharacters string: String) {
+        guard insideItem else { return }
+        switch currentElement {
+        case "title":
+            currentTitle += string
+        case "description", "summary", "content", "content:encoded":
+            currentSummary += string
+        case "link":
+            if !isAtom { currentLink += string }
+        case "pubdate", "published", "updated", "dc:date":
+            currentDate += string
+        default:
+            break
+        }
+    }
+
+    func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?, qualifiedName qName: String?) {
+        let name = elementName.lowercased()
+        guard name == "item" || name == "entry" else { return }
+        insideItem = false
+
+        let cleanTitle = stripHTML(currentTitle)
+        let cleanLink = currentLink.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleanTitle.isEmpty, cleanLink.hasPrefix("http") else { return }
+
+        let chosenImage = imageCandidates.max(by: { $0.width < $1.width })?.url
+            ?? extractHTTPSImage(from: currentSummary)
+
+        var fullText = stripHTML(currentSummary)
+        if fullText.caseInsensitiveCompare(cleanTitle) == .orderedSame {
+            fullText = ""
+        }
+        if fullText.count > 2000 {
+            fullText = String(fullText.prefix(2000))
+        }
+
+        var summaryText = fullText
+        if summaryText.count > 240 {
+            let prefix = String(summaryText.prefix(237))
+            if let space = prefix.lastIndex(of: " ") {
+                summaryText = String(prefix[..<space]) + "…"
+            } else {
+                summaryText = prefix + "…"
+            }
+        }
+
+        let published = EditorialDateParser.parse(currentDate) ?? fallbackDate
+        if OnDeviceRSSService.isPromotionalOrJunk(title: cleanTitle, summary: summaryText, url: cleanLink, outletName: source.name) {
+            return
+        }
+        let id = "\(source.id)|\(cleanLink)"
+
+        articles.append(
+            RawRSSArticle(
+                id: id,
+                title: cleanTitle,
+                summary: summaryText,
+                fullText: fullText,
+                url: cleanLink,
+                publishedAt: published,
+                imageUrl: chosenImage,
+                source: source,
+                category: category,
+                region: region,
+                gnewsClusterID: nil,
+                gnewsIsLead: false
+            )
+        )
+    }
+
+    private func stripHTML(_ raw: String) -> String {
+        var text = raw.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
+        let entities: [String: String] = [
+            "&amp;": "&", "&quot;": "\"", "&#39;": "'", "&apos;": "'",
+            "&lt;": "<", "&gt;": ">", "&nbsp;": " ", "&rsquo;": "’",
+            "&lsquo;": "‘", "&rdquo;": "”", "&ldquo;": "“", "&mdash;": "—", "&ndash;": "–"
+        ]
+        for (entity, replacement) in entities {
+            text = text.replacingOccurrences(of: entity, with: replacement)
+        }
+        text = text.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
+        text = text.replacingOccurrences(of: #"»\s*LIRE AUSSI\s*[-–—:].*"#, with: " ", options: [.regularExpression, .caseInsensitive])
+        return text.replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private func extractHTTPSImage(from html: String) -> String? {
+        let pattern = #"https://[^"'\s>]+\.(?:jpg|jpeg|png|webp)(?:\?[^"'\s>]*)?"#
+        if let range = html.range(of: pattern, options: [.regularExpression, .caseInsensitive]) {
+            return ImageURLUpgrader.upgrade(String(html[range]))
+        }
+        return nil
+    }
+}
+
+private final class GoogleNewsClusterParser: NSObject, XMLParserDelegate {
+    private let region: String
+    private let category: String
+    private let directory: [String: DirectoryOutlet]
+    private let fallbackDate: Date
+    private var articles: [RawRSSArticle] = []
+
+    private var insideItem = false
+    private var currentElement = ""
+    private var currentTitle = ""
+    private var currentDescription = ""
+    private var currentLink = ""
+    private var currentDate = ""
+
+    init(region: String, category: String, directory: [String: DirectoryOutlet], fallbackDate: Date) {
+        self.region = region
+        self.category = category
+        self.directory = directory
+        self.fallbackDate = fallbackDate
+    }
+
+    func parse(data: Data) -> [RawRSSArticle] {
+        let parser = XMLParser(data: data)
+        parser.delegate = self
+        parser.parse()
+        return articles
+    }
+
+    func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?, qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
+        let name = elementName.lowercased()
+        currentElement = name
+        if name == "item" {
+            insideItem = true
+            currentTitle = ""
+            currentDescription = ""
+            currentLink = ""
+            currentDate = ""
+        }
+    }
+
+    func parser(_ parser: XMLParser, foundCharacters string: String) {
+        guard insideItem else { return }
+        switch currentElement {
+        case "title": currentTitle += string
+        case "description": currentDescription += string
+        case "link": currentLink += string
+        case "pubdate": currentDate += string
+        default: break
+        }
+    }
+
+    func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?, qualifiedName qName: String?) {
+        guard elementName.lowercased() == "item" else { return }
+        insideItem = false
+
+        let published = EditorialDateParser.parse(currentDate) ?? fallbackDate
+        let clusterID = "gn|\(region)|\(currentLink.hashValue)|\(currentTitle.hashValue)"
+        let pattern = #"<a\s+href="([^"]+)"[^>]*>(.*?)</a>\s*(?:&nbsp;|\s)*<font[^>]*>(.*?)</font>"#
+
+        var extracted: [(title: String, link: String, outlet: String)] = []
+        if let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive, .dotMatchesLineSeparators]) {
+            let ns = currentDescription as NSString
+            let matches = regex.matches(in: currentDescription, range: NSRange(location: 0, length: ns.length))
+            for match in matches.prefix(10) {
+                let link = ns.substring(with: match.range(at: 1)).trimmingCharacters(in: .whitespacesAndNewlines)
+                let title = cleanSimple(ns.substring(with: match.range(at: 2)))
+                let outlet = cleanSimple(ns.substring(with: match.range(at: 3)))
+                if !title.isEmpty, link.hasPrefix("http"), !outlet.isEmpty {
+                    extracted.append((title, link, outlet))
+                }
+            }
+        }
+
+        if extracted.isEmpty {
+            let fullTitle = cleanSimple(currentTitle)
+            let cleanLink = currentLink.trimmingCharacters(in: .whitespacesAndNewlines)
+            if let range = fullTitle.range(of: " - ", options: .backwards), cleanLink.hasPrefix("http") {
+                let titlePart = String(fullTitle[..<range.lowerBound]).trimmingCharacters(in: .whitespaces)
+                let outletPart = String(fullTitle[range.upperBound...]).trimmingCharacters(in: .whitespaces)
+                if !titlePart.isEmpty, !outletPart.isEmpty {
+                    extracted.append((titlePart, cleanLink, outletPart))
+                }
+            }
+        }
+
+        for (idx, item) in extracted.enumerated() {
+            if OnDeviceRSSService.isPromotionalOrJunk(title: item.title, summary: "", url: item.link, outletName: item.outlet) {
+                continue
+            }
+            let source = OnDeviceRSSService.lookupOutlet(item.outlet, in: directory)
+            articles.append(
+                RawRSSArticle(
+                    id: "gn|\(source.id)|\(item.link)",
+                    title: item.title,
+                    summary: "",
+                    fullText: "",
+                    url: item.link,
+                    publishedAt: published,
+                    imageUrl: nil,
+                    source: source,
+                    category: category,
+                    region: region,
+                    gnewsClusterID: clusterID,
+                    gnewsIsLead: idx == 0
+                )
+            )
+        }
+    }
+
+    private func cleanSimple(_ raw: String) -> String {
+        raw.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
+            .replacingOccurrences(of: "&amp;", with: "&")
+            .replacingOccurrences(of: "&quot;", with: "\"")
+            .replacingOccurrences(of: "&#39;", with: "'")
+            .replacingOccurrences(of: "&nbsp;", with: " ")
+            .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+}
