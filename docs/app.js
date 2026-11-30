@@ -5,7 +5,7 @@
     feedCache: "sift.pwa.feedCache.v3",
     saved: "sift.pwa.savedStories.v1",
     liveStories: "sift.pwa.liveStories.v1",
-    researchCache: "sift.pwa.researchCache.v1",
+    researchCache: "sift.pwa.researchCache.v2",
     balance: "sift.pwa.readingBalance.v1",
     settings: "sift.pwa.settings.v1",
     installDismissed: "sift.pwa.installDismissed.v1",
@@ -683,84 +683,473 @@
     }
   }
 
-  // MARK: - On-Demand Research & Literature Confrontation
+  // MARK: - On-Demand Research & Literature Confrontation (v2)
 
   const RESEARCH_STOP_WORDS = new Set([
     "that", "this", "with", "from", "have", "will", "what", "when", "where", "which",
     "about", "after", "amid", "into", "over", "says", "said", "warn", "warns", "slams",
     "slam", "more", "than", "their", "there", "they", "were", "been", "being", "also",
     "could", "would", "should", "live", "updates", "breaking", "latest", "report", "reports",
-    "news", "today", "year", "years", "bill", "deal", "talks", "trump", "biden", "macron",
-    "starmer", "merz", "dans", "pour", "avec", "plus", "vous", "nous", "elles", "sont",
-    "cette", "apres", "avant", "contre", "fait", "face", "comme", "entre", "sous",
-    "tout", "tous", "tres", "selon", "annonce", "accuse", "crise", "etat"
+    "reportedly", "according", "news", "today", "year", "years", "month", "months", "week",
+    "weeks", "day", "days", "first", "second", "third", "losing", "faces", "face", "taking",
+    "makes", "make", "shows", "show", "leaving", "leaves", "almost", "nothing", "everything",
+    "ships", "shipped", "found", "inflict", "greatest", "century", "nearly", "across", "among",
+    "billion", "million", "percent", "back", "backed", "dans", "pour", "avec", "plus", "vous",
+    "nous", "elles", "sont", "cette", "apres", "avant", "contre", "fait", "face", "comme",
+    "entre", "sous", "tout", "tous", "tres", "selon", "annonce", "accuse", "etat", "cinq",
+    "deux", "trois", "quatre", "appel", "direct", "sait", "discrete", "etendue", "connait",
+    "decede", "proximite", "prend", "dessus", "change", "devient", "pourrait", "avait",
+    "frere", "ex", "ancien", "ancienne", "nouveau", "nouvelle", "vers", "chez", "peut", "etre"
   ]);
 
-  const RESEARCH_CONCEPT_BRIDGES = [
-    ["droits de douane", "tariffs trade consumer prices"],
-    ["tarifs douaniers", "tariffs trade consumer prices"],
-    ["tariff", "tariffs trade inflation"],
-    ["mercosur", "Mercosur EU trade agriculture"],
-    ["smic", "minimum wage employment"],
-    ["salaire minimum", "minimum wage employment"],
-    ["retraites", "pension reform labor supply"],
-    ["retraite", "pension reform retirement age"],
-    ["immigration", "immigration labor market fiscal impact"],
-    ["migrant", "migration labor market integration"],
-    ["pouvoir d'achat", "inflation household purchasing power"],
-    ["inflation", "inflation monetary policy prices"],
-    ["dette", "public debt fiscal consolidation"],
-    ["déficit", "fiscal deficit public spending"],
-    ["budget", "fiscal policy government spending"],
-    ["impôt", "taxation inequality redistribution"],
-    ["fiscalité", "tax policy inequality"],
-    ["nucléaire", "nuclear energy electricity decarbonization"],
-    ["climat", "climate policy carbon emissions"],
-    ["carbone", "carbon pricing emissions"],
-    ["logement", "housing supply rent control affordability"],
-    ["loyer", "rent affordability housing market"],
-    ["éducation", "education inequality student achievement"],
-    ["école", "schooling inequality education"],
-    ["santé", "healthcare outcomes public health"],
-    ["hôpital", "hospital funding healthcare outcomes"],
-    ["grève", "labor strikes collective bargaining"],
-    ["syndicat", "labor unions wages"],
-    ["intelligence artificielle", "artificial intelligence labor productivity"],
-    ["chômage", "unemployment labor market policy"],
-    ["criminalité", "crime deterrence policing"],
-    ["insécurité", "crime policing deterrence"],
-    ["réseaux sociaux", "social media polarization mental health"],
-    ["central bank", "monetary policy central bank interest rates"],
-    ["interest rate", "monetary policy interest rates inflation"],
-    ["bce", "European Central Bank monetary policy"],
-    ["fed", "Federal Reserve monetary policy"]
+  const BLOCKED_HARD_SCIENCE_FIELDS = new Set([
+    "Dentistry", "Veterinary", "Nursing", "Pharmacology, Toxicology and Pharmaceutics",
+    "Materials Science", "Chemical Engineering", "Chemistry", "Immunology and Microbiology",
+    "Physics and Astronomy", "Earth and Planetary Sciences", "Agricultural and Biological Sciences"
+  ]);
+
+  const RESEARCH_PHENOMENA = [
+    {
+      must: ["nvidia", "semiconductor", "semiconductors", "chip ", "chips", "gpu", "gpus", "huawei", "asml", "puces"],
+      ctx: ["export", "china", "chine", "malaysia", "singapore", "smuggl", "sanction", "ban", "server", "taiwan"],
+      subEN: "Semiconductor Export Controls & Technology Diversion",
+      subFR: "Contrôles aux exportations de puces & contournement technologique",
+      qEN: "How effective are unilateral semiconductor export controls when intermediaries can reroute hardware across third-country supply chains?",
+      qFR: "Quelle est l’efficacité réelle des contrôles d’exportation de semi-conducteurs face au réacheminement par des pays tiers ?",
+      oa1: "export controls semiconductor China",
+      oa2: "technology sanctions evasion supply chain trade",
+      bq: "semiconductor geopolitics export controls",
+      insEN: "Trade economists show that unilateral export bans frequently trigger transshipment through neutral hubs (like Malaysia or Singapore) unless enforcement tracks end-users rather than borders.",
+      insFR: "Les économistes du commerce montrent que les embargos unilatéraux génèrent souvent des contournements logistiques via des pays tiers lorsque le contrôle s’arrête aux douanes.",
+      sci: false
+    },
+    {
+      must: ["financement", "campagne", "campaign finance", "corruption", "malfaiteurs", "bribery", "embezzlement", "détournement", "libyen"],
+      ctx: ["sarkozy", "président", "president", "condamné", "procès", "appel", "cassation", "election", "prison", "judicial", "court"],
+      subEN: "Illicit Campaign Finance & Judicial Accountability of Leaders",
+      subFR: "Financement illicite des campagnes & responsabilité pénale des dirigeants",
+      qEN: "How do campaign finance enforcement and criminal trials of former heads of state affect institutional trust and political deterrence?",
+      qFR: "Comment la répression du financement occulte des campagnes et les procès d’ex-dirigeants affectent-ils la confiance démocratique et la dissuasion ?",
+      oa1: "campaign finance corruption political accountability",
+      oa2: "prosecution heads of state judicial independence democracy",
+      bq: "political corruption campaign finance democracy",
+      insEN: "Political science literature distinguishes legal deterrence (penalizing covert money) from public-opinion backlash, which often splits along partisan lines regardless of verdicts.",
+      insFR: "La science politique distingue la dissuasion juridique des financements occultes de l’effet partisan sur l’opinion, souvent polarisé autour de la légitimité des juges.",
+      sci: false
+    },
+    {
+      must: ["kim jong", "corée du nord", "north korea", "pyongyang"],
+      ctx: ["xi jinping", "chine", "china", "beijing", "pékin", "visite", "summit", "nuclear", "sanction", "russia"],
+      subEN: "China–North Korea Diplomacy & Sanctions Enforcement",
+      subFR: "Relations Chine–Corée du Nord & diplomatie sous sanctions",
+      qEN: "What strategic incentives govern Beijing’s willingness to shield or constrain Pyongyang under international sanctions?",
+      qFR: "Quels intérêts stratégiques dictent le soutien ou les limites de Pékin vis-à-vis de Pyongyang sous régime de sanctions ?",
+      oa1: "North Korea China relations sanctions diplomacy",
+      oa2: "North Korea nuclear deterrence China strategic stability",
+      bq: "China North Korea diplomacy nuclear",
+      insEN: "International relations scholars emphasize Beijing’s dual dilemma: preventing regime collapse on its border while avoiding nuclear escalation that justifies stronger US alliances in East Asia.",
+      insFR: "Les spécialistes des relations internationales soulignent le dilemme chinois : éviter un effondrement nord-coréen à sa frontière sans déclencher une escalade nucléaire régionale.",
+      sci: false
+    },
+    {
+      must: ["cyberattaque", "cyberattack", "ransomware", "rançongiciel", "pirates", "hackers", "data breach", "exfiltrées"],
+      ctx: ["chu", "hôpital", "hospital", "santé", "healthcare", "patient", "medical", "clinique"],
+      subEN: "Hospital Cyberattacks, Ransomware & Patient Safety",
+      subFR: "Cyberattaques hospitalières, rançongiciels & sécurité des soins",
+      qEN: "What are the clinical mortality, operational disruption, and privacy consequences of ransomware attacks on public hospitals?",
+      qFR: "Quels impacts concrets ont les rançongiciels hospitaliers sur la mortalité clinique, les soins et la fuite des données de santé ?",
+      oa1: "hospital cyberattack ransomware healthcare",
+      oa2: "healthcare data breach patient safety mortality",
+      bq: "healthcare cybersecurity ransomware",
+      insEN: "Medical informatics studies link hospital ransomware incidents not just to data theft, but to measurable emergency-diversion delays and elevated mortality during downtime.",
+      insFR: "Les études en santé publique montrent que les cyberattaques hospitalières entraînent des retards d’urgence et une hausse mesurable des complications cliniques au-delà du vol de données.",
+      sci: true
+    },
+    {
+      must: ["crypto", "bitcoin", "defi", "token", "stablecoin", "blockchain", "ethereum", "wlfi", "usd1"],
+      ctx: ["pool", "lenders", "withdraw", "crash", "tumbled", "liquidity", "collapse", "investor", "loss", "bailout"],
+      subEN: "DeFi Liquidity Runs, Stablecoin Fragility & Investor Risk",
+      subFR: "Crises de liquidité DeFi, fragilité des jetons crypto & pertes",
+      qEN: "Why do decentralized liquidity pools and lightly regulated crypto lending protocols suffer sudden bank-style runs?",
+      qFR: "Pourquoi les protocoles de finance décentralisée et les jetons adossés subissent-ils des retraits massifs comparables aux paniques bancaires ?",
+      oa1: "decentralized finance liquidity run risk",
+      oa2: "cryptocurrency crash stablecoin contagion retail investors",
+      bq: "cryptocurrency decentralized finance financial stability",
+      insEN: "Financial economists compare DeFi liquidity drains to classic Diamond–Dybvig bank runs without deposit insurance, where governance token volatility amplifies collateral wipeouts.",
+      insFR: "Les économistes financiers rapprochent les crises de liquidité DeFi des paniques bancaires classiques sans assurance des dépôts, aggravées par l’effet de levier des jetons.",
+      sci: false
+    },
+    {
+      must: ["wall st", "nasdaq", "s&p", "stock", "stocks", "bourse", "cac 40", "equities"],
+      ctx: ["a.i.", " ai ", "artificial intelligence", "losing", "rally", "unravel", "bubble", "valuation", "tech"],
+      subEN: "AI Equity Valuations, Tech Volatility & Market Bubbles",
+      subFR: "Valorisation boursière de l’IA, volatilité technologique & bulles",
+      qEN: "Do sharp equity pullbacks in AI stocks reflect classic technological over-investment bubbles or rational repricing of capital intensity?",
+      qFR: "Les corrections boursières sur les valeurs d’IA relèvent-elles d’une bulle d’investissement historique ou d’une réévaluation rationnelle de la rentabilité ?",
+      oa1: "artificial intelligence stock market valuation volatility",
+      oa2: "technology asset bubble equity returns capital investment",
+      bq: "financial bubbles technology stock market",
+      insEN: "Financial history (Perez, Shiller) notes that major general-purpose technologies routinely trigger front-loaded capital booms and multi-month drawdowns before productivity gains materialize.",
+      insFR: "L’histoire financière montre que les grandes vagues d’innovation entraînent presque toujours une phase d’euphorie suivie de fortes corrections avant les gains de productivité réels.",
+      sci: false
+    },
+    {
+      must: ["iran", "tehran", "téhéran", "hormuz", "ormuz"],
+      ctx: ["sanction", "strike", "economic crisis", "retaliation", "oil", "nuclear", "conflict", "family", "military"],
+      subEN: "Geopolitical Retaliation, Energy Chokepoints & Sanctions Shocks",
+      subFR: "Représailles géopolitiques, risques énergétiques & chocs de sanctions",
+      qEN: "How severely do Middle East conflict escalation and energy supply threats transmit into global inflation and household purchasing power?",
+      qFR: "Dans quelle mesure les tensions géopolitiques autour de l’Iran et de l’énergie se répercutent-elles sur l’inflation mondiale et les ménages ?",
+      oa1: "oil price shock geopolitical risk inflation",
+      oa2: "Iran economic sanctions global energy markets",
+      bq: "oil shocks geopolitics inflation economy",
+      insEN: "Macroeconomic models find that geopolitical threats cause immediate oil-price volatility spikes, though sustained household inflation requires physical supply disruption rather than rhetoric alone.",
+      insFR: "Les modèles macroéconomiques indiquent que la rhétorique militaire provoque une prime de risque immédiate sur le pétrole, mais qu’une inflation durable exige une rupture physique d’approvisionnement.",
+      sci: false
+    },
+    {
+      must: ["coalition", "gouvernement d'union", "motion de censure", "dissolution", "unity government"],
+      ctx: ["israël", "israel", "assemblée", "parliament", "knesset", "parti", "elections", "prime minister"],
+      subEN: "Coalition Bargaining, Minority Cabinets & Political Stability",
+      subFR: "Négociations de coalition, gouvernements d’union & stabilité parlementaire",
+      qEN: "Under fragmented parliamentary systems, when do broad unity coalitions stabilize governance versus paralyze policy decision-making?",
+      qFR: "Dans les systèmes parlementaires fragmentés, quand les gouvernements d’union stabilisent-ils l’exécutif et quand paralysent-ils l’action publique ?",
+      oa1: "coalition formation parliamentary democracy stability",
+      oa2: "Israel coalition politics proportional representation governance",
+      bq: "coalition government parliamentary democracy politics",
+      insEN: "Comparative politics shows oversized or crisis unity coalitions extend cabinet survival in the short run but sharpen veto-player gridlock on fiscal and security choices.",
+      insFR: "La science politique comparée montre que les coalitions d’union réduisent le risque de chute immédiate mais accroissent les blocages entre partenaires aux agendas divergents.",
+      sci: false
+    },
+    {
+      must: ["présidentielle", "sondage", "primaires", "candidature unique"],
+      ctx: ["droite", "gauche", "centre", "élysée", "second tour", "poll", "lisnard", "philippe", "attal"],
+      subEN: "Candidate Selection, Polling Dynamics & Strategic Voting",
+      subFR: "Sélection des candidats, dynamique des sondages & vote stratégique",
+      qEN: "How reliably do early primary polls and multi-candidate coordination predict general election viability in two-round systems?",
+      qFR: "Dans quelle mesure les sondages précoces et les primaires prédisent-ils la victoire dans un scrutin majoritaire à deux tours ?",
+      oa1: "two round election primary polling strategic voting",
+      oa2: "electoral coordination political parties polls voter behavior",
+      bq: "electoral systems voting behavior polling",
+      insEN: "Electoral studies demonstrate that polls taken 12–18 months out measure name recognition far more than coalition-building capacity or second-round voter transfers.",
+      insFR: "La sociologie électorale montre que les sondages à plus d’un an mesurent surtout la notoriété et prédisent mal les reports de voix d’un scrutin à deux tours.",
+      sci: false
+    },
+    {
+      must: ["tariff", "tariffs", "droits de douane", "tarifs douaniers", "trade war", "guerre commerciale"],
+      ctx: ["import", "trade", "inflation", "prices", "china", "mexico", "canada", "eu", "ue", "export", "customs"],
+      subEN: "Import Tariffs, Trade Wars & Consumer Price Pass-Through",
+      subFR: "Droits de douane, guerres commerciales & inflation des prix",
+      qEN: "Who actually bears the cost of import tariffs—foreign exporters or domestic consumers and firms?",
+      qFR: "Qui supporte réellement le coût des droits de douane : les exportateurs étrangers ou les consommateurs et entreprises domestiques ?",
+      oa1: "tariffs pass-through consumer prices welfare",
+      oa2: "trade war import tariffs employment manufacturing",
+      bq: "international trade tariffs protectionism economics",
+      insEN: "Recent empirical studies (Amiti, Redding & Weinstein; Fajgelbaum et al.) find near-complete pass-through of US tariffs onto domestic import prices, raising consumer and input costs.",
+      insFR: "Les études empiriques récentes montrent une répercussion quasi totale des hausses tarifaires sur les prix payés par les importateurs et consommateurs domestiques.",
+      sci: false
+    },
+    {
+      must: ["mercosur"],
+      ctx: ["agricult", "farmer", "éleveur", "viande", "beef", "bovine", "trade", "accord", "deal", "ue", "eu", "macron", "bresil", "brazil"],
+      subEN: "EU–Mercosur Trade Agreement & Agricultural Impacts",
+      subFR: "Accord UE–Mercosur, agriculture & normes environnementales",
+      qEN: "What do economic and environmental models estimate for EU–Mercosur trade gains, farm income, and deforestation risk?",
+      qFR: "Qu’estiment les modèles économiques et environnementaux sur l’accord UE–Mercosur pour les agriculteurs européens et la déforestation ?",
+      oa1: "Mercosur European Union trade agriculture deforestation",
+      oa2: "regional trade agreements agricultural standards environment",
+      bq: "international trade agriculture globalization environment",
+      insEN: "CGE trade models generally project modest aggregate GDP gains alongside concentrated income pressure on European beef/poultry producers and heightened Amazon deforestation risk without mirror clauses.",
+      insFR: "Les modèles d’équilibre général prévoient des gains macroéconomiques limités mais une pression ciblée sur certaines filières d’élevage et un risque accru de déforestation sans clauses miroirs.",
+      sci: false
+    },
+    {
+      must: ["smic", "salaire minimum", "minimum wage", "pouvoir d'achat", "prime de noël"],
+      ctx: ["inflation", "gaz", "prix", "emploi", "employment", "ménages", "décembre", "revalorisation"],
+      subEN: "Minimum Wage Policy, Household Purchasing Power & Employment",
+      subFR: "Salaire minimum (SMIC), pouvoir d’achat & dynamique de l’emploi",
+      qEN: "Do minimum wage adjustments and targeted household transfers protect low-income purchasing power without hurting employment?",
+      qFR: "Comment les revalorisations du salaire minimum et les aides ciblées affectent-elles le pouvoir d’achat et l’emploi ?",
+      oa1: "minimum wage employment meta-analysis",
+      oa2: "minimum wage inflation purchasing power low-wage workers France",
+      bq: "minimum wage labor economics inequality",
+      insEN: "Modern labor meta-analyses (Dube; Neumark & Shirley) debate employment elasticities around low margins, while highlighting strong wage-compression benefits for the bottom decile.",
+      insFR: "Les méta-analyses récentes en économie du travail confirment une réduction des inégalités salariales dans le bas de l’échelle, avec des effets sur l’emploi très sensibles au niveau relatif du salaire médian.",
+      sci: false
+    },
+    {
+      must: ["retraite", "retraites", "pension", "pensions", "13e mois"],
+      ctx: ["cotisation", "âge", "déficit", "réforme", "retirement", "coûterait", "financement", "senior"],
+      subEN: "Pension Reform, Retirement Spending & Fiscal Sustainability",
+      subFR: "Systèmes de retraite, soutenabilité financière & niveau de vie des seniors",
+      qEN: "How do pension benefit expansions versus retirement-age reforms alter fiscal deficits, inequality among retirees, and labor supply?",
+      qFR: "Quels effets ont les hausses de pensions ou les réformes de l’âge de départ sur le déficit public, les inégalités et l’emploi ?",
+      oa1: "pension reform fiscal sustainability labor supply",
+      oa2: "public pension inequality elderly poverty redistribution",
+      bq: "economics pensions aging population social security",
+      insEN: "Public economics research shows demographic aging creates structural pay-as-you-go pressure, where flat pension increases raise fiscal outlays unevenly depending on indexation rules.",
+      insFR: "L’économie publique souligne le dilemme entre adéquation des petites pensions et soutenabilité par répartition face au vieillissement démographique et aux taux d’emploi des seniors.",
+      sci: false
+    },
+    {
+      must: ["dette publique", "déficit public", "sovereign debt", "austérité", "budget ", "loi de finances"],
+      ctx: ["pib", "gdp", "spending", "bond", "emprunt", "tax", "impôt", "cour des comptes", "fmi", "imf"],
+      subEN: "Public Debt, Fiscal Consolidation & Economic Growth",
+      subFR: "Dette publique, consolidation budgétaire & multiplicateurs économiques",
+      qEN: "When does deficit reduction stabilize borrowing costs versus trigger recessionary fiscal multipliers?",
+      qFR: "Dans quelles conditions la réduction des déficits publics stabilise-t-elle la dette plutôt que de freiner la croissance ?",
+      oa1: "fiscal consolidation debt GDP multiplier empirical",
+      oa2: "sovereign debt interest rates austerity economic growth",
+      bq: "public debt austerity fiscal policy economics",
+      insEN: "Post-2010 empirical research (Blanchard & Leigh; Auerbach & Gorodnichenko) found fiscal multipliers exceed 1.0 during weak demand, making front-loaded cuts counterproductive.",
+      insFR: "Les travaux empiriques post-2010 montrent que les multiplicateurs budgétaires sont plus élevés en phase de ralentissement, pouvant alourdir le ratio dette/PIB à court terme.",
+      sci: false
+    },
+    {
+      must: ["impôt", "wealth tax", "isf", "ultra-riches", "billionaire", "taxe zucman", "taxation", "évasion fiscale"],
+      ctx: ["inégalités", "inequality", "redistribution", "fiscal", "fortune", "rich", "patrimoine", "budget"],
+      subEN: "Wealth Taxation, Top-Income Redistribution & Capital Mobility",
+      subFR: "Fiscalité du patrimoine, inégalités & mobilité du capital",
+      qEN: "What does empirical evidence show about revenue yield, tax avoidance, and inequality reduction from taxing top wealth?",
+      qFR: "Que mesurent les études économiques sur le rendement fiscal, l’exil fiscal et la réduction des inégalités par l’imposition des hauts patrimoines ?",
+      oa1: "wealth tax capital mobility inequality empirical",
+      oa2: "progressive taxation tax evasion top wealth inequality",
+      bq: "capital inequality wealth taxation economics Piketty",
+      insEN: "Economists (Saez & Zucman; Jakobsen et al.) find measurable behavioral asset shifting under porous wealth taxes, while highlighting sharp drops in effective tax rates at the top 0.1% without minimum wealth floors.",
+      insFR: "Les économistes (Saez, Zucman, Bach) observent un taux effectif d’imposition souvent dégressif tout en haut de l’échelle, tout en mesurant l’élasticité d’évitement fiscal.",
+      sci: false
+    },
+    {
+      must: ["bce", "ecb", "federal reserve", "fomc", "taux d'intérêt", "interest rate", "banque centrale", "central bank"],
+      ctx: ["inflation", "monetary", "rate cut", "powell", "lagarde", "credit", "growth"],
+      subEN: "Central Bank Monetary Policy, Rates & Inflation Transmission",
+      subFR: "Politique monétaire, taux directeurs & transmission à l’inflation",
+      qEN: "With what lags and distributional trade-offs do central bank rate changes curb inflation versus slow employment?",
+      qFR: "Avec quels délais et coûts sur l’activité et les ménages les variations de taux directeurs agissent-elles sur l’inflation ?",
+      oa1: "monetary policy interest rates inflation transmission mechanism",
+      oa2: "central bank rate cuts employment inequality households",
+      bq: "monetary policy central banking inflation economics",
+      insEN: "Monetary research places peak policy transmission at 12–18 months, with rate hikes curbing demand unevenly across mortgage-indebted households and interest-sensitive sectors.",
+      insFR: "La recherche monétaire situe le plein effet des taux entre 12 et 18 mois, avec des impacts asymétriques sur l’investissement et les ménages emprunteurs.",
+      sci: false
+    },
+    {
+      must: ["immigration", "migrants", "asile", "asylum", "oqtf", "expulsion", "deportation", "sans-papiers"],
+      ctx: ["frontière", "border", "emploi", "labor", "visa", "intégration", "budget", "crime", "refugees"],
+      subEN: "Immigration Policy, Labor Markets & Fiscal Impact",
+      subFR: "Politiques migratoires, marché du travail & impact budgétaire",
+      qEN: "What do meta-analyses and longitudinal datasets show regarding immigration’s net fiscal impact, wages, and native employment?",
+      qFR: "Que montrent les méta-analyses économiques sur l’effet réel de l’immigration sur les salaires, l’emploi et les finances publiques ?",
+      oa1: "immigration labor market wages native employment meta-analysis",
+      oa2: "fiscal impact immigration OECD assimilation",
+      bq: "economics of immigration migration labor markets",
+      insEN: "Empirical syntheses across OECD economies consistently find minimal average wage depression for native workers and near-zero net fiscal impacts, varying mainly with immigrant employment rates.",
+      insFR: "Les méta-analyses dans les pays de l’OCDE concluent généralement à un effet très faible sur le salaire moyen des natifs et à un impact budgétaire dépendant surtout du taux d’emploi.",
+      sci: false
+    },
+    {
+      must: ["prison", "incarcération", "récidive", "narcotrafic", "délinquance", "criminalité"],
+      ctx: ["justice", "peine", "condamné", "deterrence", "police", "sentencing", "surpopulation"],
+      subEN: "Criminal Sentencing, Deterrence & Recidivism Outcomes",
+      subFR: "Politiques pénales, détention, dissuasion & récidive",
+      qEN: "Do longer custodial sentences deter crime and reduce recidivism compared to swift certainty of punishment and rehabilitation?",
+      qFR: "L’allongement des peines de prison réduit-il la délinquance et la récidive comparé à la certitude de la sanction et aux alternatives ?",
+      oa1: "incarceration recidivism deterrence meta-analysis criminology",
+      oa2: "prison sentencing alternatives crime rates empirical",
+      bq: "criminology incarceration deterrence crime policy",
+      insEN: "Criminological meta-analyses (Nagin; Loeffler) find certainty of apprehension deters far more effectively than sentence severity, while prison crowding often increases post-release reoffending.",
+      insFR: "Les méta-analyses en criminologie montrent que la certitude d’être sanctionné dissuade davantage que la durée de peine, l’incarcération pouvant même accroître la récidive.",
+      sci: false
+    },
+    {
+      must: ["logement", "loyer", "loyers", "immobilier", "rent control", "housing crisis", "crise du logement"],
+      ctx: ["prix", "construction", "mortgage", "hlm", "affordability", "supply", "tenant", "locataire"],
+      subEN: "Housing Supply Constraints, Rent Regulation & Affordability",
+      subFR: "Crise du logement, encadrement des loyers & offre immobilière",
+      qEN: "How do rent caps and zoning restrictions compare with supply expansion in addressing urban housing affordability?",
+      qFR: "Quel est l’impact réel de l’encadrement des loyers et des règles d’urbanisme sur l’accessibilité et l’offre de logements ?",
+      oa1: "rent control housing supply affordability empirical",
+      oa2: "zoning land use regulation housing prices",
+      bq: "urban economics housing policy rent affordability",
+      insEN: "Urban economists (Diamond et al.) show strict rent controls shield incumbent tenants in the short run but reduce rental supply over time unless paired with new construction.",
+      insFR: "L’économie urbaine observe que le plafonnement protège les locataires en place à court terme mais tend à contracter l’offre locative s’il n’est pas couplé à la construction.",
+      sci: false
+    },
+    {
+      must: ["climat", "carbone", "émissions", "greenhouse", "climate change", "réchauffement", "cop30", "cop29", "cop31"],
+      ctx: ["transition", "fossil", "taxe", "emissions", "carbon pricing", "energy", "warming"],
+      subEN: "Climate Policy, Carbon Pricing & Decarbonization Economics",
+      subFR: "Politiques climatiques, tarification carbone & transition énergétique",
+      qEN: "What combination of carbon pricing, subsidies, and regulation achieves fastest emissions reductions with lowest social backlash?",
+      qFR: "Quelle combinaison entre prix du carbone, subventions et normes réduit le plus efficacement les émissions sans fracture sociale ?",
+      oa1: "carbon pricing emissions reduction empirical policy",
+      oa2: "climate policy distributional impact green transition",
+      bq: "climate economics carbon pricing transition",
+      insEN: "Climate-policy evaluations highlight that carbon pricing cuts emissions effectively but proves politically fragile unless revenues are visibly rebated to lower-income households.",
+      insFR: "Les évaluations montrent l’efficacité environnementale du prix du carbone, mais sa fragilité sociale et politique sans redistribution transparente des recettes aux ménages.",
+      sci: true
+    },
+    {
+      must: ["nucléaire", "nuclear", "epr", "reactors", "reactor"],
+      ctx: ["électricité", "edf", "energy", "cost", "grid", "decarbonization", "renewables"],
+      subEN: "Nuclear Energy Economics, Grid Reliability & Decarbonization",
+      subFR: "Économie du nucléaire, stabilité du réseau & décarbonation",
+      qEN: "How do levelized and system-integration costs of nuclear power compare against renewables plus storage for low-carbon grids?",
+      qFR: "Comment se comparent les coûts complets du nucléaire et des énergies renouvelables pilotables pour décarboner le système électrique ?",
+      oa1: "nuclear power decarbonization grid cost renewables",
+      oa2: "nuclear energy construction cost overruns electricity markets",
+      bq: "energy transition nuclear power economics",
+      insEN: "Energy-systems modeling contrasts high upfront construction-overrun risks in new reactors against lower marginal balancing and storage costs in deeply decarbonized grids.",
+      insFR: "La modélisation énergétique oppose les risques de dérive de coûts initiaux des réacteurs aux économies de système (réseau et stockage) qu’apporte une base pilotable décarbonée.",
+      sci: true
+    },
+    {
+      must: ["intelligence artificielle", "generative ai", "chatgpt", "llm", "artificial intelligence"],
+      ctx: ["emploi", "jobs", "workers", "productivity", "automation", "labor", "wages", "salaries"],
+      subEN: "AI Automation, Labor Productivity & Workforce Displacement",
+      subFR: "IA générative, productivité du travail & transformation des emplois",
+      qEN: "Does generative AI primarily augment high-skill productivity or displace routine cognitive employment across firms?",
+      qFR: "L’IA générative augmente-t-elle d’abord la productivité des salariés ou détruit-elle des emplois cognitifs ?",
+      oa1: "generative artificial intelligence labor productivity employment",
+      oa2: "automation AI inequality wages tasks economics",
+      bq: "artificial intelligence work economics automation",
+      insEN: "Early firm-level RCTs (Brynjolfsson et al.; Noy & Zhang) find 14–35% task productivity gains concentrated among less-experienced workers, whereas economy-wide GDP effects lag.",
+      insFR: "Les premières études expérimentales en entreprise montrent de forts gains de productivité sur des tâches ciblées, surtout chez les profils juniors, avant un effet macroéconomique global.",
+      sci: false
+    },
+    {
+      must: ["rumeurs", "désinformation", "cyberharcèlement", "fake news", "transphob", "complot", "conspiracy"],
+      ctx: ["réseaux sociaux", "social media", "viral", "harassment", "platform", "misinformation", "jean-michel", "brigitte"],
+      subEN: "Online Disinformation, Conspiracy Theories & Viral Harassment",
+      subFR: "Désinformation en ligne, complotisme & harcèlement viral",
+      qEN: "What psychological and algorithmic dynamics drive political conspiracy rumors to persist despite judicial and factual debunking?",
+      qFR: "Quels mécanismes psychologiques et algorithmiques permettent aux rumeurs complotistes virales de persister malgré les démentis judiciaires ?",
+      oa1: "misinformation conspiracy theories social media persistence",
+      oa2: "online harassment defamation social networks polarization",
+      bq: "misinformation social media conspiracy psychology",
+      insEN: "Communication and psychology research shows conspiracy narratives spread rapidly via identity-protective cognition and algorithmic outrage, making purely factual corrections less effective on committed believers.",
+      insFR: "La psychologie sociale montre que les récits complotistes se diffusent par biais identitaire et amplification algorithmique, limitant l’effet des seuls démentis factuels sur les convaincus.",
+      sci: false
+    },
+    {
+      must: ["grève", "syndicat", "strike", "strikes", "labor union", "trade union"],
+      ctx: ["salaires", "sncf", "fonctionnaires", "wages", "protest", "negotiation", "collective"],
+      subEN: "Labor Unions, Strike Action & Collective Bargaining",
+      subFR: "Syndicalisme, grèves & négociations salariales collectives",
+      qEN: "How do union density and industrial action shape real wage growth, inflation dynamics, and workplace inequality?",
+      qFR: "Comment le pouvoir de négociation syndical et les grèves influencent-ils les salaires réels, les inégalités et le dialogue social ?",
+      oa1: "labor unions collective bargaining wages inequality",
+      oa2: "strikes industrial relations public sector economic impact",
+      bq: "labor unions collective bargaining economics",
+      insEN: "Empirical labor research finds collective bargaining significantly compresses wage inequality across firms, though centralized versus sectoral bargaining shapes macro wage-price pass-through.",
+      insFR: "L’économie du travail montre que la négociation collective réduit fortement les écarts salariaux internes, avec des effets variables selon le degré de centralisation.",
+      sci: false
+    },
+    {
+      must: ["antitrust", "monopole", "digital markets act", "dma", "concurrence"],
+      ctx: ["google", "apple", "meta", "amazon", "microsoft", "commission", "doj", "ftc", "platform"],
+      subEN: "Big Tech Antitrust, Platform Power & Market Competition",
+      subFR: "Régulation antitrust des géants du numérique & concurrence",
+      qEN: "Does structural antitrust enforcement against digital gatekeepers foster innovation or degrade consumer platform integration?",
+      qFR: "Le démantèlement ou l’encadrement antitrust des plateformes numériques stimule-t-il l’innovation et la concurrence réelle ?",
+      oa1: "antitrust digital platforms competition innovation",
+      oa2: "big tech regulation Digital Markets Act consumer welfare",
+      bq: "antitrust digital platforms monopoly economics",
+      insEN: "Competition economists note that zero-price platform markets break traditional price-based antitrust tests, shifting scrutiny toward killer acquisitions, self-preferencing, and data lock-in.",
+      insFR: "Les économistes de la concurrence soulignent que la gratuité apparente des services impose d’évaluer la captation des données, l’auto-préférence et le rachat de concurrents.",
+      sci: false
+    },
+    {
+      must: ["ukraine", "russie", "russia", "otan", "nato", "poutine", "putin", "zelensky"],
+      ctx: ["front", "armes", "weapons", "aid", "sanctions", "ceasefire", "cease-fire", "war", "guerre", "trêve"],
+      subEN: "War Attrition, Western Sanctions & Defense Industrial Capacity",
+      subFR: "Guerre d’attrition, sanctions économiques & économie de défense",
+      qEN: "How do economic sanctions and military-industrial bottlenecks alter conflict duration and bargaining leverage in interstate wars?",
+      qFR: "Comment les sanctions économiques et la capacité industrielle de défense influencent-elles la durée et l’issue des conflits interétatiques ?",
+      oa1: "economic sanctions interstate war effectiveness",
+      oa2: "Russia Ukraine war sanctions energy trade defense",
+      bq: "economic sanctions warfare geopolitics",
+      insEN: "Security studies emphasize that financial and export sanctions rarely compel rapid battlefield capitulation alone, instead eroding long-run fiscal and high-tech industrial capacity.",
+      insFR: "La recherche en stratégie montre que les sanctions économiques imposent rarement une capitulation rapide, mais dégradent dans la durée la base industrielle et technologique.",
+      sci: false
+    },
+    {
+      must: ["accident", "crash", "écrasé", "ecrase"],
+      ctx: ["ulm", "avion", "aircraft", "pilote", "aviation", "vol", "hélicoptère", "train", "railway"],
+      subEN: "General & Light Aviation Safety Factors & Accident Risk",
+      subFR: "Sécurité aérienne, aviation légère (ULM) & facteurs d’accidents",
+      qEN: "What primary human, mechanical, and weather risk factors drive fatal accidents in ultralight and general aviation?",
+      qFR: "Quels facteurs humains, météorologiques et techniques expliquent la majorité des accidents mortels en aviation légère et ULM ?",
+      oa1: "general aviation ultralight aircraft accident risk factors",
+      oa2: "aviation safety human factors weather fatal crash",
+      bq: "aviation safety human factors",
+      insEN: "Aviation safety studies consistently attribute over 70% of general and ultralight fatalities to loss of control, spatial disorientation, or adverse weather decisions rather than airframe failure.",
+      insFR: "Les études de sécurité aérienne attribuent plus de 70 % des accidents mortels en aviation légère au facteur humain, à la perte de contrôle ou aux conditions météorologiques.",
+      sci: true
+    }
   ];
 
-  function buildAcademicQuery(story) {
-    const combined = `${story.title || ""} ${story.summary || ""} ${(story.resume || [])[0] || ""}`.toLowerCase();
-    const tokens = [];
-    for (const [trigger, enTerms] of RESEARCH_CONCEPT_BRIDGES) {
-      if (combined.includes(trigger)) {
-        for (const t of enTerms.split(" ")) {
-          if (t && !tokens.some((x) => x.toLowerCase() === t.toLowerCase())) {
-            tokens.push(t);
-          }
-        }
-        if (tokens.length >= 5) break;
+  function matchPhenomenonJS(story) {
+    const artTitles = (story.articles || []).slice(0, 6).map((a) => a.title || "").join(" ");
+    const hay = ` ${story.title || ""} ${story.summary || ""} ${(story.resume || []).join(" ")} ${artTitles} `.toLowerCase();
+    for (const p of RESEARCH_PHENOMENA) {
+      if (p.must.some((m) => hay.includes(m)) && p.ctx.some((c) => hay.includes(c))) {
+        return p;
       }
     }
-    const cleanTitleWords = String(story.title || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .split(/[^a-z0-9]+/)
-      .filter((w) => w.length >= 4 && !RESEARCH_STOP_WORDS.has(w) && !/^\d+$/.test(w));
+    return null;
+  }
 
-    for (const w of cleanTitleWords) {
-      if (tokens.length >= 5) break;
-      if (!tokens.some((x) => x.toLowerCase() === w)) tokens.push(w);
-    }
-    return (tokens.length ? tokens : cleanTitleWords).slice(0, 5).join(" ");
+  function extractFallbackKeywordsJS(story) {
+    let text = `${story.title || ""} ${story.summary || ""} ${(story.resume || [])[0] || ""}`;
+    text = text.replace(/\bA\.I\.?/gi, "artificial intelligence").replace(/\bU\.S\.?/gi, "united states").replace(/\bE\.U\.?/gi, "european union");
+    const ascii = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const rawTokens = ascii.split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !RESEARCH_STOP_WORDS.has(w) && !/^\d+$/.test(w));
+
+    const counts = new Map();
+    rawTokens.forEach((tok, idx) => {
+      const cur = counts.get(tok);
+      if (cur) cur.count += 1;
+      else counts.set(tok, { tok, idx, count: 1 });
+    });
+    return [...counts.values()]
+      .sort((a, b) => (b.count - a.count) || (a.idx - b.idx))
+      .map((x) => x.tok)
+      .slice(0, 5);
+  }
+
+  function buildAcademicQuery(story) {
+    const matched = matchPhenomenonJS(story);
+    if (matched) return matched.oa1;
+    return extractFallbackKeywordsJS(story).slice(0, 4).join(" ");
+  }
+
+  function cleanSearchTermsJS(raw) {
+    return String(raw || "").replace(/,/g, " ").replace(/["']/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  async function bridgeFrenchToEnglishWikiJS(query) {
+    try {
+      const sUrl = `https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=2&format=json&origin=*`;
+      const sRes = await fetch(sUrl);
+      if (!sRes.ok) return null;
+      const sData = await sRes.json();
+      const hits = sData?.query?.search || [];
+      if (!hits.length) return null;
+      const titles = hits.map((h) => h.title).join("|");
+      const lUrl = `https://fr.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles)}&prop=langlinks&lllang=en&format=json&origin=*`;
+      const lRes = await fetch(lUrl);
+      if (!lRes.ok) return null;
+      const lData = await lRes.json();
+      const pages = Object.values(lData?.query?.pages || {});
+      for (const p of pages) {
+        const ll = (p.langlinks || [])[0];
+        if (ll && ll["*"]) {
+          return cleanSearchTermsJS(ll["*"]).split(" ").slice(0, 4).join(" ");
+        }
+      }
+    } catch {}
+    return null;
   }
 
   function reconstructOpenAlexAbstract(inv) {
@@ -778,45 +1167,54 @@
   function mapAcademicDiscipline(field, title, abstract) {
     const hay = `${field || ""} ${title || ""} ${abstract || ""}`.toLowerCase();
     if (/econom|financ|tariff|inflation|wage|fiscal|trade/.test(hay)) return "Economics";
-    if (/sociolog|inequalit|demograph|housing|migration/.test(hay)) return "Sociology";
-    if (/medicin|health|epidemiolog|clinical|vaccine/.test(hay)) return "Public Health";
-    if (/climate|environment|carbon|energy|ecolog/.test(hay)) return "Climate & Energy";
-    if (/politic|elect|parliam|treaty|diplom/.test(hay)) return "Political Science";
-    if (/psycholog|mental|cognit/.test(hay)) return "Psychology";
-    if (/computer|artificial intelligence|machine learning/.test(hay)) return "AI & Computing";
-    if (/law|legal|constitut|court/.test(hay)) return "Law & Policy";
-    return field || "Empirical Science";
+    if (/sociolog|inequalit|demograph|housing|migration|misinformation/.test(hay)) return "Sociology";
+    if (/medicin|health|epidemiolog|clinical|hospital|ransomware/.test(hay)) return "Public Health";
+    if (/climate|environment|carbon|energy|nuclear/.test(hay)) return "Climate & Energy";
+    if (/politic|elect|parliam|treaty|diplom|coalition|sanction/.test(hay)) return "Political Science";
+    if (/psycholog|mental|cognit|conspirac/.test(hay)) return "Psychology";
+    if (/computer|artificial intelligence|machine learning|cyber/.test(hay)) return "AI & Computing";
+    if (/law|legal|constitut|court|campaign finance|corruption/.test(hay)) return "Law & Policy";
+    return field || "Social Science";
   }
 
   function extractResearchFinding(abstract, fallbackTitle) {
     const clean = String(abstract || "").replace(/\s+/g, " ").trim();
     if (!clean) return fallbackTitle;
-    const sentences = clean.split(". ").map((s) => s.trim()).filter((s) => s.length >= 30);
+    const sentences = clean.split(". ").map((s) => s.trim()).filter((s) => s.length >= 35);
     if (!sentences.length) return clean.slice(0, 260);
-    const cues = ["find", "show", "evidence", "effect", "impact", "suggest", "associate", "increase", "reduce", "however", "conclude", "meta-analysis", "estimate", "result"];
+    const skipPrefixes = ["this paper examines", "in this paper we", "in this article", "this study explores", "this chapter discusses", "the purpose of this", "little is known"];
+    const cues = ["we find", "results show", "results indicate", "evidence shows", "findings suggest", "meta-analysis", "leads to", "reduces", "increases", "significantly", "however", "in contrast", "fail to", "estimate", "conclude", "suggests that"];
     const scored = sentences.map((s, idx) => {
       const low = s.toLowerCase();
+      const skipPen = skipPrefixes.some((p) => low.includes(p)) ? -4 : 0;
       const hits = cues.filter((c) => low.includes(c)).length;
-      return { idx, score: hits * 3 + (idx > 0 ? 1 : 0) };
+      const hasNum = /\d/.test(low) ? 2 : 0;
+      return { idx, score: hits * 3 + hasNum + (idx > 0 ? 1 : 0) + skipPen };
     });
     const bestIdxs = new Set(scored.sort((a, b) => b.score - a.score).slice(0, 2).map((x) => x.idx));
     let out = sentences
       .filter((_, idx) => bestIdxs.has(idx))
       .map((s) => (/[.?]$/.test(s) ? s : `${s}.`))
       .join(" ");
-    if (out.length > 280) {
-      const cut = out.slice(0, 276);
+    if (out.length > 290) {
+      const cut = out.slice(0, 286);
       const sp = cut.lastIndexOf(" ");
       out = `${sp > 100 ? cut.slice(0, sp) : cut}…`;
     }
     return out;
   }
 
-  async function fetchOpenAlexWorksJS(query, filter, perPage, forceMeta) {
+  async function fetchOpenAlexWorksJS(query, minCitations, perPage, forceMeta) {
     try {
+      const sanitized = cleanSearchTermsJS(query);
+      if (sanitized.length < 3) return [];
+      const filters = ["has_abstract:true", "type:article|review|book|report"];
+      if (minCitations > 0) filters.push(`cited_by_count:>${minCitations}`);
+      filters.push(`title_and_abstract.search:${sanitized}`);
+
       const params = new URLSearchParams({
-        search: query,
-        filter,
+        filter: filters.join(","),
+        sort: "cited_by_count:desc",
         "per-page": String(perPage),
         mailto: "sift@example.org"
       });
@@ -835,7 +1233,7 @@
         const authors = names.length ? (auths.length > names.length ? `${names[0]} et al.` : names.join(", ")) : "Scholarly Author";
         const institution = auths[0]?.institutions?.[0]?.display_name || w.primary_location?.source?.display_name || null;
         const fieldRaw = w.primary_topic?.field?.display_name || "";
-        const discipline = mapAcademicDiscipline(fieldRaw, title, abstract);
+        const discipline = BLOCKED_HARD_SCIENCE_FIELDS.has(fieldRaw) ? fieldRaw : mapAcademicDiscipline(fieldRaw, title, abstract);
         const lowCombined = `${title} ${abstract}`.toLowerCase();
         const instLow = String(institution || "").toLowerCase();
 
@@ -875,7 +1273,7 @@
   async function fetchCrossRefWorksJS(query, rows) {
     try {
       const params = new URLSearchParams({
-        query,
+        "query.title": cleanSearchTermsJS(query),
         rows: String(rows),
         filter: "type:report,type:monograph,type:book,type:journal-article"
       });
@@ -918,7 +1316,7 @@
   async function fetchOpenLibraryBooksJS(query, limit) {
     try {
       const params = new URLSearchParams({
-        q: query,
+        q: cleanSearchTermsJS(query),
         limit: String(limit),
         fields: "key,title,author_name,first_publish_year,edition_count,subject,publisher"
       });
@@ -929,7 +1327,10 @@
         if (!doc.key || !doc.title || !(doc.author_name || []).length) return null;
         const title = String(doc.title).replace(/\s+/g, " ").trim();
         const editionCount = Number(doc.edition_count || 1);
-        const subjects = (doc.subject || []).slice(0, 3).join(", ");
+        const subjArr = doc.subject || [];
+        const subjLow = subjArr.join(" ").toLowerCase();
+        if (/juvenile fiction|poetry|romance/.test(subjLow)) return null;
+        const subjects = subjArr.slice(0, 4).join(", ");
         const authors = doc.author_name.length > 2 ? `${doc.author_name[0]} et al.` : doc.author_name.join(", ");
         return {
           id: `ol|${doc.key}`,
@@ -941,8 +1342,8 @@
           discipline: mapAcademicDiscipline(subjects, title, subjects),
           citationCount: editionCount * 12,
           keyFinding: subjects
-            ? `Published work (${editionCount} edition${editionCount === 1 ? "" : "s"}) covering ${subjects}.`
-            : `Monograph (${editionCount} edition${editionCount === 1 ? "" : "s"}) examining structural drivers behind ${title}.`,
+            ? `Scholarly book (${editionCount} edition${editionCount === 1 ? "" : "s"}) examining ${subjects}.`
+            : `Published monograph (${editionCount} edition${editionCount === 1 ? "" : "s"}) analyzing ${title}.`,
           url: `https://openlibrary.org${doc.key}`,
           pdfURL: null
         };
@@ -952,24 +1353,35 @@
     }
   }
 
-  function rankAndSelectResearchWorks(works, query, limit = 8) {
-    const qTokens = new Set(query.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3));
+  function rankAndSelectResearchWorks(works, query, allowHardScience, limit = 8) {
+    const ignore = new Set(["meta", "analysis", "systematic", "review", "empirical", "evidence", "impact", "effects"]);
+    const qTokens = [...new Set(query.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !ignore.has(w)))];
+    const stems = qTokens.map((t) => t.slice(0, Math.min(t.length, 5)));
     const seen = new Set();
-    const tierWeight = { meta_analysis: 2.6, empirical_study: 1.9, policy_report: 1.8, scholarly_book: 1.2 };
+    const tierWeight = { meta_analysis: 2.4, empirical_study: 1.9, policy_report: 1.8, scholarly_book: 1.1 };
     const scored = [];
 
     for (const w of works) {
+      if (!allowHardScience && BLOCKED_HARD_SCIENCE_FIELDS.has(w.discipline)) continue;
       const norm = w.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       if (!norm || seen.has(norm)) continue;
       seen.add(norm);
 
-      const hay = `${w.title} ${w.keyFinding}`.toLowerCase();
-      let hits = 0;
-      for (const tok of qTokens) if (hay.includes(tok)) hits += 1;
-      if (qTokens.size > 0 && hits === 0) continue;
+      const titleLow = w.title.toLowerCase();
+      const hay = `${titleLow} ${w.keyFinding.toLowerCase()}`;
+      const titleHits = new Set(stems.filter((s) => titleLow.includes(s))).size;
+      const totalHits = new Set(stems.filter((s) => hay.includes(s))).size;
+      const reqHits = stems.length >= 2 ? 2 : 1;
 
-      const overlap = qTokens.size ? hits / qTokens.size : 0.5;
-      const score = overlap * 3.2 + (tierWeight[w.tier] || 1.5) + Math.log10(Math.max(1, w.citationCount + 1)) * 0.7 + ((w.year || 2000) >= 2020 ? 0.6 : 0);
+      if (w.tier === "scholarly_book") {
+        if (titleHits < 1 || totalHits < reqHits) continue;
+      } else {
+        if (totalHits < reqHits && titleHits < 2) continue;
+      }
+
+      const tRatio = stems.length ? titleHits / stems.length : 0.5;
+      const bRatio = stems.length ? totalHits / stems.length : 0.5;
+      const score = tRatio * 4.5 + bRatio * 2.5 + (tierWeight[w.tier] || 1.5) + Math.log10(Math.max(1, w.citationCount + 1)) * 0.75 + ((w.year || 2000) >= 2018 ? 0.7 : 0);
       scored.push({ score, w });
     }
 
@@ -987,57 +1399,73 @@
     return out;
   }
 
-  function buildResearchConfrontationReport(story, query, works) {
+  function buildResearchConfrontationReport(story, plan, works) {
     const isFr = story.region === "fr";
-    const leadSummary = story.summary || story.title;
-    const vc = story.visionComparison;
+    const leftArt = (story.articles || []).find((a) => biasBucket(a.source?.bias) === "left");
+    const rightArt = (story.articles || []).find((a) => biasBucket(a.source?.bias) === "right");
+    const loadedWords = (story.framingComparison?.items || []).flatMap((it) => it.highlightedTerms || []);
+
     let mediaStanceSummary;
-    if (isFr) {
-      mediaStanceSummary = (vc && vc.keyDifference)
-        ? `${story.leadSource?.name || "La presse"} met en avant : « ${story.title} ». ${vc.keyDifference}`
-        : `La couverture menée par ${story.leadSource?.name || "la presse"} (« ${story.title} ») se concentre sur : ${leadSummary}`;
+    if (leftArt && rightArt) {
+      mediaStanceSummary = isFr
+        ? `Les médias traitent ce fait à travers des angles contrastés — de ${leftArt.source.name} (« ${leftArt.title} ») à ${rightArt.source.name} (« ${rightArt.title} ») — autour d’un événement immédiat plus que de ses mécanismes structurels.`
+        : `Media coverage frames the event through competing lenses—from ${leftArt.source.name} (“${leftArt.title}”) to ${rightArt.source.name} (“${rightArt.title}”)—focusing on immediate developments rather than structural evidence.`;
+    } else if (loadedWords.length) {
+      const vocab = [...new Set(loadedWords)].slice(0, 3).join(", ");
+      mediaStanceSummary = isFr
+        ? `${story.leadSource?.name || "La presse"} adopte un cadrage événementiel appuyé par des termes saillants (${vocab}), en posant implicitement la question : ${plan.coreQuestion}`
+        : `${story.leadSource?.name || "Press"} frames this development with charged emphasis (${vocab}), implicitly raising the empirical test: ${plan.coreQuestion}`;
     } else {
-      mediaStanceSummary = (vc && vc.keyDifference)
-        ? `${story.leadSource?.name || "Media"} frames this story around “${story.title}”. ${vc.keyDifference}`
-        : `Media coverage led by ${story.leadSource?.name || "press"} focuses on immediate developments: ${leadSummary}`;
+      mediaStanceSummary = isFr
+        ? `Le traitement mené par ${story.leadSource?.name || "la presse"} (« ${story.title} ») reste factuel sur l’événement immédiat, sans trancher la question de fond : ${plan.coreQuestion}`
+        : `Coverage led by ${story.leadSource?.name || "press"} reports the immediate facts (“${story.title}”) without testing the underlying mechanism: ${plan.coreQuestion}`;
     }
 
     const cited = works.slice(0, 3).map((w) => {
       const firstAuth = w.authors.split(",")[0];
-      return `(${firstAuth}, ${w.year || "n.d."}) ${w.keyFinding}`;
+      return `(${firstAuth}, ${w.year || "n.d."}): ${w.keyFinding}`;
     }).join(" ");
 
-    const researchConsensusSummary = isFr
-      ? `Sur « ${query} », ${works.length} travaux académiques et ouvrages identifiés soulignent que : ${cited}`
-      : `Across ${works.length} retrieved scholarly works on “${query}”, empirical literature highlights: ${cited}`;
+    const researchConsensusSummary = (isFr
+      ? `Face à l’angle médiatique sur « ${plan.subjectLabel} », les ${works.length} travaux retenus indiquent — `
+      : `Testing this coverage against ${works.length} studies and books on ${plan.subjectLabel} — `) + cited;
 
-    const hasAlarmistTerms = (story.framingComparison?.items || []).some((it) => (it.highlightedTerms || []).length > 0);
     const litHay = works.map((w) => `${w.title} ${w.keyFinding}`).join(" ").toLowerCase();
-    const hasCaveats = /mixed|modest|little evidence|no significant|depends|heterogeneous|however|trade-off|ambiguous/.test(litHay);
+    const hasCaveats = /mixed|modest|little evidence|no significant|depends|heterogeneous|however|trade-off|ambiguous|fail to|limited/.test(litHay);
     const hasMeta = works.some((w) => w.tier === "meta_analysis");
-    const verdict = (hasAlarmistTerms && hasCaveats) ? "overstated" : (hasCaveats ? "nuanced" : (hasMeta ? "supported" : "nuanced"));
+    const verdict = (loadedWords.length && hasCaveats) ? "overstated" : (hasCaveats ? "nuanced" : (hasMeta ? "supported" : "nuanced"));
 
-    const metaCount = works.filter((w) => w.tier === "meta_analysis").length;
-    const bookCount = works.filter((w) => w.tier === "scholarly_book").length;
-    const disciplines = [...new Set(works.map((w) => w.discipline))].slice(0, 3).join(", ");
-
-    const nuancesAndOmissions = isFr ? [
-      `Horizon temporel : la presse privilégie les déclarations immédiates, alors que la littérature (${disciplines}) mesure des effets différés sur plusieurs années.`,
-      metaCount > 0 ? `${metaCount} méta-analyse(s) / revue(s) systématique(s) montrent souvent des effets conditionnels au contexte institutionnel plutôt que des résultats binaires.` : "Les études empiriques distinguent les effets moyens des impacts hétérogènes selon les ménages ou secteurs.",
-      bookCount > 0 ? `${bookCount} ouvrage(s) de référence replacent l’événement dans des transformations économiques ou sociales de long terme.` : "Consultez directement les DOI et PDF en libre accès ci-dessous pour vérifier les échantillons et méthodologies."
-    ] : [
-      `Time horizon: headlines emphasize immediate political clashes, whereas ${disciplines} studies isolate multi-year causal effects.`,
-      metaCount > 0 ? `${metaCount} meta-analysis / systematic review(s) indicate outcomes depend heavily on institutional design rather than binary headlines.` : "Empirical models separate short-run shocks from long-run distributional trade-offs often omitted in daily reporting.",
-      bookCount > 0 ? `${bookCount} scholarly book(s) situate today’s debate inside deeper structural economic and social shifts.` : "Open the original DOIs and open-access PDFs below to inspect sample sizes and identification strategies."
-    ];
+    const nuancesAndOmissions = [];
+    if (plan.domainInsight) nuancesAndOmissions.push(plan.domainInsight);
+    const condStudy = works.find((w) => /however|depend|not |limit|risk/.test(w.keyFinding.toLowerCase())) || works[0];
+    if (condStudy) {
+      const auth = condStudy.authors.split(",")[0];
+      nuancesAndOmissions.push(isFr
+        ? `Point d’appui empirique (${auth}, ${condStudy.year || "n.d."}) : ${condStudy.keyFinding}`
+        : `Key empirical benchmark (${auth}, ${condStudy.year || "n.d."}): ${condStudy.keyFinding}`);
+    }
+    const bookWork = works.find((w) => w.tier === "scholarly_book");
+    const maxCited = [...works].sort((a, b) => b.citationCount - a.citationCount)[0];
+    if (bookWork) {
+      nuancesAndOmissions.push(isFr
+        ? `Mise en perspective d’ouvrage : « ${bookWork.title} » (${bookWork.authors}${bookWork.year ? `, ${bookWork.year}` : ""}) replace cet événement dans ses dynamiques de long terme.`
+        : `Longer-horizon perspective: “${bookWork.title}” (${bookWork.authors}${bookWork.year ? `, ${bookWork.year}` : ""}) situates this headline within structural institutional forces.`);
+    } else if (maxCited && maxCited.citationCount > 0) {
+      const auth = maxCited.authors.split(",")[0];
+      nuancesAndOmissions.push(isFr
+        ? `Référence la plus citée : ${auth} (${maxCited.year || "n.d."}, ${maxCited.citationCount} citations) dans « ${maxCited.title} ».`
+        : `Highest-impact benchmark in this set: ${auth} (${maxCited.year || "n.d."}, cited ${maxCited.citationCount} times) — “${maxCited.title}”.`);
+    }
 
     return {
       storyId: story.id,
-      researchQuery: query,
+      subjectLabel: plan.subjectLabel,
+      coreQuestion: plan.coreQuestion,
+      researchQuery: plan.primaryQuery,
       verdict,
       mediaStanceSummary,
       researchConsensusSummary,
-      nuancesAndOmissions,
+      nuancesAndOmissions: nuancesAndOmissions.slice(0, 3),
       works,
       generatedAt: new Date().toISOString()
     };
@@ -1046,33 +1474,80 @@
   async function runResearchConfrontation(storyId, overrideQuery = "") {
     const story = findStory(storyId);
     if (!story || state.researchLoadingId) return;
-    const q = String(overrideQuery || state.customResearchQuery || buildAcademicQuery(story)).trim();
-    if (q.length < 2) {
-      state.researchError = "Enter a topic or policy concept to query academic literature.";
-      renderResearchSectionOnly(story);
-      return;
+    const isFr = story.region === "fr";
+    const matched = matchPhenomenonJS(story);
+    const autoDefault = buildAcademicQuery(story);
+    const rawCustom = String(overrideQuery || state.customResearchQuery || "").trim();
+    const isCustomOverride = Boolean(rawCustom) && rawCustom.toLowerCase() !== autoDefault.toLowerCase();
+
+    let plan;
+    if (isCustomOverride) {
+      if (rawCustom.length < 2) {
+        state.researchError = "Enter a topic or policy concept to query academic literature.";
+        renderResearchSectionOnly(story);
+        return;
+      }
+      const bridged = isFr ? ((await bridgeFrenchToEnglishWikiJS(rawCustom)) || rawCustom) : rawCustom;
+      plan = {
+        subjectLabel: matched ? (isFr ? matched.subFR : matched.subEN) : rawCustom,
+        coreQuestion: matched ? (isFr ? matched.qFR : matched.qEN) : (isFr ? `Que montrent les travaux académiques empiriques sur « ${rawCustom} » face au traitement médiatique ?` : `What does empirical scholarship show regarding “${rawCustom}” compared to news framing?`),
+        primaryQuery: bridged,
+        secondaryQuery: rawCustom,
+        bookQuery: bridged,
+        domainInsight: matched ? (isFr ? matched.insFR : matched.insEN) : null,
+        allowHardScience: true
+      };
+    } else if (matched) {
+      plan = {
+        subjectLabel: isFr ? matched.subFR : matched.subEN,
+        coreQuestion: isFr ? matched.qFR : matched.qEN,
+        primaryQuery: matched.oa1,
+        secondaryQuery: matched.oa2,
+        bookQuery: matched.bq,
+        domainInsight: isFr ? matched.insFR : matched.insEN,
+        allowHardScience: matched.sci
+      };
+    } else {
+      const fallbackWords = extractFallbackKeywordsJS(story);
+      const baseQ = fallbackWords.slice(0, 4).join(" ");
+      let bridgedQ = baseQ;
+      if (isFr && fallbackWords.length) {
+        bridgedQ = (await bridgeFrenchToEnglishWikiJS(baseQ)) || baseQ;
+      }
+      plan = {
+        subjectLabel: story.title,
+        coreQuestion: isFr
+          ? "Quels mécanismes économiques, politiques ou scientifiques identifient les chercheurs derrière ce sujet d’actualité ?"
+          : "What underlying economic, political, or scientific findings emerge in scholarly research on this topic?",
+        primaryQuery: bridgedQ,
+        secondaryQuery: fallbackWords.slice(0, 3).join(" "),
+        bookQuery: bridgedQ,
+        domainInsight: null,
+        allowHardScience: (story.category || "").toLowerCase() === "tech"
+      };
     }
 
     state.researchLoadingId = storyId;
     state.researchError = "";
     state.researchFilter = "All";
-    state.customResearchQuery = q;
+    state.customResearchQuery = plan.primaryQuery;
     renderResearchSectionOnly(story);
 
     try {
       let candidates = (await Promise.all([
-        fetchOpenAlexWorksJS(`${q} meta-analysis systematic review`, "has_abstract:true,type:article|review", 6, true),
-        fetchOpenAlexWorksJS(q, "has_abstract:true,type:article|review|book|report,cited_by_count:>3", 12, false),
-        fetchCrossRefWorksJS(q, 5),
-        fetchOpenLibraryBooksJS(q, 5)
+        fetchOpenAlexWorksJS(plan.primaryQuery, 3, 10, false),
+        fetchOpenAlexWorksJS(plan.secondaryQuery, 2, 8, false),
+        fetchOpenAlexWorksJS(`${plan.primaryQuery} meta-analysis systematic review`, 2, 5, true),
+        fetchCrossRefWorksJS(plan.primaryQuery, 5),
+        fetchOpenLibraryBooksJS(plan.bookQuery, 6)
       ])).flat();
 
       if (candidates.length < 4) {
-        const extra = await fetchOpenAlexWorksJS(q, "has_abstract:true,type:article|review|book|report|preprint", 8, false);
+        const extra = await fetchOpenAlexWorksJS(plan.primaryQuery, 0, 8, false);
         candidates = candidates.concat(extra);
       }
 
-      const ranked = rankAndSelectResearchWorks(candidates, q, 8);
+      const ranked = rankAndSelectResearchWorks(candidates, `${plan.primaryQuery} ${plan.secondaryQuery}`, plan.allowHardScience, 8);
       if (!ranked.length) {
         state.researchError = "No matching studies or books found. Try refining the query into broader economic, social, or scientific terms.";
         state.researchLoadingId = null;
@@ -1080,7 +1555,7 @@
         return;
       }
 
-      const report = buildResearchConfrontationReport(story, q, ranked);
+      const report = buildResearchConfrontationReport(story, plan, ranked);
       state.researchCache[storyId] = report;
       const keys = Object.keys(state.researchCache);
       if (keys.length > 40) delete state.researchCache[keys[0]];
@@ -1615,6 +2090,12 @@
           </span>
           <span style="font-size:11.5px;color:var(--tertiary);">${report.works.length} works</span>
         </div>
+        ${report.subjectLabel || report.coreQuestion ? `
+          <div class="research-subject-block">
+            ${report.subjectLabel ? `<div class="research-subject-kicker">SUBJECT ANALYZED · ${escapeHTML(report.subjectLabel)}</div>` : ""}
+            ${report.coreQuestion ? `<p class="research-core-question">${escapeHTML(report.coreQuestion)}</p>` : ""}
+          </div>
+        ` : ""}
         ${queryBarHTML}
         ${state.researchError ? `<p class="live-dossier-err" style="margin-bottom:8px;">${escapeHTML(state.researchError)}</p>` : ""}
 

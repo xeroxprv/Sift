@@ -1040,6 +1040,21 @@ struct StoryDetailView: View {
                         .foregroundStyle(EditorialTheme.tertiaryInk)
                 }
 
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("SUBJECT ANALYZED · \(report.subjectLabel.uppercased())")
+                        .font(.system(size: 10, weight: .semibold))
+                        .tracking(0.8)
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Text(report.coreQuestion)
+                        .font(.system(size: 15, weight: .medium, design: .serif))
+                        .foregroundStyle(EditorialTheme.ink)
+                        .lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.top, 2)
+
                 queryEditorBar
 
                 Divider().overlay(EditorialTheme.hairline)

@@ -1616,3 +1616,27 @@ html, body {
   background: color-mix(in srgb, var(--bias-left) 10%, transparent);
   border-color: transparent;
 }
+
+.research-subject-block {
+  margin-bottom: 10px;
+}
+
+.research-subject-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 4px;
+  overflow-wrap: break-word;
+}
+
+.research-core-question {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}

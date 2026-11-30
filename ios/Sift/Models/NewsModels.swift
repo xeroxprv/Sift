@@ -563,6 +563,8 @@ struct AcademicWorkItem: Codable, Hashable, Identifiable {
 
 struct ResearchConfrontationReport: Codable, Hashable {
     let storyId: String
+    let subjectLabel: String
+    let coreQuestion: String
     let researchQuery: String
     let verdict: ResearchAlignmentVerdict
     let mediaStanceSummary: String
