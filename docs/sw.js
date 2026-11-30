@@ -1,9 +1,10 @@
-const CACHE_NAME = "sift-shell-v3";
+const CACHE_NAME = "sift-shell-v4";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./outlet_directory.json",
   "./manifest.webmanifest",
   "./apple-touch-icon.png",
   "./icon-192.png",

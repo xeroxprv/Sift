@@ -3,6 +3,7 @@ import Foundation
 struct StoryBriefResult {
     let paragraphs: [String]
     let hdImageURL: String?
+    let primarySources: [PrimarySourceItem]
 }
 
 actor StoryBriefService {
@@ -38,13 +39,14 @@ actor StoryBriefService {
         let totalExistingChars = existingResume.reduce(0) { $0 + $1.count }
         let needsBrief = existingResume.count < 2 && totalExistingChars < 380
         let needsHDImage = Self.looksLowRes(story.imageUrl)
+        let needsPrimary = story.primarySources == nil
 
-        if !needsBrief && !needsHDImage {
-            return StoryBriefResult(paragraphs: existingResume, hdImageURL: nil)
+        if !needsBrief && !needsHDImage && !needsPrimary {
+            return StoryBriefResult(paragraphs: existingResume, hdImageURL: nil, primarySources: story.primarySources ?? [])
         }
 
-        if let cachedParas = memoryCache[story.id], !cachedParas.isEmpty, !needsHDImage {
-            return StoryBriefResult(paragraphs: cachedParas, hdImageURL: imageCache[story.id])
+        if let cachedParas = memoryCache[story.id], !cachedParas.isEmpty, !needsHDImage, !needsPrimary {
+            return StoryBriefResult(paragraphs: cachedParas, hdImageURL: imageCache[story.id], primarySources: story.primarySources ?? [])
         }
 
         let directURLs = Array(
@@ -56,8 +58,10 @@ actor StoryBriefService {
 
         var extractedParagraphs: [String] = []
         var discoveredHDImage: String? = imageCache[story.id]
+        var extractedPrimary: [PrimarySourceItem] = story.primarySources ?? []
+        var seenPrimaryURLs = Set(extractedPrimary.map(\.url))
 
-        await withTaskGroup(of: (paragraphs: [String], ogImage: String?).self) { group in
+        await withTaskGroup(of: (paragraphs: [String], ogImage: String?, primarySources: [PrimarySourceItem]).self) { group in
             for url in directURLs {
                 group.addTask {
                     await Self.fetchAndExtract(from: url)
@@ -68,6 +72,10 @@ actor StoryBriefService {
                 if discoveredHDImage == nil, let og = batch.ogImage {
                     discoveredHDImage = og
                 }
+                for item in batch.primarySources where !seenPrimaryURLs.contains(item.url) && extractedPrimary.count < 4 {
+                    seenPrimaryURLs.insert(item.url)
+                    extractedPrimary.append(item)
+                }
             }
         }
 
@@ -75,12 +83,19 @@ actor StoryBriefService {
             imageCache[story.id] = hd
         }
 
+        let finalPrimary = StoryEnrichmentAnalyzer.detectReferencedPrimarySources(
+            title: story.title,
+            summary: story.summary,
+            paragraphs: existingResume + extractedParagraphs,
+            existing: extractedPrimary
+        )
+
         if !needsBrief {
-            return StoryBriefResult(paragraphs: existingResume, hdImageURL: discoveredHDImage)
+            return StoryBriefResult(paragraphs: existingResume, hdImageURL: discoveredHDImage, primarySources: finalPrimary)
         }
 
         if let cachedParas = memoryCache[story.id], !cachedParas.isEmpty {
-            return StoryBriefResult(paragraphs: cachedParas, hdImageURL: discoveredHDImage)
+            return StoryBriefResult(paragraphs: cachedParas, hdImageURL: discoveredHDImage, primarySources: finalPrimary)
         }
 
         var combined = extractedParagraphs
@@ -109,7 +124,13 @@ actor StoryBriefService {
         }
 
         let finalParas = selected.isEmpty ? (story.summary.isEmpty ? [] : [story.summary]) : selected
-        return StoryBriefResult(paragraphs: finalParas, hdImageURL: discoveredHDImage)
+        let updatedPrimary = StoryEnrichmentAnalyzer.detectReferencedPrimarySources(
+            title: story.title,
+            summary: story.summary,
+            paragraphs: finalParas,
+            existing: finalPrimary
+        )
+        return StoryBriefResult(paragraphs: finalParas, hdImageURL: discoveredHDImage, primarySources: updatedPrimary)
     }
 
     private static func looksLowRes(_ url: String?) -> Bool {
@@ -118,7 +139,7 @@ actor StoryBriefService {
         return lower.contains("432x243") || lower.contains("/240/") || lower.contains("/320/") || lower.contains("w=300")
     }
 
-    private static func fetchAndExtract(from url: URL) async -> (paragraphs: [String], ogImage: String?) {
+    static func fetchAndExtract(from url: URL) async -> (paragraphs: [String], ogImage: String?, primarySources: [PrimarySourceItem]) {
         var request = URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad, timeoutInterval: 6.0)
         request.setValue(
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -129,20 +150,21 @@ actor StoryBriefService {
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
-                return ([], nil)
+                return ([], nil, [])
             }
             guard let html = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) else {
-                return ([], nil)
+                return ([], nil, [])
             }
 
             let ogImage = extractOGImage(from: html)
+            let primarySources = StoryEnrichmentAnalyzer.extractPrimarySourcesFromHTML(html, baseURL: url)
             var paragraphs = extractJSONLDArticleBody(from: html)
             if paragraphs.count < 3 {
                 paragraphs.append(contentsOf: extractHTMLParagraphs(from: html))
             }
-            return (paragraphs, ogImage)
+            return (paragraphs, ogImage, primarySources)
         } catch {
-            return ([], nil)
+            return ([], nil, [])
         }
     }
 

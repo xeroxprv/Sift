@@ -8,7 +8,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Public broadcaster (UK Charter)"
+    "ownership": "Public broadcaster (UK Charter)",
+    "country": "UK"
   },
   {
     "id": "npr-news",
@@ -19,7 +20,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Non-profit public media"
+    "ownership": "Non-profit public media",
+    "country": "US"
   },
   {
     "id": "pbs-world",
@@ -30,7 +32,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Non-profit public media"
+    "ownership": "Non-profit public media",
+    "country": "US"
   },
   {
     "id": "aljazeera",
@@ -41,7 +44,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "mostly_factual",
-    "ownership": "Qatar Media Corp."
+    "ownership": "Qatar Media Corp.",
+    "country": "Qatar"
   },
   {
     "id": "dw-world",
@@ -52,7 +56,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Public broadcaster (Germany)"
+    "ownership": "Public broadcaster (Germany)",
+    "country": "Germany"
   },
   {
     "id": "france24-en",
@@ -63,7 +68,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Service public (France Médias Monde)"
+    "ownership": "Service public (France Médias Monde)",
+    "country": "France"
   },
   {
     "id": "guardian-world",
@@ -74,7 +80,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Scott Trust (Non-profit)"
+    "ownership": "Scott Trust (Non-profit)",
+    "country": "UK"
   },
   {
     "id": "guardian-us",
@@ -85,7 +92,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Scott Trust (Non-profit)"
+    "ownership": "Scott Trust (Non-profit)",
+    "country": "UK"
   },
   {
     "id": "nyt-world",
@@ -96,7 +104,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "New York Times Co."
+    "ownership": "New York Times Co.",
+    "country": "US"
   },
   {
     "id": "nyt-home",
@@ -107,7 +116,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "New York Times Co."
+    "ownership": "New York Times Co.",
+    "country": "US"
   },
   {
     "id": "propublica",
@@ -118,7 +128,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Independent non-profit"
+    "ownership": "Independent non-profit",
+    "country": "US"
   },
   {
     "id": "wsj-world",
@@ -129,7 +140,8 @@
     "region": "global",
     "bias": "lean_right",
     "factuality": "high",
-    "ownership": "Murdoch family (News Corp)"
+    "ownership": "Murdoch family (News Corp)",
+    "country": "US"
   },
   {
     "id": "cbs-world",
@@ -140,7 +152,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Paramount Global"
+    "ownership": "Paramount Global",
+    "country": "US"
   },
   {
     "id": "nbc-news",
@@ -151,7 +164,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Comcast (NBCUniversal)"
+    "ownership": "Comcast (NBCUniversal)",
+    "country": "US"
   },
   {
     "id": "abc-intl",
@@ -162,7 +176,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Walt Disney Co."
+    "ownership": "Walt Disney Co.",
+    "country": "US"
   },
   {
     "id": "sky-world",
@@ -173,7 +188,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Comcast (Sky Group)"
+    "ownership": "Comcast (Sky Group)",
+    "country": "UK"
   },
   {
     "id": "independent-world",
@@ -184,7 +200,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "mostly_factual",
-    "ownership": "Evgeny Lebedev / Sultan Abuljadayel"
+    "ownership": "Evgeny Lebedev / Sultan Abuljadayel",
+    "country": "UK"
   },
   {
     "id": "euronews",
@@ -195,7 +212,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Alpac Capital"
+    "ownership": "Alpac Capital",
+    "country": "EU"
   },
   {
     "id": "axios",
@@ -206,7 +224,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Cox Enterprises"
+    "ownership": "Cox Enterprises",
+    "country": "US"
   },
   {
     "id": "time-mag",
@@ -217,7 +236,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Marc Benioff"
+    "ownership": "Marc Benioff",
+    "country": "US"
   },
   {
     "id": "the-hill",
@@ -228,7 +248,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "mostly_factual",
-    "ownership": "Nexstar Media Group"
+    "ownership": "Nexstar Media Group",
+    "country": "US"
   },
   {
     "id": "politico",
@@ -239,7 +260,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Axel Springer"
+    "ownership": "Axel Springer",
+    "country": "US"
   },
   {
     "id": "vox",
@@ -250,7 +272,8 @@
     "region": "global",
     "bias": "left",
     "factuality": "mostly_factual",
-    "ownership": "Vox Media"
+    "ownership": "Vox Media",
+    "country": "US"
   },
   {
     "id": "huffpost-world",
@@ -261,7 +284,8 @@
     "region": "global",
     "bias": "left",
     "factuality": "mostly_factual",
-    "ownership": "BuzzFeed Inc."
+    "ownership": "BuzzFeed Inc.",
+    "country": "US"
   },
   {
     "id": "mother-jones",
@@ -272,7 +296,8 @@
     "region": "global",
     "bias": "left",
     "factuality": "mostly_factual",
-    "ownership": "Foundation for National Progress"
+    "ownership": "Foundation for National Progress",
+    "country": "US"
   },
   {
     "id": "jacobin",
@@ -283,7 +308,8 @@
     "region": "global",
     "bias": "left",
     "factuality": "mostly_factual",
-    "ownership": "Independent socialist quarterly"
+    "ownership": "Independent socialist quarterly",
+    "country": "US"
   },
   {
     "id": "reason",
@@ -294,7 +320,8 @@
     "region": "global",
     "bias": "lean_right",
     "factuality": "high",
-    "ownership": "Reason Foundation (Non-profit)"
+    "ownership": "Reason Foundation (Non-profit)",
+    "country": "US"
   },
   {
     "id": "national-review",
@@ -305,7 +332,8 @@
     "region": "global",
     "bias": "right",
     "factuality": "mostly_factual",
-    "ownership": "National Review Institute"
+    "ownership": "National Review Institute",
+    "country": "US"
   },
   {
     "id": "american-conservative",
@@ -316,7 +344,8 @@
     "region": "global",
     "bias": "right",
     "factuality": "mostly_factual",
-    "ownership": "American Ideas Institute"
+    "ownership": "American Ideas Institute",
+    "country": "US"
   },
   {
     "id": "fox-world",
@@ -327,7 +356,8 @@
     "region": "global",
     "bias": "right",
     "factuality": "mixed",
-    "ownership": "Murdoch family (Fox Corp.)"
+    "ownership": "Murdoch family (Fox Corp.)",
+    "country": "US"
   },
   {
     "id": "fox-politics",
@@ -338,7 +368,8 @@
     "region": "global",
     "bias": "right",
     "factuality": "mixed",
-    "ownership": "Murdoch family (Fox Corp.)"
+    "ownership": "Murdoch family (Fox Corp.)",
+    "country": "US"
   },
   {
     "id": "fox-latest",
@@ -349,7 +380,8 @@
     "region": "global",
     "bias": "right",
     "factuality": "mixed",
-    "ownership": "Murdoch family (Fox Corp.)"
+    "ownership": "Murdoch family (Fox Corp.)",
+    "country": "US"
   },
   {
     "id": "nypost",
@@ -360,7 +392,8 @@
     "region": "global",
     "bias": "right",
     "factuality": "mixed",
-    "ownership": "Murdoch family (News Corp)"
+    "ownership": "Murdoch family (News Corp)",
+    "country": "US"
   },
   {
     "id": "washington-examiner",
@@ -371,7 +404,8 @@
     "region": "global",
     "bias": "right",
     "factuality": "mixed",
-    "ownership": "Clarity Media (Philip Anschutz)"
+    "ownership": "Clarity Media (Philip Anschutz)",
+    "country": "US"
   },
   {
     "id": "cnbc-top",
@@ -382,7 +416,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Comcast (NBCUniversal)"
+    "ownership": "Comcast (NBCUniversal)",
+    "country": "US"
   },
   {
     "id": "ft-world",
@@ -393,7 +428,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Nikkei Inc."
+    "ownership": "Nikkei Inc.",
+    "country": "UK"
   },
   {
     "id": "wsj-business",
@@ -404,7 +440,8 @@
     "region": "global",
     "bias": "lean_right",
     "factuality": "high",
-    "ownership": "Murdoch family (News Corp)"
+    "ownership": "Murdoch family (News Corp)",
+    "country": "US"
   },
   {
     "id": "economist-intl",
@@ -415,7 +452,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Economist Group (Exor / Rothschild)"
+    "ownership": "Economist Group (Exor / Rothschild)",
+    "country": "UK"
   },
   {
     "id": "marketwatch",
@@ -426,7 +464,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Murdoch family (News Corp)"
+    "ownership": "Murdoch family (News Corp)",
+    "country": "US"
   },
   {
     "id": "business-insider",
@@ -437,7 +476,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "mostly_factual",
-    "ownership": "Axel Springer"
+    "ownership": "Axel Springer",
+    "country": "US"
   },
   {
     "id": "fox-business",
@@ -448,7 +488,8 @@
     "region": "global",
     "bias": "right",
     "factuality": "mostly_factual",
-    "ownership": "Murdoch family (Fox Corp.)"
+    "ownership": "Murdoch family (Fox Corp.)",
+    "country": "US"
   },
   {
     "id": "ars-technica",
@@ -459,7 +500,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Advance Publications (Condé Nast)"
+    "ownership": "Advance Publications (Condé Nast)",
+    "country": "US"
   },
   {
     "id": "the-verge",
@@ -470,7 +512,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Vox Media"
+    "ownership": "Vox Media",
+    "country": "US"
   },
   {
     "id": "techcrunch",
@@ -481,7 +524,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Yahoo (Apollo Global)"
+    "ownership": "Yahoo (Apollo Global)",
+    "country": "US"
   },
   {
     "id": "wired",
@@ -492,7 +536,8 @@
     "region": "global",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Advance Publications (Condé Nast)"
+    "ownership": "Advance Publications (Condé Nast)",
+    "country": "US"
   },
   {
     "id": "theregister",
@@ -503,7 +548,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Situation Publishing (Independent)"
+    "ownership": "Situation Publishing (Independent)",
+    "country": "US"
   },
   {
     "id": "venturebeat",
@@ -514,7 +560,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Independent tech media"
+    "ownership": "Independent tech media",
+    "country": "US"
   },
   {
     "id": "hacker-news",
@@ -525,7 +572,8 @@
     "region": "global",
     "bias": "center",
     "factuality": "mostly_factual",
-    "ownership": "Y Combinator (Community)"
+    "ownership": "Y Combinator (Community)",
+    "country": "US"
   },
   {
     "id": "le-monde",
@@ -536,7 +584,8 @@
     "region": "fr",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Groupe Le Monde (Niel, Křetínský)"
+    "ownership": "Groupe Le Monde (Niel, Křetínský)",
+    "country": "France"
   },
   {
     "id": "le-monde-intl",
@@ -547,7 +596,8 @@
     "region": "fr",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Groupe Le Monde (Niel, Křetínský)"
+    "ownership": "Groupe Le Monde (Niel, Křetínský)",
+    "country": "France"
   },
   {
     "id": "le-monde-pol",
@@ -558,7 +608,8 @@
     "region": "fr",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Groupe Le Monde (Niel, Křetínský)"
+    "ownership": "Groupe Le Monde (Niel, Křetínský)",
+    "country": "France"
   },
   {
     "id": "franceinfo",
@@ -569,7 +620,8 @@
     "region": "fr",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Service public (France Télévisions)"
+    "ownership": "Service public (France Télévisions)",
+    "country": "France"
   },
   {
     "id": "franceinfo-monde",
@@ -580,7 +632,8 @@
     "region": "fr",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Service public (France Télévisions)"
+    "ownership": "Service public (France Télévisions)",
+    "country": "France"
   },
   {
     "id": "le-figaro",
@@ -591,7 +644,8 @@
     "region": "fr",
     "bias": "lean_right",
     "factuality": "high",
-    "ownership": "Groupe Dassault"
+    "ownership": "Groupe Dassault",
+    "country": "France"
   },
   {
     "id": "le-figaro-intl",
@@ -602,7 +656,8 @@
     "region": "fr",
     "bias": "lean_right",
     "factuality": "high",
-    "ownership": "Groupe Dassault"
+    "ownership": "Groupe Dassault",
+    "country": "France"
   },
   {
     "id": "le-figaro-pol",
@@ -613,7 +668,8 @@
     "region": "fr",
     "bias": "lean_right",
     "factuality": "high",
-    "ownership": "Groupe Dassault"
+    "ownership": "Groupe Dassault",
+    "country": "France"
   },
   {
     "id": "liberation",
@@ -624,7 +680,8 @@
     "region": "fr",
     "bias": "left",
     "factuality": "mostly_factual",
-    "ownership": "Fonds de dotation (Altice / Saadé)"
+    "ownership": "Fonds de dotation (Altice / Saadé)",
+    "country": "France"
   },
   {
     "id": "la-croix",
@@ -635,7 +692,8 @@
     "region": "fr",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Groupe Bayard"
+    "ownership": "Groupe Bayard",
+    "country": "France"
   },
   {
     "id": "rfi-fr",
@@ -646,7 +704,8 @@
     "region": "fr",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Service public (France Médias Monde)"
+    "ownership": "Service public (France Médias Monde)",
+    "country": "France"
   },
   {
     "id": "france24-fr",
@@ -657,7 +716,8 @@
     "region": "fr",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Service public (France Médias Monde)"
+    "ownership": "Service public (France Médias Monde)",
+    "country": "France"
   },
   {
     "id": "bfmtv",
@@ -668,7 +728,8 @@
     "region": "fr",
     "bias": "lean_right",
     "factuality": "mostly_factual",
-    "ownership": "CMA CGM (Rodolphe Saadé)"
+    "ownership": "CMA CGM (Rodolphe Saadé)",
+    "country": "France"
   },
   {
     "id": "20minutes",
@@ -679,7 +740,8 @@
     "region": "fr",
     "bias": "center",
     "factuality": "mostly_factual",
-    "ownership": "Groupe Rossel · SIPA"
+    "ownership": "Groupe Rossel · SIPA",
+    "country": "France"
   },
   {
     "id": "ouest-france",
@@ -690,7 +752,8 @@
     "region": "fr",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Association SIPA (Indépendant)"
+    "ownership": "Association SIPA (Indépendant)",
+    "country": "France"
   },
   {
     "id": "marianne",
@@ -701,7 +764,8 @@
     "region": "fr",
     "bias": "lean_left",
     "factuality": "mostly_factual",
-    "ownership": "CMI France (Daniel Křetínský)"
+    "ownership": "CMI France (Daniel Křetínský)",
+    "country": "France"
   },
   {
     "id": "humanite",
@@ -712,7 +776,8 @@
     "region": "fr",
     "bias": "left",
     "factuality": "mostly_factual",
-    "ownership": "Société des lecteurs de l’Humanité"
+    "ownership": "Société des lecteurs de l’Humanité",
+    "country": "France"
   },
   {
     "id": "numerama",
@@ -723,6 +788,7 @@
     "region": "fr",
     "bias": "lean_left",
     "factuality": "high",
-    "ownership": "Humanoid (Groupe Ebra)"
+    "ownership": "Humanoid (Groupe Ebra)",
+    "country": "France"
   }
 ]

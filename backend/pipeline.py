@@ -303,6 +303,7 @@ def fetch_single_feed(source: dict[str, Any], now: datetime) -> tuple[str, list[
         "bias": source["bias"],
         "factuality": source["factuality"],
         "ownership": source.get("ownership") or "Independent media",
+        "country": source.get("country") or infer_country(source.get("domain", ""), source.get("name", "")),
     }
 
     for entry in parsed.entries[:30]:
@@ -357,41 +358,131 @@ def fetch_single_feed(source: dict[str, Any], now: datetime) -> tuple[str, list[
     return source["id"], articles, None
 
 
-def lookup_outlet_metadata(outlet_name: str, directory: dict[str, dict[str, str]]) -> dict[str, str]:
+COUNTRY_FLAGS: dict[str, str] = {
+    "US": "🇺🇸",
+    "UK": "🇬🇧",
+    "France": "🇫🇷",
+    "Germany": "🇩🇪",
+    "Qatar": "🇶🇦",
+    "EU": "🇪🇺",
+    "Canada": "🇨🇦",
+    "Japan": "🇯🇵",
+    "Israel": "🇮🇱",
+    "Australia": "🇦🇺",
+    "India": "🇮🇳",
+    "Hong Kong": "🇭🇰",
+    "Ireland": "🇮🇪",
+    "Spain": "🇪🇸",
+    "Italy": "🇮🇹",
+    "Switzerland": "🇨🇭",
+    "Belgium": "🇧🇪",
+    "Brazil": "🇧🇷",
+    "Argentina": "🇦🇷",
+    "Portugal": "🇵🇹",
+    "International": "🌐",
+}
+
+
+def infer_country(domain: str, name: str = "", region: str = "") -> str:
+    d = domain.lower().strip()
+    n = name.lower().strip()
+    if region == "fr" or d.endswith(".fr") or d.endswith(".gouv.fr") or "france" in n or "afp" == n or "bfm" in n:
+        return "France"
+    if d.endswith(".co.uk") or d.endswith(".gov.uk") or d.endswith(".uk") or any(k in d for k in ("bbc.", "theguardian.", "ft.com", "economist.", "telegraph.", "independent.", "sky.com")):
+        return "UK"
+    if d.endswith(".de") or "dw.com" in d or "spiegel" in d:
+        return "Germany"
+    if "aljazeera" in d:
+        return "Qatar"
+    if d.endswith(".europa.eu") or d.endswith(".eu") or "euronews" in d or "politico.eu" in d:
+        return "EU"
+    if d.endswith(".ca") or any(k in d for k in ("cbc.ca", "theglobeandmail", "nationalpost")):
+        return "Canada"
+    if d.endswith(".au") or "abc.net.au" in d:
+        return "Australia"
+    if d.endswith(".jp") or "nhk.or.jp" in d or "japantimes" in d or "nikkei" in d:
+        return "Japan"
+    if d.endswith(".il") or "haaretz" in d or "timesofisrael" in d or "jpost" in d:
+        return "Israel"
+    if d.endswith(".in") or "thehindu" in d or "ndtv" in d or "indiatimes" in d:
+        return "India"
+    if "scmp.com" in d:
+        return "Hong Kong"
+    if d.endswith(".ie") or "irishtimes" in d or "rte.ie" in d:
+        return "Ireland"
+    if d.endswith(".es"):
+        return "Spain"
+    if d.endswith(".it"):
+        return "Italy"
+    if d.endswith(".ch"):
+        return "Switzerland"
+    if d.endswith(".be"):
+        return "Belgium"
+    if d.endswith(".br"):
+        return "Brazil"
+    if d.endswith(".ar"):
+        return "Argentina"
+    if d.endswith(".pt"):
+        return "Portugal"
+    if d.endswith(".int") or "reuters.com" in d:
+        return "International"
+    return "US"
+
+
+def _extract_host(url: str) -> str:
+    try:
+        host = urllib.parse.urlsplit(url.strip()).netloc.lower()
+        return host[4:] if host.startswith("www.") else host
+    except Exception:
+        return ""
+
+
+def lookup_outlet_metadata(
+    outlet_name: str,
+    directory: dict[str, dict[str, str]],
+    source_url: str = "",
+) -> dict[str, str]:
     clean = re.sub(r"\s+", " ", outlet_name).strip()
     key = clean.lower()
+    url_host = _extract_host(source_url)
     if key in directory:
         entry = directory[key]
+        dom = entry["domain"]
         return {
-            "id": stable_hash(entry["domain"], 10),
+            "id": stable_hash(dom, 10),
             "name": entry["name"],
-            "domain": entry["domain"],
+            "domain": dom,
             "bias": entry["bias"],
             "factuality": entry["factuality"],
             "ownership": entry.get("ownership") or "Independent media",
+            "country": entry.get("country") or infer_country(dom, entry["name"]),
         }
 
     stripped = re.sub(r"\.(com|fr|co\.uk|org|net)$", "", key).strip()
     if stripped in directory:
         entry = directory[stripped]
+        dom = entry["domain"]
         return {
-            "id": stable_hash(entry["domain"], 10),
+            "id": stable_hash(dom, 10),
             "name": entry["name"],
-            "domain": entry["domain"],
+            "domain": dom,
             "bias": entry["bias"],
             "factuality": entry["factuality"],
             "ownership": entry.get("ownership") or "Independent media",
+            "country": entry.get("country") or infer_country(dom, entry["name"]),
         }
 
     for dir_key, entry in directory.items():
         if len(dir_key) >= 5 and (dir_key in key or key in dir_key):
+            dom = entry["domain"]
             return {
-                "id": stable_hash(entry["domain"], 10),
+                "id": stable_hash(dom, 10),
                 "name": entry["name"],
-                "domain": entry["domain"],
+                "domain": dom,
                 "bias": entry["bias"],
                 "factuality": entry["factuality"],
                 "ownership": entry.get("ownership") or "Independent media",
+                "country": entry.get("country") or infer_country(dom, entry["name"]),
             }
 
     inferred_bias = "center"
@@ -405,13 +496,15 @@ def lookup_outlet_metadata(outlet_name: str, directory: dict[str, dict[str, str]
         inferred_bias = "lean_left"
 
     slug = re.sub(r"[^a-z0-9]+", "", key) or "outlet"
+    dom = url_host or f"{slug}.news"
     return {
         "id": stable_hash(key, 10),
         "name": clean,
-        "domain": f"{slug}.news",
+        "domain": dom,
         "bias": inferred_bias,
         "factuality": "mostly_factual",
         "ownership": "Independent media",
+        "country": infer_country(dom, clean),
     }
 
 
@@ -444,7 +537,7 @@ def fetch_google_news_cluster_feed(
         lis = soup.find_all("li")
         cluster_id = stable_hash(f"gnews|{region}|{entry.get('id') or entry.get('link') or entry.get('title')}")
 
-        parsed_items: list[tuple[str, str, str]] = []
+        parsed_items: list[tuple[str, str, str, str]] = []
         for li in lis:
             a_tag = li.find("a")
             font_tag = li.find("font")
@@ -454,20 +547,23 @@ def fetch_google_news_cluster_feed(
             item_link = (a_tag.get("href") or "").strip()
             outlet_name = clean_html(font_tag.get_text(" ", strip=True))
             if item_title and item_link.startswith("http") and outlet_name:
-                parsed_items.append((item_title, item_link, outlet_name))
+                parsed_items.append((item_title, item_link, outlet_name, ""))
 
         if not parsed_items:
             raw_title = clean_html(entry.get("title"))
             link = (entry.get("link") or "").strip()
+            src_href = ""
+            if isinstance(entry.get("source"), dict):
+                src_href = str(entry["source"].get("href") or "")
             if " - " in raw_title and link.startswith("http"):
                 t_part, o_part = raw_title.rsplit(" - ", 1)
-                parsed_items.append((t_part.strip(), link, o_part.strip()))
+                parsed_items.append((t_part.strip(), link, o_part.strip(), src_href))
 
-        for idx, (item_title, item_link, outlet_name) in enumerate(parsed_items[:10]):
+        for idx, (item_title, item_link, outlet_name, src_href) in enumerate(parsed_items[:10]):
             norm_link = normalize_url(item_link)
             if is_promotional_or_junk(item_title, "", norm_link, outlet_name):
                 continue
-            src_summary = lookup_outlet_metadata(outlet_name, directory)
+            src_summary = lookup_outlet_metadata(outlet_name, directory, source_url=src_href or norm_link)
             results.append(
                 RawArticle(
                     id=stable_hash(f"gnews|{src_summary['id']}|{norm_link}"),
@@ -914,9 +1010,82 @@ def _split_into_paragraphs(text: str) -> list[str]:
     return chunks
 
 
-def _extract_article_data(url: str) -> tuple[list[str], str | None]:
+PRIMARY_GOV_DOMAINS = (
+    ".gov", ".gouv.fr", ".gov.uk", "whitehouse.gov", "elysee.fr", "state.gov",
+    "diplomatie.gouv.fr", "defense.gov", "treasury.gov", "economie.gouv.fr", "bundesregierung.de",
+)
+PRIMARY_COURT_DOMAINS = (
+    "supremecourt.gov", "uscourts.gov", "congress.gov", "parliament.uk", "legislation.gov.uk",
+    "assemblee-nationale.fr", "senat.fr", "legifrance.gouv.fr", "conseil-constitutionnel.fr",
+    "conseil-etat.fr", "curia.europa.eu", "eur-lex.europa.eu", "icj-cij.org", "icc-cpi.int",
+)
+PRIMARY_INTL_DOMAINS = (
+    ".europa.eu", ".int", "un.org", "who.int", "wto.org", "imf.org",
+    "worldbank.org", "oecd.org", "nato.int", "iaea.org", "mercosur.int",
+)
+PRIMARY_REG_DOMAINS = (
+    "sec.gov", "federalreserve.gov", "ecb.europa.eu", "banque-france.fr",
+    "bankofengland.co.uk", "fda.gov", "ftc.gov", "fcc.gov", "cnil.fr",
+)
+PRIMARY_RESEARCH_DOMAINS = (
+    "arxiv.org", "biorxiv.org", "medrxiv.org", "doi.org", "nature.com/articles",
+    "science.org/doi", "thelancet.com", "nejm.org", "jamanetwork.com",
+    "bmj.com", "pnas.org", "cell.com", "pubmed.ncbi.nlm.nih.gov", "hal.science",
+)
+PRIMARY_BAD_WORDS = ("privacy", "cookie", "terms", "mediakit", "rate-card", "abonnement", "cgv", "cgu", "login", "subscribe")
+
+
+def _classify_primary_link(href: str, anchor_text: str) -> dict[str, Any] | None:
+    if not href.startswith("https://"):
+        return None
+    lower_url = href.lower()
+    lower_text = anchor_text.lower()
+    if any(b in lower_url or b in lower_text for b in PRIMARY_BAD_WORDS):
+        return None
+
+    parsed = urllib.parse.urlsplit(href)
+    host = parsed.netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    if not host:
+        return None
+
+    path_lower = parsed.path.lower()
+    kind: str | None = None
+    if any(d in lower_url for d in PRIMARY_RESEARCH_DOMAINS):
+        kind = "Research / Study"
+    elif any(host == d or host.endswith(d) for d in PRIMARY_COURT_DOMAINS):
+        kind = "Court / Legislation"
+    elif any(host == d or host.endswith(d) for d in PRIMARY_REG_DOMAINS):
+        kind = "Central Bank / Regulator"
+    elif any(host == d or host.endswith(d) for d in PRIMARY_INTL_DOMAINS):
+        kind = "International Body"
+    elif any(host == d or host.endswith(d) for d in PRIMARY_GOV_DOMAINS):
+        kind = "Official Government"
+    elif path_lower.endswith(".pdf"):
+        kind = "PDF Document"
+
+    if not kind:
+        return None
+
+    clean_label = re.sub(r"\s+", " ", anchor_text).strip(" .,:;-—")
+    if len(clean_label) < 4 or clean_label.lower() in {"here", "link", "source", "pdf", "click here", "read more", "ici", "voir"}:
+        clean_label = f"{kind} ({host})"
+    elif len(clean_label) > 78:
+        clean_label = clean_label[:75].rsplit(" ", 1)[0] + "…"
+
+    return {
+        "title": clean_label,
+        "kind": kind,
+        "domain": host,
+        "url": href,
+        "isDirectLink": True,
+    }
+
+
+def _extract_article_data(url: str) -> tuple[list[str], str | None, list[dict[str, Any]]]:
     if "news.google.com" in url:
-        return [], None
+        return [], None, []
 
     req = urllib.request.Request(
         url,
@@ -930,13 +1099,27 @@ def _extract_article_data(url: str) -> tuple[list[str], str | None]:
         with urllib.request.urlopen(req, timeout=4.5) as resp:
             raw = resp.read()
     except Exception:
-        return [], None
+        return [], None, []
 
     html = raw.decode("utf-8", errors="ignore")
     soup = BeautifulSoup(html, "html.parser")
 
     og_meta = soup.find("meta", attrs={"property": "og:image"}) or soup.find("meta", attrs={"name": "twitter:image"})
     hd_image = upgrade_image_url(og_meta.get("content") if og_meta else None)
+
+    primary_links: list[dict[str, Any]] = []
+    seen_primary_urls: set[str] = set()
+    link_root = soup.find("article") or soup.find("main") or soup
+    for a_tag in link_root.find_all("a", href=True):
+        href = urllib.parse.urljoin(url, str(a_tag.get("href") or "").strip())
+        if href in seen_primary_urls:
+            continue
+        item = _classify_primary_link(href, a_tag.get_text(" ", strip=True))
+        if item:
+            seen_primary_urls.add(href)
+            primary_links.append(item)
+            if len(primary_links) >= 4:
+                break
 
     paragraphs: list[str] = []
     for script in soup.find_all("script", type="application/ld+json"):
@@ -971,7 +1154,7 @@ def _extract_article_data(url: str) -> tuple[list[str], str | None]:
                 if len(paragraphs) >= 18:
                     break
 
-    return paragraphs, hd_image
+    return paragraphs, hd_image, primary_links
 
 
 def _tokens_for_resume(text: str) -> set[str]:
@@ -1028,7 +1211,7 @@ def _select_resume_paragraphs(candidates: list[str], title: str, lead_summary: s
 def populate_story_resumes(
     stories: list[dict[str, Any]],
     full_texts_by_story: dict[str, list[str]],
-) -> dict[str, list[str]]:
+) -> tuple[dict[str, list[str]], dict[str, list[dict[str, Any]]]]:
     urls_to_fetch: dict[str, list[str]] = {}
     for story in stories:
         rss_paras: list[str] = []
@@ -1046,7 +1229,7 @@ def populate_story_resumes(
         if (needs_resume or needs_hd_image) and direct_urls:
             urls_to_fetch[story["id"]] = direct_urls if needs_resume else direct_urls[:1]
 
-    fetched_by_url: dict[str, tuple[list[str], str | None]] = {}
+    fetched_by_url: dict[str, tuple[list[str], str | None, list[dict[str, Any]]]] = {}
     unique_urls = sorted({u for urls in urls_to_fetch.values() for u in urls})
     if unique_urls:
         with ThreadPoolExecutor(max_workers=24) as pool:
@@ -1056,14 +1239,21 @@ def populate_story_resumes(
                 fetched_by_url[url] = fut.result()
 
     all_paragraphs_by_story: dict[str, list[str]] = {}
+    primary_links_by_story: dict[str, list[dict[str, Any]]] = {}
     for story in stories:
         candidates: list[str] = []
         hd_images: list[str] = []
+        collected_primary: list[dict[str, Any]] = []
+        seen_primary: set[str] = set()
         for url in urls_to_fetch.get(story["id"], []):
-            paras, og_img = fetched_by_url.get(url, ([], None))
+            paras, og_img, p_links = fetched_by_url.get(url, ([], None, []))
             candidates.extend(paras)
             if og_img:
                 hd_images.append(og_img)
+            for pl in p_links:
+                if pl["url"] not in seen_primary and len(collected_primary) < 4:
+                    seen_primary.add(pl["url"])
+                    collected_primary.append(pl)
 
         if hd_images and _looks_low_res_url(story.get("imageUrl")):
             story["imageUrl"] = hd_images[0]
@@ -1072,6 +1262,7 @@ def populate_story_resumes(
             candidates.extend(_split_into_paragraphs(txt))
 
         all_paragraphs_by_story[story["id"]] = candidates
+        primary_links_by_story[story["id"]] = collected_primary
 
         if not story.get("resume"):
             if not candidates and story["summary"]:
@@ -1079,7 +1270,224 @@ def populate_story_resumes(
             selected = _select_resume_paragraphs(candidates, story["title"], story["summary"])
             story["resume"] = selected or ([story["summary"]] if story["summary"] else [])
 
-    return all_paragraphs_by_story
+    return all_paragraphs_by_story, primary_links_by_story
+
+
+REFERENCED_SOURCE_PATTERNS: list[tuple[re.Pattern[str], str, str, str, str]] = [
+    (re.compile(r"\bsupreme court\b|\bscotus\b", re.I), "US Supreme Court Opinions", "Court / Legislation", "supremecourt.gov", "https://www.supremecourt.gov/opinions/opinions.aspx"),
+    (re.compile(r"\b(?:sec filing|10-k|8-k|securities and exchange commission)\b", re.I), "SEC EDGAR Filings", "Central Bank / Regulator", "sec.gov", "https://www.sec.gov/edgar/searchedgar/companysearch"),
+    (re.compile(r"\bcongress(?:ional)?\b|\bsenate bill\b|\bhouse bill\b", re.I), "US Congress Legislation", "Court / Legislation", "congress.gov", "https://www.congress.gov/search"),
+    (re.compile(r"\bfederal reserve\b|\bfomc\b", re.I), "Federal Reserve Releases", "Central Bank / Regulator", "federalreserve.gov", "https://www.federalreserve.gov/newsevents/pressreleases.htm"),
+    (re.compile(r"\b(?:conseil constitutionnel)\b", re.I), "Décisions du Conseil constitutionnel", "Court / Legislation", "conseil-constitutionnel.fr", "https://www.conseil-constitutionnel.fr/les-decisions"),
+    (re.compile(r"\b(?:assemblée nationale|projet de loi|proposition de loi)\b", re.I), "Dossiers de l’Assemblée nationale", "Court / Legislation", "assemblee-nationale.fr", "https://www.assemblee-nationale.fr/dyn/17/dossiers"),
+    (re.compile(r"\bsénat\b", re.I), "Travaux du Sénat", "Court / Legislation", "senat.fr", "https://www.senat.fr/dossiers-legislatifs/"),
+    (re.compile(r"\blégifrance\b|\bjournal officiel\b|\bdécret\b", re.I), "Textes sur Légifrance", "Court / Legislation", "legifrance.gouv.fr", "https://www.legifrance.gouv.fr/"),
+    (re.compile(r"\b(?:european commission|commission européenne|eu parliament|parlement européen)\b", re.I), "European Union Law & Press", "International Body", "eur-lex.europa.eu", "https://eur-lex.europa.eu/homepage.html"),
+    (re.compile(r"\b(?:european central bank|banque centrale européenne|\becb\b|\bbce\b)\b", re.I), "European Central Bank Releases", "Central Bank / Regulator", "ecb.europa.eu", "https://www.ecb.europa.eu/press/html/index.en.html"),
+    (re.compile(r"\b(?:imf|fmi|international monetary fund|fonds monétaire international)\b", re.I), "IMF Research & Reports", "International Body", "imf.org", "https://www.imf.org/en/Publications"),
+    (re.compile(r"\b(?:un security council|united nations|conseil de sécurité|onu)\b", re.I), "United Nations Official Documents", "International Body", "un.org", "https://www.un.org/en/our-work/documents"),
+    (re.compile(r"\b(?:world health organization|\bwho\b|\boms\b)\b", re.I), "WHO Official Briefings", "International Body", "who.int", "https://www.who.int/news"),
+    (re.compile(r"\b(?:arxiv|peer-reviewed study|published in nature|the lancet|new england journal)\b", re.I), "Peer-Reviewed Research Index", "Research / Study", "doi.org", "https://scholar.google.com/"),
+]
+
+
+def detect_referenced_primary_sources(
+    story: dict[str, Any],
+    paragraphs: list[str],
+    existing: list[dict[str, Any]],
+) -> list[dict[str, Any]] | None:
+    combined = list(existing)
+    seen_domains = {item["domain"] for item in combined}
+    seen_urls = {item["url"] for item in combined}
+
+    if len(combined) < 2:
+        text = " ".join([story["title"], story["summary"], *paragraphs[:3]])
+        for pat, label, kind, domain, url in REFERENCED_SOURCE_PATTERNS:
+            if domain in seen_domains or url in seen_urls:
+                continue
+            if pat.search(text):
+                seen_domains.add(domain)
+                seen_urls.add(url)
+                combined.append({
+                    "title": label,
+                    "kind": kind,
+                    "domain": domain,
+                    "url": url,
+                    "isDirectLink": False,
+                })
+            if len(combined) >= 3:
+                break
+
+    return combined or None
+
+
+LOADED_WORDS_EN = (
+    "crisis", "crackdown", "slams", "slam", "historic", "landmark", "backlash",
+    "surge", "soar", "plunge", "warns", "warn", "threat", "chaos", "clash",
+    "collapse", "victory", "blow", "urgent", "controversial", "turmoil", "sweeping",
+)
+LOADED_WORDS_FR = (
+    "crise", "menace", "historique", "colère", "revers", "choc", "alerte",
+    "polémique", "offensive", "flambée", "chute", "urgence", "camouflet", "bras de fer",
+)
+
+FRAMING_RULES = [
+    (
+        ("market", "stocks", "inflation", "tariff", "tariffs", "growth", "taxpayer", "gdp", "deficit", "wall street", "marchés", "bourse", "croissance", "contribuable", "déficit", "impôt", "pouvoir d'achat"),
+        "Economic & Market Lens",
+        "Angle économique & budgétaire",
+    ),
+    (
+        ("workers", "union", "protest", "strike", "families", "refugees", "civilians", "health", "hospital", "rights", "manifestation", "grève", "salariés", "familles", "droits", "santé", "social", "victimes"),
+        "Social & Human Impact",
+        "Impact social & humain",
+    ),
+    (
+        ("police", "military", "border", "arrest", "court", "law", "ruling", "defense", "security", "sanctions", "arme", "sécurité", "frontière", "justice", "tribunal", "défense", "souveraineté", "fermeté"),
+        "Security, Law & Sovereignty",
+        "Sécurité, droit & souveraineté",
+    ),
+    (
+        ("summit", "treaty", "talks", "parliament", "vote", "minister", "senate", "election", "coalition", "agreement", "sommet", "traité", "négociation", "parlement", "vote", "accord", "diplomatie", "gouvernement"),
+        "Diplomatic & Institutional",
+        "Jeu diplomatique & institutionnel",
+    ),
+]
+
+
+def _classify_framing(text: str, region: str) -> tuple[str, list[str]]:
+    lower = text.lower()
+    cue = "Direct News Dispatch" if region != "fr" else "Fait d’actualité direct"
+    for keywords, label_en, label_fr in FRAMING_RULES:
+        if any(k in lower for k in keywords):
+            cue = label_fr if region == "fr" else label_en
+            break
+
+    vocab = LOADED_WORDS_FR + LOADED_WORDS_EN if region == "fr" else LOADED_WORDS_EN
+    hits: list[str] = []
+    for word in vocab:
+        if re.search(rf"\b{re.escape(word)}\b", lower):
+            hits.append(word)
+        if len(hits) >= 3:
+            break
+    return cue, hits
+
+
+def build_framing_comparison(story: dict[str, Any]) -> dict[str, Any] | None:
+    arts = story.get("articles") or []
+    if len(arts) < 2:
+        return None
+
+    region = story.get("region", "global")
+    candidates: list[tuple[dict[str, Any], str, list[str]]] = []
+    for art in arts:
+        cue, terms = _classify_framing(f"{art['title']} {art.get('summary', '')}", region)
+        candidates.append((art, cue, terms))
+
+    chosen: list[tuple[dict[str, Any], str, list[str]]] = []
+    seen_buckets: set[str] = set()
+    seen_outlets: set[str] = set()
+
+    # Pass 1: pick highest-contrast representatives across distinct bias buckets
+    for art, cue, terms in sorted(candidates, key=lambda item: (0 if item[2] else 1)):
+        b = bias_bucket(art["source"]["bias"])
+        name = art["source"]["name"]
+        if b not in seen_buckets and name not in seen_outlets:
+            seen_buckets.add(b)
+            seen_outlets.add(name)
+            chosen.append((art, cue, terms))
+        if len(chosen) >= 4:
+            break
+
+    # Pass 2: fill up to 3–4 items with distinct framing cues if available
+    for art, cue, terms in candidates:
+        if len(chosen) >= 4:
+            break
+        name = art["source"]["name"]
+        if name in seen_outlets:
+            continue
+        if len(chosen) < 2 or cue not in {c[1] for c in chosen} or terms:
+            seen_outlets.add(name)
+            chosen.append((art, cue, terms))
+
+    if len(chosen) < 2:
+        return None
+
+    items = [
+        {
+            "sourceName": art["source"]["name"],
+            "bias": art["source"]["bias"],
+            "country": art["source"].get("country") or "US",
+            "framingCue": cue,
+            "quote": art["title"],
+            "highlightedTerms": terms,
+        }
+        for art, cue, terms in chosen
+    ]
+
+    distinct_cues = list(dict.fromkeys(it["framingCue"] for it in items))
+    total_terms = sum(len(it["highlightedTerms"]) for it in items)
+    if region == "fr":
+        if len(distinct_cues) >= 2:
+            overview = f"Angles comparés entre {items[0]['sourceName']} ({distinct_cues[0].lower()}) et {items[1]['sourceName']} ({distinct_cues[1].lower()})."
+        elif total_terms > 0:
+            overview = f"Comparaison du vocabulaire retenu dans {len(items)} rédactions sur le même fait."
+        else:
+            overview = f"Les {len(items)} rédactions utilisent des formulations proches centrées sur les faits."
+    else:
+        if len(distinct_cues) >= 2:
+            overview = f"Coverage shifts between {distinct_cues[0].lower()} ({items[0]['sourceName']}) and {distinct_cues[1].lower()} ({items[1]['sourceName']})."
+        elif total_terms > 0:
+            overview = f"Word-choice intensity compared across {len(items)} outlets covering the same event."
+        else:
+            overview = f"All {len(items)} compared outlets frame this development in relatively restrained language."
+
+    return {
+        "overview": overview,
+        "items": items,
+    }
+
+
+def build_country_perspectives(story: dict[str, Any]) -> list[dict[str, Any]] | None:
+    arts = story.get("articles") or []
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for art in arts:
+        country = (art["source"].get("country") or "").strip()
+        if not country:
+            continue
+        grouped.setdefault(country, []).append(art)
+
+    if len(grouped) < 2:
+        return None
+
+    region = story.get("region", "global")
+    sorted_groups = sorted(grouped.items(), key=lambda kv: len(kv[1]), reverse=True)[:5]
+    results: list[dict[str, Any]] = []
+    for country, group_arts in sorted_groups:
+        outlets = list(dict.fromkeys(a["source"]["name"] for a in group_arts))
+        lead_art = group_arts[0]
+        if len(group_arts) >= 2 and group_arts[1]["title"] != lead_art["title"]:
+            angle_summary = (
+                f"{lead_art['source']['name']} (« {lead_art['title']} ») · {group_arts[1]['source']['name']} (« {group_arts[1]['title']} »)"
+                if region == "fr"
+                else f"{lead_art['source']['name']} (“{lead_art['title']}”) · {group_arts[1]['source']['name']} (“{group_arts[1]['title']}”)"
+            )
+        else:
+            angle_summary = (
+                f"{lead_art['source']['name']} : « {lead_art['title']} »"
+                if region == "fr"
+                else f"{lead_art['source']['name']}: “{lead_art['title']}”"
+            )
+
+        results.append({
+            "country": country,
+            "flag": COUNTRY_FLAGS.get(country, "🌐"),
+            "outlets": outlets,
+            "articleCount": len(group_arts),
+            "angleSummary": angle_summary,
+        })
+
+    return results if len(results) >= 2 else None
 
 
 DATE_CUE_PATTERNS = [
@@ -1320,6 +1728,9 @@ def build_stories(clusters: list[list[RawArticle]], now: datetime) -> tuple[list
                 "perspective": perspective,
                 "visionComparison": None,
                 "timeline": None,
+                "framingComparison": None,
+                "countryPerspectives": None,
+                "primarySources": None,
             }
         )
 
@@ -1390,7 +1801,7 @@ def main() -> int:
         clusters.extend(cluster_region_articles(region_articles, region))
 
     stories, full_texts_by_story = build_stories(clusters, now)
-    all_paragraphs_by_story = populate_story_resumes(stories, full_texts_by_story)
+    all_paragraphs_by_story, primary_links_by_story = populate_story_resumes(stories, full_texts_by_story)
     archive_path = args.output.parent / "archive.json"
     build_story_timelines(stories, all_paragraphs_by_story, archive_path, now)
 
@@ -1402,6 +1813,13 @@ def main() -> int:
             story["region"],
             story["leadSource"],
             story["articles"],
+        )
+        story["framingComparison"] = build_framing_comparison(story)
+        story["countryPerspectives"] = build_country_perspectives(story)
+        story["primarySources"] = detect_referenced_primary_sources(
+            story,
+            all_paragraphs_by_story.get(story["id"], []) + (story.get("resume") or []),
+            primary_links_by_story.get(story["id"], []),
         )
 
     enrich_top_stories_with_gemini(stories)

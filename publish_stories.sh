@@ -4,13 +4,18 @@ cd "$(dirname "$0")"
 
 export PATH="/Users/orlanloison/.local/bin:/opt/homebrew/bin:$PATH"
 
-echo "→ Pulling latest changes from GitHub..."
-git pull --rebase -X ours origin main || true
+if git diff --quiet && git diff --cached --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+  echo "→ Pulling latest changes from GitHub..."
+  git pull --rebase -X ours origin main || true
+fi
 
 echo "→ Fetching & clustering latest stories across 66 sources + Google News..."
 uv run --project backend python backend/pipeline.py --output docs/feed.json
 
 cp docs/feed.json ios/Sift/Resources/seed_feed.json
+cp backend/outlet_directory.json docs/outlet_directory.json
+cp backend/outlet_directory.json ios/Sift/Resources/outlet_directory.json
+cp backend/sources.json ios/Sift/Resources/sources.json
 
 echo "→ Publishing latest stories to GitHub..."
 git add -A

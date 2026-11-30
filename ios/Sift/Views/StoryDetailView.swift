@@ -1,16 +1,38 @@
 import SwiftUI
 
+private struct IdentifiableURL: Identifiable {
+    let url: URL
+    var id: String { url.absoluteString }
+}
+
 struct StoryDetailView: View {
     @EnvironmentObject private var store: NewsStore
     let story: StoryItem
 
     @State private var activeArticle: ArticleItem?
+    @State private var activePrimaryURL: IdentifiableURL?
     @State private var resumeParagraphs: [String] = []
+    @State private var discoveredPrimarySources: [PrimarySourceItem] = []
     @State private var hdImageURL: String?
     @State private var isLoadingBrief = false
     @State private var visionComparison: VisionComparison?
     @State private var isLoadingVision = false
     @State private var showingVisionGuide = false
+
+    private var effectivePrimarySources: [PrimarySourceItem] {
+        if let prebuilt = story.primarySources, !prebuilt.isEmpty {
+            return prebuilt
+        }
+        return discoveredPrimarySources
+    }
+
+    private var effectiveFraming: FramingComparison? {
+        story.framingComparison ?? StoryEnrichmentAnalyzer.framingComparison(for: story)
+    }
+
+    private var effectiveCountries: [CountryPerspectiveItem]? {
+        story.countryPerspectives ?? StoryEnrichmentAnalyzer.countryPerspectives(for: story.articles, isFrench: story.region == "fr")
+    }
 
     private var displayedParagraphs: [String] {
         if !resumeParagraphs.isEmpty {
@@ -39,6 +61,10 @@ struct StoryDetailView: View {
 
                     storyResumeSection
 
+                    if !effectivePrimarySources.isEmpty {
+                        primarySourcesSection(items: effectivePrimarySources)
+                    }
+
                     if let timeline = story.timeline, timeline.count >= 2 {
                         Divider()
                             .overlay(EditorialTheme.hairline)
@@ -52,6 +78,22 @@ struct StoryDetailView: View {
                         .padding(.vertical, 2)
 
                     visionComparisonSection
+
+                    if let framing = effectiveFraming, !framing.items.isEmpty {
+                        Divider()
+                            .overlay(EditorialTheme.hairline)
+                            .padding(.vertical, 2)
+
+                        framingComparisonSection(framing: framing)
+                    }
+
+                    if let countries = effectiveCountries, countries.count >= 2 {
+                        Divider()
+                            .overlay(EditorialTheme.hairline)
+                            .padding(.vertical, 2)
+
+                        internationalLensSection(countries: countries)
+                    }
 
                     Divider()
                         .overlay(EditorialTheme.hairline)
@@ -99,6 +141,10 @@ struct StoryDetailView: View {
                     .ignoresSafeArea()
             }
         }
+        .sheet(item: $activePrimaryURL) { target in
+            SafariView(url: target.url, entersReaderIfAvailable: false)
+                .ignoresSafeArea()
+        }
         .sheet(isPresented: $showingVisionGuide) {
             VisionGuideSheet()
         }
@@ -106,6 +152,9 @@ struct StoryDetailView: View {
             let initial = story.resume ?? []
             if !initial.isEmpty {
                 resumeParagraphs = initial
+            }
+            if let prePrimary = story.primarySources {
+                discoveredPrimarySources = prePrimary
             }
             visionComparison = story.visionComparison ?? VisionAnalysisService.fallbackVision(for: story, briefParagraphs: initial)
 
@@ -116,6 +165,9 @@ struct StoryDetailView: View {
             }
             if let upgraded = briefResult.hdImageURL {
                 hdImageURL = upgraded
+            }
+            if !briefResult.primarySources.isEmpty {
+                discoveredPrimarySources = briefResult.primarySources
             }
             isLoadingBrief = false
 
@@ -134,6 +186,17 @@ struct StoryDetailView: View {
     private var headerSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
+                if story.isLiveSearch == true {
+                    Text("LIVE DOSSIER")
+                        .font(.system(size: 10, weight: .semibold))
+                        .tracking(1.0)
+                        .foregroundStyle(EditorialTheme.canvas)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 2.5)
+                        .background(EditorialTheme.ink)
+                        .clipShape(Capsule())
+                }
+
                 Text(story.categoryDisplay)
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.2)
@@ -463,14 +526,20 @@ struct StoryDetailView: View {
                                     Circle()
                                         .fill(article.source.bias.color)
                                         .frame(width: 6, height: 6)
+                                    if let flag = article.source.countryFlag {
+                                        Text(flag)
+                                            .font(.system(size: 11))
+                                    }
                                     Text(article.source.name)
                                         .font(.system(size: 13, weight: .semibold))
                                         .foregroundStyle(EditorialTheme.ink)
+                                        .lineLimit(1)
                                     Text("·")
                                         .foregroundStyle(EditorialTheme.tertiaryInk)
                                     Text(article.source.bias.label)
                                         .font(EditorialTheme.caption())
                                         .foregroundStyle(EditorialTheme.secondaryInk)
+                                        .lineLimit(1)
                                     Spacer()
                                     Text(article.publishedDisplay)
                                         .font(.system(size: 11, weight: .medium))
@@ -557,6 +626,206 @@ struct StoryDetailView: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .padding(.bottom, idx < timeline.count - 1 ? 14 : 0)
+                    }
+                }
+            }
+            .padding(16)
+            .background(EditorialTheme.elevatedSurface)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
+        }
+    }
+
+    private func primarySourcesSection(items: [PrimarySourceItem]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("PRIMARY SOURCES & DOCUMENTS")
+                .font(EditorialTheme.metaLabel())
+                .tracking(1.2)
+                .foregroundStyle(EditorialTheme.secondaryInk)
+
+            VStack(spacing: 0) {
+                ForEach(Array(items.enumerated()), id: \.element.id) { idx, item in
+                    Button {
+                        if let url = URL(string: item.url) {
+                            activePrimaryURL = IdentifiableURL(url: url)
+                        }
+                    } label: {
+                        HStack(alignment: .center, spacing: 10) {
+                            Image(systemName: item.isDirectLink ? "doc.text" : "building.columns")
+                                .font(.system(size: 12.5, weight: .medium))
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+                                .frame(width: 20)
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.title)
+                                    .font(.system(size: 13.5, weight: .medium))
+                                    .foregroundStyle(EditorialTheme.ink)
+                                    .multilineTextAlignment(.leading)
+                                    .lineLimit(2)
+
+                                HStack(spacing: 5) {
+                                    Text(item.kind.uppercased())
+                                        .font(.system(size: 9.5, weight: .semibold))
+                                        .tracking(0.6)
+                                        .foregroundStyle(EditorialTheme.secondaryInk)
+                                    Text("· \(item.domain)")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                                }
+                            }
+
+                            Spacer(minLength: 6)
+
+                            Image(systemName: "arrow.up.right")
+                                .font(.system(size: 10.5, weight: .medium))
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    if idx < items.count - 1 {
+                        Divider()
+                            .overlay(EditorialTheme.hairline)
+                    }
+                }
+            }
+            .background(EditorialTheme.elevatedSurface)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
+        }
+        .padding(.top, 2)
+    }
+
+    private func framingComparisonSection(framing: FramingComparison) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("HOW WORDS SHIFT")
+                .font(EditorialTheme.metaLabel())
+                .tracking(1.2)
+                .foregroundStyle(EditorialTheme.secondaryInk)
+
+            VStack(alignment: .leading, spacing: 14) {
+                Text(framing.overview)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(EditorialTheme.ink.opacity(0.92))
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                Divider()
+                    .overlay(EditorialTheme.hairline)
+
+                ForEach(Array(framing.items.enumerated()), id: \.element.id) { idx, item in
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(spacing: 6) {
+                            Circle()
+                                .fill(item.bias.color)
+                                .frame(width: 6, height: 6)
+                            if let c = item.country {
+                                Text(CountryFlagMapper.flag(for: c))
+                                    .font(.system(size: 11))
+                            }
+                            Text(item.sourceName)
+                                .font(.system(size: 12.5, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.ink)
+                                .lineLimit(1)
+                            Spacer()
+                            Text(item.framingCue)
+                                .font(.system(size: 10.5, weight: .medium))
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 2.5)
+                                .background(EditorialTheme.canvas)
+                                .clipShape(Capsule())
+                                .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.5))
+                        }
+
+                        Text("“\(item.quote)”")
+                            .font(.system(size: 13.5, weight: .regular, design: .serif))
+                            .foregroundStyle(EditorialTheme.ink.opacity(0.88))
+                            .lineSpacing(3)
+                            .fixedSize(horizontal: false, vertical: true)
+
+                        if !item.highlightedTerms.isEmpty {
+                            HStack(spacing: 6) {
+                                Text("Framing words:")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                                ForEach(item.highlightedTerms, id: \.self) { term in
+                                    Text(term)
+                                        .font(.system(size: 10.5, weight: .medium))
+                                        .foregroundStyle(item.bias.color)
+                                        .padding(.horizontal, 6)
+                                        .padding(.vertical, 2)
+                                        .background(item.bias.color.opacity(0.11))
+                                        .clipShape(Capsule())
+                                }
+                            }
+                        }
+                    }
+
+                    if idx < framing.items.count - 1 {
+                        Divider()
+                            .overlay(EditorialTheme.hairline)
+                    }
+                }
+            }
+            .padding(16)
+            .background(EditorialTheme.elevatedSurface)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
+        }
+    }
+
+    private func internationalLensSection(countries: [CountryPerspectiveItem]) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("INTERNATIONAL LENS")
+                    .font(EditorialTheme.metaLabel())
+                    .tracking(1.2)
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                Spacer()
+                Text("\(countries.count) countries")
+                    .font(EditorialTheme.caption())
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+            }
+
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(Array(countries.enumerated()), id: \.element.id) { idx, item in
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 6) {
+                            Text(item.flag)
+                                .font(.system(size: 13))
+                            Text("\(item.country) Press")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.ink)
+                            Text("· \(item.outlets.prefix(2).joined(separator: ", "))\(item.outlets.count > 2 ? " +\(item.outlets.count - 2)" : "")")
+                                .font(.system(size: 11.5))
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                                .lineLimit(1)
+                        }
+
+                        Text(item.angleSummary)
+                            .font(.system(size: 13.5, weight: .regular))
+                            .foregroundStyle(EditorialTheme.ink.opacity(0.86))
+                            .lineSpacing(3)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    if idx < countries.count - 1 {
+                        Divider()
+                            .overlay(EditorialTheme.hairline)
                     }
                 }
             }

@@ -1128,3 +1128,256 @@ html, body {
   opacity: 0.86;
 }
 
+
+/* Live Topic Dossier & Enrichments */
+.live-dossier-cta-card {
+  margin: 14px 20px 8px;
+  padding: 14px;
+  background: var(--elevated);
+  border: 0.75px solid var(--hairline);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.live-dossier-cta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--secondary);
+}
+
+.live-dossier-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.live-dossier-sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--secondary);
+}
+
+.live-dossier-err {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--bias-right);
+}
+
+.live-dossier-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--canvas);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.live-dossier-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.live-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.live-subhead {
+  padding: 12px 20px 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--tertiary);
+}
+
+/* Primary Sources */
+.primary-source-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.primary-source-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 0.5px solid var(--hairline);
+}
+
+.primary-source-row:last-child {
+  border-bottom: none;
+}
+
+.primary-source-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.primary-source-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--tertiary);
+}
+
+.primary-kind-pill {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+/* Framing & Loaded-Language Diff */
+.framing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--hairline);
+}
+
+.framing-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid var(--hairline);
+}
+
+.framing-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.framing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.framing-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.framing-cue-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--secondary);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline);
+  background: var(--canvas);
+}
+
+.framing-quote {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 13.8px;
+  line-height: 1.42;
+  color: var(--ink);
+  opacity: 0.9;
+  overflow-wrap: break-word;
+}
+
+.framing-terms {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--tertiary);
+}
+
+.framing-term-pill {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* International Country Lens */
+.country-lens-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.country-lens-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid var(--hairline);
+}
+
+.country-lens-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.country-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.country-outlets {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--tertiary);
+}
+
+.country-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.44;
+  color: var(--ink);
+  opacity: 0.86;
+  overflow-wrap: break-word;
+}

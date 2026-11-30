@@ -2,13 +2,22 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    feedCache: "sift.pwa.feedCache.v2",
+    feedCache: "sift.pwa.feedCache.v3",
     saved: "sift.pwa.savedStories.v1",
+    liveStories: "sift.pwa.liveStories.v1",
     balance: "sift.pwa.readingBalance.v1",
     settings: "sift.pwa.settings.v1",
     installDismissed: "sift.pwa.installDismissed.v1",
     briefDate: "sift.pwa.briefDate.v1",
     briefReadIds: "sift.pwa.briefReadIds.v1"
+  };
+
+  const COUNTRY_FLAGS = {
+    US: "🇺🇸", UK: "🇬🇧", France: "🇫🇷", Germany: "🇩🇪", Qatar: "🇶🇦",
+    EU: "🇪🇺", Canada: "🇨🇦", Japan: "🇯🇵", Israel: "🇮🇱", Australia: "🇦🇺",
+    India: "🇮🇳", "Hong Kong": "🇭🇰", Ireland: "🇮🇪", Spain: "🇪🇸", Italy: "🇮🇹",
+    Switzerland: "🇨🇭", Belgium: "🇧🇪", Brazil: "🇧🇷", Argentina: "🇦🇷",
+    Portugal: "🇵🇹", International: "🌐"
   };
 
   const BIAS_ORDER = ["left", "lean_left", "center", "lean_right", "right"];
@@ -27,11 +36,15 @@
 
   const state = {
     stories: [],
+    liveStories: loadJSON(STORAGE_KEYS.liveStories, []),
+    outletDirectory: {},
     generatedAt: "",
     activeTab: "today",
     filter: "All",
     searchQuery: "",
     searchAngle: "All",
+    isGeneratingLive: false,
+    liveSearchError: "",
     activeStoryId: null,
     briefIndex: 0,
     briefOpen: false,
@@ -105,6 +118,562 @@
     if (b === "left") return "var(--bias-left)";
     if (b === "right") return "var(--bias-right)";
     return "var(--bias-center)";
+  }
+
+  function inferCountry(domain = "", name = "", region = "") {
+    const d = String(domain || "").toLowerCase().trim();
+    const n = String(name || "").toLowerCase().trim();
+    if (region === "fr" || d.endsWith(".fr") || d.endsWith(".gouv.fr") || n.includes("france") || n === "afp" || n.includes("bfm") || n.includes("le monde") || n.includes("le figaro")) return "France";
+    if (d.endsWith(".co.uk") || d.endsWith(".gov.uk") || d.endsWith(".uk") || ["bbc.", "theguardian.", "ft.com", "economist.", "telegraph.", "independent.", "sky.com"].some((k) => d.includes(k))) return "UK";
+    if (d.endsWith(".de") || d.includes("dw.com") || d.includes("spiegel")) return "Germany";
+    if (d.includes("aljazeera")) return "Qatar";
+    if (d.endsWith(".europa.eu") || d.endsWith(".eu") || d.includes("euronews") || d.includes("politico.eu")) return "EU";
+    if (d.endsWith(".ca") || d.includes("cbc.ca") || d.includes("theglobeandmail") || d.includes("nationalpost")) return "Canada";
+    if (d.endsWith(".au") || d.includes("abc.net.au")) return "Australia";
+    if (d.endsWith(".jp") || d.includes("nhk.or.jp") || d.includes("japantimes") || d.includes("nikkei")) return "Japan";
+    if (d.endsWith(".il") || d.includes("haaretz") || d.includes("timesofisrael") || d.includes("jpost")) return "Israel";
+    if (d.endsWith(".in") || d.includes("thehindu") || d.includes("ndtv") || d.includes("indiatimes")) return "India";
+    if (d.includes("scmp.com")) return "Hong Kong";
+    if (d.endsWith(".ie") || d.includes("irishtimes") || d.includes("rte.ie")) return "Ireland";
+    if (d.endsWith(".es")) return "Spain";
+    if (d.endsWith(".it")) return "Italy";
+    if (d.endsWith(".ch")) return "Switzerland";
+    if (d.endsWith(".be")) return "Belgium";
+    if (d.endsWith(".br")) return "Brazil";
+    if (d.endsWith(".ar")) return "Argentina";
+    if (d.endsWith(".pt")) return "Portugal";
+    if (d.endsWith(".int") || d.includes("reuters.com")) return "International";
+    return "US";
+  }
+
+  function countryFlag(country) {
+    return COUNTRY_FLAGS[country] || "🌐";
+  }
+
+  function lookupOutletInDirectory(outletName, sourceUrl = "") {
+    const clean = String(outletName || "").replace(/\s+/g, " ").trim();
+    const key = clean.toLowerCase();
+    let urlHost = "";
+    try {
+      if (sourceUrl) {
+        urlHost = new URL(sourceUrl).hostname.toLowerCase().replace(/^www\./, "");
+      }
+    } catch {}
+
+    const dir = state.outletDirectory || {};
+    const makeFromEntry = (entry) => ({
+      id: entry.domain,
+      name: entry.name,
+      domain: entry.domain,
+      bias: entry.bias || "center",
+      factuality: entry.factuality || "mostly_factual",
+      ownership: entry.ownership || "Independent media",
+      country: entry.country || inferCountry(entry.domain, entry.name)
+    });
+
+    if (dir[key]) return makeFromEntry(dir[key]);
+    const stripped = key.replace(/\.(com|fr|co\.uk|org|net)$/, "").trim();
+    if (dir[stripped]) return makeFromEntry(dir[stripped]);
+
+    for (const [dirKey, entry] of Object.entries(dir)) {
+      if (dirKey.length >= 5 && (dirKey.includes(key) || key.includes(dirKey))) {
+        return makeFromEntry(entry);
+      }
+    }
+
+    let inferredBias = "center";
+    if (/fox|breitbart|newsmax|daily wire|daily mail|valeurs|cnews|jdd/.test(key)) inferredBias = "right";
+    else if (/msnbc|huffpost|vox|jacobin|libération|humanité|mediapart/.test(key)) inferredBias = "left";
+    else if (/figaro|echos|échos|telegraph|wsj|wall street/.test(key)) inferredBias = "lean_right";
+    else if (/guardian|nytimes|new york times|lemonde|le monde|cnn|npr/.test(key)) inferredBias = "lean_left";
+
+    const slug = key.replace(/[^a-z0-9]+/g, "") || "outlet";
+    const domain = urlHost || `${slug}.news`;
+    return {
+      id: slug,
+      name: clean,
+      domain,
+      bias: inferredBias,
+      factuality: "mostly_factual",
+      ownership: "Independent media",
+      country: inferCountry(domain, clean)
+    };
+  }
+
+  const LOADED_WORDS_EN = [
+    "crisis", "crackdown", "slams", "slam", "historic", "landmark", "backlash",
+    "surge", "soar", "plunge", "warns", "warn", "threat", "chaos", "clash",
+    "collapse", "victory", "blow", "urgent", "controversial", "turmoil", "sweeping"
+  ];
+  const LOADED_WORDS_FR = [
+    "crise", "menace", "historique", "colère", "revers", "choc", "alerte",
+    "polémique", "offensive", "flambée", "chute", "urgence", "camouflet", "bras de fer"
+  ];
+  const FRAMING_RULES = [
+    [["market", "stocks", "inflation", "tariff", "tariffs", "growth", "taxpayer", "gdp", "deficit", "wall street", "marchés", "bourse", "croissance", "contribuable", "déficit", "impôt", "pouvoir d'achat"], "Economic & Market Lens", "Angle économique & budgétaire"],
+    [["workers", "union", "protest", "strike", "families", "refugees", "civilians", "health", "hospital", "rights", "manifestation", "grève", "salariés", "familles", "droits", "santé", "social", "victimes"], "Social & Human Impact", "Impact social & humain"],
+    [["police", "military", "border", "arrest", "court", "law", "ruling", "defense", "security", "sanctions", "arme", "sécurité", "frontière", "justice", "tribunal", "défense", "souveraineté", "fermeté"], "Security, Law & Sovereignty", "Sécurité, droit & souveraineté"],
+    [["summit", "treaty", "talks", "parliament", "vote", "minister", "senate", "election", "coalition", "agreement", "sommet", "traité", "négociation", "parlement", "vote", "accord", "diplomatie", "gouvernement"], "Diplomatic & Institutional", "Jeu diplomatique & institutionnel"]
+  ];
+
+  function classifyFraming(text, region) {
+    const lower = String(text || "").toLowerCase();
+    let cue = region === "fr" ? "Fait d’actualité direct" : "Direct News Dispatch";
+    for (const [kws, enLabel, frLabel] of FRAMING_RULES) {
+      if (kws.some((k) => lower.includes(k))) {
+        cue = region === "fr" ? frLabel : enLabel;
+        break;
+      }
+    }
+    const vocab = region === "fr" ? [...LOADED_WORDS_FR, ...LOADED_WORDS_EN] : LOADED_WORDS_EN;
+    const highlightedTerms = [];
+    for (const w of vocab) {
+      const esc = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (new RegExp(`\\b${esc}\\b`, "i").test(lower)) highlightedTerms.push(w);
+      if (highlightedTerms.length >= 3) break;
+    }
+    return { cue, highlightedTerms };
+  }
+
+  function buildFramingComparison(story) {
+    const arts = story.articles || [];
+    if (arts.length < 2) return null;
+    const region = story.region || "global";
+    const candidates = arts.map((art) => {
+      const { cue, highlightedTerms } = classifyFraming(`${art.title} ${art.summary || ""}`, region);
+      return { art, cue, highlightedTerms };
+    });
+
+    const chosen = [];
+    const seenBuckets = new Set();
+    const seenOutlets = new Set();
+    const prioritized = [...candidates].sort((a, b) => (b.highlightedTerms.length > 0 ? 1 : 0) - (a.highlightedTerms.length > 0 ? 1 : 0));
+
+    for (const c of prioritized) {
+      const b = biasBucket(c.art.source?.bias);
+      const name = c.art.source?.name || "";
+      if (!seenBuckets.has(b) && !seenOutlets.has(name)) {
+        seenBuckets.add(b);
+        seenOutlets.add(name);
+        chosen.push(c);
+      }
+      if (chosen.length >= 4) break;
+    }
+    for (const c of candidates) {
+      if (chosen.length >= 4) break;
+      const name = c.art.source?.name || "";
+      if (seenOutlets.has(name)) continue;
+      if (chosen.length < 2 || !chosen.some((x) => x.cue === c.cue) || c.highlightedTerms.length > 0) {
+        seenOutlets.add(name);
+        chosen.push(c);
+      }
+    }
+    if (chosen.length < 2) return null;
+
+    const items = chosen.map((c) => ({
+      sourceName: c.art.source?.name || "",
+      bias: c.art.source?.bias || "center",
+      country: c.art.source?.country || inferCountry(c.art.source?.domain, c.art.source?.name, region),
+      framingCue: c.cue,
+      quote: c.art.title,
+      highlightedTerms: c.highlightedTerms
+    }));
+    const distinctCues = [...new Set(items.map((i) => i.framingCue))];
+    const totalTerms = items.reduce((acc, i) => acc + i.highlightedTerms.length, 0);
+
+    let overview;
+    if (region === "fr") {
+      overview = distinctCues.length >= 2
+        ? `Angles comparés entre ${items[0].sourceName} (${distinctCues[0].toLowerCase()}) et ${items[1].sourceName} (${distinctCues[1].toLowerCase()}).`
+        : totalTerms > 0
+          ? `Comparaison du vocabulaire retenu dans ${items.length} rédactions sur le même fait.`
+          : `Les ${items.length} rédactions utilisent des formulations proches centrées sur les faits.`;
+    } else {
+      overview = distinctCues.length >= 2
+        ? `Coverage shifts between ${distinctCues[0].toLowerCase()} (${items[0].sourceName}) and ${distinctCues[1].toLowerCase()} (${items[1].sourceName}).`
+        : totalTerms > 0
+          ? `Word-choice intensity compared across ${items.length} outlets covering the same event.`
+          : `All ${items.length} compared outlets frame this development in relatively restrained language.`;
+    }
+    return { overview, items };
+  }
+
+  function buildCountryPerspectives(story) {
+    const arts = story.articles || [];
+    const grouped = new Map();
+    for (const art of arts) {
+      const c = art.source?.country || inferCountry(art.source?.domain, art.source?.name, story.region);
+      if (!grouped.has(c)) grouped.set(c, []);
+      grouped.get(c).push(art);
+    }
+    if (grouped.size < 2) return null;
+
+    const isFr = story.region === "fr";
+    return [...grouped.entries()]
+      .sort((a, b) => b[1].length - a[1].length)
+      .slice(0, 5)
+      .map(([country, list]) => {
+        const outlets = [...new Set(list.map((a) => a.source?.name).filter(Boolean))];
+        const first = list[0];
+        let angleSummary;
+        if (list.length >= 2 && list[1].title !== first.title) {
+          angleSummary = isFr
+            ? `${first.source.name} (« ${first.title} ») · ${list[1].source.name} (« ${list[1].title} »)`
+            : `${first.source.name} (“${first.title}”) · ${list[1].source.name} (“${list[1].title}”)`;
+        } else {
+          angleSummary = isFr
+            ? `${first.source.name} : « ${first.title} »`
+            : `${first.source.name}: “${first.title}”`;
+        }
+        return {
+          country,
+          flag: countryFlag(country),
+          outlets,
+          articleCount: list.length,
+          angleSummary
+        };
+      });
+  }
+
+  const REFERENCED_PRIMARY_PATTERNS = [
+    [/\bsupreme court\b|\bscotus\b/i, "US Supreme Court Opinions", "Court / Legislation", "supremecourt.gov", "https://www.supremecourt.gov/opinions/opinions.aspx"],
+    [/\b(?:sec filing|10-k|8-k|securities and exchange commission)\b/i, "SEC EDGAR Filings", "Central Bank / Regulator", "sec.gov", "https://www.sec.gov/edgar/searchedgar/companysearch"],
+    [/\bcongress(?:ional)?\b|\bsenate bill\b|\bhouse bill\b/i, "US Congress Legislation", "Court / Legislation", "congress.gov", "https://www.congress.gov/search"],
+    [/\bfederal reserve\b|\bfomc\b/i, "Federal Reserve Releases", "Central Bank / Regulator", "federalreserve.gov", "https://www.federalreserve.gov/newsevents/pressreleases.htm"],
+    [/\bconseil constitutionnel\b/i, "Décisions du Conseil constitutionnel", "Court / Legislation", "conseil-constitutionnel.fr", "https://www.conseil-constitutionnel.fr/les-decisions"],
+    [/\b(?:assemblée nationale|projet de loi|proposition de loi)\b/i, "Dossiers de l’Assemblée nationale", "Court / Legislation", "assemblee-nationale.fr", "https://www.assemblee-nationale.fr/dyn/17/dossiers"],
+    [/\blégifrance\b|\bjournal officiel\b|\bdécret\b/i, "Textes sur Légifrance", "Court / Legislation", "legifrance.gouv.fr", "https://www.legifrance.gouv.fr/"],
+    [/\b(?:european commission|commission européenne|eu parliament|parlement européen)\b/i, "European Union Law & Press", "International Body", "eur-lex.europa.eu", "https://eur-lex.europa.eu/homepage.html"],
+    [/\b(?:european central bank|banque centrale européenne|\becb\b|\bbce\b)\b/i, "European Central Bank Releases", "Central Bank / Regulator", "ecb.europa.eu", "https://www.ecb.europa.eu/press/html/index.en.html"],
+    [/\b(?:imf|fmi|international monetary fund|fonds monétaire international)\b/i, "IMF Research & Reports", "International Body", "imf.org", "https://www.imf.org/en/Publications"],
+    [/\b(?:un security council|united nations|conseil de sécurité|onu)\b/i, "United Nations Official Documents", "International Body", "un.org", "https://www.un.org/en/our-work/documents"],
+    [/\b(?:world health organization|\bwho\b|\boms\b)\b/i, "WHO Official Briefings", "International Body", "who.int", "https://www.who.int/news"],
+    [/\b(?:arxiv|peer-reviewed study|published in nature|the lancet|new england journal)\b/i, "Peer-Reviewed Research Index", "Research / Study", "doi.org", "https://scholar.google.com/"]
+  ];
+
+  function detectReferencedPrimarySources(story) {
+    const existing = Array.isArray(story.primarySources) ? [...story.primarySources] : [];
+    if (existing.length >= 2) return existing;
+    const seenDomains = new Set(existing.map((i) => i.domain));
+    const text = [story.title, story.summary, ...(story.resume || []).slice(0, 3)].join(" ");
+    for (const [pat, title, kind, domain, url] of REFERENCED_PRIMARY_PATTERNS) {
+      if (seenDomains.has(domain)) continue;
+      if (pat.test(text)) {
+        seenDomains.add(domain);
+        existing.push({ title, kind, domain, url, isDirectLink: false });
+      }
+      if (existing.length >= 3) break;
+    }
+    return existing;
+  }
+
+  async function fetchViaCorsProxy(targetUrl) {
+    const enc = encodeURIComponent(targetUrl);
+    const endpoints = [
+      { url: `https://api.allorigins.win/raw?url=${enc}`, jsonWrap: false },
+      { url: `https://api.allorigins.win/get?url=${enc}`, jsonWrap: true },
+      { url: `https://api.codetabs.com/v1/proxy?quest=${enc}`, jsonWrap: false }
+    ];
+    for (const ep of endpoints) {
+      try {
+        const res = await fetch(ep.url, { cache: "no-store" });
+        if (!res.ok) continue;
+        if (ep.jsonWrap) {
+          const data = await res.json();
+          if (data && typeof data.contents === "string" && data.contents.includes("<item>")) {
+            return data.contents;
+          }
+        } else {
+          const text = await res.text();
+          if (text && (text.includes("<item>") || text.includes("<rss"))) {
+            return text;
+          }
+        }
+      } catch {}
+    }
+    return "";
+  }
+
+  function stripSimpleHTML(raw) {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = String(raw || "");
+    return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+  }
+
+  function isPromoText(title, summary, url, outletName) {
+    const hay = `${title} ${summary}`.toLowerCase();
+    const u = String(url || "").toLowerCase();
+    const o = String(outletName || "").toLowerCase();
+    if (["lifehacker", "wirecutter", "vogue", "gq", "9to5mac", "9to5toys", "dealabs"].some((b) => o.includes(b))) return true;
+    if (["/deals/", "/shopping/", "/coupons/", "/black-friday", "/horoscope"].some((p) => u.includes(p))) return true;
+    return /black friday|cyber monday|prime day|bons?\s+plans?|codes?\s+promo|gift guide|buying guide|\bon sale\b|lowest price|sponsored|sponsorisé|advertorial|horoscope/i.test(hay);
+  }
+
+  async function generateLiveTopicDossier(rawQuery) {
+    const trimmed = String(rawQuery || "").trim();
+    if (trimmed.length < 2 || state.isGeneratingLive) return;
+
+    state.isGeneratingLive = true;
+    state.liveSearchError = "";
+    renderSearch();
+
+    try {
+      const isFrQuery = /[éèêëàâçùûôîï]/i.test(trimmed) || /\b(france|macron|paris|assemblée|sénat|loi|budget|gouvernement)\b/i.test(trimmed);
+      const fetchFr = state.settings.includeFrenchNews || isFrQuery;
+      const encQ = encodeURIComponent(trimmed);
+
+      const rssTargets = [
+        { url: `https://www.bing.com/news/search?q=${encQ}&format=rss&mkt=en-US`, isBing: true, region: "global" },
+        { url: `https://news.google.com/rss/search?q=${encQ}&hl=en-US&gl=US&ceid=US:en`, isBing: false, region: "global" }
+      ];
+      if (fetchFr) {
+        rssTargets.push(
+          { url: `https://www.bing.com/news/search?q=${encQ}&format=rss&mkt=fr-FR`, isBing: true, region: "fr" },
+          { url: `https://news.google.com/rss/search?q=${encQ}&hl=fr&gl=FR&ceid=FR:fr`, isBing: false, region: "fr" }
+        );
+      }
+
+      const wikiPromise = (async () => {
+        try {
+          const lang = isFrQuery ? "fr" : "en";
+          const sRes = await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encQ}&format=json&srlimit=1&origin=*`);
+          if (!sRes.ok) return { extract: "", imageUrl: null };
+          const sData = await sRes.json();
+          const firstTitle = sData?.query?.search?.[0]?.title;
+          if (!firstTitle) return { extract: "", imageUrl: null };
+          const slug = encodeURIComponent(firstTitle.replace(/ /g, "_"));
+          const sumRes = await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${slug}`);
+          if (!sumRes.ok) return { extract: "", imageUrl: null };
+          const sumData = await sumRes.json();
+          return {
+            extract: sumData.extract || "",
+            imageUrl: sumData.originalimage?.source || sumData.thumbnail?.source || null
+          };
+        } catch {
+          return { extract: "", imageUrl: null };
+        }
+      })();
+
+      const xmlResults = await Promise.all(
+        rssTargets.map(async (t) => ({ ...t, xml: await fetchViaCorsProxy(t.url) }))
+      );
+      const wiki = await wikiPromise;
+
+      const parser = new DOMParser();
+      const rawCandidates = [];
+
+      for (const feed of xmlResults) {
+        if (!feed.xml) continue;
+        const doc = parser.parseFromString(feed.xml, "text/xml");
+        const items = doc.querySelectorAll("item");
+        for (const item of items) {
+          let title = stripSimpleHTML(item.querySelector("title")?.textContent || "");
+          let link = (item.querySelector("link")?.textContent || "").trim();
+          const pubRaw = (item.querySelector("pubDate")?.textContent || "").trim();
+          const descRaw = item.querySelector("description")?.textContent || "";
+          const summary = feed.isBing ? stripSimpleHTML(descRaw) : "";
+
+          let outlet = "";
+          let sourceUrl = "";
+          const sourceEl = item.getElementsByTagName("source")[0] || item.getElementsByTagName("News:Source")[0];
+          if (sourceEl) {
+            outlet = stripSimpleHTML(sourceEl.textContent || "");
+            sourceUrl = sourceEl.getAttribute("url") || "";
+          }
+
+          if (feed.isBing && link.includes("apiclick.aspx")) {
+            try {
+              const targetParam = new URL(link).searchParams.get("url");
+              if (targetParam && targetParam.startsWith("http")) link = targetParam;
+            } catch {}
+          }
+
+          if (!outlet && title.includes(" - ")) {
+            const idx = title.lastIndexOf(" - ");
+            outlet = title.slice(idx + 3).trim();
+            title = title.slice(0, idx).trim();
+          }
+          if (!outlet && link.startsWith("http")) {
+            try { outlet = new URL(link).hostname.replace(/^www\./, ""); } catch {}
+          }
+
+          if (!title || !link.startsWith("http") || !outlet) continue;
+          const ts = Date.parse(pubRaw);
+          rawCandidates.push({
+            title,
+            summary,
+            url: link,
+            outlet,
+            sourceUrl,
+            publishedAt: Number.isNaN(ts) ? new Date().toISOString() : new Date(ts).toISOString(),
+            ts: Number.isNaN(ts) ? Date.now() : ts,
+            region: feed.region
+          });
+        }
+      }
+
+      rawCandidates.sort((a, b) => {
+        const aDirect = a.url.includes("news.google.com") ? 1 : 0;
+        const bDirect = b.url.includes("news.google.com") ? 1 : 0;
+        if (aDirect !== bDirect) return aDirect - bDirect;
+        return b.ts - a.ts;
+      });
+
+      const byOutlet = new Map();
+      const seenTitles = new Set();
+      for (const c of rawCandidates) {
+        if (isPromoText(c.title, c.summary, c.url, c.outlet)) continue;
+        const normT = c.title.toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, " ").trim();
+        if (normT && seenTitles.has(normT)) continue;
+        const src = lookupOutletInDirectory(c.outlet, c.sourceUrl || c.url);
+        const key = src.name.toLowerCase();
+        if (byOutlet.has(key)) continue;
+        if (normT) seenTitles.add(normT);
+        byOutlet.set(key, { cand: c, source: src });
+        if (byOutlet.size >= 16) break;
+      }
+
+      if (byOutlet.size === 0) {
+        state.liveSearchError = "No recent press coverage found (or search proxy busy). Try broader keywords.";
+        state.isGeneratingLive = false;
+        renderSearch();
+        return;
+      }
+
+      const selected = [...byOutlet.values()];
+      const frCount = selected.filter((x) => x.cand.region === "fr").length;
+      const dominantRegion = (isFrQuery || frCount > selected.length / 2) ? "fr" : "global";
+
+      const articles = selected.map(({ cand, source }, idx) => ({
+        id: `live-art-${Date.now()}-${idx}`,
+        title: cand.title,
+        summary: cand.summary,
+        url: cand.url,
+        publishedAt: cand.publishedAt,
+        imageUrl: null,
+        source
+      }));
+
+      const total = articles.length;
+      const leftCount = articles.filter((a) => biasBucket(a.source.bias) === "left").length;
+      const centerCount = articles.filter((a) => biasBucket(a.source.bias) === "center").length;
+      const rightCount = articles.filter((a) => biasBucket(a.source.bias) === "right").length;
+      const leftShare = leftCount / total;
+      const centerShare = centerCount / total;
+      const rightShare = rightCount / total;
+      let isBlindspot = false;
+      let blindspotLabel = null;
+      if (total >= 4) {
+        if (leftCount === 0 && rightShare >= 0.5) { isBlindspot = true; blindspotLabel = "Low Left Coverage"; }
+        else if (rightCount === 0 && leftShare >= 0.5) { isBlindspot = true; blindspotLabel = "Low Right Coverage"; }
+      }
+
+      const resume = [];
+      const seenParas = new Set();
+      for (const art of articles) {
+        const snip = (art.summary || "").trim();
+        if (snip.length >= 45) {
+          const sig = snip.slice(0, 50).toLowerCase();
+          if (!seenParas.has(sig)) {
+            seenParas.add(sig);
+            resume.push(snip);
+          }
+        }
+        if (resume.length >= 2) break;
+      }
+      if (!resume.length) {
+        const names = articles.slice(0, 3).map((a) => a.source.name).join(", ");
+        resume.push(
+          dominantRegion === "fr"
+            ? `Dossier en direct sur « ${trimmed} » regroupant ${total} articles récents publiés notamment par ${names}.`
+            : `Live Sift dossier on “${trimmed}” synthesizing ${total} recent reports from ${names} and international press.`
+        );
+      }
+      if (wiki.extract && resume.length < 3) {
+        resume.push(wiki.extract);
+      }
+      if (resume.length < 3 && articles.length >= 2) {
+        const digest = articles.slice(0, 3).map((a) => `${a.source.name} (${dominantRegion === "fr" ? `« ${a.title} »` : `“${a.title}”`})`).join("; ");
+        resume.push(
+          dominantRegion === "fr"
+            ? `Principaux angles suivis : ${digest}.`
+            : `Key angles highlighted across outlets: ${digest}.`
+        );
+      }
+
+      const lead = articles[0];
+      const leadSummary = resume[0] || lead.title;
+      const leftArt = articles.find((a) => biasBucket(a.source.bias) === "left");
+      const centerArt = articles.find((a) => biasBucket(a.source.bias) === "center");
+      const rightArt = articles.find((a) => biasBucket(a.source.bias) === "right");
+
+      const chronological = [...articles].sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt));
+      let timeline = null;
+      if (chronological.length >= 2) {
+        const picks = [chronological[0]];
+        if (chronological.length >= 3) picks.push(chronological[Math.floor(chronological.length / 2)]);
+        picks.push(chronological[chronological.length - 1]);
+        const seenT = new Set();
+        timeline = [];
+        for (const a of picks) {
+          const k = `${a.source.name}|${a.title}`;
+          if (!seenT.has(k)) {
+            seenT.add(k);
+            timeline.push({ dateLabel: formatPublishedDate(a.publishedAt), text: a.title, outlet: a.source.name });
+          }
+        }
+        if (timeline.length < 2) timeline = null;
+      }
+
+      const storyId = `live-${Date.now()}`;
+      const story = {
+        id: storyId,
+        title: `${trimmed} — Live Sift Brief`,
+        summary: leadSummary,
+        resume,
+        category: "world",
+        region: dominantRegion,
+        publishedAt: lead.publishedAt,
+        imageUrl: wiki.imageUrl || null,
+        leadSource: lead.source,
+        articles,
+        biasBreakdown: {
+          leftCount, centerCount, rightCount,
+          leftShare, centerShare, rightShare,
+          totalSources: total,
+          isBlindspot,
+          blindspotLabel
+        },
+        visionComparison: {
+          placedBias: lead.source.bias || "center",
+          keyDifference: dominantRegion === "fr"
+            ? `Dossier assemblé sur « ${trimmed} » à partir de ${total} médias — angle principal porté par ${lead.source.name}.`
+            : `Live dossier assembled across ${total} outlets for “${trimmed}” — led by ${lead.source.name}.`,
+          leftVision: leftArt ? `${leftArt.source.name}: “${leftArt.title}”` : null,
+          centerVision: centerArt ? `${centerArt.source.name}: “${centerArt.title}”` : null,
+          rightVision: rightArt ? `${rightArt.source.name}: “${rightArt.title}”` : null
+        },
+        timeline,
+        isLiveSearch: true
+      };
+      story.framingComparison = buildFramingComparison(story);
+      story.countryPerspectives = buildCountryPerspectives(story);
+      story.primarySources = detectReferencedPrimarySources(story);
+
+      state.liveStories = [
+        story,
+        ...state.liveStories.filter((s) => s.title.toLowerCase() !== story.title.toLowerCase())
+      ].slice(0, 10);
+      saveJSON(STORAGE_KEYS.liveStories, state.liveStories);
+
+      state.isGeneratingLive = false;
+      renderSearch();
+      openStory(story.id);
+    } catch {
+      state.liveSearchError = "Could not assemble live brief right now. Please try again.";
+      state.isGeneratingLive = false;
+      renderSearch();
+    }
   }
 
   function formatPublishedDate(iso) {
@@ -429,7 +998,8 @@
       <button class="pill-btn ${state.searchAngle === a ? "active" : ""}" data-angle="${a}">${a}</button>
     `).join("");
 
-    const q = state.searchQuery.trim().toLowerCase();
+    const trimmedQ = state.searchQuery.trim();
+    const q = trimmedQ.toLowerCase();
     const base = state.stories.filter((s) => state.settings.includeFrenchNews || s.region !== "fr");
     const angled = base.filter((s) => {
       if (state.searchAngle === "All") return true;
@@ -448,17 +1018,55 @@
       return hay.includes(q);
     });
 
+    const liveMatches = !q
+      ? state.liveStories
+      : state.liveStories.filter((s) => (`${s.title} ${s.summary}`).toLowerCase().includes(q));
+
     const list = document.getElementById("search-list");
-    if (!results.length) {
-      list.innerHTML = `
+    let html = "";
+
+    if (trimmedQ.length >= 2) {
+      html += `
+        <div class="live-dossier-cta-card">
+          <div class="live-dossier-cta-top">
+            <span>✦ ON-DEMAND WEB DOSSIER</span>
+            <span>${state.isGeneratingLive ? "Scanning press…" : "Instant"}</span>
+          </div>
+          <h3 class="live-dossier-title">Build Live Sift Brief for “${escapeHTML(trimmedQ)}”</h3>
+          <p class="live-dossier-sub">Scans global &amp; French press in real time to assemble the summary, Left/Center/Right stand, loaded-word framing, country lens &amp; primary sources.</p>
+          ${state.liveSearchError ? `<p class="live-dossier-err">${escapeHTML(state.liveSearchError)}</p>` : ""}
+          <button id="live-search-trigger-btn" class="live-dossier-btn" ${state.isGeneratingLive ? "disabled" : ""}>
+            <span>${state.isGeneratingLive ? "Assembling live brief…" : "Generate Live Brief"}</span>
+            <span>→</span>
+          </button>
+        </div>
+      `;
+    }
+
+    if (liveMatches.length) {
+      html += `<div class="live-subhead">RECENT LIVE DOSSIERS</div>`;
+      html += liveMatches.map((s) => renderStoryCardHTML(s, false) + `<div class="story-divider"></div>`).join("");
+    }
+
+    if (!results.length && !liveMatches.length && trimmedQ.length < 2) {
+      html += `
         <div class="empty-state">
-          <h3>No matching stories</h3>
-          <p>Try another keyword or perspective filter.</p>
+          <h3>Search any topic</h3>
+          <p>Type any subject—even if it isn’t in today’s feed—to build a live Sift brief with bias, framing, and sources.</p>
+        </div>
+      `;
+    } else if (!results.length && trimmedQ.length >= 2) {
+      html += `
+        <div class="empty-state" style="padding:36px 24px;">
+          <h3>Not in today’s edition</h3>
+          <p>Tap above to pull live press coverage and build an instant brief for “${escapeHTML(trimmedQ)}”.</p>
         </div>
       `;
     } else {
-      renderStoryList(list, results, false);
+      html += results.map((s, idx) => renderStoryCardHTML(s, false) + (idx < results.length - 1 ? `<div class="story-divider"></div>` : "")).join("");
     }
+
+    list.innerHTML = html;
   }
 
   function isSaved(id) {
@@ -491,7 +1099,9 @@
   }
 
   function findStory(id) {
-    return state.stories.find((s) => s.id === id) || state.savedStories.find((s) => s.id === id);
+    return state.stories.find((s) => s.id === id)
+      || state.liveStories.find((s) => s.id === id)
+      || state.savedStories.find((s) => s.id === id);
   }
 
   function uniqueOutletsForBucket(story, bucket) {
@@ -617,6 +1227,104 @@
       `
       : "";
 
+    const primaryItems = (story.primarySources && story.primarySources.length)
+      ? story.primarySources
+      : detectReferencedPrimarySources(story);
+
+    const primarySourcesHTML = primaryItems.length
+      ? `
+        <div class="section-block" style="margin-top:8px;">
+          <div class="section-header">
+            <span class="section-title">PRIMARY SOURCES &amp; DOCUMENTS</span>
+          </div>
+          <div class="surface-card" style="padding:4px 14px;">
+            <div class="primary-source-list">
+              ${primaryItems.map((item) => `
+                <a class="primary-source-row" href="${escapeHTML(item.url)}" target="_blank" rel="noopener">
+                  <span style="font-size:14px;color:var(--secondary);flex-shrink:0;">${item.isDirectLink ? "📄" : "🏛"}</span>
+                  <div style="flex:1;min-width:0;">
+                    <div class="primary-source-title">${escapeHTML(item.title)}</div>
+                    <div class="primary-source-meta">
+                      <span class="primary-kind-pill">${escapeHTML(item.kind)}</span>
+                      <span>· ${escapeHTML(item.domain)}</span>
+                    </div>
+                  </div>
+                  <span style="color:var(--tertiary);font-size:12px;">↗</span>
+                </a>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `
+      : "";
+
+    const framing = story.framingComparison || buildFramingComparison(story);
+    const framingHTML = (framing && framing.items && framing.items.length)
+      ? `
+        <div class="hairline-divider"></div>
+        <div class="section-block">
+          <div class="section-header">
+            <span class="section-title">HOW WORDS SHIFT</span>
+          </div>
+          <div class="surface-card">
+            <p class="key-difference">${escapeHTML(framing.overview)}</p>
+            <div class="framing-list">
+              ${framing.items.map((it) => `
+                <div class="framing-item">
+                  <div class="framing-head">
+                    <span class="framing-source">
+                      <span class="bias-dot" style="background:${biasColorVar(it.bias)}"></span>
+                      ${it.country ? `<span>${escapeHTML(countryFlag(it.country))}</span>` : ""}
+                      <span>${escapeHTML(it.sourceName)}</span>
+                    </span>
+                    <span class="framing-cue-tag">${escapeHTML(it.framingCue)}</span>
+                  </div>
+                  <p class="framing-quote">“${escapeHTML(it.quote)}”</p>
+                  ${it.highlightedTerms && it.highlightedTerms.length ? `
+                    <div class="framing-terms">
+                      <span>Framing words:</span>
+                      ${it.highlightedTerms.map((term) => `
+                        <span class="framing-term-pill" style="color:${biasColorVar(it.bias)};background:color-mix(in srgb, ${biasColorVar(it.bias)} 12%, transparent);">${escapeHTML(term)}</span>
+                      `).join("")}
+                    </div>
+                  ` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `
+      : "";
+
+    const countries = (story.countryPerspectives && story.countryPerspectives.length >= 2)
+      ? story.countryPerspectives
+      : buildCountryPerspectives(story);
+    const countryLensHTML = (countries && countries.length >= 2)
+      ? `
+        <div class="hairline-divider"></div>
+        <div class="section-block">
+          <div class="section-header">
+            <span class="section-title">INTERNATIONAL LENS</span>
+            <span style="font-size:12px;color:var(--tertiary);">${countries.length} countries</span>
+          </div>
+          <div class="surface-card">
+            <div class="country-lens-list">
+              ${countries.map((c) => `
+                <div class="country-lens-item">
+                  <div class="country-head">
+                    <span>${escapeHTML(c.flag)}</span>
+                    <span>${escapeHTML(c.country)} Press</span>
+                    <span class="country-outlets">· ${escapeHTML(c.outlets.slice(0, 2).join(", "))}${c.outlets.length > 2 ? ` +${c.outlets.length - 2}` : ""}</span>
+                  </div>
+                  <p class="country-summary">${escapeHTML(c.angleSummary)}</p>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `
+      : "";
+
     const allSourcesHTML = (story.articles || []).length > 1
       ? `
         <div class="section-block">
@@ -624,11 +1332,14 @@
             <span class="section-title">ALL SOURCES (${story.articles.length})</span>
           </div>
           <div>
-            ${story.articles.map((art) => `
+            ${story.articles.map((art) => {
+              const c = art.source?.country || inferCountry(art.source?.domain, art.source?.name, story.region);
+              return `
               <a class="source-row" href="${escapeHTML(art.url)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(art.source?.bias || "center")}">
                 <div style="min-width:0;flex:1;">
                   <div class="source-row-top">
                     <span class="bias-dot" style="background:${biasColorVar(art.source?.bias)}"></span>
+                    <span>${escapeHTML(countryFlag(c))}</span>
                     <span class="source-row-name">${escapeHTML(art.source?.name || "")}</span>
                     <span style="color:var(--tertiary);">·</span>
                     <span style="color:var(--secondary);">${escapeHTML(BIAS_LABELS[art.source?.bias] || "Center")}</span>
@@ -639,7 +1350,8 @@
                 </div>
                 <span style="color:var(--tertiary);font-size:12px;padding-top:2px;">↗</span>
               </a>
-            `).join("")}
+            `;
+            }).join("")}
           </div>
         </div>
       `
@@ -647,6 +1359,7 @@
 
     container.innerHTML = `
       <div class="story-meta">
+        ${story.isLiveSearch ? `<span class="live-badge">LIVE DOSSIER</span>` : ""}
         <span>${escapeHTML((story.category || "world").toUpperCase())}</span>
         <span class="dot-sep">·</span>
         <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
@@ -670,6 +1383,8 @@
           <span>↗</span>
         </a>
       ` : ""}
+
+      ${primarySourcesHTML}
 
       ${timelineHTML}
 
@@ -704,6 +1419,10 @@
           </div>
         </div>
       </div>
+
+      ${framingHTML}
+
+      ${countryLensHTML}
 
       <div class="hairline-divider"></div>
 
@@ -856,19 +1575,32 @@
 
     const searchInput = document.getElementById("search-input");
     const searchClear = document.getElementById("search-clear");
+    searchInput.placeholder = "Any topic, headline, or outlet";
     searchInput.addEventListener("input", () => {
       state.searchQuery = searchInput.value;
+      state.liveSearchError = "";
       searchClear.classList.toggle("hidden", !searchInput.value);
       renderSearch();
+    });
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        generateLiveTopicDossier(searchInput.value);
+      }
     });
     searchClear.addEventListener("click", () => {
       searchInput.value = "";
       state.searchQuery = "";
+      state.liveSearchError = "";
       searchClear.classList.add("hidden");
       renderSearch();
     });
 
     document.body.addEventListener("click", (e) => {
+      if (e.target.closest("#live-search-trigger-btn")) {
+        generateLiveTopicDossier(state.searchQuery);
+        return;
+      }
       if (e.target.closest("#open-brief-btn")) {
         openBrief(0);
         return;
@@ -1003,11 +1735,21 @@
     }
   }
 
+  async function loadOutletDirectory() {
+    try {
+      const res = await fetch("./outlet_directory.json");
+      if (res.ok) {
+        state.outletDirectory = await res.json();
+      }
+    } catch {}
+  }
+
   applyTheme();
   setupInstallBanner();
   wireEvents();
   registerSW();
   renderAll();
+  loadOutletDirectory();
   loadFeed(false);
 
   setInterval(() => loadFeed(false), 15 * 60 * 1000);

@@ -17,6 +17,7 @@
 		5F6AEADA520E5D8D01291631 /* FeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24EDC3531142C71AF8E68155 /* FeedView.swift */; };
 		630D6232F858E2E755F3CE62 /* SiftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C500888A6085BCD2AF0E9972 /* SiftApp.swift */; };
 		6E4DE5C6945CDEBCA41B7C4F /* sources.json in Resources */ = {isa = PBXBuildFile; fileRef = F9BF9F2F621868E4A701D30B /* sources.json */; };
+		70B97FF1D7E252E7C38AF228 /* StoryEnrichmentAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDCF80295C2EF30C7E06EAA8 /* StoryEnrichmentAnalyzer.swift */; };
 		76DBCC3CAE5A366EC4F46355 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00A5D441083793F6BB89040 /* RootView.swift */; };
 		7B121199F60F3C4DEFB487EE /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD65261FCD200436A8C28615 /* SearchView.swift */; };
 		9303B0E41F61643B733577BC /* SiftWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF7FCE262EA406D778A07149 /* SiftWidget.swift */; };
@@ -30,6 +31,7 @@
 		D6B443E954FBBE4424E6D070 /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265C9623A8F7383120C491C9 /* SavedView.swift */; };
 		E28E5E15EA77284F34B747EA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 08B127D3491D0E77696F1D55 /* Assets.xcassets */; };
 		EB0CC8462F700C8EDB1DA936 /* VisionGuideSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48C911CD5A1A7B57927B0C63 /* VisionGuideSheet.swift */; };
+		ED0B6859E24A3C6B6F29190B /* LiveTopicSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C82052290543FD66AB8180E /* LiveTopicSearchService.swift */; };
 		F42800371E6E7592EC714500 /* StoryBriefService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D051473BAAAB66C7261B100 /* StoryBriefService.swift */; };
 		FC92021D41CD0C77623DEB5F /* OnDeviceRSSService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 542C8C8C1D1DE605BF1E0D9B /* OnDeviceRSSService.swift */; };
 /* End PBXBuildFile section */
@@ -74,6 +76,7 @@
 		7170CF530607BDBE0F1617CC /* BiasMicroViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiasMicroViews.swift; sourceTree = "<group>"; };
 		77A4B810EEAC092AB1EC1561 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
 		83F1E620B355264054A5E665 /* EditorialTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorialTheme.swift; sourceTree = "<group>"; };
+		9C82052290543FD66AB8180E /* LiveTopicSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTopicSearchService.swift; sourceTree = "<group>"; };
 		A42FD2002051E11C12D8E3B0 /* NewsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsModels.swift; sourceTree = "<group>"; };
 		A603F4133A9DBA29BE3C4362 /* StoryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryRow.swift; sourceTree = "<group>"; };
 		A96C2AF4EE27F675995DF619 /* VisionAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionAnalysisService.swift; sourceTree = "<group>"; };
@@ -85,6 +88,7 @@
 		EBED1DF6CCB49985373ED5D1 /* MorningBriefView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningBriefView.swift; sourceTree = "<group>"; };
 		F00A5D441083793F6BB89040 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		F9BF9F2F621868E4A701D30B /* sources.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sources.json; sourceTree = "<group>"; };
+		FDCF80295C2EF30C7E06EAA8 /* StoryEnrichmentAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryEnrichmentAnalyzer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -145,9 +149,11 @@
 		9109BB7525CC8F7340B220F2 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				9C82052290543FD66AB8180E /* LiveTopicSearchService.swift */,
 				35ADDC2D96C971DB974D026D /* NewsStore.swift */,
 				542C8C8C1D1DE605BF1E0D9B /* OnDeviceRSSService.swift */,
 				6D051473BAAAB66C7261B100 /* StoryBriefService.swift */,
+				FDCF80295C2EF30C7E06EAA8 /* StoryEnrichmentAnalyzer.swift */,
 				A96C2AF4EE27F675995DF619 /* VisionAnalysisService.swift */,
 			);
 			path = Services;
@@ -303,6 +309,7 @@
 				A46772F7AD65BAC05E40E5EA /* BiasMicroViews.swift in Sources */,
 				5919B28066421E9ED3B5728A /* EditorialTheme.swift in Sources */,
 				5F6AEADA520E5D8D01291631 /* FeedView.swift in Sources */,
+				ED0B6859E24A3C6B6F29190B /* LiveTopicSearchService.swift in Sources */,
 				CB2D89EF182ACFAA88AC54A0 /* MorningBriefView.swift in Sources */,
 				B582DE392F7CF7CFF2C82891 /* NewsModels.swift in Sources */,
 				59A0C4DE3E5F697611DAA6A3 /* NewsStore.swift in Sources */,
@@ -315,6 +322,7 @@
 				630D6232F858E2E755F3CE62 /* SiftApp.swift in Sources */,
 				F42800371E6E7592EC714500 /* StoryBriefService.swift in Sources */,
 				52E3BEBC9B5286068B2E8BC0 /* StoryDetailView.swift in Sources */,
+				70B97FF1D7E252E7C38AF228 /* StoryEnrichmentAnalyzer.swift in Sources */,
 				1A15ED636BDE063DBBD8EF4E /* StoryRow.swift in Sources */,
 				C8C2B25A71C8578C4CDFB255 /* VisionAnalysisService.swift in Sources */,
 				EB0CC8462F700C8EDB1DA936 /* VisionGuideSheet.swift in Sources */,

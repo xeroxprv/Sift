@@ -9,6 +9,7 @@ final class NewsStore: ObservableObject {
     @Published var lastError: String?
     @Published var selectedFilter: FeedFilter = .all
     @Published var savedStories: [StoryItem] = []
+    @Published var liveSearchStories: [StoryItem] = []
     @Published var readingBalance: ReadingBalance = ReadingBalance()
     @Published var completedBriefIDs: Set<String> = []
     @Published var deepLinkedStory: StoryItem?
@@ -72,6 +73,7 @@ final class NewsStore: ObservableObject {
         }
 
         self.savedStories = loadSavedStories()
+        self.liveSearchStories = loadLiveSearchStories()
         loadInitialFeed()
 
         Task {
@@ -138,7 +140,9 @@ final class NewsStore: ObservableObject {
         }
         if url.host == "story" {
             let storyID = url.pathComponents.dropFirst().first ?? ""
-            if let match = stories.first(where: { $0.id == storyID }) ?? savedStories.first(where: { $0.id == storyID }) {
+            if let match = stories.first(where: { $0.id == storyID })
+                ?? savedStories.first(where: { $0.id == storyID })
+                ?? liveSearchStories.first(where: { $0.id == storyID }) {
                 deepLinkedStory = match
             } else if let first = stories.first {
                 deepLinkedStory = first
@@ -224,6 +228,15 @@ final class NewsStore: ObservableObject {
         persistSavedStories()
     }
 
+    func saveLiveSearchStory(_ story: StoryItem) {
+        liveSearchStories.removeAll { $0.id == story.id || $0.title.caseInsensitiveCompare(story.title) == .orderedSame }
+        liveSearchStories.insert(story, at: 0)
+        if liveSearchStories.count > 10 {
+            liveSearchStories = Array(liveSearchStories.prefix(10))
+        }
+        persistLiveSearchStories()
+    }
+
     func recordArticleRead(_ article: ArticleItem) {
         readingBalance.record(bias: article.source.bias)
         if let encoded = try? JSONEncoder().encode(readingBalance) {
@@ -263,11 +276,15 @@ final class NewsStore: ObservableObject {
     }
 
     private func cacheFileURL() -> URL? {
-        appSupportDirectory()?.appendingPathComponent("feed_cache_v6.json")
+        appSupportDirectory()?.appendingPathComponent("feed_cache_v7.json")
     }
 
     private func savedFileURL() -> URL? {
         appSupportDirectory()?.appendingPathComponent("saved_stories.json")
+    }
+
+    private func liveSearchFileURL() -> URL? {
+        appSupportDirectory()?.appendingPathComponent("live_searches.json")
     }
 
     private func loadSavedStories() -> [StoryItem] {
@@ -282,6 +299,21 @@ final class NewsStore: ObservableObject {
     private func persistSavedStories() {
         guard let url = savedFileURL(),
               let data = try? JSONEncoder().encode(savedStories) else { return }
+        try? data.write(to: url, options: .atomic)
+    }
+
+    private func loadLiveSearchStories() -> [StoryItem] {
+        guard let url = liveSearchFileURL(),
+              let data = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode([StoryItem].self, from: data) else {
+            return []
+        }
+        return decoded
+    }
+
+    private func persistLiveSearchStories() {
+        guard let url = liveSearchFileURL(),
+              let data = try? JSONEncoder().encode(liveSearchStories) else { return }
         try? data.write(to: url, options: .atomic)
     }
 

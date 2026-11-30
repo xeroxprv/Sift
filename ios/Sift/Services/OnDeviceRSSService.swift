@@ -330,7 +330,7 @@ enum OnDeviceRSSService {
             let ageHours = max(0.0, now.timeIntervalSince(leadPublished) / 3600.0)
             let score = exp(-ageHours / 10.0) * (1.0 + 0.30 * log2(Double(max(1, total))))
 
-            let item = StoryItem(
+            let baseItem = StoryItem(
                 id: String(storyID.hashValue),
                 title: lead.title,
                 summary: summary,
@@ -345,6 +345,33 @@ enum OnDeviceRSSService {
                 perspective: perspective,
                 visionComparison: nil,
                 timeline: timeline
+            )
+            let framing = StoryEnrichmentAnalyzer.framingComparison(for: baseItem)
+            let countries = StoryEnrichmentAnalyzer.countryPerspectives(for: articles, isFrench: lead.region == "fr")
+            let primaryRefs = StoryEnrichmentAnalyzer.detectReferencedPrimarySources(
+                title: lead.title,
+                summary: summary,
+                paragraphs: resumeParagraphs,
+                existing: []
+            )
+            let item = StoryItem(
+                id: baseItem.id,
+                title: baseItem.title,
+                summary: baseItem.summary,
+                resume: baseItem.resume,
+                category: baseItem.category,
+                region: baseItem.region,
+                publishedAt: baseItem.publishedAt,
+                imageUrl: baseItem.imageUrl,
+                leadSource: baseItem.leadSource,
+                articles: baseItem.articles,
+                biasBreakdown: baseItem.biasBreakdown,
+                perspective: baseItem.perspective,
+                visionComparison: nil,
+                timeline: baseItem.timeline,
+                framingComparison: framing,
+                countryPerspectives: countries,
+                primarySources: primaryRefs.isEmpty ? nil : primaryRefs
             )
             ranked.append((score, item))
         }
@@ -447,22 +474,37 @@ enum OnDeviceRSSService {
         )
     }
 
-    static func lookupOutlet(_ name: String, in directory: [String: DirectoryOutlet]) -> SourceSummary {
+    static func lookupOutlet(_ name: String, sourceURL: String? = nil, in directory: [String: DirectoryOutlet]) -> SourceSummary {
         let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let key = clean.lowercased()
+        let urlHost = sourceURL.flatMap { URL(string: $0)?.host?.lowercased() }.map { $0.hasPrefix("www.") ? String($0.dropFirst(4)) : $0 }
+
+        func makeSummary(from entry: DirectoryOutlet) -> SourceSummary {
+            let country = entry.country ?? CountryFlagMapper.inferCountry(domain: entry.domain, outletName: entry.name)
+            return SourceSummary(
+                id: entry.domain,
+                name: entry.name,
+                domain: entry.domain,
+                bias: entry.bias,
+                factuality: entry.factuality,
+                ownership: entry.ownership,
+                country: country
+            )
+        }
+
         if let entry = directory[key] {
-            return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality, ownership: entry.ownership)
+            return makeSummary(from: entry)
         }
         let stripped = key
             .replacingOccurrences(of: ".com", with: "")
             .replacingOccurrences(of: ".fr", with: "")
             .trimmingCharacters(in: .whitespacesAndNewlines)
         if let entry = directory[stripped] {
-            return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality, ownership: entry.ownership)
+            return makeSummary(from: entry)
         }
         for (dirKey, entry) in directory where dirKey.count >= 5 {
             if dirKey.contains(key) || key.contains(dirKey) {
-                return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality, ownership: entry.ownership)
+                return makeSummary(from: entry)
             }
         }
 
@@ -480,13 +522,16 @@ enum OnDeviceRSSService {
         }
 
         let slug = key.components(separatedBy: CharacterSet.alphanumerics.inverted).joined()
+        let domain = urlHost ?? "\(slug.isEmpty ? "outlet" : slug).news"
+        let country = CountryFlagMapper.inferCountry(domain: domain, outletName: clean)
         return SourceSummary(
             id: slug.isEmpty ? clean : slug,
             name: clean,
-            domain: "\(slug.isEmpty ? "outlet" : slug).news",
+            domain: domain,
             bias: inferred,
             factuality: .mostlyFactual,
-            ownership: "Independent media"
+            ownership: "Independent media",
+            country: country
         )
     }
 
@@ -528,6 +573,7 @@ struct DirectoryOutlet: Codable {
     let bias: BiasRating
     let factuality: FactualityRating
     let ownership: String?
+    let country: String?
 }
 
 private struct RawRSSArticle {

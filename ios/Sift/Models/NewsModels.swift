@@ -98,6 +98,7 @@ struct SourceConfig: Codable, Identifiable, Hashable {
     let bias: BiasRating
     let factuality: FactualityRating
     let ownership: String?
+    let country: String?
 
     var summary: SourceSummary {
         SourceSummary(
@@ -106,7 +107,8 @@ struct SourceConfig: Codable, Identifiable, Hashable {
             domain: domain,
             bias: bias,
             factuality: factuality,
-            ownership: ownership
+            ownership: ownership,
+            country: country
         )
     }
 }
@@ -118,6 +120,30 @@ struct SourceSummary: Codable, Identifiable, Hashable {
     let bias: BiasRating
     let factuality: FactualityRating
     let ownership: String?
+    let country: String?
+
+    init(
+        id: String,
+        name: String,
+        domain: String,
+        bias: BiasRating,
+        factuality: FactualityRating,
+        ownership: String?,
+        country: String? = nil
+    ) {
+        self.id = id
+        self.name = name
+        self.domain = domain
+        self.bias = bias
+        self.factuality = factuality
+        self.ownership = ownership
+        self.country = country
+    }
+
+    var countryFlag: String? {
+        guard let country, !country.isEmpty else { return nil }
+        return CountryFlagMapper.flag(for: country)
+    }
 }
 
 struct ArticleItem: Codable, Identifiable, Hashable {
@@ -175,6 +201,39 @@ struct TimelineMilestone: Codable, Hashable, Identifiable {
     let dateLabel: String
     let text: String
     let outlet: String?
+}
+
+struct FramingItem: Codable, Hashable, Identifiable {
+    var id: String { "\(sourceName)|\(quote.prefix(32))" }
+    let sourceName: String
+    let bias: BiasRating
+    let country: String?
+    let framingCue: String
+    let quote: String
+    let highlightedTerms: [String]
+}
+
+struct FramingComparison: Codable, Hashable {
+    let overview: String
+    let items: [FramingItem]
+}
+
+struct CountryPerspectiveItem: Codable, Hashable, Identifiable {
+    var id: String { country }
+    let country: String
+    let flag: String
+    let outlets: [String]
+    let articleCount: Int
+    let angleSummary: String
+}
+
+struct PrimarySourceItem: Codable, Hashable, Identifiable {
+    var id: String { url }
+    let title: String
+    let kind: String
+    let domain: String
+    let url: String
+    let isDirectLink: Bool
 }
 
 enum ImageURLUpgrader {
@@ -246,6 +305,50 @@ struct StoryItem: Codable, Identifiable, Hashable {
     let perspective: PerspectiveSummary?
     let visionComparison: VisionComparison?
     let timeline: [TimelineMilestone]?
+    let framingComparison: FramingComparison?
+    let countryPerspectives: [CountryPerspectiveItem]?
+    let primarySources: [PrimarySourceItem]?
+    let isLiveSearch: Bool?
+
+    init(
+        id: String,
+        title: String,
+        summary: String,
+        resume: [String]?,
+        category: String,
+        region: String,
+        publishedAt: String,
+        imageUrl: String?,
+        leadSource: SourceSummary,
+        articles: [ArticleItem],
+        biasBreakdown: BiasBreakdown,
+        perspective: PerspectiveSummary?,
+        visionComparison: VisionComparison?,
+        timeline: [TimelineMilestone]?,
+        framingComparison: FramingComparison? = nil,
+        countryPerspectives: [CountryPerspectiveItem]? = nil,
+        primarySources: [PrimarySourceItem]? = nil,
+        isLiveSearch: Bool? = nil
+    ) {
+        self.id = id
+        self.title = title
+        self.summary = summary
+        self.resume = resume
+        self.category = category
+        self.region = region
+        self.publishedAt = publishedAt
+        self.imageUrl = imageUrl
+        self.leadSource = leadSource
+        self.articles = articles
+        self.biasBreakdown = biasBreakdown
+        self.perspective = perspective
+        self.visionComparison = visionComparison
+        self.timeline = timeline
+        self.framingComparison = framingComparison
+        self.countryPerspectives = countryPerspectives
+        self.primarySources = primarySources
+        self.isLiveSearch = isLiveSearch
+    }
 
     var parsedDate: Date {
         EditorialDateParser.parse(publishedAt) ?? .distantPast
