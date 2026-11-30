@@ -169,16 +169,31 @@
       renderAll();
     }
 
-    try {
-      const res = await fetch(`./feed.json?t=${Date.now()}`, { cache: "no-store" });
-      if (res.ok) {
+    const fetchFeedFrom = async (url) => {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return null;
         const payload = await res.json();
-        if (payload && Array.isArray(payload.stories)) {
-          state.stories = payload.stories;
-          state.generatedAt = payload.generatedAt || "";
-          saveJSON(STORAGE_KEYS.feedCache, payload);
-          renderAll();
-        }
+        return payload && Array.isArray(payload.stories) && payload.stories.length > 0 ? payload : null;
+      } catch {
+        return null;
+      }
+    };
+
+    try {
+      const ts = Date.now();
+      const candidates = await Promise.all([
+        fetchFeedFrom(`https://raw.githubusercontent.com/xeroxprv/Sift/main/docs/feed.json?t=${ts}`),
+        fetchFeedFrom(`./feed.json?t=${ts}`)
+      ]);
+      const valid = candidates.filter(Boolean);
+      if (valid.length > 0) {
+        valid.sort((a, b) => (Date.parse(b.generatedAt || 0) || 0) - (Date.parse(a.generatedAt || 0) || 0));
+        const newest = valid[0];
+        state.stories = newest.stories;
+        state.generatedAt = newest.generatedAt || "";
+        saveJSON(STORAGE_KEYS.feedCache, newest);
+        renderAll();
       }
     } catch {
       // stay on cached feed offline
@@ -994,4 +1009,11 @@
   registerSW();
   renderAll();
   loadFeed(false);
+
+  setInterval(() => loadFeed(false), 15 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      loadFeed(false);
+    }
+  });
 })();

@@ -2,7 +2,7 @@ name: Update Sift News Feed
 
 on:
   schedule:
-    - cron: "0 */3 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,15 +25,17 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           uv run --project backend python backend/pipeline.py --output docs/feed.json
+          cp docs/feed.json ios/Sift/Resources/seed_feed.json
 
       - name: Commit updated feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/feed.json docs/archive.json
+          git add docs/feed.json docs/archive.json ios/Sift/Resources/seed_feed.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update Sift news feed [skip ci]"
-            git push
+            git commit -m "Update Sift news feed ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git pull --rebase -X ours origin main
+            git push origin main
           else
-            echo "No changes to docs/feed.json or docs/archive.json"
+            echo "No changes to feed"
           fi

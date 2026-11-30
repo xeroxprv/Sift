@@ -75,7 +75,7 @@ struct SiftWidgetEntry: TimelineEntry {
 }
 
 struct SiftTimelineProvider: TimelineProvider {
-    private static let feedURL = URL(string: "https://xeroxprv.github.io/Sift/feed.json")!
+    private static let feedURL = URL(string: "https://raw.githubusercontent.com/xeroxprv/Sift/main/docs/feed.json")!
 
     func placeholder(in context: Context) -> SiftWidgetEntry {
         SiftWidgetEntry(date: Date(), stories: Self.sampleStories())
