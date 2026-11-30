@@ -261,7 +261,7 @@ def extract_image_url(entry: Any, raw_html_blocks: list[str]) -> str | None:
     return None
 
 
-def parse_entry_datetime(entry: Any, fallback_now: datetime) -> datetime:
+def parse_entry_datetime(entry: Any) -> datetime | None:
     for key in ("published_parsed", "updated_parsed", "created_parsed"):
         parsed_struct = entry.get(key)
         if parsed_struct:
@@ -270,7 +270,7 @@ def parse_entry_datetime(entry: Any, fallback_now: datetime) -> datetime:
                 return datetime.fromtimestamp(ts, tz=timezone.utc)
             except Exception:
                 continue
-    return fallback_now
+    return None
 
 
 def stable_hash(value: str, length: int = 16) -> str:
@@ -302,6 +302,7 @@ def fetch_single_feed(source: dict[str, Any], now: datetime) -> tuple[str, list[
         "domain": source["domain"],
         "bias": source["bias"],
         "factuality": source["factuality"],
+        "ownership": source.get("ownership") or "Independent media",
     }
 
     for entry in parsed.entries[:30]:
@@ -310,7 +311,7 @@ def fetch_single_feed(source: dict[str, Any], now: datetime) -> tuple[str, list[
         if not title or not link.startswith("http"):
             continue
 
-        published_dt = parse_entry_datetime(entry, now)
+        published_dt = parse_entry_datetime(entry) or now
         if published_dt < cutoff:
             continue
 
@@ -367,6 +368,7 @@ def lookup_outlet_metadata(outlet_name: str, directory: dict[str, dict[str, str]
             "domain": entry["domain"],
             "bias": entry["bias"],
             "factuality": entry["factuality"],
+            "ownership": entry.get("ownership") or "Independent media",
         }
 
     stripped = re.sub(r"\.(com|fr|co\.uk|org|net)$", "", key).strip()
@@ -378,6 +380,7 @@ def lookup_outlet_metadata(outlet_name: str, directory: dict[str, dict[str, str]
             "domain": entry["domain"],
             "bias": entry["bias"],
             "factuality": entry["factuality"],
+            "ownership": entry.get("ownership") or "Independent media",
         }
 
     for dir_key, entry in directory.items():
@@ -388,6 +391,7 @@ def lookup_outlet_metadata(outlet_name: str, directory: dict[str, dict[str, str]
                 "domain": entry["domain"],
                 "bias": entry["bias"],
                 "factuality": entry["factuality"],
+                "ownership": entry.get("ownership") or "Independent media",
             }
 
     inferred_bias = "center"
@@ -407,6 +411,7 @@ def lookup_outlet_metadata(outlet_name: str, directory: dict[str, dict[str, str]
         "domain": f"{slug}.news",
         "bias": inferred_bias,
         "factuality": "mostly_factual",
+        "ownership": "Independent media",
     }
 
 
@@ -430,7 +435,7 @@ def fetch_google_news_cluster_feed(
     results: list[RawArticle] = []
 
     for entry in parsed.entries[:40]:
-        published_dt = parse_entry_datetime(entry, now)
+        published_dt = parse_entry_datetime(entry) or now
         if published_dt < cutoff:
             continue
 
@@ -1020,7 +1025,10 @@ def _select_resume_paragraphs(candidates: list[str], title: str, lead_summary: s
     return chosen
 
 
-def populate_story_resumes(stories: list[dict[str, Any]], full_texts_by_story: dict[str, list[str]]) -> None:
+def populate_story_resumes(
+    stories: list[dict[str, Any]],
+    full_texts_by_story: dict[str, list[str]],
+) -> dict[str, list[str]]:
     urls_to_fetch: dict[str, list[str]] = {}
     for story in stories:
         rss_paras: list[str] = []
@@ -1047,6 +1055,7 @@ def populate_story_resumes(stories: list[dict[str, Any]], full_texts_by_story: d
                 url = future_map[fut]
                 fetched_by_url[url] = fut.result()
 
+    all_paragraphs_by_story: dict[str, list[str]] = {}
     for story in stories:
         candidates: list[str] = []
         hd_images: list[str] = []
@@ -1059,13 +1068,191 @@ def populate_story_resumes(stories: list[dict[str, Any]], full_texts_by_story: d
         if hd_images and _looks_low_res_url(story.get("imageUrl")):
             story["imageUrl"] = hd_images[0]
 
+        for txt in full_texts_by_story.get(story["id"], []):
+            candidates.extend(_split_into_paragraphs(txt))
+
+        all_paragraphs_by_story[story["id"]] = candidates
+
         if not story.get("resume"):
-            for txt in full_texts_by_story.get(story["id"], []):
-                candidates.extend(_split_into_paragraphs(txt))
             if not candidates and story["summary"]:
                 candidates.append(story["summary"])
             selected = _select_resume_paragraphs(candidates, story["title"], story["summary"])
             story["resume"] = selected or ([story["summary"]] if story["summary"] else [])
+
+    return all_paragraphs_by_story
+
+
+DATE_CUE_PATTERNS = [
+    re.compile(r"\b(Le \d{1,2} (?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)(?: \d{4})?)\b", re.I),
+    re.compile(r"\b((?:En|Depuis) (?:19|20)\d{2})\b", re.I),
+    re.compile(r"\b(La semaine dernière|Le mois dernier|L’an dernier)\b", re.I),
+    re.compile(r"\b(On (?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}(?:, \d{4})?))\b", re.I),
+    re.compile(r"\b((?:In|Since) (?:19|20)\d{2})\b", re.I),
+    re.compile(r"\b(Last (?:week|month|year)|Earlier this (?:week|month))\b", re.I),
+]
+
+
+def _format_short_iso(iso_str: str, include_time: bool = False) -> str:
+    try:
+        dt = datetime.strptime(iso_str, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return dt.strftime("%d %b %Y · %H:%M" if include_time else "%d %b %Y").lstrip("0")
+    except Exception:
+        return iso_str[:10]
+
+
+def _extract_dated_background_milestones(
+    paragraphs: list[str],
+    lead_outlet: str,
+    title: str,
+) -> list[dict[str, Any]]:
+    milestones: list[dict[str, Any]] = []
+    seen_labels: set[str] = set()
+    norm_title = title.lower()[:50]
+
+    for para in paragraphs[:12]:
+        for sent in re.split(r"(?<=[.!?])\s+", para):
+            s = sent.strip()
+            if len(s) < 45 or len(s) > 190 or s.lower()[:50] == norm_title:
+                continue
+            for pat in DATE_CUE_PATTERNS:
+                m = pat.search(s)
+                if m:
+                    label = m.group(1).strip()
+                    key = label.lower()
+                    if key in seen_labels:
+                        break
+                    seen_labels.add(key)
+                    text = s if len(s) <= 145 else s[:142].rsplit(" ", 1)[0] + "…"
+                    milestones.append({
+                        "dateLabel": label,
+                        "text": text,
+                        "outlet": lead_outlet,
+                    })
+                    break
+            if len(milestones) >= 2:
+                return milestones
+    return milestones
+
+
+def build_story_timelines(
+    stories: list[dict[str, Any]],
+    all_paragraphs_by_story: dict[str, list[str]],
+    archive_path: Path,
+    now: datetime,
+) -> None:
+    archive_entries: list[dict[str, Any]] = []
+    if archive_path.exists():
+        try:
+            archive_entries = json.loads(archive_path.read_text(encoding="utf-8"))
+        except Exception:
+            archive_entries = []
+
+    cutoff_14d = now - timedelta(days=14)
+    fresh_archive: list[dict[str, Any]] = []
+    for entry in archive_entries:
+        try:
+            dt = datetime.strptime(entry["publishedAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            if dt >= cutoff_14d:
+                entry["_dt"] = dt
+                entry["_toks"] = _tokens_for_resume(entry.get("title", ""))
+                fresh_archive.append(entry)
+        except Exception:
+            continue
+
+    for story in stories:
+        story_dt = datetime.strptime(story["publishedAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        story_toks = _tokens_for_resume(story["title"])
+        milestones: list[dict[str, Any]] = []
+
+        # 1. Past runs from rolling 14-day archive (>= 4h earlier)
+        matched_archive: list[tuple[datetime, dict[str, Any]]] = []
+        for arch in fresh_archive:
+            if arch.get("region") != story["region"]:
+                continue
+            if (story_dt - arch["_dt"]).total_seconds() < 4 * 3600:
+                continue
+            inter = len(story_toks & arch["_toks"])
+            union = len(story_toks | arch["_toks"])
+            if inter >= 2 and union > 0 and (inter / union) >= 0.34:
+                matched_archive.append((arch["_dt"], arch))
+
+        matched_archive.sort(key=lambda pair: pair[0])
+        for dt, arch in matched_archive[:2]:
+            milestones.append({
+                "dateLabel": _format_short_iso(arch["publishedAt"]),
+                "text": arch["title"],
+                "outlet": arch.get("outlet"),
+            })
+
+        # 2. Dated background context inside article paragraphs
+        if len(milestones) < 2:
+            paras = all_paragraphs_by_story.get(story["id"], []) + (story.get("resume") or [])
+            bg = _extract_dated_background_milestones(paras, story["leadSource"]["name"], story["title"])
+            milestones.extend(bg[: max(0, 2 - len(milestones))])
+
+        # 3. Multi-outlet timing span within today's cluster (>= 60 min apart)
+        arts = story.get("articles") or []
+        if len(arts) >= 2:
+            dated_arts: list[tuple[datetime, dict[str, Any]]] = []
+            for a in arts:
+                try:
+                    adt = datetime.strptime(a["publishedAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                    dated_arts.append((adt, a))
+                except Exception:
+                    continue
+            if len(dated_arts) >= 2:
+                dated_arts.sort(key=lambda pair: pair[0])
+                earliest_dt, earliest_art = dated_arts[0]
+                latest_dt, _ = dated_arts[-1]
+                if (latest_dt - earliest_dt).total_seconds() >= 3600 and len(milestones) < 3:
+                    milestones.append({
+                        "dateLabel": _format_short_iso(earliest_art["publishedAt"], include_time=True),
+                        "text": earliest_art["title"],
+                        "outlet": earliest_art["source"]["name"],
+                    })
+
+        # 4. Current milestone at the end if we have at least 1 prior milestone
+        if milestones:
+            milestones.append({
+                "dateLabel": _format_short_iso(story["publishedAt"], include_time=True),
+                "text": story["title"],
+                "outlet": story["leadSource"]["name"],
+            })
+            story["timeline"] = milestones[:4]
+        else:
+            story["timeline"] = None
+
+    # Update rolling archive
+    seen_titles: set[str] = set()
+    updated_archive: list[dict[str, Any]] = []
+    for story in stories:
+        norm_t = re.sub(r"[^a-z0-9à-ÿ]+", " ", story["title"].lower()).strip()
+        if norm_t and norm_t not in seen_titles:
+            seen_titles.add(norm_t)
+            updated_archive.append({
+                "id": story["id"],
+                "title": story["title"],
+                "publishedAt": story["publishedAt"],
+                "outlet": story["leadSource"]["name"],
+                "region": story["region"],
+            })
+
+    for arch in sorted(fresh_archive, key=lambda e: e["_dt"], reverse=True):
+        norm_t = re.sub(r"[^a-z0-9à-ÿ]+", " ", arch.get("title", "").lower()).strip()
+        if norm_t and norm_t not in seen_titles:
+            seen_titles.add(norm_t)
+            updated_archive.append({
+                "id": arch.get("id", ""),
+                "title": arch["title"],
+                "publishedAt": arch["publishedAt"],
+                "outlet": arch.get("outlet"),
+                "region": arch.get("region", "global"),
+            })
+        if len(updated_archive) >= 500:
+            break
+
+    archive_path.parent.mkdir(parents=True, exist_ok=True)
+    archive_path.write_text(json.dumps(updated_archive, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def build_stories(clusters: list[list[RawArticle]], now: datetime) -> tuple[list[dict[str, Any]], dict[str, list[str]]]:
@@ -1078,7 +1265,7 @@ def build_stories(clusters: list[list[RawArticle]], now: datetime) -> tuple[list
             key=lambda a: (0 if "news.google.com" not in a.url else 1, -a.published_at.timestamp()),
         )
         lead = pick_lead_article(sorted_cluster)
-        latest_dt = max(a.published_at for a in sorted_cluster)
+        lead_dt = lead.published_at
 
         category_counts = Counter(a.category for a in sorted_cluster)
         primary_category = category_counts.most_common(1)[0][0]
@@ -1113,7 +1300,7 @@ def build_stories(clusters: list[list[RawArticle]], now: datetime) -> tuple[list
             for a in sorted_cluster
         ]
 
-        age_hours = max(0.0, (now - latest_dt).total_seconds() / 3600.0)
+        age_hours = max(0.0, (now - lead_dt).total_seconds() / 3600.0)
         rank_score = math.exp(-age_hours / 10.0) * (1.0 + 0.30 * math.log2(max(1, len(sorted_cluster))))
 
         stories.append(
@@ -1125,13 +1312,14 @@ def build_stories(clusters: list[list[RawArticle]], now: datetime) -> tuple[list
                 "resume": None,
                 "category": primary_category,
                 "region": lead.region,
-                "publishedAt": latest_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "publishedAt": lead_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "imageUrl": image_url,
                 "leadSource": lead.source,
                 "articles": articles_json,
                 "biasBreakdown": breakdown,
                 "perspective": perspective,
                 "visionComparison": None,
+                "timeline": None,
             }
         )
 
@@ -1202,7 +1390,9 @@ def main() -> int:
         clusters.extend(cluster_region_articles(region_articles, region))
 
     stories, full_texts_by_story = build_stories(clusters, now)
-    populate_story_resumes(stories, full_texts_by_story)
+    all_paragraphs_by_story = populate_story_resumes(stories, full_texts_by_story)
+    archive_path = args.output.parent / "archive.json"
+    build_story_timelines(stories, all_paragraphs_by_story, archive_path, now)
 
     for story in stories:
         story["visionComparison"] = build_article_vision_comparison(

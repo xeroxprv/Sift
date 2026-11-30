@@ -3,6 +3,7 @@ import SwiftUI
 struct FeedView: View {
     @EnvironmentObject private var store: NewsStore
     @State private var showingSettings = false
+    @State private var showingMorningBrief = false
     @State private var quickOpenArticle: ArticleItem?
 
     private var formattedToday: String {
@@ -39,6 +40,13 @@ struct FeedView: View {
                         if stories.isEmpty {
                             emptyState
                         } else {
+                            if store.selectedFilter == .all && !store.briefStories.isEmpty {
+                                morningBriefBanner
+                                    .padding(.horizontal, 20)
+                                    .padding(.top, 14)
+                                    .padding(.bottom, 4)
+                            }
+
                             ForEach(Array(stories.enumerated()), id: \.element.id) { index, story in
                                 NavigationLink(value: story) {
                                     StoryRow(
@@ -92,6 +100,26 @@ struct FeedView: View {
             .sheet(isPresented: $showingSettings) {
                 SettingsSheet()
                     .environmentObject(store)
+            }
+            .fullScreenCover(isPresented: $showingMorningBrief) {
+                MorningBriefView()
+                    .environmentObject(store)
+            }
+            .fullScreenCover(isPresented: $store.showMorningBriefFromLink) {
+                MorningBriefView()
+                    .environmentObject(store)
+            }
+            .sheet(item: $store.deepLinkedStory) { story in
+                NavigationStack {
+                    StoryDetailView(story: story)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarLeading) {
+                                Button("Done") {
+                                    store.deepLinkedStory = nil
+                                }
+                            }
+                        }
+                }
             }
             .sheet(item: $quickOpenArticle) { article in
                 if let url = URL(string: article.url) {
@@ -164,6 +192,67 @@ struct FeedView: View {
             }
             .padding(.horizontal, 20)
         }
+    }
+
+    private var morningBriefBanner: some View {
+        let total = store.briefStories.count
+        let done = store.briefCompletedCount
+        let isCaughtUp = total > 0 && done >= total
+
+        return Button {
+            showingMorningBrief = true
+        } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    HStack(spacing: 6) {
+                        Image(systemName: isCaughtUp ? "checkmark.circle.fill" : "sun.horizon")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                        Text(store.briefEditionTitle.uppercased())
+                            .font(EditorialTheme.metaLabel())
+                            .tracking(1.1)
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                    }
+
+                    Spacer()
+
+                    Text(isCaughtUp ? "Caught up" : "\(done)/\(total) read · 5 min")
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                }
+
+                HStack {
+                    Text(isCaughtUp ? "You’ve read today’s 5 essential stories." : "Today’s 5 essential stories, summarized.")
+                        .font(.system(size: 15.5, weight: .medium, design: .serif))
+                        .foregroundStyle(EditorialTheme.ink)
+                        .lineLimit(1)
+
+                    Spacer()
+
+                    Image(systemName: "arrow.right")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                }
+
+                HStack(spacing: 4) {
+                    ForEach(Array(store.briefStories.enumerated()), id: \.element.id) { _, item in
+                        let read = store.completedBriefIDs.contains(item.id)
+                        RoundedRectangle(cornerRadius: 1.5)
+                            .fill(read ? EditorialTheme.ink : EditorialTheme.hairline)
+                            .frame(height: 2.5)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+            }
+            .padding(14)
+            .background(EditorialTheme.elevatedSurface)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
+        }
+        .buttonStyle(.plain)
     }
 
     private var emptyState: some View {

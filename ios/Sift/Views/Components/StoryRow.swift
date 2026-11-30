@@ -22,9 +22,10 @@ struct StoryRow: View {
                     .font(EditorialTheme.metaLabel())
                     .foregroundStyle(EditorialTheme.tertiaryInk)
 
-                Text(story.relativeTime)
+                Text(story.publishedDisplay)
                     .font(EditorialTheme.metaLabel())
                     .foregroundStyle(EditorialTheme.tertiaryInk)
+                    .lineLimit(1)
 
                 if showBias && story.biasBreakdown.isBlindspot {
                     Text("·")

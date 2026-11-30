@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct RootView: View {
+    @EnvironmentObject private var store: NewsStore
     @State private var selectedTab: Tab = .today
 
     enum Tab {
@@ -30,5 +31,15 @@ struct RootView: View {
                 .tag(Tab.search)
         }
         .tint(EditorialTheme.ink)
+        .onChange(of: store.deepLinkedStory) { _, newValue in
+            if newValue != nil {
+                selectedTab = .today
+            }
+        }
+        .onChange(of: store.showMorningBriefFromLink) { _, newValue in
+            if newValue {
+                selectedTab = .today
+            }
+        }
     }
 }

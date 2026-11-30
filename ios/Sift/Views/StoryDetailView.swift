@@ -39,6 +39,14 @@ struct StoryDetailView: View {
 
                     storyResumeSection
 
+                    if let timeline = story.timeline, timeline.count >= 2 {
+                        Divider()
+                            .overlay(EditorialTheme.hairline)
+                            .padding(.vertical, 2)
+
+                        storySoFarSection(timeline: timeline)
+                    }
+
                     Divider()
                         .overlay(EditorialTheme.hairline)
                         .padding(.vertical, 2)
@@ -135,7 +143,7 @@ struct StoryDetailView: View {
                     .font(EditorialTheme.metaLabel())
                     .foregroundStyle(EditorialTheme.tertiaryInk)
 
-                Text(story.relativeTime)
+                Text(story.publishedDisplay)
                     .font(EditorialTheme.metaLabel())
                     .foregroundStyle(EditorialTheme.tertiaryInk)
 
@@ -411,13 +419,18 @@ struct StoryDetailView: View {
                         }
                     }
                 } else {
-                    HStack(spacing: 8) {
-                        Text(story.leadSource.name)
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundStyle(EditorialTheme.ink)
-                        Spacer()
-                        SubtleBiasTag(bias: story.leadSource.bias)
-                        FactualityBadge(factuality: story.leadSource.factuality)
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 8) {
+                            Text(story.leadSource.name)
+                                .font(.system(size: 14, weight: .medium))
+                                .foregroundStyle(EditorialTheme.ink)
+                            Spacer()
+                            SubtleBiasTag(bias: story.leadSource.bias)
+                            FactualityBadge(factuality: story.leadSource.factuality)
+                        }
+                        if let ownership = story.leadSource.ownership {
+                            OwnershipMicroLabel(ownership: ownership)
+                        }
                     }
                 }
             }
@@ -459,9 +472,14 @@ struct StoryDetailView: View {
                                         .font(EditorialTheme.caption())
                                         .foregroundStyle(EditorialTheme.secondaryInk)
                                     Spacer()
-                                    Text(article.relativeTime)
-                                        .font(EditorialTheme.caption())
+                                    Text(article.publishedDisplay)
+                                        .font(.system(size: 11, weight: .medium))
                                         .foregroundStyle(EditorialTheme.tertiaryInk)
+                                        .lineLimit(1)
+                                }
+
+                                if let ownership = article.source.ownership {
+                                    OwnershipMicroLabel(ownership: ownership)
                                 }
 
                                 Text(article.title)
@@ -487,6 +505,68 @@ struct StoryDetailView: View {
                     }
                 }
             }
+        }
+    }
+
+    private func storySoFarSection(timeline: [TimelineMilestone]) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("STORY SO FAR")
+                .font(EditorialTheme.metaLabel())
+                .tracking(1.2)
+                .foregroundStyle(EditorialTheme.secondaryInk)
+
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(timeline.enumerated()), id: \.element.id) { idx, item in
+                    let isLatest = idx == timeline.count - 1
+                    HStack(alignment: .top, spacing: 12) {
+                        VStack(spacing: 0) {
+                            Circle()
+                                .fill(isLatest ? EditorialTheme.ink : EditorialTheme.tertiaryInk)
+                                .frame(width: isLatest ? 7 : 5.5, height: isLatest ? 7 : 5.5)
+                                .padding(.top, 5)
+
+                            if idx < timeline.count - 1 {
+                                Rectangle()
+                                    .fill(EditorialTheme.hairline)
+                                    .frame(width: 1)
+                                    .frame(maxHeight: .infinity)
+                                    .padding(.top, 3)
+                            }
+                        }
+                        .frame(width: 10)
+
+                        VStack(alignment: .leading, spacing: 3) {
+                            HStack(spacing: 6) {
+                                Text(item.dateLabel.uppercased())
+                                    .font(.system(size: 10.5, weight: .semibold))
+                                    .tracking(0.6)
+                                    .foregroundStyle(isLatest ? EditorialTheme.ink : EditorialTheme.secondaryInk)
+
+                                if let outlet = item.outlet {
+                                    Text("· \(outlet)")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                                }
+                            }
+
+                            Text(item.text)
+                                .font(.system(size: 14, weight: isLatest ? .medium : .regular))
+                                .foregroundStyle(EditorialTheme.ink.opacity(isLatest ? 0.94 : 0.84))
+                                .lineSpacing(3)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .padding(.bottom, idx < timeline.count - 1 ? 14 : 0)
+                    }
+                }
+            }
+            .padding(16)
+            .background(EditorialTheme.elevatedSurface)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
         }
     }
 

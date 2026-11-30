@@ -10,6 +10,9 @@ final class NewsStore: ObservableObject {
     @Published var selectedFilter: FeedFilter = .all
     @Published var savedStories: [StoryItem] = []
     @Published var readingBalance: ReadingBalance = ReadingBalance()
+    @Published var completedBriefIDs: Set<String> = []
+    @Published var deepLinkedStory: StoryItem?
+    @Published var showMorningBriefFromLink: Bool = false
 
     @Published var showBiasInFeed: Bool {
         didSet { defaults.set(showBiasInFeed, forKey: Keys.showBiasInFeed) }
@@ -37,6 +40,8 @@ final class NewsStore: ObservableObject {
         static let includeFrenchNews = "sift.includeFrenchNews"
         static let cloudFeedURL = "sift.cloudFeedURL"
         static let readingBalance = "sift.readingBalance"
+        static let briefDate = "sift.briefDate"
+        static let briefCompletedIDs = "sift.briefCompletedIDs"
     }
 
     init() {
@@ -57,12 +62,94 @@ final class NewsStore: ObservableObject {
             self.readingBalance = decoded
         }
 
+        let todayKey = Self.todayDateKey()
+        if defaults.string(forKey: Keys.briefDate) == todayKey,
+           let savedBriefIDs = defaults.array(forKey: Keys.briefCompletedIDs) as? [String] {
+            self.completedBriefIDs = Set(savedBriefIDs)
+        } else {
+            defaults.set(todayKey, forKey: Keys.briefDate)
+            defaults.set([String](), forKey: Keys.briefCompletedIDs)
+        }
+
         self.savedStories = loadSavedStories()
         loadInitialFeed()
 
         Task {
             await refresh()
         }
+    }
+
+    var briefEditionTitle: String {
+        let hour = Calendar.current.component(.hour, from: Date())
+        if hour < 12 { return "Morning Brief" }
+        if hour < 18 { return "Afternoon Brief" }
+        return "Evening Brief"
+    }
+
+    var briefStories: [StoryItem] {
+        let pool = stories.filter { includeFrenchNews || $0.region != "fr" }
+        let sorted = pool.sorted { a, b in
+            let aMulti = a.biasBreakdown.totalSources >= 2 ? 1 : 0
+            let bMulti = b.biasBreakdown.totalSources >= 2 ? 1 : 0
+            if aMulti != bMulti { return aMulti > bMulti }
+            let aHasBrief = (a.resume?.count ?? 0) >= 2 ? 1 : 0
+            let bHasBrief = (b.resume?.count ?? 0) >= 2 ? 1 : 0
+            if aHasBrief != bHasBrief { return aHasBrief > bHasBrief }
+            return a.parsedDate > b.parsedDate
+        }
+
+        var chosen: [StoryItem] = []
+        var catCounts: [String: Int] = [:]
+        for story in sorted {
+            let cat = story.category.lowercased()
+            if catCounts[cat, default: 0] >= 2 { continue }
+            chosen.append(story)
+            catCounts[cat, default: 0] += 1
+            if chosen.count == 5 { return chosen }
+        }
+        for story in sorted where !chosen.contains(where: { $0.id == story.id }) {
+            chosen.append(story)
+            if chosen.count == 5 { break }
+        }
+        return chosen
+    }
+
+    var briefCompletedCount: Int {
+        let ids = Set(briefStories.map(\.id))
+        return ids.intersection(completedBriefIDs).count
+    }
+
+    func markBriefStoryRead(_ storyID: String) {
+        let todayKey = Self.todayDateKey()
+        if defaults.string(forKey: Keys.briefDate) != todayKey {
+            completedBriefIDs.removeAll()
+            defaults.set(todayKey, forKey: Keys.briefDate)
+        }
+        if completedBriefIDs.insert(storyID).inserted {
+            defaults.set(Array(completedBriefIDs), forKey: Keys.briefCompletedIDs)
+        }
+    }
+
+    func handleDeepLink(_ url: URL) {
+        guard url.scheme == "sift" else { return }
+        if url.host == "brief" {
+            showMorningBriefFromLink = true
+            return
+        }
+        if url.host == "story" {
+            let storyID = url.pathComponents.dropFirst().first ?? ""
+            if let match = stories.first(where: { $0.id == storyID }) ?? savedStories.first(where: { $0.id == storyID }) {
+                deepLinkedStory = match
+            } else if let first = stories.first {
+                deepLinkedStory = first
+            }
+        }
+    }
+
+    private static func todayDateKey() -> String {
+        let df = DateFormatter()
+        df.dateFormat = "yyyy-MM-dd"
+        return df.string(from: Date())
     }
 
     var availableFilters: [FeedFilter] {
@@ -176,7 +263,7 @@ final class NewsStore: ObservableObject {
     }
 
     private func cacheFileURL() -> URL? {
-        appSupportDirectory()?.appendingPathComponent("feed_cache_v5.json")
+        appSupportDirectory()?.appendingPathComponent("feed_cache_v6.json")
     }
 
     private func savedFileURL() -> URL? {

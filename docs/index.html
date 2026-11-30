@@ -56,6 +56,7 @@
       <nav id="filter-strip" class="filter-strip" aria-label="Categories"></nav>
       <div class="hairline-divider"></div>
 
+      <section id="brief-banner-wrap" class="brief-banner-wrap hidden"></section>
       <section id="today-list" class="story-list"></section>
     </main>
 
@@ -112,6 +113,25 @@
         <span>Search</span>
       </button>
     </nav>
+
+    <!-- MORNING BRIEF OVERLAY -->
+    <section id="brief-overlay" class="detail-overlay hidden" aria-hidden="true">
+      <header class="brief-topbar">
+        <div class="brief-topbar-row">
+          <div>
+            <div id="brief-edition-label" class="meta-label tracked">MORNING BRIEF</div>
+            <div id="brief-step-label" class="brief-step-sub">Story 1 of 5</div>
+          </div>
+          <button id="brief-close" class="circle-btn" aria-label="Close brief">×</button>
+        </div>
+        <div id="brief-progress-bars" class="brief-progress-bars"></div>
+      </header>
+      <div id="brief-body" class="detail-scroll"></div>
+      <footer class="brief-footer">
+        <button id="brief-prev" class="nav-text-btn">‹ Previous</button>
+        <button id="brief-next" class="pill-cta">Next Story ›</button>
+      </footer>
+    </section>
 
     <!-- STORY DETAIL SLIDE-OVER -->
     <section id="story-detail" class="detail-overlay hidden" aria-hidden="true">

@@ -97,6 +97,7 @@ struct SourceConfig: Codable, Identifiable, Hashable {
     let region: String
     let bias: BiasRating
     let factuality: FactualityRating
+    let ownership: String?
 
     var summary: SourceSummary {
         SourceSummary(
@@ -104,7 +105,8 @@ struct SourceConfig: Codable, Identifiable, Hashable {
             name: name,
             domain: domain,
             bias: bias,
-            factuality: factuality
+            factuality: factuality,
+            ownership: ownership
         )
     }
 }
@@ -115,6 +117,7 @@ struct SourceSummary: Codable, Identifiable, Hashable {
     let domain: String
     let bias: BiasRating
     let factuality: FactualityRating
+    let ownership: String?
 }
 
 struct ArticleItem: Codable, Identifiable, Hashable {
@@ -132,6 +135,10 @@ struct ArticleItem: Codable, Identifiable, Hashable {
 
     var relativeTime: String {
         EditorialDateParser.relativeString(from: publishedAt)
+    }
+
+    var publishedDisplay: String {
+        EditorialDateParser.publicationDateString(from: publishedAt)
     }
 }
 
@@ -161,6 +168,13 @@ struct VisionComparison: Codable, Hashable {
     let centerVision: String?
     let rightVision: String?
     let isAIGenerated: Bool?
+}
+
+struct TimelineMilestone: Codable, Hashable, Identifiable {
+    var id: String { "\(dateLabel)|\(text.prefix(40))" }
+    let dateLabel: String
+    let text: String
+    let outlet: String?
 }
 
 enum ImageURLUpgrader {
@@ -231,6 +245,7 @@ struct StoryItem: Codable, Identifiable, Hashable {
     let biasBreakdown: BiasBreakdown
     let perspective: PerspectiveSummary?
     let visionComparison: VisionComparison?
+    let timeline: [TimelineMilestone]?
 
     var parsedDate: Date {
         EditorialDateParser.parse(publishedAt) ?? .distantPast
@@ -238,6 +253,10 @@ struct StoryItem: Codable, Identifiable, Hashable {
 
     var relativeTime: String {
         EditorialDateParser.relativeString(from: publishedAt)
+    }
+
+    var publishedDisplay: String {
+        EditorialDateParser.publicationDateString(from: publishedAt)
     }
 
     var categoryDisplay: String {
@@ -311,8 +330,12 @@ enum EditorialDateParser {
         let formats = [
             "EEE, dd MMM yyyy HH:mm:ss zzz",
             "EEE, dd MMM yyyy HH:mm:ss Z",
-            "dd MMM yyyy HH:mm:ss zzz",
+            "EEE, d MMM yyyy HH:mm:ss zzz",
             "EEE, d MMM yyyy HH:mm:ss Z",
+            "EEE, dd MMM yyyy HH:mm zzz",
+            "dd MMM yyyy HH:mm:ss zzz",
+            "yyyy-MM-dd'T'HH:mm:ssXXXXX",
+            "yyyy-MM-dd'T'HH:mm:ss.SSSXXXXX",
             "yyyy-MM-dd'T'HH:mm:ssZ",
             "yyyy-MM-dd'T'HH:mm:ss.SSSZ"
         ]
@@ -322,6 +345,22 @@ enum EditorialDateParser {
             df.dateFormat = format
             return df
         }
+    }()
+
+    private static let pubDateTimeFormatter: DateFormatter = {
+        let df = DateFormatter()
+        df.locale = Locale(identifier: "en_GB")
+        df.timeZone = .current
+        df.dateFormat = "d MMM yyyy · HH:mm"
+        return df
+    }()
+
+    private static let shortDateFormatter: DateFormatter = {
+        let df = DateFormatter()
+        df.locale = Locale(identifier: "en_GB")
+        df.timeZone = .current
+        df.dateFormat = "d MMM yyyy"
+        return df
     }()
 
     static func parse(_ string: String) -> Date? {
@@ -339,6 +378,16 @@ enum EditorialDateParser {
 
     static func isoString(from date: Date) -> String {
         isoBasicFormatter.string(from: date)
+    }
+
+    static func publicationDateString(from isoString: String) -> String {
+        guard let date = parse(isoString) else { return "Published recently" }
+        return pubDateTimeFormatter.string(from: date)
+    }
+
+    static func shortDateOnly(from isoString: String) -> String {
+        guard let date = parse(isoString) else { return "" }
+        return shortDateFormatter.string(from: date)
     }
 
     static func relativeString(from isoString: String) -> String {

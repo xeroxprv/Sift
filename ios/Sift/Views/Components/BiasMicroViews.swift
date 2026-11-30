@@ -128,3 +128,19 @@ struct FactualityBadge: View {
             .clipShape(Capsule())
     }
 }
+
+struct OwnershipMicroLabel: View {
+    let ownership: String
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: "building.columns")
+                .font(.system(size: 9.5))
+                .foregroundStyle(EditorialTheme.tertiaryInk)
+            Text(ownership)
+                .font(.system(size: 11, weight: .regular))
+                .foregroundStyle(EditorialTheme.tertiaryInk)
+                .lineLimit(1)
+        }
+    }
+}

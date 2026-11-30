@@ -938,3 +938,193 @@ html, body {
   color: var(--ink);
   opacity: 0.9;
 }
+
+/* 5-Min Morning Brief */
+.brief-banner-wrap {
+  padding: 14px 20px 4px;
+}
+
+.brief-banner-card {
+  width: 100%;
+  text-align: left;
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 8px;
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+
+.brief-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+}
+
+.brief-banner-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brief-banner-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brief-progress-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.brief-bar {
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--hairline);
+}
+
+.brief-bar.done {
+  background: var(--ink);
+}
+
+.brief-topbar {
+  padding: 10px 20px 12px;
+  border-bottom: 0.5px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.brief-topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brief-step-sub {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--tertiary);
+  margin-top: 2px;
+}
+
+.brief-footer {
+  padding: 10px 20px calc(12px + env(safe-area-inset-bottom));
+  border-top: 0.5px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--canvas);
+  flex-shrink: 0;
+}
+
+.pill-cta {
+  border: none;
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Ownership micro-label */
+.ownership-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--tertiary);
+  margin-bottom: 4px;
+}
+
+/* Story So Far Timeline */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.timeline-rail {
+  width: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.timeline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tertiary);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.timeline-dot.latest {
+  width: 7px;
+  height: 7px;
+  background: var(--ink);
+}
+
+.timeline-line {
+  width: 1px;
+  flex: 1;
+  background: var(--hairline);
+  margin-top: 3px;
+}
+
+.timeline-content {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 14px;
+}
+
+.timeline-item:last-child .timeline-content {
+  padding-bottom: 0;
+}
+
+.timeline-date {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 3px;
+}
+
+.timeline-date.latest {
+  color: var(--ink);
+}
+
+.timeline-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--ink);
+  opacity: 0.86;
+}
+

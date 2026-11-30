@@ -264,7 +264,7 @@ enum OnDeviceRSSService {
                 return a.publishedAt > b.publishedAt
             }
             guard let lead = pickLead(in: sorted) else { continue }
-            let latest = sorted.map(\.publishedAt).max() ?? lead.publishedAt
+            let leadPublished = lead.publishedAt
 
             var categoryCounts: [String: Int] = [:]
             for art in sorted {
@@ -325,8 +325,9 @@ enum OnDeviceRSSService {
             }
 
             let resumeParagraphs = buildInitialResume(from: sorted, fallbackSummary: summary)
+            let timeline = buildTimeline(from: sorted, lead: lead)
             let storyID = sorted.map(\.url).sorted().joined(separator: "|")
-            let ageHours = max(0.0, now.timeIntervalSince(latest) / 3600.0)
+            let ageHours = max(0.0, now.timeIntervalSince(leadPublished) / 3600.0)
             let score = exp(-ageHours / 10.0) * (1.0 + 0.30 * log2(Double(max(1, total))))
 
             let item = StoryItem(
@@ -336,13 +337,14 @@ enum OnDeviceRSSService {
                 resume: resumeParagraphs.isEmpty ? nil : resumeParagraphs,
                 category: primaryCategory,
                 region: lead.region,
-                publishedAt: EditorialDateParser.isoString(from: latest),
+                publishedAt: EditorialDateParser.isoString(from: leadPublished),
                 imageUrl: imageUrl,
                 leadSource: lead.source,
                 articles: articles,
                 biasBreakdown: breakdown,
                 perspective: perspective,
-                visionComparison: nil
+                visionComparison: nil,
+                timeline: timeline
             )
             ranked.append((score, item))
         }
@@ -394,6 +396,29 @@ enum OnDeviceRSSService {
         return Array(paragraphs.prefix(4))
     }
 
+    private static func buildTimeline(from cluster: [RawRSSArticle], lead: RawRSSArticle) -> [TimelineMilestone]? {
+        let chronological = cluster.sorted { $0.publishedAt < $1.publishedAt }
+        guard let earliest = chronological.first, let latest = chronological.last,
+              latest.publishedAt.timeIntervalSince(earliest.publishedAt) >= 3600 else {
+            return nil
+        }
+
+        let earliestISO = EditorialDateParser.isoString(from: earliest.publishedAt)
+        let leadISO = EditorialDateParser.isoString(from: lead.publishedAt)
+        return [
+            TimelineMilestone(
+                dateLabel: EditorialDateParser.publicationDateString(from: earliestISO),
+                text: earliest.title,
+                outlet: earliest.source.name
+            ),
+            TimelineMilestone(
+                dateLabel: EditorialDateParser.publicationDateString(from: leadISO),
+                text: lead.title,
+                outlet: lead.source.name
+            )
+        ]
+    }
+
     private static func pickLead(in cluster: [RawRSSArticle]) -> RawRSSArticle? {
         cluster.min { a, b in
             let aDirect = !a.url.contains("news.google.com") ? 0 : 1
@@ -426,18 +451,18 @@ enum OnDeviceRSSService {
         let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let key = clean.lowercased()
         if let entry = directory[key] {
-            return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality)
+            return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality, ownership: entry.ownership)
         }
         let stripped = key
             .replacingOccurrences(of: ".com", with: "")
             .replacingOccurrences(of: ".fr", with: "")
             .trimmingCharacters(in: .whitespacesAndNewlines)
         if let entry = directory[stripped] {
-            return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality)
+            return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality, ownership: entry.ownership)
         }
         for (dirKey, entry) in directory where dirKey.count >= 5 {
             if dirKey.contains(key) || key.contains(dirKey) {
-                return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality)
+                return SourceSummary(id: entry.domain, name: entry.name, domain: entry.domain, bias: entry.bias, factuality: entry.factuality, ownership: entry.ownership)
             }
         }
 
@@ -460,7 +485,8 @@ enum OnDeviceRSSService {
             name: clean,
             domain: "\(slug.isEmpty ? "outlet" : slug).news",
             bias: inferred,
-            factuality: .mostlyFactual
+            factuality: .mostlyFactual,
+            ownership: "Independent media"
         )
     }
 
@@ -501,6 +527,7 @@ struct DirectoryOutlet: Codable {
     let domain: String
     let bias: BiasRating
     let factuality: FactualityRating
+    let ownership: String?
 }
 
 private struct RawRSSArticle {

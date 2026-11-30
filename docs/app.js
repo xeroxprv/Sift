@@ -2,11 +2,13 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    feedCache: "sift.pwa.feedCache.v1",
+    feedCache: "sift.pwa.feedCache.v2",
     saved: "sift.pwa.savedStories.v1",
     balance: "sift.pwa.readingBalance.v1",
     settings: "sift.pwa.settings.v1",
-    installDismissed: "sift.pwa.installDismissed.v1"
+    installDismissed: "sift.pwa.installDismissed.v1",
+    briefDate: "sift.pwa.briefDate.v1",
+    briefReadIds: "sift.pwa.briefReadIds.v1"
   };
 
   const BIAS_ORDER = ["left", "lean_left", "center", "lean_right", "right"];
@@ -31,6 +33,9 @@
     searchQuery: "",
     searchAngle: "All",
     activeStoryId: null,
+    briefIndex: 0,
+    briefOpen: false,
+    briefReadIds: loadTodayBriefIds(),
     savedStories: loadJSON(STORAGE_KEYS.saved, []),
     readingBalance: loadJSON(STORAGE_KEYS.balance, { left: 0, center: 0, right: 0 }),
     settings: Object.assign(
@@ -38,6 +43,30 @@
       loadJSON(STORAGE_KEYS.settings, {})
     )
   };
+
+  function todayDateKey() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function loadTodayBriefIds() {
+    try {
+      if (localStorage.getItem(STORAGE_KEYS.briefDate) === todayDateKey()) {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.briefReadIds) || "[]");
+      }
+      localStorage.setItem(STORAGE_KEYS.briefDate, todayDateKey());
+      localStorage.setItem(STORAGE_KEYS.briefReadIds, "[]");
+    } catch {}
+    return [];
+  }
+
+  function markBriefRead(id) {
+    if (!id) return;
+    if (!state.briefReadIds.includes(id)) {
+      state.briefReadIds.push(id);
+      localStorage.setItem(STORAGE_KEYS.briefDate, todayDateKey());
+      saveJSON(STORAGE_KEYS.briefReadIds, state.briefReadIds);
+    }
+  }
 
   function loadJSON(key, fallback) {
     try {
@@ -78,16 +107,17 @@
     return "var(--bias-center)";
   }
 
-  function relativeTime(iso) {
+  function formatPublishedDate(iso) {
     const t = Date.parse(iso);
-    if (Number.isNaN(t)) return "Now";
-    const sec = Math.max(0, Math.floor((Date.now() - t) / 1000));
-    if (sec < 60) return "Just now";
-    const min = Math.floor(sec / 60);
-    if (min < 60) return `${min}m`;
-    const hr = Math.floor(min / 60);
-    if (hr < 24) return `${hr}h`;
-    return `${Math.floor(hr / 24)}d`;
+    if (Number.isNaN(t)) return "Published recently";
+    const d = new Date(t);
+    const datePart = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    const timePart = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    return `${datePart} · ${timePart}`;
+  }
+
+  function relativeTime(iso) {
+    return formatPublishedDate(iso);
   }
 
   function applyTheme() {
@@ -259,12 +289,75 @@
     }).join("");
   }
 
+  function getBriefEditionTitle() {
+    const hr = new Date().getHours();
+    if (hr < 12) return "Morning Brief";
+    if (hr < 18) return "Afternoon Brief";
+    return "Evening Brief";
+  }
+
+  function getBriefStories() {
+    const pool = state.stories.filter((s) => state.settings.includeFrenchNews || s.region !== "fr");
+    const sorted = [...pool].sort((a, b) => {
+      const aMulti = (a.biasBreakdown?.totalSources || 1) >= 2 ? 1 : 0;
+      const bMulti = (b.biasBreakdown?.totalSources || 1) >= 2 ? 1 : 0;
+      if (aMulti !== bMulti) return bMulti - aMulti;
+      const aHasBrief = (a.resume?.length || 0) >= 2 ? 1 : 0;
+      const bHasBrief = (b.resume?.length || 0) >= 2 ? 1 : 0;
+      if (aHasBrief !== bHasBrief) return bHasBrief - aHasBrief;
+      return Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0);
+    });
+
+    const chosen = [];
+    const catCounts = {};
+    for (const s of sorted) {
+      const cat = (s.category || "world").toLowerCase();
+      if ((catCounts[cat] || 0) >= 2) continue;
+      chosen.push(s);
+      catCounts[cat] = (catCounts[cat] || 0) + 1;
+      if (chosen.length === 5) return chosen;
+    }
+    for (const s of sorted) {
+      if (!chosen.some((c) => c.id === s.id)) {
+        chosen.push(s);
+        if (chosen.length === 5) break;
+      }
+    }
+    return chosen;
+  }
+
   function renderToday() {
     document.getElementById("today-date").textContent = formatTodayHeader();
     const strip = document.getElementById("filter-strip");
     strip.innerHTML = availableFilters().map((f) => `
       <button class="filter-tab ${state.filter === f ? "active" : ""}" data-filter="${escapeHTML(f)}">${escapeHTML(f)}</button>
     `).join("");
+
+    const briefWrap = document.getElementById("brief-banner-wrap");
+    const briefList = getBriefStories();
+    if (state.filter === "All" && briefList.length > 0) {
+      const doneCount = briefList.filter((s) => state.briefReadIds.includes(s.id)).length;
+      const caughtUp = doneCount >= briefList.length;
+      briefWrap.classList.remove("hidden");
+      briefWrap.innerHTML = `
+        <button id="open-brief-btn" class="brief-banner-card">
+          <div class="brief-banner-top">
+            <span>${caughtUp ? "✓" : "☀"} ${escapeHTML(getBriefEditionTitle().toUpperCase())}</span>
+            <span style="color:var(--tertiary);">${caughtUp ? "Caught up" : `${doneCount}/${briefList.length} read · 5 min`}</span>
+          </div>
+          <div class="brief-banner-main">
+            <span class="brief-banner-title">${caughtUp ? "You’ve read today’s 5 essential stories." : "Today’s 5 essential stories, summarized."}</span>
+            <span style="color:var(--secondary);font-size:14px;">→</span>
+          </div>
+          <div class="brief-progress-bars">
+            ${briefList.map((item) => `<span class="brief-bar ${state.briefReadIds.includes(item.id) ? "done" : ""}"></span>`).join("")}
+          </div>
+        </button>
+      `;
+    } else {
+      briefWrap.classList.add("hidden");
+      briefWrap.innerHTML = "";
+    }
 
     renderStoryList(document.getElementById("today-list"), visibleStories(), state.filter === "All");
   }
@@ -474,7 +567,40 @@
             <span class="subtle-pill">${escapeHTML(FACTUALITY_LABELS[story.leadSource?.factuality] || "Mostly Factual")}</span>
           </div>
         </div>
+        ${story.leadSource?.ownership ? `<div class="ownership-label" style="margin-top:8px;margin-bottom:0;">🏛 ${escapeHTML(story.leadSource.ownership)}</div>` : ""}
       `;
+
+    const timelineHTML = (story.timeline && story.timeline.length >= 2)
+      ? `
+        <div class="hairline-divider"></div>
+        <div class="section-block">
+          <div class="section-header">
+            <span class="section-title">STORY SO FAR</span>
+          </div>
+          <div class="surface-card">
+            <div class="timeline-list">
+              ${story.timeline.map((m, idx) => {
+                const isLatest = idx === story.timeline.length - 1;
+                return `
+                  <div class="timeline-item">
+                    <div class="timeline-rail">
+                      <span class="timeline-dot ${isLatest ? "latest" : ""}"></span>
+                      ${idx < story.timeline.length - 1 ? `<span class="timeline-line"></span>` : ""}
+                    </div>
+                    <div class="timeline-content">
+                      <div class="timeline-date ${isLatest ? "latest" : ""}">
+                        ${escapeHTML(m.dateLabel)}${m.outlet ? ` <span style="font-weight:400;text-transform:none;color:var(--tertiary);">· ${escapeHTML(m.outlet)}</span>` : ""}
+                      </div>
+                      <p class="timeline-text" style="font-weight:${isLatest ? "500" : "400"};">${escapeHTML(m.text)}</p>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `
+      : "";
 
     const allSourcesHTML = (story.articles || []).length > 1
       ? `
@@ -491,8 +617,9 @@
                     <span class="source-row-name">${escapeHTML(art.source?.name || "")}</span>
                     <span style="color:var(--tertiary);">·</span>
                     <span style="color:var(--secondary);">${escapeHTML(BIAS_LABELS[art.source?.bias] || "Center")}</span>
-                    <span style="margin-left:auto;color:var(--tertiary);">${escapeHTML(relativeTime(art.publishedAt))}</span>
+                    <span style="margin-left:auto;color:var(--tertiary);font-size:11px;">${escapeHTML(relativeTime(art.publishedAt))}</span>
                   </div>
+                  ${art.source?.ownership ? `<div class="ownership-label">🏛 ${escapeHTML(art.source.ownership)}</div>` : ""}
                   <p class="source-row-title">${escapeHTML(art.title)}</p>
                 </div>
                 <span style="color:var(--tertiary);font-size:12px;padding-top:2px;">↗</span>
@@ -528,6 +655,8 @@
           <span>↗</span>
         </a>
       ` : ""}
+
+      ${timelineHTML}
 
       <div class="hairline-divider"></div>
 
@@ -578,6 +707,88 @@
     overlay.setAttribute("aria-hidden", "false");
     container.scrollTop = 0;
     updateDetailBookmarkIcon();
+  }
+
+  function openBrief(index = 0) {
+    state.briefOpen = true;
+    state.briefIndex = index;
+    const overlay = document.getElementById("brief-overlay");
+    overlay.classList.remove("hidden");
+    overlay.setAttribute("aria-hidden", "false");
+    renderBriefPage();
+  }
+
+  function closeBrief() {
+    state.briefOpen = false;
+    const overlay = document.getElementById("brief-overlay");
+    overlay.classList.add("hidden");
+    overlay.setAttribute("aria-hidden", "true");
+    renderToday();
+  }
+
+  function renderBriefPage() {
+    const briefList = getBriefStories();
+    const total = briefList.length;
+    const idx = Math.max(0, Math.min(state.briefIndex, total));
+    state.briefIndex = idx;
+
+    document.getElementById("brief-edition-label").textContent = getBriefEditionTitle().toUpperCase();
+    document.getElementById("brief-step-label").textContent = idx < total ? `Story ${idx + 1} of ${total}` : "Edition Complete";
+    document.getElementById("brief-progress-bars").innerHTML = briefList.map((_, i) =>
+      `<span class="brief-bar ${i <= idx ? "done" : ""}"></span>`
+    ).join("");
+
+    const body = document.getElementById("brief-body");
+    const prevBtn = document.getElementById("brief-prev");
+    const nextBtn = document.getElementById("brief-next");
+    prevBtn.style.visibility = idx > 0 ? "visible" : "hidden";
+
+    if (idx >= total) {
+      nextBtn.style.display = "none";
+      body.innerHTML = `
+        <div class="empty-state" style="padding:80px 24px;">
+          <div style="font-size:36px;margin-bottom:12px;">✓</div>
+          <h3 style="font-size:24px;font-weight:600;margin-bottom:10px;">You’re all caught up</h3>
+          <p style="margin-bottom:24px;">You’ve read today’s ${total} essential stories—with full context across perspectives.</p>
+          <button id="brief-done-cta" class="pill-cta">Back to Today</button>
+        </div>
+      `;
+      return;
+    }
+
+    const story = briefList[idx];
+    markBriefRead(story.id);
+    nextBtn.style.display = "inline-block";
+    nextBtn.textContent = idx === total - 1 ? "Finish Brief ✓" : "Next Story ›";
+
+    const paragraphs = (story.resume && story.resume.length) ? story.resume : (story.summary ? [story.summary] : []);
+    const placedBias = story.visionComparison?.placedBias || story.leadSource?.bias || "center";
+    const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
+
+    body.innerHTML = `
+      <div class="story-meta">
+        <span>${escapeHTML((story.category || "world").toUpperCase())}</span>
+        <span class="dot-sep">·</span>
+        <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
+      </div>
+      <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 14px;">
+        <strong style="font-size:12.5px;color:var(--secondary);">${escapeHTML(story.leadSource?.name || "")}</strong>
+        ${story.leadSource?.ownership ? `<span class="ownership-label" style="margin:0;">🏛 ${escapeHTML(story.leadSource.ownership)}</span>` : ""}
+      </div>
+      ${renderHeroImageHTML(story.imageUrl)}
+      <div class="brief-paragraphs">
+        ${paragraphs.map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
+      </div>
+      <div class="surface-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="subtle-pill"><span class="bias-dot" style="background:${biasColorVar(placedBias)}"></span>${escapeHTML(BIAS_LABELS[placedBias] || "Center")}</span>
+          ${bd.totalSources >= 2 ? `<span style="font-size:12px;color:var(--tertiary);">${bd.totalSources} sources</span>` : ""}
+        </div>
+        <button class="text-link-btn" style="color:var(--ink);font-weight:600;font-size:13px;" data-open-full-from-brief="${escapeHTML(story.id)}">Full Analysis →</button>
+      </div>
+    `;
+    body.scrollTop = 0;
   }
 
   function closeStory(fromPopstate = false) {
@@ -643,6 +854,21 @@
     });
 
     document.body.addEventListener("click", (e) => {
+      if (e.target.closest("#open-brief-btn")) {
+        openBrief(0);
+        return;
+      }
+      if (e.target.id === "brief-done-cta") {
+        closeBrief();
+        return;
+      }
+      const fullBtn = e.target.closest("[data-open-full-from-brief]");
+      if (fullBtn) {
+        const sid = fullBtn.dataset.openFullFromBrief;
+        closeBrief();
+        openStory(sid);
+        return;
+      }
       const card = e.target.closest("[data-story-id]");
       if (card) {
         openStory(card.dataset.storyId);
@@ -662,6 +888,16 @@
       if (e.target.id === "detail-guide-btn") {
         openModal("guide-modal");
       }
+    });
+
+    document.getElementById("brief-close").addEventListener("click", closeBrief);
+    document.getElementById("brief-prev").addEventListener("click", () => {
+      state.briefIndex = Math.max(0, state.briefIndex - 1);
+      renderBriefPage();
+    });
+    document.getElementById("brief-next").addEventListener("click", () => {
+      state.briefIndex += 1;
+      renderBriefPage();
     });
 
     document.getElementById("detail-back").addEventListener("click", () => closeStory(false));

@@ -18,6 +18,16 @@ targets:
           - "Resources/**"
       - path: Sift/Resources
         buildPhase: resources
+    dependencies:
+      - target: SiftWidgetExtension
+        embed: true
+    info:
+      path: Sift/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: com.orlanloison.siftnews
+            CFBundleURLSchemes:
+              - sift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.orlanloison.siftnews
@@ -33,8 +43,27 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+  SiftWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SiftWidget
+        excludes:
+          - "Info.plist"
+      - path: Sift/Resources/seed_feed.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.orlanloison.siftnews.widget
+        PRODUCT_NAME: SiftWidgetExtension
+        INFOPLIST_FILE: SiftWidget/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: K747QJAMLQ
+        SKIP_INSTALL: YES
 schemes:
   Sift:
     build:
       targets:
         Sift: all
+        SiftWidgetExtension: all

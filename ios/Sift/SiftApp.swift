@@ -9,6 +9,9 @@ struct SiftApp: App {
             RootView()
                 .environmentObject(store)
                 .tint(EditorialTheme.ink)
+                .onOpenURL { url in
+                    store.handleDeepLink(url)
+                }
         }
     }
 }
