@@ -16,6 +16,7 @@
 		59A0C4DE3E5F697611DAA6A3 /* NewsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35ADDC2D96C971DB974D026D /* NewsStore.swift */; };
 		5F6AEADA520E5D8D01291631 /* FeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24EDC3531142C71AF8E68155 /* FeedView.swift */; };
 		630D6232F858E2E755F3CE62 /* SiftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C500888A6085BCD2AF0E9972 /* SiftApp.swift */; };
+		69AE86EA1B9A41BB9E6CB1F1 /* AcademicConfrontationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E76F31CA460B542FCE82B70 /* AcademicConfrontationService.swift */; };
 		6E4DE5C6945CDEBCA41B7C4F /* sources.json in Resources */ = {isa = PBXBuildFile; fileRef = F9BF9F2F621868E4A701D30B /* sources.json */; };
 		70B97FF1D7E252E7C38AF228 /* StoryEnrichmentAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDCF80295C2EF30C7E06EAA8 /* StoryEnrichmentAnalyzer.swift */; };
 		76DBCC3CAE5A366EC4F46355 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00A5D441083793F6BB89040 /* RootView.swift */; };
@@ -75,6 +76,7 @@
 		6D051473BAAAB66C7261B100 /* StoryBriefService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryBriefService.swift; sourceTree = "<group>"; };
 		7170CF530607BDBE0F1617CC /* BiasMicroViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiasMicroViews.swift; sourceTree = "<group>"; };
 		77A4B810EEAC092AB1EC1561 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
+		7E76F31CA460B542FCE82B70 /* AcademicConfrontationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcademicConfrontationService.swift; sourceTree = "<group>"; };
 		83F1E620B355264054A5E665 /* EditorialTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorialTheme.swift; sourceTree = "<group>"; };
 		9C82052290543FD66AB8180E /* LiveTopicSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTopicSearchService.swift; sourceTree = "<group>"; };
 		A42FD2002051E11C12D8E3B0 /* NewsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsModels.swift; sourceTree = "<group>"; };
@@ -149,6 +151,7 @@
 		9109BB7525CC8F7340B220F2 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				7E76F31CA460B542FCE82B70 /* AcademicConfrontationService.swift */,
 				9C82052290543FD66AB8180E /* LiveTopicSearchService.swift */,
 				35ADDC2D96C971DB974D026D /* NewsStore.swift */,
 				542C8C8C1D1DE605BF1E0D9B /* OnDeviceRSSService.swift */,
@@ -306,6 +309,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				69AE86EA1B9A41BB9E6CB1F1 /* AcademicConfrontationService.swift in Sources */,
 				A46772F7AD65BAC05E40E5EA /* BiasMicroViews.swift in Sources */,
 				5919B28066421E9ED3B5728A /* EditorialTheme.swift in Sources */,
 				5F6AEADA520E5D8D01291631 /* FeedView.swift in Sources */,

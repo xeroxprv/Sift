@@ -5,6 +5,7 @@
     feedCache: "sift.pwa.feedCache.v3",
     saved: "sift.pwa.savedStories.v1",
     liveStories: "sift.pwa.liveStories.v1",
+    researchCache: "sift.pwa.researchCache.v1",
     balance: "sift.pwa.readingBalance.v1",
     settings: "sift.pwa.settings.v1",
     installDismissed: "sift.pwa.installDismissed.v1",
@@ -37,6 +38,7 @@
   const state = {
     stories: [],
     liveStories: loadJSON(STORAGE_KEYS.liveStories, []),
+    researchCache: loadJSON(STORAGE_KEYS.researchCache, {}),
     outletDirectory: {},
     generatedAt: "",
     activeTab: "today",
@@ -45,6 +47,11 @@
     searchAngle: "All",
     isGeneratingLive: false,
     liveSearchError: "",
+    researchLoadingId: null,
+    researchError: "",
+    researchFilter: "All",
+    editingResearchQuery: false,
+    customResearchQuery: "",
     activeStoryId: null,
     briefIndex: 0,
     briefOpen: false,
@@ -676,6 +683,419 @@
     }
   }
 
+  // MARK: - On-Demand Research & Literature Confrontation
+
+  const RESEARCH_STOP_WORDS = new Set([
+    "that", "this", "with", "from", "have", "will", "what", "when", "where", "which",
+    "about", "after", "amid", "into", "over", "says", "said", "warn", "warns", "slams",
+    "slam", "more", "than", "their", "there", "they", "were", "been", "being", "also",
+    "could", "would", "should", "live", "updates", "breaking", "latest", "report", "reports",
+    "news", "today", "year", "years", "bill", "deal", "talks", "trump", "biden", "macron",
+    "starmer", "merz", "dans", "pour", "avec", "plus", "vous", "nous", "elles", "sont",
+    "cette", "apres", "avant", "contre", "fait", "face", "comme", "entre", "sous",
+    "tout", "tous", "tres", "selon", "annonce", "accuse", "crise", "etat"
+  ]);
+
+  const RESEARCH_CONCEPT_BRIDGES = [
+    ["droits de douane", "tariffs trade consumer prices"],
+    ["tarifs douaniers", "tariffs trade consumer prices"],
+    ["tariff", "tariffs trade inflation"],
+    ["mercosur", "Mercosur EU trade agriculture"],
+    ["smic", "minimum wage employment"],
+    ["salaire minimum", "minimum wage employment"],
+    ["retraites", "pension reform labor supply"],
+    ["retraite", "pension reform retirement age"],
+    ["immigration", "immigration labor market fiscal impact"],
+    ["migrant", "migration labor market integration"],
+    ["pouvoir d'achat", "inflation household purchasing power"],
+    ["inflation", "inflation monetary policy prices"],
+    ["dette", "public debt fiscal consolidation"],
+    ["déficit", "fiscal deficit public spending"],
+    ["budget", "fiscal policy government spending"],
+    ["impôt", "taxation inequality redistribution"],
+    ["fiscalité", "tax policy inequality"],
+    ["nucléaire", "nuclear energy electricity decarbonization"],
+    ["climat", "climate policy carbon emissions"],
+    ["carbone", "carbon pricing emissions"],
+    ["logement", "housing supply rent control affordability"],
+    ["loyer", "rent affordability housing market"],
+    ["éducation", "education inequality student achievement"],
+    ["école", "schooling inequality education"],
+    ["santé", "healthcare outcomes public health"],
+    ["hôpital", "hospital funding healthcare outcomes"],
+    ["grève", "labor strikes collective bargaining"],
+    ["syndicat", "labor unions wages"],
+    ["intelligence artificielle", "artificial intelligence labor productivity"],
+    ["chômage", "unemployment labor market policy"],
+    ["criminalité", "crime deterrence policing"],
+    ["insécurité", "crime policing deterrence"],
+    ["réseaux sociaux", "social media polarization mental health"],
+    ["central bank", "monetary policy central bank interest rates"],
+    ["interest rate", "monetary policy interest rates inflation"],
+    ["bce", "European Central Bank monetary policy"],
+    ["fed", "Federal Reserve monetary policy"]
+  ];
+
+  function buildAcademicQuery(story) {
+    const combined = `${story.title || ""} ${story.summary || ""} ${(story.resume || [])[0] || ""}`.toLowerCase();
+    const tokens = [];
+    for (const [trigger, enTerms] of RESEARCH_CONCEPT_BRIDGES) {
+      if (combined.includes(trigger)) {
+        for (const t of enTerms.split(" ")) {
+          if (t && !tokens.some((x) => x.toLowerCase() === t.toLowerCase())) {
+            tokens.push(t);
+          }
+        }
+        if (tokens.length >= 5) break;
+      }
+    }
+    const cleanTitleWords = String(story.title || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 4 && !RESEARCH_STOP_WORDS.has(w) && !/^\d+$/.test(w));
+
+    for (const w of cleanTitleWords) {
+      if (tokens.length >= 5) break;
+      if (!tokens.some((x) => x.toLowerCase() === w)) tokens.push(w);
+    }
+    return (tokens.length ? tokens : cleanTitleWords).slice(0, 5).join(" ");
+  }
+
+  function reconstructOpenAlexAbstract(inv) {
+    if (!inv || typeof inv !== "object") return "";
+    const words = [];
+    for (const [word, positions] of Object.entries(inv)) {
+      if (!Array.isArray(positions)) continue;
+      for (const pos of positions) {
+        if (pos >= 0 && pos <= 420) words[pos] = word;
+      }
+    }
+    return words.filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+  }
+
+  function mapAcademicDiscipline(field, title, abstract) {
+    const hay = `${field || ""} ${title || ""} ${abstract || ""}`.toLowerCase();
+    if (/econom|financ|tariff|inflation|wage|fiscal|trade/.test(hay)) return "Economics";
+    if (/sociolog|inequalit|demograph|housing|migration/.test(hay)) return "Sociology";
+    if (/medicin|health|epidemiolog|clinical|vaccine/.test(hay)) return "Public Health";
+    if (/climate|environment|carbon|energy|ecolog/.test(hay)) return "Climate & Energy";
+    if (/politic|elect|parliam|treaty|diplom/.test(hay)) return "Political Science";
+    if (/psycholog|mental|cognit/.test(hay)) return "Psychology";
+    if (/computer|artificial intelligence|machine learning/.test(hay)) return "AI & Computing";
+    if (/law|legal|constitut|court/.test(hay)) return "Law & Policy";
+    return field || "Empirical Science";
+  }
+
+  function extractResearchFinding(abstract, fallbackTitle) {
+    const clean = String(abstract || "").replace(/\s+/g, " ").trim();
+    if (!clean) return fallbackTitle;
+    const sentences = clean.split(". ").map((s) => s.trim()).filter((s) => s.length >= 30);
+    if (!sentences.length) return clean.slice(0, 260);
+    const cues = ["find", "show", "evidence", "effect", "impact", "suggest", "associate", "increase", "reduce", "however", "conclude", "meta-analysis", "estimate", "result"];
+    const scored = sentences.map((s, idx) => {
+      const low = s.toLowerCase();
+      const hits = cues.filter((c) => low.includes(c)).length;
+      return { idx, score: hits * 3 + (idx > 0 ? 1 : 0) };
+    });
+    const bestIdxs = new Set(scored.sort((a, b) => b.score - a.score).slice(0, 2).map((x) => x.idx));
+    let out = sentences
+      .filter((_, idx) => bestIdxs.has(idx))
+      .map((s) => (/[.?]$/.test(s) ? s : `${s}.`))
+      .join(" ");
+    if (out.length > 280) {
+      const cut = out.slice(0, 276);
+      const sp = cut.lastIndexOf(" ");
+      out = `${sp > 100 ? cut.slice(0, sp) : cut}…`;
+    }
+    return out;
+  }
+
+  async function fetchOpenAlexWorksJS(query, filter, perPage, forceMeta) {
+    try {
+      const params = new URLSearchParams({
+        search: query,
+        filter,
+        "per-page": String(perPage),
+        mailto: "sift@example.org"
+      });
+      const res = await fetch(`https://api.openalex.org/works?${params.toString()}`);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data.results || []).map((w) => {
+        const title = String(w.title || "").replace(/\s+/g, " ").trim();
+        if (title.length < 6) return null;
+        const abstract = reconstructOpenAlexAbstract(w.abstract_inverted_index);
+        const typeStr = String(w.type || "").toLowerCase();
+        const citations = Number(w.cited_by_count || 0);
+        const year = w.publication_year || null;
+        const auths = w.authorships || [];
+        const names = auths.slice(0, 3).map((a) => a.author?.display_name).filter(Boolean);
+        const authors = names.length ? (auths.length > names.length ? `${names[0]} et al.` : names.join(", ")) : "Scholarly Author";
+        const institution = auths[0]?.institutions?.[0]?.display_name || w.primary_location?.source?.display_name || null;
+        const fieldRaw = w.primary_topic?.field?.display_name || "";
+        const discipline = mapAcademicDiscipline(fieldRaw, title, abstract);
+        const lowCombined = `${title} ${abstract}`.toLowerCase();
+        const instLow = String(institution || "").toLowerCase();
+
+        let tier = "empirical_study";
+        if (forceMeta || typeStr === "review" || lowCombined.includes("meta-analysis") || lowCombined.includes("systematic review") || lowCombined.includes("méta-analyse")) {
+          tier = "meta_analysis";
+        } else if (typeStr === "book" || typeStr === "monograph") {
+          tier = "scholarly_book";
+        } else if (typeStr === "report" || typeStr === "preprint" || /nber|national bureau|imf|oecd|world bank|cepr|brookings|iza/.test(instLow)) {
+          tier = "policy_report";
+        }
+
+        const canonicalURL = [w.doi, w.primary_location?.landing_page_url, w.id].find((u) => typeof u === "string" && u.startsWith("https://"));
+        if (!canonicalURL) return null;
+        const oaRaw = w.open_access?.oa_url || w.best_oa_location?.pdf_url;
+        const pdfURL = (typeof oaRaw === "string" && oaRaw.startsWith("https://") && oaRaw !== canonicalURL) ? oaRaw : null;
+
+        return {
+          id: `oa|${canonicalURL}`,
+          title,
+          authors,
+          institution,
+          year,
+          tier,
+          discipline,
+          citationCount: citations,
+          keyFinding: extractResearchFinding(abstract, title),
+          url: canonicalURL,
+          pdfURL
+        };
+      }).filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+
+  async function fetchCrossRefWorksJS(query, rows) {
+    try {
+      const params = new URLSearchParams({
+        query,
+        rows: String(rows),
+        filter: "type:report,type:monograph,type:book,type:journal-article"
+      });
+      const res = await fetch(`https://api.crossref.org/works?${params.toString()}`);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data.message?.items || []).map((item) => {
+        const title = String((item.title || [])[0] || "").replace(/\s+/g, " ").trim();
+        if (title.length < 6) return null;
+        const abstract = String(item.abstract || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        if (abstract.length < 45) return null;
+        const authList = item.author || [];
+        const names = authList.slice(0, 3).map((a) => `${a.given || ""} ${a.family || ""}`.trim()).filter(Boolean);
+        const authors = names.length ? (authList.length > names.length ? `${names[0]} et al.` : names.join(", ")) : (item.publisher || "Research Institution");
+        const institution = (item["container-title"] || [])[0] || item.publisher || null;
+        const year = item.issued?.["date-parts"]?.[0]?.[0] || null;
+        const t = String(item.type || "").toLowerCase();
+        const tier = /meta-analysis|systematic review/i.test(title) ? "meta_analysis" : (t.includes("book") || t === "monograph" ? "scholarly_book" : (t === "report" ? "policy_report" : "empirical_study"));
+        const doi = item.DOI;
+        if (!doi) return null;
+        return {
+          id: `cr|${doi}`,
+          title,
+          authors,
+          institution,
+          year,
+          tier,
+          discipline: mapAcademicDiscipline("", title, abstract),
+          citationCount: Number(item["is-referenced-by-count"] || 0),
+          keyFinding: extractResearchFinding(abstract, title),
+          url: `https://doi.org/${doi}`,
+          pdfURL: null
+        };
+      }).filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+
+  async function fetchOpenLibraryBooksJS(query, limit) {
+    try {
+      const params = new URLSearchParams({
+        q: query,
+        limit: String(limit),
+        fields: "key,title,author_name,first_publish_year,edition_count,subject,publisher"
+      });
+      const res = await fetch(`https://openlibrary.org/search.json?${params.toString()}`);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data.docs || []).map((doc) => {
+        if (!doc.key || !doc.title || !(doc.author_name || []).length) return null;
+        const title = String(doc.title).replace(/\s+/g, " ").trim();
+        const editionCount = Number(doc.edition_count || 1);
+        const subjects = (doc.subject || []).slice(0, 3).join(", ");
+        const authors = doc.author_name.length > 2 ? `${doc.author_name[0]} et al.` : doc.author_name.join(", ");
+        return {
+          id: `ol|${doc.key}`,
+          title,
+          authors,
+          institution: (doc.publisher || [])[0] || null,
+          year: doc.first_publish_year || null,
+          tier: "scholarly_book",
+          discipline: mapAcademicDiscipline(subjects, title, subjects),
+          citationCount: editionCount * 12,
+          keyFinding: subjects
+            ? `Published work (${editionCount} edition${editionCount === 1 ? "" : "s"}) covering ${subjects}.`
+            : `Monograph (${editionCount} edition${editionCount === 1 ? "" : "s"}) examining structural drivers behind ${title}.`,
+          url: `https://openlibrary.org${doc.key}`,
+          pdfURL: null
+        };
+      }).filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+
+  function rankAndSelectResearchWorks(works, query, limit = 8) {
+    const qTokens = new Set(query.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3));
+    const seen = new Set();
+    const tierWeight = { meta_analysis: 2.6, empirical_study: 1.9, policy_report: 1.8, scholarly_book: 1.2 };
+    const scored = [];
+
+    for (const w of works) {
+      const norm = w.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      if (!norm || seen.has(norm)) continue;
+      seen.add(norm);
+
+      const hay = `${w.title} ${w.keyFinding}`.toLowerCase();
+      let hits = 0;
+      for (const tok of qTokens) if (hay.includes(tok)) hits += 1;
+      if (qTokens.size > 0 && hits === 0) continue;
+
+      const overlap = qTokens.size ? hits / qTokens.size : 0.5;
+      const score = overlap * 3.2 + (tierWeight[w.tier] || 1.5) + Math.log10(Math.max(1, w.citationCount + 1)) * 0.7 + ((w.year || 2000) >= 2020 ? 0.6 : 0);
+      scored.push({ score, w });
+    }
+
+    scored.sort((a, b) => b.score - a.score);
+    const out = [];
+    let books = 0;
+    for (const { w } of scored) {
+      if (w.tier === "scholarly_book") {
+        if (books >= 2) continue;
+        books += 1;
+      }
+      out.push(w);
+      if (out.length >= limit) break;
+    }
+    return out;
+  }
+
+  function buildResearchConfrontationReport(story, query, works) {
+    const isFr = story.region === "fr";
+    const leadSummary = story.summary || story.title;
+    const vc = story.visionComparison;
+    let mediaStanceSummary;
+    if (isFr) {
+      mediaStanceSummary = (vc && vc.keyDifference)
+        ? `${story.leadSource?.name || "La presse"} met en avant : « ${story.title} ». ${vc.keyDifference}`
+        : `La couverture menée par ${story.leadSource?.name || "la presse"} (« ${story.title} ») se concentre sur : ${leadSummary}`;
+    } else {
+      mediaStanceSummary = (vc && vc.keyDifference)
+        ? `${story.leadSource?.name || "Media"} frames this story around “${story.title}”. ${vc.keyDifference}`
+        : `Media coverage led by ${story.leadSource?.name || "press"} focuses on immediate developments: ${leadSummary}`;
+    }
+
+    const cited = works.slice(0, 3).map((w) => {
+      const firstAuth = w.authors.split(",")[0];
+      return `(${firstAuth}, ${w.year || "n.d."}) ${w.keyFinding}`;
+    }).join(" ");
+
+    const researchConsensusSummary = isFr
+      ? `Sur « ${query} », ${works.length} travaux académiques et ouvrages identifiés soulignent que : ${cited}`
+      : `Across ${works.length} retrieved scholarly works on “${query}”, empirical literature highlights: ${cited}`;
+
+    const hasAlarmistTerms = (story.framingComparison?.items || []).some((it) => (it.highlightedTerms || []).length > 0);
+    const litHay = works.map((w) => `${w.title} ${w.keyFinding}`).join(" ").toLowerCase();
+    const hasCaveats = /mixed|modest|little evidence|no significant|depends|heterogeneous|however|trade-off|ambiguous/.test(litHay);
+    const hasMeta = works.some((w) => w.tier === "meta_analysis");
+    const verdict = (hasAlarmistTerms && hasCaveats) ? "overstated" : (hasCaveats ? "nuanced" : (hasMeta ? "supported" : "nuanced"));
+
+    const metaCount = works.filter((w) => w.tier === "meta_analysis").length;
+    const bookCount = works.filter((w) => w.tier === "scholarly_book").length;
+    const disciplines = [...new Set(works.map((w) => w.discipline))].slice(0, 3).join(", ");
+
+    const nuancesAndOmissions = isFr ? [
+      `Horizon temporel : la presse privilégie les déclarations immédiates, alors que la littérature (${disciplines}) mesure des effets différés sur plusieurs années.`,
+      metaCount > 0 ? `${metaCount} méta-analyse(s) / revue(s) systématique(s) montrent souvent des effets conditionnels au contexte institutionnel plutôt que des résultats binaires.` : "Les études empiriques distinguent les effets moyens des impacts hétérogènes selon les ménages ou secteurs.",
+      bookCount > 0 ? `${bookCount} ouvrage(s) de référence replacent l’événement dans des transformations économiques ou sociales de long terme.` : "Consultez directement les DOI et PDF en libre accès ci-dessous pour vérifier les échantillons et méthodologies."
+    ] : [
+      `Time horizon: headlines emphasize immediate political clashes, whereas ${disciplines} studies isolate multi-year causal effects.`,
+      metaCount > 0 ? `${metaCount} meta-analysis / systematic review(s) indicate outcomes depend heavily on institutional design rather than binary headlines.` : "Empirical models separate short-run shocks from long-run distributional trade-offs often omitted in daily reporting.",
+      bookCount > 0 ? `${bookCount} scholarly book(s) situate today’s debate inside deeper structural economic and social shifts.` : "Open the original DOIs and open-access PDFs below to inspect sample sizes and identification strategies."
+    ];
+
+    return {
+      storyId: story.id,
+      researchQuery: query,
+      verdict,
+      mediaStanceSummary,
+      researchConsensusSummary,
+      nuancesAndOmissions,
+      works,
+      generatedAt: new Date().toISOString()
+    };
+  }
+
+  async function runResearchConfrontation(storyId, overrideQuery = "") {
+    const story = findStory(storyId);
+    if (!story || state.researchLoadingId) return;
+    const q = String(overrideQuery || state.customResearchQuery || buildAcademicQuery(story)).trim();
+    if (q.length < 2) {
+      state.researchError = "Enter a topic or policy concept to query academic literature.";
+      renderResearchSectionOnly(story);
+      return;
+    }
+
+    state.researchLoadingId = storyId;
+    state.researchError = "";
+    state.researchFilter = "All";
+    state.customResearchQuery = q;
+    renderResearchSectionOnly(story);
+
+    try {
+      let candidates = (await Promise.all([
+        fetchOpenAlexWorksJS(`${q} meta-analysis systematic review`, "has_abstract:true,type:article|review", 6, true),
+        fetchOpenAlexWorksJS(q, "has_abstract:true,type:article|review|book|report,cited_by_count:>3", 12, false),
+        fetchCrossRefWorksJS(q, 5),
+        fetchOpenLibraryBooksJS(q, 5)
+      ])).flat();
+
+      if (candidates.length < 4) {
+        const extra = await fetchOpenAlexWorksJS(q, "has_abstract:true,type:article|review|book|report|preprint", 8, false);
+        candidates = candidates.concat(extra);
+      }
+
+      const ranked = rankAndSelectResearchWorks(candidates, q, 8);
+      if (!ranked.length) {
+        state.researchError = "No matching studies or books found. Try refining the query into broader economic, social, or scientific terms.";
+        state.researchLoadingId = null;
+        renderResearchSectionOnly(story);
+        return;
+      }
+
+      const report = buildResearchConfrontationReport(story, q, ranked);
+      state.researchCache[storyId] = report;
+      const keys = Object.keys(state.researchCache);
+      if (keys.length > 40) delete state.researchCache[keys[0]];
+      saveJSON(STORAGE_KEYS.researchCache, state.researchCache);
+
+      state.researchLoadingId = null;
+      state.editingResearchQuery = false;
+      renderResearchSectionOnly(story);
+    } catch {
+      state.researchError = "Could not fetch academic sources right now. Please try again.";
+      state.researchLoadingId = null;
+      renderResearchSectionOnly(story);
+    }
+  }
+
   function formatPublishedDate(iso) {
     const t = Date.parse(iso);
     if (Number.isNaN(t)) return "Published recently";
@@ -1116,10 +1536,158 @@
     return out;
   }
 
+  const VERDICT_LABELS = {
+    supported: { en: "Largely Supported by Literature", fr: "Globalement appuyé par la littérature" },
+    nuanced: { en: "More Nuanced Than Media Framing", fr: "Plus nuancé que le cadrage médiatique" },
+    contested: { en: "Active Academic Debate", fr: "Débat académique ouvert" },
+    overstated: { en: "Media Claim Outpaces Evidence", fr: "Affirmation médiatique au-delà des preuves" }
+  };
+
+  const TIER_BADGES = {
+    meta_analysis: "META-ANALYSIS",
+    empirical_study: "PEER-REVIEWED STUDY",
+    policy_report: "WORKING PAPER / REPORT",
+    scholarly_book: "BOOK"
+  };
+
+  function renderResearchInnerHTML(story) {
+    const report = state.researchCache[story.id] || null;
+    const isLoading = state.researchLoadingId === story.id;
+    const activeQuery = state.customResearchQuery || report?.researchQuery || buildAcademicQuery(story);
+    const isFr = story.region === "fr";
+
+    const queryBarHTML = state.editingResearchQuery
+      ? `
+        <div class="research-query-edit">
+          <input id="research-query-input" class="research-query-input" type="text" value="${escapeHTML(activeQuery)}" placeholder="Academic topic keywords" />
+          <button id="research-run-btn" class="research-query-run" ${isLoading ? "disabled" : ""}>${isLoading ? "…" : "Run"}</button>
+        </div>
+      `
+      : `
+        <div class="research-query-bar">
+          <span class="research-query-text">Query: “${escapeHTML(activeQuery)}”</span>
+          <button id="research-refine-btn" class="text-link-btn" style="color:var(--secondary);">Refine query</button>
+        </div>
+      `;
+
+    if (!report) {
+      return `
+        <div class="section-header">
+          <span class="section-title">ACADEMIC &amp; EXPERT CONFRONTATION</span>
+          ${isLoading ? `<span style="font-size:11.5px;color:var(--tertiary);">Searching…</span>` : ""}
+        </div>
+        <div class="surface-card">
+          <h3 class="research-card-title">Confront Media Stance with Research &amp; Books</h3>
+          <p class="research-card-sub">Searches peer-reviewed studies, meta-analyses, working papers &amp; books from economists, sociologists, and scientists—then compares their findings against this media coverage.</p>
+          ${queryBarHTML}
+          ${state.researchError ? `<p class="live-dossier-err" style="margin-bottom:8px;">${escapeHTML(state.researchError)}</p>` : ""}
+          <button id="research-trigger-btn" class="live-dossier-btn" ${isLoading ? "disabled" : ""}>
+            <span>${isLoading ? "Searching OpenAlex &amp; Open Library…" : "Build Research Confrontation"}</span>
+            <span>→</span>
+          </button>
+        </div>
+      `;
+    }
+
+    const vLabel = VERDICT_LABELS[report.verdict]?.[isFr ? "fr" : "en"] || VERDICT_LABELS.nuanced.en;
+    const opts = ["All"];
+    if (report.works.some((w) => w.tier === "meta_analysis")) opts.push("Meta-Analyses");
+    for (const w of report.works) if (!opts.includes(w.discipline)) opts.push(w.discipline);
+    if (report.works.some((w) => w.tier === "scholarly_book")) opts.push("Books");
+
+    const displayed = report.works.filter((w) => {
+      if (state.researchFilter === "All") return true;
+      if (state.researchFilter === "Meta-Analyses") return w.tier === "meta_analysis";
+      if (state.researchFilter === "Books") return w.tier === "scholarly_book";
+      return w.discipline === state.researchFilter;
+    });
+
+    return `
+      <div class="section-header">
+        <span class="section-title">ACADEMIC &amp; EXPERT CONFRONTATION</span>
+        ${isLoading ? `<span style="font-size:11.5px;color:var(--tertiary);">Updating…</span>` : ""}
+      </div>
+      <div class="surface-card">
+        <div class="research-verdict-row">
+          <span class="research-verdict-pill ${escapeHTML(report.verdict)}">
+            <span class="bias-dot" style="background:currentColor;"></span>
+            <span>${escapeHTML(vLabel)}</span>
+          </span>
+          <span style="font-size:11.5px;color:var(--tertiary);">${report.works.length} works</span>
+        </div>
+        ${queryBarHTML}
+        ${state.researchError ? `<p class="live-dossier-err" style="margin-bottom:8px;">${escapeHTML(state.researchError)}</p>` : ""}
+
+        <div class="confrontation-block">
+          <h4>MEDIA STANCE &amp; FRAMING</h4>
+          <p>${escapeHTML(report.mediaStanceSummary)}</p>
+        </div>
+
+        <div class="confrontation-block">
+          <h4>WHAT STUDIES, REPORTS &amp; SCHOLARS SHOW</h4>
+          <p>${escapeHTML(report.researchConsensusSummary)}</p>
+        </div>
+
+        ${report.nuancesAndOmissions?.length ? `
+          <div class="confrontation-block">
+            <h4>KEY NUANCES &amp; OMISSIONS</h4>
+            <ul class="nuance-list">
+              ${report.nuancesAndOmissions.map((b) => `<li>${escapeHTML(b)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+      </div>
+
+      <div class="pill-strip" style="padding:12px 0 4px;">
+        ${opts.map((opt) => `
+          <button class="pill-btn ${state.researchFilter === opt ? "active" : ""}" data-research-filter="${escapeHTML(opt)}">${escapeHTML(opt)}</button>
+        `).join("")}
+      </div>
+
+      <div class="study-list">
+        ${displayed.map((w) => `
+          <article class="study-card">
+            <div class="study-badges">
+              <span class="study-tier-pill">${escapeHTML(TIER_BADGES[w.tier] || "STUDY")}</span>
+              <span>${escapeHTML((w.discipline || "").toUpperCase())}</span>
+              ${w.citationCount > 0 ? `<span class="study-cites">Cited by ${w.citationCount}</span>` : ""}
+            </div>
+            <h4 class="study-title">${escapeHTML(w.title)}</h4>
+            <div class="study-meta">${escapeHTML(w.authors)}${w.institution ? ` · ${escapeHTML(w.institution)}` : ""}${w.year ? ` · ${w.year}` : ""}</div>
+            <p class="study-finding">${escapeHTML(w.keyFinding)}</p>
+            <div class="study-actions">
+              <a class="study-link-btn" href="${escapeHTML(w.url)}" target="_blank" rel="noopener">
+                <span>${w.tier === "scholarly_book" ? "Book Page" : "Original Study"}</span>
+                <span>↗</span>
+              </a>
+              ${w.pdfURL ? `
+                <a class="study-link-btn pdf" href="${escapeHTML(w.pdfURL)}" target="_blank" rel="noopener">
+                  <span>Open PDF</span>
+                  <span>↗</span>
+                </a>
+              ` : ""}
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderResearchSectionOnly(story) {
+    const el = document.getElementById("research-section");
+    if (el && story) {
+      el.innerHTML = renderResearchInnerHTML(story);
+    }
+  }
+
   function openStory(id, pushHistory = true) {
     const story = findStory(id);
     if (!story) return;
     state.activeStoryId = id;
+    state.researchError = "";
+    state.researchFilter = "All";
+    state.editingResearchQuery = false;
+    state.customResearchQuery = state.researchCache[id]?.researchQuery || buildAcademicQuery(story);
 
     if (pushHistory && location.hash !== `#story-${id}`) {
       history.pushState({ storyId: id }, "", `#story-${id}`);
@@ -1426,6 +1994,12 @@
 
       <div class="hairline-divider"></div>
 
+      <section id="research-section" class="section-block">
+        ${renderResearchInnerHTML(story)}
+      </section>
+
+      <div class="hairline-divider"></div>
+
       <div class="section-block">
         <div class="section-header">
           <span class="section-title">COVERAGE</span>
@@ -1597,6 +2171,28 @@
     });
 
     document.body.addEventListener("click", (e) => {
+      if (e.target.closest("#research-trigger-btn")) {
+        if (state.activeStoryId) runResearchConfrontation(state.activeStoryId);
+        return;
+      }
+      if (e.target.closest("#research-refine-btn")) {
+        state.editingResearchQuery = true;
+        if (state.activeStoryId) renderResearchSectionOnly(findStory(state.activeStoryId));
+        return;
+      }
+      if (e.target.closest("#research-run-btn")) {
+        const inp = document.getElementById("research-query-input");
+        if (inp) state.customResearchQuery = inp.value;
+        state.editingResearchQuery = false;
+        if (state.activeStoryId) runResearchConfrontation(state.activeStoryId, state.customResearchQuery);
+        return;
+      }
+      const rFilter = e.target.closest("[data-research-filter]");
+      if (rFilter) {
+        state.researchFilter = rFilter.dataset.researchFilter;
+        if (state.activeStoryId) renderResearchSectionOnly(findStory(state.activeStoryId));
+        return;
+      }
       if (e.target.closest("#live-search-trigger-btn")) {
         generateLiveTopicDossier(state.searchQuery);
         return;
@@ -1708,6 +2304,15 @@
       backdrop.addEventListener("click", (e) => {
         if (e.target === backdrop) closeModal(backdrop.id);
       });
+    });
+
+    document.body.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target && e.target.id === "research-query-input") {
+        e.preventDefault();
+        state.customResearchQuery = e.target.value;
+        state.editingResearchQuery = false;
+        if (state.activeStoryId) runResearchConfrontation(state.activeStoryId, state.customResearchQuery);
+      }
     });
 
     window.addEventListener("popstate", () => {

@@ -18,6 +18,12 @@ struct StoryDetailView: View {
     @State private var visionComparison: VisionComparison?
     @State private var isLoadingVision = false
     @State private var showingVisionGuide = false
+    @State private var researchReport: ResearchConfrontationReport?
+    @State private var isLoadingResearch = false
+    @State private var researchError: String?
+    @State private var customResearchQuery = ""
+    @State private var isEditingResearchQuery = false
+    @State private var selectedDisciplineFilter = "All"
 
     private var effectivePrimarySources: [PrimarySourceItem] {
         if let prebuilt = story.primarySources, !prebuilt.isEmpty {
@@ -99,6 +105,12 @@ struct StoryDetailView: View {
                         .overlay(EditorialTheme.hairline)
                         .padding(.vertical, 2)
 
+                    researchConfrontationSection
+
+                    Divider()
+                        .overlay(EditorialTheme.hairline)
+                        .padding(.vertical, 2)
+
                     coverageSection
 
                     if story.articles.count > 1 {
@@ -149,6 +161,11 @@ struct StoryDetailView: View {
             VisionGuideSheet()
         }
         .task(id: story.id) {
+            customResearchQuery = AcademicConfrontationService.buildAcademicQuery(for: story)
+            if let cachedResearch = await AcademicConfrontationService.shared.cachedReport(for: story.id) {
+                researchReport = cachedResearch
+            }
+
             let initial = story.resume ?? []
             if !initial.isEmpty {
                 resumeParagraphs = initial
@@ -836,6 +853,394 @@ struct StoryDetailView: View {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
+        }
+    }
+
+    private var researchConfrontationSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("ACADEMIC & EXPERT CONFRONTATION")
+                    .font(EditorialTheme.metaLabel())
+                    .tracking(1.2)
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+
+                Spacer()
+
+                if isLoadingResearch {
+                    ProgressView()
+                        .controlSize(.mini)
+                        .tint(EditorialTheme.tertiaryInk)
+                }
+            }
+
+            if let report = researchReport {
+                researchReportView(report: report)
+            } else {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Confront Media Stance with Research & Books")
+                        .font(.system(size: 16.5, weight: .semibold, design: .serif))
+                        .foregroundStyle(EditorialTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Text("Searches peer-reviewed studies, meta-analyses, working papers & books from economists, sociologists, and scientists—then compares their findings against this media coverage.")
+                        .font(.system(size: 13.5, weight: .regular))
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    queryEditorBar
+
+                    if let researchError {
+                        Text(researchError)
+                            .font(.system(size: 12.5, weight: .medium))
+                            .foregroundStyle(EditorialTheme.biasRight)
+                    }
+
+                    Button {
+                        runResearchConfrontation()
+                    } label: {
+                        HStack {
+                            Text(isLoadingResearch ? "Searching OpenAlex & Open Library…" : "Build Research Confrontation")
+                                .font(.system(size: 13.5, weight: .semibold))
+                            Spacer()
+                            Image(systemName: "arrow.right")
+                                .font(.system(size: 12, weight: .semibold))
+                        }
+                        .foregroundStyle(EditorialTheme.canvas)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(EditorialTheme.ink)
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(isLoadingResearch)
+                }
+                .padding(16)
+                .background(EditorialTheme.elevatedSurface)
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                )
+            }
+        }
+    }
+
+    private var queryEditorBar: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if isEditingResearchQuery {
+                HStack(spacing: 8) {
+                    TextField("Academic topic keywords", text: $customResearchQuery)
+                        .font(.system(size: 13))
+                        .foregroundStyle(EditorialTheme.ink)
+                        .textFieldStyle(.plain)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(EditorialTheme.canvas)
+                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(EditorialTheme.hairline, lineWidth: 0.5))
+                        .submitLabel(.search)
+                        .onSubmit {
+                            isEditingResearchQuery = false
+                            runResearchConfrontation()
+                        }
+
+                    Button(isLoadingResearch ? "…" : "Run") {
+                        isEditingResearchQuery = false
+                        runResearchConfrontation()
+                    }
+                    .font(.system(size: 12.5, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.canvas)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .background(EditorialTheme.ink)
+                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    .disabled(isLoadingResearch)
+                }
+            } else {
+                HStack(spacing: 6) {
+                    Text("Query: “\(customResearchQuery)”")
+                        .font(.system(size: 11.5))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .lineLimit(1)
+
+                    Spacer()
+
+                    Button {
+                        isEditingResearchQuery = true
+                    } label: {
+                        Text("Refine query")
+                            .font(.system(size: 11.5, weight: .medium))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func verdictColor(_ verdict: ResearchAlignmentVerdict) -> Color {
+        switch verdict {
+        case .supported: return Color(red: 0.24, green: 0.52, blue: 0.38)
+        case .nuanced, .contested: return EditorialTheme.biasLeft
+        case .overstated: return EditorialTheme.biasRight
+        }
+    }
+
+    private func researchDisciplineOptions(for works: [AcademicWorkItem]) -> [String] {
+        var opts = ["All"]
+        if works.contains(where: { $0.tier == .metaAnalysis }) {
+            opts.append("Meta-Analyses")
+        }
+        var seen = Set<String>()
+        for w in works where seen.insert(w.discipline).inserted {
+            opts.append(w.discipline)
+        }
+        if works.contains(where: { $0.tier == .scholarlyBook }) {
+            opts.append("Books")
+        }
+        return opts
+    }
+
+    private func filteredWorks(from works: [AcademicWorkItem]) -> [AcademicWorkItem] {
+        switch selectedDisciplineFilter {
+        case "All": return works
+        case "Meta-Analyses": return works.filter { $0.tier == .metaAnalysis }
+        case "Books": return works.filter { $0.tier == .scholarlyBook }
+        default: return works.filter { $0.discipline == selectedDisciplineFilter }
+        }
+    }
+
+    private func researchReportView(report: ResearchConfrontationReport) -> some View {
+        let vColor = verdictColor(report.verdict)
+        let verdictLabel = story.region == "fr" ? report.verdict.labelFR : report.verdict.label
+        let options = researchDisciplineOptions(for: report.works)
+        let displayedWorks = filteredWorks(from: report.works)
+
+        return VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 8) {
+                    HStack(spacing: 5) {
+                        Circle()
+                            .fill(vColor)
+                            .frame(width: 6.5, height: 6.5)
+                        Text(verdictLabel)
+                            .font(.system(size: 11.5, weight: .semibold))
+                            .foregroundStyle(vColor)
+                    }
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .background(vColor.opacity(0.12))
+                    .clipShape(Capsule())
+
+                    Spacer()
+
+                    Text("\(report.works.count) works")
+                        .font(.system(size: 11.5))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                }
+
+                queryEditorBar
+
+                Divider().overlay(EditorialTheme.hairline)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("MEDIA STANCE & FRAMING")
+                        .font(.system(size: 10, weight: .semibold))
+                        .tracking(0.8)
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                    Text(report.mediaStanceSummary)
+                        .font(.system(size: 13.5))
+                        .foregroundStyle(EditorialTheme.ink.opacity(0.9))
+                        .lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Divider().overlay(EditorialTheme.hairline)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("WHAT STUDIES, REPORTS & SCHOLARS SHOW")
+                        .font(.system(size: 10, weight: .semibold))
+                        .tracking(0.8)
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                    Text(report.researchConsensusSummary)
+                        .font(.system(size: 13.5))
+                        .foregroundStyle(EditorialTheme.ink.opacity(0.92))
+                        .lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                if !report.nuancesAndOmissions.isEmpty {
+                    Divider().overlay(EditorialTheme.hairline)
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("KEY NUANCES & OMISSIONS")
+                            .font(.system(size: 10, weight: .semibold))
+                            .tracking(0.8)
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+
+                        ForEach(report.nuancesAndOmissions, id: \.self) { bullet in
+                            HStack(alignment: .top, spacing: 8) {
+                                Text("•")
+                                    .font(.system(size: 13, weight: .bold))
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
+                                Text(bullet)
+                                    .font(.system(size: 13))
+                                    .foregroundStyle(EditorialTheme.ink.opacity(0.86))
+                                    .lineSpacing(2.5)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(16)
+            .background(EditorialTheme.elevatedSurface)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(options, id: \.self) { opt in
+                        let active = selectedDisciplineFilter == opt
+                        Button {
+                            selectedDisciplineFilter = opt
+                        } label: {
+                            Text(opt)
+                                .font(.system(size: 11.5, weight: active ? .semibold : .medium))
+                                .foregroundStyle(active ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
+                                .padding(.horizontal, 11)
+                                .padding(.vertical, 5.5)
+                                .background(active ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
+                                .clipShape(Capsule())
+                                .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: active ? 0 : 0.5))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+
+            VStack(spacing: 10) {
+                ForEach(displayedWorks) { work in
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 6) {
+                            Text(work.tier.badge)
+                                .font(.system(size: 9.5, weight: .semibold))
+                                .tracking(0.6)
+                                .foregroundStyle(EditorialTheme.ink)
+                                .padding(.horizontal, 6.5)
+                                .padding(.vertical, 2.5)
+                                .background(EditorialTheme.canvas)
+                                .clipShape(Capsule())
+                                .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.5))
+
+                            Text(work.discipline.uppercased())
+                                .font(.system(size: 9.5, weight: .semibold))
+                                .tracking(0.6)
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+                                .lineLimit(1)
+
+                            Spacer()
+
+                            if work.citationCount > 0 {
+                                Text("Cited by \(work.citationCount)")
+                                    .font(.system(size: 10.5))
+                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                            }
+                        }
+
+                        Text(work.title)
+                            .font(.system(size: 14.5, weight: .semibold, design: .serif))
+                            .foregroundStyle(EditorialTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+
+                        Text("\(work.authors)\(work.institution.map { " · \($0)" } ?? "")\(work.year.map { " · \($0)" } ?? "")")
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                            .fixedSize(horizontal: false, vertical: true)
+
+                        Text(work.keyFinding)
+                            .font(.system(size: 13))
+                            .foregroundStyle(EditorialTheme.ink.opacity(0.86))
+                            .lineSpacing(3)
+                            .fixedSize(horizontal: false, vertical: true)
+
+                        HStack(spacing: 8) {
+                            Button {
+                                if let url = URL(string: work.url) {
+                                    activePrimaryURL = IdentifiableURL(url: url)
+                                }
+                            } label: {
+                                HStack(spacing: 4) {
+                                    Text(work.tier == .scholarlyBook ? "Book Page" : "Original Study")
+                                        .font(.system(size: 12, weight: .medium))
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.system(size: 10, weight: .medium))
+                                }
+                                .foregroundStyle(EditorialTheme.ink)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(EditorialTheme.canvas)
+                                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(EditorialTheme.hairline, lineWidth: 0.5))
+                            }
+                            .buttonStyle(.plain)
+
+                            if let pdf = work.pdfURL, let pdfURL = URL(string: pdf) {
+                                Button {
+                                    activePrimaryURL = IdentifiableURL(url: pdfURL)
+                                } label: {
+                                    HStack(spacing: 4) {
+                                        Text("Open PDF")
+                                            .font(.system(size: 12, weight: .medium))
+                                        Image(systemName: "doc.text")
+                                            .font(.system(size: 10, weight: .medium))
+                                    }
+                                    .foregroundStyle(EditorialTheme.biasLeft)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 6)
+                                    .background(EditorialTheme.biasLeft.opacity(0.1))
+                                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                    .padding(14)
+                    .background(EditorialTheme.elevatedSurface)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                    )
+                }
+            }
+        }
+    }
+
+    private func runResearchConfrontation() {
+        guard !isLoadingResearch else { return }
+        isLoadingResearch = true
+        researchError = nil
+        selectedDisciplineFilter = "All"
+
+        let q = customResearchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        Task {
+            do {
+                let report = try await AcademicConfrontationService.shared.confront(
+                    story: story,
+                    customQuery: q.isEmpty ? nil : q
+                )
+                researchReport = report
+                customResearchQuery = report.researchQuery
+                isLoadingResearch = false
+            } catch {
+                researchError = error.localizedDescription
+                isLoadingResearch = false
+            }
         }
     }
 

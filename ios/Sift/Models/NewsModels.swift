@@ -505,3 +505,70 @@ enum EditorialDateParser {
         return "\(days)d"
     }
 }
+
+enum ResearchAlignmentVerdict: String, Codable, Hashable {
+    case supported = "supported"
+    case nuanced = "nuanced"
+    case contested = "contested"
+    case overstated = "overstated"
+
+    var label: String {
+        switch self {
+        case .supported: return "Largely Supported by Literature"
+        case .nuanced: return "More Nuanced Than Media Framing"
+        case .contested: return "Active Academic Debate"
+        case .overstated: return "Media Claim Outpaces Evidence"
+        }
+    }
+
+    var labelFR: String {
+        switch self {
+        case .supported: return "Globalement appuyé par la littérature"
+        case .nuanced: return "Plus nuancé que le cadrage médiatique"
+        case .contested: return "Débat académique ouvert"
+        case .overstated: return "Affirmation médiatique au-delà des preuves"
+        }
+    }
+}
+
+enum AcademicWorkTier: String, Codable, Hashable {
+    case metaAnalysis = "meta_analysis"
+    case empiricalStudy = "empirical_study"
+    case policyReport = "policy_report"
+    case scholarlyBook = "scholarly_book"
+
+    var badge: String {
+        switch self {
+        case .metaAnalysis: return "META-ANALYSIS"
+        case .empiricalStudy: return "PEER-REVIEWED STUDY"
+        case .policyReport: return "WORKING PAPER / REPORT"
+        case .scholarlyBook: return "BOOK"
+        }
+    }
+}
+
+struct AcademicWorkItem: Codable, Hashable, Identifiable {
+    let id: String
+    let title: String
+    let authors: String
+    let institution: String?
+    let year: Int?
+    let tier: AcademicWorkTier
+    let discipline: String
+    let citationCount: Int
+    let keyFinding: String
+    let url: String
+    let pdfURL: String?
+}
+
+struct ResearchConfrontationReport: Codable, Hashable {
+    let storyId: String
+    let researchQuery: String
+    let verdict: ResearchAlignmentVerdict
+    let mediaStanceSummary: String
+    let researchConsensusSummary: String
+    let nuancesAndOmissions: [String]
+    let works: [AcademicWorkItem]
+    let isAIGenerated: Bool
+    let generatedAt: String
+}
