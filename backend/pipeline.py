@@ -86,6 +86,29 @@ BOILERPLATE_TOKENS = (
     "follow us on", "listen to the podcast", "watch live",
     "already a subscriber", "pour lire la suite", "enable cookies",
     "copyright ©", "javascript is required", "turn on javascript",
+    "refresh the page", "refresh your browser", "automatically logged in",
+    "to be logged in", "bookmark your favourite", "bookmark your favorite",
+    "membership today", "become a member", "join our membership",
+    "create a free account", "create an account", "already have an account",
+    "sign in to", "log in to", "connectez-vous", "identifiez-vous",
+    "créer un compte", "devenir membre", "accès illimité",
+    "poursuivre votre lecture", "unlock this article", "unlock full access",
+    "continue reading with", "register for free", "free registration",
+    "enable javascript", "disable your ad blocker", "adblocker",
+    "désactivez votre bloqueur", "share this article", "partager cet article",
+    "comments are closed", "leave a comment", "recommended for you",
+    "most popular", "you may also like", "sponsored content", "contenu sponsorisé",
+)
+
+_BOILERPLATE_RE = re.compile(
+    r"(?:"
+    r"^(?:please\s+refresh|want\s+to\s+bookmark|click\s+here|tap\s+here|subscribe\s+now|"
+    r"sign\s+in|log\s+in|join\s+now|get\s+unlimited|veuillez\s+rafraîchir|vous\s+souhaitez)"
+    r"|start\s+your\s+\w+\s+membership"
+    r"|navigate\s+to\s+another\s+page\s+on\s+the\s+site"
+    r"|to\s+read\s+or\s+reference\s+later"
+    r")",
+    re.IGNORECASE,
 )
 
 PAYWALL_CUES = (
@@ -992,6 +1015,144 @@ def build_article_vision_comparison(
     }
 
 
+def verify_story_resumes_with_gemini(
+    stories: list[dict[str, Any]],
+    all_paragraphs_by_story: dict[str, list[str]] | None = None,
+) -> None:
+    """Inspect all story brief paragraphs with Gemini 2.5 Flash and drop any non-article junk.
+
+    Never rewrites or invents news text: only returns paragraph indices to drop.
+    """
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        print("[info] GEMINI_API_KEY not set — skipping Gemini brief verification (deterministic guard active)")
+        return
+
+    candidates = [s for s in stories if s.get("resume")]
+    if not candidates:
+        return
+
+    try:
+        from google import genai
+        from google.genai import types
+    except Exception as exc:
+        print(f"[warn] google-genai unavailable, skipping brief verification: {exc}", file=sys.stderr)
+        return
+
+    client = genai.Client(api_key=api_key)
+    batch_size = 15
+    checked = 0
+    dropped_paras = 0
+    affected_stories = 0
+
+    for start in range(0, len(candidates), batch_size):
+        batch = candidates[start:start + batch_size]
+        payload = [
+            {
+                "id": s["id"],
+                "title": s["title"],
+                "paragraphs": [
+                    {"i": idx, "text": para}
+                    for idx, para in enumerate(s.get("resume") or [])
+                ],
+            }
+            for s in batch
+        ]
+        prompt = (
+            "You are a strict journalism quality-control gate.\n"
+            "For each story below, inspect every indexed paragraph `i` in `paragraphs`.\n"
+            "Return ONLY a JSON array of objects, one per story in the batch, with:\n"
+            '- "id": exact story id\n'
+            '- "dropIndices": array of integer indices `i` that are NOT genuine journalistic article prose '
+            "(e.g. login/refresh prompts, membership/subscription/bookmark pitches, cookie/consent notices, "
+            "newsletter signups, ad/promo copy, related-article links, author bio/copyright footers, "
+            "HTML/navigation junk, or text clearly unrelated to the story's title). "
+            "If all paragraphs are genuine journalism, return `[]` for `dropIndices`.\n"
+            "Do NOT rewrite or invent any text.\n\n"
+            f"Stories:\n{json.dumps(payload, ensure_ascii=False)}"
+        )
+
+        response_text = None
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model="gemini-2.5-flash",
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=0.0,
+                    ),
+                )
+                response_text = response.text or "[]"
+                break
+            except Exception as exc:
+                err_str = str(exc).lower()
+                if attempt < 2 and ("429" in err_str or "quota" in err_str or "rate" in err_str or "503" in err_str):
+                    time.sleep(2.0 * (attempt + 1))
+                    continue
+                print(f"[warn] Gemini brief verification batch {start // batch_size + 1} failed: {exc}", file=sys.stderr)
+                break
+
+        if not response_text:
+            continue
+
+        try:
+            results = json.loads(response_text)
+        except Exception as exc:
+            print(f"[warn] Gemini brief verification JSON parse failed: {exc}", file=sys.stderr)
+            continue
+
+        if not isinstance(results, list):
+            continue
+
+        drops_by_id: dict[str, set[int]] = {}
+        for item in results:
+            if not isinstance(item, dict):
+                continue
+            sid = item.get("id")
+            raw_indices = item.get("dropIndices") or []
+            if isinstance(sid, str) and isinstance(raw_indices, list):
+                drops_by_id[sid] = {int(i) for i in raw_indices if isinstance(i, int)}
+
+        for s in batch:
+            checked += 1
+            bad_indices = drops_by_id.get(s["id"], set())
+            orig = s.get("resume") or []
+            if not bad_indices:
+                continue
+
+            dropped_texts = {orig[i] for i in bad_indices if 0 <= i < len(orig)}
+            cleaned = [p for idx, p in enumerate(orig) if idx not in bad_indices]
+            removed_count = len(orig) - len(cleaned)
+            if removed_count <= 0:
+                continue
+
+            dropped_paras += removed_count
+            affected_stories += 1
+
+            if all_paragraphs_by_story is not None and s["id"] in all_paragraphs_by_story:
+                all_paragraphs_by_story[s["id"]] = [
+                    p for p in all_paragraphs_by_story[s["id"]] if p not in dropped_texts
+                ]
+
+            if cleaned:
+                s["resume"] = cleaned
+                if len(cleaned) < 2 or sum(len(p) for p in cleaned) < 220:
+                    s["briefIsFullText"] = False
+            else:
+                fallback = (s.get("summary") or "").strip()
+                if fallback and not has_paywall_cue(fallback) and not _BOILERPLATE_RE.search(fallback):
+                    s["resume"] = [fallback]
+                else:
+                    s["resume"] = []
+                s["briefIsFullText"] = False
+
+    print(
+        f"[info] Gemini resume verification checked {checked} stories, "
+        f"dropped {dropped_paras} junk paragraphs across {affected_stories} stories"
+    )
+
+
 def enrich_top_stories_with_gemini(stories: list[dict[str, Any]]) -> None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -1089,6 +1250,8 @@ def _is_substantive_paragraph(text: str) -> bool:
     if lower.startswith(("photo:", "photo :", "image:", "image :", "credit:", "crédit:", "caption:", "illustration:")):
         return False
     if any(tok in lower for tok in BOILERPLATE_TOKENS):
+        return False
+    if _BOILERPLATE_RE.search(text):
         return False
     if has_paywall_cue(lower):
         return False
@@ -2203,6 +2366,7 @@ def main() -> int:
 
     stories, rss_data_by_article_id = build_stories(clusters, now)
     all_paragraphs_by_story, primary_links_by_story = populate_story_resumes(stories, rss_data_by_article_id)
+    verify_story_resumes_with_gemini(stories, all_paragraphs_by_story)
     archive_path = args.output.parent / "archive.json"
     build_story_timelines(stories, all_paragraphs_by_story, archive_path, now)
 

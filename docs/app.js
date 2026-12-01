@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    feedCache: "sift.pwa.feedCache.v4",
+    feedCache: "sift.pwa.feedCache.v5",
     saved: "sift.pwa.savedStories.v1",
     liveStories: "sift.pwa.liveStories.v1",
     researchCache: "sift.pwa.researchCache.v2",

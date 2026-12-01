@@ -62,8 +62,25 @@ actor StoryBriefService {
         "cyber monday", "on sale", "discount", "affiliate", "commission",
         "we may earn", "code promo", "téléchargez", "download the app",
         "soutenez", "support our", "cet article est réservé", "<p>", "href=",
-        "pour lire la suite", "already a subscriber"
+        "pour lire la suite", "already a subscriber",
+        "refresh the page", "refresh your browser", "automatically logged in",
+        "to be logged in", "bookmark your favourite", "bookmark your favorite",
+        "membership today", "become a member", "join our membership",
+        "create a free account", "create an account", "already have an account",
+        "sign in to", "log in to", "connectez-vous", "identifiez-vous",
+        "créer un compte", "devenir membre", "accès illimité",
+        "poursuivre votre lecture", "unlock this article", "unlock full access",
+        "continue reading with", "register for free", "free registration",
+        "enable javascript", "disable your ad blocker", "adblocker",
+        "désactivez votre bloqueur", "share this article", "partager cet article",
+        "comments are closed", "leave a comment", "recommended for you",
+        "most popular", "you may also like", "sponsored content", "contenu sponsorisé"
     ]
+
+    private static let boilerplateRegex = try? NSRegularExpression(
+        pattern: "(?:^(?:please\\s+refresh|want\\s+to\\s+bookmark|click\\s+here|tap\\s+here|subscribe\\s+now|sign\\s+in|log\\s+in|join\\s+now|get\\s+unlimited|veuillez\\s+rafraîchir|vous\\s+souhaitez)|start\\s+your\\s+\\w+\\s+membership|navigate\\s+to\\s+another\\s+page\\s+on\\s+the\\s+site|to\\s+read\\s+or\\s+reference\\s+later)",
+        options: [.caseInsensitive]
+    )
 
     private static let stopWords: Set<String> = [
         "that", "this", "with", "from", "have", "will", "what", "when", "where",
@@ -75,7 +92,7 @@ actor StoryBriefService {
     func brief(for story: StoryItem) async -> StoryBriefResult {
         loadDiskCacheIfNeeded()
 
-        let existingResume = story.resume ?? []
+        let existingResume = (story.resume ?? []).filter { !Self.isBoilerplate($0) }
         let totalExistingChars = existingResume.reduce(0) { $0 + $1.count }
         let existingIsComplete = (story.briefIsFullText == true && existingResume.count >= 2 && totalExistingChars >= 360)
         let hasFreeDirectCandidate = story.articles.contains {
@@ -511,15 +528,25 @@ actor StoryBriefService {
         return results
     }
 
-    private static func isSubstantiveParagraph(_ text: String) -> Bool {
-        guard text.count >= 65 && text.count <= 900 else { return false }
-        let lower = text.lowercased()
+    private static func isBoilerplate(_ text: String) -> Bool {
+        let lower = text.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
         for bad in boilerplateTokens {
             if lower.contains(bad) {
-                return false
+                return true
             }
         }
-        return true
+        if let regex = boilerplateRegex {
+            let range = NSRange(location: 0, length: text.utf16.count)
+            if regex.firstMatch(in: text, options: [], range: range) != nil {
+                return true
+            }
+        }
+        return false
+    }
+
+    private static func isSubstantiveParagraph(_ text: String) -> Bool {
+        guard text.count >= 65 && text.count <= 900 else { return false }
+        return !isBoilerplate(text)
     }
 
     private static func selectSummaryParagraphs(
@@ -657,6 +684,6 @@ actor StoryBriefService {
         if !fm.fileExists(atPath: dir.path) {
             try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
         }
-        return dir.appendingPathComponent("brief_cache_v2.json")
+        return dir.appendingPathComponent("brief_cache_v3.json")
     }
 }
