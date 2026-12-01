@@ -318,11 +318,6 @@ private struct BriefStoryPage: View {
                         Text(story.publishedDisplay)
                             .font(EditorialTheme.metaLabel())
                             .foregroundStyle(EditorialTheme.tertiaryInk)
-                        Text("·")
-                            .foregroundStyle(EditorialTheme.tertiaryInk)
-                        Text("~\(story.readMinutes) min read")
-                            .font(EditorialTheme.metaLabel())
-                            .foregroundStyle(EditorialTheme.tertiaryInk)
                     }
                     .lineLimit(1)
 

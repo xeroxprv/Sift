@@ -29,15 +29,6 @@ struct StoryRow: View {
                     .foregroundStyle(EditorialTheme.tertiaryInk)
                     .lineLimit(1)
 
-                Text("·")
-                    .font(EditorialTheme.metaLabel())
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
-
-                Text("~\(story.readMinutes) min read")
-                    .font(EditorialTheme.metaLabel())
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
-                    .lineLimit(1)
-
                 if showBias && story.biasBreakdown.isBlindspot {
                     Text("·")
                         .font(EditorialTheme.metaLabel())

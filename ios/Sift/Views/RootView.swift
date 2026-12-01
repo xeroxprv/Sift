@@ -99,9 +99,9 @@ private struct WhatsNewSheet: View {
             detail: "Tap the “Read full article” chevron to expand clean, Gemini-verified journalist briefs right inside Sift."
         ),
         WhatsNewItem(
-            icon: "clock.badge.checkmark",
-            title: "Reading Time & Already-Read Tracking",
-            detail: "See ~X min read estimates across the feed, detail view, and Morning Brief, with subtle READ status on opened stories."
+            icon: "checkmark.circle",
+            title: "Already-Read Tracking",
+            detail: "Opened stories are marked with a subtle READ status across the feed and Morning Brief so you never lose your place."
         ),
         WhatsNewItem(
             icon: "bell.badge",

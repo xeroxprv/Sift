@@ -280,14 +280,6 @@ struct StoryDetailView: View {
                     .font(EditorialTheme.metaLabel())
                     .foregroundStyle(EditorialTheme.tertiaryInk)
 
-                Text("~\(story.readMinutes) min read")
-                    .font(EditorialTheme.metaLabel())
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
-
-                Text("·")
-                    .font(EditorialTheme.metaLabel())
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
-
                 Text(story.leadSource.name)
                     .font(EditorialTheme.metaLabel())
                     .foregroundStyle(EditorialTheme.tertiaryInk)

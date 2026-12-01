@@ -243,7 +243,6 @@ struct FeedView: View {
         let total = briefItems.count
         let done = store.briefCompletedCount
         let isCaughtUp = total > 0 && done >= total
-        let totalMinutes = max(total, briefItems.reduce(0) { $0 + $1.readMinutes })
 
         return Button {
             showingMorningBrief = true
@@ -262,7 +261,7 @@ struct FeedView: View {
 
                     Spacer()
 
-                    Text(isCaughtUp ? "Caught up" : "\(done)/\(total) read · ~\(totalMinutes) min")
+                    Text(isCaughtUp ? "Caught up" : "\(done)/\(total) read")
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundStyle(EditorialTheme.tertiaryInk)
                 }

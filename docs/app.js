@@ -1967,8 +1967,6 @@
           <span>${escapeHTML(cat)}</span>
           <span class="dot-sep">·</span>
           <span class="time">${escapeHTML(rel)}</span>
-          <span class="dot-sep">·</span>
-          <span class="time">~${readMins} min read</span>
           ${isRead ? `<span class="read-badge">✓ Read</span>` : ""}
           ${blindspotTag}
         </div>
@@ -2082,13 +2080,12 @@
     if (state.filter === "All" && briefList.length > 0) {
       const doneCount = briefList.filter((s) => state.briefReadIds.includes(s.id)).length;
       const caughtUp = doneCount >= briefList.length;
-      const briefMins = briefList.reduce((acc, s) => acc + estimateReadMinutes(s), 0);
       briefWrap.classList.remove("hidden");
       briefWrap.innerHTML = `
         <button id="open-brief-btn" class="brief-banner-card">
           <div class="brief-banner-top">
             <span>${caughtUp ? "✓" : "☀"} ${escapeHTML(getBriefEditionTitle().toUpperCase())}</span>
-            <span style="color:var(--tertiary);">${caughtUp ? "Caught up" : `${doneCount}/${briefList.length} read · ~${briefMins} min`}</span>
+            <span style="color:var(--tertiary);">${caughtUp ? "Caught up" : `${doneCount}/${briefList.length} read`}</span>
           </div>
           <div class="brief-banner-main">
             <span class="brief-banner-title">${caughtUp ? `You’ve read today’s ${briefList.length} essential stories.` : `Today’s ${briefList.length} essential stories, summarized.`}</span>
@@ -2753,8 +2750,6 @@
         <span class="dot-sep">·</span>
         <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
         <span class="dot-sep">·</span>
-        <span class="time">~${estimateReadMinutes(story)} min read</span>
-        <span class="dot-sep">·</span>
         <span class="time">${escapeHTML(story.leadSource?.name || "")}</span>
       </div>
       <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
@@ -2919,8 +2914,6 @@
           <span>${escapeHTML((story.category || "world").toUpperCase())}</span>
           <span class="dot-sep">·</span>
           <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
-          <span class="dot-sep">·</span>
-          <span class="time">~${estimateReadMinutes(story)} min read</span>
         </div>
         <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 14px;">
