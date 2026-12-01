@@ -1,10 +1,11 @@
 import SwiftUI
 
 enum EditorialMotion {
-    static let spring = Animation.spring(response: 0.42, dampingFraction: 0.86)
-    static let snappy = Animation.spring(response: 0.28, dampingFraction: 0.86)
-    static let press = Animation.spring(response: 0.22, dampingFraction: 0.86)
-    static let imageFade = Animation.easeOut(duration: 0.28)
+    static let spring = Animation.spring(response: 0.46, dampingFraction: 0.58, blendDuration: 0.1)
+    static let bouncy = Animation.spring(response: 0.48, dampingFraction: 0.52, blendDuration: 0.1)
+    static let snappy = Animation.spring(response: 0.34, dampingFraction: 0.58, blendDuration: 0.08)
+    static let press = Animation.spring(response: 0.28, dampingFraction: 0.54, blendDuration: 0.05)
+    static let imageFade = Animation.easeOut(duration: 0.26)
 }
 
 struct EditorialPressButtonStyle: ButtonStyle {
@@ -12,8 +13,9 @@ struct EditorialPressButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(reduceMotion ? 1.0 : (configuration.isPressed ? 0.985 : 1.0))
-            .opacity(configuration.isPressed ? 0.9 : 1.0)
+            .scaleEffect(reduceMotion ? 1.0 : (configuration.isPressed ? 0.945 : 1.0))
+            .offset(y: reduceMotion ? 0 : (configuration.isPressed ? 1.5 : 0))
+            .opacity(configuration.isPressed ? 0.92 : 1.0)
             .animation(reduceMotion ? .none : EditorialMotion.press, value: configuration.isPressed)
     }
 }

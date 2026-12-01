@@ -573,11 +573,11 @@ actor StoryBriefService {
             }
         }
 
-        guard unique.count > 6 else {
+        guard unique.count > 28 else {
             var trimmed: [String] = []
             var totalChars = 0
             for para in unique {
-                if totalChars + para.count > 1800 && trimmed.count >= 2 { break }
+                if totalChars + para.count > 10000 && trimmed.count >= 2 { break }
                 trimmed.append(para)
                 totalChars += para.count
             }
@@ -594,14 +594,14 @@ actor StoryBriefService {
 
         let topIndices = Set(
             scored.sorted(by: { $0.score > $1.score })
-                .prefix(6)
+                .prefix(28)
                 .map(\.idx)
         )
 
         var chosen: [String] = []
         var totalChars = 0
         for (idx, para) in unique.enumerated() where topIndices.contains(idx) {
-            if totalChars + para.count > 1800 && chosen.count >= 4 { break }
+            if totalChars + para.count > 10000 && chosen.count >= 4 { break }
             chosen.append(para)
             totalChars += para.count
             if chosen.count >= 6 { break }
@@ -684,6 +684,6 @@ actor StoryBriefService {
         if !fm.fileExists(atPath: dir.path) {
             try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
         }
-        return dir.appendingPathComponent("brief_cache_v3.json")
+        return dir.appendingPathComponent("brief_cache_v4.json")
     }
 }

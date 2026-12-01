@@ -1060,7 +1060,7 @@ def verify_story_resumes_with_gemini(
         print(f"[warn] google-genai unavailable, skipping brief verification: {exc}", file=sys.stderr)
         return
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=25_000))
     batch_size = 15
     checked = 0
     dropped_paras = 0
@@ -1194,7 +1194,7 @@ def enrich_top_stories_with_gemini(stories: list[dict[str, Any]]) -> None:
         print(f"[warn] google-genai unavailable, skipping LLM synthesis: {exc}", file=sys.stderr)
         return
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=25_000))
     payload = [
         {
             "id": s["id"],
@@ -1548,8 +1548,8 @@ def _select_resume_paragraphs(
     candidates: list[str],
     title: str,
     lead_summary: str,
-    max_paragraphs: int = 6,
-    max_chars: int = 1800,
+    max_paragraphs: int = 28,
+    max_chars: int = 10000,
 ) -> list[str]:
     unique: list[str] = []
     seen_sigs: set[str] = set()

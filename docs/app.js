@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    feedCache: "sift.pwa.feedCache.v5",
+    feedCache: "sift.pwa.feedCache.v6",
     saved: "sift.pwa.savedStories.v1",
     liveStories: "sift.pwa.liveStories.v1",
     researchCache: "sift.pwa.researchCache.v2",
@@ -2640,7 +2640,16 @@
       </div>
       ${briefAttributionHTML}
       <div class="brief-paragraphs">
-        ${paragraphs.map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
+        ${paragraphs.slice(0, 4).map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
+        ${paragraphs.length > 4 ? `
+          <div id="brief-extra" hidden>
+            ${paragraphs.slice(4).map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
+          </div>
+          <button id="brief-expand-btn" class="text-link-btn" data-extra-count="${paragraphs.length - 4}" style="display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:600;color:var(--accent-green,#1d8348);">
+            <span>Read full article (${paragraphs.length - 4} more paragraphs)</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.25s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+        ` : ""}
       </div>
 
       ${readActionsHTML}
@@ -2939,6 +2948,20 @@
       }
       if (e.target.id === "detail-guide-btn") {
         openModal("guide-modal");
+        return;
+      }
+      const expandBtn = e.target.closest("#brief-expand-btn");
+      if (expandBtn) {
+        const extra = document.getElementById("brief-extra");
+        if (extra) {
+          const opening = extra.hidden;
+          extra.hidden = !opening;
+          const label = expandBtn.querySelector("span");
+          const icon = expandBtn.querySelector("svg");
+          const count = expandBtn.dataset.extraCount || "";
+          if (label) label.textContent = opening ? "Show less" : `Read full article (${count} more paragraphs)`;
+          if (icon) icon.style.transform = opening ? "rotate(180deg)" : "rotate(0deg)";
+        }
       }
     });
 

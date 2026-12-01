@@ -17,6 +17,7 @@ struct StoryDetailView: View {
     @State private var resumeParagraphs: [String] = []
     @State private var briefSourceName: String?
     @State private var briefIsFullText: Bool?
+    @State private var isBriefExpanded = false
     @State private var discoveredPrimarySources: [PrimarySourceItem] = []
     @State private var hdImageURL: String?
     @State private var isLoadingBrief = false
@@ -169,12 +170,17 @@ struct StoryDetailView: View {
                     }
 
                     Button {
-                        store.toggleSave(story)
+                        withAnimation(EditorialMotion.bouncy) {
+                            store.toggleSave(story)
+                        }
                     } label: {
                         Image(systemName: store.isSaved(story) ? "bookmark.fill" : "bookmark")
                             .font(.system(size: 15))
                             .foregroundStyle(EditorialTheme.ink)
+                            .symbolEffect(.bounce, value: store.isSaved(story))
+                            .scaleEffect(store.isSaved(story) ? 1.12 : 1.0)
                     }
+                    .buttonStyle(EditorialPressButtonStyle())
                     .accessibilityLabel(store.isSaved(story) ? "Remove bookmark" : "Save story")
                 }
             }
@@ -331,14 +337,44 @@ struct StoryDetailView: View {
             }
 
             if !displayedParagraphs.isEmpty {
+                let previewLimit = 4
+                let hasMore = displayedParagraphs.count > previewLimit
+                let visibleParagraphs = (hasMore && !isBriefExpanded)
+                    ? Array(displayedParagraphs.prefix(previewLimit))
+                    : displayedParagraphs
+
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(Array(displayedParagraphs.enumerated()), id: \.offset) { _, paragraph in
+                    ForEach(Array(visibleParagraphs.enumerated()), id: \.offset) { _, paragraph in
                         Text(paragraph)
                             .font(.system(size: 16.5, weight: .regular))
                             .foregroundStyle(EditorialTheme.ink.opacity(0.92))
                             .lineSpacing(5)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+
+                    if hasMore {
+                        Button {
+                            withAnimation(EditorialMotion.bouncy) {
+                                isBriefExpanded.toggle()
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Text(
+                                    isBriefExpanded
+                                        ? "Show less"
+                                        : "Read full article (\(displayedParagraphs.count - previewLimit) more paragraphs)"
+                                )
+                                .font(.system(size: 13.5, weight: .semibold))
+                                Image(systemName: "chevron.down")
+                                    .font(.system(size: 11.5, weight: .bold))
+                                    .rotationEffect(.degrees(isBriefExpanded ? 180 : 0))
+                            }
+                            .foregroundStyle(freeAccent)
+                            .padding(.vertical, 6)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
             }
