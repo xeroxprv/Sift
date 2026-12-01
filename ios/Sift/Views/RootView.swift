@@ -10,6 +10,7 @@ struct RootView: View {
 
     enum Tab {
         case today
+        case politics
         case saved
         case search
     }
@@ -21,6 +22,12 @@ struct RootView: View {
                     Label("Today", systemImage: "newspaper")
                 }
                 .tag(Tab.today)
+
+            PoliticsView()
+                .tabItem {
+                    Label("Politics", systemImage: "building.columns")
+                }
+                .tag(Tab.politics)
 
             SavedView()
                 .tabItem {

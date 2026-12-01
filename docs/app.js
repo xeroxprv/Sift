@@ -13,8 +13,19 @@
     briefReadIds: "sift.pwa.briefReadIds.v1",
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV12: "sift.pwa.seenUpdate.1.2",
-    onboardingDone: "sift.pwa.onboardingDone.v1"
+    onboardingDone: "sift.pwa.onboardingDone.v1",
+    politicsFr: "sift.pwa.politicsFr.v1"
   };
+
+  const POLITICS_THEMES = [
+    "All",
+    "Économie",
+    "Énergie & Climat",
+    "Social & Retraites",
+    "Sécurité & Immigration",
+    "Europe & International",
+    "Éducation & Santé"
+  ];
 
   const COUNTRY_FLAGS = {
     US: "🇺🇸", UK: "🇬🇧", France: "🇫🇷", Germany: "🇩🇪", Qatar: "🇶🇦",
@@ -56,6 +67,11 @@
     editingResearchQuery: false,
     customResearchQuery: "",
     activeStoryId: null,
+    politicsData: loadJSON(STORAGE_KEYS.politicsFr, null),
+    politicsMode: "party",
+    politicsTheme: "All",
+    activeProposal: null,
+    liveProposalStudies: {},
     briefIndex: 0,
     briefOpen: false,
     hasAnimatedInitialFeed: false,
@@ -2953,16 +2969,361 @@
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === tab);
     });
+    if (tab === "politics") {
+      renderPolitics();
+      if (!state.politicsData) loadPolitics();
+    }
     if (tab === "saved") renderSaved();
     if (tab === "search") renderSearch();
   }
 
   function renderAll() {
     renderToday();
+    if (state.activeTab === "politics") renderPolitics();
     if (state.activeTab === "saved") renderSaved();
     if (state.activeTab === "search") renderSearch();
     document.getElementById("status-count").textContent = String(state.stories.length);
     document.getElementById("status-updated").textContent = state.generatedAt ? relativeTime(state.generatedAt) : "—";
+  }
+
+  // ==================== POLITICS (FRANCE) ====================
+
+  async function loadPolitics() {
+    try {
+      const res = await fetch(`./politics_fr.json?t=${Date.now()}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && Array.isArray(data.parties)) {
+        state.politicsData = data;
+        saveJSON(STORAGE_KEYS.politicsFr, data);
+        if (state.activeTab === "politics") renderPolitics();
+        if (state.activeProposal) {
+          renderProposalDetail(state.activeProposal.partyId, state.activeProposal.proposalId);
+        }
+      }
+    } catch {}
+  }
+
+  function findPartyAndProposal(partyId, proposalId) {
+    const parties = state.politicsData?.parties || [];
+    const party = parties.find((p) => p.id === partyId);
+    if (!party) return { party: null, proposal: null };
+    const proposal = (party.proposals || []).find((pr) => pr.id === proposalId) || null;
+    return { party, proposal };
+  }
+
+  function renderPoliticsThemeChips() {
+    const wrap = document.getElementById("politics-theme-chips");
+    if (!wrap) return;
+    wrap.innerHTML = POLITICS_THEMES.map((theme) => {
+      const active = state.politicsTheme === theme ? "active" : "";
+      const label = theme === "All" ? "All Themes" : theme;
+      return `<button class="pill-btn ${active}" data-politics-theme="${escapeHTML(theme)}" type="button">${escapeHTML(label)}</button>`;
+    }).join("");
+  }
+
+  function renderPolitics() {
+    renderPoliticsThemeChips();
+    const toggleWrap = document.getElementById("politics-mode-toggle");
+    if (toggleWrap) {
+      toggleWrap.querySelectorAll(".politics-mode-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === state.politicsMode);
+      });
+    }
+
+    const container = document.getElementById("politics-list");
+    if (!container) return;
+
+    const parties = state.politicsData?.parties || [];
+    if (!parties.length) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-title">Loading French political programs…</div>
+          <p class="empty-state-sub">Neutral comparison across parties, concrete feasibility, and scientific evidence.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const selectedTheme = state.politicsTheme;
+    const neutralityNote = `
+      <div class="politics-neutrality-note">
+        <span>Neutral editorial index · Parties are listed without ranking or scores. Tap any proposal for concrete feasibility and peer-reviewed evidence.</span>
+      </div>
+    `;
+
+    if (state.politicsMode === "party") {
+      const cardsHTML = parties.map((party) => {
+        const proposals = (party.proposals || []).filter(
+          (pr) => selectedTheme === "All" || pr.theme === selectedTheme
+        );
+        if (selectedTheme !== "All" && !proposals.length) return "";
+        const programLink = party.officialProgramUrl
+          ? `<a class="politics-official-link" href="${escapeHTML(party.officialProgramUrl)}" target="_blank" rel="noopener noreferrer">Official Program ↗</a>`
+          : "";
+
+        const proposalsHTML = proposals.map((pr) => `
+          <button class="politics-proposal-row" data-party-id="${escapeHTML(party.id)}" data-proposal-id="${escapeHTML(pr.id)}" type="button">
+            <div class="politics-proposal-main">
+              <span class="politics-theme-tag">${escapeHTML(pr.theme || "")}</span>
+              <div class="politics-proposal-title">${escapeHTML(pr.title || "")}</div>
+              <div class="politics-proposal-summary">${escapeHTML(pr.summary || "")}</div>
+            </div>
+            <span class="politics-row-chevron" aria-hidden="true">›</span>
+          </button>
+        `).join("");
+
+        return `
+          <article class="politics-party-card">
+            <div class="politics-party-head">
+              <div class="politics-party-identity">
+                <div class="politics-party-title-row">
+                  <h2 class="politics-party-name">${escapeHTML(party.name || "")}</h2>
+                  ${party.shortName ? `<span class="politics-short-badge">${escapeHTML(party.shortName)}</span>` : ""}
+                </div>
+                <div class="politics-party-meta">
+                  ${party.leader ? `<span>${escapeHTML(party.leader)}</span>` : ""}
+                  ${party.spectrumLabel ? `<span class="politics-spectrum-pill">${escapeHTML(party.spectrumLabel)}</span>` : ""}
+                </div>
+              </div>
+              ${programLink}
+            </div>
+            <div class="politics-proposals-list">
+              ${proposalsHTML}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.innerHTML = neutralityNote + (cardsHTML || `
+        <div class="empty-state">
+          <div class="empty-state-title">No proposals in this theme</div>
+        </div>
+      `);
+      return;
+    }
+
+    // By Theme mode
+    const themesToRender = selectedTheme === "All"
+      ? POLITICS_THEMES.slice(1)
+      : [selectedTheme];
+
+    const sectionsHTML = themesToRender.map((theme) => {
+      const rows = [];
+      parties.forEach((party) => {
+        (party.proposals || []).forEach((pr) => {
+          if (pr.theme === theme) {
+            rows.push({ party, pr });
+          }
+        });
+      });
+      if (!rows.length) return "";
+      const rowsHTML = rows.map(({ party, pr }) => `
+        <button class="politics-proposal-row" data-party-id="${escapeHTML(party.id)}" data-proposal-id="${escapeHTML(pr.id)}" type="button">
+          <div class="politics-proposal-main">
+            <div class="politics-theme-party-row">
+              <span class="politics-short-badge">${escapeHTML(party.shortName || party.name || "")}</span>
+              ${party.spectrumLabel ? `<span class="politics-spectrum-pill">${escapeHTML(party.spectrumLabel)}</span>` : ""}
+            </div>
+            <div class="politics-proposal-title">${escapeHTML(pr.title || "")}</div>
+            <div class="politics-proposal-summary">${escapeHTML(pr.summary || "")}</div>
+          </div>
+          <span class="politics-row-chevron" aria-hidden="true">›</span>
+        </button>
+      `).join("");
+
+      return `
+        <section class="politics-theme-section">
+          <h2 class="politics-theme-heading">${escapeHTML(theme)}</h2>
+          <div class="politics-party-card">
+            <div class="politics-proposals-list">
+              ${rowsHTML}
+            </div>
+          </div>
+        </section>
+      `;
+    }).join("");
+
+    container.innerHTML = neutralityNote + (sectionsHTML || `
+      <div class="empty-state">
+        <div class="empty-state-title">No proposals in this theme</div>
+      </div>
+    `);
+  }
+
+  function openProposal(partyId, proposalId, pushHistory = true) {
+    const { party, proposal } = findPartyAndProposal(partyId, proposalId);
+    if (!party || !proposal) return;
+    state.activeProposal = { partyId, proposalId };
+    if (pushHistory) {
+      const targetHash = `#proposal-${encodeURIComponent(partyId)}--${encodeURIComponent(proposalId)}`;
+      if (location.hash !== targetHash) {
+        history.pushState({ proposal: { partyId, proposalId } }, "", targetHash);
+      }
+    }
+    renderProposalDetail(partyId, proposalId);
+    const overlay = document.getElementById("proposal-detail");
+    const scroll = document.getElementById("proposal-detail-scroll");
+    if (scroll) scroll.scrollTop = 0;
+    showAnimatedLayer(overlay);
+  }
+
+  function closeProposal(fromPopstate = false) {
+    const overlay = document.getElementById("proposal-detail");
+    hideAnimatedLayer(overlay, 290);
+    state.activeProposal = null;
+    if (!fromPopstate && location.hash.startsWith("#proposal-")) {
+      history.back();
+    }
+  }
+
+  function renderProposalDetail(partyId, proposalId) {
+    const { party, proposal } = findPartyAndProposal(partyId, proposalId);
+    const container = document.getElementById("proposal-detail-scroll");
+    if (!party || !proposal || !container) return;
+
+    const f = proposal.feasibility || {};
+    const officialUrl = proposal.officialSourceUrl || party.officialProgramUrl || "";
+    const sources = Array.isArray(proposal.sources) ? proposal.sources : [];
+    const liveKey = `${partyId}:${proposalId}`;
+    const liveState = state.liveProposalStudies[liveKey] || { loading: false, error: "", items: null };
+
+    const sourcesHTML = sources.length
+      ? sources.map((s) => `
+        <a class="politics-source-link" href="${escapeHTML(s.url || "#")}" target="_blank" rel="noopener noreferrer">
+          <div class="politics-source-head">
+            <span class="politics-source-kind">${escapeHTML(s.kind || "source")}</span>
+            ${s.year ? `<span class="politics-source-year">${escapeHTML(String(s.year))}</span>` : ""}
+          </div>
+          <div class="politics-source-title">${escapeHTML(s.title || s.url || "")}</div>
+          ${s.publisherOrJournal ? `<div class="politics-source-pub">${escapeHTML(s.publisherOrJournal)}</div>` : ""}
+        </a>
+      `).join("")
+      : `<p class="politics-muted-copy">No pre-linked sources for this proposal yet.</p>`;
+
+    let liveHTML = "";
+    if (liveState.error) {
+      liveHTML = `<p class="politics-error-copy">${escapeHTML(liveState.error)}</p>`;
+    } else if (Array.isArray(liveState.items)) {
+      if (liveState.items.length === 0) {
+        liveHTML = `<p class="politics-muted-copy">No additional OpenAlex or Crossref studies matched this query.</p>`;
+      } else {
+        liveHTML = `
+          <div class="politics-live-results">
+            <div class="meta-label tracked" style="margin-bottom:8px;">LIVE OPENALEX &amp; CROSSREF RESULTS (${liveState.items.length})</div>
+            ${liveState.items.map((item) => `
+              <a class="politics-source-link" href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">
+                <div class="politics-source-head">
+                  <span class="politics-source-kind">${escapeHTML(item.sourceLabel)}</span>
+                  ${item.year ? `<span class="politics-source-year">${escapeHTML(String(item.year))}</span>` : ""}
+                </div>
+                <div class="politics-source-title">${escapeHTML(item.title)}</div>
+                <div class="politics-source-pub">${escapeHTML([item.authors, item.institution].filter(Boolean).join(" · "))}</div>
+                ${item.keyFinding ? `<div class="politics-source-finding">${escapeHTML(item.keyFinding)}</div>` : ""}
+              </a>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    container.innerHTML = `
+      <div class="detail-body">
+        <div class="politics-detail-party-bar">
+          <span class="politics-short-badge">${escapeHTML(party.shortName || party.name || "")}</span>
+          <span class="politics-detail-party-name">${escapeHTML(party.name || "")}</span>
+          ${party.leader ? `<span class="politics-detail-leader">· ${escapeHTML(party.leader)}</span>` : ""}
+          ${party.spectrumLabel ? `<span class="politics-spectrum-pill">${escapeHTML(party.spectrumLabel)}</span>` : ""}
+        </div>
+
+        <div class="meta-label tracked" style="margin-top:10px;">${escapeHTML(proposal.theme || "")}</div>
+        <h1 class="detail-headline" style="margin-top:6px;">${escapeHTML(proposal.title || "")}</h1>
+        <p class="politics-detail-summary">${escapeHTML(proposal.summary || "")}</p>
+
+        ${officialUrl ? `
+          <a class="politics-primary-link" href="${escapeHTML(officialUrl)}" target="_blank" rel="noopener noreferrer">
+            <span>Official Program Source</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ` : ""}
+
+        <section class="detail-section">
+          <h2 class="section-kicker">CONCRETE FEASIBILITY</h2>
+          <div class="politics-feasibility-grid">
+            <div class="politics-feasibility-item">
+              <div class="politics-feasibility-label">Budget</div>
+              <div class="politics-feasibility-val">${escapeHTML(f.budget || "Not specified")}</div>
+            </div>
+            <div class="politics-feasibility-item">
+              <div class="politics-feasibility-label">Legal &amp; EU Framework</div>
+              <div class="politics-feasibility-val">${escapeHTML(f.legalAndEU || "Not specified")}</div>
+            </div>
+            <div class="politics-feasibility-item">
+              <div class="politics-feasibility-label">Timeline</div>
+              <div class="politics-feasibility-val">${escapeHTML(f.timeline || "Not specified")}</div>
+            </div>
+            <div class="politics-feasibility-item">
+              <div class="politics-feasibility-label">Concrete Reality</div>
+              <div class="politics-feasibility-val">${escapeHTML(f.concreteReality || "Not specified")}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="section-kicker">SCIENTIFIC &amp; INSTITUTIONAL EVIDENCE</h2>
+          ${proposal.evidenceSummary ? `<p class="politics-evidence-summary">${escapeHTML(proposal.evidenceSummary)}</p>` : ""}
+          <div class="politics-sources-list">
+            ${sourcesHTML}
+          </div>
+
+          <button id="check-live-studies-btn" class="politics-live-btn" data-party-id="${escapeHTML(partyId)}" data-proposal-id="${escapeHTML(proposalId)}" type="button" ${liveState.loading ? "disabled" : ""}>
+            ${liveState.loading ? "Querying OpenAlex & Crossref…" : "Check Live Studies (OpenAlex & Crossref)"}
+          </button>
+          ${liveHTML}
+        </section>
+      </div>
+    `;
+  }
+
+  async function checkLiveStudiesForProposal(partyId, proposalId) {
+    const { proposal } = findPartyAndProposal(partyId, proposalId);
+    if (!proposal) return;
+    const key = `${partyId}:${proposalId}`;
+    state.liveProposalStudies[key] = { loading: true, error: "", items: null };
+    if (state.activeProposal && state.activeProposal.partyId === partyId && state.activeProposal.proposalId === proposalId) {
+      renderProposalDetail(partyId, proposalId);
+    }
+
+    const query = proposal.searchQuery || proposal.title || "";
+    try {
+      const [oaWorks, crWorks] = await Promise.all([
+        fetchOpenAlexWorksJS(query, 0, 5, false),
+        fetchCrossRefWorksJS(query, 5)
+      ]);
+      const seen = new Set();
+      const merged = [];
+      oaWorks.forEach((w) => {
+        const norm = (w.url || w.title || "").toLowerCase();
+        if (norm && !seen.has(norm)) {
+          seen.add(norm);
+          merged.push({ ...w, sourceLabel: "OpenAlex" });
+        }
+      });
+      crWorks.forEach((w) => {
+        const norm = (w.url || w.title || "").toLowerCase();
+        if (norm && !seen.has(norm)) {
+          seen.add(norm);
+          merged.push({ ...w, sourceLabel: "Crossref" });
+        }
+      });
+      state.liveProposalStudies[key] = { loading: false, error: "", items: merged.slice(0, 8) };
+    } catch {
+      state.liveProposalStudies[key] = { loading: false, error: "Could not reach OpenAlex or Crossref right now.", items: [] };
+    }
+
+    if (state.activeProposal && state.activeProposal.partyId === partyId && state.activeProposal.proposalId === proposalId) {
+      renderProposalDetail(partyId, proposalId);
+    }
   }
 
   function wireEvents() {
@@ -3380,7 +3741,59 @@
       if (state.activeStoryId && !location.hash.startsWith("#story-")) {
         closeStory(true);
       }
+      if (state.activeProposal && !location.hash.startsWith("#proposal-")) {
+        closeProposal(true);
+      }
     });
+
+    const politicsModeToggle = document.getElementById("politics-mode-toggle");
+    if (politicsModeToggle) {
+      politicsModeToggle.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-mode]");
+        if (!btn) return;
+        const mode = btn.dataset.mode;
+        if (mode && state.politicsMode !== mode) {
+          state.politicsMode = mode;
+          renderPolitics();
+        }
+      });
+    }
+
+    const politicsThemeChips = document.getElementById("politics-theme-chips");
+    if (politicsThemeChips) {
+      politicsThemeChips.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-politics-theme]");
+        if (!btn) return;
+        const theme = btn.dataset.politicsTheme;
+        if (theme && state.politicsTheme !== theme) {
+          state.politicsTheme = theme;
+          renderPolitics();
+        }
+      });
+    }
+
+    const politicsList = document.getElementById("politics-list");
+    if (politicsList) {
+      politicsList.addEventListener("click", (e) => {
+        const row = e.target.closest(".politics-proposal-row");
+        if (!row) return;
+        openProposal(row.dataset.partyId, row.dataset.proposalId);
+      });
+    }
+
+    const proposalBack = document.getElementById("proposal-back");
+    if (proposalBack) {
+      proposalBack.addEventListener("click", () => closeProposal(false));
+    }
+
+    const proposalScroll = document.getElementById("proposal-detail-scroll");
+    if (proposalScroll) {
+      proposalScroll.addEventListener("click", (e) => {
+        const btn = e.target.closest("#check-live-studies-btn");
+        if (!btn) return;
+        checkLiveStudiesForProposal(btn.dataset.partyId, btn.dataset.proposalId);
+      });
+    }
   }
 
   let onboardingIndex = 0;
@@ -3475,6 +3888,7 @@
   } catch {}
   loadOutletDirectory();
   loadFeed(false);
+  loadPolitics();
 
   setInterval(() => loadFeed(false), 15 * 60 * 1000);
   document.addEventListener("visibilitychange", () => {

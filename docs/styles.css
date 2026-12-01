@@ -2831,6 +2831,407 @@ html, body {
   cursor: pointer;
 }
 
+/* Politics (France) */
+.politics-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.politics-mode-toggle {
+  display: inline-flex;
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.politics-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-editorial), color 180ms var(--ease-editorial);
+}
+
+.politics-mode-btn.active {
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+.politics-theme-chips {
+  padding: 0 20px 14px;
+}
+
+.politics-theme-chips .pill-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.politics-list {
+  padding: 14px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.politics-neutrality-note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--secondary);
+  padding: 10px 12px;
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 8px;
+}
+
+.politics-party-card {
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.politics-party-head {
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 0.5px solid var(--hairline);
+}
+
+.politics-party-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.politics-party-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.politics-party-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.politics-short-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--canvas);
+  border: 0.5px solid var(--hairline);
+  color: var(--ink);
+}
+
+.politics-party-meta {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--secondary);
+}
+
+.politics-spectrum-pill {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--secondary);
+  background: var(--canvas);
+  border: 0.5px solid var(--hairline);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.politics-official-link {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline);
+  background: var(--canvas);
+}
+
+.politics-proposals-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.politics-proposal-row {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  color: inherit;
+  border-top: 0.5px solid var(--hairline);
+  transition: background-color 140ms ease;
+}
+
+.politics-proposal-row:first-child {
+  border-top: none;
+}
+
+.politics-proposal-row:active {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.politics-proposal-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.politics-theme-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin-bottom: 4px;
+}
+
+.politics-theme-party-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.politics-proposal-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.politics-proposal-summary {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.politics-row-chevron {
+  font-size: 18px;
+  color: var(--tertiary);
+  flex-shrink: 0;
+}
+
+.politics-theme-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.politics-theme-heading {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Proposal Detail */
+.politics-detail-party-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.politics-detail-party-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.politics-detail-leader {
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.politics-detail-summary {
+  margin: 12px 0 14px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.politics-primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+}
+
+.politics-feasibility-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.politics-feasibility-item {
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.politics-feasibility-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin-bottom: 4px;
+}
+
+.politics-feasibility-val {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.politics-evidence-summary {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.politics-sources-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.politics-source-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 8px;
+  padding: 11px 13px;
+}
+
+.politics-source-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.politics-source-kind {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.politics-source-year {
+  font-size: 11px;
+  color: var(--tertiary);
+}
+
+.politics-source-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.politics-source-pub {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.politics-source-finding {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--secondary);
+}
+
+.politics-live-btn {
+  margin-top: 14px;
+  width: 100%;
+  border: 0.5px solid var(--hairline);
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 11px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.politics-live-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.politics-live-results {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.politics-muted-copy {
+  font-size: 13px;
+  color: var(--secondary);
+  margin: 8px 0 0;
+}
+
+.politics-error-copy {
+  font-size: 13px;
+  color: var(--bias-right);
+  margin: 10px 0 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

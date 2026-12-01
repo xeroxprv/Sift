@@ -1,0 +1,536 @@
+{
+  "country": "FR",
+  "parties": [
+    {
+      "id": "lfi",
+      "name": "La France insoumise",
+      "shortName": "LFI",
+      "leader": "Jean-Luc Mélenchon · Manuel Bompard",
+      "spectrumLabel": "Gauche radicale",
+      "officialProgramUrl": "https://lafranceinsoumise.fr/programme/",
+      "votonsUrl": "https://votons-2027.fr/candidats/melenchon",
+      "proposals": [
+        {
+          "id": "lfi-economie",
+          "theme": "Économie",
+          "title": "SMIC à 1 600 € net et blocage des prix de première nécessité",
+          "officialSummary": "Revaloriser le SMIC à 1 600 € net par mois, rétablir l'indexation des salaires sur l'inflation, instaurer un blocage des prix sur les produits alimentaires et énergétiques de base et créer un ISF climatique.",
+          "officialSourceUrl": "https://lafranceinsoumise.fr/programme/",
+          "searchQuery": "minimum wage increase price controls inflation employment France"
+        },
+        {
+          "id": "lfi-energie",
+          "theme": "Énergie & Climat",
+          "title": "Sortie du nucléaire et 100 % d'énergies renouvelables en 2050",
+          "officialSummary": "Planifier la fermeture progressive des réacteurs nucléaires, atteindre 100 % d'énergies renouvelables d'ici 2050, renationaliser EDF et lancer un plan massif de rénovation thermique des logements.",
+          "officialSourceUrl": "https://lafranceinsoumise.fr/programme/",
+          "searchQuery": "nuclear phase out 100 percent renewable energy grid cost France"
+        },
+        {
+          "id": "lfi-social",
+          "theme": "Social & Retraites",
+          "title": "Retraite à 60 ans à taux plein avec 40 annuités",
+          "officialSummary": "Abroger la réforme des retraites de 2023, rétablir le droit à la retraite à 60 ans avec 40 annuités de cotisation, et porter le minimum de pension au niveau du SMIC pour une carrière complète.",
+          "officialSourceUrl": "https://lafranceinsoumise.fr/programme/",
+          "searchQuery": "pension reform retirement age 60 fiscal sustainability France"
+        },
+        {
+          "id": "lfi-securite",
+          "theme": "Sécurité & Immigration",
+          "title": "Police de proximité, récépissé de contrôle d'identité et régularisation des travailleurs",
+          "officialSummary": "Rétablir une police de proximité, supprimer la BAC et les LBD, instaurer un récépissé lors des contrôles d'identité, et régulariser les travailleurs sans papiers ainsi que les étudiants étrangers.",
+          "officialSourceUrl": "https://lafranceinsoumise.fr/programme/",
+          "searchQuery": "community policing identity check receipt undocumented workers regularization France"
+        },
+        {
+          "id": "lfi-europe",
+          "theme": "Europe & International",
+          "title": "Désobéissance aux règles budgétaires européennes et planification écologique",
+          "officialSummary": "Refuser les critères de déficit du Pacte de stabilité européen s'ils entravent les investissements sociaux et écologiques, sortir des traités de libre-échange et adopter une diplomatie non-alignée.",
+          "officialSourceUrl": "https://lafranceinsoumise.fr/programme/",
+          "searchQuery": "European Union fiscal rules Stability Growth Pact sovereignty France"
+        },
+        {
+          "id": "lfi-sante",
+          "theme": "Éducation & Santé",
+          "title": "Pôle public du médicament, 100 % Sécu et gratuité scolaire",
+          "officialSummary": "Rembourser à 100 % les soins prescrits via la Sécurité sociale, créer un pôle public du médicament, recruter massivement à l'hôpital public et garantir la gratuité intégrale à l'école (cantine, fournitures).",
+          "officialSourceUrl": "https://lafranceinsoumise.fr/programme/",
+          "searchQuery": "universal public health insurance hospital staffing school meal funding France"
+        }
+      ]
+    },
+    {
+      "id": "ps",
+      "name": "Parti socialiste",
+      "shortName": "PS",
+      "leader": "Olivier Faure",
+      "spectrumLabel": "Gauche",
+      "officialProgramUrl": "https://www.parti-socialiste.fr/",
+      "votonsUrl": "https://votons-2027.fr/partis/ps",
+      "proposals": [
+        {
+          "id": "ps-economie",
+          "theme": "Économie",
+          "title": "Indexation des salaires sur l'inflation et taxe sur les superprofits",
+          "officialSummary": "Instaurer une conférence salariale nationale avec revalorisation du SMIC, créer une contribution exceptionnelle sur les superprofits et renforcer l'impôt sur la fortune financière.",
+          "officialSourceUrl": "https://www.parti-socialiste.fr/",
+          "searchQuery": "wage indexation inflation windfall profit tax corporate taxation Europe"
+        },
+        {
+          "id": "ps-energie",
+          "theme": "Énergie & Climat",
+          "title": "Mix nucléaire-renouvelables et tarif réglementé de l'énergie",
+          "officialSummary": "Maintenir le parc nucléaire existant tout en accélérant le déploiement des énergies renouvelables, rétablir les tarifs réglementés de l'électricité et financer la rénovation énergétique des passoires thermiques.",
+          "officialSourceUrl": "https://www.parti-socialiste.fr/",
+          "searchQuery": "electricity regulated tariff nuclear renewable energy mix climate France"
+        },
+        {
+          "id": "ps-social",
+          "theme": "Social & Retraites",
+          "title": "Abrogation de la réforme des retraites et prise en compte de la pénibilité",
+          "officialSummary": "Abroger le recul de l'âge légal à 64 ans, élargir les critères de pénibilité pour les départs anticipés et revaloriser les petites pensions ainsi que le minimum vieillesse.",
+          "officialSourceUrl": "https://www.parti-socialiste.fr/",
+          "searchQuery": "retirement age arduous work pension reform social security France"
+        },
+        {
+          "id": "ps-securite",
+          "theme": "Sécurité & Immigration",
+          "title": "Police du quotidien et gestion européenne concertée de l'asile",
+          "officialSummary": "Renforcer les effectifs de police judiciaire et de sécurité du quotidien, investir dans la justice de proximité et appliquer une politique d'asile coordonnée à l'échelle européenne avec intégration par le travail.",
+          "officialSourceUrl": "https://www.parti-socialiste.fr/",
+          "searchQuery": "asylum integration labor market judicial capacity policing France"
+        },
+        {
+          "id": "ps-europe",
+          "theme": "Europe & International",
+          "title": "Budget fédéral européen d'investissement vert et social",
+          "officialSummary": "Prolonger le plan de relance européen par un emprunt commun permanent dédié à la transition écologique, à l'industrie stratégique et à la convergence sociale européenne.",
+          "officialSourceUrl": "https://www.parti-socialiste.fr/",
+          "searchQuery": "European Union common debt fiscal capacity green transition NextGenerationEU"
+        },
+        {
+          "id": "ps-sante",
+          "theme": "Éducation & Santé",
+          "title": "Régulation de l'installation des médecins et plan hôpital public",
+          "officialSummary": "Encadrer l'installation des médecins dans les zones sous-dotées pour lutter contre les déserts médicaux, revaloriser les métiers du soin et réduire les effectifs par classe dans l'éducation prioritaire.",
+          "officialSourceUrl": "https://www.parti-socialiste.fr/",
+          "searchQuery": "medical deserts physician distribution regulation class size education France"
+        }
+      ]
+    },
+    {
+      "id": "ecologistes",
+      "name": "Les Écologistes",
+      "shortName": "Écologistes",
+      "leader": "Marine Tondelier",
+      "spectrumLabel": "Écologiste",
+      "officialProgramUrl": "https://lesecologistes.fr/",
+      "votonsUrl": "https://votons-2027.fr/candidats/tondelier",
+      "proposals": [
+        {
+          "id": "eco-economie",
+          "theme": "Économie",
+          "title": "ISF climatique et réorientation des aides publiques vers la transition",
+          "officialSummary": "Conditionner toutes les aides publiques aux entreprises à des critères climatiques et sociaux, taxer les patrimoines les plus élevés selon leur empreinte carbone et soutenir l'économie sociale et solidaire.",
+          "officialSourceUrl": "https://lesecologistes.fr/",
+          "searchQuery": "wealth tax carbon footprint green conditionality subsidies France"
+        },
+        {
+          "id": "eco-energie",
+          "theme": "Énergie & Climat",
+          "title": "100 % renouvelables, sobriété énergétique et plan rail-vélo",
+          "officialSummary": "Sortir des énergies fossiles et du nucléaire à terme via la sobriété et les renouvelables, investir massivement dans les trains du quotidien (RER métropolitains) et le fret ferroviaire.",
+          "officialSourceUrl": "https://lesecologistes.fr/",
+          "searchQuery": "energy sufficiency renewable transition rail investment decarbonization Europe"
+        },
+        {
+          "id": "eco-social",
+          "theme": "Social & Retraites",
+          "title": "Revenu d'existence jeune et semaine de 32 heures",
+          "officialSummary": "Expérimenter la réduction du temps de travail vers 32 heures hebdomadaires sans perte de salaire, créer une garantie d'autonomie pour les 18-25 ans et revenir sur la réforme des retraites à 64 ans.",
+          "officialSourceUrl": "https://lesecologistes.fr/",
+          "searchQuery": "four day workweek 32 hours reduction working time employment youth basic income"
+        },
+        {
+          "id": "eco-securite",
+          "theme": "Sécurité & Immigration",
+          "title": "Prévention, accueil digne des exilés et lutte contre la criminalité environnementale",
+          "officialSummary": "Renforcer les moyens de la justice environnementale et financière, privilégier la prévention de la délinquance et garantir des voies légales et sûres pour les demandeurs d'asile et réfugiés climatiques.",
+          "officialSourceUrl": "https://lesecologistes.fr/",
+          "searchQuery": "environmental crime enforcement climate migration asylum policy Europe"
+        },
+        {
+          "id": "eco-europe",
+          "theme": "Europe & International",
+          "title": "Pacte vert européen renforcé et fin des traités climato-sceptiques",
+          "officialSummary": "Accélérer le Green Deal européen avec un objectif de neutralité carbone dès 2040, instaurer un mécanisme d'ajustement carbone strict aux frontières et bloquer le traité Mercosur.",
+          "officialSourceUrl": "https://lesecologistes.fr/",
+          "searchQuery": "European Green Deal carbon border adjustment mechanism CBAM trade Mercosur"
+        },
+        {
+          "id": "eco-sante",
+          "theme": "Éducation & Santé",
+          "title": "Santé environnementale, interdiction des pesticides de synthèse et école inclusive",
+          "officialSummary": "Planifier la sortie des pesticides de synthèse et des PFAS pour réduire les maladies chroniques, développer la médecine scolaire et renforcer l'accompagnement des élèves en situation de handicap (AESH).",
+          "officialSourceUrl": "https://lesecologistes.fr/",
+          "searchQuery": "pesticide reduction health impact PFAS regulation inclusive education"
+        }
+      ]
+    },
+    {
+      "id": "pcf",
+      "name": "Parti communiste français",
+      "shortName": "PCF",
+      "leader": "Fabien Roussel",
+      "spectrumLabel": "Gauche communiste",
+      "officialProgramUrl": "https://www.pcf.fr/",
+      "votonsUrl": "https://votons-2027.fr/candidats/roussel",
+      "proposals": [
+        {
+          "id": "pcf-economie",
+          "theme": "Économie",
+          "title": "Réindustrialisation par le crédit public et nationalisation de secteurs clés",
+          "officialSummary": "Créer un pôle financier public orientant le crédit vers l'industrie nationale à taux bonifiés, nationaliser les autoroutes et l'énergie, et augmenter les salaires et le SMIC.",
+          "officialSourceUrl": "https://www.pcf.fr/",
+          "searchQuery": "industrial policy public banking nationalization infrastructure France"
+        },
+        {
+          "id": "pcf-energie",
+          "theme": "Énergie & Climat",
+          "title": "Mix bas-carbone combinant relance du nucléaire et renouvelables",
+          "officialSummary": "Construire de nouveaux réacteurs nucléaires EPR2 et développer les énergies renouvelables sous maîtrise publique d'EDF afin de garantir une électricité abondante, décarbonée et bon marché.",
+          "officialSourceUrl": "https://www.pcf.fr/",
+          "searchQuery": "nuclear power EPR decarbonization industrial electricity cost France"
+        },
+        {
+          "id": "pcf-social",
+          "theme": "Social & Retraites",
+          "title": "Retraite à 60 ans financée par la hausse des salaires et l'égalité femmes-hommes",
+          "officialSummary": "Rétablir la retraite à 60 ans à taux plein et financer la Sécurité sociale en élargissant l'assiette des cotisations aux revenus financiers et en atteignant l'égalité salariale femmes-hommes.",
+          "officialSourceUrl": "https://www.pcf.fr/",
+          "searchQuery": "social security financing capital income contributions gender wage gap pensions"
+        },
+        {
+          "id": "pcf-securite",
+          "theme": "Sécurité & Immigration",
+          "title": "Recrutement de policiers et magistrats, et lutte contre le travail illégal",
+          "officialSummary": "Augmenter les effectifs de police de proximité, de gendarmerie et de magistrats dans les territoires populaires, tout en luttant contre le patronat qui exploite des travailleurs sans papiers.",
+          "officialSourceUrl": "https://www.pcf.fr/",
+          "searchQuery": "policing staffing judicial resources undeclared work enforcement France"
+        },
+        {
+          "id": "pcf-europe",
+          "theme": "Europe & International",
+          "title": "Réorientation sociale de l'UE et protectionnisme solidaire",
+          "officialSummary": "Remettre en cause les directives européennes de mise en concurrence des services publics (énergie, rail), taxer les importations ne respectant pas les normes sociales et environnementales.",
+          "officialSourceUrl": "https://www.pcf.fr/",
+          "searchQuery": "EU public services liberalization rail energy competition directive"
+        },
+        {
+          "id": "pcf-sante",
+          "theme": "Éducation & Santé",
+          "title": "Plan d'urgence pour l'hôpital public et création de 90 000 postes d'enseignants",
+          "officialSummary": "Rouvrir les lits et maternités fermés, supprimer la tarification à l'activité (T2A) à l'hôpital public et recruter massivement dans l'Éducation nationale et les lycées professionnels.",
+          "officialSourceUrl": "https://www.pcf.fr/",
+          "searchQuery": "hospital financing DRG T2A public beds teacher recruitment France"
+        }
+      ]
+    },
+    {
+      "id": "renaissance",
+      "name": "Renaissance",
+      "shortName": "Renaissance",
+      "leader": "Gabriel Attal",
+      "spectrumLabel": "Centre",
+      "officialProgramUrl": "https://parti-renaissance.fr/",
+      "votonsUrl": "https://votons-2027.fr/candidats/attal",
+      "proposals": [
+        {
+          "id": "re-economie",
+          "theme": "Économie",
+          "title": "Poursuite de la baisse des impôts de production et plein emploi",
+          "officialSummary": "Maintenir la baisse des impôts de production, soutenir l'investissement productif et l'IA via France 2030, et favoriser le partage de la valeur (primes, intéressement) plutôt que la hausse des charges.",
+          "officialSourceUrl": "https://parti-renaissance.fr/",
+          "searchQuery": "production tax cut industrial investment employment policy France"
+        },
+        {
+          "id": "re-energie",
+          "theme": "Énergie & Climat",
+          "title": "Programme de 6 à 14 réacteurs nucléaires EPR2 et planification écologique",
+          "officialSummary": "Relancer le nucléaire civil avec la construction de nouveaux réacteurs EPR2, développer l'éolien en mer, subordonner les aides à la décarbonation industrielle et soutenir la voiture électrique européenne.",
+          "officialSourceUrl": "https://parti-renaissance.fr/",
+          "searchQuery": "nuclear power expansion EPR2 offshore wind decarbonization France"
+        },
+        {
+          "id": "re-social",
+          "theme": "Social & Retraites",
+          "title": "Maintien de l'âge de départ à 64 ans et réforme de l'assurance chômage",
+          "officialSummary": "Conserver l'équilibre financier du système de retraites par répartition via l'allongement de la durée de cotisation et l'âge à 64 ans, tout en conditionnant le RSA à 15 heures d'activité hebdomadaire.",
+          "officialSourceUrl": "https://parti-renaissance.fr/",
+          "searchQuery": "unemployment insurance reform active labor market policy retirement age 64 France"
+        },
+        {
+          "id": "re-securite",
+          "theme": "Sécurité & Immigration",
+          "title": "Loi d'orientation du ministère de l'Intérieur et exécution des OQTF",
+          "officialSummary": "Doubler la présence policière sur la voie publique, renforcer la cyberdéfense, accélérer le traitement des demandes d'asile et exécuter plus strictement les obligations de quitter le territoire.",
+          "officialSourceUrl": "https://parti-renaissance.fr/",
+          "searchQuery": "police deployment cybercrime asylum processing deportation policy Europe"
+        },
+        {
+          "id": "re-europe",
+          "theme": "Europe & International",
+          "title": "Autonomie stratégique européenne, défense commune et marché unique des capitaux",
+          "officialSummary": "Créer une union des marchés de capitaux pour financer la transition et la tech européennes, renforcer l'industrie européenne de défense et soutenir militairement l'Ukraine.",
+          "officialSourceUrl": "https://parti-renaissance.fr/",
+          "searchQuery": "European Capital Markets Union strategic autonomy EU defense industry"
+        },
+        {
+          "id": "re-sante",
+          "theme": "Éducation & Santé",
+          "title": "Choc des savoirs au collège, groupes de besoins et accès aux soins",
+          "officialSummary": "Renforcer les savoirs fondamentaux en français et mathématiques via des groupes de besoins au collège, revaloriser le métier d'enseignant et augmenter le nombre d'étudiants en médecine.",
+          "officialSourceUrl": "https://parti-renaissance.fr/",
+          "searchQuery": "ability grouping secondary school math achievement medical school numerus clausus"
+        }
+      ]
+    },
+    {
+      "id": "horizons-modem",
+      "name": "Horizons / MoDem",
+      "shortName": "Horizons / MoDem",
+      "leader": "Édouard Philippe · François Bayrou",
+      "spectrumLabel": "Centre droit",
+      "officialProgramUrl": "https://horizonsleparti.fr/",
+      "votonsUrl": "https://votons-2027.fr/candidats/philippe",
+      "proposals": [
+        {
+          "id": "hm-economie",
+          "theme": "Économie",
+          "title": "Désendettement public, maîtrise des dépenses et stabilité fiscale",
+          "officialSummary": "Ramener le déficit public sous les 3 % du PIB par la revue des dépenses publiques et des niches fiscales, préserver la compétitivité des entreprises et encourager le travail.",
+          "officialSourceUrl": "https://horizonsleparti.fr/",
+          "searchQuery": "public debt reduction fiscal consolidation spending review France"
+        },
+        {
+          "id": "hm-energie",
+          "theme": "Énergie & Climat",
+          "title": "Souveraineté énergétique par le nucléaire et décarbonation des transports",
+          "officialSummary": "Accélérer la construction de nouveaux réacteurs nucléaires, investir dans les infrastructures ferroviaires et l'hydrogène bas-carbone tout en soutenant la transition agricole.",
+          "officialSourceUrl": "https://horizonsleparti.fr/",
+          "searchQuery": "low carbon hydrogen nuclear energy transport decarbonization France"
+        },
+        {
+          "id": "hm-social",
+          "theme": "Social & Retraites",
+          "title": "Capitalisation complémentaire volontaire et solidarité à la source",
+          "officialSummary": "Soutenir le système par répartition tout en introduisant une dose de retraite par capitalisation pour les actifs, et automatiser le versement des aides sociales pour lutter contre le non-recours.",
+          "officialSourceUrl": "https://www.mouvementdemocrate.fr/",
+          "searchQuery": "funded pension pillar pay-as-you-go automatic social benefits take-up"
+        },
+        {
+          "id": "hm-securite",
+          "theme": "Sécurité & Immigration",
+          "title": "Loi de programmation de la justice et maîtrise des flux migratoires",
+          "officialSummary": "Recruter des magistrats et greffiers pour réduire les délais de jugement, construire de nouvelles places de prison et lier les titres de séjour à l'apprentissage du français et à l'emploi.",
+          "officialSourceUrl": "https://horizonsleparti.fr/",
+          "searchQuery": "court delays judicial staffing prison capacity language requirement integration"
+        },
+        {
+          "id": "hm-europe",
+          "theme": "Europe & International",
+          "title": "Préférence européenne dans les marchés publics et défense crédible",
+          "officialSummary": "Instaurer un Buy European Act dans les appels d'offres stratégiques, porter l'effort de défense national au-delà de 2 % du PIB et renforcer la solidarité européenne aux frontières.",
+          "officialSourceUrl": "https://www.mouvementdemocrate.fr/",
+          "searchQuery": "Buy European Act public procurement defense spending NATO EU"
+        },
+        {
+          "id": "hm-sante",
+          "theme": "Éducation & Santé",
+          "title": "Autonomie des établissements scolaires et délégation de tâches médicales",
+          "officialSummary": "Accorder davantage d'autonomie pédagogique aux chefs d'établissement, développer le rôle des infirmières en pratique avancée et pharmaciens pour désengorger les urgences et cabinets médicaux.",
+          "officialSourceUrl": "https://horizonsleparti.fr/",
+          "searchQuery": "school autonomy student outcomes advanced practice nurses primary care access"
+        }
+      ]
+    },
+    {
+      "id": "lr",
+      "name": "Les Républicains",
+      "shortName": "LR",
+      "leader": "Bruno Retailleau",
+      "spectrumLabel": "Droite",
+      "officialProgramUrl": "https://republicains.fr/",
+      "votonsUrl": "https://votons-2027.fr/candidats/retailleau",
+      "proposals": [
+        {
+          "id": "lr-economie",
+          "theme": "Économie",
+          "title": "Baisse des charges sur le travail, suppression des normes et allègement des successions",
+          "officialSummary": "Réduire les cotisations sociales pour augmenter le salaire net sans alourdir le coût du travail, simplifier massivement les normes pesant sur les PME et agriculteurs, et relever les abattements sur les droits de succession.",
+          "officialSourceUrl": "https://republicains.fr/",
+          "searchQuery": "payroll tax reduction labor cost inheritance tax SME regulation France"
+        },
+        {
+          "id": "lr-energie",
+          "theme": "Énergie & Climat",
+          "title": "Tout-nucléaire, moratoire sur l'éolien terrestre et écologie de l'innovation",
+          "officialSummary": "Lever les verrous réglementaires sur le nucléaire et lancer de nouveaux réacteurs, décréter un moratoire sur les éoliennes terrestres et privilégier l'innovation technologique plutôt que la décroissance.",
+          "officialSourceUrl": "https://republicains.fr/",
+          "searchQuery": "onshore wind moratorium nuclear energy innovation climate policy"
+        },
+        {
+          "id": "lr-social",
+          "theme": "Social & Retraites",
+          "title": "Allocation sociale unique plafonnée et fin de l'assistanat",
+          "officialSummary": "Fusionner les aides sociales dans une allocation unique plafonnée à 70 % du SMIC, renforcer les contrôles contre la fraude sociale et revaloriser les retraites contributives.",
+          "officialSourceUrl": "https://republicains.fr/",
+          "searchQuery": "single social benefit cap welfare reform labor supply incentives"
+        },
+        {
+          "id": "lr-securite",
+          "theme": "Sécurité & Immigration",
+          "title": "Peines planchers, majorité pénale à 16 ans et quotas migratoires votés par le Parlement",
+          "officialSummary": "Rétablir les peines planchers pour les récidivistes, abaisser la majorité pénale à 16 ans, supprimer l'Aide Médicale d'État (AME) au profit d'une aide d'urgence et instaurer des plafonds migratoires annuels.",
+          "officialSourceUrl": "https://republicains.fr/",
+          "searchQuery": "mandatory minimum sentences juvenile criminal responsibility undocumented healthcare AME"
+        },
+        {
+          "id": "lr-europe",
+          "theme": "Europe & International",
+          "title": "Réforme de Schengen, clauses de sauvegarde et souveraineté agricole",
+          "officialSummary": "Durcir les contrôles aux frontières extérieures de l'espace Schengen, instaurer des clauses miroirs strictes sur les importations agricoles et réaffirmer la primauté constitutionnelle nationale sur certains sujets régaliens.",
+          "officialSourceUrl": "https://republicains.fr/",
+          "searchQuery": "Schengen border controls mirror clauses agricultural imports EU law primacy"
+        },
+        {
+          "id": "lr-sante",
+          "theme": "Éducation & Santé",
+          "title": "Autorité à l'école, recentrage sur les fondamentaux et réduction de la bureaucratie hospitalière",
+          "officialSummary": "Restaurer l'autorité des enseignants, généraliser l'expérimentation de la tenue unique, alléger la strate administrative des ARS à l'hôpital et inciter financièrement les médecins à s'installer en zone rurale.",
+          "officialSourceUrl": "https://republicains.fr/",
+          "searchQuery": "school uniform discipline hospital administrative costs rural physician incentives"
+        }
+      ]
+    },
+    {
+      "id": "rn",
+      "name": "Rassemblement National",
+      "shortName": "RN",
+      "leader": "Marine Le Pen · Jordan Bardella",
+      "spectrumLabel": "Extrême droite",
+      "officialProgramUrl": "https://rassemblementnational.fr/",
+      "votonsUrl": "https://votons-2027.fr/candidats/le-pen",
+      "proposals": [
+        {
+          "id": "rn-economie",
+          "theme": "Économie",
+          "title": "Baisse de la TVA sur l'énergie à 5,5 % et exonération d'impôt pour les moins de 30 ans",
+          "officialSummary": "Réduire la TVA sur l'électricité, le gaz, le fioul et les carburants de 20 % à 5,5 %, exonérer d'impôt sur le revenu les jeunes actifs de moins de 30 ans et sortir des règles européennes de tarification de l'électricité.",
+          "officialSourceUrl": "https://rassemblementnational.fr/",
+          "searchQuery": "VAT reduction energy prices electricity market pricing reform France"
+        },
+        {
+          "id": "rn-energie",
+          "theme": "Énergie & Climat",
+          "title": "Relance massive du nucléaire et démantèlement progressif des éoliennes",
+          "officialSummary": "Faire du nucléaire et de l'hydroélectricité les piliers du mix énergétique français, stopper les subventions aux éoliennes et au photovoltaïque et s'opposer à l'interdiction des véhicules thermiques en 2035.",
+          "officialSourceUrl": "https://rassemblementnational.fr/",
+          "searchQuery": "internal combustion engine ban 2035 wind subsidies nuclear energy France"
+        },
+        {
+          "id": "rn-social",
+          "theme": "Social & Retraites",
+          "title": "Priorité nationale sur les aides sociales et retraite à 60 ans pour les carrières longues",
+          "officialSummary": "Réserver les aides sociales non-contributives et le logement social en priorité aux citoyens français, et permettre le départ en retraite à 60 ans avec 40 annuités pour ceux ayant commencé avant 20 ans.",
+          "officialSourceUrl": "https://rassemblementnational.fr/",
+          "searchQuery": "welfare chauvinism national preference social housing legal constitutional France"
+        },
+        {
+          "id": "rn-securite",
+          "theme": "Sécurité & Immigration",
+          "title": "Référendum sur l'immigration, fin du droit du sol et présomption de légitime défense",
+          "officialSummary": "Organiser un référendum constitutionnel pour supprimer le droit du sol, restreindre le regroupement familial, expulser systématiquement les délinquants étrangers et instaurer une présomption de légitime défense pour les forces de l'ordre.",
+          "officialSourceUrl": "https://rassemblementnational.fr/",
+          "searchQuery": "birthright citizenship abolition family reunification self-defense law enforcement"
+        },
+        {
+          "id": "rn-europe",
+          "theme": "Europe & International",
+          "title": "Europe des nations, baisse de la contribution française et contrôles aux frontières nationales",
+          "officialSummary": "Réduire la contribution nette de la France au budget de l'Union européenne, rétablir des contrôles permanents aux frontières nationales et privilégier le localisme économique face aux accords de libre-échange.",
+          "officialSourceUrl": "https://rassemblementnational.fr/",
+          "searchQuery": "EU budget net contribution Schengen suspension Eurosceptic economic nationalism"
+        },
+        {
+          "id": "rn-sante",
+          "theme": "Éducation & Santé",
+          "title": "Suppression du collège unique, revalorisation des soignants et suppression de l'AME",
+          "officialSummary": "Supprimer le collège unique au profit d'une orientation précoce vers les filières professionnelles, transformer l'AME en aide médicale d'urgence vitale et revaloriser les salaires des médecins et infirmiers hospitaliers.",
+          "officialSourceUrl": "https://rassemblementnational.fr/",
+          "searchQuery": "early vocational tracking school inequality emergency healthcare undocumented migrants"
+        }
+      ]
+    },
+    {
+      "id": "reconquete",
+      "name": "Reconquête",
+      "shortName": "Reconquête",
+      "leader": "Éric Zemmour",
+      "spectrumLabel": "Extrême droite",
+      "officialProgramUrl": "https://www.parti-reconquete.fr/",
+      "votonsUrl": "https://votons-2027.fr/candidats/zemmour",
+      "proposals": [
+        {
+          "id": "rec-economie",
+          "theme": "Économie",
+          "title": "Baisse massive des impôts de production et des dépenses publiques",
+          "officialSummary": "Supprimer la CVAE et réduire de 30 milliards d'euros les impôts pesant sur les entreprises, baisser les dépenses publiques et relever le pouvoir d'achat via la désocialisation des bas salaires.",
+          "officialSourceUrl": "https://www.parti-reconquete.fr/",
+          "searchQuery": "corporate tax cut public spending reduction supply side economics France"
+        },
+        {
+          "id": "rec-energie",
+          "theme": "Énergie & Climat",
+          "title": "Prolongation du parc nucléaire à 60 ans et fin des subventions aux renouvelables intermittents",
+          "officialSummary": "Prolonger la durée de vie de tous les réacteurs nucléaires existants, construire de nouveaux réacteurs, supprimer les subventions à l'éolien et au solaire et lever les restrictions ZFE pour les automobilistes.",
+          "officialSourceUrl": "https://www.parti-reconquete.fr/",
+          "searchQuery": "nuclear lifetime extension 60 years low emission zones ZFE France"
+        },
+        {
+          "id": "rec-social",
+          "theme": "Social & Retraites",
+          "title": "Suppression des aides sociales aux étrangers extra-européens et retraite à 64 ans",
+          "officialSummary": "Supprimer le versement des aides sociales (RSA, allocations familiales, APL) aux ressortissants étrangers hors UE, maintenir l'âge de départ à la retraite à 64 ans et instaurer une prime de natalité rurale.",
+          "officialSourceUrl": "https://www.parti-reconquete.fr/",
+          "searchQuery": "non-EU immigrants social benefits restriction fertility policy rural France"
+        },
+        {
+          "id": "rec-securite",
+          "theme": "Sécurité & Immigration",
+          "title": "Ministère de la Remigration, immigration zéro et construction de 10 000 places de prison",
+          "officialSummary": "Mettre fin à l'immigration extra-européenne hors exceptions, supprimer le regroupement familial, expulser les étrangers condamnés ou sous OQTF via un ministère dédié et construire de nouvelles prisons.",
+          "officialSourceUrl": "https://www.parti-reconquete.fr/",
+          "searchQuery": "zero immigration policy deportation legal framework prison construction crime"
+        },
+        {
+          "id": "rec-europe",
+          "theme": "Europe & International",
+          "title": "Primauté du droit national sur le droit européen et contrôle strict des frontières",
+          "officialSummary": "Inscrire dans la Constitution la supériorité des lois françaises et de la Constitution sur les traités et arrêts européens (CJUE, CEDH) en matière migratoire et identitaire, sans sortir de l'euro.",
+          "officialSourceUrl": "https://www.parti-reconquete.fr/",
+          "searchQuery": "constitutional supremacy national law over EU law ECJ ECHR France"
+        },
+        {
+          "id": "rec-sante",
+          "theme": "Éducation & Santé",
+          "title": "Méthode syllabique stricte, filières sélectives dès le collège et numérus ouvert en médecine",
+          "officialSummary": "Revenir aux méthodes de lecture syllabiques, créer des classes de niveau et réorienter dès la 5e vers l'apprentissage, supprimer l'AME et augmenter fortement les places en faculté de médecine.",
+          "officialSourceUrl": "https://www.parti-reconquete.fr/",
+          "searchQuery": "phonics reading instruction ability tracking secondary school medical school intake"
+        }
+      ]
+    }
+  ]
+}
