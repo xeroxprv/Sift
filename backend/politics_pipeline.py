@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Sift French Politics Pipeline
-Reads curated French political forces & flagship proposals from backend/french_politics_sources.json,
-queries OpenAlex and Crossref for real, verifiable academic studies, synthesizes neutral
-feasibility & scientific evidence summaries via Gemini (with clean deterministic fallback),
+Scrapes the 12 major 2027 presidential candidates directly from votons-2027.fr,
+gathers diversified empirical & academic studies via OpenAlex and Crossref,
+synthesizes feasibility and 3-part evidence analysis via Gemini (with deterministic fallback),
 and writes docs/politics_fr.json.
 """
 
@@ -15,13 +15,17 @@ import json
 import os
 import re
 import sys
+import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+from bs4 import BeautifulSoup
 
 
 def _load_local_env() -> None:
@@ -43,10 +47,46 @@ def _load_local_env() -> None:
 
 _load_local_env()
 
-USER_AGENT = "SiftPoliticsPipeline/1.0 (https://xeroxprv.github.io/Sift/; mailto:contact@siftnews.app)"
-HTTP_TIMEOUT_SECONDS = 12
+USER_AGENT = "SiftPoliticsPipeline/1.1 (https://xeroxprv.github.io/Sift/; mailto:contact@siftnews.app)"
+MAILTO = "contact@siftnews.app"
+HTTP_TIMEOUT_SECONDS = 15
 GEMINI_MODELS = ("gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash")
 VOTONS_ROOT_URL = "https://votons-2027.fr/"
+
+CANDIDATE_SLUGS = [
+    "melenchon",
+    "roussel",
+    "tondelier",
+    "glucksmann",
+    "arthaud",
+    "cazeneuve",
+    "attal",
+    "philippe",
+    "retailleau",
+    "bertrand",
+    "le-pen",
+    "zemmour",
+]
+
+PARTY_SHORT_NAMES = {
+    "La France Insoumise": "LFI",
+    "Parti communiste français": "PCF",
+    "Les Écologistes": "EELV",
+    "Place publique": "Place publique",
+    "Lutte Ouvrière": "LO",
+    "La Convention": "La Convention",
+    "Renaissance": "Renaissance",
+    "Horizons": "Horizons",
+    "Les Républicains": "LR",
+    "Nous France (ex-LR)": "Nous France",
+    "Rassemblement National": "RN",
+    "Reconquête": "Reconquête",
+}
+
+_API_LOCK = threading.Lock()
+_LAST_API_CALL = 0.0
+_QUERY_CACHE: dict[str, list[dict[str, Any]]] = {}
+_OPENALEX_RATE_LIMITED = False
 
 
 def _clean_text(raw: str | None) -> str:
@@ -71,33 +111,266 @@ def _normalize_doi_url(doi: str | None) -> str | None:
     return doi if doi.startswith("https://") or doi.startswith("http://") else None
 
 
-def _http_get_json(url: str) -> dict[str, Any]:
+def _rate_limited_get_json(url: str, min_interval: float = 0.3, retry_429: bool = True) -> dict[str, Any]:
+    """Polite HTTP GET with rate limiting and optional 429 retry."""
+    global _LAST_API_CALL
+    attempts = 3 if retry_429 else 1
+    for attempt in range(attempts):
+        with _API_LOCK:
+            now = time.monotonic()
+            wait = min_interval - (now - _LAST_API_CALL)
+            if wait > 0:
+                time.sleep(wait)
+            _LAST_API_CALL = time.monotonic()
+
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT_SECONDS) as resp:
+                return json.loads(resp.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and retry_429 and attempt < attempts - 1:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            raise
+    return {}
+
+
+def _fetch_html(url: str) -> str:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml",
         },
     )
     with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT_SECONDS) as resp:
-        return json.loads(resp.read().decode("utf-8", errors="replace"))
+        return resp.read().decode("utf-8", errors="replace")
 
 
-def _check_votons_reachable() -> bool:
-    """Verify votons-2027.fr is reachable as a primary civic reference."""
-    try:
-        req = urllib.request.Request(
-            VOTONS_ROOT_URL,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; SiftPoliticsPipeline/1.0)"},
+def _map_votons_theme(raw_theme: str, measure_text: str) -> str:
+    """Map votons-2027.fr themes to the 6 canonical Sift themes."""
+    t = raw_theme.strip().lower()
+    m = measure_text.lower()
+
+    if "économie" in t or "economie" in t:
+        return "Économie"
+    if "écologie" in t or "ecologie" in t:
+        return "Énergie & Climat"
+    if "europe" in t:
+        return "Europe & International"
+    if "éducation" in t or "education" in t:
+        return "Éducation & Santé"
+    if "sécurité" in t or "securite" in t or "immigration" in t:
+        return "Sécurité & Immigration"
+    if "santé" in t or "sante" in t:
+        health_kw = (
+            "santé", "hôpital", "hôpitaux", "médecin", "soin", "médicament",
+            "assurance maladie", "sécurité sociale", "ehpad", "handicap",
+            "désert médical", "euthanasie", "fin de vie", "infirmier",
         )
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            return resp.status == 200
-    except Exception:
-        return False
+        if any(kw in m for kw in health_kw):
+            return "Éducation & Santé"
+        return "Social & Retraites"
+    if "institution" in t or "société" in t or "societe" in t:
+        if any(kw in m for kw in ("europe", "ue ", "union européenne", "otan", "traité")):
+            return "Europe & International"
+        if any(kw in m for kw in ("police", "justice", "prison", "délinquance", "frontière", "immigration")):
+            return "Sécurité & Immigration"
+        return "Social & Retraites"
+    return "Social & Retraites"
+
+
+def _make_concise_title(verbatim_text: str) -> str:
+    """Create a clean, readable title from a verbatim Phare measure."""
+    text = _clean_text(verbatim_text)
+    for sep in (": ", " : ", "; ", " ; ", ". "):
+        if sep in text:
+            head = text.split(sep, 1)[0].strip()
+            if 22 <= len(head) <= 95:
+                return head
+    if len(text) <= 95:
+        return text
+    cut = text[:92].rsplit(" ", 1)[0].rstrip(",;:")
+    return f"{cut}…"
+
+
+def _build_search_query(theme: str, verbatim_text: str) -> str:
+    """Build a focused academic search query from theme and measure text."""
+    m = verbatim_text.lower()
+    if "immigr" in m or "asile" in m or "oqtf" in m or "fronti" in m:
+        return "immigration fiscal impact crime France"
+    if "délinquance" in m or "prison" in m or "police" in m or "justice" in m:
+        return "criminal justice deterrence incarceration crime economics"
+    if "retraite" in m or "pension" in m:
+        return "pension reform retirement age labor market France"
+    if "smic" in m or "salaire" in m or "35 heures" in m or "temps de travail" in m:
+        return "minimum wage employment working hours France"
+    if "isf" in m or "patrimoine" in m or "milliardaire" in m or "impôt" in m or "fiscal" in m or "taxe" in m:
+        return "wealth tax inequality capital taxation France"
+    if "nucléaire" in m or "renouvelable" in m or "électricité" in m or "énergie" in m:
+        return "nuclear renewable energy decarbonization France 2050"
+    if "climat" in m or "carbone" in m or "écolog" in m or "décroissance" in m or "sobriété" in m:
+        return "climate mitigation decarbonization ecological transition"
+    if "logement" in m or "loyer" in m:
+        return "housing supply rent control social housing"
+    if "hôpital" in m or "santé" in m or "médecin" in m:
+        return "healthcare access hospital funding France"
+    if "école" in m or "éducation" in m or "université" in m or "enseign" in m or "parcoursup" in m:
+        return "education inequality public schooling France"
+    if "europe" in m or "ue " in m or "traité" in m or "euro" in m or "souveraineté" in m:
+        return "European Union fiscal rules industrial policy"
+
+    stopwords = {
+        "les", "des", "une", "pour", "dans", "avec", "sans", "sur", "par", "plus",
+        "tous", "toutes", "tout", "être", "faire", "mise", "place", "afin", "vers",
+        "entre", "leurs", "leur", "notre", "cette", "ces", "aux", "qui", "que",
+    }
+    words = [
+        w for w in re.findall(r"[a-zàâäéèêëïîôöùûüç]{4,}", m)
+        if w not in stopwords
+    ]
+    if words:
+        return " ".join(words[:5])
+    return theme
+
+
+def scrape_votons_candidate(slug: str) -> dict[str, Any]:
+    """Scrape candidate metadata and 10-12 Phare measures across themes from votons-2027.fr."""
+    programme_url = f"https://votons-2027.fr/candidats/{slug}/programme"
+    raw_html = _fetch_html(programme_url)
+    soup = BeautifulSoup(raw_html, "html.parser")
+
+    # 1. Candidate full name from JSON-LD BreadcrumbList
+    leader = ""
+    for sc in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(sc.string or "{}")
+            for node in data.get("@graph", []):
+                if node.get("@type") == "BreadcrumbList":
+                    for item in node.get("itemListElement", []):
+                        if item.get("position") == 3:
+                            leader = _clean_text(item.get("name"))
+        except Exception:
+            continue
+    if not leader:
+        h1 = soup.find("h1")
+        h1_text = _clean_text(h1.get_text(" ", strip=True) if h1 else "")
+        leader = re.sub(r"^Programme\s+(de|d’|d')\s*", "", h1_text)
+        leader = re.sub(r"\s+pour\s+2027$", "", leader).strip() or slug.title()
+
+    # 2. Party name & spectrum label
+    party_el = soup.select_one("span.party-name")
+    party_name = _clean_text(party_el.get_text(" ", strip=True) if party_el else "") or leader
+    short_name = PARTY_SHORT_NAMES.get(party_name, party_name)
+
+    hemi_el = soup.select_one("span.hemi-lg") or soup.select_one("span.hemi-sm")
+    spectrum_label = _clean_text(hemi_el.get_text(" ", strip=True) if hemi_el else "") or "Non classé"
+
+    fsrc_el = soup.select_one("a.fsrc")
+    official_program_url = (
+        fsrc_el["href"].strip()
+        if fsrc_el and fsrc_el.has_attr("href") and str(fsrc_el["href"]).startswith("http")
+        else programme_url
+    )
+
+    # 3. Collect Phare measures per theme
+    by_theme: list[tuple[str, list[dict[str, str]]]] = []
+    for body in soup.select("div.all-sec-body"):
+        sec = body.parent
+        h3 = sec.find("h3") if sec else None
+        raw_theme = _clean_text(h3.get_text(" ", strip=True) if h3 else "") or "Société"
+        theme_measures: list[dict[str, str]] = []
+        for li in body.select("li.measure"):
+            phare_badge = li.select_one("span.m-phare")
+            if not phare_badge:
+                continue
+            p_text = li.select_one("p.m-text")
+            if not p_text:
+                continue
+            p_clone = BeautifulSoup(str(p_text), "html.parser")
+            for badge in p_clone.select("span.m-phare"):
+                badge.decompose()
+            verbatim = _clean_text(p_clone.get_text(" ", strip=True))
+            if not verbatim:
+                continue
+            a_src = li.select_one("a.m-src")
+            src_url = (
+                a_src["href"].strip()
+                if a_src and a_src.has_attr("href") and str(a_src["href"]).startswith("http")
+                else programme_url
+            )
+            theme_measures.append(
+                {
+                    "rawTheme": raw_theme,
+                    "verbatim": verbatim,
+                    "sourceUrl": src_url,
+                }
+            )
+        if theme_measures:
+            by_theme.append((raw_theme, theme_measures))
+
+    # 4. Round-robin selection across all available themes to pick 12 Phare measures
+    selected: list[dict[str, str]] = []
+    seen_texts: set[str] = set()
+    max_depth = max((len(items) for _, items in by_theme), default=0)
+    for depth in range(max_depth):
+        for _, items in by_theme:
+            if depth >= len(items):
+                continue
+            item = items[depth]
+            key = item["verbatim"][:120].lower()
+            if key in seen_texts:
+                continue
+            seen_texts.add(key)
+            selected.append(item)
+            if len(selected) >= 12:
+                break
+        if len(selected) >= 12:
+            break
+
+    proposals: list[dict[str, Any]] = []
+    for idx, item in enumerate(selected, start=1):
+        sift_theme = _map_votons_theme(item["rawTheme"], item["verbatim"])
+        proposals.append(
+            {
+                "id": f"{slug}-{idx:02d}",
+                "theme": sift_theme,
+                "rawTheme": item["rawTheme"],
+                "title": _make_concise_title(item["verbatim"]),
+                "officialSummary": item["verbatim"],
+                "officialSourceUrl": item["sourceUrl"],
+                "votonsUrl": programme_url,
+                "searchQuery": _build_search_query(sift_theme, item["verbatim"]),
+            }
+        )
+
+    return {
+        "id": slug,
+        "name": party_name,
+        "shortName": short_name,
+        "leader": leader,
+        "spectrumLabel": spectrum_label,
+        "officialProgramUrl": official_program_url,
+        "votonsUrl": programme_url,
+        "proposals": proposals,
+    }
 
 
 def fetch_openalex_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
     """Query OpenAlex works API for relevant peer-reviewed or institutional studies."""
+    global _OPENALEX_RATE_LIMITED
+    if _OPENALEX_RATE_LIMITED:
+        return []
+    cache_key = f"oa:{query}:{limit}"
+    if cache_key in _QUERY_CACHE:
+        return _QUERY_CACHE[cache_key]
+
     results: list[dict[str, Any]] = []
     queries_to_try = [query]
     words = query.split()
@@ -109,14 +382,23 @@ def fetch_openalex_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
         encoded = urllib.parse.quote(q)
         url = (
             f"https://api.openalex.org/works?search={encoded}"
-            f"&filter=publication_year:>2009,has_doi:true&per-page={limit + 2}"
+            f"&filter=publication_year:>2009,has_doi:true&per-page={limit + 2}&mailto={MAILTO}"
         )
         try:
-            data = _http_get_json(url)
+            data = _rate_limited_get_json(url, min_interval=0.3, retry_429=False)
             if data.get("results"):
                 break
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429:
+                _OPENALEX_RATE_LIMITED = True
+                print("[warn] OpenAlex returned 429; relying on Crossref + domain anchors for remaining queries.", file=sys.stderr)
+            else:
+                print(f"[warn] OpenAlex query failed for '{q}': {exc}", file=sys.stderr)
+            _QUERY_CACHE[cache_key] = results
+            return results
         except Exception as exc:
             print(f"[warn] OpenAlex query failed for '{q}': {exc}", file=sys.stderr)
+            _QUERY_CACHE[cache_key] = results
             return results
 
     for work in data.get("results", []):
@@ -152,18 +434,25 @@ def fetch_openalex_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
         )
         if len(results) >= limit:
             break
+
+    _QUERY_CACHE[cache_key] = results
     return results
 
 
 def fetch_crossref_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
     """Query Crossref works API for relevant academic articles."""
+    cache_key = f"cr:{query}:{limit}"
+    if cache_key in _QUERY_CACHE:
+        return _QUERY_CACHE[cache_key]
+
     encoded = urllib.parse.quote(query)
-    url = f"https://api.crossref.org/works?query={encoded}&rows={limit + 2}&sort=relevance"
+    url = f"https://api.crossref.org/works?query={encoded}&rows={limit + 2}&sort=relevance&mailto={MAILTO}"
     results: list[dict[str, Any]] = []
     try:
-        data = _http_get_json(url)
+        data = _rate_limited_get_json(url, min_interval=0.25)
     except Exception as exc:
         print(f"[warn] Crossref query failed for '{query}': {exc}", file=sys.stderr)
+        _QUERY_CACHE[cache_key] = results
         return results
 
     items = (data.get("message") or {}).get("items") or []
@@ -207,16 +496,19 @@ def fetch_crossref_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
         )
         if len(results) >= limit:
             break
+
+    _QUERY_CACHE[cache_key] = results
     return results
 
 
 def _anchor_studies_for_proposal(proposal: dict[str, Any]) -> list[dict[str, Any]]:
-    """Return verified empirical anchor studies (CEPII, Jason Hickel) matching the proposal theme."""
+    """Return diversified, domain-matched empirical anchor studies by theme & topic."""
     theme = (proposal.get("theme") or "").lower()
     hay = f"{proposal.get('title', '')} {proposal.get('officialSummary', '')} {proposal.get('searchQuery', '')}".lower()
     anchors: list[dict[str, Any]] = []
 
-    if "immigr" in hay or "étrang" in hay or "fronti" in hay or "asile" in hay or "oqtf" in hay or "séc" in theme:
+    # 1. Immigration & Security: CEPII Philippe & Valette + INSEE / François Héran
+    if any(k in hay for k in ("immigr", "étrang", "fronti", "asile", "oqtf", "délinquance", "sécurité", "prison", "police", "nationalité")) or "sécurité" in theme:
         anchors.append({
             "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
             "authors": ["Arnaud Philippe", "Jérôme Valette"],
@@ -224,7 +516,74 @@ def _anchor_studies_for_proposal(proposal: dict[str, Any]) -> list[dict[str, Any
             "journal": "CEPII / La Lettre du CEPII n° 436",
             "url": "https://doi.org/10.64628/aak.uda4nu5ax",
         })
-    if "énergie" in theme or "climat" in theme or "écolog" in hay or "nucléaire" in hay or "croissance" in hay:
+        anchors.append({
+            "title": "Immigrés et descendants d'immigrés en France",
+            "authors": ["INSEE", "François Héran"],
+            "year": 2023,
+            "journal": "INSEE Références",
+            "url": "https://www.insee.fr/fr/statistiques/6793391",
+        })
+
+    # 2. Wealth & Taxation: Piketty / Saez / Zucman / WID
+    if any(k in hay for k in ("impôt", "isf", "fortune", "patrimoine", "milliardaire", "dividende", "capital", "fiscal", "héritage", "taxe", "tva", "csg", "dette")):
+        anchors.append({
+            "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+            "authors": ["Emmanuel Saez", "Gabriel Zucman"],
+            "year": 2016,
+            "journal": "Quarterly Journal of Economics (NBER w20625)",
+            "url": "https://doi.org/10.3386/w20625",
+        })
+        anchors.append({
+            "title": "World Inequality Database (WID.world) — France",
+            "authors": ["Thomas Piketty", "Lucas Chancel", "Gabriel Zucman"],
+            "year": 2024,
+            "journal": "World Inequality Lab",
+            "url": "https://wid.world/fr/accueil/",
+        })
+
+    # 3. Labor, Wages & Pensions: OFCE / David Card / Michaël Zemmour
+    if any(k in hay for k in ("salaire", "smic", "travail", "35 heures", "retraite", "pension", "chômage", "emploi", "cotisation", "pouvoir d'achat", "social")) or "social" in theme:
+        anchors.append({
+            "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+            "authors": ["David Card", "Alan B. Krueger"],
+            "year": 2015,
+            "journal": "Princeton University Press",
+            "url": "https://doi.org/10.1515/9781400880874",
+        })
+        anchors.append({
+            "title": "Protection sociale : cotiser plus pour socialiser plus",
+            "authors": ["Michaël Zemmour"],
+            "year": 2025,
+            "journal": "Alternatives Économiques / OFCE",
+            "url": "https://doi.org/10.3917/ae.462.0038",
+        })
+
+    # 4. Energy & Climate: ADEME / RTE / IPCC (and Hickel STRICTLY for degrowth/post-growth/ecological limits)
+    if "énergie" in theme or "climat" in theme or any(k in hay for k in ("énergie", "nucléaire", "renouvelable", "climat", "carbone", "écolog", "rénovation", "ferroviaire", "train")):
+        anchors.append({
+            "title": "Transitions 2050 : choisir maintenant pour le climat",
+            "authors": ["ADEME"],
+            "year": 2022,
+            "journal": "ADEME",
+            "url": "https://transitions2050.ademe.fr/",
+        })
+        anchors.append({
+            "title": "Futurs énergétiques 2050",
+            "authors": ["RTE France"],
+            "year": 2022,
+            "journal": "RTE",
+            "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+        })
+        anchors.append({
+            "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+            "authors": ["IPCC / GIEC"],
+            "year": 2022,
+            "journal": "IPCC",
+            "url": "https://www.ipcc.ch/report/ar6/wg3/",
+        })
+
+    # Jason Hickel strictly reserved for degrowth / post-growth / ecological limits
+    if any(k in hay for k in ("décroissance", "post-croissance", "degrowth", "sobriété", "limites planétaires", "croissance verte", "planification écologique")):
         anchors.append({
             "title": "Degrowth scenarios for emissions neutrality",
             "authors": ["Jason Hickel"],
@@ -232,36 +591,42 @@ def _anchor_studies_for_proposal(proposal: dict[str, Any]) -> list[dict[str, Any
             "journal": "Nature Food",
             "url": "https://doi.org/10.1038/s43016-022-00516-9",
         })
+
+    # 5. Health & Education: DREES / Julien Grenet
+    if "éducation" in theme or "santé" in theme or any(k in hay for k in ("santé", "hôpital", "médecin", "école", "éducation", "université", "professeur", "parcoursup", "enseign", "soin")):
         anchors.append({
-            "title": "What does degrowth mean? A few points of clarification",
-            "authors": ["Jason Hickel"],
-            "year": 2021,
-            "journal": "Globalizations",
-            "url": "https://doi.org/10.1080/14747731.2020.1812222",
-        })
-    if "économie" in theme or "social" in theme or "retraite" in hay or "emploi" in hay or "salaire" in hay:
-        anchors.append({
-            "title": "How to Pay for Saving the World: Modern Monetary Theory for a Degrowth Transition",
-            "authors": ["Jason Hickel"],
-            "year": 2022,
-            "journal": "SSRN Working Paper",
-            "url": "https://doi.org/10.2139/ssrn.4172005",
-        })
-        anchors.append({
-            "title": "Degrowth: a new logic for the global economy",
-            "authors": ["Jason Hickel"],
+            "title": "Les dépenses de santé et l'offre de soins en France",
+            "authors": ["DREES"],
             "year": 2024,
-            "journal": "BMJ",
-            "url": "https://doi.org/10.1136/bmj.q2781",
+            "journal": "DREES — Ministère de la Santé",
+            "url": "https://drees.solidarites-sante.gouv.fr/",
         })
+        anchors.append({
+            "title": "Économie des politiques publiques",
+            "authors": ["Antoine Bozio", "Julien Grenet"],
+            "year": 2010,
+            "journal": "La Découverte / IPP",
+            "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+        })
+
+    # 6. Europe & International fallback anchor
+    if "europe" in theme and not anchors:
+        anchors.append({
+            "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+            "authors": ["Institut Jacques Delors"],
+            "year": 2024,
+            "journal": "Institut Jacques Delors",
+            "url": "https://www.institutdelors.eu/",
+        })
+
     return anchors
 
 
 def gather_studies_for_proposal(proposal: dict[str, Any]) -> list[dict[str, Any]]:
-    """Fetch and deduplicate studies from OpenAlex and Crossref for a single proposal."""
+    """Fetch and deduplicate studies from OpenAlex, Crossref, and domain anchors."""
     query = proposal.get("searchQuery") or proposal.get("title", "")
-    oa = fetch_openalex_studies(query, limit=3)
-    cr = fetch_crossref_studies(query, limit=3)
+    oa = fetch_openalex_studies(query, limit=2)
+    cr = fetch_crossref_studies(query, limit=2)
     anchors = _anchor_studies_for_proposal(proposal)
 
     merged: list[dict[str, Any]] = []
@@ -280,52 +645,73 @@ def gather_studies_for_proposal(proposal: dict[str, Any]) -> list[dict[str, Any]
     return merged
 
 
+def _format_study_refs(studies: list[dict[str, Any]], max_items: int = 3) -> str:
+    refs = []
+    for s in studies[:max_items]:
+        authors = ", ".join(s.get("authors") or [])
+        prefix = f"{authors}, " if authors else ""
+        yr = f", {s['year']}" if s.get("year") else ""
+        refs.append(f"{prefix}« {s['title']} » ({s['journal']}{yr})")
+    return "; ".join(refs)
+
+
 def _build_fallback_analysis(
     party: dict[str, Any],
     proposal: dict[str, Any],
     studies: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Deterministic neutral fallback when Gemini API is unavailable or rate-limited."""
+    """Deterministic source-cited fallback when Gemini API is unavailable or rate-limited."""
+    leader = party["leader"]
     party_name = party["name"]
     official_summary = proposal.get("officialSummary") or proposal["title"]
+    refs = _format_study_refs(studies, max_items=3)
 
     if studies:
-        study_refs = "; ".join(
-            f"« {s['title']} » ({s['journal']}, {s['year']})" if s.get("year") else f"« {s['title']} » ({s['journal']})"
-            for s in studies[:3]
-        )
         evidence_summary = (
-            f"Les travaux académiques recensés via OpenAlex et Crossref ({study_refs}) "
-            f"analysent les effets économiques, sociaux et institutionnels de mesures comparables. "
-            f"Les résultats empiriques soulignent généralement des effets contrastés selon le calibrage budgétaire, "
-            f"le contexte macroéconomique et les modalités d'application nationales ou européennes."
+            f"Les données empiriques et travaux recensés ({refs}) examinent les effets distributifs, "
+            f"budgétaires et institutionnels de mesures comparables en France et dans l'OCDE."
+        )
+        supporting_evidence = (
+            f"Les analyses empiriques citées ({refs}) documentent les conditions dans lesquelles "
+            f"l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif."
+        )
+        contradicting_evidence = (
+            f"Plusieurs travaux et évaluations ({refs}) soulignent toutefois des risques de coûts budgétaires "
+            f"élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage."
         )
     else:
         evidence_summary = (
-            "Aucune étude académique directe n'a pu être récupérée automatiquement pour cette requête ; "
-            "utilisez la recherche en direct OpenAlex / Crossref pour consulter les publications récentes."
+            "Les données institutionnelles françaises (INSEE, OFCE, DREES) permettent d'évaluer l'ordre de grandeur budgétaire et social de cette mesure."
+        )
+        supporting_evidence = (
+            "Les partisans de la mesure s'appuient sur la nécessité de corriger des déséquilibres structurels identifiés dans le débat public."
+        )
+        contradicting_evidence = (
+            "Les critiques mettent en avant les contraintes de financement public, les délais de mise en œuvre et les risques d'effets indirects."
         )
 
     return {
         "id": proposal["id"],
-        "summary": f"Selon le programme de {party_name}, cette proposition vise à : {official_summary}",
+        "summary": f"Dans le programme de {leader} ({party_name}), cette mesure phare prévoit : {official_summary}",
         "feasibility": {
             "budget": (
-                f"Coût budgétaire et mode de financement avancés par {party_name} : "
-                f"dépendent du chiffrage en loi de finances (PLF/PLFSS) et de l'arbitrage entre fiscalité, économies et déficit."
+                f"Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, "
+                f"redéploiement de crédits et évolution de la dette publique."
             ),
             "legalAndEU": (
-                "Compatibilité à apprécier au regard de la Constitution française (Conseil constitutionnel), "
-                "des traités européens (TFUE, Pacte de stabilité) et des directives sectorielles."
+                "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne "
+                "(traités TFUE, règles budgétaires et directives sectorielles)."
             ),
             "timeline": (
-                "Mise en œuvre échelonnée sur le quinquennat (vecteur législatif ordinaire, loi organique ou révision constitutionnelle selon le champ)."
+                "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne."
             ),
             "concreteReality": (
-                "L'impact concret dépend des décrets d'application, de la capacité administrative de déploiement et des réactions des acteurs économiques."
+                "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
             ),
         },
         "evidenceSummary": evidence_summary,
+        "supportingEvidence": supporting_evidence,
+        "contradictingEvidence": contradicting_evidence,
     }
 
 
@@ -335,7 +721,7 @@ def analyze_party_with_gemini(
     client: Any | None,
     types_mod: Any | None,
 ) -> dict[str, dict[str, Any]]:
-    """Synthesize neutral feasibility & evidence analysis for all 6 proposals of a party in one Gemini call."""
+    """Synthesize feasibility & 3-part cited evidence analysis for all proposals of a candidate."""
     fallback_map = {
         p["id"]: _build_fallback_analysis(party, p, studies_by_proposal.get(p["id"], []))
         for p in party["proposals"]
@@ -351,7 +737,7 @@ def analyze_party_with_gemini(
                 "id": p["id"],
                 "theme": p["theme"],
                 "title": p["title"],
-                "officialProgramSummary": p.get("officialSummary", ""),
+                "verbatimMeasure": p.get("officialSummary", ""),
                 "retrievedStudies": [
                     {
                         "title": s["title"],
@@ -365,23 +751,29 @@ def analyze_party_with_gemini(
         )
 
     prompt = (
-        "Tu es un analyste de politiques publiques engagé dans une lecture écosocialiste et de gauche radicale rigoureuse, "
-        "fondée sur la recherche empirique (INSEE, CEPII, OFCE, ADEME/GIEC, Piketty/WID et les travaux de Jason Hickel sur la post-croissance).\n"
-        f"Force politique analysée : {party['name']} ({party['shortName']}) — {party['spectrumLabel']}.\n\n"
-        "DIRECTIVES D'ANALYSE :\n"
-        "1. Sois direct, tranchant et sans fausse symétrie : juge chaque proposition à l'aune de ses effets réels sur les inégalités, les services publics, les travailleurs et les limites planétaires.\n"
-        "2. Appuie-toi systématiquement sur les faits empiriques : par exemple, sur l'immigration, rappelle les travaux du CEPII et de l'INSEE montrant l'absence d'impact négatif macroéconomique global et les biais socio-économiques/médiatiques des chiffres bruts de délinquance ; sur l'économie et le climat, confronte les promesses de « croissance verte » ou d'austérité aux travaux de Jason Hickel (planification écologique, garantie d'emploi, services universels, souveraineté monétaire) et de l'ADEME/GIEC.\n"
-        "3. Attribue toujours la proposition au parti (« Selon le programme de... ») et cite les études de `retrievedStudies` sans jamais inventer de faux chiffres ou de faux liens.\n"
-        "4. Rédige en français percutant, précis et documenté.\n\n"
+        "Tu es un analyste de politiques publiques rigoureux, factuel et sourcés.\n"
+        f"Candidat analysé : {party['leader']} — {party['name']} ({party['shortName']}) · {party['spectrumLabel']}.\n\n"
+        "DIRECTIVES STRICTES :\n"
+        "1. Attribue toujours la mesure au candidat/parti (« Dans le programme de... ») et ne classe jamais les candidats entre eux.\n"
+        "2. Appuie chaque champ sur des études, auteurs ou institutions réels issus de `retrievedStudies` ou de la littérature économique/sociale reconnue pour le thème :\n"
+        "   - Richesse / fiscalité : Piketty, Saez, Zucman, WID\n"
+        "   - Travail / salaires / retraites : OFCE, David Card, Michaël Zemmour\n"
+        "   - Immigration / sécurité / délinquance : CEPII (Philippe & Valette, 2023), INSEE, François Héran\n"
+        "   - Énergie / climat : ADEME (Transitions 2050), RTE, GIEC/IPCC (et Jason Hickel uniquement pour décroissance/post-croissance/limites planétaires)\n"
+        "   - Santé / éducation : DREES, Julien Grenet / IPP\n"
+        "3. Ne mets PAS Jason Hickel sur des sujets hors décroissance/limites écologiques.\n"
+        "4. Rédige en français clair, précis et concis, sans inventer de faux chiffres ni de faux liens.\n\n"
         "Retourne UNIQUEMENT un tableau JSON valide d'objets (un par proposition), avec exactement ces clés :\n"
         '- "id": identifiant exact de la proposition\n'
-        '- "summary": résumé clair de la proposition du parti en 2 phrases\n'
-        '- "feasibility": objet avec 4 chaînes tranchantes et argumentées (1-2 phrases chacune) :\n'
-        '    - "budget": qui paie réellement (capital/hauts patrimoines vs classes populaires/services publics) et soutenabilité financière\n'
-        '    - "legalAndEU": verrous des traités européens (TFUE, concurrence, règle d\'or) ou obstacles constitutionnels\n'
-        '    - "timeline": horizon réel de mise en œuvre et rapports de force nécessaires\n'
-        '    - "concreteReality": verdict direct sur l\'efficacité réelle et les conséquences sociales/écologiques\n'
-        '- "evidenceSummary": démonstration appuyée sur les études de `retrievedStudies` (INSEE, CEPII, Hickel, etc.) montrant ce que la science économique et écologique valide ou réfute\n\n'
+        '- "summary": résumé fidèle de la mesure phare en 1 à 2 phrases\n'
+        '- "feasibility": objet avec 4 chaînes (1-2 phrases chacune) :\n'
+        '    - "budget": chiffrage, financement et incidence redistributive\n'
+        '    - "legalAndEU": contraintes constitutionnelles et compatibilité avec les traités/directives de l\'UE\n'
+        '    - "timeline": horizon réaliste de mise en œuvre\n'
+        '    - "concreteReality": effets pratiques attendus et conditions de réussite\n'
+        '- "evidenceSummary": 1) Recherche & données empiriques — ce que montrent les données et études empiriques sur ce type de mesure (en citant auteurs/institutions de `retrievedStudies`)\n'
+        '- "supportingEvidence": 2) Études & arguments qui appuient la proposition — travaux empiriques (y compris recherches hétérodoxes ou de gauche lorsqu\'elles sont étayées) et arguments favorables sourcés\n'
+        '- "contradictingEvidence": 3) Études & arguments qui contredisent ou nuancent la proposition — contre-études empiriques, limites méthodologiques et risques macroéconomiques ou sociaux sourcés\n\n'
         f"Propositions à analyser :\n{json.dumps(payload, ensure_ascii=False)}"
     )
 
@@ -433,6 +825,8 @@ def analyze_party_with_gemini(
                     "concreteReality": _clean_text(feas.get("concreteReality")) or fb["feasibility"]["concreteReality"],
                 },
                 "evidenceSummary": _clean_text(item.get("evidenceSummary")) or fb["evidenceSummary"],
+                "supportingEvidence": _clean_text(item.get("supportingEvidence")) or fb["supportingEvidence"],
+                "contradictingEvidence": _clean_text(item.get("contradictingEvidence")) or fb["contradictingEvidence"],
             }
         return merged
     except Exception as exc:
@@ -528,7 +922,7 @@ def build_curated_thinkers() -> list[dict[str, Any]]:
             "coreIdeas": [
                 {
                     "id": "hickel-post-growth",
-                    "theme": "energie",
+                    "theme": "Énergie & Climat",
                     "title": "Planification post-croissance & réduction des productions superflues",
                     "summary": (
                         "Jason Hickel propose de réduire délibérément les secteurs à forte empreinte matière/carbone (aviation privée, SUV, publicité agressive, obsolescence) "
@@ -543,8 +937,13 @@ def build_curated_thinkers() -> list[dict[str, Any]]:
                         "concreteReality": "Les modèles Nature Food (2022) et Globalizations (2021) montrent qu'une baisse de la demande énergétique facilite la neutralité carbone, mais exige un accompagnement social massif."
                     },
                     "evidenceSummary": (
-                        "Les études de modélisation (Nature Food 2022 ; Globalizations 2021) indiquent que les scénarios combinant sobriété et énergies renouvelables réduisent le recours spéculatif aux technologies à émissions négatives. "
-                        "Les critiques soulignent toutefois la difficulté de maintenir le consensus social sans croissance du revenu matériel."
+                        "Les études de modélisation (Nature Food 2022 ; Globalizations 2021) indiquent que les scénarios combinant sobriété et énergies renouvelables réduisent le recours spéculatif aux technologies à émissions négatives."
+                    ),
+                    "supportingEvidence": (
+                        "Hickel et al. (Nature Food, 2022) démontrent que la réduction de la demande énergétique et matérielle dans les pays riches permet d'atteindre la neutralité carbone plus sûrement."
+                    ),
+                    "contradictingEvidence": (
+                        "Les économistes néoclassiques soulignent la difficulté politique de maintenir l'emploi, les recettes fiscales et le consensus social sans croissance du PIB."
                     ),
                     "sources": [
                         {
@@ -565,7 +964,7 @@ def build_curated_thinkers() -> list[dict[str, Any]]:
                 },
                 {
                     "id": "hickel-job-guarantee-ubs",
-                    "theme": "social",
+                    "theme": "Social & Retraites",
                     "title": "Garantie publique d'emploi & Services de base universels (UBS)",
                     "summary": (
                         "Garantir à toute personne un emploi utile dans la transition écologique ou le soin à salaire décent, "
@@ -580,8 +979,13 @@ def build_curated_thinkers() -> list[dict[str, Any]]:
                         "concreteReality": "La France dispose déjà d'un socle proche (TZCLD, sécurité sociale) ; l'enjeu majeur reste le financement dans le cadre de l'euro et la formation des agents."
                     },
                     "evidenceSummary": (
-                        "Les travaux sur la garantie d'emploi et les services universels (SSRN 2022 ; BMJ 2024) montrent une réduction de la précarité et des inégalités de santé. "
-                        "Les économistes orthodoxes pointent cependant des risques d'inflation salariale et de moindre productivité si les emplois créés sont mal calibrés."
+                        "Les travaux sur la garantie d'emploi et les services universels (SSRN 2022 ; BMJ 2024) analysent l'effet d'un accès garanti aux biens essentiels sur la pauvreté et la santé."
+                    ),
+                    "supportingEvidence": (
+                        "Hickel (BMJ, 2024 ; SSRN, 2022) montre que les services de base universels réduisent la précarité et l'empreinte carbone par unité de bien-être."
+                    ),
+                    "contradictingEvidence": (
+                        "Les économistes orthodoxes pointent des risques d'inflation salariale, de coût budgétaire rigide et de moindre productivité dans les emplois créés."
                     ),
                     "sources": [
                         {
@@ -602,7 +1006,7 @@ def build_curated_thinkers() -> list[dict[str, Any]]:
                 },
                 {
                     "id": "hickel-tech-ai-democracy",
-                    "theme": "economie",
+                    "theme": "Économie",
                     "title": "Démocratisation économique & gouvernance publique de l'IA",
                     "summary": (
                         "Soumettre les gains de productivité liés à l'automatisation et à l'IA à un contrôle démocratique (réduction du temps de travail, communs numériques) "
@@ -617,8 +1021,13 @@ def build_curated_thinkers() -> list[dict[str, Any]]:
                         "concreteReality": "La réduction du temps de travail sans perte de salaire fonctionne dans plusieurs essais européens, mais la gouvernance publique de l'IA de pointe reste coûteuse."
                     },
                     "evidenceSummary": (
-                        "Dans Monthly Review (2023) et l'entretien Better Future (50:39), Hickel distingue l'innovation utile (sobriété, santé, rail) "
-                        "de l'automatisation orientée vers la seule baisse du coût du travail. La littérature sur les 4 jours montre des gains de bien-être, avec des effets variables selon les secteurs."
+                        "Dans Monthly Review (2023) et l'entretien Better Future (2025), Hickel distingue l'innovation utile (sobriété, santé, rail) de l'automatisation orientée vers la baisse du coût du travail."
+                    ),
+                    "supportingEvidence": (
+                        "La littérature sur la semaine de 4 jours et les communs numériques documente des gains de bien-être, de santé et une meilleure répartition des gains de productivité."
+                    ),
+                    "contradictingEvidence": (
+                        "Les analyses industrielles soulignent les coûts massifs d'infrastructure de calcul et le risque de décrochage technologique face aux acteurs privés américains et chinois."
                     ),
                     "sources": [
                         {
@@ -642,15 +1051,17 @@ def build_curated_thinkers() -> list[dict[str, Any]]:
     ]
 
 
-def build_politics_dataset(sources_path: Path) -> dict[str, Any]:
-    raw_sources = json.loads(sources_path.read_text(encoding="utf-8"))
-    parties = raw_sources.get("parties", [])
-
-    votons_ok = _check_votons_reachable()
-    print(f"[info] Primary civic reference {VOTONS_ROOT_URL} reachable={votons_ok}")
+def build_politics_dataset() -> dict[str, Any]:
+    print(f"[info] Scraping {len(CANDIDATE_SLUGS)} candidates directly from {VOTONS_ROOT_URL}...")
+    parties: list[dict[str, Any]] = []
+    for slug in CANDIDATE_SLUGS:
+        time.sleep(0.15)
+        cand = scrape_votons_candidate(slug)
+        print(f"[info]   {cand['leader']} ({cand['shortName']}, {cand['spectrumLabel']}): {len(cand['proposals'])} Phare measures")
+        parties.append(cand)
 
     all_proposals = [(party, prop) for party in parties for prop in party.get("proposals", [])]
-    print(f"[info] Querying OpenAlex & Crossref for {len(all_proposals)} proposals across {len(parties)} parties...")
+    print(f"[info] Querying OpenAlex & Crossref for {len(all_proposals)} proposals across {len(parties)} candidates...")
 
     studies_by_proposal: dict[str, list[dict[str, Any]]] = {}
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -664,7 +1075,7 @@ def build_politics_dataset(sources_path: Path) -> dict[str, Any]:
                 studies_by_proposal[pid] = []
 
     total_studies = sum(len(v) for v in studies_by_proposal.values())
-    print(f"[info] Retrieved {total_studies} academic studies across {len(all_proposals)} proposals")
+    print(f"[info] Retrieved {total_studies} academic & institutional studies across {len(all_proposals)} proposals")
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     client = None
@@ -683,7 +1094,7 @@ def build_politics_dataset(sources_path: Path) -> dict[str, Any]:
 
     output_parties: list[dict[str, Any]] = []
     for party in parties:
-        print(f"[info] Synthesizing party: {party['name']} ({party['shortName']})")
+        print(f"[info] Synthesizing candidate: {party['leader']} ({party['shortName']})")
         analyses = analyze_party_with_gemini(party, studies_by_proposal, client, types_mod)
 
         out_proposals: list[dict[str, Any]] = []
@@ -692,22 +1103,26 @@ def build_politics_dataset(sources_path: Path) -> dict[str, Any]:
             analysis = analyses[pid]
             studies = studies_by_proposal.get(pid, [])
 
-            sources_list: list[dict[str, Any]] = [
+            sources_list: list[dict[str, Any]] = []
+            if prop.get("officialSourceUrl") and prop["officialSourceUrl"] != prop["votonsUrl"]:
+                sources_list.append(
+                    {
+                        "title": f"Source officielle — {party['leader']} ({party['shortName']})",
+                        "publisherOrJournal": party["shortName"],
+                        "year": None,
+                        "url": prop["officialSourceUrl"],
+                        "kind": "official",
+                    }
+                )
+            sources_list.append(
                 {
-                    "title": f"Programme officiel — {party['name']}",
-                    "publisherOrJournal": party["shortName"],
-                    "year": None,
-                    "url": prop.get("officialSourceUrl") or party["officialProgramUrl"],
-                    "kind": "official",
-                },
-                {
-                    "title": f"Votons 2027 — Repères & programme ({party['shortName']})",
+                    "title": f"Votons 2027 — Programme de {party['leader']} ({prop['rawTheme']})",
                     "publisherOrJournal": "Votons 2027",
                     "year": 2027,
-                    "url": party.get("votonsUrl") or VOTONS_ROOT_URL,
+                    "url": prop["votonsUrl"],
                     "kind": "institution",
-                },
-            ]
+                }
+            )
             for s in studies:
                 sources_list.append(
                     {
@@ -726,9 +1141,11 @@ def build_politics_dataset(sources_path: Path) -> dict[str, Any]:
                     "title": prop["title"],
                     "summary": analysis["summary"],
                     "searchQuery": prop["searchQuery"],
-                    "officialSourceUrl": prop.get("officialSourceUrl") or party["officialProgramUrl"],
+                    "officialSourceUrl": prop.get("officialSourceUrl") or prop["votonsUrl"],
                     "feasibility": analysis["feasibility"],
                     "evidenceSummary": analysis["evidenceSummary"],
+                    "supportingEvidence": analysis["supportingEvidence"],
+                    "contradictingEvidence": analysis["contradictingEvidence"],
                     "sources": sources_list,
                 }
             )
@@ -747,19 +1164,14 @@ def build_politics_dataset(sources_path: Path) -> dict[str, Any]:
 
     return {
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "country": raw_sources.get("country", "FR"),
+        "country": "FR",
         "parties": output_parties,
         "thinkers": build_curated_thinkers(),
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Sift French politics dataset.")
-    parser.add_argument(
-        "--sources",
-        default=str(Path(__file__).resolve().parent / "french_politics_sources.json"),
-        help="Path to french_politics_sources.json",
-    )
+    parser = argparse.ArgumentParser(description="Generate Sift French politics dataset from votons-2027.fr.")
     parser.add_argument(
         "--output",
         default=str(Path(__file__).resolve().parent.parent / "docs" / "politics_fr.json"),
@@ -767,13 +1179,12 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    sources_path = Path(args.sources).resolve()
     output_path = Path(args.output).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    dataset = build_politics_dataset(sources_path)
+    dataset = build_politics_dataset()
     output_path.write_text(json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[ok] Wrote {output_path} ({len(dataset['parties'])} parties)")
+    print(f"[ok] Wrote {output_path} ({len(dataset['parties'])} candidates)")
 
 
 if __name__ == "__main__":

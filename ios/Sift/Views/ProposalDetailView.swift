@@ -212,7 +212,17 @@ struct ProposalDetailView: View {
     // MARK: - Scientific & Institutional Evidence
 
     private var evidenceCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        let trimmedSummary = proposal.evidenceSummary.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedSupporting = proposal.supportingEvidence?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let trimmedContradicting = proposal.contradictingEvidence?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+
+        let blocks: [(icon: String, label: String, text: String)] = [
+            ("doc.text.magnifyingglass", "Recherche & Données Empiriques", trimmedSummary),
+            ("checkmark.circle", "Études & Arguments Pour", trimmedSupporting),
+            ("exclamationmark.circle", "Études & Arguments Contre / Limites", trimmedContradicting)
+        ].filter { !$0.text.isEmpty }
+
+        return VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 6) {
                 Image(systemName: "books.vertical")
                     .font(.system(size: 12, weight: .semibold))
@@ -223,11 +233,13 @@ struct ProposalDetailView: View {
                     .foregroundStyle(EditorialTheme.secondaryInk)
             }
 
-            Text(proposal.evidenceSummary)
-                .font(EditorialTheme.bodyCopy())
-                .foregroundStyle(EditorialTheme.ink)
-                .lineSpacing(4)
-                .fixedSize(horizontal: false, vertical: true)
+            ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
+                if index > 0 {
+                    Divider()
+                        .overlay(EditorialTheme.hairline)
+                }
+                evidenceBlock(icon: block.icon, label: block.label, text: block.text)
+            }
 
             if !proposal.sources.isEmpty {
                 Divider()
@@ -247,6 +259,26 @@ struct ProposalDetailView: View {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .stroke(EditorialTheme.hairline, lineWidth: 0.5)
         )
+    }
+
+    private func evidenceBlock(icon: String, label: String, text: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: icon)
+                    .font(.system(size: 12.5, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                Text(label)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.ink)
+            }
+
+            Text(text)
+                .font(EditorialTheme.bodyCopy())
+                .foregroundStyle(EditorialTheme.secondaryInk)
+                .lineSpacing(4)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: - Live Studies (OpenAlex & Crossref)

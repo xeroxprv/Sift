@@ -14,7 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV12: "sift.pwa.seenUpdate.1.2",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v3"
+    politicsFr: "sift.pwa.politicsFr.v4"
   };
 
   const POLITICS_THEMES = [
@@ -3301,6 +3301,21 @@
     const f = proposal.feasibility || {};
     const officialUrl = proposal.officialSourceUrl || party.officialProgramUrl || "";
     const sources = Array.isArray(proposal.sources) ? proposal.sources : [];
+    const evidenceBlocks = [
+      { label: "Recherche & Données Empiriques", text: proposal.evidenceSummary },
+      { label: "Études & Arguments Pour", text: proposal.supportingEvidence },
+      { label: "Études & Arguments Contre / Limites", text: proposal.contradictingEvidence }
+    ].filter((b) => Boolean(b.text && String(b.text).trim()));
+    const evidenceHTML = evidenceBlocks.length
+      ? `<div class="politics-feasibility-grid" style="margin-bottom:14px;">
+          ${evidenceBlocks.map((b) => `
+            <div class="politics-feasibility-item">
+              <div class="politics-feasibility-label">${escapeHTML(b.label)}</div>
+              <div class="politics-feasibility-val">${escapeHTML(b.text)}</div>
+            </div>
+          `).join("")}
+        </div>`
+      : "";
     const liveKey = `${partyId}:${proposalId}`;
     const liveState = state.liveProposalStudies[liveKey] || { loading: false, error: "", items: null };
 
@@ -3387,7 +3402,7 @@
 
         <section class="detail-section">
           <h2 class="section-kicker">SCIENTIFIC &amp; INSTITUTIONAL EVIDENCE</h2>
-          ${proposal.evidenceSummary ? `<p class="politics-evidence-summary">${escapeHTML(proposal.evidenceSummary)}</p>` : ""}
+          ${evidenceHTML}
           <div class="politics-sources-list">
             ${sourcesHTML}
           </div>

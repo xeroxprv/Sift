@@ -84,6 +84,8 @@ struct PolicyProposal: Codable, Identifiable, Hashable {
     let officialSourceUrl: String
     let feasibility: PolicyFeasibility
     let evidenceSummary: String
+    let supportingEvidence: String?
+    let contradictingEvidence: String?
     let sources: [PolicySource]
 
     var politicsTheme: PoliticsTheme? {
