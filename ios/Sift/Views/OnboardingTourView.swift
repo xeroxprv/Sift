@@ -179,8 +179,8 @@ private struct OnboardingSlideView: View {
                         Image(systemName: meta.icon)
                             .font(.system(size: 20, weight: .medium))
                             .foregroundStyle(EditorialTheme.ink)
-                            .scaleEffect((beatBadge || reduceMotion) ? 1.0 : 0.55)
-                            .rotationEffect(.degrees((beatBadge || reduceMotion) ? 0 : -14))
+                            .scaleEffect((beatBadge || reduceMotion) ? 1.0 : 0.74)
+                            .rotationEffect(.degrees((beatBadge || reduceMotion) ? 0 : -7))
                     }
 
                     Text(meta.kicker)
@@ -188,11 +188,11 @@ private struct OnboardingSlideView: View {
                         .tracking(1.3)
                         .foregroundStyle(EditorialTheme.secondaryInk)
                 }
-                .scaleEffect((beatBadge || reduceMotion) ? 1.0 : 0.80, anchor: .leading)
-                .offset(y: (beatBadge || reduceMotion) ? 0 : 14)
+                .scaleEffect((beatBadge || reduceMotion) ? 1.0 : 0.88, anchor: .leading)
+                .offset(y: (beatBadge || reduceMotion) ? 0 : 8)
                 .opacity((beatBadge || reduceMotion) ? 1.0 : 0.0)
 
-                // Beat 2 (70ms): serif title + subtitle bouncy rise
+                // Beat 2 (70ms): serif title + subtitle rise
                 VStack(alignment: .leading, spacing: 10) {
                     Text(meta.title)
                         .font(.system(size: 30, weight: .bold, design: .serif))
@@ -205,14 +205,14 @@ private struct OnboardingSlideView: View {
                         .lineSpacing(4)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .scaleEffect((beatCopy || reduceMotion) ? 1.0 : 0.94, anchor: .leading)
-                .offset(y: (beatCopy || reduceMotion) ? 0 : 26)
+                .scaleEffect((beatCopy || reduceMotion) ? 1.0 : 0.97, anchor: .leading)
+                .offset(y: (beatCopy || reduceMotion) ? 0 : 16)
                 .opacity((beatCopy || reduceMotion) ? 1.0 : 0.0)
 
-                // Beat 3 (140ms): interactive editorial mini-preview bouncy pop
+                // Beat 3 (140ms): interactive editorial mini-preview reveal
                 miniPreviewCard
-                    .scaleEffect((beatPreview || reduceMotion) ? 1.0 : 0.88, anchor: .top)
-                    .offset(y: (beatPreview || reduceMotion) ? 0 : 34)
+                    .scaleEffect((beatPreview || reduceMotion) ? 1.0 : 0.94, anchor: .top)
+                    .offset(y: (beatPreview || reduceMotion) ? 0 : 20)
                     .opacity((beatPreview || reduceMotion) ? 1.0 : 0.0)
             }
             .padding(.horizontal, 24)
@@ -239,19 +239,19 @@ private struct OnboardingSlideView: View {
             beatCopy = false
             beatPreview = false
 
-            withAnimation(EditorialMotion.bouncy) {
+            withAnimation(EditorialMotion.tourBouncy) {
                 beatBadge = true
+            }
+
+            try? await Task.sleep(nanoseconds: 70_000_000)
+            guard !Task.isCancelled else { return }
+            withAnimation(EditorialMotion.tourBouncy) {
+                beatCopy = true
             }
 
             try? await Task.sleep(nanoseconds: 75_000_000)
             guard !Task.isCancelled else { return }
-            withAnimation(EditorialMotion.spring) {
-                beatCopy = true
-            }
-
-            try? await Task.sleep(nanoseconds: 85_000_000)
-            guard !Task.isCancelled else { return }
-            withAnimation(EditorialMotion.bouncy) {
+            withAnimation(EditorialMotion.tourBouncy) {
                 beatPreview = true
             }
         }

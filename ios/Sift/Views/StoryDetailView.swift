@@ -170,17 +170,12 @@ struct StoryDetailView: View {
                     }
 
                     Button {
-                        withAnimation(EditorialMotion.bouncy) {
-                            store.toggleSave(story)
-                        }
+                        store.toggleSave(story)
                     } label: {
                         Image(systemName: store.isSaved(story) ? "bookmark.fill" : "bookmark")
                             .font(.system(size: 15))
                             .foregroundStyle(EditorialTheme.ink)
-                            .symbolEffect(.bounce, value: store.isSaved(story))
-                            .scaleEffect(store.isSaved(story) ? 1.12 : 1.0)
                     }
-                    .buttonStyle(EditorialPressButtonStyle())
                     .accessibilityLabel(store.isSaved(story) ? "Remove bookmark" : "Save story")
                 }
             }
@@ -355,7 +350,7 @@ struct StoryDetailView: View {
 
                     if hasMore {
                         Button {
-                            withAnimation(EditorialMotion.bouncy) {
+                            withAnimation(EditorialMotion.spring) {
                                 isBriefExpanded.toggle()
                             }
                         } label: {
