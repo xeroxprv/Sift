@@ -11,7 +11,8 @@
     installDismissed: "sift.pwa.installDismissed.v1",
     briefDate: "sift.pwa.briefDate.v1",
     briefReadIds: "sift.pwa.briefReadIds.v1",
-    whatsNewV11: "sift.pwa.seenUpdate.1.1"
+    whatsNewV11: "sift.pwa.seenUpdate.1.1",
+    onboardingDone: "sift.pwa.onboardingDone.v1"
   };
 
   const COUNTRY_FLAGS = {
@@ -2871,6 +2872,38 @@
       closeModal("settings-modal");
       openModal("guide-modal");
     });
+    document.getElementById("replay-onboarding-btn").addEventListener("click", () => {
+      closeModal("settings-modal");
+      openOnboarding(0);
+    });
+    document.getElementById("onboarding-skip").addEventListener("click", completeOnboarding);
+    document.getElementById("onboarding-prev").addEventListener("click", () => goToOnboardingSlide(onboardingIndex - 1));
+    document.getElementById("onboarding-next").addEventListener("click", () => {
+      if (onboardingIndex >= 4) completeOnboarding();
+      else goToOnboardingSlide(onboardingIndex + 1);
+    });
+    document.getElementById("onboarding-dots").addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-dot]");
+      if (!dot) return;
+      goToOnboardingSlide(Number(dot.dataset.dot));
+    });
+    const obTrack = document.getElementById("onboarding-track");
+    let obTouchStartX = 0;
+    let obTouchStartY = 0;
+    obTrack.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches.length) return;
+      obTouchStartX = e.touches[0].clientX;
+      obTouchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    obTrack.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - obTouchStartX;
+      const dy = e.changedTouches[0].clientY - obTouchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0 && onboardingIndex < 4) goToOnboardingSlide(onboardingIndex + 1);
+        else if (dx > 0 && onboardingIndex > 0) goToOnboardingSlide(onboardingIndex - 1);
+      }
+    }, { passive: true });
 
     document.getElementById("share-app-btn").addEventListener("click", async () => {
       const shareURL = location.href.split("#")[0];
@@ -2927,6 +2960,46 @@
     });
   }
 
+  let onboardingIndex = 0;
+
+  function goToOnboardingSlide(idx) {
+    onboardingIndex = Math.max(0, Math.min(4, Number(idx) || 0));
+    const track = document.getElementById("onboarding-track");
+    if (track) {
+      track.style.transform = `translate3d(-${onboardingIndex * 100}%, 0, 0)`;
+    }
+    document.querySelectorAll(".onboarding-slide").forEach((el, i) => {
+      el.classList.toggle("is-active", i === onboardingIndex);
+    });
+    document.querySelectorAll(".onboarding-dot").forEach((dot, i) => {
+      dot.classList.toggle("active", i === onboardingIndex);
+    });
+    const prevBtn = document.getElementById("onboarding-prev");
+    const nextBtn = document.getElementById("onboarding-next");
+    if (prevBtn) prevBtn.style.visibility = onboardingIndex > 0 ? "visible" : "hidden";
+    if (nextBtn) nextBtn.textContent = onboardingIndex >= 4 ? "Start Reading" : "Next";
+  }
+
+  function openOnboarding(startIndex = 0) {
+    const overlay = document.getElementById("onboarding-overlay");
+    if (!overlay) return;
+    goToOnboardingSlide(startIndex);
+    overlay.classList.remove("hidden");
+    overlay.setAttribute("aria-hidden", "false");
+  }
+
+  function completeOnboarding() {
+    const overlay = document.getElementById("onboarding-overlay");
+    if (overlay) {
+      overlay.classList.add("hidden");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    try {
+      localStorage.setItem(STORAGE_KEYS.onboardingDone, "1");
+      localStorage.setItem(STORAGE_KEYS.whatsNewV11, "1");
+    } catch {}
+  }
+
   function openModal(id) {
     const el = document.getElementById(id);
     el.classList.remove("hidden");
@@ -2965,7 +3038,10 @@
   registerSW();
   renderAll();
   try {
-    if (localStorage.getItem(STORAGE_KEYS.whatsNewV11) !== "1") {
+    if (localStorage.getItem(STORAGE_KEYS.onboardingDone) !== "1") {
+      localStorage.setItem(STORAGE_KEYS.whatsNewV11, "1");
+      openOnboarding(0);
+    } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV11) !== "1") {
       openModal("whats-new-modal");
     }
   } catch {}

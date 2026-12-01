@@ -208,6 +208,11 @@
               <span>Left, Center &amp; Right Guide</span>
               <span class="chevron">›</span>
             </button>
+            <div class="hairline-divider"></div>
+            <button id="replay-onboarding-btn" class="sheet-row action-row">
+              <span>Replay Welcome Tour</span>
+              <span class="chevron">›</span>
+            </button>
           </div>
 
           <div class="sheet-group-label">SHARE &amp; INSTALL</div>
@@ -331,6 +336,185 @@
         </div>
       </div>
     </div>
+
+    <!-- WELCOME ONBOARDING TOUR OVERLAY -->
+    <section id="onboarding-overlay" class="onboarding-overlay hidden" aria-hidden="true" aria-label="Welcome to Sift">
+      <header class="onboarding-topbar">
+        <span class="onboarding-wordmark">SIFT</span>
+        <button id="onboarding-skip" class="onboarding-skip-btn">Skip</button>
+      </header>
+
+      <div class="onboarding-viewport">
+        <div id="onboarding-track" class="onboarding-track">
+          <!-- Slide 1: Real Full-Text Briefs -->
+          <article class="onboarding-slide is-active" data-slide="0">
+            <div class="onboarding-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                <path d="M18 14h-8" />
+                <path d="M15 18h-5" />
+                <path d="M10 6h8v4h-8V6Z" />
+              </svg>
+            </div>
+            <h2 class="onboarding-title">Real Full-Text Briefs</h2>
+            <p class="onboarding-desc">Verbatim journalist reporting from open-access sources—zero ads, zero AI filler.</p>
+            <div class="onboarding-preview">
+              <div class="ob-preview-pill free">✓ Real full text · The Conversation</div>
+              <div class="ob-preview-headline">How European grids are adapting to record solar output</div>
+              <div class="ob-preview-lines">
+                <span class="ob-line w-100"></span>
+                <span class="ob-line w-92"></span>
+                <span class="ob-line w-76"></span>
+              </div>
+              <div class="ob-preview-tags">
+                <span class="ob-tag">No AI slop</span>
+                <span class="ob-tag">Carbon Brief</span>
+                <span class="ob-tag">Rest of World</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2: Every Perspective -->
+          <article class="onboarding-slide" data-slide="1">
+            <div class="onboarding-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="3" x2="12" y2="21" />
+                <path d="M5 8h14" />
+                <path d="M3 14h4l-2-6-2 6Z" />
+                <path d="M17 14h4l-2-6-2 6Z" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+              </svg>
+            </div>
+            <h2 class="onboarding-title">Every Perspective</h2>
+            <p class="onboarding-desc">See where coverage sits across Left, Center &amp; Right, plus how language and national lenses shift.</p>
+            <div class="onboarding-preview">
+              <div class="ob-spectrum-head">
+                <span>COVERAGE SPECTRUM</span>
+                <span>8 outlets</span>
+              </div>
+              <div class="ob-spectrum-bar">
+                <span class="ob-seg left"></span>
+                <span class="ob-seg center"></span>
+                <span class="ob-seg right"></span>
+              </div>
+              <div class="ob-spectrum-legend">
+                <span><i class="bias-dot bg-left"></i>Left 38%</span>
+                <span><i class="bias-dot bg-center"></i>Center 37%</span>
+                <span><i class="bias-dot bg-right"></i>Right 25%</span>
+              </div>
+              <div class="ob-preview-tags">
+                <span class="ob-tag">How Words Shift</span>
+                <span class="ob-tag">International Lens</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 3: Never Hit a Dead End -->
+          <article class="onboarding-slide" data-slide="2">
+            <div class="onboarding-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+              </svg>
+            </div>
+            <h2 class="onboarding-title">Never Hit a Dead End</h2>
+            <p class="onboarding-desc">Clear Free &amp; Paywall badges route you in one tap to an open full-text sibling when available.</p>
+            <div class="onboarding-preview">
+              <div class="ob-route-row">
+                <span class="ob-outlet-name">Financial Times</span>
+                <span class="access-pill paywall">PAYWALL</span>
+              </div>
+              <div class="ob-route-arrow">↓ Open-access sibling found</div>
+              <div class="ob-free-cta-mock">
+                <span>Read Free Full Article at The Guardian</span>
+                <span>↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 4: Confront with Research -->
+          <article class="onboarding-slide" data-slide="3">
+            <div class="onboarding-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                <path d="m9 9.5 2 2 4-4" />
+              </svg>
+            </div>
+            <h2 class="onboarding-title">Confront with Research</h2>
+            <p class="onboarding-desc">Test media claims on demand against peer-reviewed studies, meta-analyses &amp; scholarly books.</p>
+            <div class="onboarding-preview">
+              <div class="ob-verdict-pill">
+                <span class="bias-dot" style="background:currentColor;"></span>
+                <span>More Nuanced Than Media Framing</span>
+              </div>
+              <div class="ob-study-mock">
+                <div class="ob-study-top">
+                  <span class="study-tier-pill">META-ANALYSIS</span>
+                  <span class="ob-study-year">Cited by 412</span>
+                </div>
+                <div class="ob-study-title">Cross-national effects of industrial subsidies on clean-tech adoption</div>
+                <div class="ob-study-chips">
+                  <span class="ob-chip">DOI ↗</span>
+                  <span class="ob-chip pdf">PDF ↗</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 5: 5-Min Brief & Live Search -->
+          <article class="onboarding-slide" data-slide="4">
+            <div class="onboarding-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            </div>
+            <h2 class="onboarding-title">5-Min Brief &amp; Live Search</h2>
+            <p class="onboarding-desc">Catch up on today’s 5 essential stories, or search any topic to build an instant live dossier.</p>
+            <div class="onboarding-preview">
+              <div class="ob-brief-mock">
+                <div class="ob-brief-top">
+                  <span>☀ MORNING BRIEF</span>
+                  <span>5 min</span>
+                </div>
+                <div class="ob-brief-bars">
+                  <span class="done"></span>
+                  <span class="done"></span>
+                  <span class="done"></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+              <div class="ob-search-pill">
+                <span>✦ Live Dossier · “Any topic”</span>
+                <span>→</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="onboarding-footer">
+        <div id="onboarding-dots" class="onboarding-dots" role="tablist" aria-label="Onboarding steps">
+          <button class="onboarding-dot active" data-dot="0" aria-label="Step 1 of 5"></button>
+          <button class="onboarding-dot" data-dot="1" aria-label="Step 2 of 5"></button>
+          <button class="onboarding-dot" data-dot="2" aria-label="Step 3 of 5"></button>
+          <button class="onboarding-dot" data-dot="3" aria-label="Step 4 of 5"></button>
+          <button class="onboarding-dot" data-dot="4" aria-label="Step 5 of 5"></button>
+        </div>
+        <div class="onboarding-actions">
+          <button id="onboarding-prev" class="onboarding-prev-btn" style="visibility:hidden;">Back</button>
+          <button id="onboarding-next" class="onboarding-next-btn">Next</button>
+        </div>
+      </footer>
+    </section>
   </div>
 
   <script src="./app.js"></script>

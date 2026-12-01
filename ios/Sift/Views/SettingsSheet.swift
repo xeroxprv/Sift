@@ -15,6 +15,12 @@ struct SettingsSheet: View {
                     Button("Left, Center & Right Guide") {
                         showingVisionGuide = true
                     }
+                    Button("Replay Welcome Tour") {
+                        dismiss()
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                            NotificationCenter.default.post(name: .siftReplayOnboardingTour, object: nil)
+                        }
+                    }
                 }
 
                 Section {

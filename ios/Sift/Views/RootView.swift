@@ -2,8 +2,10 @@ import SwiftUI
 
 struct RootView: View {
     @EnvironmentObject private var store: NewsStore
+    @AppStorage("sift.hasCompletedOnboarding.v1") private var hasCompletedOnboarding = false
     @AppStorage("sift.seenUpdate.1.1") private var hasSeenV11 = false
     @State private var selectedTab: Tab = .today
+    @State private var showingOnboarding = false
     @State private var showingWhatsNew = false
 
     enum Tab {
@@ -34,9 +36,16 @@ struct RootView: View {
         }
         .tint(EditorialTheme.ink)
         .onAppear {
-            if !hasSeenV11 && !store.showMorningBriefFromLink && store.deepLinkedStory == nil {
+            guard !store.showMorningBriefFromLink && store.deepLinkedStory == nil else { return }
+            if !hasCompletedOnboarding {
+                showingOnboarding = true
+            } else if !hasSeenV11 {
                 showingWhatsNew = true
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .siftReplayOnboardingTour)) { _ in
+            showingWhatsNew = false
+            showingOnboarding = true
         }
         .onChange(of: store.deepLinkedStory) { _, newValue in
             if newValue != nil {
@@ -46,6 +55,13 @@ struct RootView: View {
         .onChange(of: store.showMorningBriefFromLink) { _, newValue in
             if newValue {
                 selectedTab = .today
+            }
+        }
+        .fullScreenCover(isPresented: $showingOnboarding) {
+            OnboardingTourView {
+                hasCompletedOnboarding = true
+                hasSeenV11 = true
+                showingOnboarding = false
             }
         }
         .sheet(isPresented: $showingWhatsNew, onDismiss: {
