@@ -2,5 +2,7 @@ backend/.venv/
 __pycache__/
 *.pyc
 .DS_Store
+.env
+backend/.env
 ios/Sift.xcodeproj/xcuserdata/
 ios/Sift.xcodeproj/project.xcworkspace/xcuserdata/

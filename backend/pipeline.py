@@ -17,6 +17,7 @@ import math
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import warnings
@@ -33,6 +34,26 @@ from sklearn.cluster import AgglomerativeClustering
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+
+
+def _load_local_env() -> None:
+    """Load key=value pairs from gitignored .env files if not already in os.environ."""
+    repo_root = Path(__file__).resolve().parent.parent
+    for env_path in (repo_root / ".env", Path(__file__).resolve().parent / ".env"):
+        if not env_path.is_file():
+            continue
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
+
+
+_load_local_env()
 
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 FEED_TIMEOUT_SECONDS = 8
@@ -1073,10 +1094,12 @@ def verify_story_resumes_with_gemini(
         )
 
         response_text = None
-        for attempt in range(3):
+        verifier_models = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite")
+        for attempt in range(len(verifier_models)):
+            model_name = verifier_models[attempt]
             try:
                 response = client.models.generate_content(
-                    model="gemini-2.5-flash",
+                    model=model_name,
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         response_mime_type="application/json",
@@ -1087,8 +1110,10 @@ def verify_story_resumes_with_gemini(
                 break
             except Exception as exc:
                 err_str = str(exc).lower()
-                if attempt < 2 and ("429" in err_str or "quota" in err_str or "rate" in err_str or "503" in err_str):
-                    time.sleep(2.0 * (attempt + 1))
+                if attempt < len(verifier_models) - 1 and (
+                    "429" in err_str or "quota" in err_str or "rate" in err_str or "503" in err_str or "404" in err_str
+                ):
+                    time.sleep(1.0 * (attempt + 1))
                     continue
                 print(f"[warn] Gemini brief verification batch {start // batch_size + 1} failed: {exc}", file=sys.stderr)
                 break
@@ -1206,7 +1231,7 @@ def enrich_top_stories_with_gemini(stories: list[dict[str, Any]]) -> None:
 
     try:
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.8-flash",
             contents=prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
