@@ -8,9 +8,10 @@ struct MorningBriefView: View {
     @State private var currentIndex: Int = 0
     @State private var stepDirection: Int = 1
     @State private var detailStory: StoryItem?
+    @State private var showingSettings = false
 
     private var stories: [StoryItem] {
-        store.briefStories
+        store.morningBriefStories()
     }
 
     private func navigate(to newIndex: Int) {
@@ -84,7 +85,14 @@ struct MorningBriefView: View {
                     )
                     .onChange(of: currentIndex) { _, newValue in
                         if newValue < stories.count {
-                            store.markBriefStoryRead(stories[newValue].id)
+                            let story = stories[newValue]
+                            store.markBriefStoryRead(story.id)
+                            store.markAsRead(story)
+                        }
+                    }
+                    .onChange(of: stories.count) { _, newCount in
+                        if currentIndex > newCount {
+                            currentIndex = max(0, newCount)
                         }
                     }
 
@@ -95,7 +103,12 @@ struct MorningBriefView: View {
             .onAppear {
                 if let first = stories.first {
                     store.markBriefStoryRead(first.id)
+                    store.markAsRead(first)
                 }
+            }
+            .sheet(isPresented: $showingSettings) {
+                SettingsSheet()
+                    .environmentObject(store)
             }
             .sheet(item: $detailStory) { story in
                 NavigationStack {
@@ -132,18 +145,33 @@ struct MorningBriefView: View {
 
                 Spacer()
 
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(EditorialTheme.ink)
-                        .frame(width: 30, height: 30)
-                        .background(EditorialTheme.elevatedSurface)
-                        .clipShape(Circle())
+                HStack(spacing: 8) {
+                    Button {
+                        showingSettings = true
+                    } label: {
+                        Image(systemName: "slider.horizontal.3")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.ink)
+                            .frame(width: 30, height: 30)
+                            .background(EditorialTheme.elevatedSurface)
+                            .clipShape(Circle())
+                    }
+                    .buttonStyle(EditorialPressButtonStyle())
+                    .accessibilityLabel("Customize Morning Brief")
+
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.ink)
+                            .frame(width: 30, height: 30)
+                            .background(EditorialTheme.elevatedSurface)
+                            .clipShape(Circle())
+                    }
+                    .buttonStyle(EditorialPressButtonStyle())
+                    .accessibilityLabel("Close brief")
                 }
-                .buttonStyle(EditorialPressButtonStyle())
-                .accessibilityLabel("Close brief")
             }
 
             HStack(spacing: 5) {
@@ -288,6 +316,11 @@ private struct BriefStoryPage: View {
                         Text("·")
                             .foregroundStyle(EditorialTheme.tertiaryInk)
                         Text(story.publishedDisplay)
+                            .font(EditorialTheme.metaLabel())
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                        Text("·")
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                        Text("~\(story.readMinutes) min read")
                             .font(EditorialTheme.metaLabel())
                             .foregroundStyle(EditorialTheme.tertiaryInk)
                     }

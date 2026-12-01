@@ -54,7 +54,8 @@ struct FeedView: View {
                                     StoryRow(
                                         story: story,
                                         showBias: store.showBiasInFeed,
-                                        isHero: index == 0 && store.selectedFilter == .all
+                                        isHero: index == 0 && store.selectedFilter == .all,
+                                        isRead: store.isRead(story)
                                     )
                                     .padding(.horizontal, 20)
                                 }
@@ -172,6 +173,39 @@ struct FeedView: View {
     private var filterStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
+                Button {
+                    if reduceMotion {
+                        store.forYouOnly.toggle()
+                    } else {
+                        withAnimation(EditorialMotion.spring) {
+                            store.forYouOnly.toggle()
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "sparkles")
+                            .font(.system(size: 11, weight: .semibold))
+                        Text("For You")
+                            .font(.system(size: 13.5, weight: store.forYouOnly ? .semibold : .medium))
+                    }
+                    .foregroundStyle(store.forYouOnly ? EditorialTheme.canvas : EditorialTheme.ink)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6.5)
+                    .background(store.forYouOnly ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
+                    .clipShape(Capsule())
+                    .overlay(
+                        Capsule().stroke(EditorialTheme.hairline, lineWidth: store.forYouOnly ? 0 : 0.6)
+                    )
+                }
+                .buttonStyle(EditorialPressButtonStyle())
+                .accessibilityLabel("For You personalized filter")
+                .accessibilityAddTraits(store.forYouOnly ? .isSelected : [])
+
+                Rectangle()
+                    .fill(EditorialTheme.hairline)
+                    .frame(width: 1, height: 16)
+                    .padding(.horizontal, 2)
+
                 ForEach(store.availableFilters) { filter in
                     let isSelected = store.selectedFilter == filter
                     Button {
@@ -205,9 +239,11 @@ struct FeedView: View {
     }
 
     private var morningBriefBanner: some View {
-        let total = store.briefStories.count
+        let briefItems = store.morningBriefStories()
+        let total = briefItems.count
         let done = store.briefCompletedCount
         let isCaughtUp = total > 0 && done >= total
+        let totalMinutes = max(total, briefItems.reduce(0) { $0 + $1.readMinutes })
 
         return Button {
             showingMorningBrief = true
@@ -226,13 +262,13 @@ struct FeedView: View {
 
                     Spacer()
 
-                    Text(isCaughtUp ? "Caught up" : "\(done)/\(total) read · 5 min")
+                    Text(isCaughtUp ? "Caught up" : "\(done)/\(total) read · ~\(totalMinutes) min")
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundStyle(EditorialTheme.tertiaryInk)
                 }
 
                 HStack {
-                    Text(isCaughtUp ? "You’ve read today’s 5 essential stories." : "Today’s 5 essential stories, summarized.")
+                    Text(isCaughtUp ? "You’ve read today’s \(total) essential stories." : "Today’s \(total) essential stories, summarized.")
                         .font(.system(size: 15.5, weight: .medium, design: .serif))
                         .foregroundStyle(EditorialTheme.ink)
                         .lineLimit(1)
@@ -245,7 +281,7 @@ struct FeedView: View {
                 }
 
                 HStack(spacing: 4) {
-                    ForEach(Array(store.briefStories.enumerated()), id: \.element.id) { _, item in
+                    ForEach(Array(briefItems.enumerated()), id: \.element.id) { _, item in
                         let read = store.completedBriefIDs.contains(item.id)
                         RoundedRectangle(cornerRadius: 1.5)
                             .fill(read ? EditorialTheme.ink : EditorialTheme.hairline)

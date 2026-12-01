@@ -88,6 +88,24 @@ enum FeedFilter: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
+enum NewsCategory: String, Codable, CaseIterable, Identifiable, Hashable {
+    case world
+    case business
+    case tech
+    case france
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .world: return "World"
+        case .business: return "Business"
+        case .tech: return "Tech"
+        case .france: return "France"
+        }
+    }
+}
+
 struct SourceConfig: Codable, Identifiable, Hashable {
     let id: String
     let name: String
@@ -351,6 +369,7 @@ struct StoryItem: Codable, Identifiable, Hashable {
     let briefIsFullText: Bool?
     let freeArticleUrl: String?
     let freeArticleSourceName: String?
+    let estimatedReadMinutes: Int?
 
     init(
         id: String,
@@ -374,7 +393,8 @@ struct StoryItem: Codable, Identifiable, Hashable {
         briefSourceName: String? = nil,
         briefIsFullText: Bool? = nil,
         freeArticleUrl: String? = nil,
-        freeArticleSourceName: String? = nil
+        freeArticleSourceName: String? = nil,
+        estimatedReadMinutes: Int? = nil
     ) {
         self.id = id
         self.title = title
@@ -398,6 +418,7 @@ struct StoryItem: Codable, Identifiable, Hashable {
         self.briefIsFullText = briefIsFullText
         self.freeArticleUrl = freeArticleUrl
         self.freeArticleSourceName = freeArticleSourceName
+        self.estimatedReadMinutes = estimatedReadMinutes
     }
 
     var parsedDate: Date {
@@ -420,6 +441,25 @@ struct StoryItem: Codable, Identifiable, Hashable {
         case "france": return "FRANCE"
         default: return category.uppercased()
         }
+    }
+
+    var newsCategory: NewsCategory? {
+        if let direct = NewsCategory(rawValue: category.lowercased()) {
+            return direct
+        }
+        if region == "fr" {
+            return .france
+        }
+        return nil
+    }
+
+    var readMinutes: Int {
+        if let estimatedReadMinutes, estimatedReadMinutes >= 1 {
+            return estimatedReadMinutes
+        }
+        let text = (resume?.isEmpty == false ? resume!.joined(separator: " ") : summary)
+        let words = text.split { $0.isWhitespace || $0.isNewline }.count
+        return max(1, Int(round(Double(words) / 200.0)))
     }
 
     var leadArticleURL: URL? {

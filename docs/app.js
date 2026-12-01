@@ -11,7 +11,8 @@
     installDismissed: "sift.pwa.installDismissed.v1",
     briefDate: "sift.pwa.briefDate.v1",
     briefReadIds: "sift.pwa.briefReadIds.v1",
-    whatsNewV11: "sift.pwa.seenUpdate.1.1",
+    readIds: "sift.pwa.readStoryIds.v1",
+    whatsNewV12: "sift.pwa.seenUpdate.1.2",
     onboardingDone: "sift.pwa.onboardingDone.v1"
   };
 
@@ -60,10 +61,20 @@
     hasAnimatedInitialFeed: false,
     animateNextTodayList: false,
     briefReadIds: loadTodayBriefIds(),
+    readStoryIds: loadJSON(STORAGE_KEYS.readIds, []),
     savedStories: loadJSON(STORAGE_KEYS.saved, []),
     readingBalance: loadJSON(STORAGE_KEYS.balance, { left: 0, center: 0, right: 0 }),
     settings: Object.assign(
-      { showBiasInFeed: true, includeFrenchNews: true, theme: "auto" },
+      {
+        showBiasInFeed: true,
+        includeFrenchNews: true,
+        theme: "auto",
+        preferredCategories: [],
+        followedKeywords: [],
+        mutedKeywords: [],
+        morningBriefLength: 5,
+        forYouOnly: false
+      },
       loadJSON(STORAGE_KEYS.settings, {})
     )
   };
@@ -150,6 +161,64 @@
       localStorage.setItem(STORAGE_KEYS.briefDate, todayDateKey());
       saveJSON(STORAGE_KEYS.briefReadIds, state.briefReadIds);
     }
+  }
+
+  function clampBriefLength(n) {
+    return Math.min(10, Math.max(5, Math.round(Number(n) || 5)));
+  }
+
+  function isStoryRead(id) {
+    return Boolean(id && Array.isArray(state.readStoryIds) && state.readStoryIds.includes(id));
+  }
+
+  function markStoryRead(id) {
+    if (!id) return;
+    if (!Array.isArray(state.readStoryIds)) state.readStoryIds = [];
+    if (!state.readStoryIds.includes(id)) {
+      state.readStoryIds.push(id);
+      if (state.readStoryIds.length > 500) {
+        state.readStoryIds = state.readStoryIds.slice(-500);
+      }
+      saveJSON(STORAGE_KEYS.readIds, state.readStoryIds);
+    }
+  }
+
+  function estimateReadMinutes(story) {
+    if (story && typeof story.estimatedReadMinutes === "number" && story.estimatedReadMinutes > 0) {
+      return Math.max(1, Math.round(story.estimatedReadMinutes));
+    }
+    const text = [
+      story?.title || "",
+      story?.summary || "",
+      ...(Array.isArray(story?.resume) ? story.resume : [])
+    ].join(" ").trim();
+    if (!text) return 1;
+    const words = text.split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(words / 200));
+  }
+
+  function storyHaystack(story) {
+    return [
+      story?.title || "",
+      story?.summary || "",
+      story?.category || "",
+      ...(Array.isArray(story?.resume) ? story.resume : [])
+    ].join(" ").toLowerCase();
+  }
+
+  function countKeywordMatches(story, keywords) {
+    if (!Array.isArray(keywords) || !keywords.length) return 0;
+    const hay = storyHaystack(story);
+    let matches = 0;
+    for (const kw of keywords) {
+      const needle = String(kw || "").trim().toLowerCase();
+      if (needle && hay.includes(needle)) matches += 1;
+    }
+    return matches;
+  }
+
+  function isStoryMuted(story) {
+    return countKeywordMatches(story, state.settings.mutedKeywords) > 0;
   }
 
   function loadJSON(key, fallback) {
@@ -1806,7 +1875,31 @@
   }
 
   function visibleStories() {
-    const regional = state.stories.filter((s) => state.settings.includeFrenchNews || s.region !== "fr");
+    let regional = state.stories.filter((s) => (state.settings.includeFrenchNews || s.region !== "fr") && !isStoryMuted(s));
+
+    if (state.settings.forYouOnly) {
+      const prefs = Array.isArray(state.settings.preferredCategories)
+        ? state.settings.preferredCategories.map((c) => String(c).toLowerCase())
+        : [];
+      const followed = Array.isArray(state.settings.followedKeywords) ? state.settings.followedKeywords : [];
+      if (prefs.length > 0 || followed.length > 0) {
+        regional = regional.filter((s) => {
+          const cat = (s.category || "").toLowerCase();
+          const inPref = prefs.includes(cat) || (prefs.includes("france") && s.region === "fr");
+          return inPref || countKeywordMatches(s, followed) > 0;
+        });
+      }
+      regional = [...regional].sort((a, b) => {
+        const aKw = countKeywordMatches(a, followed);
+        const bKw = countKeywordMatches(b, followed);
+        if (aKw !== bKw) return bKw - aKw;
+        const aCat = prefs.includes((a.category || "").toLowerCase()) ? 1 : 0;
+        const bCat = prefs.includes((b.category || "").toLowerCase()) ? 1 : 0;
+        if (aCat !== bCat) return bCat - aCat;
+        return Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0);
+      });
+    }
+
     switch (state.filter) {
       case "Perspectives":
         return regional.filter((s) => (s.biasBreakdown?.totalSources || 1) >= 2);
@@ -1837,6 +1930,8 @@
     const leadBias = story.leadSource?.bias || "center";
     const cat = (story.category || "world").toUpperCase();
     const rel = relativeTime(story.publishedAt);
+    const readMins = estimateReadMinutes(story);
+    const isRead = isStoryRead(story.id);
     const blindspotTag = state.settings.showBiasInFeed && bd.isBlindspot
       ? `<span class="dot-sep">·</span><span>BLINDSPOT</span>`
       : "";
@@ -1863,14 +1958,18 @@
 
     const enterClass = staggerIdx >= 0 && staggerIdx < 8 ? " story-card-enter" : "";
     const enterStyle = staggerIdx >= 0 && staggerIdx < 8 ? ` style="--stagger-delay:${staggerIdx * 45}ms"` : "";
+    const readClass = isRead ? " is-read" : "";
 
     return `
-      <article class="story-card ${isHero ? "hero" : ""}${enterClass}"${enterStyle} data-story-id="${escapeHTML(story.id)}">
+      <article class="story-card ${isHero ? "hero" : ""}${readClass}${enterClass}"${enterStyle} data-story-id="${escapeHTML(story.id)}">
         ${isHero ? renderHeroImageHTML(story.imageUrl) : ""}
         <div class="story-meta">
           <span>${escapeHTML(cat)}</span>
           <span class="dot-sep">·</span>
           <span class="time">${escapeHTML(rel)}</span>
+          <span class="dot-sep">·</span>
+          <span class="time">~${readMins} min read</span>
+          ${isRead ? `<span class="read-badge">✓ Read</span>` : ""}
           ${blindspotTag}
         </div>
         <h2 class="story-headline">${escapeHTML(story.title)}</h2>
@@ -1910,8 +2009,22 @@
   }
 
   function getBriefStories() {
-    const pool = state.stories.filter((s) => state.settings.includeFrenchNews || s.region !== "fr");
+    const targetCount = clampBriefLength(state.settings.morningBriefLength);
+    const prefs = Array.isArray(state.settings.preferredCategories)
+      ? state.settings.preferredCategories.map((c) => String(c).toLowerCase())
+      : [];
+    const followed = Array.isArray(state.settings.followedKeywords) ? state.settings.followedKeywords : [];
+
+    const pool = state.stories.filter((s) => (state.settings.includeFrenchNews || s.region !== "fr") && !isStoryMuted(s));
     const sorted = [...pool].sort((a, b) => {
+      const aKw = countKeywordMatches(a, followed);
+      const bKw = countKeywordMatches(b, followed);
+      if (aKw !== bKw) return bKw - aKw;
+      if (prefs.length > 0) {
+        const aPref = prefs.includes((a.category || "").toLowerCase()) ? 1 : 0;
+        const bPref = prefs.includes((b.category || "").toLowerCase()) ? 1 : 0;
+        if (aPref !== bPref) return bPref - aPref;
+      }
       const aMulti = (a.biasBreakdown?.totalSources || 1) >= 2 ? 1 : 0;
       const bMulti = (b.biasBreakdown?.totalSources || 1) >= 2 ? 1 : 0;
       if (aMulti !== bMulti) return bMulti - aMulti;
@@ -1923,17 +2036,18 @@
 
     const chosen = [];
     const catCounts = {};
+    const maxPerCat = targetCount <= 6 ? 2 : 3;
     for (const s of sorted) {
       const cat = (s.category || "world").toLowerCase();
-      if ((catCounts[cat] || 0) >= 2) continue;
+      if ((catCounts[cat] || 0) >= maxPerCat) continue;
       chosen.push(s);
       catCounts[cat] = (catCounts[cat] || 0) + 1;
-      if (chosen.length === 5) return chosen;
+      if (chosen.length === targetCount) return chosen;
     }
     for (const s of sorted) {
       if (!chosen.some((c) => c.id === s.id)) {
         chosen.push(s);
-        if (chosen.length === 5) break;
+        if (chosen.length === targetCount) break;
       }
     }
     return chosen;
@@ -1946,10 +2060,18 @@
     const filtersKey = filters.join("|");
     if (strip.dataset.filtersKey !== filtersKey) {
       strip.dataset.filtersKey = filtersKey;
-      strip.innerHTML = filters.map((f) => `
-        <button class="filter-tab ${state.filter === f ? "active" : ""}" data-filter="${escapeHTML(f)}">${escapeHTML(f)}</button>
-      `).join("");
+      strip.innerHTML = `
+        <button id="for-you-pill" class="for-you-pill ${state.settings.forYouOnly ? "active" : ""}" type="button" aria-pressed="${state.settings.forYouOnly ? "true" : "false"}">✦ For You</button>
+        ${filters.map((f) => `
+          <button class="filter-tab ${state.filter === f ? "active" : ""}" data-filter="${escapeHTML(f)}">${escapeHTML(f)}</button>
+        `).join("")}
+      `;
     } else {
+      const forYouPill = document.getElementById("for-you-pill");
+      if (forYouPill) {
+        forYouPill.classList.toggle("active", Boolean(state.settings.forYouOnly));
+        forYouPill.setAttribute("aria-pressed", state.settings.forYouOnly ? "true" : "false");
+      }
       strip.querySelectorAll(".filter-tab").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.filter === state.filter);
       });
@@ -1960,15 +2082,16 @@
     if (state.filter === "All" && briefList.length > 0) {
       const doneCount = briefList.filter((s) => state.briefReadIds.includes(s.id)).length;
       const caughtUp = doneCount >= briefList.length;
+      const briefMins = briefList.reduce((acc, s) => acc + estimateReadMinutes(s), 0);
       briefWrap.classList.remove("hidden");
       briefWrap.innerHTML = `
         <button id="open-brief-btn" class="brief-banner-card">
           <div class="brief-banner-top">
             <span>${caughtUp ? "✓" : "☀"} ${escapeHTML(getBriefEditionTitle().toUpperCase())}</span>
-            <span style="color:var(--tertiary);">${caughtUp ? "Caught up" : `${doneCount}/${briefList.length} read · 5 min`}</span>
+            <span style="color:var(--tertiary);">${caughtUp ? "Caught up" : `${doneCount}/${briefList.length} read · ~${briefMins} min`}</span>
           </div>
           <div class="brief-banner-main">
-            <span class="brief-banner-title">${caughtUp ? "You’ve read today’s 5 essential stories." : "Today’s 5 essential stories, summarized."}</span>
+            <span class="brief-banner-title">${caughtUp ? `You’ve read today’s ${briefList.length} essential stories.` : `Today’s ${briefList.length} essential stories, summarized.`}</span>
             <span style="color:var(--secondary);font-size:14px;">→</span>
           </div>
           <div class="brief-progress-bars">
@@ -2321,6 +2444,7 @@
   function openStory(id, pushHistory = true) {
     const story = findStory(id);
     if (!story) return;
+    markStoryRead(id);
     state.activeStoryId = id;
     state.researchError = "";
     state.researchFilter = "All";
@@ -2629,6 +2753,8 @@
         <span class="dot-sep">·</span>
         <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
         <span class="dot-sep">·</span>
+        <span class="time">~${estimateReadMinutes(story)} min read</span>
+        <span class="dot-sep">·</span>
         <span class="time">${escapeHTML(story.leadSource?.name || "")}</span>
       </div>
       <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
@@ -2779,6 +2905,7 @@
 
     const story = briefList[idx];
     markBriefRead(story.id);
+    markStoryRead(story.id);
     nextBtn.style.display = "inline-block";
     nextBtn.textContent = idx === total - 1 ? "Finish Brief ✓" : "Next Story ›";
 
@@ -2792,6 +2919,8 @@
           <span>${escapeHTML((story.category || "world").toUpperCase())}</span>
           <span class="dot-sep">·</span>
           <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
+          <span class="dot-sep">·</span>
+          <span class="time">~${estimateReadMinutes(story)} min read</span>
         </div>
         <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 14px;">
@@ -2817,7 +2946,7 @@
 
   function closeStory(fromPopstate = false) {
     const overlay = document.getElementById("story-detail");
-    hideAnimatedLayer(overlay, 290);
+    hideAnimatedLayer(overlay, 290, renderAll);
     state.activeStoryId = null;
     if (!fromPopstate && location.hash.startsWith("#story-")) {
       history.back();
@@ -2849,6 +2978,15 @@
     });
 
     document.getElementById("filter-strip").addEventListener("click", (e) => {
+      if (e.target.closest("#for-you-pill")) {
+        state.settings.forYouOnly = !state.settings.forYouOnly;
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        const toggleForYou = document.getElementById("toggle-for-you");
+        if (toggleForYou) toggleForYou.checked = state.settings.forYouOnly;
+        state.animateNextTodayList = true;
+        renderToday();
+        return;
+      }
       const btn = e.target.closest("[data-filter]");
       if (!btn) return;
       if (state.filter !== btn.dataset.filter) {
@@ -2966,6 +3104,18 @@
     });
 
     document.getElementById("brief-close").addEventListener("click", closeBrief);
+    const briefCustomizeBtn = document.getElementById("brief-customize-btn");
+    if (briefCustomizeBtn) {
+      briefCustomizeBtn.addEventListener("click", () => {
+        closeBrief();
+        renderCustomizationSettings();
+        openModal("settings-modal");
+        const target = document.getElementById("settings-customize-section");
+        if (target) {
+          requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
+        }
+      });
+    }
     document.getElementById("brief-prev").addEventListener("click", () => {
       state.briefIndex = Math.max(0, state.briefIndex - 1);
       renderBriefPage(-1);
@@ -3045,10 +3195,79 @@
     const toggleBias = document.getElementById("toggle-bias");
     const toggleFrench = document.getElementById("toggle-french");
     const themeSelect = document.getElementById("theme-select");
+    const toggleForYou = document.getElementById("toggle-for-you");
+    const briefLengthDec = document.getElementById("brief-length-dec");
+    const briefLengthInc = document.getElementById("brief-length-inc");
+    const briefLengthVal = document.getElementById("brief-length-val");
+    const prefTopicsWrap = document.getElementById("preferred-topics-chips");
+    const followedInput = document.getElementById("followed-keyword-input");
+    const followedAddBtn = document.getElementById("followed-keyword-add");
+    const followedList = document.getElementById("followed-keywords-list");
+    const mutedInput = document.getElementById("muted-keyword-input");
+    const mutedAddBtn = document.getElementById("muted-keyword-add");
+    const mutedList = document.getElementById("muted-keywords-list");
+
+    const TOPIC_OPTIONS = [
+      { key: "world", label: "World" },
+      { key: "business", label: "Business" },
+      { key: "tech", label: "Tech" },
+      { key: "france", label: "France" }
+    ];
+
+    function renderCustomizationSettings() {
+      const prefs = Array.isArray(state.settings.preferredCategories) ? state.settings.preferredCategories : [];
+      const followed = Array.isArray(state.settings.followedKeywords) ? state.settings.followedKeywords : [];
+      const muted = Array.isArray(state.settings.mutedKeywords) ? state.settings.mutedKeywords : [];
+      const len = clampBriefLength(state.settings.morningBriefLength);
+      state.settings.morningBriefLength = len;
+
+      if (toggleForYou) toggleForYou.checked = Boolean(state.settings.forYouOnly);
+      if (briefLengthVal) briefLengthVal.textContent = String(len);
+      if (briefLengthDec) briefLengthDec.disabled = len <= 5;
+      if (briefLengthInc) briefLengthInc.disabled = len >= 10;
+
+      if (prefTopicsWrap) {
+        prefTopicsWrap.innerHTML = TOPIC_OPTIONS.map((t) => {
+          const active = prefs.includes(t.key);
+          return `<button class="pref-chip ${active ? "active" : ""}" type="button" data-pref-topic="${t.key}">${escapeHTML(t.label)}</button>`;
+        }).join("");
+      }
+      if (followedList) {
+        followedList.innerHTML = followed.map((kw) => `
+          <span class="keyword-pill">
+            <span>${escapeHTML(kw)}</span>
+            <button class="keyword-pill-remove" type="button" data-remove-followed="${escapeHTML(kw)}" aria-label="Remove ${escapeHTML(kw)}">×</button>
+          </span>
+        `).join("");
+      }
+      if (mutedList) {
+        mutedList.innerHTML = muted.map((kw) => `
+          <span class="keyword-pill muted">
+            <span>${escapeHTML(kw)}</span>
+            <button class="keyword-pill-remove" type="button" data-remove-muted="${escapeHTML(kw)}" aria-label="Remove ${escapeHTML(kw)}">×</button>
+          </span>
+        `).join("");
+      }
+    }
+
+    function addKeyword(listKey, inputEl) {
+      if (!inputEl) return;
+      const val = inputEl.value.trim().toLowerCase();
+      if (!val) return;
+      const list = Array.isArray(state.settings[listKey]) ? state.settings[listKey] : [];
+      if (!list.includes(val)) {
+        state.settings[listKey] = [...list, val];
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        renderCustomizationSettings();
+        renderAll();
+      }
+      inputEl.value = "";
+    }
 
     toggleBias.checked = state.settings.showBiasInFeed;
     toggleFrench.checked = state.settings.includeFrenchNews;
     themeSelect.value = state.settings.theme || "auto";
+    renderCustomizationSettings();
 
     toggleBias.addEventListener("change", () => {
       state.settings.showBiasInFeed = toggleBias.checked;
@@ -3065,6 +3284,89 @@
       saveJSON(STORAGE_KEYS.settings, state.settings);
       applyTheme();
     });
+
+    if (toggleForYou) {
+      toggleForYou.addEventListener("change", () => {
+        state.settings.forYouOnly = toggleForYou.checked;
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        renderAll();
+      });
+    }
+    if (briefLengthDec) {
+      briefLengthDec.addEventListener("click", () => {
+        state.settings.morningBriefLength = clampBriefLength((state.settings.morningBriefLength || 5) - 1);
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        renderCustomizationSettings();
+        renderAll();
+      });
+    }
+    if (briefLengthInc) {
+      briefLengthInc.addEventListener("click", () => {
+        state.settings.morningBriefLength = clampBriefLength((state.settings.morningBriefLength || 5) + 1);
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        renderCustomizationSettings();
+        renderAll();
+      });
+    }
+    if (prefTopicsWrap) {
+      prefTopicsWrap.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pref-topic]");
+        if (!btn) return;
+        const topic = btn.dataset.prefTopic;
+        const prefs = Array.isArray(state.settings.preferredCategories) ? [...state.settings.preferredCategories] : [];
+        const idx = prefs.indexOf(topic);
+        if (idx >= 0) prefs.splice(idx, 1);
+        else prefs.push(topic);
+        state.settings.preferredCategories = prefs;
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        renderCustomizationSettings();
+        renderAll();
+      });
+    }
+    if (followedAddBtn) {
+      followedAddBtn.addEventListener("click", () => addKeyword("followedKeywords", followedInput));
+    }
+    if (followedInput) {
+      followedInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addKeyword("followedKeywords", followedInput);
+        }
+      });
+    }
+    if (mutedAddBtn) {
+      mutedAddBtn.addEventListener("click", () => addKeyword("mutedKeywords", mutedInput));
+    }
+    if (mutedInput) {
+      mutedInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addKeyword("mutedKeywords", mutedInput);
+        }
+      });
+    }
+    if (followedList) {
+      followedList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-remove-followed]");
+        if (!btn) return;
+        const kw = btn.dataset.removeFollowed;
+        state.settings.followedKeywords = (state.settings.followedKeywords || []).filter((k) => k !== kw);
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        renderCustomizationSettings();
+        renderAll();
+      });
+    }
+    if (mutedList) {
+      mutedList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-remove-muted]");
+        if (!btn) return;
+        const kw = btn.dataset.removeMuted;
+        state.settings.mutedKeywords = (state.settings.mutedKeywords || []).filter((k) => k !== kw);
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        renderCustomizationSettings();
+        renderAll();
+      });
+    }
 
     document.querySelectorAll(".sheet-backdrop").forEach((backdrop) => {
       backdrop.addEventListener("click", (e) => {
@@ -3131,7 +3433,7 @@
     }
     try {
       localStorage.setItem(STORAGE_KEYS.onboardingDone, "1");
-      localStorage.setItem(STORAGE_KEYS.whatsNewV11, "1");
+      localStorage.setItem(STORAGE_KEYS.whatsNewV12, "1");
     } catch {}
   }
 
@@ -3145,7 +3447,7 @@
     hideAnimatedLayer(el, 280);
     if (id === "whats-new-modal") {
       try {
-        localStorage.setItem(STORAGE_KEYS.whatsNewV11, "1");
+        localStorage.setItem(STORAGE_KEYS.whatsNewV12, "1");
       } catch {}
     }
   }
@@ -3172,9 +3474,9 @@
   renderAll();
   try {
     if (localStorage.getItem(STORAGE_KEYS.onboardingDone) !== "1") {
-      localStorage.setItem(STORAGE_KEYS.whatsNewV11, "1");
+      localStorage.setItem(STORAGE_KEYS.whatsNewV12, "1");
       openOnboarding(0);
-    } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV11) !== "1") {
+    } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV12) !== "1") {
       openModal("whats-new-modal");
     }
   } catch {}

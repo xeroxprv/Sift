@@ -2619,6 +2619,218 @@ html, body {
   opacity: 0.9;
 }
 
+/* Read state & reading time */
+.story-card.is-read .story-headline {
+  opacity: 0.62;
+  transition: opacity 200ms var(--ease-editorial);
+}
+
+.story-card.is-read .story-summary {
+  opacity: 0.68;
+}
+
+.read-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+}
+
+.for-you-pill {
+  border: 0.5px solid var(--hairline);
+  background: var(--elevated);
+  color: var(--secondary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--ease-editorial), color 180ms var(--ease-editorial), border-color 180ms var(--ease-editorial), transform 140ms var(--ease-editorial);
+}
+
+.for-you-pill:active {
+  transform: scale(0.96);
+}
+
+.for-you-pill.active {
+  background: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+
+.brief-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brief-customize-btn {
+  border: 0.5px solid var(--hairline);
+  background: var(--elevated);
+  color: var(--ink);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 140ms var(--ease-editorial);
+}
+
+.brief-customize-btn:active {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
+/* Settings Feed & Brief Customization */
+.stepper-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--canvas);
+  border: 0.5px solid var(--hairline);
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+
+.stepper-btn {
+  border: none;
+  background: none;
+  color: var(--ink);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepper-btn:disabled {
+  color: var(--tertiary);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.stepper-val {
+  min-width: 18px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-block {
+  padding: 13px 15px;
+}
+
+.sheet-block-label {
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+
+.pref-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pref-chip {
+  border: 0.5px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--secondary);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.pref-chip.active {
+  background: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+
+.keyword-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.keyword-input {
+  flex: 1;
+  min-width: 0;
+  border: 0.5px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13.5px;
+  font-family: var(--sans);
+}
+
+.keyword-add-btn {
+  border: 0.5px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.keyword-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.keyword-pills-wrap:empty {
+  display: none;
+}
+
+.keyword-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  background: var(--canvas);
+  border: 0.5px solid var(--hairline);
+  color: var(--ink);
+}
+
+.keyword-pill.muted {
+  color: var(--secondary);
+}
+
+.keyword-pill-remove {
+  border: none;
+  background: none;
+  color: var(--tertiary);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

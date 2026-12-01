@@ -197,7 +197,11 @@ struct StoryDetailView: View {
         .sheet(isPresented: $showingVisionGuide) {
             VisionGuideSheet()
         }
+        .onAppear {
+            store.markAsRead(story)
+        }
         .task(id: story.id) {
+            store.markAsRead(story)
             customResearchQuery = AcademicConfrontationService.buildAcademicQuery(for: story)
             if let cachedResearch = await AcademicConfrontationService.shared.cachedReport(for: story.id) {
                 researchReport = cachedResearch
@@ -269,6 +273,14 @@ struct StoryDetailView: View {
                     .foregroundStyle(EditorialTheme.tertiaryInk)
 
                 Text(story.publishedDisplay)
+                    .font(EditorialTheme.metaLabel())
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                Text("·")
+                    .font(EditorialTheme.metaLabel())
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                Text("~\(story.readMinutes) min read")
                     .font(EditorialTheme.metaLabel())
                     .foregroundStyle(EditorialTheme.tertiaryInk)
 

@@ -23,6 +23,7 @@
 		76DBCC3CAE5A366EC4F46355 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00A5D441083793F6BB89040 /* RootView.swift */; };
 		7B121199F60F3C4DEFB487EE /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD65261FCD200436A8C28615 /* SearchView.swift */; };
 		9303B0E41F61643B733577BC /* SiftWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF7FCE262EA406D778A07149 /* SiftWidget.swift */; };
+		9B5A8111DF3DB5D94DA2347F /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 133F91C891C6AE2C4424F646 /* NotificationService.swift */; };
 		A46772F7AD65BAC05E40E5EA /* BiasMicroViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7170CF530607BDBE0F1617CC /* BiasMicroViews.swift */; };
 		B582DE392F7CF7CFF2C82891 /* NewsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42FD2002051E11C12D8E3B0 /* NewsModels.swift */; };
 		B93F6B4054752A44935D14D7 /* SafariView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB16EF6A3E6FD2859D40FD0F /* SafariView.swift */; };
@@ -67,6 +68,7 @@
 		09FA43BEDCE51050E9252360 /* SiftWidgetExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SiftWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0B4010C7BA5B6D0C9DFE0520 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0CB6D5DF221D349DBC68ED0C /* seed_feed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seed_feed.json; sourceTree = "<group>"; };
+		133F91C891C6AE2C4424F646 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		167448EE15C661DE48395F22 /* StoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryDetailView.swift; sourceTree = "<group>"; };
 		24EDC3531142C71AF8E68155 /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
 		265C9623A8F7383120C491C9 /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
@@ -157,6 +159,7 @@
 				7E76F31CA460B542FCE82B70 /* AcademicConfrontationService.swift */,
 				9C82052290543FD66AB8180E /* LiveTopicSearchService.swift */,
 				35ADDC2D96C971DB974D026D /* NewsStore.swift */,
+				133F91C891C6AE2C4424F646 /* NotificationService.swift */,
 				542C8C8C1D1DE605BF1E0D9B /* OnDeviceRSSService.swift */,
 				6D051473BAAAB66C7261B100 /* StoryBriefService.swift */,
 				FDCF80295C2EF30C7E06EAA8 /* StoryEnrichmentAnalyzer.swift */,
@@ -320,6 +323,7 @@
 				CB2D89EF182ACFAA88AC54A0 /* MorningBriefView.swift in Sources */,
 				B582DE392F7CF7CFF2C82891 /* NewsModels.swift in Sources */,
 				59A0C4DE3E5F697611DAA6A3 /* NewsStore.swift in Sources */,
+				9B5A8111DF3DB5D94DA2347F /* NotificationService.swift in Sources */,
 				FC92021D41CD0C77623DEB5F /* OnDeviceRSSService.swift in Sources */,
 				6054C8B3ACF8DBFB75254DD5 /* OnboardingTourView.swift in Sources */,
 				76DBCC3CAE5A366EC4F46355 /* RootView.swift in Sources */,

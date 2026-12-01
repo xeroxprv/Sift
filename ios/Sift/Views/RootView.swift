@@ -3,7 +3,7 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject private var store: NewsStore
     @AppStorage("sift.hasCompletedOnboarding.v1") private var hasCompletedOnboarding = false
-    @AppStorage("sift.seenUpdate.1.1") private var hasSeenV11 = false
+    @AppStorage("sift.seenUpdate.1.2") private var hasSeenV12 = false
     @State private var selectedTab: Tab = .today
     @State private var showingOnboarding = false
     @State private var showingWhatsNew = false
@@ -39,7 +39,7 @@ struct RootView: View {
             guard !store.showMorningBriefFromLink && store.deepLinkedStory == nil else { return }
             if !hasCompletedOnboarding {
                 showingOnboarding = true
-            } else if !hasSeenV11 {
+            } else if !hasSeenV12 {
                 showingWhatsNew = true
             }
         }
@@ -60,15 +60,15 @@ struct RootView: View {
         .fullScreenCover(isPresented: $showingOnboarding) {
             OnboardingTourView {
                 hasCompletedOnboarding = true
-                hasSeenV11 = true
+                hasSeenV12 = true
                 showingOnboarding = false
             }
         }
         .sheet(isPresented: $showingWhatsNew, onDismiss: {
-            hasSeenV11 = true
+            hasSeenV12 = true
         }) {
             WhatsNewSheet {
-                hasSeenV11 = true
+                hasSeenV12 = true
                 showingWhatsNew = false
             }
             .presentationDetents([.large])
@@ -89,24 +89,24 @@ private struct WhatsNewSheet: View {
 
     private let items: [WhatsNewItem] = [
         WhatsNewItem(
-            icon: "doc.plaintext",
-            title: "Real Full-Text Briefs",
-            detail: "Verbatim journalist reporting from open-access sources (no AI filler), plus The Conversation, Rest of World, Carbon Brief, Reporterre & Public Sénat."
+            icon: "sparkles",
+            title: "Personalized Feed & Morning Brief",
+            detail: "Pick favorite topics, add followed or muted keywords, toggle “For You” mode, and set your Morning Brief length from 5 to 10 stories."
         ),
         WhatsNewItem(
-            icon: "lock.open",
-            title: "Paywall Detection & Free Routing",
-            detail: "Clear Free / Paywall badges and 1-tap Read Free Full Article routing when an open outlet covers the same story."
+            icon: "doc.text.magnifyingglass",
+            title: "Expandable Full-Text Reader",
+            detail: "Tap the “Read full article” chevron to expand clean, Gemini-verified journalist briefs right inside Sift."
         ),
         WhatsNewItem(
-            icon: "books.vertical",
-            title: "Confront with Research & Books",
-            detail: "Test media framing on demand against peer-reviewed studies, meta-analyses & books with direct DOI/PDF links."
+            icon: "clock.badge.checkmark",
+            title: "Reading Time & Already-Read Tracking",
+            detail: "See ~X min read estimates across the feed, detail view, and Morning Brief, with subtle READ status on opened stories."
         ),
         WhatsNewItem(
-            icon: "sparkles.rectangle.stack",
-            title: "Live Any-Topic Search & Lenses",
-            detail: "Build instant dossiers on any subject, compare How Words Shift, and explore Country Lens & Primary Sources."
+            icon: "bell.badge",
+            title: "Daily Morning Brief Reminder & Tighter Clustering",
+            detail: "Schedule a daily Morning Brief notification at your preferred time, backed by sharper multi-source story matching."
         )
     ]
 
@@ -116,7 +116,7 @@ private struct WhatsNewSheet: View {
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 22) {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("SIFT · V1.1 UPDATE")
+                            Text("SIFT · V1.2 UPDATE")
                                 .font(EditorialTheme.metaLabel())
                                 .tracking(1.4)
                                 .foregroundStyle(EditorialTheme.secondaryInk)
@@ -188,7 +188,7 @@ private struct WhatsNewSheet: View {
                             .background(EditorialTheme.ink)
                             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(EditorialPressButtonStyle())
                     .padding(.horizontal, 20)
                     .padding(.vertical, 14)
                 }

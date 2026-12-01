@@ -32,6 +32,72 @@ final class NewsStore: ObservableObject {
     @Published var cloudFeedURL: String {
         didSet { defaults.set(cloudFeedURL, forKey: Keys.cloudFeedURL) }
     }
+    @Published var preferredCategories: Set<NewsCategory> {
+        didSet {
+            defaults.set(preferredCategories.map(\.rawValue), forKey: Keys.preferredCategories)
+        }
+    }
+    @Published var followedKeywords: [String] {
+        didSet {
+            defaults.set(followedKeywords, forKey: Keys.followedKeywords)
+        }
+    }
+    @Published var mutedKeywords: [String] {
+        didSet {
+            defaults.set(mutedKeywords, forKey: Keys.mutedKeywords)
+        }
+    }
+    @Published var morningBriefLength: Int {
+        didSet {
+            let clamped = min(10, max(5, morningBriefLength))
+            if clamped != morningBriefLength {
+                morningBriefLength = clamped
+                return
+            }
+            defaults.set(clamped, forKey: Keys.morningBriefLength)
+            if morningBriefReminderEnabled {
+                syncMorningBriefNotification()
+            }
+        }
+    }
+    @Published var forYouOnly: Bool {
+        didSet { defaults.set(forYouOnly, forKey: Keys.forYouOnly) }
+    }
+    @Published var readStoryIDs: Set<String> {
+        didSet { defaults.set(Array(readStoryIDs), forKey: Keys.readStoryIDs) }
+    }
+    @Published var morningBriefReminderEnabled: Bool {
+        didSet {
+            defaults.set(morningBriefReminderEnabled, forKey: Keys.briefReminderEnabled)
+            syncMorningBriefNotification()
+        }
+    }
+    @Published var morningBriefReminderHour: Int {
+        didSet {
+            let clamped = min(23, max(0, morningBriefReminderHour))
+            if clamped != morningBriefReminderHour {
+                morningBriefReminderHour = clamped
+                return
+            }
+            defaults.set(clamped, forKey: Keys.briefReminderHour)
+            if morningBriefReminderEnabled {
+                syncMorningBriefNotification()
+            }
+        }
+    }
+    @Published var morningBriefReminderMinute: Int {
+        didSet {
+            let clamped = min(59, max(0, morningBriefReminderMinute))
+            if clamped != morningBriefReminderMinute {
+                morningBriefReminderMinute = clamped
+                return
+            }
+            defaults.set(clamped, forKey: Keys.briefReminderMinute)
+            if morningBriefReminderEnabled {
+                syncMorningBriefNotification()
+            }
+        }
+    }
 
     private let defaults = UserDefaults.standard
 
@@ -43,6 +109,15 @@ final class NewsStore: ObservableObject {
         static let readingBalance = "sift.readingBalance"
         static let briefDate = "sift.briefDate"
         static let briefCompletedIDs = "sift.briefCompletedIDs"
+        static let preferredCategories = "sift.preferredCategories"
+        static let followedKeywords = "sift.followedKeywords"
+        static let mutedKeywords = "sift.mutedKeywords"
+        static let morningBriefLength = "sift.morningBriefLength"
+        static let forYouOnly = "sift.forYouOnly"
+        static let readStoryIDs = "sift.readStoryIDs"
+        static let briefReminderEnabled = "sift.briefReminderEnabled"
+        static let briefReminderHour = "sift.briefReminderHour"
+        static let briefReminderMinute = "sift.briefReminderMinute"
     }
 
     init() {
@@ -50,13 +125,28 @@ final class NewsStore: ObservableObject {
             Keys.showBiasInFeed: true,
             Keys.openInReaderMode: true,
             Keys.includeFrenchNews: true,
-            Keys.cloudFeedURL: ""
+            Keys.cloudFeedURL: "",
+            Keys.morningBriefLength: 5,
+            Keys.forYouOnly: false,
+            Keys.briefReminderEnabled: false,
+            Keys.briefReminderHour: 8,
+            Keys.briefReminderMinute: 0
         ])
 
         self.showBiasInFeed = defaults.bool(forKey: Keys.showBiasInFeed)
         self.openInReaderMode = defaults.bool(forKey: Keys.openInReaderMode)
         self.includeFrenchNews = defaults.bool(forKey: Keys.includeFrenchNews)
         self.cloudFeedURL = defaults.string(forKey: Keys.cloudFeedURL) ?? ""
+        let rawCategories = defaults.stringArray(forKey: Keys.preferredCategories) ?? []
+        self.preferredCategories = Set(rawCategories.compactMap(NewsCategory.init(rawValue:)))
+        self.followedKeywords = defaults.stringArray(forKey: Keys.followedKeywords) ?? []
+        self.mutedKeywords = defaults.stringArray(forKey: Keys.mutedKeywords) ?? []
+        self.morningBriefLength = min(10, max(5, defaults.integer(forKey: Keys.morningBriefLength)))
+        self.forYouOnly = defaults.bool(forKey: Keys.forYouOnly)
+        self.readStoryIDs = Set(defaults.stringArray(forKey: Keys.readStoryIDs) ?? [])
+        self.morningBriefReminderEnabled = defaults.bool(forKey: Keys.briefReminderEnabled)
+        self.morningBriefReminderHour = min(23, max(0, defaults.integer(forKey: Keys.briefReminderHour)))
+        self.morningBriefReminderMinute = min(59, max(0, defaults.integer(forKey: Keys.briefReminderMinute)))
 
         if let balanceData = defaults.data(forKey: Keys.readingBalance),
            let decoded = try? JSONDecoder().decode(ReadingBalance.self, from: balanceData) {
@@ -76,6 +166,10 @@ final class NewsStore: ObservableObject {
         self.liveSearchStories = loadLiveSearchStories()
         loadInitialFeed()
 
+        if morningBriefReminderEnabled {
+            syncMorningBriefNotification()
+        }
+
         Task {
             await refresh()
         }
@@ -89,14 +183,101 @@ final class NewsStore: ObservableObject {
     }
 
     var briefStories: [StoryItem] {
-        let pool = stories.filter { includeFrenchNews || $0.region != "fr" }
+        morningBriefStories()
+    }
+
+    func markAsRead(_ story: StoryItem) {
+        readStoryIDs.insert(story.id)
+    }
+
+    func isRead(_ story: StoryItem) -> Bool {
+        readStoryIDs.contains(story.id)
+    }
+
+    func addFollowedKeyword(_ raw: String) {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        guard !followedKeywords.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame }) else { return }
+        followedKeywords.append(trimmed)
+    }
+
+    func removeFollowedKeyword(_ keyword: String) {
+        followedKeywords.removeAll { $0.caseInsensitiveCompare(keyword) == .orderedSame }
+    }
+
+    func addMutedKeyword(_ raw: String) {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        guard !mutedKeywords.contains(where: { $0.caseInsensitiveCompare(trimmed) == .orderedSame }) else { return }
+        mutedKeywords.append(trimmed)
+    }
+
+    func removeMutedKeyword(_ keyword: String) {
+        mutedKeywords.removeAll { $0.caseInsensitiveCompare(keyword) == .orderedSame }
+    }
+
+    func syncMorningBriefNotification() {
+        let enabled = morningBriefReminderEnabled
+        let hour = morningBriefReminderHour
+        let minute = morningBriefReminderMinute
+        let count = morningBriefLength
+        Task {
+            if enabled {
+                let scheduled = await NotificationService.shared.scheduleMorningBrief(
+                    hour: hour,
+                    minute: minute,
+                    storyCount: count
+                )
+                if !scheduled {
+                    self.morningBriefReminderEnabled = false
+                }
+            } else {
+                NotificationService.shared.cancelMorningBrief()
+            }
+        }
+    }
+
+    func personalizedStories(from source: [StoryItem]) -> [StoryItem] {
+        let filtered = source.filter { !matchesAnyKeyword($0, keywords: mutedKeywords) }
+        guard !preferredCategories.isEmpty || !followedKeywords.isEmpty else {
+            return filtered
+        }
+        return filtered
+            .enumerated()
+            .sorted { lhs, rhs in
+                let leftScore = personalizationScore(for: lhs.element)
+                let rightScore = personalizationScore(for: rhs.element)
+                if leftScore != rightScore {
+                    return leftScore > rightScore
+                }
+                return lhs.offset < rhs.offset
+            }
+            .map(\.element)
+    }
+
+    func morningBriefStories() -> [StoryItem] {
+        let targetCount = min(10, max(5, morningBriefLength))
+        let pool = stories
+            .filter { includeFrenchNews || $0.region != "fr" }
+            .filter { !matchesAnyKeyword($0, keywords: mutedKeywords) }
+
         let sorted = pool.sorted { a, b in
+            let aPref = personalizationScore(for: a)
+            let bPref = personalizationScore(for: b)
+            if aPref != bPref { return aPref > bPref }
+
             let aMulti = a.biasBreakdown.totalSources >= 2 ? 1 : 0
             let bMulti = b.biasBreakdown.totalSources >= 2 ? 1 : 0
             if aMulti != bMulti { return aMulti > bMulti }
+
+            if a.biasBreakdown.totalSources != b.biasBreakdown.totalSources {
+                return a.biasBreakdown.totalSources > b.biasBreakdown.totalSources
+            }
+
             let aHasBrief = (a.resume?.count ?? 0) >= 2 ? 1 : 0
             let bHasBrief = (b.resume?.count ?? 0) >= 2 ? 1 : 0
             if aHasBrief != bHasBrief { return aHasBrief > bHasBrief }
+
             return a.parsedDate > b.parsedDate
         }
 
@@ -107,13 +288,53 @@ final class NewsStore: ObservableObject {
             if catCounts[cat, default: 0] >= 2 { continue }
             chosen.append(story)
             catCounts[cat, default: 0] += 1
-            if chosen.count == 5 { return chosen }
+            if chosen.count == targetCount { return chosen }
         }
         for story in sorted where !chosen.contains(where: { $0.id == story.id }) {
             chosen.append(story)
-            if chosen.count == 5 { break }
+            if chosen.count == targetCount { break }
         }
         return chosen
+    }
+
+    private func searchableText(for story: StoryItem) -> String {
+        let resumeText = story.resume?.joined(separator: " ") ?? ""
+        return "\(story.title) \(story.summary) \(resumeText) \(story.category)"
+    }
+
+    private func matchesAnyKeyword(_ story: StoryItem, keywords: [String]) -> Bool {
+        let cleaned = keywords
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        guard !cleaned.isEmpty else { return false }
+        let haystack = searchableText(for: story)
+        return cleaned.contains { haystack.localizedCaseInsensitiveContains($0) }
+    }
+
+    private func personalizationScore(for story: StoryItem) -> Int {
+        var score = 0
+        if !preferredCategories.isEmpty, let cat = story.newsCategory, preferredCategories.contains(cat) {
+            score += 2
+        }
+        let cleanedFollowed = followedKeywords
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        if !cleanedFollowed.isEmpty {
+            let haystack = searchableText(for: story)
+            for keyword in cleanedFollowed where haystack.localizedCaseInsensitiveContains(keyword) {
+                score += 3
+            }
+        }
+        return score
+    }
+
+    private func matchesForYou(_ story: StoryItem) -> Bool {
+        let hasCategoryPrefs = !preferredCategories.isEmpty
+        let hasKeywordPrefs = followedKeywords.contains { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        guard hasCategoryPrefs || hasKeywordPrefs else { return true }
+        let categoryMatch = hasCategoryPrefs && (story.newsCategory.map { preferredCategories.contains($0) } ?? false)
+        let keywordMatch = hasKeywordPrefs && matchesAnyKeyword(story, keywords: followedKeywords)
+        return categoryMatch || keywordMatch
     }
 
     var briefCompletedCount: Int {
@@ -164,20 +385,26 @@ final class NewsStore: ObservableObject {
 
     var visibleStories: [StoryItem] {
         let regionFiltered = stories.filter { includeFrenchNews || $0.region != "fr" }
+        let categoryFiltered: [StoryItem]
         switch selectedFilter {
         case .all:
-            return regionFiltered
+            categoryFiltered = regionFiltered
         case .perspectives:
-            return regionFiltered.filter { $0.biasBreakdown.totalSources >= 2 }
+            categoryFiltered = regionFiltered.filter { $0.biasBreakdown.totalSources >= 2 }
         case .world:
-            return regionFiltered.filter { $0.category.lowercased() == "world" }
+            categoryFiltered = regionFiltered.filter { $0.category.lowercased() == "world" }
         case .business:
-            return regionFiltered.filter { $0.category.lowercased() == "business" }
+            categoryFiltered = regionFiltered.filter { $0.category.lowercased() == "business" }
         case .tech:
-            return regionFiltered.filter { $0.category.lowercased() == "tech" }
+            categoryFiltered = regionFiltered.filter { $0.category.lowercased() == "tech" }
         case .france:
-            return regionFiltered.filter { $0.category.lowercased() == "france" || $0.region == "fr" }
+            categoryFiltered = regionFiltered.filter { $0.category.lowercased() == "france" || $0.region == "fr" }
         }
+        let personalized = personalizedStories(from: categoryFiltered)
+        if forYouOnly {
+            return personalized.filter { matchesForYou($0) }
+        }
+        return personalized
     }
 
     func refresh() async {

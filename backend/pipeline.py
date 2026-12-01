@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 import feedparser
+import numpy as np
 from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -761,12 +762,58 @@ def deduplicate_articles(articles: list[RawArticle]) -> list[RawArticle]:
     return unique
 
 
+GENERIC_HEADLINE_WORDS = {
+    "news", "report", "reports", "reported", "reporting", "latest", "update",
+    "today", "week", "month", "year", "time", "world", "people", "public",
+    "state", "states", "government", "official", "officials", "minister",
+    "president", "leader", "leaders", "chief", "police", "court", "judge",
+    "case", "deal", "plan", "plans", "talk", "talks", "meeting", "summit",
+    "market", "markets", "company", "companies", "business", "price", "prices",
+    "calls", "warns", "urges", "seeks", "faces", "back", "first", "second",
+    "third", "major", "could", "would", "should", "might", "still",
+    "monde", "france", "paris", "etat", "état", "gouvernement", "ministre",
+    "président", "chef", "justice", "procès", "affaire", "accord", "réunion",
+    "sommet", "marché", "marchés", "entreprise", "entreprises", "prix", "appel",
+    "appelle", "selon", "ans", "mois", "jour", "jours", "semaine", "nouveau",
+    "nouvelle", "nouveaux", "nouvelles", "premier", "première", "grande",
+    "grand", "grands", "grandes", "peut", "veut", "fait",
+}
+
+
+def _extract_headline_signals(title: str, stop_words: set[str]) -> tuple[set[str], set[str]]:
+    """Extract non-generic headline content tokens and entity/numeric anchors."""
+    excluded = stop_words | GENERIC_HEADLINE_WORDS
+    raw_words = re.findall(r"[a-z0-9à-ÿ]+", title.lower())
+    content_tokens = {w for w in raw_words if len(w) >= 3 and w not in excluded}
+
+    cap_words = re.findall(r"\b[A-ZÀ-Ÿ][a-zA-ZÀ-ÿ0-9'-]{1,}\b", title)
+    entity_tokens = {w.lower() for w in cap_words if w.lower() not in excluded}
+    entity_tokens.update(re.findall(r"\b\d+(?:[.,]\d+)?\b", title))
+    return content_tokens, entity_tokens
+
+
+def _has_strong_headline_overlap(
+    tokens_a: set[str],
+    entities_a: set[str],
+    tokens_b: set[str],
+    entities_b: set[str],
+) -> bool:
+    """Require meaningful shared headline terms or entity anchors before merging."""
+    shared_tokens = tokens_a & tokens_b
+    shared_entities = entities_a & entities_b
+    if len(shared_tokens) >= 2 and (len(shared_entities) >= 1 or len(shared_tokens) >= 3):
+        return True
+    if len(shared_entities) >= 2:
+        return True
+    return False
+
+
 def cluster_region_articles(articles: list[RawArticle], region: str) -> list[list[RawArticle]]:
     if not articles:
         return []
 
-    # Cluster direct RSS + Google News lead articles via TF-IDF cosine similarity,
-    # then attach Google News sibling articles sharing gnews_cluster_id.
+    # Cluster direct RSS + Google News lead articles via TF-IDF cosine similarity
+    # gated by headline/entity overlap, then attach Google News sibling articles.
     clusterables = [a for a in articles if a.gnews_cluster_id is None or a.gnews_is_lead]
     siblings_by_gid: dict[str, list[RawArticle]] = {}
     for art in articles:
@@ -776,7 +823,8 @@ def cluster_region_articles(articles: list[RawArticle], region: str) -> list[lis
     if len(clusterables) <= 1:
         base_groups = [clusterables] if clusterables else []
     else:
-        stop_words = list(FR_STOP_WORDS | EN_STOP_WORDS) if region == "fr" else list(EN_STOP_WORDS)
+        stop_words_set = (FR_STOP_WORDS | EN_STOP_WORDS) if region == "fr" else EN_STOP_WORDS
+        stop_words = list(stop_words_set)
         corpus = [
             f"{art.title} {art.title} {art.summary[:160]}"
             for art in clusterables
@@ -788,13 +836,28 @@ def cluster_region_articles(articles: list[RawArticle], region: str) -> list[lis
             stop_words=stop_words,
         )
         matrix = vectorizer.fit_transform(corpus)
+        sim_matrix = (matrix @ matrix.T).toarray()
+        dist_matrix = 1.0 - sim_matrix
+        np.fill_diagonal(dist_matrix, 0.0)
+
+        signals = [_extract_headline_signals(art.title, stop_words_set) for art in clusterables]
+        n = len(clusterables)
+        for i in range(n):
+            tok_i, ent_i = signals[i]
+            for j in range(i + 1, n):
+                tok_j, ent_j = signals[j]
+                if sim_matrix[i, j] < 0.36 or not _has_strong_headline_overlap(tok_i, ent_i, tok_j, ent_j):
+                    dist_matrix[i, j] = 1.0
+                    dist_matrix[j, i] = 1.0
+
+        dist_matrix = np.clip(dist_matrix, 0.0, 1.0)
         clustering = AgglomerativeClustering(
             n_clusters=None,
-            distance_threshold=0.68,
-            metric="cosine",
+            distance_threshold=0.64,
+            metric="precomputed",
             linkage="average",
         )
-        labels = clustering.fit_predict(matrix.toarray())
+        labels = clustering.fit_predict(dist_matrix)
         groups_map: dict[int, list[RawArticle]] = {}
         for art, label in zip(clusterables, labels):
             groups_map.setdefault(int(label), []).append(art)
@@ -1171,6 +1234,7 @@ def verify_story_resumes_with_gemini(
                 else:
                     s["resume"] = []
                 s["briefIsFullText"] = False
+            s["estimatedReadMinutes"] = _compute_estimated_read_minutes(s)
 
     print(
         f"[info] Gemini resume verification checked {checked} stories, "
@@ -1589,6 +1653,16 @@ def _select_resume_paragraphs(
     return chosen
 
 
+def _compute_estimated_read_minutes(story: dict[str, Any]) -> int:
+    """Estimate reading time in minutes (~200 wpm, minimum 1) from story resume or summary."""
+    resume = story.get("resume") or []
+    text = " ".join(p for p in resume if isinstance(p, str)).strip()
+    if not text:
+        text = (story.get("summary") or "").strip()
+    word_count = len(text.split())
+    return max(1, round(word_count / 200))
+
+
 def populate_story_resumes(
     stories: list[dict[str, Any]],
     rss_data_by_article_id: dict[str, tuple[list[str], str]],
@@ -1779,6 +1853,8 @@ def populate_story_resumes(
             story["resume"] = [chosen_excerpt] if chosen_excerpt else []
             story["briefSourceName"] = chosen_outlet
             story["briefIsFullText"] = False
+
+        story["estimatedReadMinutes"] = _compute_estimated_read_minutes(story)
 
         # 3. Populate freeArticleUrl & freeArticleSourceName (highest-factuality free article in cluster)
         free_candidates = [
@@ -2273,6 +2349,7 @@ def build_stories(
                 "title": lead.title,
                 "summary": best_summary,
                 "resume": None,
+                "estimatedReadMinutes": _compute_estimated_read_minutes({"summary": best_summary}),
                 "briefSourceName": lead.source["name"],
                 "briefIsFullText": False,
                 "freeArticleUrl": None,
