@@ -14,7 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV12: "sift.pwa.seenUpdate.1.2",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v4"
+    politicsFr: "sift.pwa.politicsFr.v5"
   };
 
   const POLITICS_THEMES = [
