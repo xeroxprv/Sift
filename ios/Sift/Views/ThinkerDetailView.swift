@@ -143,7 +143,7 @@ struct ThinkerDetailView: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "play.circle.fill")
-                                Text("Watch on YouTube (50:39)")
+                                Text("Watch Full Interview on YouTube")
                                 Spacer()
                                 Image(systemName: "arrow.up.right")
                             }

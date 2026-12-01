@@ -12,9 +12,9 @@
     briefDate: "sift.pwa.briefDate.v1",
     briefReadIds: "sift.pwa.briefReadIds.v1",
     readIds: "sift.pwa.readStoryIds.v1",
-    whatsNewV12: "sift.pwa.seenUpdate.1.2",
+    whatsNewV13: "sift.pwa.seenUpdate.1.3",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v2"
+    politicsFr: "sift.pwa.politicsFr.v3"
   };
 
   const POLITICS_THEMES = [
@@ -3076,7 +3076,7 @@
                   <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);">${escapeHTML(t.name)}</div>
                   <div style="font-size:12px;color:var(--secondary);margin-top:2px;">${escapeHTML(t.role)}</div>
                 </div>
-                ${vid ? `<span class="politics-spectrum-pill" style="color:var(--bias-right);border-color:rgba(181,105,91,0.35);">▶ 50:39 Video</span>` : ""}
+                ${vid ? `<span class="politics-spectrum-pill" style="color:var(--bias-right);border-color:rgba(181,105,91,0.35);">▶ Full Video</span>` : ""}
               </div>
               <p style="font-size:13.5px;line-height:1.45;color:var(--ink);opacity:0.88;margin:8px 0;">${escapeHTML(t.bio)}</p>
               <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;color:var(--secondary);">
@@ -3209,7 +3209,7 @@
           ${(v.keyTakeaways || []).map((pt) => `<li style="margin-bottom:6px;">${escapeHTML(pt)}</li>`).join("")}
         </ul>
         <a class="primary-cta-btn" href="${escapeHTML(v.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;">
-          ▶ Watch on YouTube (50:39) ↗
+          ▶ Watch Full Interview on YouTube ↗
         </a>
       </div>
     `).join("");
@@ -3965,7 +3965,7 @@
     }
     try {
       localStorage.setItem(STORAGE_KEYS.onboardingDone, "1");
-      localStorage.setItem(STORAGE_KEYS.whatsNewV12, "1");
+      localStorage.setItem(STORAGE_KEYS.whatsNewV13, "1");
     } catch {}
   }
 
@@ -3979,7 +3979,7 @@
     hideAnimatedLayer(el, 280);
     if (id === "whats-new-modal") {
       try {
-        localStorage.setItem(STORAGE_KEYS.whatsNewV12, "1");
+        localStorage.setItem(STORAGE_KEYS.whatsNewV13, "1");
       } catch {}
     }
   }
@@ -4006,9 +4006,9 @@
   renderAll();
   try {
     if (localStorage.getItem(STORAGE_KEYS.onboardingDone) !== "1") {
-      localStorage.setItem(STORAGE_KEYS.whatsNewV12, "1");
+      localStorage.setItem(STORAGE_KEYS.whatsNewV13, "1");
       openOnboarding(0);
-    } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV12) !== "1") {
+    } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV13) !== "1") {
       openModal("whats-new-modal");
     }
   } catch {}

@@ -117,8 +117,8 @@ struct PoliticsView: View {
                                     .foregroundStyle(EditorialTheme.secondaryInk)
                             }
                             Spacer()
-                            if let video = thinker.videos.first {
-                                Label(video.timestampLabel.components(separatedBy: " ").last ?? "Video", systemImage: "play.rectangle.fill")
+                            if thinker.videos.first != nil {
+                                Label("Full Video", systemImage: "play.rectangle.fill")
                                     .font(.system(size: 10.5, weight: .semibold))
                                     .foregroundStyle(EditorialTheme.biasRight)
                                     .padding(.horizontal, 8)

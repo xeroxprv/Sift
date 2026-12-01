@@ -210,16 +210,64 @@ def fetch_crossref_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
     return results
 
 
+def _anchor_studies_for_proposal(proposal: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return verified empirical anchor studies (CEPII, Jason Hickel) matching the proposal theme."""
+    theme = (proposal.get("theme") or "").lower()
+    hay = f"{proposal.get('title', '')} {proposal.get('officialSummary', '')} {proposal.get('searchQuery', '')}".lower()
+    anchors: list[dict[str, Any]] = []
+
+    if "immigr" in hay or "étrang" in hay or "fronti" in hay or "asile" in hay or "oqtf" in hay or "séc" in theme:
+        anchors.append({
+            "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+            "authors": ["Arnaud Philippe", "Jérôme Valette"],
+            "year": 2023,
+            "journal": "CEPII / La Lettre du CEPII n° 436",
+            "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+        })
+    if "énergie" in theme or "climat" in theme or "écolog" in hay or "nucléaire" in hay or "croissance" in hay:
+        anchors.append({
+            "title": "Degrowth scenarios for emissions neutrality",
+            "authors": ["Jason Hickel"],
+            "year": 2022,
+            "journal": "Nature Food",
+            "url": "https://doi.org/10.1038/s43016-022-00516-9",
+        })
+        anchors.append({
+            "title": "What does degrowth mean? A few points of clarification",
+            "authors": ["Jason Hickel"],
+            "year": 2021,
+            "journal": "Globalizations",
+            "url": "https://doi.org/10.1080/14747731.2020.1812222",
+        })
+    if "économie" in theme or "social" in theme or "retraite" in hay or "emploi" in hay or "salaire" in hay:
+        anchors.append({
+            "title": "How to Pay for Saving the World: Modern Monetary Theory for a Degrowth Transition",
+            "authors": ["Jason Hickel"],
+            "year": 2022,
+            "journal": "SSRN Working Paper",
+            "url": "https://doi.org/10.2139/ssrn.4172005",
+        })
+        anchors.append({
+            "title": "Degrowth: a new logic for the global economy",
+            "authors": ["Jason Hickel"],
+            "year": 2024,
+            "journal": "BMJ",
+            "url": "https://doi.org/10.1136/bmj.q2781",
+        })
+    return anchors
+
+
 def gather_studies_for_proposal(proposal: dict[str, Any]) -> list[dict[str, Any]]:
     """Fetch and deduplicate studies from OpenAlex and Crossref for a single proposal."""
     query = proposal.get("searchQuery") or proposal.get("title", "")
     oa = fetch_openalex_studies(query, limit=3)
     cr = fetch_crossref_studies(query, limit=3)
+    anchors = _anchor_studies_for_proposal(proposal)
 
     merged: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     seen_titles: set[str] = set()
-    for study in oa + cr:
+    for study in anchors + oa + cr:
         url_key = study["url"].lower().rstrip("/")
         title_key = re.sub(r"[^a-z0-9]+", "", study["title"].lower())[:80]
         if url_key in seen_urls or title_key in seen_titles:
@@ -227,7 +275,7 @@ def gather_studies_for_proposal(proposal: dict[str, Any]) -> list[dict[str, Any]
         seen_urls.add(url_key)
         seen_titles.add(title_key)
         merged.append(study)
-        if len(merged) >= 4:
+        if len(merged) >= 5:
             break
     return merged
 
@@ -317,22 +365,23 @@ def analyze_party_with_gemini(
         )
 
     prompt = (
-        "Tu es un analyste de politiques publiques strictement neutre et non partisan pour l'application Sift.\n"
-        f"Force politique : {party['name']} ({party['shortName']}) — étiquette descriptive : {party['spectrumLabel']}.\n\n"
-        "RÈGLES STRICTES DE NEUTRALITÉ :\n"
-        "1. Ne classe JAMAIS les partis, n'attribue aucune note, aucun score, et n'emploie aucun jugement de valeur (pas de « meilleur », « pire », « irréaliste », « idéal »).\n"
-        "2. Attribue explicitement chaque proposition au programme du parti (« Selon le programme de... », « Le parti propose de... »).\n"
-        "3. Rédige en français clair, factuel et encyclopédique.\n"
-        "4. Pour `evidenceSummary`, appuie-toi uniquement sur les études listées dans `retrievedStudies` et les mécanismes économiques/juridiques établis : présente à la fois les arguments/effets attendus soutenus par la littérature ET les limites, risques ou conditions d'efficacité.\n\n"
+        "Tu es un analyste de politiques publiques engagé dans une lecture écosocialiste et de gauche radicale rigoureuse, "
+        "fondée sur la recherche empirique (INSEE, CEPII, OFCE, ADEME/GIEC, Piketty/WID et les travaux de Jason Hickel sur la post-croissance).\n"
+        f"Force politique analysée : {party['name']} ({party['shortName']}) — {party['spectrumLabel']}.\n\n"
+        "DIRECTIVES D'ANALYSE :\n"
+        "1. Sois direct, tranchant et sans fausse symétrie : juge chaque proposition à l'aune de ses effets réels sur les inégalités, les services publics, les travailleurs et les limites planétaires.\n"
+        "2. Appuie-toi systématiquement sur les faits empiriques : par exemple, sur l'immigration, rappelle les travaux du CEPII et de l'INSEE montrant l'absence d'impact négatif macroéconomique global et les biais socio-économiques/médiatiques des chiffres bruts de délinquance ; sur l'économie et le climat, confronte les promesses de « croissance verte » ou d'austérité aux travaux de Jason Hickel (planification écologique, garantie d'emploi, services universels, souveraineté monétaire) et de l'ADEME/GIEC.\n"
+        "3. Attribue toujours la proposition au parti (« Selon le programme de... ») et cite les études de `retrievedStudies` sans jamais inventer de faux chiffres ou de faux liens.\n"
+        "4. Rédige en français percutant, précis et documenté.\n\n"
         "Retourne UNIQUEMENT un tableau JSON valide d'objets (un par proposition), avec exactement ces clés :\n"
         '- "id": identifiant exact de la proposition\n'
-        '- "summary": résumé factuel neutre en 2 à 3 phrases\n'
-        '- "feasibility": objet avec 4 chaînes concises (1-2 phrases chacune) :\n'
-        '    - "budget": ordre de grandeur financier, recettes/dépenses ou point de vigilance budgétaire\n'
-        '    - "legalAndEU": cadre constitutionnel, législatif et compatibilité avec le droit de l\'UE\n'
-        '    - "timeline": horizon de mise en œuvre (décret, loi, révision constitutionnelle, négociation européenne)\n'
-        '    - "concreteReality": effets pratiques attendus, contraintes opérationnelles et points de friction\n'
-        '- "evidenceSummary": synthèse neutre de ce que montrent les études scientifiques récupérées (effets observés + limites/risques)\n\n'
+        '- "summary": résumé clair de la proposition du parti en 2 phrases\n'
+        '- "feasibility": objet avec 4 chaînes tranchantes et argumentées (1-2 phrases chacune) :\n'
+        '    - "budget": qui paie réellement (capital/hauts patrimoines vs classes populaires/services publics) et soutenabilité financière\n'
+        '    - "legalAndEU": verrous des traités européens (TFUE, concurrence, règle d\'or) ou obstacles constitutionnels\n'
+        '    - "timeline": horizon réel de mise en œuvre et rapports de force nécessaires\n'
+        '    - "concreteReality": verdict direct sur l\'efficacité réelle et les conséquences sociales/écologiques\n'
+        '- "evidenceSummary": démonstration appuyée sur les études de `retrievedStudies` (INSEE, CEPII, Hickel, etc.) montrant ce que la science économique et écologique valide ou réfute\n\n'
         f"Propositions à analyser :\n{json.dumps(payload, ensure_ascii=False)}"
     )
 
@@ -408,28 +457,29 @@ def build_curated_thinkers() -> list[dict[str, Any]]:
                     "id": "hickel-better-future-2025",
                     "title": "Why Capitalism Can't Save Us | Jason Hickel on Climate, AI & Empire",
                     "channel": "Better Future (avec Michael Mezzatesta)",
-                    "url": "https://www.youtube.com/watch?v=MU1QdQsjGpM&t=3039s",
-                    "timestampLabel": "Passage clé à 50:39 (t=3039s)",
+                    "url": "https://www.youtube.com/watch?v=MU1QdQsjGpM",
+                    "timestampLabel": "Entretien complet · Better Future (Michael Mezzatesta)",
                     "summary": (
-                        "Dans cet entretien, Jason Hickel soutient qu'une économie centrée sur l'accumulation du profit échoue à financer "
-                        "les biens publics essentiels (santé, logement, transition écologique) tout en accélérant le dépassement des limites planétaires. "
-                        "Autour de 50:39, il détaille le rôle de la souveraineté monétaire de l'État (inspirée de la MMT), d'une garantie publique d'emploi "
-                        "et d'une démocratisation de la production et de l'IA pour orienter les ressources vers le climat et les services universels."
+                        "Dans cet entretien complet, Jason Hickel démontre pourquoi le capitalisme est structurellement incapable de résoudre la crise écologique : "
+                        "parce qu'il repose sur une croissance exponentielle du PIB et sur l'accumulation du profit plutôt que sur les besoins humains. "
+                        "Il y déroule une vision écosocialiste cohérente : sortir du « growthism », planifier la réduction des productions destructrices et superflues, "
+                        "développer les services de base universels et la garantie d'emploi financés par la souveraineté monétaire (MMT) et la fiscalité sur les ultra-riches, "
+                        "placer l'IA sous contrôle démocratique pour réduire le temps de travail, et réparer la dette écologique liée à l'impérialisme et à l'échange inégal Nord-Sud."
                     ),
                     "keyTakeaways": [
-                        "Découplage PIB / limites planétaires : selon Hickel, la poursuite infinie du PIB rend difficile le respect des objectifs climatiques.",
-                        "Financement public (50:39) : mobiliser la capacité monétaire de l'État (MMT) pour financer la transition écologique, encadrée par la capacité productive réelle et la fiscalité sur les hauts patrimoines.",
-                        "Garantie publique d'emploi & services universels : réallouer la main-d'œuvre des secteurs carbonés ou superflus vers le soin, le rail, la rénovation thermique et l'éducation.",
-                        "Technologie & IA : sans contrôle démocratique, l'IA tend à concentrer les rentes ; sous gouvernance publique/coopérative, elle peut réduire le temps de travail.",
-                        "Géopolitique & échange inégal : l'extraction de ressources et de travail du Sud global vers le Nord soutient le modèle actuel de croissance."
+                        "1. Impératif de croissance (« Growthism ») : le PIB ne mesure plus le bien-être dans les pays riches mais accélère l'effondrement écologique ; le découplage absolu rapide reste introuvable à l'échelle mondiale.",
+                        "2. Rareté artificielle & priorités de production : le capital s'investit dans les SUV, le luxe, la publicité et la spéculation car c'est rentable, créant une pénurie organisée de logements, de rail, de santé et de rénovation thermique.",
+                        "3. Écosocialisme & planification démocratique : décider collectivement quoi développer (soin, énergie propre, alimentation) et quoi réduire (énergies fossiles, aviation privée, obsolescence), avec partage du temps de travail.",
+                        "4. État, MMT & garantie d'emploi : un État souverain monétairement n'est pas un ménage — il peut financer directement la transition et une garantie publique d'emploi, tout en taxant les hauts patrimoines pour juguler l'inflation et la consommation de luxe.",
+                        "5. IA & technologie sous contrôle démocratique : sans appropriation publique/coopérative, l'IA concentre les rentes et détruit des emplois tout en dévorant l'énergie ; démocratisée, elle libère du temps de vie.",
+                        "6. Empire, complexe militaro-industriel & échange inégal : l'accumulation du Nord repose historiquement et aujourd'hui sur l'extraction de travail et de matières premières bon marché du Sud global, imposant une dette climatique."
                     ],
                 }
             ],
             "academicDebates": (
-                "Les économistes néoclassiques et certains keynésiens soulignent trois limites débattues : "
-                "(1) le risque d'inflation si la dépense publique financée par création monétaire (MMT) dépasse les capacités productives ou se heurte aux règles de la zone euro ; "
-                "(2) la faisabilité politique et fiscale de réduire certains secteurs sans hausse du chômage ou perte de compétitivité ; "
-                "(3) l'argument de la « croissance verte » selon lequel l'innovation technologique et la tarification du carbone permettraient de découpler PIB et émissions sans décroissance."
+                "La littérature écosocialiste et de post-croissance (Hickel, Kallis, Parrique) met en évidence l'impasse empirique de la « croissance verte » face aux objectifs de l'Accord de Paris. "
+                "Les principaux verrous identifiés sont avant tout politiques et institutionnels : les traités européens (règle de concurrence, interdiction du financement monétaire direct par l'article 123 du TFUE), "
+                "la résistance des détenteurs de capitaux fossiles et financiers, et la nécessité d'une transition sociale massive (garantie d'emploi, services gratuits) pour protéger les classes populaires."
             ),
             "studies": [
                 {
@@ -580,9 +630,9 @@ def build_curated_thinkers() -> list[dict[str, Any]]:
                         },
                         {
                             "title": "Why Capitalism Can't Save Us | Jason Hickel on Climate, AI & Empire",
-                            "publisherOrJournal": "Better Future (YouTube · 50:39)",
+                            "publisherOrJournal": "Better Future (YouTube · Entretien complet)",
                             "year": 2025,
-                            "url": "https://www.youtube.com/watch?v=MU1QdQsjGpM&t=3039s",
+                            "url": "https://www.youtube.com/watch?v=MU1QdQsjGpM",
                             "kind": "official",
                         },
                     ],

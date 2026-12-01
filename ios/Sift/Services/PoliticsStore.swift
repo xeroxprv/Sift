@@ -11,7 +11,7 @@ final class PoliticsStore: ObservableObject {
     @Published var lastError: String?
 
     private static let remoteURL = URL(string: "https://xeroxprv.github.io/Sift/politics_fr.json")!
-    private static let cacheFileName = "politics_fr_cache_v2.json"
+    private static let cacheFileName = "politics_fr_cache_v3.json"
 
     init() {
         loadInitialDataset()

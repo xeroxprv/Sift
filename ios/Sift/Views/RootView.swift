@@ -3,7 +3,7 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject private var store: NewsStore
     @AppStorage("sift.hasCompletedOnboarding.v1") private var hasCompletedOnboarding = false
-    @AppStorage("sift.seenUpdate.1.2") private var hasSeenV12 = false
+    @AppStorage("sift.seenUpdate.1.3") private var hasSeenV13 = false
     @State private var selectedTab: Tab = .today
     @State private var showingOnboarding = false
     @State private var showingWhatsNew = false
@@ -46,7 +46,7 @@ struct RootView: View {
             guard !store.showMorningBriefFromLink && store.deepLinkedStory == nil else { return }
             if !hasCompletedOnboarding {
                 showingOnboarding = true
-            } else if !hasSeenV12 {
+            } else if !hasSeenV13 {
                 showingWhatsNew = true
             }
         }
@@ -67,15 +67,15 @@ struct RootView: View {
         .fullScreenCover(isPresented: $showingOnboarding) {
             OnboardingTourView {
                 hasCompletedOnboarding = true
-                hasSeenV12 = true
+                hasSeenV13 = true
                 showingOnboarding = false
             }
         }
         .sheet(isPresented: $showingWhatsNew, onDismiss: {
-            hasSeenV12 = true
+            hasSeenV13 = true
         }) {
             WhatsNewSheet {
-                hasSeenV12 = true
+                hasSeenV13 = true
                 showingWhatsNew = false
             }
             .presentationDetents([.large])
@@ -96,24 +96,24 @@ private struct WhatsNewSheet: View {
 
     private let items: [WhatsNewItem] = [
         WhatsNewItem(
-            icon: "sparkles",
-            title: "Personalized Feed & Morning Brief",
-            detail: "Pick favorite topics, add followed or muted keywords, toggle “For You” mode, and set your Morning Brief length from 5 to 10 stories."
+            icon: "building.columns",
+            title: "French Politics & Fact-Check Tab",
+            detail: "Explore 9 French political forces, leaders, and proposals with direct, empirical analysis backed by INSEE, CEPII, and academic studies."
         ),
         WhatsNewItem(
-            icon: "doc.text.magnifyingglass",
-            title: "Expandable Full-Text Reader",
-            detail: "Tap the “Read full article” chevron to expand clean, Gemini-verified journalist briefs right inside Sift."
+            icon: "leaf.circle",
+            title: "Jason Hickel Research Dossier",
+            detail: "Full interview breakdown (Why Capitalism Can’t Save Us), post-growth & MMT proposals, and peer-reviewed DOI papers."
         ),
         WhatsNewItem(
-            icon: "checkmark.circle",
-            title: "Already-Read Tracking",
-            detail: "Opened stories are marked with a subtle READ status across the feed and Morning Brief so you never lose your place."
+            icon: "chart.bar.doc.horizontal",
+            title: "Eco-Socialist & Empirical Lens",
+            detail: "Sharp evaluation of immigration, fiscal, and climate policies grounded in CEPII, INSEE, and ecological economics research."
         ),
         WhatsNewItem(
-            icon: "bell.badge",
-            title: "Daily Morning Brief Reminder & Tighter Clustering",
-            detail: "Schedule a daily Morning Brief notification at your preferred time, backed by sharper multi-source story matching."
+            icon: "books.vertical.fill",
+            title: "Live Study Lookup",
+            detail: "Tap “Check Live Studies” on any proposal to query OpenAlex and Crossref directly on-device for free."
         )
     ]
 
@@ -123,7 +123,7 @@ private struct WhatsNewSheet: View {
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 22) {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("SIFT · V1.2 UPDATE")
+                            Text("SIFT · V1.3 UPDATE")
                                 .font(EditorialTheme.metaLabel())
                                 .tracking(1.4)
                                 .foregroundStyle(EditorialTheme.secondaryInk)
