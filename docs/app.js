@@ -12,7 +12,7 @@
     briefDate: "sift.pwa.briefDate.v1",
     briefReadIds: "sift.pwa.briefReadIds.v1",
     readIds: "sift.pwa.readStoryIds.v1",
-    whatsNewV13: "sift.pwa.seenUpdate.1.3",
+    whatsNewV12: "sift.pwa.seenUpdate.1.2",
     onboardingDone: "sift.pwa.onboardingDone.v1",
     politicsFr: "sift.pwa.politicsFr.v3"
   };
@@ -3965,7 +3965,7 @@
     }
     try {
       localStorage.setItem(STORAGE_KEYS.onboardingDone, "1");
-      localStorage.setItem(STORAGE_KEYS.whatsNewV13, "1");
+      localStorage.setItem(STORAGE_KEYS.whatsNewV12, "1");
     } catch {}
   }
 
@@ -3979,7 +3979,7 @@
     hideAnimatedLayer(el, 280);
     if (id === "whats-new-modal") {
       try {
-        localStorage.setItem(STORAGE_KEYS.whatsNewV13, "1");
+        localStorage.setItem(STORAGE_KEYS.whatsNewV12, "1");
       } catch {}
     }
   }
@@ -4006,9 +4006,9 @@
   renderAll();
   try {
     if (localStorage.getItem(STORAGE_KEYS.onboardingDone) !== "1") {
-      localStorage.setItem(STORAGE_KEYS.whatsNewV13, "1");
+      localStorage.setItem(STORAGE_KEYS.whatsNewV12, "1");
       openOnboarding(0);
-    } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV13) !== "1") {
+    } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV12) !== "1") {
       openModal("whats-new-modal");
     }
   } catch {}
