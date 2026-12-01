@@ -55,12 +55,17 @@ struct PoliticsView: View {
                                 .padding(.vertical, 10)
                         }
 
-                        if politicsStore.parties.isEmpty {
+                        if politicsStore.parties.isEmpty && politicsStore.thinkers.isEmpty {
                             emptyState
-                        } else if viewMode == .byParty {
-                            byPartyContent
                         } else {
-                            byThemeContent
+                            if !politicsStore.thinkers.isEmpty {
+                                thinkersSection
+                            }
+                            if viewMode == .byParty {
+                                byPartyContent
+                            } else {
+                                byThemeContent
+                            }
                         }
                     }
                     .frame(width: proxy.size.width, alignment: .leading)
@@ -76,12 +81,83 @@ struct PoliticsView: View {
                 ProposalDetailView(party: route.party, proposal: route.proposal)
                     .environmentObject(politicsStore)
             }
+            .navigationDestination(for: ThinkerProfile.self) { thinker in
+                ThinkerDetailView(thinker: thinker)
+                    .environmentObject(politicsStore)
+            }
             .sheet(item: $activeSafariURL) { item in
                 SafariView(url: item.url, entersReaderIfAvailable: false)
                     .ignoresSafeArea()
             }
         }
         .environmentObject(politicsStore)
+    }
+
+    // MARK: - Thinkers & Economic Research
+
+    private var thinkersSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("THINKERS & ECONOMIC RESEARCH")
+                .font(EditorialTheme.metaLabel())
+                .tracking(1.2)
+                .foregroundStyle(EditorialTheme.secondaryInk)
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+
+            ForEach(politicsStore.thinkers) { thinker in
+                NavigationLink(value: thinker) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(alignment: .top) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(thinker.name)
+                                    .font(.system(size: 18, weight: .bold, design: .serif))
+                                    .foregroundStyle(EditorialTheme.ink)
+                                Text(thinker.role)
+                                    .font(.system(size: 12, weight: .medium))
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
+                            }
+                            Spacer()
+                            if let video = thinker.videos.first {
+                                Label(video.timestampLabel.components(separatedBy: " ").last ?? "Video", systemImage: "play.rectangle.fill")
+                                    .font(.system(size: 10.5, weight: .semibold))
+                                    .foregroundStyle(EditorialTheme.biasRight)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 4)
+                                    .background(EditorialTheme.biasRight.opacity(0.12))
+                                    .clipShape(Capsule())
+                            }
+                        }
+
+                        Text(thinker.bio)
+                            .font(.system(size: 13.5))
+                            .foregroundStyle(EditorialTheme.ink.opacity(0.88))
+                            .lineLimit(3)
+                            .multilineTextAlignment(.leading)
+
+                        HStack(spacing: 8) {
+                            Text("\(thinker.coreIdeas.count) proposals")
+                            Text("·")
+                            Text("\(thinker.studies.count) peer-reviewed studies")
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 11, weight: .semibold))
+                        }
+                        .font(.system(size: 11.5, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                    }
+                    .padding(14)
+                    .background(EditorialTheme.elevatedSurface)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .stroke(EditorialTheme.hairline, lineWidth: 0.75)
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(EditorialPressButtonStyle())
+                .padding(.horizontal, 20)
+            }
+        }
+        .padding(.bottom, 6)
     }
 
     // MARK: - Header & Controls

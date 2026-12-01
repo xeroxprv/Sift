@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1A15ED636BDE063DBBD8EF4E /* StoryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A603F4133A9DBA29BE3C4362 /* StoryRow.swift */; };
+		1C477FD09BEDCADEA87B6FEB /* ThinkerDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A5C3BE8763DF49CE531CD3 /* ThinkerDetailView.swift */; };
 		33BA453B6E65F15024DF1232 /* seed_feed.json in Resources */ = {isa = PBXBuildFile; fileRef = 0CB6D5DF221D349DBC68ED0C /* seed_feed.json */; };
 		35C7A66D657D1097FD19727E /* SiftWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 09FA43BEDCE51050E9252360 /* SiftWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3CD4F538729E4AE842A2358A /* ProposalDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEB91CEC9581DBFF90A4B1B8 /* ProposalDetailView.swift */; };
@@ -37,6 +38,7 @@
 		CB2D89EF182ACFAA88AC54A0 /* MorningBriefView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBED1DF6CCB49985373ED5D1 /* MorningBriefView.swift */; };
 		D6B443E954FBBE4424E6D070 /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265C9623A8F7383120C491C9 /* SavedView.swift */; };
 		E28E5E15EA77284F34B747EA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 08B127D3491D0E77696F1D55 /* Assets.xcassets */; };
+		EAF6EEB1A3CABC99E9F43C1B /* politics_fr.json in Resources */ = {isa = PBXBuildFile; fileRef = 87218FAB34DDD89864ED5EBF /* politics_fr.json */; };
 		EB0CC8462F700C8EDB1DA936 /* VisionGuideSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48C911CD5A1A7B57927B0C63 /* VisionGuideSheet.swift */; };
 		ED0B6859E24A3C6B6F29190B /* LiveTopicSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C82052290543FD66AB8180E /* LiveTopicSearchService.swift */; };
 		F42800371E6E7592EC714500 /* StoryBriefService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D051473BAAAB66C7261B100 /* StoryBriefService.swift */; };
@@ -74,6 +76,7 @@
 		0CB6D5DF221D349DBC68ED0C /* seed_feed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seed_feed.json; sourceTree = "<group>"; };
 		133F91C891C6AE2C4424F646 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		167448EE15C661DE48395F22 /* StoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryDetailView.swift; sourceTree = "<group>"; };
+		24A5C3BE8763DF49CE531CD3 /* ThinkerDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThinkerDetailView.swift; sourceTree = "<group>"; };
 		24EDC3531142C71AF8E68155 /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
 		265C9623A8F7383120C491C9 /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
 		35ADDC2D96C971DB974D026D /* NewsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsStore.swift; sourceTree = "<group>"; };
@@ -88,6 +91,7 @@
 		77A4B810EEAC092AB1EC1561 /* SettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheet.swift; sourceTree = "<group>"; };
 		7E76F31CA460B542FCE82B70 /* AcademicConfrontationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcademicConfrontationService.swift; sourceTree = "<group>"; };
 		83F1E620B355264054A5E665 /* EditorialTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorialTheme.swift; sourceTree = "<group>"; };
+		87218FAB34DDD89864ED5EBF /* politics_fr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = politics_fr.json; sourceTree = "<group>"; };
 		9C82052290543FD66AB8180E /* LiveTopicSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTopicSearchService.swift; sourceTree = "<group>"; };
 		A42FD2002051E11C12D8E3B0 /* NewsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsModels.swift; sourceTree = "<group>"; };
 		A603F4133A9DBA29BE3C4362 /* StoryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryRow.swift; sourceTree = "<group>"; };
@@ -120,6 +124,7 @@
 			isa = PBXGroup;
 			children = (
 				5A11064623CC62BC00B59AE4 /* outlet_directory.json */,
+				87218FAB34DDD89864ED5EBF /* politics_fr.json */,
 				0CB6D5DF221D349DBC68ED0C /* seed_feed.json */,
 				F9BF9F2F621868E4A701D30B /* sources.json */,
 			);
@@ -157,6 +162,7 @@
 				DD65261FCD200436A8C28615 /* SearchView.swift */,
 				77A4B810EEAC092AB1EC1561 /* SettingsSheet.swift */,
 				167448EE15C661DE48395F22 /* StoryDetailView.swift */,
+				24A5C3BE8763DF49CE531CD3 /* ThinkerDetailView.swift */,
 				48C911CD5A1A7B57927B0C63 /* VisionGuideSheet.swift */,
 				1938CF53D62DCF1F2C264C08 /* Components */,
 			);
@@ -315,6 +321,7 @@
 			files = (
 				E28E5E15EA77284F34B747EA /* Assets.xcassets in Resources */,
 				C8C76E616767523D34D2591D /* outlet_directory.json in Resources */,
+				EAF6EEB1A3CABC99E9F43C1B /* politics_fr.json in Resources */,
 				4A23339A94171327943EDC62 /* seed_feed.json in Resources */,
 				6E4DE5C6945CDEBCA41B7C4F /* sources.json in Resources */,
 			);
@@ -352,6 +359,7 @@
 				52E3BEBC9B5286068B2E8BC0 /* StoryDetailView.swift in Sources */,
 				70B97FF1D7E252E7C38AF228 /* StoryEnrichmentAnalyzer.swift in Sources */,
 				1A15ED636BDE063DBBD8EF4E /* StoryRow.swift in Sources */,
+				1C477FD09BEDCADEA87B6FEB /* ThinkerDetailView.swift in Sources */,
 				C8C2B25A71C8578C4CDFB255 /* VisionAnalysisService.swift in Sources */,
 				EB0CC8462F700C8EDB1DA936 /* VisionGuideSheet.swift in Sources */,
 			);

@@ -4,13 +4,14 @@ import SwiftUI
 @MainActor
 final class PoliticsStore: ObservableObject {
     @Published var parties: [PoliticalParty] = []
+    @Published var thinkers: [ThinkerProfile] = []
     @Published var generatedAt: String = ""
     @Published var country: String = "FR"
     @Published var isRefreshing: Bool = false
     @Published var lastError: String?
 
     private static let remoteURL = URL(string: "https://xeroxprv.github.io/Sift/politics_fr.json")!
-    private static let cacheFileName = "politics_fr_cache_v1.json"
+    private static let cacheFileName = "politics_fr_cache_v2.json"
 
     init() {
         loadInitialDataset()
@@ -103,6 +104,7 @@ final class PoliticsStore: ObservableObject {
 
     private func apply(dataset: PoliticsDataset) {
         self.parties = dataset.parties
+        self.thinkers = dataset.thinkers ?? []
         self.generatedAt = dataset.generatedAt
         self.country = dataset.country
     }

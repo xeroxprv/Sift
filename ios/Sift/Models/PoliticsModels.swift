@@ -40,6 +40,29 @@ struct PoliticsDataset: Codable, Hashable {
     let generatedAt: String
     let country: String
     let parties: [PoliticalParty]
+    let thinkers: [ThinkerProfile]?
+}
+
+struct ThinkerVideoSummary: Codable, Identifiable, Hashable {
+    let id: String
+    let title: String
+    let channel: String
+    let url: String
+    let timestampLabel: String
+    let summary: String
+    let keyTakeaways: [String]
+}
+
+struct ThinkerProfile: Codable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let role: String
+    let focusLabel: String
+    let bio: String
+    let coreIdeas: [PolicyProposal]
+    let videos: [ThinkerVideoSummary]
+    let academicDebates: String
+    let studies: [PolicySource]
 }
 
 struct PoliticalParty: Codable, Identifiable, Hashable {

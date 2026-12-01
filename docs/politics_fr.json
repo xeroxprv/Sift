@@ -2956,5 +2956,171 @@
         }
       ]
     }
+  ],
+  "thinkers": [
+    {
+      "id": "jason-hickel",
+      "name": "Jason Hickel",
+      "role": "Anthropologue économiste · Professeur (ICTA-UAB) & LSE",
+      "focusLabel": "Post-croissance · Économie écologique · Services publics",
+      "bio": "Jason Hickel étudie l'économie écologique, les inégalités Nord-Sud et la transition post-croissance. Ses travaux proposent de réorienter la production vers les besoins humains et la décarbonation plutôt que la seule croissance du PIB.",
+      "videos": [
+        {
+          "id": "hickel-better-future-2025",
+          "title": "Why Capitalism Can't Save Us | Jason Hickel on Climate, AI & Empire",
+          "channel": "Better Future (avec Michael Mezzatesta)",
+          "url": "https://www.youtube.com/watch?v=MU1QdQsjGpM&t=3039s",
+          "timestampLabel": "Passage clé à 50:39 (t=3039s)",
+          "summary": "Dans cet entretien, Jason Hickel soutient qu'une économie centrée sur l'accumulation du profit échoue à financer les biens publics essentiels (santé, logement, transition écologique) tout en accélérant le dépassement des limites planétaires. Autour de 50:39, il détaille le rôle de la souveraineté monétaire de l'État (inspirée de la MMT), d'une garantie publique d'emploi et d'une démocratisation de la production et de l'IA pour orienter les ressources vers le climat et les services universels.",
+          "keyTakeaways": [
+            "Découplage PIB / limites planétaires : selon Hickel, la poursuite infinie du PIB rend difficile le respect des objectifs climatiques.",
+            "Financement public (50:39) : mobiliser la capacité monétaire de l'État (MMT) pour financer la transition écologique, encadrée par la capacité productive réelle et la fiscalité sur les hauts patrimoines.",
+            "Garantie publique d'emploi & services universels : réallouer la main-d'œuvre des secteurs carbonés ou superflus vers le soin, le rail, la rénovation thermique et l'éducation.",
+            "Technologie & IA : sans contrôle démocratique, l'IA tend à concentrer les rentes ; sous gouvernance publique/coopérative, elle peut réduire le temps de travail.",
+            "Géopolitique & échange inégal : l'extraction de ressources et de travail du Sud global vers le Nord soutient le modèle actuel de croissance."
+          ]
+        }
+      ],
+      "academicDebates": "Les économistes néoclassiques et certains keynésiens soulignent trois limites débattues : (1) le risque d'inflation si la dépense publique financée par création monétaire (MMT) dépasse les capacités productives ou se heurte aux règles de la zone euro ; (2) la faisabilité politique et fiscale de réduire certains secteurs sans hausse du chômage ou perte de compétitivité ; (3) l'argument de la « croissance verte » selon lequel l'innovation technologique et la tarification du carbone permettraient de découpler PIB et émissions sans décroissance.",
+      "studies": [
+        {
+          "title": "What does degrowth mean? A few points of clarification",
+          "publisherOrJournal": "Globalizations",
+          "year": 2021,
+          "url": "https://doi.org/10.1080/14747731.2020.1812222",
+          "kind": "study"
+        },
+        {
+          "title": "The anti-colonial politics of degrowth",
+          "publisherOrJournal": "Political Geography",
+          "year": 2021,
+          "url": "https://doi.org/10.1016/j.polgeo.2021.102404",
+          "kind": "study"
+        },
+        {
+          "title": "Degrowth scenarios for emissions neutrality",
+          "publisherOrJournal": "Nature Food",
+          "year": 2022,
+          "url": "https://doi.org/10.1038/s43016-022-00516-9",
+          "kind": "study"
+        },
+        {
+          "title": "On Technology and Degrowth",
+          "publisherOrJournal": "Monthly Review",
+          "year": 2023,
+          "url": "https://doi.org/10.14452/mr-075-03-2023-07_3",
+          "kind": "study"
+        },
+        {
+          "title": "How to Pay for Saving the World: Modern Monetary Theory for a Degrowth Transition",
+          "publisherOrJournal": "SSRN Working Paper",
+          "year": 2022,
+          "url": "https://doi.org/10.2139/ssrn.4172005",
+          "kind": "study"
+        },
+        {
+          "title": "Degrowth: a new logic for the global economy",
+          "publisherOrJournal": "BMJ",
+          "year": 2024,
+          "url": "https://doi.org/10.1136/bmj.q2781",
+          "kind": "study"
+        }
+      ],
+      "coreIdeas": [
+        {
+          "id": "hickel-post-growth",
+          "theme": "energie",
+          "title": "Planification post-croissance & réduction des productions superflues",
+          "summary": "Jason Hickel propose de réduire délibérément les secteurs à forte empreinte matière/carbone (aviation privée, SUV, publicité agressive, obsolescence) tout en développant les secteurs essentiels pour respecter l'accord de Paris.",
+          "searchQuery": "Jason Hickel degrowth emissions neutrality ecological economics",
+          "officialSourceUrl": "https://doi.org/10.1080/14747731.2020.1812222",
+          "feasibility": {
+            "budget": "Réorientation des subventions publiques fossiles vers les infrastructures bas-carbone ; baisse des coûts de santé et de dommages climatiques à moyen terme.",
+            "legalAndEU": "Forte contrainte des traités européens (règles de concurrence, libre circulation) et des accords commerciaux si des secteurs sont plafonnés unilatéralement en France.",
+            "timeline": "Déploiement progressif sur 5 à 15 ans via normes d'écoconception, quotas et fiscalité écologique ciblée.",
+            "concreteReality": "Les modèles Nature Food (2022) et Globalizations (2021) montrent qu'une baisse de la demande énergétique facilite la neutralité carbone, mais exige un accompagnement social massif."
+          },
+          "evidenceSummary": "Les études de modélisation (Nature Food 2022 ; Globalizations 2021) indiquent que les scénarios combinant sobriété et énergies renouvelables réduisent le recours spéculatif aux technologies à émissions négatives. Les critiques soulignent toutefois la difficulté de maintenir le consensus social sans croissance du revenu matériel.",
+          "sources": [
+            {
+              "title": "What does degrowth mean? A few points of clarification",
+              "publisherOrJournal": "Globalizations",
+              "year": 2021,
+              "url": "https://doi.org/10.1080/14747731.2020.1812222",
+              "kind": "study"
+            },
+            {
+              "title": "Degrowth scenarios for emissions neutrality",
+              "publisherOrJournal": "Nature Food",
+              "year": 2022,
+              "url": "https://doi.org/10.1038/s43016-022-00516-9",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "hickel-job-guarantee-ubs",
+          "theme": "social",
+          "title": "Garantie publique d'emploi & Services de base universels (UBS)",
+          "summary": "Garantir à toute personne un emploi utile dans la transition écologique ou le soin à salaire décent, complété par l'accès universel gratuit ou abordable au logement, à la santé, aux transports et à l'énergie de base.",
+          "searchQuery": "public job guarantee universal basic services degrowth",
+          "officialSourceUrl": "https://doi.org/10.2139/ssrn.4172005",
+          "feasibility": {
+            "budget": "Coût brut élevé compensé partiellement par la baisse des allocations chômage, la hausse des cotisations et la fiscalité sur les hauts revenus/patrimoines.",
+            "legalAndEU": "En zone euro, la France ne contrôle pas seule la BCE : un financement monétaire direct de type MMT heurterait l'article 123 du TFUE.",
+            "timeline": "Expérimentation locale rapide (type Territoires Zéro Chômeur de Longue Durée déjà existant en France), généralisation sur 3 à 5 ans.",
+            "concreteReality": "La France dispose déjà d'un socle proche (TZCLD, sécurité sociale) ; l'enjeu majeur reste le financement dans le cadre de l'euro et la formation des agents."
+          },
+          "evidenceSummary": "Les travaux sur la garantie d'emploi et les services universels (SSRN 2022 ; BMJ 2024) montrent une réduction de la précarité et des inégalités de santé. Les économistes orthodoxes pointent cependant des risques d'inflation salariale et de moindre productivité si les emplois créés sont mal calibrés.",
+          "sources": [
+            {
+              "title": "How to Pay for Saving the World: Modern Monetary Theory for a Degrowth Transition",
+              "publisherOrJournal": "SSRN Working Paper",
+              "year": 2022,
+              "url": "https://doi.org/10.2139/ssrn.4172005",
+              "kind": "study"
+            },
+            {
+              "title": "Degrowth: a new logic for the global economy",
+              "publisherOrJournal": "BMJ",
+              "year": 2024,
+              "url": "https://doi.org/10.1136/bmj.q2781",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "hickel-tech-ai-democracy",
+          "theme": "economie",
+          "title": "Démocratisation économique & gouvernance publique de l'IA",
+          "summary": "Soumettre les gains de productivité liés à l'automatisation et à l'IA à un contrôle démocratique (réduction du temps de travail, communs numériques) plutôt qu'à l'accumulation privée.",
+          "searchQuery": "Jason Hickel technology degrowth automation working time",
+          "officialSourceUrl": "https://doi.org/10.14452/mr-075-03-2023-07_3",
+          "feasibility": {
+            "budget": "Investissements publics dans le calcul souverain et la R&D ouverte, financés par taxation des rentes numériques et des monopoles.",
+            "legalAndEU": "Compatible avec les régulations européennes (AI Act, DMA), mais complexe face à la concurrence des plateformes américaines et chinoises.",
+            "timeline": "Moyen terme (3 à 7 ans) via fiscalité des données/rentes, soutien aux coopératives et baisse négociée du temps de travail.",
+            "concreteReality": "La réduction du temps de travail sans perte de salaire fonctionne dans plusieurs essais européens, mais la gouvernance publique de l'IA de pointe reste coûteuse."
+          },
+          "evidenceSummary": "Dans Monthly Review (2023) et l'entretien Better Future (50:39), Hickel distingue l'innovation utile (sobriété, santé, rail) de l'automatisation orientée vers la seule baisse du coût du travail. La littérature sur les 4 jours montre des gains de bien-être, avec des effets variables selon les secteurs.",
+          "sources": [
+            {
+              "title": "On Technology and Degrowth",
+              "publisherOrJournal": "Monthly Review",
+              "year": 2023,
+              "url": "https://doi.org/10.14452/mr-075-03-2023-07_3",
+              "kind": "study"
+            },
+            {
+              "title": "Why Capitalism Can't Save Us | Jason Hickel on Climate, AI & Empire",
+              "publisherOrJournal": "Better Future (YouTube · 50:39)",
+              "year": 2025,
+              "url": "https://www.youtube.com/watch?v=MU1QdQsjGpM&t=3039s",
+              "kind": "official"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

@@ -14,7 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV12: "sift.pwa.seenUpdate.1.2",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v1"
+    politicsFr: "sift.pwa.politicsFr.v2"
   };
 
   const POLITICS_THEMES = [
@@ -3007,9 +3007,25 @@
   function findPartyAndProposal(partyId, proposalId) {
     const parties = state.politicsData?.parties || [];
     const party = parties.find((p) => p.id === partyId);
-    if (!party) return { party: null, proposal: null };
-    const proposal = (party.proposals || []).find((pr) => pr.id === proposalId) || null;
-    return { party, proposal };
+    if (party) {
+      const proposal = (party.proposals || []).find((pr) => pr.id === proposalId) || null;
+      return { party, proposal };
+    }
+    const thinkers = state.politicsData?.thinkers || [];
+    const thinker = thinkers.find((t) => t.id === partyId);
+    if (thinker) {
+      const synthetic = {
+        id: thinker.id,
+        name: thinker.name,
+        shortName: thinker.name,
+        leader: thinker.role,
+        spectrumLabel: "Research",
+        officialProgramUrl: thinker.videos?.[0]?.url || thinker.studies?.[0]?.url || "",
+      };
+      const proposal = (thinker.coreIdeas || []).find((pr) => pr.id === proposalId) || null;
+      return { party: synthetic, proposal };
+    }
+    return { party: null, proposal: null };
   }
 
   function renderPoliticsThemeChips() {
@@ -3045,12 +3061,40 @@
       return;
     }
 
+    const thinkers = state.politicsData?.thinkers || [];
+    const thinkersHTML = thinkers.length ? `
+      <div class="politics-thinkers-block" style="margin-bottom:14px;">
+        <div class="section-header" style="margin:6px 0 8px;">
+          <span class="section-title">THINKERS &amp; ECONOMIC RESEARCH</span>
+        </div>
+        ${thinkers.map((t) => {
+          const vid = (t.videos || [])[0];
+          return `
+            <button class="politics-party-card politics-thinker-card" data-thinker-id="${escapeHTML(t.id)}" type="button" style="width:100%;text-align:left;cursor:pointer;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                <div>
+                  <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);">${escapeHTML(t.name)}</div>
+                  <div style="font-size:12px;color:var(--secondary);margin-top:2px;">${escapeHTML(t.role)}</div>
+                </div>
+                ${vid ? `<span class="politics-spectrum-pill" style="color:var(--bias-right);border-color:rgba(181,105,91,0.35);">▶ 50:39 Video</span>` : ""}
+              </div>
+              <p style="font-size:13.5px;line-height:1.45;color:var(--ink);opacity:0.88;margin:8px 0;">${escapeHTML(t.bio)}</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;color:var(--secondary);">
+                <span>${(t.coreIdeas || []).length} proposals · ${(t.studies || []).length} peer-reviewed studies</span>
+                <span>Open dossier ›</span>
+              </div>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    ` : "";
+
     const selectedTheme = state.politicsTheme;
     const neutralityNote = `
       <div class="politics-neutrality-note">
         <span>Neutral editorial index · Parties are listed without ranking or scores. Tap any proposal for concrete feasibility and peer-reviewed evidence.</span>
       </div>
-    `;
+    ` + thinkersHTML;
 
     if (state.politicsMode === "party") {
       const cardsHTML = parties.map((party) => {
@@ -3149,6 +3193,78 @@
         <div class="empty-state-title">No proposals in this theme</div>
       </div>
     `);
+  }
+
+  function openThinker(thinkerId) {
+    const thinker = (state.politicsData?.thinkers || []).find((t) => t.id === thinkerId);
+    const container = document.getElementById("proposal-detail-scroll");
+    if (!thinker || !container) return;
+
+    const videosHTML = (thinker.videos || []).map((v) => `
+      <div class="surface-card" style="margin-bottom:14px;">
+        <div style="font-size:11.5px;font-weight:600;color:var(--secondary);">${escapeHTML(v.channel)} · ${escapeHTML(v.timestampLabel)}</div>
+        <h3 style="font-family:var(--serif);font-size:17px;margin:6px 0 8px;">${escapeHTML(v.title)}</h3>
+        <p style="font-size:14px;line-height:1.5;margin:0 0 10px;">${escapeHTML(v.summary)}</p>
+        <ul style="margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.45;">
+          ${(v.keyTakeaways || []).map((pt) => `<li style="margin-bottom:6px;">${escapeHTML(pt)}</li>`).join("")}
+        </ul>
+        <a class="primary-cta-btn" href="${escapeHTML(v.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;">
+          ▶ Watch on YouTube (50:39) ↗
+        </a>
+      </div>
+    `).join("");
+
+    const ideasHTML = (thinker.coreIdeas || []).map((idea) => `
+      <button class="politics-proposal-row" data-party-id="${escapeHTML(thinker.id)}" data-proposal-id="${escapeHTML(idea.id)}" type="button">
+        <div class="politics-proposal-main">
+          <div class="politics-proposal-title">${escapeHTML(idea.title)}</div>
+          <div class="politics-proposal-summary">${escapeHTML(idea.summary)}</div>
+        </div>
+        <span class="politics-row-chevron" aria-hidden="true">›</span>
+      </button>
+    `).join("");
+
+    const studiesHTML = (thinker.studies || []).map((src) => `
+      <a class="politics-source-row" href="${escapeHTML(src.url)}" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="politics-source-title">${escapeHTML(src.title)}</div>
+          <div class="politics-source-meta">${escapeHTML(src.publisherOrJournal || "")}${src.year ? ` · ${src.year}` : ""}</div>
+        </div>
+        <span aria-hidden="true">↗</span>
+      </a>
+    `).join("");
+
+    container.innerHTML = `
+      <div class="story-meta">
+        <span>THINKERS &amp; ECONOMIC RESEARCH</span>
+      </div>
+      <h1 class="detail-headline">${escapeHTML(thinker.name)}</h1>
+      <div style="font-size:13px;font-weight:600;color:var(--secondary);margin:-6px 0 8px;">${escapeHTML(thinker.role)}</div>
+      <div style="margin-bottom:12px;"><span class="politics-spectrum-pill">${escapeHTML(thinker.focusLabel)}</span></div>
+      <p style="font-size:15px;line-height:1.5;margin:0 0 18px;">${escapeHTML(thinker.bio)}</p>
+
+      <div class="section-header"><span class="section-title">FEATURED VIDEO SUMMARY</span></div>
+      ${videosHTML}
+
+      <div class="section-header"><span class="section-title">KEY PROPOSALS &amp; FEASIBILITY</span></div>
+      <div class="politics-party-card" style="margin-bottom:16px;">
+        <div class="politics-proposals-list">${ideasHTML}</div>
+      </div>
+
+      <div class="section-header"><span class="section-title">ECONOMIC DEBATES &amp; LIMITS</span></div>
+      <div class="surface-card" style="margin-bottom:16px;">
+        <p style="font-size:14px;line-height:1.5;margin:0;">${escapeHTML(thinker.academicDebates || "")}</p>
+      </div>
+
+      <div class="section-header"><span class="section-title">PEER-REVIEWED STUDIES &amp; SOURCES</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${studiesHTML}
+      </div>
+    `;
+
+    const overlay = document.getElementById("proposal-detail");
+    container.scrollTop = 0;
+    showAnimatedLayer(overlay);
   }
 
   function openProposal(partyId, proposalId, pushHistory = true) {
@@ -3775,6 +3891,11 @@
     const politicsList = document.getElementById("politics-list");
     if (politicsList) {
       politicsList.addEventListener("click", (e) => {
+        const thinkerCard = e.target.closest(".politics-thinker-card");
+        if (thinkerCard) {
+          openThinker(thinkerCard.dataset.thinkerId);
+          return;
+        }
         const row = e.target.closest(".politics-proposal-row");
         if (!row) return;
         openProposal(row.dataset.partyId, row.dataset.proposalId);
@@ -3789,6 +3910,11 @@
     const proposalScroll = document.getElementById("proposal-detail-scroll");
     if (proposalScroll) {
       proposalScroll.addEventListener("click", (e) => {
+        const row = e.target.closest(".politics-proposal-row");
+        if (row) {
+          openProposal(row.dataset.partyId, row.dataset.proposalId);
+          return;
+        }
         const btn = e.target.closest("#check-live-studies-btn");
         if (!btn) return;
         checkLiveStudiesForProposal(btn.dataset.partyId, btn.dataset.proposalId);
