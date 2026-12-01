@@ -276,7 +276,7 @@ final class NewsStore: ObservableObject {
     }
 
     private func cacheFileURL() -> URL? {
-        appSupportDirectory()?.appendingPathComponent("feed_cache_v7.json")
+        appSupportDirectory()?.appendingPathComponent("feed_cache_v8.json")
     }
 
     private func savedFileURL() -> URL? {

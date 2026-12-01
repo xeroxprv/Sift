@@ -4,14 +4,53 @@ struct StoryBriefResult {
     let paragraphs: [String]
     let hdImageURL: String?
     let primarySources: [PrimarySourceItem]
+    let briefSourceName: String?
+    let briefIsFullText: Bool?
+
+    init(
+        paragraphs: [String],
+        hdImageURL: String?,
+        primarySources: [PrimarySourceItem],
+        briefSourceName: String? = nil,
+        briefIsFullText: Bool? = nil
+    ) {
+        self.paragraphs = paragraphs
+        self.hdImageURL = hdImageURL
+        self.primarySources = primarySources
+        self.briefSourceName = briefSourceName
+        self.briefIsFullText = briefIsFullText
+    }
+}
+
+private struct CachedBrief: Codable {
+    let paragraphs: [String]
+    let sourceName: String?
+    let isFullText: Bool
+}
+
+private struct ExtractedPageResult {
+    let paragraphs: [String]
+    let ogImage: String?
+    let primarySources: [PrimarySourceItem]
+    let detectedPaywall: Bool
+    let publicExcerpt: String?
 }
 
 actor StoryBriefService {
     static let shared = StoryBriefService()
 
-    private var memoryCache: [String: [String]] = [:]
+    private var memoryCache: [String: CachedBrief] = [:]
     private var imageCache: [String: String] = [:]
     private var hasLoadedDiskCache = false
+
+    private static let paywallSignalTokens: [String] = [
+        "réservé à nos abonnés",
+        "réservé aux abonnés",
+        "subscribe to continue reading",
+        "cet article est réservé",
+        "already a subscriber",
+        "pour lire la suite"
+    ]
 
     private static let boilerplateTokens: [String] = [
         "cookie", "navigateur", "confidentialité", "abonnez-vous",
@@ -22,7 +61,8 @@ actor StoryBriefService {
         "crédit photo", "manage preferences", "consent", "black friday",
         "cyber monday", "on sale", "discount", "affiliate", "commission",
         "we may earn", "code promo", "téléchargez", "download the app",
-        "soutenez", "support our", "cet article est réservé", "<p>", "href="
+        "soutenez", "support our", "cet article est réservé", "<p>", "href=",
+        "pour lire la suite", "already a subscriber"
     ]
 
     private static let stopWords: Set<String> = [
@@ -37,100 +77,247 @@ actor StoryBriefService {
 
         let existingResume = story.resume ?? []
         let totalExistingChars = existingResume.reduce(0) { $0 + $1.count }
-        let needsBrief = existingResume.count < 2 && totalExistingChars < 380
+        let existingIsComplete = (story.briefIsFullText == true && existingResume.count >= 2 && totalExistingChars >= 360)
+        let hasFreeDirectCandidate = story.articles.contains {
+            !$0.url.contains("news.google.com") && !$0.effectivelyPaywalled && $0.source.access != "paywall"
+        }
+        let needsBrief = !existingIsComplete && (
+            (existingResume.count < 2 && totalExistingChars < 380)
+            || (story.briefIsFullText != true && hasFreeDirectCandidate && totalExistingChars < 700)
+        )
         let needsHDImage = Self.looksLowRes(story.imageUrl)
         let needsPrimary = story.primarySources == nil
 
-        if !needsBrief && !needsHDImage && !needsPrimary {
-            return StoryBriefResult(paragraphs: existingResume, hdImageURL: nil, primarySources: story.primarySources ?? [])
-        }
-
-        if let cachedParas = memoryCache[story.id], !cachedParas.isEmpty, !needsHDImage, !needsPrimary {
-            return StoryBriefResult(paragraphs: cachedParas, hdImageURL: imageCache[story.id], primarySources: story.primarySources ?? [])
-        }
-
-        let directURLs = Array(
-            story.articles
-                .filter { !$0.url.contains("news.google.com") }
-                .prefix(2)
-                .compactMap { URL(string: $0.url) }
+        let defaultSourceName = story.briefSourceName ?? story.leadSource.name
+        let defaultIsFullText = story.briefIsFullText ?? (
+            !(story.articles.first?.effectivelyPaywalled ?? (story.leadSource.access == "paywall"))
+            && existingResume.count >= 2
+            && totalExistingChars >= 360
         )
 
-        var extractedParagraphs: [String] = []
+        if !needsBrief && !needsHDImage && !needsPrimary {
+            return StoryBriefResult(
+                paragraphs: existingResume,
+                hdImageURL: nil,
+                primarySources: story.primarySources ?? [],
+                briefSourceName: defaultSourceName,
+                briefIsFullText: defaultIsFullText
+            )
+        }
+
+        if let cached = memoryCache[story.id], !cached.paragraphs.isEmpty, !needsHDImage, !needsPrimary {
+            return StoryBriefResult(
+                paragraphs: cached.paragraphs,
+                hdImageURL: imageCache[story.id],
+                primarySources: story.primarySources ?? [],
+                briefSourceName: cached.sourceName ?? defaultSourceName,
+                briefIsFullText: cached.isFullText
+            )
+        }
+
+        // Prioritize free non-paywalled direct articles FIRST, ahead of metered/paywall
+        let candidateArticles = Self.prioritizedDirectArticles(from: story.articles)
+        let freeCandidates = candidateArticles.filter { !$0.effectivelyPaywalled && $0.source.access != "paywall" }
+        let fetchTargets: [ArticleItem] = !freeCandidates.isEmpty
+            ? Array(freeCandidates.prefix(3))
+            : Array(candidateArticles.prefix(2))
+
+        var fetchedResults: [(rank: Int, article: ArticleItem, result: ExtractedPageResult)] = []
         var discoveredHDImage: String? = imageCache[story.id]
         var extractedPrimary: [PrimarySourceItem] = story.primarySources ?? []
         var seenPrimaryURLs = Set(extractedPrimary.map(\.url))
 
-        await withTaskGroup(of: (paragraphs: [String], ogImage: String?, primarySources: [PrimarySourceItem]).self) { group in
-            for url in directURLs {
+        await withTaskGroup(of: (rank: Int, article: ArticleItem, result: ExtractedPageResult)?.self) { group in
+            for (rank, article) in fetchTargets.enumerated() {
+                guard let url = URL(string: article.url) else { continue }
                 group.addTask {
-                    await Self.fetchAndExtract(from: url)
+                    let res = await Self.fetchAndExtractDetailed(from: url)
+                    return (rank, article, res)
                 }
             }
-            for await batch in group {
-                extractedParagraphs.append(contentsOf: batch.paragraphs)
-                if discoveredHDImage == nil, let og = batch.ogImage {
+            for await item in group {
+                guard let item else { continue }
+                fetchedResults.append(item)
+                if discoveredHDImage == nil, let og = item.result.ogImage {
                     discoveredHDImage = og
                 }
-                for item in batch.primarySources where !seenPrimaryURLs.contains(item.url) && extractedPrimary.count < 4 {
-                    seenPrimaryURLs.insert(item.url)
-                    extractedPrimary.append(item)
+                for primary in item.result.primarySources where !seenPrimaryURLs.contains(primary.url) && extractedPrimary.count < 4 {
+                    seenPrimaryURLs.insert(primary.url)
+                    extractedPrimary.append(primary)
                 }
             }
         }
+
+        fetchedResults.sort { $0.rank < $1.rank }
 
         if let hd = discoveredHDImage {
             imageCache[story.id] = hd
         }
 
+        let allExtractedParagraphs = fetchedResults.flatMap { $0.result.paragraphs }
         let finalPrimary = StoryEnrichmentAnalyzer.detectReferencedPrimarySources(
             title: story.title,
             summary: story.summary,
-            paragraphs: existingResume + extractedParagraphs,
+            paragraphs: existingResume + allExtractedParagraphs,
             existing: extractedPrimary
         )
 
         if !needsBrief {
-            return StoryBriefResult(paragraphs: existingResume, hdImageURL: discoveredHDImage, primarySources: finalPrimary)
+            return StoryBriefResult(
+                paragraphs: existingResume,
+                hdImageURL: discoveredHDImage,
+                primarySources: finalPrimary,
+                briefSourceName: defaultSourceName,
+                briefIsFullText: defaultIsFullText
+            )
         }
 
-        if let cachedParas = memoryCache[story.id], !cachedParas.isEmpty {
-            return StoryBriefResult(paragraphs: cachedParas, hdImageURL: discoveredHDImage, primarySources: finalPrimary)
+        if let cached = memoryCache[story.id], !cached.paragraphs.isEmpty {
+            return StoryBriefResult(
+                paragraphs: cached.paragraphs,
+                hdImageURL: discoveredHDImage,
+                primarySources: finalPrimary,
+                briefSourceName: cached.sourceName ?? defaultSourceName,
+                briefIsFullText: cached.isFullText
+            )
         }
 
-        var combined = extractedParagraphs
-        if combined.count < 2 {
-            let rssFallback = story.articles
-                .map(\.summary)
-                .filter { $0.count >= 50 }
-            combined.append(contentsOf: rssFallback)
-        }
-        if combined.isEmpty, let prebuilt = story.resume {
-            combined.append(contentsOf: prebuilt)
-        }
-        if combined.isEmpty && !story.summary.isEmpty {
-            combined.append(story.summary)
+        // 1. Prefer a single free/open non-paywalled article with clean verbatim journalist paragraphs
+        for entry in fetchedResults {
+            let isPaywalledArticle = entry.result.detectedPaywall
+                || entry.article.effectivelyPaywalled
+                || entry.article.source.access == "paywall"
+            if isPaywalledArticle { continue }
+
+            let selected = Self.selectSummaryParagraphs(
+                candidates: entry.result.paragraphs,
+                headline: story.title,
+                leadSummary: entry.article.summary.isEmpty ? story.summary : entry.article.summary
+            )
+            let totalChars = selected.reduce(0) { $0 + $1.count }
+            if selected.count >= 2 && totalChars >= 260 {
+                let sourceName = entry.article.source.name
+                memoryCache[story.id] = CachedBrief(paragraphs: selected, sourceName: sourceName, isFullText: true)
+                saveDiskCache()
+                let updatedPrimary = StoryEnrichmentAnalyzer.detectReferencedPrimarySources(
+                    title: story.title,
+                    summary: story.summary,
+                    paragraphs: selected,
+                    existing: finalPrimary
+                )
+                return StoryBriefResult(
+                    paragraphs: selected,
+                    hdImageURL: discoveredHDImage,
+                    primarySources: updatedPrimary,
+                    briefSourceName: sourceName,
+                    briefIsFullText: true
+                )
+            }
         }
 
-        let selected = Self.selectSummaryParagraphs(
-            candidates: combined,
+        // 2. Otherwise fall back to public excerpts (preferring non-paywalled RSS summaries) and mark briefIsFullText = false
+        var fallbackCandidates: [String] = []
+        var fallbackSourceName: String?
+
+        let orderedForFallback = Self.prioritizedArticles(from: story.articles)
+        for art in orderedForFallback where art.summary.count >= 50 && !Self.containsPaywallSignal(art.summary) {
+            if fallbackSourceName == nil {
+                fallbackSourceName = art.source.name
+            }
+            fallbackCandidates.append(art.summary)
+        }
+
+        if fallbackCandidates.isEmpty {
+            for entry in fetchedResults {
+                if let excerpt = entry.result.publicExcerpt, excerpt.count >= 45 {
+                    if fallbackSourceName == nil {
+                        fallbackSourceName = entry.article.source.name
+                    }
+                    fallbackCandidates.append(excerpt)
+                }
+            }
+        }
+
+        if fallbackCandidates.isEmpty, let prebuilt = story.resume, !prebuilt.isEmpty {
+            fallbackCandidates.append(contentsOf: prebuilt)
+            fallbackSourceName = fallbackSourceName ?? story.briefSourceName ?? story.leadSource.name
+        }
+        if fallbackCandidates.isEmpty && !story.summary.isEmpty {
+            fallbackCandidates.append(story.summary)
+            fallbackSourceName = fallbackSourceName ?? story.leadSource.name
+        }
+
+        let selectedFallback = Self.selectSummaryParagraphs(
+            candidates: fallbackCandidates,
             headline: story.title,
             leadSummary: story.summary
         )
+        let finalParas = selectedFallback.isEmpty
+            ? (story.summary.isEmpty ? [] : [story.summary])
+            : selectedFallback
+        let resolvedSourceName = fallbackSourceName ?? defaultSourceName
+        let resolvedIsFullText = false
 
-        if selected.count >= 2 {
-            memoryCache[story.id] = selected
+        if !finalParas.isEmpty {
+            memoryCache[story.id] = CachedBrief(
+                paragraphs: finalParas,
+                sourceName: resolvedSourceName,
+                isFullText: resolvedIsFullText
+            )
             saveDiskCache()
         }
 
-        let finalParas = selected.isEmpty ? (story.summary.isEmpty ? [] : [story.summary]) : selected
         let updatedPrimary = StoryEnrichmentAnalyzer.detectReferencedPrimarySources(
             title: story.title,
             summary: story.summary,
             paragraphs: finalParas,
             existing: finalPrimary
         )
-        return StoryBriefResult(paragraphs: finalParas, hdImageURL: discoveredHDImage, primarySources: updatedPrimary)
+        return StoryBriefResult(
+            paragraphs: finalParas,
+            hdImageURL: discoveredHDImage,
+            primarySources: updatedPrimary,
+            briefSourceName: resolvedSourceName,
+            briefIsFullText: resolvedIsFullText
+        )
+    }
+
+    private static func accessSortRank(_ article: ArticleItem) -> Int {
+        if article.effectivelyPaywalled || article.source.access == "paywall" {
+            return 3
+        }
+        switch article.source.access {
+        case "free": return 0
+        case nil: return 1
+        case "metered": return 2
+        default: return 1
+        }
+    }
+
+    private static func factualitySortRank(_ rating: FactualityRating) -> Int {
+        switch rating {
+        case .high: return 0
+        case .mostlyFactual: return 1
+        case .mixed: return 2
+        }
+    }
+
+    private static func prioritizedArticles(from articles: [ArticleItem]) -> [ArticleItem] {
+        articles.enumerated().sorted { lhs, rhs in
+            let lAccess = accessSortRank(lhs.element)
+            let rAccess = accessSortRank(rhs.element)
+            if lAccess != rAccess { return lAccess < rAccess }
+
+            let lFact = factualitySortRank(lhs.element.source.factuality)
+            let rFact = factualitySortRank(rhs.element.source.factuality)
+            if lFact != rFact { return lFact < rFact }
+
+            return lhs.offset < rhs.offset
+        }.map(\.element)
+    }
+
+    private static func prioritizedDirectArticles(from articles: [ArticleItem]) -> [ArticleItem] {
+        prioritizedArticles(from: articles.filter { !$0.url.contains("news.google.com") })
     }
 
     private static func looksLowRes(_ url: String?) -> Bool {
@@ -140,9 +327,14 @@ actor StoryBriefService {
     }
 
     static func fetchAndExtract(from url: URL) async -> (paragraphs: [String], ogImage: String?, primarySources: [PrimarySourceItem]) {
+        let detailed = await fetchAndExtractDetailed(from: url)
+        return (detailed.paragraphs, detailed.ogImage, detailed.primarySources)
+    }
+
+    private static func fetchAndExtractDetailed(from url: URL) async -> ExtractedPageResult {
         var request = URLRequest(url: url, cachePolicy: .returnCacheDataElseLoad, timeoutInterval: 6.0)
         request.setValue(
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 SiftNews/1.0",
             forHTTPHeaderField: "User-Agent"
         )
         request.setValue("fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7", forHTTPHeaderField: "Accept-Language")
@@ -150,22 +342,76 @@ actor StoryBriefService {
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
-                return ([], nil, [])
+                return ExtractedPageResult(paragraphs: [], ogImage: nil, primarySources: [], detectedPaywall: false, publicExcerpt: nil)
             }
             guard let html = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) else {
-                return ([], nil, [])
+                return ExtractedPageResult(paragraphs: [], ogImage: nil, primarySources: [], detectedPaywall: false, publicExcerpt: nil)
             }
 
             let ogImage = extractOGImage(from: html)
+            let publicExcerpt = extractMetaDescription(from: html)
             let primarySources = StoryEnrichmentAnalyzer.extractPrimarySourcesFromHTML(html, baseURL: url)
+
+            // Detect paywall signals without ever bypassing or scraping gated body content
+            if detectPaywallInHTML(html) {
+                return ExtractedPageResult(
+                    paragraphs: [],
+                    ogImage: ogImage,
+                    primarySources: primarySources,
+                    detectedPaywall: true,
+                    publicExcerpt: publicExcerpt
+                )
+            }
+
             var paragraphs = extractJSONLDArticleBody(from: html)
-            if paragraphs.count < 3 {
+            if paragraphs.count < 4 {
                 paragraphs.append(contentsOf: extractHTMLParagraphs(from: html))
             }
-            return (paragraphs, ogImage, primarySources)
+            return ExtractedPageResult(
+                paragraphs: paragraphs,
+                ogImage: ogImage,
+                primarySources: primarySources,
+                detectedPaywall: false,
+                publicExcerpt: publicExcerpt
+            )
         } catch {
-            return ([], nil, [])
+            return ExtractedPageResult(paragraphs: [], ogImage: nil, primarySources: [], detectedPaywall: false, publicExcerpt: nil)
         }
+    }
+
+    static func containsPaywallSignal(_ text: String) -> Bool {
+        let lower = text.lowercased()
+        return paywallSignalTokens.contains(where: { lower.contains($0) })
+    }
+
+    private static func detectPaywallInHTML(_ html: String) -> Bool {
+        let freeFalsePattern = #""isAccessibleForFree"\s*:\s*(?:false|"false")"#
+        if html.range(of: freeFalsePattern, options: [.regularExpression, .caseInsensitive]) != nil {
+            return true
+        }
+        return containsPaywallSignal(html)
+    }
+
+    private static func extractMetaDescription(from html: String) -> String? {
+        let patterns = [
+            #"<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']"#,
+            #"<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:description["']"#,
+            #"<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']"#,
+            #"<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']"#
+        ]
+        for pattern in patterns {
+            if let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]),
+               let match = regex.firstMatch(in: html, range: NSRange(html.startIndex..., in: html)),
+               let range = Range(match.range(at: 1), in: html) {
+                let clean = decodeHTMLEntities(String(html[range]))
+                    .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                if clean.count >= 45 && !containsPaywallSignal(clean) {
+                    return clean
+                }
+            }
+        }
+        return nil
     }
 
     private static func extractOGImage(from html: String) -> String? {
@@ -300,28 +546,38 @@ actor StoryBriefService {
             }
         }
 
-        guard unique.count > 4 else { return unique }
+        guard unique.count > 6 else {
+            var trimmed: [String] = []
+            var totalChars = 0
+            for para in unique {
+                if totalChars + para.count > 1800 && trimmed.count >= 2 { break }
+                trimmed.append(para)
+                totalChars += para.count
+            }
+            return trimmed
+        }
 
         let anchorTokens = tokens(in: "\(headline) \(leadSummary)")
         let scored = unique.enumerated().map { idx, para -> (idx: Int, score: Double, text: String) in
             let pTokens = tokens(in: para)
             let overlap = anchorTokens.isEmpty ? 0.0 : Double(pTokens.intersection(anchorTokens).count) / Double(max(1, anchorTokens.count))
-            let positionBoost = max(0.0, 1.0 - (Double(idx) * 0.14))
-            return (idx, overlap * 1.6 + positionBoost, para)
+            let positionBoost = max(0.0, 1.0 - (Double(idx) * 0.12))
+            return (idx, overlap * 1.5 + positionBoost, para)
         }
 
         let topIndices = Set(
             scored.sorted(by: { $0.score > $1.score })
-                .prefix(4)
+                .prefix(6)
                 .map(\.idx)
         )
 
         var chosen: [String] = []
         var totalChars = 0
         for (idx, para) in unique.enumerated() where topIndices.contains(idx) {
-            if totalChars > 1100 && chosen.count >= 2 { break }
+            if totalChars + para.count > 1800 && chosen.count >= 4 { break }
             chosen.append(para)
             totalChars += para.count
+            if chosen.count >= 6 { break }
         }
         return chosen
     }
@@ -375,7 +631,7 @@ actor StoryBriefService {
         hasLoadedDiskCache = true
         guard let url = cacheFileURL(),
               let data = try? Data(contentsOf: url),
-              let decoded = try? JSONDecoder().decode([String: [String]].self, from: data) else {
+              let decoded = try? JSONDecoder().decode([String: CachedBrief].self, from: data) else {
             return
         }
         memoryCache = decoded
@@ -401,6 +657,6 @@ actor StoryBriefService {
         if !fm.fileExists(atPath: dir.path) {
             try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
         }
-        return dir.appendingPathComponent("brief_cache.json")
+        return dir.appendingPathComponent("brief_cache_v2.json")
     }
 }

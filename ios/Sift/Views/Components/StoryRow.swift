@@ -93,7 +93,15 @@ struct StoryRow: View {
                 }
             }
 
-            Spacer()
+            Spacer(minLength: 6)
+
+            if story.briefIsFullText == true {
+                Text("FREE TEXT")
+                    .font(.system(size: 9.5, weight: .medium))
+                    .tracking(0.6)
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                    .lineLimit(1)
+            }
         }
     }
 }

@@ -99,6 +99,11 @@ struct SourceConfig: Codable, Identifiable, Hashable {
     let factuality: FactualityRating
     let ownership: String?
     let country: String?
+    let access: String?
+
+    var isPaywalledSource: Bool {
+        access == "paywall" || access == "metered"
+    }
 
     var summary: SourceSummary {
         SourceSummary(
@@ -108,7 +113,8 @@ struct SourceConfig: Codable, Identifiable, Hashable {
             bias: bias,
             factuality: factuality,
             ownership: ownership,
-            country: country
+            country: country,
+            access: access
         )
     }
 }
@@ -121,6 +127,7 @@ struct SourceSummary: Codable, Identifiable, Hashable {
     let factuality: FactualityRating
     let ownership: String?
     let country: String?
+    let access: String?
 
     init(
         id: String,
@@ -129,7 +136,8 @@ struct SourceSummary: Codable, Identifiable, Hashable {
         bias: BiasRating,
         factuality: FactualityRating,
         ownership: String?,
-        country: String? = nil
+        country: String? = nil,
+        access: String? = nil
     ) {
         self.id = id
         self.name = name
@@ -138,6 +146,11 @@ struct SourceSummary: Codable, Identifiable, Hashable {
         self.factuality = factuality
         self.ownership = ownership
         self.country = country
+        self.access = access
+    }
+
+    var isPaywalledSource: Bool {
+        access == "paywall" || access == "metered"
     }
 
     var countryFlag: String? {
@@ -154,6 +167,31 @@ struct ArticleItem: Codable, Identifiable, Hashable {
     let publishedAt: String
     let imageUrl: String?
     let source: SourceSummary
+    let isPaywalled: Bool?
+
+    init(
+        id: String,
+        title: String,
+        summary: String,
+        url: String,
+        publishedAt: String,
+        imageUrl: String?,
+        source: SourceSummary,
+        isPaywalled: Bool? = nil
+    ) {
+        self.id = id
+        self.title = title
+        self.summary = summary
+        self.url = url
+        self.publishedAt = publishedAt
+        self.imageUrl = imageUrl
+        self.source = source
+        self.isPaywalled = isPaywalled
+    }
+
+    var effectivelyPaywalled: Bool {
+        isPaywalled ?? (source.access == "paywall")
+    }
 
     var parsedDate: Date {
         EditorialDateParser.parse(publishedAt) ?? .distantPast
@@ -309,6 +347,10 @@ struct StoryItem: Codable, Identifiable, Hashable {
     let countryPerspectives: [CountryPerspectiveItem]?
     let primarySources: [PrimarySourceItem]?
     let isLiveSearch: Bool?
+    let briefSourceName: String?
+    let briefIsFullText: Bool?
+    let freeArticleUrl: String?
+    let freeArticleSourceName: String?
 
     init(
         id: String,
@@ -328,7 +370,11 @@ struct StoryItem: Codable, Identifiable, Hashable {
         framingComparison: FramingComparison? = nil,
         countryPerspectives: [CountryPerspectiveItem]? = nil,
         primarySources: [PrimarySourceItem]? = nil,
-        isLiveSearch: Bool? = nil
+        isLiveSearch: Bool? = nil,
+        briefSourceName: String? = nil,
+        briefIsFullText: Bool? = nil,
+        freeArticleUrl: String? = nil,
+        freeArticleSourceName: String? = nil
     ) {
         self.id = id
         self.title = title
@@ -348,6 +394,10 @@ struct StoryItem: Codable, Identifiable, Hashable {
         self.countryPerspectives = countryPerspectives
         self.primarySources = primarySources
         self.isLiveSearch = isLiveSearch
+        self.briefSourceName = briefSourceName
+        self.briefIsFullText = briefIsFullText
+        self.freeArticleUrl = freeArticleUrl
+        self.freeArticleSourceName = freeArticleSourceName
     }
 
     var parsedDate: Date {

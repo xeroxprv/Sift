@@ -10,8 +10,11 @@ struct StoryDetailView: View {
     let story: StoryItem
 
     @State private var activeArticle: ArticleItem?
+    @State private var activeFreeArticleURL: IdentifiableURL?
     @State private var activePrimaryURL: IdentifiableURL?
     @State private var resumeParagraphs: [String] = []
+    @State private var briefSourceName: String?
+    @State private var briefIsFullText: Bool?
     @State private var discoveredPrimarySources: [PrimarySourceItem] = []
     @State private var hdImageURL: String?
     @State private var isLoadingBrief = false
@@ -48,6 +51,32 @@ struct StoryDetailView: View {
             return prebuilt
         }
         return story.summary.isEmpty ? [] : [story.summary]
+    }
+
+    private var effectiveBriefSourceName: String {
+        briefSourceName ?? story.briefSourceName ?? story.leadSource.name
+    }
+
+    private var effectiveBriefIsFullText: Bool {
+        if let loaded = briefIsFullText { return loaded }
+        if let preset = story.briefIsFullText { return preset }
+        if let lead = story.articles.first, lead.effectivelyPaywalled { return false }
+        return displayedParagraphs.count >= 2 && displayedParagraphs.reduce(0, { $0 + $1.count }) >= 360
+    }
+
+    private var freeAlternative: (article: ArticleItem?, url: URL, sourceName: String)? {
+        if let freeURLStr = story.freeArticleUrl, let freeURL = URL(string: freeURLStr) {
+            if let matched = story.articles.first(where: { $0.url == freeURLStr }) {
+                return (matched, freeURL, story.freeArticleSourceName ?? matched.source.name)
+            }
+            return (nil, freeURL, story.freeArticleSourceName ?? "Free Source")
+        }
+        let nonPaywalled = story.articles.filter { !$0.effectivelyPaywalled && $0.source.access != "paywall" }
+        if let best = nonPaywalled.first(where: { $0.source.access == "free" }) ?? nonPaywalled.first,
+           let url = URL(string: best.url) {
+            return (best, url, best.source.name)
+        }
+        return nil
     }
 
     private var effectiveImageURL: URL? {
@@ -153,6 +182,10 @@ struct StoryDetailView: View {
                     .ignoresSafeArea()
             }
         }
+        .sheet(item: $activeFreeArticleURL) { target in
+            SafariView(url: target.url, entersReaderIfAvailable: true)
+                .ignoresSafeArea()
+        }
         .sheet(item: $activePrimaryURL) { target in
             SafariView(url: target.url, entersReaderIfAvailable: false)
                 .ignoresSafeArea()
@@ -170,6 +203,8 @@ struct StoryDetailView: View {
             if !initial.isEmpty {
                 resumeParagraphs = initial
             }
+            briefSourceName = story.briefSourceName
+            briefIsFullText = story.briefIsFullText
             if let prePrimary = story.primarySources {
                 discoveredPrimarySources = prePrimary
             }
@@ -179,6 +214,12 @@ struct StoryDetailView: View {
             let briefResult = await StoryBriefService.shared.brief(for: story)
             if !briefResult.paragraphs.isEmpty {
                 resumeParagraphs = briefResult.paragraphs
+            }
+            if let resolvedSource = briefResult.briefSourceName {
+                briefSourceName = resolvedSource
+            }
+            if let resolvedFull = briefResult.briefIsFullText {
+                briefIsFullText = resolvedFull
             }
             if let upgraded = briefResult.hdImageURL {
                 hdImageURL = upgraded
@@ -248,19 +289,41 @@ struct StoryDetailView: View {
     }
 
     private var storyResumeSection: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Text("STORY BRIEF")
-                    .font(EditorialTheme.metaLabel())
-                    .tracking(1.2)
+        let freeAccent = Color(red: 0.24, green: 0.52, blue: 0.38)
+        let leadArticle = story.articles.first
+        let leadIsPaywalled = (leadArticle?.effectivelyPaywalled ?? (story.leadSource.access == "paywall")) || !effectiveBriefIsFullText
+
+        return VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 8) {
+                    Text("STORY BRIEF")
+                        .font(EditorialTheme.metaLabel())
+                        .tracking(1.2)
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+
+                    Spacer(minLength: 8)
+
+                    if isLoadingBrief {
+                        ProgressView()
+                            .controlSize(.mini)
+                            .tint(EditorialTheme.tertiaryInk)
+                    }
+                }
+
+                HStack(spacing: 5) {
+                    Image(systemName: effectiveBriefIsFullText ? "checkmark.circle.fill" : "lock.fill")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(effectiveBriefIsFullText ? freeAccent : EditorialTheme.biasRight)
+
+                    Text(
+                        effectiveBriefIsFullText
+                            ? "Real text · \(effectiveBriefSourceName)"
+                            : "Public excerpt · \(effectiveBriefSourceName) · Paywall"
+                    )
+                    .font(.system(size: 11.5, weight: .medium))
                     .foregroundStyle(EditorialTheme.secondaryInk)
-
-                Spacer()
-
-                if isLoadingBrief {
-                    ProgressView()
-                        .controlSize(.mini)
-                        .tint(EditorialTheme.tertiaryInk)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
                 }
             }
 
@@ -277,16 +340,75 @@ struct StoryDetailView: View {
                 }
             }
 
-            if let leadArticle = story.articles.first {
+            if leadIsPaywalled, let freeAlt = freeAlternative {
+                VStack(alignment: .leading, spacing: 8) {
+                    Button {
+                        if let matched = freeAlt.article {
+                            store.recordArticleRead(matched)
+                        }
+                        activeFreeArticleURL = IdentifiableURL(url: freeAlt.url)
+                    } label: {
+                        HStack(spacing: 8) {
+                            Text("Read Free Full Article at \(freeAlt.sourceName)")
+                                .font(.system(size: 13.5, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.canvas)
+                                .lineLimit(1)
+                                .truncationMode(.tail)
+                            Spacer(minLength: 6)
+                            Image(systemName: "arrow.up.right")
+                                .font(.system(size: 11.5, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.canvas.opacity(0.85))
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 12)
+                        .background(EditorialTheme.ink)
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+
+                    if let leadArticle, leadArticle.url != freeAlt.url.absoluteString {
+                        Button {
+                            open(article: leadArticle)
+                        } label: {
+                            HStack(spacing: 6) {
+                                Text("Original at \(leadArticle.source.name) (Subscriber)")
+                                    .font(.system(size: 12.5, weight: .medium))
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
+                                Spacer(minLength: 6)
+                                Image(systemName: "arrow.up.right")
+                                    .font(.system(size: 10.5, weight: .medium))
+                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                            }
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 9.5)
+                            .background(EditorialTheme.elevatedSurface)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                            )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.top, 2)
+            } else if let leadArticle {
                 Button {
                     open(article: leadArticle)
                 } label: {
                     HStack {
-                        Text("Read full original at \(leadArticle.source.name)")
-                            .font(.system(size: 13.5, weight: .medium))
-                            .foregroundStyle(EditorialTheme.secondaryInk)
-                            .lineLimit(1)
-                        Spacer()
+                        Text(
+                            leadArticle.effectivelyPaywalled
+                                ? "Read original at \(leadArticle.source.name) (Paywall)"
+                                : "Read full original at \(leadArticle.source.name)"
+                        )
+                        .font(.system(size: 13.5, weight: .medium))
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        Spacer(minLength: 6)
                         Image(systemName: "arrow.up.right")
                             .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(EditorialTheme.tertiaryInk)
@@ -534,10 +656,11 @@ struct StoryDetailView: View {
 
             VStack(spacing: 0) {
                 ForEach(Array(story.articles.enumerated()), id: \.element.id) { idx, article in
+                    let isPaywalled = article.effectivelyPaywalled || article.source.access == "paywall"
                     Button {
                         open(article: article)
                     } label: {
-                        HStack(alignment: .top, spacing: 12) {
+                        HStack(alignment: .top, spacing: 10) {
                             VStack(alignment: .leading, spacing: 5) {
                                 HStack(spacing: 6) {
                                     Circle()
@@ -551,21 +674,32 @@ struct StoryDetailView: View {
                                         .font(.system(size: 13, weight: .semibold))
                                         .foregroundStyle(EditorialTheme.ink)
                                         .lineLimit(1)
-                                    Text("·")
-                                        .foregroundStyle(EditorialTheme.tertiaryInk)
-                                    Text(article.source.bias.label)
-                                        .font(EditorialTheme.caption())
-                                        .foregroundStyle(EditorialTheme.secondaryInk)
-                                        .lineLimit(1)
-                                    Spacer()
+                                        .truncationMode(.tail)
+                                        .layoutPriority(1)
+                                    accessMicroPill(isPaywalled: isPaywalled)
+                                    Spacer(minLength: 4)
                                     Text(article.publishedDisplay)
                                         .font(.system(size: 11, weight: .medium))
                                         .foregroundStyle(EditorialTheme.tertiaryInk)
                                         .lineLimit(1)
+                                        .minimumScaleFactor(0.85)
                                 }
 
-                                if let ownership = article.source.ownership {
-                                    OwnershipMicroLabel(ownership: ownership)
+                                HStack(spacing: 5) {
+                                    Text(article.source.bias.label)
+                                        .font(EditorialTheme.caption())
+                                        .foregroundStyle(EditorialTheme.secondaryInk)
+                                        .lineLimit(1)
+                                    if let ownership = article.source.ownership, !ownership.isEmpty {
+                                        Text("·")
+                                            .font(.system(size: 11))
+                                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                                        Text(ownership)
+                                            .font(.system(size: 11, weight: .regular))
+                                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                                            .lineLimit(1)
+                                            .truncationMode(.tail)
+                                    }
                                 }
 
                                 Text(article.title)
@@ -573,7 +707,9 @@ struct StoryDetailView: View {
                                     .foregroundStyle(EditorialTheme.secondaryInk)
                                     .multilineTextAlignment(.leading)
                                     .lineLimit(2)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
                             }
+                            .frame(maxWidth: .infinity, alignment: .leading)
 
                             Image(systemName: "arrow.up.right")
                                 .font(.system(size: 11, weight: .medium))
@@ -592,6 +728,21 @@ struct StoryDetailView: View {
                 }
             }
         }
+    }
+
+    private func accessMicroPill(isPaywalled: Bool) -> some View {
+        let tint = isPaywalled
+            ? EditorialTheme.biasRight
+            : Color(red: 0.24, green: 0.52, blue: 0.38)
+        return Text(isPaywalled ? "PAYWALL" : "FREE")
+            .font(.system(size: 9, weight: .semibold))
+            .tracking(0.5)
+            .foregroundStyle(tint)
+            .padding(.horizontal, 5.5)
+            .padding(.vertical, 2)
+            .background(tint.opacity(0.11))
+            .clipShape(Capsule())
+            .fixedSize()
     }
 
     private func storySoFarSection(timeline: [TimelineMilestone]) -> some View {

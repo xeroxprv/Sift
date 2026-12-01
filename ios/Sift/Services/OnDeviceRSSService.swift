@@ -313,18 +313,23 @@ enum OnDeviceRSSService {
 
             let perspective = buildPerspective(for: sorted, lead: lead)
             let articles = sorted.map { art in
-                ArticleItem(
+                let isPaywalled = (art.source.access == "paywall")
+                    || hasPaywallSignal(in: "\(art.title) \(art.summary) \(art.fullText)")
+                return ArticleItem(
                     id: art.id,
                     title: art.title,
                     summary: art.summary,
                     url: art.url,
                     publishedAt: EditorialDateParser.isoString(from: art.publishedAt),
                     imageUrl: art.imageUrl,
-                    source: art.source
+                    source: art.source,
+                    isPaywalled: isPaywalled
                 )
             }
 
-            let resumeParagraphs = buildInitialResume(from: sorted, fallbackSummary: summary)
+            let briefDraft = buildInitialResume(from: sorted, lead: lead, fallbackSummary: summary)
+            let resumeParagraphs = briefDraft.paragraphs
+            let bestFreeArticle = pickBestFreeArticle(in: articles)
             let timeline = buildTimeline(from: sorted, lead: lead)
             let storyID = sorted.map(\.url).sorted().joined(separator: "|")
             let ageHours = max(0.0, now.timeIntervalSince(leadPublished) / 3600.0)
@@ -344,7 +349,11 @@ enum OnDeviceRSSService {
                 biasBreakdown: breakdown,
                 perspective: perspective,
                 visionComparison: nil,
-                timeline: timeline
+                timeline: timeline,
+                briefSourceName: briefDraft.sourceName,
+                briefIsFullText: briefDraft.isFullText,
+                freeArticleUrl: bestFreeArticle?.url,
+                freeArticleSourceName: bestFreeArticle?.source.name
             )
             let framing = StoryEnrichmentAnalyzer.framingComparison(for: baseItem)
             let countries = StoryEnrichmentAnalyzer.countryPerspectives(for: articles, isFrench: lead.region == "fr")
@@ -371,7 +380,11 @@ enum OnDeviceRSSService {
                 timeline: baseItem.timeline,
                 framingComparison: framing,
                 countryPerspectives: countries,
-                primarySources: primaryRefs.isEmpty ? nil : primaryRefs
+                primarySources: primaryRefs.isEmpty ? nil : primaryRefs,
+                briefSourceName: briefDraft.sourceName,
+                briefIsFullText: briefDraft.isFullText,
+                freeArticleUrl: bestFreeArticle?.url,
+                freeArticleSourceName: bestFreeArticle?.source.name
             )
             ranked.append((score, item))
         }
@@ -382,45 +395,197 @@ enum OnDeviceRSSService {
             .map(\.1)
     }
 
-    private static func buildInitialResume(from cluster: [RawRSSArticle], fallbackSummary: String) -> [String] {
+    static func hasPaywallSignal(in text: String) -> Bool {
+        let lower = text.lowercased()
+        let signals = [
+            "réservé à nos abonnés",
+            "réservé aux abonnés",
+            "cet article est réservé",
+            "subscribe to continue reading",
+            "already a subscriber",
+            "pour lire la suite"
+        ]
+        return signals.contains(where: { lower.contains($0) })
+    }
+
+    static func inferAccess(name: String, domain: String) -> String {
+        let hay = "\(name) \(domain)".lowercased()
+        let paywallTokens = [
+            "wall street journal", "wsj", "financial times", "ft.com",
+            "economist", "bloomberg", "les échos", "les echos", "lesechos",
+            "mediapart", "le point", "lepoint", "l'express", "lexpress",
+            "the times", "thetimes", "telegraph", "barron's", "barrons",
+            "challenges", "l'opinion", "lopinion", "courrier international",
+            "le parisien", "leparisien", "the information"
+        ]
+        if paywallTokens.contains(where: { hay.contains($0) }) {
+            return "paywall"
+        }
+
+        let meteredTokens = [
+            "new york times", "nytimes", "washington post", "washingtonpost",
+            "le monde", "lemonde", "le figaro", "lefigaro",
+            "la croix", "la-croix", "libération", "liberation",
+            "l'humanité", "humanite", "the atlantic", "new yorker",
+            "wired", "foreign policy", "haaretz"
+        ]
+        if meteredTokens.contains(where: { hay.contains($0) }) {
+            return "metered"
+        }
+
+        return "free"
+    }
+
+    private static func factualityRank(_ rating: FactualityRating) -> Int {
+        switch rating {
+        case .high: return 0
+        case .mostlyFactual: return 1
+        case .mixed: return 2
+        }
+    }
+
+    private static func pickBestFreeArticle(in articles: [ArticleItem]) -> ArticleItem? {
+        let freeCandidates = articles.filter { !$0.effectivelyPaywalled && $0.source.access != "paywall" }
+        return freeCandidates.min { a, b in
+            let aAccess = a.source.access == "free" ? 0 : (a.source.access == nil ? 1 : 2)
+            let bAccess = b.source.access == "free" ? 0 : (b.source.access == nil ? 1 : 2)
+            if aAccess != bAccess { return aAccess < bAccess }
+
+            let aDirect = !a.url.contains("news.google.com") ? 0 : 1
+            let bDirect = !b.url.contains("news.google.com") ? 0 : 1
+            if aDirect != bDirect { return aDirect < bDirect }
+
+            let aFact = factualityRank(a.source.factuality)
+            let bFact = factualityRank(b.source.factuality)
+            if aFact != bFact { return aFact < bFact }
+
+            return a.summary.count > b.summary.count
+        }
+    }
+
+    private static func buildInitialResume(
+        from cluster: [RawRSSArticle],
+        lead: RawRSSArticle,
+        fallbackSummary: String
+    ) -> (paragraphs: [String], sourceName: String?, isFullText: Bool) {
+        let prioritized = cluster.sorted { a, b in
+            let aPaywalled = (a.source.access == "paywall") || hasPaywallSignal(in: "\(a.title) \(a.summary) \(a.fullText)")
+            let bPaywalled = (b.source.access == "paywall") || hasPaywallSignal(in: "\(b.title) \(b.summary) \(b.fullText)")
+            if aPaywalled != bPaywalled { return !aPaywalled }
+
+            let aTier = a.source.access == "free" ? 0 : (a.source.access == nil ? 1 : 2)
+            let bTier = b.source.access == "free" ? 0 : (b.source.access == nil ? 1 : 2)
+            if aTier != bTier { return aTier < bTier }
+
+            let aLen = a.fullText.isEmpty ? a.summary.count : a.fullText.count
+            let bLen = b.fullText.isEmpty ? b.summary.count : b.fullText.count
+            if aLen != bLen { return aLen > bLen }
+
+            return factualityRank(a.source.factuality) < factualityRank(b.source.factuality)
+        }
+
+        // First try to build a clean multi-paragraph verbatim brief from a single open/free article
+        for article in prioritized {
+            let isPaywalled = (article.source.access == "paywall")
+                || hasPaywallSignal(in: "\(article.title) \(article.summary) \(article.fullText)")
+            if isPaywalled { continue }
+
+            let sourceText = article.fullText.isEmpty ? article.summary : article.fullText
+            let paras = extractCleanParagraphs(from: sourceText, maxParagraphs: 6, maxChars: 1800)
+            let totalChars = paras.reduce(0) { $0 + $1.count }
+            if paras.count >= 2 && totalChars >= 280 {
+                return (paras, article.source.name, true)
+            }
+        }
+
+        // Otherwise build a public excerpt from the best available article (preferring non-paywalled)
         var paragraphs: [String] = []
         var seenPrefixes = Set<String>()
+        var primarySourceName: String?
 
-        for article in cluster {
+        for article in prioritized {
             let sourceText = article.fullText.isEmpty ? article.summary : article.fullText
-            let sentences = sourceText.components(separatedBy: ". ")
-            var buf = ""
-            for sentence in sentences {
-                let trimmed = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard !trimmed.isEmpty else { continue }
-                let piece = trimmed.hasSuffix(".") || trimmed.hasSuffix("!") || trimmed.hasSuffix("?") ? trimmed : "\(trimmed)."
-                if buf.isEmpty {
-                    buf = piece
-                } else if buf.count + piece.count < 280 {
-                    buf += " \(piece)"
-                } else {
-                    let sig = String(buf.lowercased().prefix(56))
-                    if !seenPrefixes.contains(sig) {
-                        seenPrefixes.insert(sig)
-                        paragraphs.append(buf)
+            let candidateParas = extractCleanParagraphs(from: sourceText, maxParagraphs: 4, maxChars: 1200)
+            for para in candidateParas {
+                let sig = String(para.lowercased().prefix(56))
+                if seenPrefixes.insert(sig).inserted {
+                    if primarySourceName == nil {
+                        primarySourceName = article.source.name
                     }
-                    buf = piece
+                    paragraphs.append(para)
                 }
-            }
-            if !buf.isEmpty {
-                let sig = String(buf.lowercased().prefix(56))
-                if !seenPrefixes.contains(sig) {
-                    seenPrefixes.insert(sig)
-                    paragraphs.append(buf)
-                }
+                if paragraphs.count >= 4 { break }
             }
             if paragraphs.count >= 4 { break }
         }
 
         if paragraphs.isEmpty && !fallbackSummary.isEmpty {
-            return [fallbackSummary]
+            return ([fallbackSummary], lead.source.name, false)
         }
-        return Array(paragraphs.prefix(4))
+
+        let chosenName = primarySourceName ?? lead.source.name
+        let topNonPaywalled = prioritized.first.map {
+            $0.source.access != "paywall" && !hasPaywallSignal(in: "\($0.title) \($0.summary) \($0.fullText)")
+        } ?? false
+        let totalChars = paragraphs.reduce(0) { $0 + $1.count }
+        let isFull = topNonPaywalled && paragraphs.count >= 2 && totalChars >= 360
+        return (Array(paragraphs.prefix(6)), chosenName, isFull)
+    }
+
+    private static func extractCleanParagraphs(from raw: String, maxParagraphs: Int, maxChars: Int) -> [String] {
+        let trimmedRaw = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedRaw.isEmpty else { return [] }
+
+        let blocks = trimmedRaw
+            .components(separatedBy: "\n\n")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { $0.count >= 45 && !hasPaywallSignal(in: $0) }
+
+        var paragraphs: [String] = []
+        var seenPrefixes = Set<String>()
+        var totalChars = 0
+
+        if blocks.count >= 2 {
+            for block in blocks {
+                let sig = String(block.lowercased().prefix(56))
+                guard seenPrefixes.insert(sig).inserted else { continue }
+                if totalChars + block.count > maxChars && paragraphs.count >= 2 { break }
+                paragraphs.append(block)
+                totalChars += block.count
+                if paragraphs.count >= maxParagraphs { break }
+            }
+            return paragraphs
+        }
+
+        let single = trimmedRaw.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+        let sentences = single.components(separatedBy: ". ")
+        var buf = ""
+        for sentence in sentences {
+            let trimmed = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty, !hasPaywallSignal(in: trimmed) else { continue }
+            let piece = trimmed.hasSuffix(".") || trimmed.hasSuffix("!") || trimmed.hasSuffix("?") ? trimmed : "\(trimmed)."
+            if buf.isEmpty {
+                buf = piece
+            } else if buf.count + piece.count < 320 {
+                buf += " \(piece)"
+            } else {
+                let sig = String(buf.lowercased().prefix(56))
+                if seenPrefixes.insert(sig).inserted {
+                    if totalChars + buf.count > maxChars && paragraphs.count >= 2 { break }
+                    paragraphs.append(buf)
+                    totalChars += buf.count
+                }
+                buf = piece
+                if paragraphs.count >= maxParagraphs { break }
+            }
+        }
+        if !buf.isEmpty && paragraphs.count < maxParagraphs {
+            let sig = String(buf.lowercased().prefix(56))
+            if seenPrefixes.insert(sig).inserted {
+                paragraphs.append(buf)
+            }
+        }
+        return paragraphs
     }
 
     private static func buildTimeline(from cluster: [RawRSSArticle], lead: RawRSSArticle) -> [TimelineMilestone]? {
@@ -481,6 +646,7 @@ enum OnDeviceRSSService {
 
         func makeSummary(from entry: DirectoryOutlet) -> SourceSummary {
             let country = entry.country ?? CountryFlagMapper.inferCountry(domain: entry.domain, outletName: entry.name)
+            let resolvedAccess = entry.access ?? inferAccess(name: entry.name, domain: entry.domain)
             return SourceSummary(
                 id: entry.domain,
                 name: entry.name,
@@ -488,7 +654,8 @@ enum OnDeviceRSSService {
                 bias: entry.bias,
                 factuality: entry.factuality,
                 ownership: entry.ownership,
-                country: country
+                country: country,
+                access: resolvedAccess
             )
         }
 
@@ -524,6 +691,7 @@ enum OnDeviceRSSService {
         let slug = key.components(separatedBy: CharacterSet.alphanumerics.inverted).joined()
         let domain = urlHost ?? "\(slug.isEmpty ? "outlet" : slug).news"
         let country = CountryFlagMapper.inferCountry(domain: domain, outletName: clean)
+        let resolvedAccess = inferAccess(name: clean, domain: domain)
         return SourceSummary(
             id: slug.isEmpty ? clean : slug,
             name: clean,
@@ -531,7 +699,8 @@ enum OnDeviceRSSService {
             bias: inferred,
             factuality: .mostlyFactual,
             ownership: "Independent media",
-            country: country
+            country: country,
+            access: resolvedAccess
         )
     }
 
@@ -574,6 +743,11 @@ struct DirectoryOutlet: Codable {
     let factuality: FactualityRating
     let ownership: String?
     let country: String?
+    let access: String?
+
+    var isPaywalledSource: Bool {
+        access == "paywall" || access == "metered"
+    }
 }
 
 private struct RawRSSArticle {
@@ -603,6 +777,7 @@ private final class RSSXMLParser: NSObject, XMLParserDelegate {
     private var currentElement = ""
     private var currentTitle = ""
     private var currentSummary = ""
+    private var currentContent = ""
     private var currentLink = ""
     private var currentDate = ""
     private var imageCandidates: [(width: Int, url: String)] = []
@@ -630,6 +805,7 @@ private final class RSSXMLParser: NSObject, XMLParserDelegate {
             isAtom = (name == "entry")
             currentTitle = ""
             currentSummary = ""
+            currentContent = ""
             currentLink = ""
             currentDate = ""
             imageCandidates = []
@@ -663,8 +839,10 @@ private final class RSSXMLParser: NSObject, XMLParserDelegate {
         switch currentElement {
         case "title":
             currentTitle += string
-        case "description", "summary", "content", "content:encoded":
+        case "description", "summary":
             currentSummary += string
+        case "content", "content:encoded":
+            currentContent += string
         case "link":
             if !isAtom { currentLink += string }
         case "pubdate", "published", "updated", "dc:date":
@@ -672,6 +850,11 @@ private final class RSSXMLParser: NSObject, XMLParserDelegate {
         default:
             break
         }
+    }
+
+    func parser(_ parser: XMLParser, foundCDATA CDATABlock: Data) {
+        guard insideItem, let str = String(data: CDATABlock, encoding: .utf8) else { return }
+        self.parser(parser, foundCharacters: str)
     }
 
     func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?, qualifiedName qName: String?) {
@@ -684,17 +867,20 @@ private final class RSSXMLParser: NSObject, XMLParserDelegate {
         guard !cleanTitle.isEmpty, cleanLink.hasPrefix("http") else { return }
 
         let chosenImage = imageCandidates.max(by: { $0.width < $1.width })?.url
+            ?? extractHTTPSImage(from: currentContent)
             ?? extractHTTPSImage(from: currentSummary)
 
-        var fullText = stripHTML(currentSummary)
+        let rawBody = currentContent.count > currentSummary.count ? currentContent : currentSummary
+        var fullText = stripHTMLPreservingParagraphs(rawBody)
         if fullText.caseInsensitiveCompare(cleanTitle) == .orderedSame {
             fullText = ""
         }
-        if fullText.count > 2000 {
-            fullText = String(fullText.prefix(2000))
+        if fullText.count > 3500 {
+            fullText = String(fullText.prefix(3500))
         }
 
-        var summaryText = fullText
+        let summaryCandidate = stripHTML(currentSummary.isEmpty ? currentContent : currentSummary)
+        var summaryText = summaryCandidate.caseInsensitiveCompare(cleanTitle) == .orderedSame ? "" : summaryCandidate
         if summaryText.count > 240 {
             let prefix = String(summaryText.prefix(237))
             if let space = prefix.lastIndex(of: " ") {
@@ -726,6 +912,29 @@ private final class RSSXMLParser: NSObject, XMLParserDelegate {
                 gnewsIsLead: false
             )
         )
+    }
+
+    private func stripHTMLPreservingParagraphs(_ raw: String) -> String {
+        var text = raw.replacingOccurrences(of: #"</p\s*>|<br\s*/?>|</div\s*>"#, with: "\n\n", options: [.regularExpression, .caseInsensitive])
+        text = text.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
+        let entities: [String: String] = [
+            "&amp;": "&", "&quot;": "\"", "&#39;": "'", "&apos;": "'",
+            "&lt;": "<", "&gt;": ">", "&nbsp;": " ", "&rsquo;": "’",
+            "&lsquo;": "‘", "&rdquo;": "”", "&ldquo;": "“", "&mdash;": "—", "&ndash;": "–"
+        ]
+        for (entity, replacement) in entities {
+            text = text.replacingOccurrences(of: entity, with: replacement)
+        }
+        text = text.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
+        text = text.replacingOccurrences(of: #"»\s*LIRE AUSSI\s*[-–—:].*"#, with: " ", options: [.regularExpression, .caseInsensitive])
+        let parts = text
+            .components(separatedBy: "\n\n")
+            .map {
+                $0.replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+            .filter { !$0.isEmpty }
+        return parts.joined(separator: "\n\n")
     }
 
     private func stripHTML(_ raw: String) -> String {

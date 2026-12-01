@@ -19,17 +19,20 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+import warnings
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 import feedparser
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.feature_extraction.text import TfidfVectorizer
+
+warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
 
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 FEED_TIMEOUT_SECONDS = 8
@@ -76,7 +79,72 @@ BOILERPLATE_TOKENS = (
     "we may earn", "achetez", "code promo", "téléchargez",
     "download the app", "soutenez", "support our", "inscrivez-vous",
     "cet article est réservé", "offres d'abonnement", "<p>", "<a ", "href=",
+    "republished from the conversation", "republié à partir de the conversation",
+    "creative commons", "ne travaille pas, ne conseille pas",
+    "does not work for, consult, own shares", "receive funding from",
+    "reçoit des financements", "getty images", "shutterstock",
+    "follow us on", "listen to the podcast", "watch live",
+    "already a subscriber", "pour lire la suite", "enable cookies",
+    "copyright ©", "javascript is required", "turn on javascript",
 )
+
+PAYWALL_CUES = (
+    "réservé à nos abonnés",
+    "réservé aux abonnés",
+    "cet article est réservé",
+    "article réservé aux abonnés",
+    "subscribe to continue reading",
+    "already a subscriber",
+    "pour lire la suite",
+    "connectez-vous pour lire la suite",
+    "abonnez-vous pour lire la suite",
+    "this article is for subscribers",
+    "subscribers only",
+    "for subscribers only",
+    "you have reached your article limit",
+    "subscribe to read the full",
+)
+
+PAYWALL_OUTLET_HINTS = (
+    "wsj.com", "wall street journal", "ft.com", "financial times",
+    "economist.com", "economist", "bloomberg.com", "bloomberg",
+    "lesechos.fr", "les échos", "les echos", "mediapart.fr", "mediapart",
+    "lepoint.fr", "le point", "lexpress.fr", "l'express",
+    "thetimes.co.uk", "thetimes.com", "the times", "telegraph.co.uk",
+    "telegraph", "barrons.com", "barron's", "challenges.fr", "challenges",
+    "businessinsider.com", "business insider", "theatlantic.com",
+    "the atlantic", "fortune.com", "bostonglobe.com", "chicagotribune.com",
+    "courrierinternational.com", "telerama.fr", "valeursactuelles.com",
+)
+
+METERED_OUTLET_HINTS = (
+    "nytimes.com", "new york times", "washingtonpost.com", "washington post",
+    "lemonde.fr", "le monde", "lefigaro.fr", "le figaro",
+    "la-croix.com", "la croix", "liberation.fr", "libération",
+    "humanite.fr", "l'humanité", "humanité", "reuters.com",
+    "ouest-france.fr", "leparisien.fr", "sudouest.fr", "marianne.net",
+    "nouvelobs.com", "wired.com", "theverge.com", "marketwatch.com",
+    "nationalreview.com", "forbes.com", "latimes.com", "newyorker.com",
+)
+
+ACCESS_RANK = {"free": 0, "metered": 1, "paywall": 2}
+FACTUALITY_RANK = {"high": 0, "mostly_factual": 1, "mixed": 2}
+
+
+def infer_access(domain: str, name: str = "") -> str:
+    combined = f"{domain.lower().strip()} {name.lower().strip()}"
+    if any(h in combined for h in PAYWALL_OUTLET_HINTS):
+        return "paywall"
+    if any(h in combined for h in METERED_OUTLET_HINTS):
+        return "metered"
+    return "free"
+
+
+def has_paywall_cue(text: str | None) -> bool:
+    if not text:
+        return False
+    lower = re.sub(r"\s+", " ", text).lower()
+    return any(cue in lower for cue in PAYWALL_CUES)
 
 PROMO_OUTLET_BLOCKLIST = {
     "lifehacker", "wirecutter", "vogue", "gq", "cosmopolitan",
@@ -131,6 +199,24 @@ class RawArticle:
     region: str
     gnews_cluster_id: str | None = None
     gnews_is_lead: bool = False
+    rss_paragraphs: list[str] = field(default_factory=list)
+    rss_paywall_cue: bool = False
+
+
+def extract_html_paragraphs(raw_html: str | None) -> list[str]:
+    if not raw_html:
+        return []
+    soup = BeautifulSoup(raw_html, "html.parser")
+    for tag in soup(["script", "style", "nav", "footer", "header", "aside", "form", "figcaption", "figure", "button"]):
+        tag.decompose()
+    paras: list[str] = []
+    for p in soup.find_all("p"):
+        txt = clean_html(p.get_text(" ", strip=True))
+        if _is_substantive_paragraph(txt):
+            paras.append(txt)
+        if len(paras) >= 16:
+            break
+    return paras
 
 
 def clean_html(raw: str | None) -> str:
@@ -304,6 +390,7 @@ def fetch_single_feed(source: dict[str, Any], now: datetime) -> tuple[str, list[
         "factuality": source["factuality"],
         "ownership": source.get("ownership") or "Independent media",
         "country": source.get("country") or infer_country(source.get("domain", ""), source.get("name", "")),
+        "access": source.get("access") or infer_access(source.get("domain", ""), source.get("name", "")),
     }
 
     for entry in parsed.entries[:30]:
@@ -325,7 +412,7 @@ def fetch_single_feed(source: dict[str, Any], now: datetime) -> tuple[str, list[
             raw_full = clean_html(raw_summary)
         if raw_full.lower() == title.lower():
             raw_full = ""
-        full_rss_text = raw_full[:3000].strip()
+        full_rss_text = raw_full[:4500].strip()
 
         summary_text = clean_html(raw_summary)
         if not summary_text and content_blocks:
@@ -333,6 +420,19 @@ def fetch_single_feed(source: dict[str, Any], now: datetime) -> tuple[str, list[
         if summary_text.lower() == title.lower():
             summary_text = ""
         summary_text = truncate_summary(summary_text)
+
+        rss_paywall_cue = has_paywall_cue(f"{title} {clean_html(raw_summary)} {raw_full[:1500]}")
+        rss_paragraphs: list[str] = []
+        if not rss_paywall_cue and source_summary["access"] != "paywall":
+            if content_blocks:
+                rss_paragraphs = extract_html_paragraphs(content_blocks[0])
+            if not rss_paragraphs and raw_summary:
+                rss_paragraphs = extract_html_paragraphs(raw_summary)
+            if not rss_paragraphs and len(full_rss_text) >= 180:
+                rss_paragraphs = [
+                    p for p in _split_into_paragraphs(full_rss_text)
+                    if _is_substantive_paragraph(p)
+                ]
 
         image_url = extract_image_url(entry, [raw_summary, *content_blocks])
         norm_link = normalize_url(link)
@@ -352,6 +452,8 @@ def fetch_single_feed(source: dict[str, Any], now: datetime) -> tuple[str, list[
                 source=source_summary,
                 category=source["category"],
                 region=source["region"],
+                rss_paragraphs=rss_paragraphs,
+                rss_paywall_cue=rss_paywall_cue,
             )
         )
 
@@ -456,6 +558,7 @@ def lookup_outlet_metadata(
             "factuality": entry["factuality"],
             "ownership": entry.get("ownership") or "Independent media",
             "country": entry.get("country") or infer_country(dom, entry["name"]),
+            "access": entry.get("access") or infer_access(dom, entry["name"]),
         }
 
     stripped = re.sub(r"\.(com|fr|co\.uk|org|net)$", "", key).strip()
@@ -470,6 +573,7 @@ def lookup_outlet_metadata(
             "factuality": entry["factuality"],
             "ownership": entry.get("ownership") or "Independent media",
             "country": entry.get("country") or infer_country(dom, entry["name"]),
+            "access": entry.get("access") or infer_access(dom, entry["name"]),
         }
 
     for dir_key, entry in directory.items():
@@ -483,6 +587,7 @@ def lookup_outlet_metadata(
                 "factuality": entry["factuality"],
                 "ownership": entry.get("ownership") or "Independent media",
                 "country": entry.get("country") or infer_country(dom, entry["name"]),
+                "access": entry.get("access") or infer_access(dom, entry["name"]),
             }
 
     inferred_bias = "center"
@@ -505,6 +610,7 @@ def lookup_outlet_metadata(
         "factuality": "mostly_factual",
         "ownership": "Independent media",
         "country": infer_country(dom, clean),
+        "access": infer_access(dom, clean),
     }
 
 
@@ -685,15 +791,15 @@ def bias_bucket(bias: str) -> str:
 
 
 def pick_lead_article(cluster: list[RawArticle]) -> RawArticle:
-    factuality_rank = {"high": 0, "mostly_factual": 1, "mixed": 2}
     bias_rank = {"center": 0, "lean_left": 1, "lean_right": 1, "left": 2, "right": 2}
 
-    def score(art: RawArticle) -> tuple[int, int, int, int, float]:
+    def score(art: RawArticle) -> tuple[int, int, int, int, int, float]:
         is_direct = 0 if "news.google.com" not in art.url else 1
         return (
             is_direct,
             bias_rank.get(art.source["bias"], 2),
-            factuality_rank.get(art.source["factuality"], 2),
+            FACTUALITY_RANK.get(art.source["factuality"], 2),
+            ACCESS_RANK.get(art.source.get("access", "free"), 1),
             0 if art.summary else 1,
             -art.published_at.timestamp(),
         )
@@ -927,7 +1033,6 @@ def enrich_top_stories_with_gemini(stories: list[dict[str, Any]]) -> None:
         "- id: exact cluster id\n"
         "- neutralTitle: concise, factual headline\n"
         "- neutralOverview: 2 crisp neutral sentences summarizing consensus facts\n"
-        "- resume: array of 3 concise paragraphs summarizing all key facts from the articles\n"
         "- visionComparison: object with:\n"
         "  - placedBias: one of left, lean_left, center, lean_right, right based on the stand and framing of the lead article\n"
         "  - keyDifference: 1-2 sentences explaining the lead article's concrete stand and how outlets in the cluster differ in what they emphasize\n"
@@ -958,10 +1063,7 @@ def enrich_top_stories_with_gemini(stories: list[dict[str, Any]]) -> None:
                 story["title"] = str(enriched["neutralTitle"]).strip()
             if enriched.get("neutralOverview"):
                 story["summary"] = str(enriched["neutralOverview"]).strip()
-            if isinstance(enriched.get("resume"), list) and enriched["resume"]:
-                clean_resume = [str(p).strip() for p in enriched["resume"] if str(p).strip()]
-                if clean_resume:
-                    story["resume"] = clean_resume
+            # Keep story["resume"] 100% real verbatim journalist sentences (never overwrite with AI text).
             vc = enriched.get("visionComparison")
             if isinstance(vc, dict) and vc.get("keyDifference"):
                 placed = str(vc.get("placedBias") or story["leadSource"]["bias"]).strip()
@@ -981,10 +1083,16 @@ def enrich_top_stories_with_gemini(stories: list[dict[str, Any]]) -> None:
 
 
 def _is_substantive_paragraph(text: str) -> bool:
-    if len(text) < 65 or len(text) > 950:
+    if len(text) < 60 or len(text) > 950:
         return False
-    lower = text.lower()
-    return not any(tok in lower for tok in BOILERPLATE_TOKENS)
+    lower = text.lower().strip()
+    if lower.startswith(("photo:", "photo :", "image:", "image :", "credit:", "crédit:", "caption:", "illustration:")):
+        return False
+    if any(tok in lower for tok in BOILERPLATE_TOKENS):
+        return False
+    if has_paywall_cue(lower):
+        return False
+    return True
 
 
 def _split_into_paragraphs(text: str) -> list[str]:
@@ -1083,9 +1191,49 @@ def _classify_primary_link(href: str, anchor_text: str) -> dict[str, Any] | None
     }
 
 
-def _extract_article_data(url: str) -> tuple[list[str], str | None, list[dict[str, Any]]]:
+@dataclass
+class ExtractedArticle:
+    paragraphs: list[str]
+    hd_image: str | None
+    primary_links: list[dict[str, Any]]
+    is_paywalled: bool
+    meta_description: str
+
+
+def _iter_jsonld_nodes(obj: Any) -> list[dict[str, Any]]:
+    nodes: list[dict[str, Any]] = []
+    if isinstance(obj, dict):
+        nodes.append(obj)
+        graph = obj.get("@graph")
+        if isinstance(graph, list):
+            for item in graph:
+                nodes.extend(_iter_jsonld_nodes(item))
+    elif isinstance(obj, list):
+        for item in obj:
+            nodes.extend(_iter_jsonld_nodes(item))
+    return nodes
+
+
+def _jsonld_marks_paywalled(node: dict[str, Any]) -> bool:
+    val = node.get("isAccessibleForFree")
+    if val is False or (isinstance(val, str) and val.strip().lower() == "false"):
+        return True
+    has_part = node.get("hasPart")
+    parts = has_part if isinstance(has_part, list) else ([has_part] if isinstance(has_part, dict) else [])
+    for part in parts:
+        if isinstance(part, dict):
+            pval = part.get("isAccessibleForFree")
+            if pval is False or (isinstance(pval, str) and pval.strip().lower() == "false"):
+                return True
+    return False
+
+
+def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArticle:
     if "news.google.com" in url:
-        return [], None, []
+        return ExtractedArticle([], None, [], is_paywalled=(source_access == "paywall"), meta_description="")
+    if source_access == "paywall":
+        # Never fetch or scrape body text from hard-paywall outlets.
+        return ExtractedArticle([], None, [], is_paywalled=True, meta_description="")
 
     req = urllib.request.Request(
         url,
@@ -1099,7 +1247,7 @@ def _extract_article_data(url: str) -> tuple[list[str], str | None, list[dict[st
         with urllib.request.urlopen(req, timeout=4.5) as resp:
             raw = resp.read()
     except Exception:
-        return [], None, []
+        return ExtractedArticle([], None, [], is_paywalled=False, meta_description="")
 
     html = raw.decode("utf-8", errors="ignore")
     soup = BeautifulSoup(html, "html.parser")
@@ -1107,54 +1255,99 @@ def _extract_article_data(url: str) -> tuple[list[str], str | None, list[dict[st
     og_meta = soup.find("meta", attrs={"property": "og:image"}) or soup.find("meta", attrs={"name": "twitter:image"})
     hd_image = upgrade_image_url(og_meta.get("content") if og_meta else None)
 
-    primary_links: list[dict[str, Any]] = []
-    seen_primary_urls: set[str] = set()
-    link_root = soup.find("article") or soup.find("main") or soup
-    for a_tag in link_root.find_all("a", href=True):
-        href = urllib.parse.urljoin(url, str(a_tag.get("href") or "").strip())
-        if href in seen_primary_urls:
-            continue
-        item = _classify_primary_link(href, a_tag.get_text(" ", strip=True))
-        if item:
-            seen_primary_urls.add(href)
-            primary_links.append(item)
-            if len(primary_links) >= 4:
-                break
+    desc_meta = (
+        soup.find("meta", attrs={"property": "og:description"})
+        or soup.find("meta", attrs={"name": "description"})
+    )
+    meta_description = clean_html(str(desc_meta.get("content") or "")) if desc_meta else ""
+    if has_paywall_cue(meta_description):
+        meta_description = ""
 
-    paragraphs: list[str] = []
+    is_paywalled = False
+    jsonld_bodies: list[str] = []
     for script in soup.find_all("script", type="application/ld+json"):
         raw_json = script.string or ""
-        if "articleBody" not in raw_json:
+        if not raw_json.strip():
             continue
         try:
             data = json.loads(raw_json)
-            nodes = data if isinstance(data, list) else [data]
-            for node in nodes:
-                if isinstance(node, dict) and isinstance(node.get("articleBody"), str):
-                    body = re.sub(r"\s+", " ", node["articleBody"]).strip()
-                    paragraphs.extend(p for p in _split_into_paragraphs(body) if _is_substantive_paragraph(p))
         except Exception:
+            if re.search(r'"isAccessibleForFree"\s*:\s*(?:false|"false"|"False")', raw_json, re.I):
+                is_paywalled = True
             continue
+        for node in _iter_jsonld_nodes(data):
+            if _jsonld_marks_paywalled(node):
+                is_paywalled = True
+            if isinstance(node.get("articleBody"), str):
+                body = re.sub(r"\s+", " ", node["articleBody"]).strip()
+                if body:
+                    jsonld_bodies.append(body)
 
-    if len(paragraphs) < 3:
-        for tag in soup(["script", "style", "nav", "footer", "header", "aside", "form", "figcaption", "button"]):
-            tag.decompose()
-        container = soup.find("article") or soup
-        for p in container.find_all("p"):
+    # Strip chrome before checking in-article paywall teaser cues to avoid site-header false positives.
+    primary_links: list[dict[str, Any]] = []
+    seen_primary_urls: set[str] = set()
+    link_root = soup.find("article") or soup.find("main") or soup
+    if not is_paywalled:
+        for a_tag in link_root.find_all("a", href=True):
+            href = urllib.parse.urljoin(url, str(a_tag.get("href") or "").strip())
+            if href in seen_primary_urls:
+                continue
+            item = _classify_primary_link(href, a_tag.get_text(" ", strip=True))
+            if item:
+                seen_primary_urls.add(href)
+                primary_links.append(item)
+                if len(primary_links) >= 4:
+                    break
+
+    for tag in soup(["script", "style", "nav", "footer", "header", "aside", "form", "figcaption", "button", "noscript"]):
+        tag.decompose()
+
+    container = soup.find("article") or soup.find("main") or soup
+    visible_text = container.get_text(" ", strip=True)
+    if has_paywall_cue(visible_text):
+        is_paywalled = True
+
+    if is_paywalled:
+        # Respect paywalls strictly: return no body paragraphs, only public metadata.
+        return ExtractedArticle(
+            paragraphs=[],
+            hd_image=hd_image,
+            primary_links=[],
+            is_paywalled=True,
+            meta_description=meta_description,
+        )
+
+    paragraphs: list[str] = []
+    for p in container.find_all("p"):
+        txt = clean_html(p.get_text(" ", strip=True))
+        if _is_substantive_paragraph(txt):
+            paragraphs.append(txt)
+        if len(paragraphs) >= 18:
+            break
+
+    if len(paragraphs) < 3 and container is not soup:
+        for p in soup.find_all("p"):
             txt = clean_html(p.get_text(" ", strip=True))
             if _is_substantive_paragraph(txt):
                 paragraphs.append(txt)
             if len(paragraphs) >= 18:
                 break
-        if len(paragraphs) < 3 and container is not soup:
-            for p in soup.find_all("p"):
-                txt = clean_html(p.get_text(" ", strip=True))
-                if _is_substantive_paragraph(txt):
-                    paragraphs.append(txt)
-                if len(paragraphs) >= 18:
-                    break
 
-    return paragraphs, hd_image, primary_links
+    if len(paragraphs) < 3 and jsonld_bodies:
+        for body in jsonld_bodies:
+            if has_paywall_cue(body):
+                continue
+            paragraphs.extend(p for p in _split_into_paragraphs(body) if _is_substantive_paragraph(p))
+            if len(paragraphs) >= 18:
+                break
+
+    return ExtractedArticle(
+        paragraphs=paragraphs,
+        hd_image=hd_image,
+        primary_links=primary_links,
+        is_paywalled=False,
+        meta_description=meta_description,
+    )
 
 
 def _tokens_for_resume(text: str) -> set[str]:
@@ -1163,12 +1356,21 @@ def _tokens_for_resume(text: str) -> set[str]:
     return {w for w in words if w not in all_stop}
 
 
-def _select_resume_paragraphs(candidates: list[str], title: str, lead_summary: str) -> list[str]:
+def _select_resume_paragraphs(
+    candidates: list[str],
+    title: str,
+    lead_summary: str,
+    max_paragraphs: int = 6,
+    max_chars: int = 1800,
+) -> list[str]:
     unique: list[str] = []
     seen_sigs: set[str] = set()
+    norm_title = re.sub(r"\s+", " ", title).strip().lower()
     for para in candidates:
         clean = re.sub(r"\s+", " ", para).strip()
-        if len(clean) < 50:
+        if not _is_substantive_paragraph(clean):
+            continue
+        if clean.lower() == norm_title:
             continue
         sig = clean[:64].lower()
         if sig in seen_sigs:
@@ -1185,90 +1387,232 @@ def _select_resume_paragraphs(candidates: list[str], title: str, lead_summary: s
             seen_sigs.add(sig)
             unique.append(clean)
 
-    if len(unique) <= 4:
-        return unique
-
-    anchor = _tokens_for_resume(f"{title} {lead_summary}")
-    scored: list[tuple[int, float]] = []
-    for idx, para in enumerate(unique):
-        p_toks = _tokens_for_resume(para)
-        overlap = (len(p_toks & anchor) / max(1, len(anchor))) if anchor else 0.0
-        pos_boost = max(0.0, 1.0 - idx * 0.14)
-        scored.append((idx, overlap * 1.6 + pos_boost))
-
-    top_idxs = {idx for idx, _ in sorted(scored, key=lambda x: x[1], reverse=True)[:4]}
+    # Preserve the journalist's natural inverted-pyramid paragraph order (4-6 paragraphs, up to ~1,800 chars).
     chosen: list[str] = []
     total_chars = 0
-    for idx, para in enumerate(unique):
-        if idx in top_idxs:
-            if total_chars > 1100 and len(chosen) >= 2:
+    for para in unique:
+        if len(chosen) >= max_paragraphs:
+            break
+        if chosen and (total_chars + len(para) > max_chars):
+            if len(chosen) >= 4 or total_chars >= 1200:
                 break
-            chosen.append(para)
-            total_chars += len(para)
+        chosen.append(para)
+        total_chars += len(para)
     return chosen
 
 
 def populate_story_resumes(
     stories: list[dict[str, Any]],
-    full_texts_by_story: dict[str, list[str]],
+    rss_data_by_article_id: dict[str, tuple[list[str], str]],
 ) -> tuple[dict[str, list[str]], dict[str, list[dict[str, Any]]]]:
-    urls_to_fetch: dict[str, list[str]] = {}
+    # Decide which direct, non-paywall URLs to fetch (prioritizing FREE outlets first).
+    fetch_plan: dict[str, list[tuple[str, str]]] = {}
     for story in stories:
-        rss_paras: list[str] = []
-        for txt in full_texts_by_story.get(story["id"], []):
-            rss_paras.extend(_split_into_paragraphs(txt))
-        rss_selected = _select_resume_paragraphs(rss_paras, story["title"], story["summary"])
-        total_rss_chars = sum(len(p) for p in rss_selected)
-        direct_urls = [a["url"] for a in story["articles"] if "news.google.com" not in a["url"]][:2]
+        articles = story["articles"]
+        lead_art = next(
+            (a for a in articles if a["source"]["name"] == story["leadSource"]["name"]),
+            articles[0] if articles else None,
+        )
+        lead_url = lead_art["url"] if lead_art else ""
+        # Check if any FREE non-paywalled article already supplies rich verbatim RSS paragraphs
+        has_rich_free_rss = False
+        for art in articles:
+            if art.get("isPaywalled") or art["source"].get("access") != "free":
+                continue
+            rss_paras, _ = rss_data_by_article_id.get(art["id"], ([], ""))
+            selected = _select_resume_paragraphs(rss_paras, story["title"], story["summary"])
+            if len(selected) >= 4 and sum(len(p) for p in selected) >= 850:
+                has_rich_free_rss = True
+                break
 
-        needs_resume = len(rss_selected) < 3 or total_rss_chars < 420
+        # Sort direct, non-hard-paywall articles: free -> metered, then high factuality first.
+        direct_candidates = [
+            a for a in articles
+            if "news.google.com" not in a["url"]
+            and a["source"].get("access", "free") != "paywall"
+            and not a.get("isPaywalled")
+        ]
+        direct_candidates.sort(
+            key=lambda a: (
+                ACCESS_RANK.get(a["source"].get("access", "free"), 1),
+                FACTUALITY_RANK.get(a["source"].get("factuality", "mostly_factual"), 1),
+                0 if a["url"] == lead_url else 1,
+            )
+        )
+
+        planned: list[tuple[str, str]] = []
+        seen_urls: set[str] = set()
         needs_hd_image = _looks_low_res_url(story.get("imageUrl"))
 
-        if not needs_resume:
-            story["resume"] = rss_selected
-        if (needs_resume or needs_hd_image) and direct_urls:
-            urls_to_fetch[story["id"]] = direct_urls if needs_resume else direct_urls[:1]
+        if not has_rich_free_rss:
+            for art in direct_candidates[:2]:
+                planned.append((art["url"], art["source"].get("access", "free")))
+                seen_urls.add(art["url"])
+        elif needs_hd_image and direct_candidates:
+            art = direct_candidates[0]
+            planned.append((art["url"], art["source"].get("access", "free")))
+            seen_urls.add(art["url"])
 
-    fetched_by_url: dict[str, tuple[list[str], str | None, list[dict[str, Any]]]] = {}
-    unique_urls = sorted({u for urls in urls_to_fetch.values() for u in urls})
-    if unique_urls:
+        # Also inspect the lead article if it is direct & metered so isPaywalled is accurately tagged.
+        if (
+            lead_art
+            and "news.google.com" not in lead_art["url"]
+            and lead_art["source"].get("access") == "metered"
+            and lead_art["url"] not in seen_urls
+        ):
+            planned.append((lead_art["url"], "metered"))
+            seen_urls.add(lead_art["url"])
+
+        if planned:
+            fetch_plan[story["id"]] = planned
+
+    url_access_map: dict[str, str] = {}
+    for items in fetch_plan.values():
+        for url, acc in items:
+            if url not in url_access_map:
+                url_access_map[url] = acc
+
+    fetched_by_url: dict[str, ExtractedArticle] = {}
+    if url_access_map:
         with ThreadPoolExecutor(max_workers=24) as pool:
-            future_map = {pool.submit(_extract_article_data, url): url for url in unique_urls}
+            future_map = {
+                pool.submit(_extract_article_data, url, acc): url
+                for url, acc in url_access_map.items()
+            }
             for fut in as_completed(future_map):
                 url = future_map[fut]
                 fetched_by_url[url] = fut.result()
 
     all_paragraphs_by_story: dict[str, list[str]] = {}
     primary_links_by_story: dict[str, list[dict[str, Any]]] = {}
+
     for story in stories:
-        candidates: list[str] = []
+        articles = story["articles"]
         hd_images: list[str] = []
         collected_primary: list[dict[str, Any]] = []
         seen_primary: set[str] = set()
-        for url in urls_to_fetch.get(story["id"], []):
-            paras, og_img, p_links = fetched_by_url.get(url, ([], None, []))
-            candidates.extend(paras)
-            if og_img:
-                hd_images.append(og_img)
-            for pl in p_links:
-                if pl["url"] not in seen_primary and len(collected_primary) < 4:
-                    seen_primary.add(pl["url"])
-                    collected_primary.append(pl)
+        all_story_paras: list[str] = []
+        paras_by_article_id: dict[str, list[str]] = {}
+        meta_desc_by_article_id: dict[str, str] = {}
+
+        # 1. Propagate HTML paywall detections, HD images, primary links, and verbatim paragraphs per article
+        for art in articles:
+            fetched = fetched_by_url.get(art["url"])
+            if fetched:
+                if fetched.is_paywalled:
+                    art["isPaywalled"] = True
+                if fetched.hd_image:
+                    hd_images.append(fetched.hd_image)
+                if fetched.meta_description:
+                    meta_desc_by_article_id[art["id"]] = fetched.meta_description
+                if not fetched.is_paywalled:
+                    for pl in fetched.primary_links:
+                        if pl["url"] not in seen_primary and len(collected_primary) < 4:
+                            seen_primary.add(pl["url"])
+                            collected_primary.append(pl)
+
+            if art.get("isPaywalled") or art["source"].get("access") == "paywall":
+                art["isPaywalled"] = True
+                paras_by_article_id[art["id"]] = []
+                continue
+
+            rss_paras, _ = rss_data_by_article_id.get(art["id"], ([], ""))
+            rss_selected = _select_resume_paragraphs(rss_paras, story["title"], story["summary"])
+            html_paras = fetched.paragraphs if (fetched and not fetched.is_paywalled) else []
+            html_selected = _select_resume_paragraphs(html_paras, story["title"], story["summary"])
+
+            # Prefer rich RSS full-text from free feeds (e.g. The Conversation, Public Sénat, Carbon Brief);
+            # otherwise prefer direct open-access HTML paragraphs.
+            if (
+                art["source"].get("access") == "free"
+                and len(rss_selected) >= 4
+                and sum(len(p) for p in rss_selected) >= 850
+            ):
+                chosen_paras = rss_selected
+            elif len(html_selected) >= len(rss_selected) and html_selected:
+                chosen_paras = html_selected
+            else:
+                chosen_paras = rss_selected or html_selected
+
+            paras_by_article_id[art["id"]] = chosen_paras
+            all_story_paras.extend(chosen_paras)
 
         if hd_images and _looks_low_res_url(story.get("imageUrl")):
             story["imageUrl"] = hd_images[0]
 
-        for txt in full_texts_by_story.get(story["id"], []):
-            candidates.extend(_split_into_paragraphs(txt))
-
-        all_paragraphs_by_story[story["id"]] = candidates
+        all_paragraphs_by_story[story["id"]] = all_story_paras
         primary_links_by_story[story["id"]] = collected_primary
 
-        if not story.get("resume"):
-            if not candidates and story["summary"]:
-                candidates.append(story["summary"])
-            selected = _select_resume_paragraphs(candidates, story["title"], story["summary"])
-            story["resume"] = selected or ([story["summary"]] if story["summary"] else [])
+        # 2. Pick the highest-quality verbatim brief source: FREE full-text first, then open metered, else public excerpt
+        def brief_candidate_rank(art: dict[str, Any]) -> tuple[int, int, int, int, int]:
+            paras = paras_by_article_id.get(art["id"], [])
+            char_count = sum(len(p) for p in paras)
+            return (
+                ACCESS_RANK.get(art["source"].get("access", "free"), 1),
+                0 if (len(paras) >= 4 and char_count >= 750) else 1,
+                FACTUALITY_RANK.get(art["source"].get("factuality", "mostly_factual"), 1),
+                0 if art["source"]["name"] == story["leadSource"]["name"] else 1,
+                -min(char_count, 1800),
+            )
+
+        open_full_candidates = [
+            a for a in articles
+            if not a.get("isPaywalled")
+            and len(paras_by_article_id.get(a["id"], [])) >= 2
+            and sum(len(p) for p in paras_by_article_id.get(a["id"], [])) >= 220
+        ]
+
+        if open_full_candidates:
+            best_art = min(open_full_candidates, key=brief_candidate_rank)
+            story["resume"] = paras_by_article_id[best_art["id"]]
+            story["briefSourceName"] = best_art["source"]["name"]
+            story["briefIsFullText"] = True
+        else:
+            # Paywalled preview or short public excerpt only (never bypass paywalls)
+            excerpt_candidates = sorted(
+                articles,
+                key=lambda a: (
+                    0 if not a.get("isPaywalled") else 1,
+                    ACCESS_RANK.get(a["source"].get("access", "free"), 1),
+                    0 if (a.get("summary") or meta_desc_by_article_id.get(a["id"])) else 1,
+                    0 if a["source"]["name"] == story["leadSource"]["name"] else 1,
+                ),
+            )
+            chosen_excerpt = ""
+            chosen_outlet = story["leadSource"]["name"]
+            for art in excerpt_candidates:
+                pub_text = (art.get("summary") or meta_desc_by_article_id.get(art["id"]) or "").strip()
+                if pub_text and not has_paywall_cue(pub_text):
+                    chosen_excerpt = pub_text
+                    chosen_outlet = art["source"]["name"]
+                    break
+            if not chosen_excerpt and story.get("summary") and not has_paywall_cue(story["summary"]):
+                chosen_excerpt = story["summary"].strip()
+            story["resume"] = [chosen_excerpt] if chosen_excerpt else []
+            story["briefSourceName"] = chosen_outlet
+            story["briefIsFullText"] = False
+
+        # 3. Populate freeArticleUrl & freeArticleSourceName (highest-factuality free article in cluster)
+        free_candidates = [
+            a for a in articles
+            if not a.get("isPaywalled") and a["source"].get("access") == "free"
+        ]
+        if free_candidates:
+            free_candidates.sort(
+                key=lambda a: (
+                    0 if "news.google.com" not in a["url"] else 1,
+                    0 if len(paras_by_article_id.get(a["id"], [])) >= 2 else 1,
+                    FACTUALITY_RANK.get(a["source"].get("factuality", "mostly_factual"), 1),
+                    0 if a["source"].get("bias") == "center" else 1,
+                    -len(paras_by_article_id.get(a["id"], [])),
+                )
+            )
+            best_free = free_candidates[0]
+            story["freeArticleUrl"] = best_free["url"]
+            story["freeArticleSourceName"] = best_free["source"]["name"]
+        else:
+            story["freeArticleUrl"] = None
+            story["freeArticleSourceName"] = None
 
     return all_paragraphs_by_story, primary_links_by_story
 
@@ -1663,9 +2007,12 @@ def build_story_timelines(
     archive_path.write_text(json.dumps(updated_archive, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def build_stories(clusters: list[list[RawArticle]], now: datetime) -> tuple[list[dict[str, Any]], dict[str, list[str]]]:
+def build_stories(
+    clusters: list[list[RawArticle]],
+    now: datetime,
+) -> tuple[list[dict[str, Any]], dict[str, tuple[list[str], str]]]:
     stories: list[dict[str, Any]] = []
-    full_texts_by_story: dict[str, list[str]] = {}
+    rss_data_by_article_id: dict[str, tuple[list[str], str]] = {}
 
     for cluster in clusters:
         sorted_cluster = sorted(
@@ -1691,25 +2038,45 @@ def build_stories(clusters: list[list[RawArticle]], now: datetime) -> tuple[list
 
         cluster_key = "|".join(sorted(a.url for a in sorted_cluster))
         story_id = stable_hash(cluster_key)
-        full_texts_by_story[story_id] = [
-            a.full_rss_text or a.summary for a in sorted_cluster if (a.full_rss_text or a.summary)
-        ]
 
-        articles_json = [
-            {
-                "id": a.id,
-                "title": a.title,
-                "summary": a.summary,
-                "url": a.url,
-                "publishedAt": a.published_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "imageUrl": a.image_url,
-                "source": a.source,
-            }
-            for a in sorted_cluster
-        ]
+        articles_json: list[dict[str, Any]] = []
+        for a in sorted_cluster:
+            rss_data_by_article_id[a.id] = (a.rss_paragraphs, a.full_rss_text or a.summary)
+            is_paywalled = (a.source.get("access") == "paywall") or a.rss_paywall_cue
+            articles_json.append(
+                {
+                    "id": a.id,
+                    "title": a.title,
+                    "summary": a.summary,
+                    "url": a.url,
+                    "publishedAt": a.published_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "imageUrl": a.image_url,
+                    "source": a.source,
+                    "isPaywalled": is_paywalled,
+                }
+            )
 
         age_hours = max(0.0, (now - lead_dt).total_seconds() / 3600.0)
-        rank_score = math.exp(-age_hours / 10.0) * (1.0 + 0.30 * math.log2(max(1, len(sorted_cluster))))
+        has_rich_open_text = any(
+            a.source.get("access") == "free"
+            and not a.rss_paywall_cue
+            and len(a.rss_paragraphs) >= 3
+            for a in sorted_cluster
+        )
+        has_high_fact_free = any(
+            a.source.get("access") == "free"
+            and a.source.get("factuality") == "high"
+            and "news.google.com" not in a.url
+            for a in sorted_cluster
+        )
+        open_boost = 1.55 if has_rich_open_text else (1.15 if has_high_fact_free else 1.0)
+        if len(sorted_cluster) == 1 and "news.google.com" in lead.url:
+            open_boost *= 0.65
+        rank_score = (
+            math.exp(-age_hours / 12.0)
+            * (1.0 + 0.32 * math.log2(max(1, len(sorted_cluster))))
+            * open_boost
+        )
 
         stories.append(
             {
@@ -1718,6 +2085,10 @@ def build_stories(clusters: list[list[RawArticle]], now: datetime) -> tuple[list
                 "title": lead.title,
                 "summary": best_summary,
                 "resume": None,
+                "briefSourceName": lead.source["name"],
+                "briefIsFullText": False,
+                "freeArticleUrl": None,
+                "freeArticleSourceName": None,
                 "category": primary_category,
                 "region": lead.region,
                 "publishedAt": lead_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -1735,10 +2106,40 @@ def build_stories(clusters: list[list[RawArticle]], now: datetime) -> tuple[list
         )
 
     stories.sort(key=lambda s: s["_score"], reverse=True)
-    trimmed = stories[:MAX_OUTPUT_STORIES]
+    # Apply gentle per-outlet diversity caps on single-source stories so wire/tabloid feeds
+    # do not crowd out in-depth open-access journalism (The Conversation, Public Sénat, Carbon Brief, etc.).
+    trimmed: list[dict[str, Any]] = []
+    single_outlet_counts: Counter[tuple[str, str]] = Counter()
+    region_counts: Counter[str] = Counter()
+    deferred: list[dict[str, Any]] = []
+    max_per_region = MAX_OUTPUT_STORIES // 2 + 8
+
+    for s in stories:
+        if len(trimmed) >= MAX_OUTPUT_STORIES:
+            break
+        reg = s["region"]
+        if region_counts[reg] >= max_per_region:
+            deferred.append(s)
+            continue
+        is_single = s["biasBreakdown"]["totalSources"] == 1
+        key = (reg, s["leadSource"]["name"].lower())
+        if is_single and single_outlet_counts[key] >= 4:
+            deferred.append(s)
+            continue
+        if is_single:
+            single_outlet_counts[key] += 1
+        region_counts[reg] += 1
+        trimmed.append(s)
+
+    if len(trimmed) < MAX_OUTPUT_STORIES:
+        for s in deferred:
+            if len(trimmed) >= MAX_OUTPUT_STORIES:
+                break
+            trimmed.append(s)
+
     for s in trimmed:
         s.pop("_score", None)
-    return trimmed, full_texts_by_story
+    return trimmed, rss_data_by_article_id
 
 
 def main() -> int:
@@ -1800,8 +2201,8 @@ def main() -> int:
         region_articles = [a for a in deduped if a.region == region]
         clusters.extend(cluster_region_articles(region_articles, region))
 
-    stories, full_texts_by_story = build_stories(clusters, now)
-    all_paragraphs_by_story, primary_links_by_story = populate_story_resumes(stories, full_texts_by_story)
+    stories, rss_data_by_article_id = build_stories(clusters, now)
+    all_paragraphs_by_story, primary_links_by_story = populate_story_resumes(stories, rss_data_by_article_id)
     archive_path = args.output.parent / "archive.json"
     build_story_timelines(stories, all_paragraphs_by_story, archive_path, now)
 

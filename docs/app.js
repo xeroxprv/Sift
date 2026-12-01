@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_KEYS = {
-    feedCache: "sift.pwa.feedCache.v3",
+    feedCache: "sift.pwa.feedCache.v4",
     saved: "sift.pwa.savedStories.v1",
     liveStories: "sift.pwa.liveStories.v1",
     researchCache: "sift.pwa.researchCache.v2",
@@ -10,7 +10,8 @@
     settings: "sift.pwa.settings.v1",
     installDismissed: "sift.pwa.installDismissed.v1",
     briefDate: "sift.pwa.briefDate.v1",
-    briefReadIds: "sift.pwa.briefReadIds.v1"
+    briefReadIds: "sift.pwa.briefReadIds.v1",
+    whatsNewV11: "sift.pwa.seenUpdate.1.1"
   };
 
   const COUNTRY_FLAGS = {
@@ -157,6 +158,41 @@
     return COUNTRY_FLAGS[country] || "🌐";
   }
 
+  const PAYWALL_TEASER_RE = /réservé à nos abonnés|réservé aux abonnés|cet article est réservé|subscribe to continue reading|already a subscriber|pour lire la suite|subscriber[- ]only|abonnés uniquement/i;
+
+  function inferAccess(domain = "", name = "") {
+    const d = String(domain || "").toLowerCase().trim();
+    const n = String(name || "").toLowerCase().trim();
+    const hay = `${d} ${n}`;
+    if (
+      /wsj|wall street journal|ft\.com|financial times|economist|lesechos|les échos|les echos|mediapart|bloomberg|lepoint|le point|telegraph|thetimes\.co\.uk|thetimes\.com|barrons|barron's|lexpress|l'express|challenges\.fr/.test(hay) ||
+      n === "the times"
+    ) {
+      return "paywall";
+    }
+    if (/nytimes|new york times|washingtonpost|washington post|\bwapo\b|lemonde|le monde|lefigaro|le figaro|la-croix|la croix|liberation\.fr|libération|humanite\.fr|l'humanité/.test(hay)) {
+      return "metered";
+    }
+    return "free";
+  }
+
+  function getArticleAccess(art) {
+    if (!art) return "free";
+    if (art.isPaywalled === true) return "paywall";
+    const srcAccess = art.source?.access;
+    if (srcAccess === "paywall" || srcAccess === "metered" || srcAccess === "free") {
+      return srcAccess;
+    }
+    return inferAccess(art.source?.domain, art.source?.name);
+  }
+
+  function isArticlePaywalled(art) {
+    if (!art) return false;
+    if (art.isPaywalled === true || art.source?.access === "paywall") return true;
+    if (typeof art.isPaywalled === "boolean") return art.isPaywalled;
+    return getArticleAccess(art) === "paywall";
+  }
+
   function lookupOutletInDirectory(outletName, sourceUrl = "") {
     const clean = String(outletName || "").replace(/\s+/g, " ").trim();
     const key = clean.toLowerCase();
@@ -175,7 +211,8 @@
       bias: entry.bias || "center",
       factuality: entry.factuality || "mostly_factual",
       ownership: entry.ownership || "Independent media",
-      country: entry.country || inferCountry(entry.domain, entry.name)
+      country: entry.country || inferCountry(entry.domain, entry.name),
+      access: entry.access || inferAccess(entry.domain, entry.name) || "free"
     });
 
     if (dir[key]) return makeFromEntry(dir[key]);
@@ -203,7 +240,8 @@
       bias: inferredBias,
       factuality: "mostly_factual",
       ownership: "Independent media",
-      country: inferCountry(domain, clean)
+      country: inferCountry(domain, clean),
+      access: inferAccess(domain, clean)
     };
   }
 
@@ -551,15 +589,21 @@
       const frCount = selected.filter((x) => x.cand.region === "fr").length;
       const dominantRegion = (isFrQuery || frCount > selected.length / 2) ? "fr" : "global";
 
-      const articles = selected.map(({ cand, source }, idx) => ({
-        id: `live-art-${Date.now()}-${idx}`,
-        title: cand.title,
-        summary: cand.summary,
-        url: cand.url,
-        publishedAt: cand.publishedAt,
-        imageUrl: null,
-        source
-      }));
+      const articles = selected.map(({ cand, source }, idx) => {
+        const access = source.access || inferAccess(source.domain, source.name);
+        const enrichedSource = { ...source, access };
+        const isPaywalled = access === "paywall" || PAYWALL_TEASER_RE.test(cand.summary || "");
+        return {
+          id: `live-art-${Date.now()}-${idx}`,
+          title: cand.title,
+          summary: cand.summary,
+          url: cand.url,
+          publishedAt: cand.publishedAt,
+          imageUrl: null,
+          isPaywalled,
+          source: enrichedSource
+        };
+      });
 
       const total = articles.length;
       const leftCount = articles.filter((a) => biasBucket(a.source.bias) === "left").length;
@@ -575,15 +619,24 @@
         else if (rightCount === 0 && leftShare >= 0.5) { isBlindspot = true; blindspotLabel = "Low Right Coverage"; }
       }
 
+      const accessPriority = (art) => {
+        if (!art.isPaywalled && art.source.access === "free") return 0;
+        if (!art.isPaywalled && art.source.access !== "paywall") return 1;
+        return 2;
+      };
+      const prioritizedForBrief = [...articles].sort((a, b) => accessPriority(a) - accessPriority(b));
+
       const resume = [];
       const seenParas = new Set();
-      for (const art of articles) {
+      let briefSourceName = null;
+      for (const art of prioritizedForBrief) {
         const snip = (art.summary || "").trim();
         if (snip.length >= 45) {
           const sig = snip.slice(0, 50).toLowerCase();
           if (!seenParas.has(sig)) {
             seenParas.add(sig);
             resume.push(snip);
+            if (!briefSourceName) briefSourceName = art.source.name;
           }
         }
         if (resume.length >= 2) break;
@@ -608,7 +661,17 @@
         );
       }
 
+      const freeCandidates = articles.filter((a) => !a.isPaywalled && a.source.access !== "paywall");
+      const bestFreeArticle =
+        freeCandidates.find((a) => a.source.access === "free" && a.source.factuality === "high") ||
+        freeCandidates.find((a) => a.source.access === "free") ||
+        freeCandidates[0] ||
+        null;
+      const freeArticleUrl = bestFreeArticle ? bestFreeArticle.url : null;
+      const freeArticleSourceName = bestFreeArticle ? bestFreeArticle.source.name : null;
+
       const lead = articles[0];
+      if (!briefSourceName) briefSourceName = lead?.source?.name || null;
       const leadSummary = resume[0] || lead.title;
       const leftArt = articles.find((a) => biasBucket(a.source.bias) === "left");
       const centerArt = articles.find((a) => biasBucket(a.source.bias) === "center");
@@ -661,6 +724,10 @@
           rightVision: rightArt ? `${rightArt.source.name}: “${rightArt.title}”` : null
         },
         timeline,
+        briefSourceName,
+        briefIsFullText: false,
+        freeArticleUrl,
+        freeArticleSourceName,
         isLiveSearch: true
       };
       story.framingComparison = buildFramingComparison(story);
@@ -2176,7 +2243,8 @@
 
     const overlay = document.getElementById("story-detail");
     const container = document.getElementById("detail-scroll");
-    const lead = (story.articles || [])[0];
+    const articles = story.articles || [];
+    const lead = articles[0] || null;
     const paragraphs = (story.resume && story.resume.length)
       ? story.resume
       : (story.summary ? [story.summary] : []);
@@ -2374,15 +2442,72 @@
       `
       : "";
 
-    const allSourcesHTML = (story.articles || []).length > 1
+    const leadIsPaywalled = lead ? isArticlePaywalled(lead) : (story.leadSource?.access === "paywall");
+    const freeSiblingArt = articles.find((a) => !isArticlePaywalled(a) && getArticleAccess(a) !== "paywall");
+    const freeUrl = story.freeArticleUrl || (freeSiblingArt ? freeSiblingArt.url : null);
+    const matchedFreeArt = freeUrl ? articles.find((a) => a.url === freeUrl) : freeSiblingArt;
+    const freeSourceName = story.freeArticleSourceName || matchedFreeArt?.source?.name || freeSiblingArt?.source?.name || "";
+    const freeBias = matchedFreeArt?.source?.bias || freeSiblingArt?.source?.bias || "center";
+    const hasDistinctFreeSibling = Boolean(freeUrl && (!lead || freeUrl !== lead.url));
+
+    const briefSource = story.briefSourceName || story.leadSource?.name || lead?.source?.name || "";
+    const briefArt = articles.find((a) => a.source?.name === briefSource) || lead;
+    const briefSourcePaywalled = briefArt ? isArticlePaywalled(briefArt) : leadIsPaywalled;
+    let briefAttributionHTML = "";
+    if (story.briefIsFullText === true) {
+      briefAttributionHTML = `
+        <div class="brief-attribution full-text">
+          <span>✓ Real full text${briefSource ? ` · ${escapeHTML(briefSource)}` : ""}</span>
+        </div>
+      `;
+    } else if (story.briefIsFullText === false || briefSourcePaywalled) {
+      const paywallSuffix = briefSourcePaywalled ? " (Paywall)" : "";
+      briefAttributionHTML = `
+        <div class="brief-attribution excerpt${briefSourcePaywalled ? " paywalled" : ""}">
+          <span>Public excerpt${briefSource ? ` · ${escapeHTML(briefSource)}` : ""}${paywallSuffix}</span>
+        </div>
+      `;
+    }
+
+    let readActionsHTML = "";
+    if (leadIsPaywalled && hasDistinctFreeSibling) {
+      readActionsHTML = `
+        <a class="free-article-btn" href="${escapeHTML(freeUrl)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(freeBias)}">
+          <span>Read Free Full Article at ${escapeHTML(freeSourceName || "Free Outlet")}</span>
+          <span>↗</span>
+        </a>
+        ${lead ? `
+          <a class="read-original-btn" href="${escapeHTML(lead.url)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(lead.source?.bias || "center")}">
+            <span>Original at ${escapeHTML(lead.source?.name || "")} (Subscriber)</span>
+            <span>↗</span>
+          </a>
+        ` : ""}
+      `;
+    } else if (lead) {
+      readActionsHTML = `
+        <a class="read-original-btn" href="${escapeHTML(lead.url)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(lead.source?.bias || "center")}">
+          <span>${leadIsPaywalled ? `Original at ${escapeHTML(lead.source?.name || "")} (Subscriber)` : `Read full original at ${escapeHTML(lead.source?.name || "")}`}</span>
+          <span>↗</span>
+        </a>
+      `;
+    }
+
+    const allSourcesHTML = articles.length > 1
       ? `
         <div class="section-block">
           <div class="section-header">
-            <span class="section-title">ALL SOURCES (${story.articles.length})</span>
+            <span class="section-title">ALL SOURCES (${articles.length})</span>
           </div>
           <div>
-            ${story.articles.map((art) => {
+            ${articles.map((art) => {
               const c = art.source?.country || inferCountry(art.source?.domain, art.source?.name, story.region);
+              const artPaywalled = isArticlePaywalled(art);
+              const artAccess = getArticleAccess(art);
+              const accessPillHTML = artPaywalled
+                ? `<span class="access-pill paywall">PAYWALL</span>`
+                : (artAccess === "metered"
+                  ? `<span class="access-pill metered">METERED</span>`
+                  : `<span class="access-pill free">FREE</span>`);
               return `
               <a class="source-row" href="${escapeHTML(art.url)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(art.source?.bias || "center")}">
                 <div style="min-width:0;flex:1;">
@@ -2392,6 +2517,7 @@
                     <span class="source-row-name">${escapeHTML(art.source?.name || "")}</span>
                     <span style="color:var(--tertiary);">·</span>
                     <span style="color:var(--secondary);">${escapeHTML(BIAS_LABELS[art.source?.bias] || "Center")}</span>
+                    ${accessPillHTML}
                     <span style="margin-left:auto;color:var(--tertiary);font-size:11px;">${escapeHTML(relativeTime(art.publishedAt))}</span>
                   </div>
                   ${art.source?.ownership ? `<div class="ownership-label">🏛 ${escapeHTML(art.source.ownership)}</div>` : ""}
@@ -2422,16 +2548,12 @@
       <div class="section-header" style="margin-top:4px;">
         <span class="section-title">STORY BRIEF</span>
       </div>
+      ${briefAttributionHTML}
       <div class="brief-paragraphs">
         ${paragraphs.map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
       </div>
 
-      ${lead ? `
-        <a class="read-original-btn" href="${escapeHTML(lead.url)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(lead.source?.bias || "center")}">
-          <span>Read full original at ${escapeHTML(lead.source?.name || "")}</span>
-          <span>↗</span>
-        </a>
-      ` : ""}
+      ${readActionsHTML}
 
       ${primarySourcesHTML}
 
@@ -2743,6 +2865,8 @@
     document.getElementById("settings-btn").addEventListener("click", () => openModal("settings-modal"));
     document.getElementById("settings-close").addEventListener("click", () => closeModal("settings-modal"));
     document.getElementById("guide-close").addEventListener("click", () => closeModal("guide-modal"));
+    document.getElementById("whats-new-close").addEventListener("click", () => closeModal("whats-new-modal"));
+    document.getElementById("whats-new-continue").addEventListener("click", () => closeModal("whats-new-modal"));
     document.getElementById("open-guide-from-settings").addEventListener("click", () => {
       closeModal("settings-modal");
       openModal("guide-modal");
@@ -2813,6 +2937,11 @@
     const el = document.getElementById(id);
     el.classList.add("hidden");
     el.setAttribute("aria-hidden", "true");
+    if (id === "whats-new-modal") {
+      try {
+        localStorage.setItem(STORAGE_KEYS.whatsNewV11, "1");
+      } catch {}
+    }
   }
 
   function registerSW() {
@@ -2835,6 +2964,11 @@
   wireEvents();
   registerSW();
   renderAll();
+  try {
+    if (localStorage.getItem(STORAGE_KEYS.whatsNewV11) !== "1") {
+      openModal("whats-new-modal");
+    }
+  } catch {}
   loadOutletDirectory();
   loadFeed(false);
 
