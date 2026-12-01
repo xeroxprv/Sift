@@ -57,6 +57,8 @@
     activeStoryId: null,
     briefIndex: 0,
     briefOpen: false,
+    hasAnimatedInitialFeed: false,
+    animateNextTodayList: false,
     briefReadIds: loadTodayBriefIds(),
     savedStories: loadJSON(STORAGE_KEYS.saved, []),
     readingBalance: loadJSON(STORAGE_KEYS.balance, { left: 0, center: 0, right: 0 }),
@@ -68,6 +70,66 @@
 
   function todayDateKey() {
     return new Date().toISOString().slice(0, 10);
+  }
+
+  const layerHideTimers = new WeakMap();
+
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function revealLoadedHeroImages(root) {
+    if (!root) return;
+    root.querySelectorAll(".hero-img-wrap img").forEach((img) => {
+      if (img.complete && img.naturalWidth >= 440) {
+        img.classList.add("is-loaded");
+      }
+    });
+  }
+
+  function showAnimatedLayer(el) {
+    if (!el) return;
+    const pending = layerHideTimers.get(el);
+    if (pending) {
+      clearTimeout(pending);
+      layerHideTimers.delete(el);
+    }
+    el.classList.remove("hidden");
+    el.setAttribute("aria-hidden", "false");
+    if (prefersReducedMotion()) {
+      el.classList.add("is-open");
+      return;
+    }
+    el.classList.remove("is-open");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        el.classList.add("is-open");
+      });
+    });
+  }
+
+  function hideAnimatedLayer(el, durationMs = 280, onHidden = null) {
+    if (!el) return;
+    const pending = layerHideTimers.get(el);
+    if (pending) {
+      clearTimeout(pending);
+      layerHideTimers.delete(el);
+    }
+    el.setAttribute("aria-hidden", "true");
+    el.classList.remove("is-open");
+    if (prefersReducedMotion() || el.classList.contains("hidden")) {
+      el.classList.add("hidden");
+      if (onHidden) onHidden();
+      return;
+    }
+    const timer = setTimeout(() => {
+      layerHideTimers.delete(el);
+      if (!el.classList.contains("is-open")) {
+        el.classList.add("hidden");
+        if (onHidden) onHidden();
+      }
+    }, durationMs);
+    layerHideTimers.set(el, timer);
   }
 
   function loadTodayBriefIds() {
@@ -1631,7 +1693,7 @@
 
       state.researchLoadingId = null;
       state.editingResearchQuery = false;
-      renderResearchSectionOnly(story);
+      renderResearchSectionOnly(story, true);
     } catch {
       state.researchError = "Could not fetch academic sources right now. Please try again.";
       state.researchLoadingId = null;
@@ -1765,12 +1827,12 @@
       <div class="hero-img-wrap">
         <img src="${escapeHTML(imageUrl)}" alt="" loading="lazy"
           onerror="this.parentElement.remove()"
-          onload="if(this.naturalWidth && this.naturalWidth < 440){ this.parentElement.remove(); }" />
+          onload="if(this.naturalWidth && this.naturalWidth < 440){ this.parentElement.remove(); } else { this.classList.add('is-loaded'); }" />
       </div>
     `;
   }
 
-  function renderStoryCardHTML(story, isHero = false) {
+  function renderStoryCardHTML(story, isHero = false, staggerIdx = -1) {
     const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
     const leadBias = story.leadSource?.bias || "center";
     const cat = (story.category || "world").toUpperCase();
@@ -1799,8 +1861,11 @@
       }
     }
 
+    const enterClass = staggerIdx >= 0 && staggerIdx < 8 ? " story-card-enter" : "";
+    const enterStyle = staggerIdx >= 0 && staggerIdx < 8 ? ` style="--stagger-delay:${staggerIdx * 45}ms"` : "";
+
     return `
-      <article class="story-card ${isHero ? "hero" : ""}" data-story-id="${escapeHTML(story.id)}">
+      <article class="story-card ${isHero ? "hero" : ""}${enterClass}"${enterStyle} data-story-id="${escapeHTML(story.id)}">
         ${isHero ? renderHeroImageHTML(story.imageUrl) : ""}
         <div class="story-meta">
           <span>${escapeHTML(cat)}</span>
@@ -1818,7 +1883,7 @@
     `;
   }
 
-  function renderStoryList(container, stories, allowHero = false) {
+  function renderStoryList(container, stories, allowHero = false, animateStagger = false) {
     if (!stories.length) {
       container.innerHTML = `
         <div class="empty-state">
@@ -1830,10 +1895,11 @@
     }
 
     container.innerHTML = stories.map((story, idx) => {
-      const card = renderStoryCardHTML(story, allowHero && idx === 0);
+      const card = renderStoryCardHTML(story, allowHero && idx === 0, animateStagger ? idx : -1);
       const divider = idx < stories.length - 1 ? `<div class="story-divider"></div>` : "";
       return card + divider;
     }).join("");
+    revealLoadedHeroImages(container);
   }
 
   function getBriefEditionTitle() {
@@ -1876,9 +1942,18 @@
   function renderToday() {
     document.getElementById("today-date").textContent = formatTodayHeader();
     const strip = document.getElementById("filter-strip");
-    strip.innerHTML = availableFilters().map((f) => `
-      <button class="filter-tab ${state.filter === f ? "active" : ""}" data-filter="${escapeHTML(f)}">${escapeHTML(f)}</button>
-    `).join("");
+    const filters = availableFilters();
+    const filtersKey = filters.join("|");
+    if (strip.dataset.filtersKey !== filtersKey) {
+      strip.dataset.filtersKey = filtersKey;
+      strip.innerHTML = filters.map((f) => `
+        <button class="filter-tab ${state.filter === f ? "active" : ""}" data-filter="${escapeHTML(f)}">${escapeHTML(f)}</button>
+      `).join("");
+    } else {
+      strip.querySelectorAll(".filter-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+    }
 
     const briefWrap = document.getElementById("brief-banner-wrap");
     const briefList = getBriefStories();
@@ -1906,7 +1981,13 @@
       briefWrap.innerHTML = "";
     }
 
-    renderStoryList(document.getElementById("today-list"), visibleStories(), state.filter === "All");
+    const stories = visibleStories();
+    const shouldAnimate = stories.length > 0 && (!state.hasAnimatedInitialFeed || state.animateNextTodayList);
+    renderStoryList(document.getElementById("today-list"), stories, state.filter === "All", shouldAnimate);
+    if (stories.length > 0) {
+      state.hasAnimatedInitialFeed = true;
+      state.animateNextTodayList = false;
+    }
   }
 
   function renderSaved() {
@@ -1957,9 +2038,16 @@
 
   function renderSearch() {
     const angles = ["All", "Left", "Center", "Right"];
-    document.getElementById("search-pills").innerHTML = angles.map((a) => `
-      <button class="pill-btn ${state.searchAngle === a ? "active" : ""}" data-angle="${a}">${a}</button>
-    `).join("");
+    const searchPills = document.getElementById("search-pills");
+    if (!searchPills.children.length) {
+      searchPills.innerHTML = angles.map((a) => `
+        <button class="pill-btn ${state.searchAngle === a ? "active" : ""}" data-angle="${a}">${a}</button>
+      `).join("");
+    } else {
+      searchPills.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.angle === state.searchAngle);
+      });
+    }
 
     const trimmedQ = state.searchQuery.trim();
     const q = trimmedQ.toLowerCase();
@@ -2030,6 +2118,7 @@
     }
 
     list.innerHTML = html;
+    revealLoadedHeroImages(list);
   }
 
   function isSaved(id) {
@@ -2093,7 +2182,7 @@
     scholarly_book: "BOOK"
   };
 
-  function renderResearchInnerHTML(story) {
+  function renderResearchInnerHTML(story, animateReport = false) {
     const report = state.researchCache[story.id] || null;
     const isLoading = state.researchLoadingId === story.id;
     const activeQuery = state.customResearchQuery || report?.researchQuery || buildAcademicQuery(story);
@@ -2150,7 +2239,7 @@
         <span class="section-title">ACADEMIC &amp; EXPERT CONFRONTATION</span>
         ${isLoading ? `<span style="font-size:11.5px;color:var(--tertiary);">Updating…</span>` : ""}
       </div>
-      <div class="surface-card">
+      <div class="surface-card${animateReport ? " research-report-enter" : ""}">
         <div class="research-verdict-row">
           <span class="research-verdict-pill ${escapeHTML(report.verdict)}">
             <span class="bias-dot" style="background:currentColor;"></span>
@@ -2193,7 +2282,7 @@
         `).join("")}
       </div>
 
-      <div class="study-list">
+      <div class="study-list${animateReport ? " research-report-enter" : ""}">
         ${displayed.map((w) => `
           <article class="study-card">
             <div class="study-badges">
@@ -2222,10 +2311,10 @@
     `;
   }
 
-  function renderResearchSectionOnly(story) {
+  function renderResearchSectionOnly(story, animateReport = false) {
     const el = document.getElementById("research-section");
     if (el && story) {
-      el.innerHTML = renderResearchInnerHTML(story);
+      el.innerHTML = renderResearchInnerHTML(story, animateReport);
     }
   }
 
@@ -2615,8 +2704,8 @@
       ${allSourcesHTML}
     `;
 
-    overlay.classList.remove("hidden");
-    overlay.setAttribute("aria-hidden", "false");
+    revealLoadedHeroImages(container);
+    showAnimatedLayer(overlay);
     container.scrollTop = 0;
     updateDetailBookmarkIcon();
   }
@@ -2625,20 +2714,17 @@
     state.briefOpen = true;
     state.briefIndex = index;
     const overlay = document.getElementById("brief-overlay");
-    overlay.classList.remove("hidden");
-    overlay.setAttribute("aria-hidden", "false");
-    renderBriefPage();
+    renderBriefPage(0);
+    showAnimatedLayer(overlay);
   }
 
   function closeBrief() {
     state.briefOpen = false;
     const overlay = document.getElementById("brief-overlay");
-    overlay.classList.add("hidden");
-    overlay.setAttribute("aria-hidden", "true");
-    renderToday();
+    hideAnimatedLayer(overlay, 290, renderToday);
   }
 
-  function renderBriefPage() {
+  function renderBriefPage(direction = 0) {
     const briefList = getBriefStories();
     const total = briefList.length;
     const idx = Math.max(0, Math.min(state.briefIndex, total));
@@ -2646,25 +2732,39 @@
 
     document.getElementById("brief-edition-label").textContent = getBriefEditionTitle().toUpperCase();
     document.getElementById("brief-step-label").textContent = idx < total ? `Story ${idx + 1} of ${total}` : "Edition Complete";
-    document.getElementById("brief-progress-bars").innerHTML = briefList.map((_, i) =>
-      `<span class="brief-bar ${i <= idx ? "done" : ""}"></span>`
-    ).join("");
+    const barsEl = document.getElementById("brief-progress-bars");
+    if (barsEl.children.length !== total) {
+      barsEl.innerHTML = briefList.map((_, i) =>
+        `<span class="brief-bar ${i <= idx ? "done" : ""}"></span>`
+      ).join("");
+    } else {
+      Array.from(barsEl.children).forEach((bar, i) => {
+        bar.classList.toggle("done", i <= idx);
+      });
+    }
 
     const body = document.getElementById("brief-body");
     const prevBtn = document.getElementById("brief-prev");
     const nextBtn = document.getElementById("brief-next");
     prevBtn.style.visibility = idx > 0 ? "visible" : "hidden";
 
+    const dirClass = direction > 0
+      ? "brief-slide-next"
+      : (direction < 0 ? "brief-slide-prev" : "brief-slide-fade");
+
     if (idx >= total) {
       nextBtn.style.display = "none";
       body.innerHTML = `
-        <div class="empty-state" style="padding:80px 24px;">
-          <div style="font-size:36px;margin-bottom:12px;">✓</div>
-          <h3 style="font-size:24px;font-weight:600;margin-bottom:10px;">You’re all caught up</h3>
-          <p style="margin-bottom:24px;">You’ve read today’s ${total} essential stories—with full context across perspectives.</p>
-          <button id="brief-done-cta" class="pill-cta">Back to Today</button>
+        <div class="brief-page-content ${dirClass}">
+          <div class="empty-state" style="padding:80px 24px;">
+            <div style="font-size:36px;margin-bottom:12px;">✓</div>
+            <h3 style="font-size:24px;font-weight:600;margin-bottom:10px;">You’re all caught up</h3>
+            <p style="margin-bottom:24px;">You’ve read today’s ${total} essential stories—with full context across perspectives.</p>
+            <button id="brief-done-cta" class="pill-cta">Back to Today</button>
+          </div>
         </div>
       `;
+      body.scrollTop = 0;
       return;
     }
 
@@ -2678,35 +2778,37 @@
     const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
 
     body.innerHTML = `
-      <div class="story-meta">
-        <span>${escapeHTML((story.category || "world").toUpperCase())}</span>
-        <span class="dot-sep">·</span>
-        <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
-      </div>
-      <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 14px;">
-        <strong style="font-size:12.5px;color:var(--secondary);">${escapeHTML(story.leadSource?.name || "")}</strong>
-        ${story.leadSource?.ownership ? `<span class="ownership-label" style="margin:0;">🏛 ${escapeHTML(story.leadSource.ownership)}</span>` : ""}
-      </div>
-      ${renderHeroImageHTML(story.imageUrl)}
-      <div class="brief-paragraphs">
-        ${paragraphs.map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
-      </div>
-      <div class="surface-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="subtle-pill"><span class="bias-dot" style="background:${biasColorVar(placedBias)}"></span>${escapeHTML(BIAS_LABELS[placedBias] || "Center")}</span>
-          ${bd.totalSources >= 2 ? `<span style="font-size:12px;color:var(--tertiary);">${bd.totalSources} sources</span>` : ""}
+      <div class="brief-page-content ${dirClass}">
+        <div class="story-meta">
+          <span>${escapeHTML((story.category || "world").toUpperCase())}</span>
+          <span class="dot-sep">·</span>
+          <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
         </div>
-        <button class="text-link-btn" style="color:var(--ink);font-weight:600;font-size:13px;" data-open-full-from-brief="${escapeHTML(story.id)}">Full Analysis →</button>
+        <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 14px;">
+          <strong style="font-size:12.5px;color:var(--secondary);">${escapeHTML(story.leadSource?.name || "")}</strong>
+          ${story.leadSource?.ownership ? `<span class="ownership-label" style="margin:0;">🏛 ${escapeHTML(story.leadSource.ownership)}</span>` : ""}
+        </div>
+        ${renderHeroImageHTML(story.imageUrl)}
+        <div class="brief-paragraphs">
+          ${paragraphs.map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
+        </div>
+        <div class="surface-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="subtle-pill"><span class="bias-dot" style="background:${biasColorVar(placedBias)}"></span>${escapeHTML(BIAS_LABELS[placedBias] || "Center")}</span>
+            ${bd.totalSources >= 2 ? `<span style="font-size:12px;color:var(--tertiary);">${bd.totalSources} sources</span>` : ""}
+          </div>
+          <button class="text-link-btn" style="color:var(--ink);font-weight:600;font-size:13px;" data-open-full-from-brief="${escapeHTML(story.id)}">Full Analysis →</button>
+        </div>
       </div>
     `;
+    revealLoadedHeroImages(body);
     body.scrollTop = 0;
   }
 
   function closeStory(fromPopstate = false) {
     const overlay = document.getElementById("story-detail");
-    overlay.classList.add("hidden");
-    overlay.setAttribute("aria-hidden", "true");
+    hideAnimatedLayer(overlay, 290);
     state.activeStoryId = null;
     if (!fromPopstate && location.hash.startsWith("#story-")) {
       history.back();
@@ -2740,8 +2842,11 @@
     document.getElementById("filter-strip").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-filter]");
       if (!btn) return;
-      state.filter = btn.dataset.filter;
-      renderToday();
+      if (state.filter !== btn.dataset.filter) {
+        state.filter = btn.dataset.filter;
+        state.animateNextTodayList = true;
+        renderToday();
+      }
     });
 
     document.getElementById("search-pills").addEventListener("click", (e) => {
@@ -2794,7 +2899,7 @@
       const rFilter = e.target.closest("[data-research-filter]");
       if (rFilter) {
         state.researchFilter = rFilter.dataset.researchFilter;
-        if (state.activeStoryId) renderResearchSectionOnly(findStory(state.activeStoryId));
+        if (state.activeStoryId) renderResearchSectionOnly(findStory(state.activeStoryId), true);
         return;
       }
       if (e.target.closest("#live-search-trigger-btn")) {
@@ -2840,11 +2945,11 @@
     document.getElementById("brief-close").addEventListener("click", closeBrief);
     document.getElementById("brief-prev").addEventListener("click", () => {
       state.briefIndex = Math.max(0, state.briefIndex - 1);
-      renderBriefPage();
+      renderBriefPage(-1);
     });
     document.getElementById("brief-next").addEventListener("click", () => {
       state.briefIndex += 1;
-      renderBriefPage();
+      renderBriefPage(1);
     });
 
     document.getElementById("detail-back").addEventListener("click", () => closeStory(false));
@@ -2983,16 +3088,23 @@
   function openOnboarding(startIndex = 0) {
     const overlay = document.getElementById("onboarding-overlay");
     if (!overlay) return;
-    goToOnboardingSlide(startIndex);
-    overlay.classList.remove("hidden");
-    overlay.setAttribute("aria-hidden", "false");
+    document.querySelectorAll(".onboarding-slide").forEach((el) => el.classList.remove("is-active"));
+    showAnimatedLayer(overlay);
+    if (prefersReducedMotion()) {
+      goToOnboardingSlide(startIndex);
+    } else {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          goToOnboardingSlide(startIndex);
+        });
+      });
+    }
   }
 
   function completeOnboarding() {
     const overlay = document.getElementById("onboarding-overlay");
     if (overlay) {
-      overlay.classList.add("hidden");
-      overlay.setAttribute("aria-hidden", "true");
+      hideAnimatedLayer(overlay, 280);
     }
     try {
       localStorage.setItem(STORAGE_KEYS.onboardingDone, "1");
@@ -3002,14 +3114,12 @@
 
   function openModal(id) {
     const el = document.getElementById(id);
-    el.classList.remove("hidden");
-    el.setAttribute("aria-hidden", "false");
+    showAnimatedLayer(el);
   }
 
   function closeModal(id) {
     const el = document.getElementById(id);
-    el.classList.add("hidden");
-    el.setAttribute("aria-hidden", "true");
+    hideAnimatedLayer(el, 280);
     if (id === "whats-new-modal") {
       try {
         localStorage.setItem(STORAGE_KEYS.whatsNewV11, "1");

@@ -5,6 +5,7 @@ extension Notification.Name {
 }
 
 struct OnboardingTourView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let onFinish: () -> Void
 
     @State private var currentPage: Int = 0
@@ -26,7 +27,7 @@ struct OnboardingTourView: View {
                     }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
-                .animation(.spring(response: 0.42, dampingFraction: 0.86), value: currentPage)
+                .animation(reduceMotion ? .none : EditorialMotion.spring, value: currentPage)
 
                 bottomControls
             }
@@ -62,11 +63,15 @@ struct OnboardingTourView: View {
                 ForEach(0..<totalPages, id: \.self) { index in
                     Capsule()
                         .fill(index == currentPage ? EditorialTheme.ink : EditorialTheme.hairline)
-                        .frame(width: index == currentPage ? 22 : 7, height: 6)
-                        .animation(.spring(response: 0.35, dampingFraction: 0.78), value: currentPage)
+                        .frame(width: index == currentPage ? 22 : 6, height: 6)
+                        .animation(reduceMotion ? .none : EditorialMotion.spring, value: currentPage)
                         .onTapGesture {
-                            withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+                            if reduceMotion {
                                 currentPage = index
+                            } else {
+                                withAnimation(EditorialMotion.spring) {
+                                    currentPage = index
+                                }
                             }
                         }
                 }
@@ -74,8 +79,12 @@ struct OnboardingTourView: View {
 
             Button {
                 if currentPage < totalPages - 1 {
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+                    if reduceMotion {
                         currentPage += 1
+                    } else {
+                        withAnimation(EditorialMotion.spring) {
+                            currentPage += 1
+                        }
                     }
                 } else {
                     onFinish()
@@ -84,6 +93,7 @@ struct OnboardingTourView: View {
                 HStack(spacing: 8) {
                     Text(currentPage == totalPages - 1 ? "Start Reading" : "Next")
                         .font(.system(size: 15.5, weight: .semibold))
+                        .contentTransition(.opacity)
                     Image(systemName: currentPage == totalPages - 1 ? "arrow.right" : "chevron.right")
                         .font(.system(size: 13, weight: .semibold))
                 }
@@ -93,7 +103,7 @@ struct OnboardingTourView: View {
                 .background(EditorialTheme.ink)
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(EditorialPressButtonStyle())
             .padding(.horizontal, 24)
         }
         .padding(.top, 10)
@@ -103,9 +113,14 @@ struct OnboardingTourView: View {
 }
 
 private struct OnboardingSlideView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let index: Int
     let isActive: Bool
     let availableWidth: CGFloat
+
+    @State private var beatBadge = false
+    @State private var beatCopy = false
+    @State private var beatPreview = false
 
     private var meta: (kicker: String, title: String, subtitle: String, icon: String) {
         switch index {
@@ -150,6 +165,7 @@ private struct OnboardingSlideView: View {
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(alignment: .leading, spacing: 22) {
+                // Beat 1 (0ms): icon badge + kicker
                 HStack(spacing: 12) {
                     ZStack {
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -163,18 +179,18 @@ private struct OnboardingSlideView: View {
                         Image(systemName: meta.icon)
                             .font(.system(size: 20, weight: .medium))
                             .foregroundStyle(EditorialTheme.ink)
-                            .symbolEffect(.bounce, value: isActive)
+                            .scaleEffect((beatBadge || reduceMotion) ? 1.0 : 0.88)
                     }
-                    .scaleEffect(isActive ? 1.0 : 0.86)
-                    .opacity(isActive ? 1.0 : 0.65)
-                    .animation(.spring(response: 0.48, dampingFraction: 0.72), value: isActive)
 
                     Text(meta.kicker)
                         .font(EditorialTheme.metaLabel())
                         .tracking(1.3)
                         .foregroundStyle(EditorialTheme.secondaryInk)
                 }
+                .scaleEffect((beatBadge || reduceMotion) ? 1.0 : 0.94, anchor: .leading)
+                .opacity((beatBadge || reduceMotion) ? 1.0 : 0.0)
 
+                // Beat 2 (70ms): serif title + subtitle fade/rise
                 VStack(alignment: .leading, spacing: 10) {
                     Text(meta.title)
                         .font(.system(size: 30, weight: .bold, design: .serif))
@@ -187,36 +203,71 @@ private struct OnboardingSlideView: View {
                         .lineSpacing(4)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .offset(y: isActive ? 0 : 8)
-                .opacity(isActive ? 1.0 : 0.7)
-                .animation(.spring(response: 0.45, dampingFraction: 0.85), value: isActive)
+                .offset(y: (beatCopy || reduceMotion) ? 0 : 10)
+                .opacity((beatCopy || reduceMotion) ? 1.0 : 0.0)
 
+                // Beat 3 (140ms): interactive editorial mini-preview reveal
                 miniPreviewCard
-                    .scaleEffect(isActive ? 1.0 : 0.96)
-                    .opacity(isActive ? 1.0 : 0.75)
-                    .animation(.spring(response: 0.5, dampingFraction: 0.82), value: isActive)
+                    .offset(y: (beatPreview || reduceMotion) ? 0 : 12)
+                    .opacity((beatPreview || reduceMotion) ? 1.0 : 0.0)
             }
             .padding(.horizontal, 24)
             .padding(.top, 18)
             .padding(.bottom, 20)
             .frame(width: availableWidth, alignment: .leading)
         }
+        .task(id: isActive) {
+            guard isActive else {
+                beatBadge = false
+                beatCopy = false
+                beatPreview = false
+                return
+            }
+
+            if reduceMotion {
+                beatBadge = true
+                beatCopy = true
+                beatPreview = true
+                return
+            }
+
+            beatBadge = false
+            beatCopy = false
+            beatPreview = false
+
+            withAnimation(EditorialMotion.spring) {
+                beatBadge = true
+            }
+
+            try? await Task.sleep(nanoseconds: 70_000_000)
+            guard !Task.isCancelled else { return }
+            withAnimation(EditorialMotion.spring) {
+                beatCopy = true
+            }
+
+            try? await Task.sleep(nanoseconds: 70_000_000)
+            guard !Task.isCancelled else { return }
+            withAnimation(EditorialMotion.spring) {
+                beatPreview = true
+            }
+        }
     }
 
     @ViewBuilder
     private var miniPreviewCard: some View {
+        let previewActive = beatPreview || reduceMotion
         VStack(alignment: .leading, spacing: 12) {
             switch index {
             case 0:
-                RealTextPreview(isActive: isActive)
+                RealTextPreview(isRevealed: previewActive)
             case 1:
-                PerspectiveSpectrumPreview(isActive: isActive)
+                PerspectiveSpectrumPreview(isRevealed: previewActive)
             case 2:
-                FreeRoutingPreview(isActive: isActive)
+                FreeRoutingPreview(isRevealed: previewActive)
             case 3:
-                ResearchConfrontPreview(isActive: isActive)
+                ResearchConfrontPreview(isRevealed: previewActive)
             default:
-                BriefAndSearchPreview(isActive: isActive)
+                BriefAndSearchPreview(isRevealed: previewActive)
             }
         }
         .padding(16)
@@ -231,7 +282,8 @@ private struct OnboardingSlideView: View {
 }
 
 private struct RealTextPreview: View {
-    let isActive: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let isRevealed: Bool
     private let freeGreen = Color(red: 0.24, green: 0.52, blue: 0.38)
 
     var body: some View {
@@ -244,7 +296,7 @@ private struct RealTextPreview: View {
                     .font(.system(size: 11.5, weight: .semibold))
                     .foregroundStyle(EditorialTheme.ink)
                     .lineLimit(1)
-                Spacer()
+                Spacer(minLength: 4)
                 Text("FREE")
                     .font(.system(size: 9, weight: .bold))
                     .tracking(0.6)
@@ -253,33 +305,44 @@ private struct RealTextPreview: View {
                     .padding(.vertical, 2)
                     .background(freeGreen.opacity(0.12))
                     .clipShape(Capsule())
+                    .fixedSize()
             }
+            .opacity(isRevealed ? 1.0 : 0.0)
+            .offset(y: isRevealed ? 0 : 4)
+            .animation(reduceMotion ? .none : EditorialMotion.spring, value: isRevealed)
 
-            VStack(alignment: .leading, spacing: 7) {
+            VStack(alignment: .leading, spacing: 8) {
                 Text("“Central banks face a delicate balancing act as services inflation cools more slowly than headline energy prices…”")
                     .font(.system(size: 13.5, weight: .regular, design: .serif))
                     .foregroundStyle(EditorialTheme.ink.opacity(0.9))
                     .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
+                    .opacity(isRevealed ? 1.0 : 0.0)
+                    .offset(y: isRevealed ? 0 : 6)
+                    .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.08), value: isRevealed)
 
-                RoundedRectangle(cornerRadius: 2)
-                    .fill(EditorialTheme.hairline)
-                    .frame(height: 5)
-                    .frame(maxWidth: isActive ? .infinity : 80)
-                    .animation(.easeOut(duration: 0.55).delay(0.1), value: isActive)
+                GeometryReader { geo in
+                    VStack(alignment: .leading, spacing: 6) {
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(EditorialTheme.hairline)
+                            .frame(width: isRevealed ? geo.size.width : 0, height: 5)
+                            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.14), value: isRevealed)
 
-                RoundedRectangle(cornerRadius: 2)
-                    .fill(EditorialTheme.hairline)
-                    .frame(height: 5)
-                    .frame(maxWidth: isActive ? 220 : 60)
-                    .animation(.easeOut(duration: 0.55).delay(0.18), value: isActive)
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(EditorialTheme.hairline)
+                            .frame(width: isRevealed ? geo.size.width * 0.72 : 0, height: 5)
+                            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.20), value: isRevealed)
+                    }
+                }
+                .frame(height: 16)
             }
         }
     }
 }
 
 private struct PerspectiveSpectrumPreview: View {
-    let isActive: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let isRevealed: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -295,18 +358,25 @@ private struct PerspectiveSpectrumPreview: View {
             }
 
             GeometryReader { barGeo in
-                HStack(spacing: 3) {
+                let usable = max(0, barGeo.size.width - 6)
+                ZStack(alignment: .leading) {
                     RoundedRectangle(cornerRadius: 3)
-                        .fill(EditorialTheme.biasLeft)
-                        .frame(width: isActive ? barGeo.size.width * 0.30 : 12)
-                    RoundedRectangle(cornerRadius: 3)
-                        .fill(EditorialTheme.biasCenter)
-                        .frame(width: isActive ? barGeo.size.width * 0.42 : 12)
-                    RoundedRectangle(cornerRadius: 3)
-                        .fill(EditorialTheme.biasRight)
-                        .frame(width: isActive ? max(12, barGeo.size.width * 0.28 - 6) : 12)
+                        .fill(EditorialTheme.hairline.opacity(0.6))
+                        .frame(height: 9)
+
+                    HStack(spacing: 3) {
+                        RoundedRectangle(cornerRadius: 3)
+                            .fill(EditorialTheme.biasLeft)
+                            .frame(width: isRevealed ? usable * 0.30 : 0)
+                        RoundedRectangle(cornerRadius: 3)
+                            .fill(EditorialTheme.biasCenter)
+                            .frame(width: isRevealed ? usable * 0.42 : 0)
+                        RoundedRectangle(cornerRadius: 3)
+                            .fill(EditorialTheme.biasRight)
+                            .frame(width: isRevealed ? usable * 0.28 : 0)
+                    }
+                    .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.06), value: isRevealed)
                 }
-                .animation(.spring(response: 0.65, dampingFraction: 0.8), value: isActive)
             }
             .frame(height: 9)
 
@@ -321,11 +391,16 @@ private struct PerspectiveSpectrumPreview: View {
                     .foregroundStyle(EditorialTheme.biasRight)
             }
             .font(.system(size: 10.5, weight: .semibold))
+            .opacity(isRevealed ? 1.0 : 0.0)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.14), value: isRevealed)
 
             HStack(spacing: 6) {
                 microTag("How Words Shift")
                 microTag("International Lens")
             }
+            .opacity(isRevealed ? 1.0 : 0.0)
+            .offset(y: isRevealed ? 0 : 4)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.20), value: isRevealed)
         }
     }
 
@@ -342,7 +417,8 @@ private struct PerspectiveSpectrumPreview: View {
 }
 
 private struct FreeRoutingPreview: View {
-    let isActive: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let isRevealed: Bool
     private let freeGreen = Color(red: 0.24, green: 0.52, blue: 0.38)
 
     var body: some View {
@@ -351,6 +427,7 @@ private struct FreeRoutingPreview: View {
                 Text("Financial Times")
                     .font(.system(size: 12.5, weight: .semibold))
                     .foregroundStyle(EditorialTheme.ink)
+                    .lineLimit(1)
                 Text("PAYWALL")
                     .font(.system(size: 9, weight: .bold))
                     .tracking(0.5)
@@ -359,11 +436,15 @@ private struct FreeRoutingPreview: View {
                     .padding(.vertical, 2)
                     .background(EditorialTheme.biasRight.opacity(0.12))
                     .clipShape(Capsule())
-                Spacer()
+                    .fixedSize()
+                Spacer(minLength: 4)
                 Image(systemName: "arrow.down")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(EditorialTheme.tertiaryInk)
             }
+            .opacity(isRevealed ? 0.55 : 1.0)
+            .offset(y: isRevealed ? -2 : 0)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.10), value: isRevealed)
 
             HStack(spacing: 8) {
                 Image(systemName: "checkmark.circle.fill")
@@ -373,7 +454,8 @@ private struct FreeRoutingPreview: View {
                     .font(.system(size: 12.5, weight: .semibold))
                     .foregroundStyle(EditorialTheme.canvas)
                     .lineLimit(1)
-                Spacer()
+                    .truncationMode(.tail)
+                Spacer(minLength: 4)
                 Image(systemName: "arrow.up.right")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(EditorialTheme.canvas.opacity(0.85))
@@ -382,14 +464,16 @@ private struct FreeRoutingPreview: View {
             .padding(.vertical, 10)
             .background(EditorialTheme.ink)
             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-            .scaleEffect(isActive ? 1.0 : 0.95)
-            .animation(.spring(response: 0.5, dampingFraction: 0.78).delay(0.08), value: isActive)
+            .offset(y: isRevealed ? 0 : 8)
+            .opacity(isRevealed ? 1.0 : 0.25)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.12), value: isRevealed)
         }
     }
 }
 
 private struct ResearchConfrontPreview: View {
-    let isActive: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let isRevealed: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -401,11 +485,15 @@ private struct ResearchConfrontPreview: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(EditorialTheme.biasLeft)
                     .lineLimit(1)
+                    .truncationMode(.tail)
             }
             .padding(.horizontal, 9)
             .padding(.vertical, 4)
             .background(EditorialTheme.biasLeft.opacity(0.12))
             .clipShape(Capsule())
+            .opacity(isRevealed ? 1.0 : 0.0)
+            .offset(y: isRevealed ? 0 : 4)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.04), value: isRevealed)
 
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
@@ -418,6 +506,7 @@ private struct ResearchConfrontPreview: View {
                         .background(EditorialTheme.canvas)
                         .clipShape(Capsule())
                         .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.5))
+                        .fixedSize()
 
                     Text("BOOK")
                         .font(.system(size: 9, weight: .bold))
@@ -428,8 +517,9 @@ private struct ResearchConfrontPreview: View {
                         .background(EditorialTheme.canvas)
                         .clipShape(Capsule())
                         .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.5))
+                        .fixedSize()
 
-                    Spacer()
+                    Spacer(minLength: 4)
 
                     Text("DOI ↗")
                         .font(.system(size: 10, weight: .semibold))
@@ -445,14 +535,17 @@ private struct ResearchConfrontPreview: View {
                     .lineSpacing(2)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .opacity(isActive ? 1.0 : 0.6)
-            .animation(.easeOut(duration: 0.45).delay(0.1), value: isActive)
+            .opacity(isRevealed ? 1.0 : 0.0)
+            .offset(y: isRevealed ? 0 : 6)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.14), value: isRevealed)
         }
     }
 }
 
 private struct BriefAndSearchPreview: View {
-    let isActive: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let isRevealed: Bool
+    @State private var filledCount = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -463,17 +556,27 @@ private struct BriefAndSearchPreview: View {
                         .tracking(0.9)
                         .foregroundStyle(EditorialTheme.secondaryInk)
                     Spacer()
-                    Text("3/5")
+                    Text("\(min(5, max(filledCount, reduceMotion ? 3 : 0)))/5")
                         .font(.system(size: 10.5, weight: .semibold))
                         .foregroundStyle(EditorialTheme.ink)
+                        .monospacedDigit()
                 }
 
                 HStack(spacing: 4) {
                     ForEach(0..<5, id: \.self) { idx in
-                        RoundedRectangle(cornerRadius: 2)
-                            .fill(idx < (isActive ? 3 : 1) ? EditorialTheme.ink : EditorialTheme.hairline)
-                            .frame(height: 5)
-                            .animation(.easeOut(duration: 0.4).delay(Double(idx) * 0.06), value: isActive)
+                        let activeCount = reduceMotion ? 3 : filledCount
+                        let isFilled = idx < activeCount
+                        GeometryReader { segGeo in
+                            ZStack(alignment: .leading) {
+                                RoundedRectangle(cornerRadius: 2)
+                                    .fill(EditorialTheme.hairline)
+                                RoundedRectangle(cornerRadius: 2)
+                                    .fill(EditorialTheme.ink)
+                                    .frame(width: isFilled ? segGeo.size.width : 0)
+                                    .animation(reduceMotion ? .none : EditorialMotion.spring, value: isFilled)
+                            }
+                        }
+                        .frame(height: 5)
                     }
                 }
             }
@@ -482,11 +585,12 @@ private struct BriefAndSearchPreview: View {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(EditorialTheme.secondaryInk)
-                Text("Search any topic for a live dossier…")
+                Text("Any topic — build a live dossier…")
                     .font(.system(size: 12.5))
                     .foregroundStyle(EditorialTheme.secondaryInk)
                     .lineLimit(1)
-                Spacer()
+                    .truncationMode(.tail)
+                Spacer(minLength: 4)
                 Text("LIVE")
                     .font(.system(size: 9, weight: .bold))
                     .tracking(0.6)
@@ -495,6 +599,7 @@ private struct BriefAndSearchPreview: View {
                     .padding(.vertical, 2.5)
                     .background(EditorialTheme.ink)
                     .clipShape(Capsule())
+                    .fixedSize()
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 9)
@@ -504,6 +609,27 @@ private struct BriefAndSearchPreview: View {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
+            .opacity(isRevealed ? 1.0 : 0.0)
+            .offset(y: isRevealed ? 0 : 6)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.20), value: isRevealed)
+        }
+        .task(id: isRevealed) {
+            guard isRevealed else {
+                filledCount = 0
+                return
+            }
+            if reduceMotion {
+                filledCount = 3
+                return
+            }
+            filledCount = 0
+            for step in 1...3 {
+                try? await Task.sleep(nanoseconds: 75_000_000)
+                guard !Task.isCancelled else { return }
+                withAnimation(EditorialMotion.spring) {
+                    filledCount = step
+                }
+            }
         }
     }
 }

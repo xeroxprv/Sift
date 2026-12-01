@@ -1,5 +1,23 @@
 import SwiftUI
 
+enum EditorialMotion {
+    static let spring = Animation.spring(response: 0.42, dampingFraction: 0.86)
+    static let snappy = Animation.spring(response: 0.28, dampingFraction: 0.86)
+    static let press = Animation.spring(response: 0.22, dampingFraction: 0.86)
+    static let imageFade = Animation.easeOut(duration: 0.28)
+}
+
+struct EditorialPressButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(reduceMotion ? 1.0 : (configuration.isPressed ? 0.985 : 1.0))
+            .opacity(configuration.isPressed ? 0.9 : 1.0)
+            .animation(reduceMotion ? .none : EditorialMotion.press, value: configuration.isPressed)
+    }
+}
+
 struct MicroSpectrumBar: View {
     let breakdown: BiasBreakdown
     var width: CGFloat = 36
@@ -34,33 +52,60 @@ struct MicroSpectrumBar: View {
 }
 
 struct CoverageSpectrumBar: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let leftShare: Double
     let centerShare: Double
     let rightShare: Double
     var height: CGFloat = 6
 
+    @State private var hasAppeared = false
+
+    private var activeSegmentCount: Int {
+        (leftShare > 0 ? 1 : 0) + (centerShare > 0 ? 1 : 0) + (rightShare > 0 ? 1 : 0)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             GeometryReader { geo in
-                HStack(spacing: 2) {
-                    if leftShare > 0 {
-                        RoundedRectangle(cornerRadius: height / 2)
-                            .fill(EditorialTheme.biasLeft)
-                            .frame(width: max(6, (geo.size.width - 4) * leftShare))
-                    }
-                    if centerShare > 0 {
-                        RoundedRectangle(cornerRadius: height / 2)
-                            .fill(EditorialTheme.biasCenter)
-                            .frame(width: max(6, (geo.size.width - 4) * centerShare))
-                    }
-                    if rightShare > 0 {
-                        RoundedRectangle(cornerRadius: height / 2)
-                            .fill(EditorialTheme.biasRight)
-                            .frame(width: max(6, (geo.size.width - 4) * rightShare))
+                let gapTotal = CGFloat(max(0, activeSegmentCount - 1)) * 2
+                let usableWidth = max(0, geo.size.width - gapTotal)
+                let progress: Double = (hasAppeared || reduceMotion) ? 1.0 : 0.0
+
+                ZStack(alignment: .leading) {
+                    RoundedRectangle(cornerRadius: height / 2)
+                        .fill(EditorialTheme.hairline.opacity(0.6))
+                        .frame(height: height)
+
+                    HStack(spacing: 2) {
+                        if leftShare > 0 {
+                            RoundedRectangle(cornerRadius: height / 2)
+                                .fill(EditorialTheme.biasLeft)
+                                .frame(width: progress > 0 ? max(6, usableWidth * leftShare) : 0)
+                        }
+                        if centerShare > 0 {
+                            RoundedRectangle(cornerRadius: height / 2)
+                                .fill(EditorialTheme.biasCenter)
+                                .frame(width: progress > 0 ? max(6, usableWidth * centerShare) : 0)
+                        }
+                        if rightShare > 0 {
+                            RoundedRectangle(cornerRadius: height / 2)
+                                .fill(EditorialTheme.biasRight)
+                                .frame(width: progress > 0 ? max(6, usableWidth * rightShare) : 0)
+                        }
                     }
                 }
             }
             .frame(height: height)
+            .onAppear {
+                guard !hasAppeared else { return }
+                if reduceMotion {
+                    hasAppeared = true
+                } else {
+                    withAnimation(EditorialMotion.spring.delay(0.06)) {
+                        hasAppeared = true
+                    }
+                }
+            }
 
             HStack {
                 SpectrumLegendItem(label: "Left", percent: leftShare, color: EditorialTheme.biasLeft)

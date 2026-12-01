@@ -9,6 +9,7 @@
   --bias-center: #8C8B85;
   --bias-right: #B5695B;
   --access-free: #3D7A5E;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --serif: Georgia, "New York", "Times New Roman", serif;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
 }
@@ -189,6 +190,11 @@ html, body {
   border-bottom: 1.5px solid transparent;
   white-space: nowrap;
   cursor: pointer;
+  transition: color 200ms var(--ease-editorial), border-bottom-color 220ms var(--ease-editorial), transform 140ms var(--ease-editorial);
+}
+
+.filter-tab:active {
+  transform: scale(0.97);
 }
 
 .filter-tab.active {
@@ -211,6 +217,7 @@ html, body {
   padding: 15px 20px;
   cursor: pointer;
   width: 100%;
+  transition: transform 140ms var(--ease-editorial), opacity 140ms ease, background-color 140ms ease;
 }
 
 .story-card.hero {
@@ -219,6 +226,26 @@ html, body {
 
 .story-card:active {
   background: var(--elevated);
+  transform: scale(0.986);
+  opacity: 0.9;
+}
+
+.story-card-enter {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: editorialCardEnter 380ms var(--ease-editorial) forwards;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+@keyframes editorialCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .story-divider {
@@ -242,6 +269,12 @@ html, body {
   height: 100%;
   object-fit: cover;
   display: block;
+  opacity: 0;
+  transition: opacity 280ms ease-out;
+}
+
+.hero-img-wrap img.is-loaded {
+  opacity: 1;
 }
 
 .story-meta {
@@ -423,6 +456,12 @@ html, body {
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
+  transition: background-color 200ms var(--ease-editorial), color 200ms var(--ease-editorial), border-color 200ms var(--ease-editorial), transform 140ms var(--ease-editorial), opacity 140ms ease;
+}
+
+.pill-btn:active {
+  transform: scale(0.986);
+  opacity: 0.9;
 }
 
 .pill-btn.active {
@@ -466,6 +505,28 @@ html, body {
   gap: 2px;
   border-radius: 999px;
   overflow: hidden;
+}
+
+.full-spectrum-bar > span {
+  transform-origin: left center;
+  animation: spectrumDrawIn 540ms var(--ease-editorial) both;
+}
+
+.full-spectrum-bar > span:nth-child(2) {
+  animation-delay: 55ms;
+}
+
+.full-spectrum-bar > span:nth-child(3) {
+  animation-delay: 110ms;
+}
+
+@keyframes spectrumDrawIn {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .spectrum-legend {
@@ -512,6 +573,15 @@ html, body {
   display: flex;
   flex-direction: column;
   padding-top: env(safe-area-inset-top);
+  opacity: 0;
+  transform: translate3d(18px, 0, 0);
+  transition: opacity 260ms var(--ease-editorial), transform 300ms var(--ease-editorial);
+  will-change: transform, opacity;
+}
+
+.detail-overlay.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .detail-topbar {
@@ -650,6 +720,12 @@ html, body {
   font-size: 13.5px;
   font-weight: 600;
   margin-bottom: 8px;
+  transition: transform 140ms var(--ease-editorial), opacity 140ms ease;
+}
+
+.free-article-btn:active {
+  transform: scale(0.986);
+  opacity: 0.9;
 }
 
 .free-article-btn span:first-child {
@@ -679,6 +755,12 @@ html, body {
   font-size: 13.5px;
   font-weight: 500;
   margin-bottom: 20px;
+  transition: transform 140ms var(--ease-editorial), opacity 140ms ease;
+}
+
+.read-original-btn:active {
+  transform: scale(0.986);
+  opacity: 0.9;
 }
 
 .read-original-btn span:first-child {
@@ -896,6 +978,12 @@ html, body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.sheet-backdrop.is-open {
+  opacity: 1;
 }
 
 .sheet-panel {
@@ -909,6 +997,13 @@ html, body {
   flex-direction: column;
   overflow: hidden;
   padding-bottom: env(safe-area-inset-bottom);
+  transform: translate3d(0, 24px, 0);
+  transition: transform 300ms var(--ease-editorial);
+  will-change: transform;
+}
+
+.sheet-backdrop.is-open .sheet-panel {
+  transform: translate3d(0, 0, 0);
 }
 
 .sheet-header {
@@ -1060,6 +1155,12 @@ html, body {
   gap: 9px;
   font-family: var(--sans);
   color: var(--ink);
+  transition: transform 140ms var(--ease-editorial), opacity 140ms ease;
+}
+
+.brief-banner-card:active {
+  transform: scale(0.986);
+  opacity: 0.9;
 }
 
 .brief-banner-top {
@@ -1099,10 +1200,71 @@ html, body {
   height: 2.5px;
   border-radius: 2px;
   background: var(--hairline);
+  position: relative;
+  overflow: hidden;
 }
 
-.brief-bar.done {
+.brief-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 320ms var(--ease-editorial);
+}
+
+.brief-bar.done::after {
+  transform: scaleX(1);
+}
+
+.brief-page-content {
+  will-change: transform, opacity;
+}
+
+.brief-page-content.brief-slide-next {
+  animation: briefSlideNext 300ms var(--ease-editorial) both;
+}
+
+.brief-page-content.brief-slide-prev {
+  animation: briefSlidePrev 300ms var(--ease-editorial) both;
+}
+
+.brief-page-content.brief-slide-fade {
+  animation: editorialRevealUp 260ms var(--ease-editorial) both;
+}
+
+@keyframes briefSlideNext {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes briefSlidePrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes editorialRevealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .brief-topbar {
@@ -1168,7 +1330,14 @@ html, body {
   display: flex;
   gap: 12px;
   align-items: stretch;
+  animation: editorialRevealUp 360ms var(--ease-editorial) both;
 }
+
+.timeline-item:nth-child(1) { animation-delay: 40ms; }
+.timeline-item:nth-child(2) { animation-delay: 100ms; }
+.timeline-item:nth-child(3) { animation-delay: 160ms; }
+.timeline-item:nth-child(4) { animation-delay: 220ms; }
+.timeline-item:nth-child(5) { animation-delay: 280ms; }
 
 .timeline-rail {
   width: 10px;
@@ -1292,6 +1461,12 @@ html, body {
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
+  transition: transform 140ms var(--ease-editorial), opacity 140ms ease;
+}
+
+.live-dossier-btn:active:not(:disabled) {
+  transform: scale(0.986);
+  opacity: 0.9;
 }
 
 .live-dossier-btn:disabled {
@@ -1712,6 +1887,16 @@ html, body {
   font-size: 12px;
   font-weight: 500;
   text-decoration: none;
+  transition: transform 140ms var(--ease-editorial), opacity 140ms ease;
+}
+
+.study-link-btn:active {
+  transform: scale(0.986);
+  opacity: 0.9;
+}
+
+.research-report-enter {
+  animation: editorialRevealUp 380ms var(--ease-editorial) both;
 }
 
 .study-link-btn.pdf {
@@ -1835,7 +2020,7 @@ html, body {
   cursor: pointer;
 }
 
-/* Welcome Onboarding Tour */
+/* Welcome Onboarding Tour 2.0 (Tactile Editorial Motion) */
 .onboarding-overlay {
   position: fixed;
   inset: 0;
@@ -1849,6 +2034,14 @@ html, body {
   overflow: hidden;
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 260ms var(--ease-editorial), transform 320ms var(--ease-editorial);
+}
+
+.onboarding-overlay.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .onboarding-topbar {
@@ -1877,6 +2070,11 @@ html, body {
   font-weight: 500;
   padding: 6px 2px;
   cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.onboarding-skip-btn:active {
+  opacity: 0.65;
 }
 
 .onboarding-viewport {
@@ -1891,7 +2089,7 @@ html, body {
   display: flex;
   width: 100%;
   height: 100%;
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 380ms var(--ease-editorial);
   will-change: transform;
 }
 
@@ -1908,6 +2106,7 @@ html, body {
   overflow-y: auto;
 }
 
+/* Choreographed 4-beat entrance: badge -> title -> subtitle -> preview */
 .onboarding-badge {
   width: 58px;
   height: 58px;
@@ -1919,32 +2118,14 @@ html, body {
   align-items: center;
   justify-content: center;
   margin-bottom: 18px;
-  opacity: 0.7;
-  transform: scale(0.92);
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+  opacity: 0;
+  transform: scale(0.92) translateY(6px);
+  transition: transform 360ms var(--ease-editorial) 0ms, opacity 280ms ease 0ms;
 }
 
 .onboarding-slide.is-active .onboarding-badge {
   opacity: 1;
-  transform: scale(1);
-  animation: obBadgeFloat 3.4s ease-in-out infinite;
-}
-
-.onboarding-slide.is-active .onboarding-badge svg path,
-.onboarding-slide.is-active .onboarding-badge svg line,
-.onboarding-slide.is-active .onboarding-badge svg rect,
-.onboarding-slide.is-active .onboarding-badge svg circle {
-  animation: obIconPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes obBadgeFloat {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-4px) scale(1.02); }
-}
-
-@keyframes obIconPulse {
-  from { opacity: 0.25; transform: scale(0.88); }
-  to { opacity: 1; transform: scale(1); }
+  transform: scale(1) translateY(0);
 }
 
 .onboarding-title {
@@ -1955,6 +2136,14 @@ html, body {
   line-height: 1.2;
   color: var(--ink);
   overflow-wrap: break-word;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: transform 380ms var(--ease-editorial) 70ms, opacity 300ms ease 70ms;
+}
+
+.onboarding-slide.is-active .onboarding-title {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .onboarding-desc {
@@ -1964,6 +2153,14 @@ html, body {
   line-height: 1.48;
   color: var(--secondary);
   overflow-wrap: break-word;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: transform 380ms var(--ease-editorial) 140ms, opacity 300ms ease 140ms;
+}
+
+.onboarding-slide.is-active .onboarding-desc {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .onboarding-preview {
@@ -1978,9 +2175,9 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  opacity: 0.6;
-  transform: translateY(8px);
-  transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 340ms ease 210ms, transform 420ms var(--ease-editorial) 210ms;
 }
 
 .onboarding-slide.is-active .onboarding-preview {
@@ -1988,6 +2185,7 @@ html, body {
   transform: translateY(0);
 }
 
+/* Slide 1: Sequential full-text line reveal */
 .ob-preview-pill {
   display: inline-flex;
   align-items: center;
@@ -1997,6 +2195,14 @@ html, body {
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 300ms ease 250ms, transform 360ms var(--ease-editorial) 250ms;
+}
+
+.onboarding-slide.is-active .ob-preview-pill {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .ob-preview-pill.free {
@@ -2023,11 +2229,20 @@ html, body {
   height: 7px;
   border-radius: 4px;
   background: var(--hairline);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0.35;
+  transition: transform 420ms var(--ease-editorial), opacity 320ms ease;
 }
 
-.ob-line.w-100 { width: 100%; }
-.ob-line.w-92 { width: 92%; }
-.ob-line.w-76 { width: 76%; }
+.ob-line.w-100 { width: 100%; transition-delay: 290ms; }
+.ob-line.w-92 { width: 92%; transition-delay: 360ms; }
+.ob-line.w-76 { width: 76%; transition-delay: 430ms; }
+
+.onboarding-slide.is-active .ob-line {
+  transform: scaleX(1);
+  opacity: 1;
+}
 
 .ob-preview-tags {
   display: flex;
@@ -2045,7 +2260,7 @@ html, body {
   border-radius: 999px;
 }
 
-/* Slide 2 Spectrum Animation */
+/* Slide 2: Left / Center / Right scaleX(0 -> 1) spectrum draw */
 .ob-spectrum-head {
   display: flex;
   justify-content: space-between;
@@ -2068,17 +2283,18 @@ html, body {
 .ob-seg {
   display: block;
   height: 100%;
-  width: 0;
-  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 460ms var(--ease-editorial);
 }
 
-.ob-seg.left { background: var(--bias-left); }
-.ob-seg.center { background: var(--bias-center); }
-.ob-seg.right { background: var(--bias-right); }
+.ob-seg.left { width: 38%; background: var(--bias-left); transition-delay: 250ms; }
+.ob-seg.center { width: 37%; background: var(--bias-center); transition-delay: 330ms; }
+.ob-seg.right { width: 25%; background: var(--bias-right); transition-delay: 410ms; }
 
-.onboarding-slide.is-active .ob-seg.left { width: 38%; }
-.onboarding-slide.is-active .ob-seg.center { width: 37%; }
-.onboarding-slide.is-active .ob-seg.right { width: 25%; }
+.onboarding-slide.is-active .ob-seg {
+  transform: scaleX(1);
+}
 
 .ob-spectrum-legend {
   display: flex;
@@ -2094,7 +2310,7 @@ html, body {
   gap: 4px;
 }
 
-/* Slide 3 Paywall -> Free Routing */
+/* Slide 3: Paywall subtle dim + Free Full Article crisp slide-in */
 .ob-route-row {
   display: flex;
   align-items: center;
@@ -2104,6 +2320,13 @@ html, body {
   border-radius: 8px;
   background: var(--canvas);
   border: 0.5px solid var(--hairline);
+  opacity: 1;
+  transition: opacity 420ms var(--ease-editorial) 320ms, transform 420ms var(--ease-editorial) 320ms;
+}
+
+.onboarding-slide.is-active .ob-route-row {
+  opacity: 0.58;
+  transform: scale(0.985);
 }
 
 .ob-outlet-name {
@@ -2117,6 +2340,14 @@ html, body {
   font-weight: 500;
   color: var(--access-free);
   padding-left: 4px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 320ms ease 290ms, transform 360ms var(--ease-editorial) 290ms;
+}
+
+.onboarding-slide.is-active .ob-route-arrow {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .ob-free-cta-mock {
@@ -2130,6 +2361,14 @@ html, body {
   color: var(--canvas);
   font-size: 12.5px;
   font-weight: 600;
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 340ms ease 350ms, transform 420ms var(--ease-editorial) 350ms;
+}
+
+.onboarding-slide.is-active .ob-free-cta-mock {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .ob-free-cta-mock span:first-child {
@@ -2139,7 +2378,7 @@ html, body {
   white-space: nowrap;
 }
 
-/* Slide 4 Research Card */
+/* Slide 4: Research verdict + study card + DOI/PDF chips reveal */
 .ob-verdict-pill {
   display: inline-flex;
   align-items: center;
@@ -2151,6 +2390,14 @@ html, body {
   font-weight: 600;
   color: var(--bias-left);
   background: color-mix(in srgb, var(--bias-left) 12%, transparent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 320ms ease 250ms, transform 380ms var(--ease-editorial) 250ms;
+}
+
+.onboarding-slide.is-active .ob-verdict-pill {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .ob-study-mock {
@@ -2161,6 +2408,14 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 320ms ease 320ms, transform 400ms var(--ease-editorial) 320ms;
+}
+
+.onboarding-slide.is-active .ob-study-mock {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .ob-study-top {
@@ -2196,6 +2451,17 @@ html, body {
   background: var(--elevated);
   border: 0.5px solid var(--hairline);
   color: var(--ink);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 280ms ease, transform 340ms var(--ease-editorial);
+}
+
+.ob-chip:nth-child(1) { transition-delay: 390ms; }
+.ob-chip:nth-child(2) { transition-delay: 450ms; }
+
+.onboarding-slide.is-active .ob-chip {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .ob-chip.pdf {
@@ -2204,7 +2470,7 @@ html, body {
   border-color: transparent;
 }
 
-/* Slide 5 Brief & Search */
+/* Slide 5: 5-bar Morning Brief sequential fill + Live Search pill */
 .ob-brief-mock {
   padding: 11px 12px;
   border-radius: 8px;
@@ -2234,10 +2500,28 @@ html, body {
   height: 3px;
   border-radius: 2px;
   background: var(--hairline);
+  position: relative;
+  overflow: hidden;
 }
 
-.ob-brief-bars span.done {
+.ob-brief-bars span.done::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 320ms var(--ease-editorial);
+}
+
+.ob-brief-bars span:nth-child(1).done::after { transition-delay: 250ms; }
+.ob-brief-bars span:nth-child(2).done::after { transition-delay: 320ms; }
+.ob-brief-bars span:nth-child(3).done::after { transition-delay: 390ms; }
+.ob-brief-bars span:nth-child(4).done::after { transition-delay: 460ms; }
+.ob-brief-bars span:nth-child(5).done::after { transition-delay: 530ms; }
+
+.onboarding-slide.is-active .ob-brief-bars span.done::after {
+  transform: scaleX(1);
 }
 
 .ob-search-pill {
@@ -2251,6 +2535,14 @@ html, body {
   font-size: 12.5px;
   font-weight: 500;
   color: var(--ink);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 320ms ease 460ms, transform 380ms var(--ease-editorial) 460ms;
+}
+
+.onboarding-slide.is-active .ob-search-pill {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Footer */
@@ -2270,18 +2562,18 @@ html, body {
 }
 
 .onboarding-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   padding: 0;
   border: none;
   border-radius: 999px;
   background: var(--hairline);
   cursor: pointer;
-  transition: width 0.25s ease, background-color 0.25s ease;
+  transition: width 280ms var(--ease-editorial), background-color 240ms ease;
 }
 
 .onboarding-dot.active {
-  width: 20px;
+  width: 22px;
   background: var(--ink);
 }
 
@@ -2301,6 +2593,11 @@ html, body {
   font-weight: 500;
   padding: 11px 6px;
   cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.onboarding-prev-btn:active {
+  opacity: 0.65;
 }
 
 .onboarding-next-btn {
@@ -2313,4 +2610,43 @@ html, body {
   padding: 12px 24px;
   border-radius: 999px;
   cursor: pointer;
+  transition: transform 140ms var(--ease-editorial), opacity 140ms ease;
+}
+
+.onboarding-next-btn:active {
+  transform: scale(0.986);
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-img-wrap img,
+  .story-card-enter,
+  .onboarding-overlay,
+  .onboarding-slide.is-active .onboarding-badge,
+  .onboarding-slide.is-active .onboarding-title,
+  .onboarding-slide.is-active .onboarding-desc,
+  .onboarding-slide.is-active .onboarding-preview,
+  .onboarding-slide.is-active .ob-preview-pill,
+  .onboarding-slide.is-active .ob-line,
+  .onboarding-slide.is-active .ob-seg,
+  .onboarding-slide.is-active .ob-route-arrow,
+  .onboarding-slide.is-active .ob-free-cta-mock,
+  .onboarding-slide.is-active .ob-verdict-pill,
+  .onboarding-slide.is-active .ob-study-mock,
+  .onboarding-slide.is-active .ob-chip,
+  .onboarding-slide.is-active .ob-search-pill,
+  .detail-overlay.is-open,
+  .sheet-backdrop.is-open,
+  .sheet-backdrop.is-open .sheet-panel {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

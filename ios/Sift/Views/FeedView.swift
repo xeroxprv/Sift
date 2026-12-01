@@ -2,6 +2,8 @@ import SwiftUI
 
 struct FeedView: View {
     @EnvironmentObject private var store: NewsStore
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var filterNamespace
     @State private var showingSettings = false
     @State private var showingMorningBrief = false
     @State private var quickOpenArticle: ArticleItem?
@@ -56,7 +58,7 @@ struct FeedView: View {
                                     )
                                     .padding(.horizontal, 20)
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(EditorialPressButtonStyle())
                                 .contextMenu {
                                     Button {
                                         store.toggleSave(story)
@@ -169,28 +171,36 @@ struct FeedView: View {
 
     private var filterStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 20) {
+            HStack(spacing: 8) {
                 ForEach(store.availableFilters) { filter in
                     let isSelected = store.selectedFilter == filter
                     Button {
-                        withAnimation(.easeInOut(duration: 0.16)) {
+                        if reduceMotion {
                             store.selectedFilter = filter
+                        } else {
+                            withAnimation(EditorialMotion.spring) {
+                                store.selectedFilter = filter
+                            }
                         }
                     } label: {
-                        VStack(spacing: 6) {
-                            Text(filter.rawValue)
-                                .font(.system(size: 14, weight: isSelected ? .semibold : .regular))
-                                .foregroundStyle(isSelected ? EditorialTheme.ink : EditorialTheme.secondaryInk)
-
-                            Rectangle()
-                                .fill(isSelected ? EditorialTheme.ink : Color.clear)
-                                .frame(height: 1.5)
-                        }
+                        Text(filter.rawValue)
+                            .font(.system(size: 13.5, weight: isSelected ? .semibold : .medium))
+                            .foregroundStyle(isSelected ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
+                            .padding(.horizontal, 13)
+                            .padding(.vertical, 6.5)
+                            .background {
+                                if isSelected {
+                                    Capsule()
+                                        .fill(EditorialTheme.ink)
+                                        .matchedGeometryEffect(id: "activeFilter", in: filterNamespace)
+                                }
+                            }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(EditorialPressButtonStyle())
                 }
             }
             .padding(.horizontal, 20)
+            .padding(.vertical, 2)
         }
     }
 
@@ -252,7 +262,7 @@ struct FeedView: View {
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(EditorialPressButtonStyle())
     }
 
     private var emptyState: some View {

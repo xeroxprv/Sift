@@ -107,6 +107,7 @@ struct StoryRow: View {
 }
 
 struct StoryHeroImage: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let url: URL
 
     @State private var loadedImage: UIImage?
@@ -114,28 +115,34 @@ struct StoryHeroImage: View {
 
     var body: some View {
         Group {
-            if let image = loadedImage {
-                Color.clear
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 196)
-                    .overlay {
-                        Image(uiImage: image)
-                            .resizable()
-                            .interpolation(.high)
-                            .antialiased(true)
-                            .scaledToFill()
+            if isLoading || loadedImage != nil {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(EditorialTheme.elevatedSurface)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 196)
+
+                    if let image = loadedImage {
+                        Color.clear
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 196)
+                            .overlay {
+                                Image(uiImage: image)
+                                    .resizable()
+                                    .interpolation(.high)
+                                    .antialiased(true)
+                                    .scaledToFill()
+                            }
+                            .clipped()
+                            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                            )
+                            .transition(.opacity)
                     }
-                    .clipped()
-                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-                    )
-            } else if isLoading {
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(EditorialTheme.elevatedSurface)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 196)
+                }
+                .animation(reduceMotion ? .none : EditorialMotion.imageFade, value: loadedImage != nil)
             } else {
                 EmptyView()
             }
@@ -170,7 +177,13 @@ struct StoryHeroImage: View {
                 let pixelWidth = uiImage.size.width * uiImage.scale
                 if pixelWidth >= 440 {
                     StoryImageCache.shared.store(uiImage, for: upgradedURL)
-                    loadedImage = uiImage
+                    if reduceMotion {
+                        loadedImage = uiImage
+                    } else {
+                        withAnimation(EditorialMotion.imageFade) {
+                            loadedImage = uiImage
+                        }
+                    }
                 }
             }
         } catch {

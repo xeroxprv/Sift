@@ -3,12 +3,37 @@ import SwiftUI
 struct MorningBriefView: View {
     @EnvironmentObject private var store: NewsStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var currentIndex: Int = 0
+    @State private var stepDirection: Int = 1
     @State private var detailStory: StoryItem?
 
     private var stories: [StoryItem] {
         store.briefStories
+    }
+
+    private func navigate(to newIndex: Int) {
+        let clamped = max(0, min(stories.count, newIndex))
+        guard clamped != currentIndex else { return }
+        stepDirection = clamped > currentIndex ? 1 : -1
+        if reduceMotion {
+            currentIndex = clamped
+        } else {
+            withAnimation(EditorialMotion.spring) {
+                currentIndex = clamped
+            }
+        }
+    }
+
+    private var pageTransition: AnyTransition {
+        if reduceMotion {
+            return .opacity
+        }
+        return .asymmetric(
+            insertion: .move(edge: stepDirection >= 0 ? .trailing : .leading).combined(with: .opacity),
+            removal: .move(edge: stepDirection >= 0 ? .leading : .trailing).combined(with: .opacity)
+        )
     }
 
     var body: some View {
@@ -29,18 +54,34 @@ struct MorningBriefView: View {
                         .foregroundStyle(EditorialTheme.secondaryInk)
                     Spacer()
                 } else {
-                    TabView(selection: $currentIndex) {
-                        ForEach(Array(stories.enumerated()), id: \.element.id) { index, story in
-                            BriefStoryPage(story: story) {
-                                detailStory = story
+                    ZStack {
+                        if currentIndex < stories.count {
+                            BriefStoryPage(story: stories[currentIndex]) {
+                                detailStory = stories[currentIndex]
                             }
-                            .tag(index)
+                            .id(stories[currentIndex].id)
+                            .transition(pageTransition)
+                        } else {
+                            caughtUpPage
+                                .id("caught-up")
+                                .transition(pageTransition)
                         }
-
-                        caughtUpPage
-                            .tag(stories.count)
                     }
-                    .tabViewStyle(.page(indexDisplayMode: .never))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipped()
+                    .simultaneousGesture(
+                        DragGesture(minimumDistance: 36)
+                            .onEnded { value in
+                                let dx = value.translation.width
+                                let dy = value.translation.height
+                                guard abs(dx) > 60, abs(dx) > abs(dy) * 1.6 else { return }
+                                if dx < 0 {
+                                    navigate(to: currentIndex + 1)
+                                } else {
+                                    navigate(to: currentIndex - 1)
+                                }
+                            }
+                    )
                     .onChange(of: currentIndex) { _, newValue in
                         if newValue < stories.count {
                             store.markBriefStoryRead(stories[newValue].id)
@@ -85,6 +126,8 @@ struct MorningBriefView: View {
                          : "Edition Complete")
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .contentTransition(.numericText())
+                        .animation(reduceMotion ? .none : EditorialMotion.snappy, value: currentIndex)
                 }
 
                 Spacer()
@@ -99,17 +142,24 @@ struct MorningBriefView: View {
                         .background(EditorialTheme.elevatedSurface)
                         .clipShape(Circle())
                 }
+                .buttonStyle(EditorialPressButtonStyle())
                 .accessibilityLabel("Close brief")
             }
 
             HStack(spacing: 5) {
                 ForEach(0..<max(1, stories.count), id: \.self) { idx in
                     let isRead = idx <= currentIndex
-                    RoundedRectangle(cornerRadius: 2)
-                        .fill(isRead ? EditorialTheme.ink : EditorialTheme.hairline)
-                        .frame(height: 3)
-                        .frame(maxWidth: .infinity)
-                        .animation(.easeInOut(duration: 0.2), value: currentIndex)
+                    GeometryReader { barGeo in
+                        ZStack(alignment: .leading) {
+                            RoundedRectangle(cornerRadius: 2)
+                                .fill(EditorialTheme.hairline)
+                            RoundedRectangle(cornerRadius: 2)
+                                .fill(EditorialTheme.ink)
+                                .frame(width: isRead ? barGeo.size.width : 0)
+                                .animation(reduceMotion ? .none : EditorialMotion.spring, value: currentIndex)
+                        }
+                    }
+                    .frame(height: 3)
                 }
             }
         }
@@ -145,6 +195,7 @@ struct MorningBriefView: View {
                     .background(EditorialTheme.ink)
                     .clipShape(Capsule())
             }
+            .buttonStyle(EditorialPressButtonStyle())
             .padding(.top, 8)
 
             Spacer()
@@ -154,9 +205,7 @@ struct MorningBriefView: View {
     private var bottomNavBar: some View {
         HStack {
             Button {
-                withAnimation {
-                    currentIndex = max(0, currentIndex - 1)
-                }
+                navigate(to: currentIndex - 1)
             } label: {
                 HStack(spacing: 4) {
                     Image(systemName: "chevron.left")
@@ -165,15 +214,14 @@ struct MorningBriefView: View {
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(currentIndex > 0 ? EditorialTheme.ink : EditorialTheme.tertiaryInk)
             }
+            .buttonStyle(EditorialPressButtonStyle())
             .disabled(currentIndex == 0)
 
             Spacer()
 
             if currentIndex < stories.count - 1 {
                 Button {
-                    withAnimation {
-                        currentIndex += 1
-                    }
+                    navigate(to: currentIndex + 1)
                 } label: {
                     HStack(spacing: 4) {
                         Text("Next Story")
@@ -186,11 +234,10 @@ struct MorningBriefView: View {
                     .background(EditorialTheme.ink)
                     .clipShape(Capsule())
                 }
+                .buttonStyle(EditorialPressButtonStyle())
             } else if currentIndex == stories.count - 1 {
                 Button {
-                    withAnimation {
-                        currentIndex = stories.count
-                    }
+                    navigate(to: stories.count)
                 } label: {
                     HStack(spacing: 4) {
                         Text("Finish Brief")
@@ -203,6 +250,7 @@ struct MorningBriefView: View {
                     .background(EditorialTheme.ink)
                     .clipShape(Capsule())
                 }
+                .buttonStyle(EditorialPressButtonStyle())
             }
         }
         .padding(.horizontal, 20)
@@ -292,6 +340,7 @@ private struct BriefStoryPage: View {
                         }
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(EditorialTheme.ink)
+                        .buttonStyle(EditorialPressButtonStyle())
                     }
                     .padding(14)
                     .background(EditorialTheme.elevatedSurface)

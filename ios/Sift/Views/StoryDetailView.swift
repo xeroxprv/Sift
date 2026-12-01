@@ -7,6 +7,8 @@ private struct IdentifiableURL: Identifiable {
 
 struct StoryDetailView: View {
     @EnvironmentObject private var store: NewsStore
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var disciplineNamespace
     let story: StoryItem
 
     @State private var activeArticle: ArticleItem?
@@ -27,6 +29,7 @@ struct StoryDetailView: View {
     @State private var customResearchQuery = ""
     @State private var isEditingResearchQuery = false
     @State private var selectedDisciplineFilter = "All"
+    @State private var timelineRevealed = false
 
     private var effectivePrimarySources: [PrimarySourceItem] {
         if let prebuilt = story.primarySources, !prebuilt.isEmpty {
@@ -364,7 +367,7 @@ struct StoryDetailView: View {
                         .background(EditorialTheme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(EditorialPressButtonStyle())
 
                     if let leadArticle, leadArticle.url != freeAlt.url.absoluteString {
                         Button {
@@ -390,7 +393,7 @@ struct StoryDetailView: View {
                                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                             )
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(EditorialPressButtonStyle())
                     }
                 }
                 .padding(.top, 2)
@@ -422,7 +425,7 @@ struct StoryDetailView: View {
                             .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(EditorialPressButtonStyle())
                 .padding(.top, 2)
             }
         }
@@ -755,11 +758,13 @@ struct StoryDetailView: View {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(timeline.enumerated()), id: \.element.id) { idx, item in
                     let isLatest = idx == timeline.count - 1
+                    let shown = timelineRevealed || reduceMotion
                     HStack(alignment: .top, spacing: 12) {
                         VStack(spacing: 0) {
                             Circle()
                                 .fill(isLatest ? EditorialTheme.ink : EditorialTheme.tertiaryInk)
                                 .frame(width: isLatest ? 7 : 5.5, height: isLatest ? 7 : 5.5)
+                                .scaleEffect(shown ? 1.0 : 0.4)
                                 .padding(.top, 5)
 
                             if idx < timeline.count - 1 {
@@ -795,6 +800,12 @@ struct StoryDetailView: View {
                         }
                         .padding(.bottom, idx < timeline.count - 1 ? 14 : 0)
                     }
+                    .opacity(shown ? 1.0 : 0.0)
+                    .offset(y: shown ? 0 : 6)
+                    .animation(
+                        reduceMotion ? .none : EditorialMotion.spring.delay(Double(min(idx, 5)) * 0.055),
+                        value: timelineRevealed
+                    )
                 }
             }
             .padding(16)
@@ -804,6 +815,16 @@ struct StoryDetailView: View {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
+            .onAppear {
+                guard !timelineRevealed else { return }
+                if reduceMotion {
+                    timelineRevealed = true
+                } else {
+                    withAnimation(EditorialMotion.spring) {
+                        timelineRevealed = true
+                    }
+                }
+            }
         }
     }
 
@@ -1026,6 +1047,7 @@ struct StoryDetailView: View {
 
             if let report = researchReport {
                 researchReportView(report: report)
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
             } else {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Confront Media Stance with Research & Books")
@@ -1063,7 +1085,7 @@ struct StoryDetailView: View {
                         .background(EditorialTheme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(EditorialPressButtonStyle())
                     .disabled(isLoadingResearch)
                 }
                 .padding(16)
@@ -1073,8 +1095,10 @@ struct StoryDetailView: View {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                 )
+                .transition(.opacity)
             }
         }
+        .animation(reduceMotion ? .none : EditorialMotion.spring, value: researchReport != nil)
     }
 
     private var queryEditorBar: some View {
@@ -1273,18 +1297,32 @@ struct StoryDetailView: View {
                     ForEach(options, id: \.self) { opt in
                         let active = selectedDisciplineFilter == opt
                         Button {
-                            selectedDisciplineFilter = opt
+                            if reduceMotion {
+                                selectedDisciplineFilter = opt
+                            } else {
+                                withAnimation(EditorialMotion.spring) {
+                                    selectedDisciplineFilter = opt
+                                }
+                            }
                         } label: {
                             Text(opt)
                                 .font(.system(size: 11.5, weight: active ? .semibold : .medium))
                                 .foregroundStyle(active ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
                                 .padding(.horizontal, 11)
                                 .padding(.vertical, 5.5)
-                                .background(active ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
-                                .clipShape(Capsule())
-                                .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: active ? 0 : 0.5))
+                                .background {
+                                    if active {
+                                        Capsule()
+                                            .fill(EditorialTheme.ink)
+                                            .matchedGeometryEffect(id: "activeDiscipline", in: disciplineNamespace)
+                                    } else {
+                                        Capsule()
+                                            .fill(EditorialTheme.elevatedSurface)
+                                            .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.5))
+                                    }
+                                }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(EditorialPressButtonStyle())
                     }
                 }
             }
@@ -1353,7 +1391,7 @@ struct StoryDetailView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                                 .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(EditorialTheme.hairline, lineWidth: 0.5))
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(EditorialPressButtonStyle())
 
                             if let pdf = work.pdfURL, let pdfURL = URL(string: pdf) {
                                 Button {
@@ -1371,7 +1409,7 @@ struct StoryDetailView: View {
                                     .background(EditorialTheme.biasLeft.opacity(0.1))
                                     .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(EditorialPressButtonStyle())
                             }
                         }
                     }
@@ -1382,8 +1420,10 @@ struct StoryDetailView: View {
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
                             .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                     )
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
                 }
             }
+            .animation(reduceMotion ? .none : EditorialMotion.spring, value: selectedDisciplineFilter)
         }
     }
 
@@ -1400,7 +1440,13 @@ struct StoryDetailView: View {
                     story: story,
                     customQuery: q.isEmpty ? nil : q
                 )
-                researchReport = report
+                if reduceMotion {
+                    researchReport = report
+                } else {
+                    withAnimation(EditorialMotion.spring) {
+                        researchReport = report
+                    }
+                }
                 customResearchQuery = report.researchQuery
                 isLoadingResearch = false
             } catch {
@@ -1417,12 +1463,15 @@ struct StoryDetailView: View {
 }
 
 private struct ArticlePlacementTrack: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let placedBias: BiasRating
     let leadOutletName: String
 
+    @State private var hasAppeared = false
     private let steps: [BiasRating] = [.left, .leanLeft, .center, .leanRight, .right]
 
     var body: some View {
+        let revealed = hasAppeared || reduceMotion
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("\(leadOutletName) Stand")
@@ -1433,12 +1482,28 @@ private struct ArticlePlacementTrack: View {
             }
 
             HStack(spacing: 4) {
-                ForEach(steps, id: \.rawValue) { step in
+                ForEach(Array(steps.enumerated()), id: \.element.rawValue) { idx, step in
                     let isActive = step == placedBias
                     RoundedRectangle(cornerRadius: 2)
                         .fill(isActive ? step.color : EditorialTheme.hairline)
-                        .frame(height: isActive ? 6 : 3)
+                        .frame(height: (isActive && revealed) ? 6 : 3)
                         .frame(maxWidth: .infinity)
+                        .scaleEffect(x: revealed ? 1.0 : 0.0, y: 1.0, anchor: .leading)
+                        .animation(
+                            reduceMotion ? .none : EditorialMotion.spring.delay(Double(idx) * 0.035),
+                            value: hasAppeared
+                        )
+                }
+            }
+            .frame(height: 6)
+            .onAppear {
+                guard !hasAppeared else { return }
+                if reduceMotion {
+                    hasAppeared = true
+                } else {
+                    withAnimation(EditorialMotion.spring) {
+                        hasAppeared = true
+                    }
                 }
             }
 
