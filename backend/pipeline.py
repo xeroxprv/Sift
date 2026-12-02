@@ -976,12 +976,11 @@ def deterministic_perspective(cluster: list[RawArticle], lead: RawArticle) -> di
     }
 
 
-def assess_article_stand(
+def _detect_article_cues(
     title: str,
     summary: str,
     resume_paras: list[str],
-    baseline_bias: str,
-) -> str:
+) -> tuple[list[str], list[str]]:
     text = f"{title} {summary} {' '.join(resume_paras[:2])}".lower()
     left_cues = (
         "inequality", "inégalités", "workers", "travailleurs", "union", "syndicat",
@@ -995,9 +994,18 @@ def assess_article_stand(
         "free market", "dépense publique", "fiscal restraint", "woke", "sovereignty",
         "souveraineté", "soft on crime", "government overreach",
     )
+    return [c for c in left_cues if c in text], [c for c in right_cues if c in text]
 
-    left_hits = sum(1 for c in left_cues if c in text)
-    right_hits = sum(1 for c in right_cues if c in text)
+
+def assess_article_stand(
+    title: str,
+    summary: str,
+    resume_paras: list[str],
+    baseline_bias: str,
+) -> str:
+    left_hits_list, right_hits_list = _detect_article_cues(title, summary, resume_paras)
+    left_hits = len(left_hits_list)
+    right_hits = len(right_hits_list)
 
     order = ["left", "lean_left", "center", "lean_right", "right"]
     idx = order.index(baseline_bias) if baseline_bias in order else 2
@@ -1007,6 +1015,44 @@ def assess_article_stand(
     elif right_hits >= left_hits + 2 and idx < 4:
         idx += 1
     return order[idx]
+
+
+def explain_article_placement(
+    title: str,
+    summary: str,
+    resume_paras: list[str],
+    lead_source_name: str,
+    baseline_bias: str,
+    placed_bias: str,
+    region: str,
+) -> str:
+    left_cues, right_cues = _detect_article_cues(title, summary, resume_paras)
+    bias_labels_fr = {
+        "left": "Gauche", "lean_left": "Centre gauche", "center": "Centre",
+        "lean_right": "Centre droit", "right": "Droite",
+    }
+    bias_labels_en = {
+        "left": "Left", "lean_left": "Lean Left", "center": "Center",
+        "lean_right": "Lean Right", "right": "Right",
+    }
+    labels = bias_labels_fr if region == "fr" else bias_labels_en
+    base_label = labels.get(baseline_bias, "Centre" if region == "fr" else "Center")
+    placed_label = labels.get(placed_bias, "Centre" if region == "fr" else "Center")
+
+    cues = left_cues[:3] if len(left_cues) > len(right_cues) else right_cues[:3]
+    if placed_bias != baseline_bias and cues:
+        cue_str = ", ".join(f"« {c} »" if region == "fr" else f"“{c}”" for c in cues)
+        if region == "fr":
+            return f"Décalé de {base_label} vers {placed_label} pour cet article en raison de son angle et des marqueurs ({cue_str})."
+        return f"Shifted from {base_label} to {placed_label} for this piece based on its framing and cues ({cue_str})."
+    if cues:
+        cue_str = ", ".join(f"« {c} »" if region == "fr" else f"“{c}”" for c in cues)
+        if region == "fr":
+            return f"Classé en {placed_label} : cet article reprend la ligne habituelle de {lead_source_name} ({base_label}) avec des marqueurs ({cue_str})."
+        return f"Placed in {placed_label}: this piece aligns with {lead_source_name}’s usual {base_label} line, reinforced by cues ({cue_str})."
+    if region == "fr":
+        return f"Classé en {placed_label} : traitement factuel conforme à la ligne éditoriale habituelle de {lead_source_name} ({base_label})."
+    return f"Placed in {placed_label}: factual framing consistent with {lead_source_name}’s usual {base_label} editorial line."
 
 
 def _summarize_bucket_articles(
@@ -1089,8 +1135,13 @@ def build_article_vision_comparison(
         else:
             key_diff = f"This {lead_source['name']} piece takes a {placed_str} framing centered on “{title}”."
 
+    placement_reason = explain_article_placement(
+        title, summary, resume_paras, lead_source["name"], lead_source["bias"], placed_bias, region
+    )
+
     return {
         "placedBias": placed_bias,
+        "placementReason": placement_reason,
         "keyDifference": key_diff,
         "leftVision": left_vision,
         "centerVision": center_vision,
@@ -1285,6 +1336,7 @@ def enrich_top_stories_with_gemini(stories: list[dict[str, Any]]) -> None:
         "- neutralOverview: 2 crisp neutral sentences summarizing consensus facts\n"
         "- visionComparison: object with:\n"
         "  - placedBias: one of left, lean_left, center, lean_right, right based on the stand and framing of the lead article\n"
+        "  - placementReason: 1 crisp sentence explaining specifically why THIS article is placed at placedBias (tone, framing, vocabulary, or factual neutrality vs the outlet's usual line)\n"
         "  - keyDifference: 1-2 sentences explaining the lead article's concrete stand and how outlets in the cluster differ in what they emphasize\n"
         "  - leftVision: 1-2 sentences summarizing what the Left/Lean-Left articles actually reported or argued (or null if none covered it)\n"
         "  - centerVision: 1-2 sentences summarizing what the Center articles actually reported (or null if none covered it)\n"
@@ -1321,6 +1373,10 @@ def enrich_top_stories_with_gemini(stories: list[dict[str, Any]]) -> None:
                     placed = story["leadSource"]["bias"]
                 story["visionComparison"] = {
                     "placedBias": placed,
+                    "placementReason": str(vc.get("placementReason") or "").strip() or explain_article_placement(
+                        story["title"], story["summary"], story.get("resume") or [],
+                        story["leadSource"]["name"], story["leadSource"]["bias"], placed, story.get("region", "en")
+                    ),
                     "keyDifference": str(vc["keyDifference"]).strip(),
                     "leftVision": str(vc["leftVision"]).strip() if vc.get("leftVision") else None,
                     "centerVision": str(vc["centerVision"]).strip() if vc.get("centerVision") else None,

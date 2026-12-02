@@ -177,7 +177,7 @@ struct StoryDetailView: View {
                 .ignoresSafeArea()
         }
         .sheet(isPresented: $showingVisionGuide) {
-            VisionGuideSheet()
+            VisionGuideSheet(story: story)
         }
         .onAppear {
             store.markAsRead(story)

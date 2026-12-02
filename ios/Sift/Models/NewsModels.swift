@@ -245,11 +245,30 @@ struct PerspectiveSummary: Codable, Hashable {
 
 struct VisionComparison: Codable, Hashable {
     let placedBias: BiasRating
+    let placementReason: String?
     let keyDifference: String
     let leftVision: String?
     let centerVision: String?
     let rightVision: String?
     let isAIGenerated: Bool?
+
+    init(
+        placedBias: BiasRating,
+        placementReason: String? = nil,
+        keyDifference: String,
+        leftVision: String?,
+        centerVision: String?,
+        rightVision: String?,
+        isAIGenerated: Bool?
+    ) {
+        self.placedBias = placedBias
+        self.placementReason = placementReason
+        self.keyDifference = keyDifference
+        self.leftVision = leftVision
+        self.centerVision = centerVision
+        self.rightVision = rightVision
+        self.isAIGenerated = isAIGenerated
+    }
 }
 
 struct TimelineMilestone: Codable, Hashable, Identifiable {

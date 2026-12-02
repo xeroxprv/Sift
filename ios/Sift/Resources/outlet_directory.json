@@ -929,7 +929,7 @@
   "marianne": {
     "name": "Marianne",
     "domain": "marianne.net",
-    "bias": "lean_left",
+    "bias": "center",
     "factuality": "mostly_factual",
     "ownership": "CMI France (Daniel Křetínský)",
     "country": "France",
@@ -1091,7 +1091,7 @@
   "bfmtv": {
     "name": "BFMTV",
     "domain": "bfmtv.com",
-    "bias": "lean_right",
+    "bias": "right",
     "factuality": "mostly_factual",
     "ownership": "CMA CGM (Rodolphe Saadé)",
     "country": "France",
@@ -1100,7 +1100,7 @@
   "bfm": {
     "name": "BFMTV",
     "domain": "bfmtv.com",
-    "bias": "lean_right",
+    "bias": "right",
     "factuality": "mostly_factual",
     "ownership": "CMA CGM (Rodolphe Saadé)",
     "country": "France",
@@ -1199,7 +1199,7 @@
   "le figaro": {
     "name": "Le Figaro",
     "domain": "lefigaro.fr",
-    "bias": "lean_right",
+    "bias": "right",
     "factuality": "high",
     "ownership": "Groupe Dassault",
     "country": "France",
@@ -1208,7 +1208,7 @@
   "le point": {
     "name": "Le Point",
     "domain": "lepoint.fr",
-    "bias": "lean_right",
+    "bias": "right",
     "factuality": "mostly_factual",
     "ownership": "Artémis (François Pinault)",
     "country": "France",

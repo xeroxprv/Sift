@@ -2972,6 +2972,7 @@
         <div class="surface-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="subtle-pill"><span class="bias-dot" style="background:${biasColorVar(placedBias)}"></span>${escapeHTML(BIAS_LABELS[placedBias] || "Center")}</span>
+            <button type="button" class="brief-guide-btn" data-brief-guide="${escapeHTML(story.id)}" aria-label="Classification details">i</button>
             ${bd.totalSources >= 2 ? `<span style="font-size:12px;color:var(--tertiary);">${bd.totalSources} sources</span>` : ""}
           </div>
           <button class="text-link-btn" style="color:var(--ink);font-weight:600;font-size:13px;" data-open-full-from-brief="${escapeHTML(story.id)}">Full Analysis →</button>
@@ -3738,7 +3739,13 @@
         return;
       }
       if (e.target.id === "detail-guide-btn") {
-        openModal("guide-modal");
+        openBiasGuide(findStory(state.activeStoryId));
+        return;
+      }
+      const briefGuideBtn = e.target.closest("[data-brief-guide]");
+      if (briefGuideBtn) {
+        const story = findStory(briefGuideBtn.dataset.briefGuide);
+        openBiasGuide(story);
         return;
       }
       const expandBtn = e.target.closest("#brief-expand-btn");
@@ -3845,7 +3852,7 @@
     document.getElementById("whats-new-continue").addEventListener("click", () => closeModal("whats-new-modal"));
     document.getElementById("open-guide-from-settings").addEventListener("click", () => {
       closeModal("settings-modal");
-      openModal("guide-modal");
+      openBiasGuide(null);
     });
     document.getElementById("replay-onboarding-btn").addEventListener("click", () => {
       closeModal("settings-modal");
@@ -4210,6 +4217,89 @@
       localStorage.setItem(STORAGE_KEYS.onboardingDone, "1");
       localStorage.setItem(STORAGE_KEYS.whatsNewV12, "1");
     } catch {}
+  }
+
+  function openBiasGuide(story = null) {
+    const contextEl = document.getElementById("guide-story-context");
+    const methodEl = document.getElementById("guide-methodology");
+    const fr = state.language === "fr";
+    const biasLabelsFr = {
+      left: "Gauche",
+      lean_left: "Centre gauche",
+      center: "Centre",
+      lean_right: "Centre droit",
+      right: "Droite"
+    };
+    const labelFor = (b) => (fr ? (biasLabelsFr[b] || "Centre") : (BIAS_LABELS[b] || "Center"));
+
+    if (contextEl) {
+      if (story) {
+        const vc = story.visionComparison || {};
+        const placedBias = vc.placedBias || story.leadSource?.bias || "center";
+        const sourceName = story.leadSource?.name || "";
+        const dirEntry = state.outletDirectory?.[sourceName.toLowerCase()] || null;
+        const baselineBias = dirEntry?.bias || story.leadSource?.bias || "center";
+        const factuality = dirEntry?.factuality || story.leadSource?.factuality || "mostly_factual";
+        const ownership = dirEntry?.ownership || story.leadSource?.ownership || "";
+
+        const reason = vc.placementReason || vc.keyDifference || (
+          placedBias !== baselineBias
+            ? tr(
+                `Placed in ${labelFor(placedBias)} for this specific article based on its framing, compared to ${sourceName}’s usual ${labelFor(baselineBias)} line.`,
+                `Classé en ${labelFor(placedBias)} pour cet article précis selon son angle et ses formulations, par rapport à la ligne habituelle de ${sourceName} (${labelFor(baselineBias)}).`
+              )
+            : tr(
+                `Placed in ${labelFor(placedBias)}: this article’s framing aligns with ${sourceName}’s usual ${labelFor(baselineBias)} editorial line.`,
+                `Classé en ${labelFor(placedBias)} : l’angle de cet article suit la ligne éditoriale habituelle de ${sourceName} (${labelFor(baselineBias)}).`
+              )
+        );
+
+        contextEl.innerHTML = `
+          <div class="guide-context-block">
+            <div class="micro-head">${tr("THIS ARTICLE · CASE-BY-CASE", "CET ARTICLE · AU CAS PAR CAS")}</div>
+            <div class="guide-context-row">
+              <span class="subtle-pill"><span class="bias-dot" style="background:${biasColorVar(placedBias)}"></span>${escapeHTML(labelFor(placedBias))}</span>
+              ${placedBias !== baselineBias ? `<span class="guide-shift-note">${tr("Shifted from outlet baseline", "Décalé vs ligne habituelle")}</span>` : ""}
+            </div>
+            <p class="guide-context-text">${escapeHTML(reason)}</p>
+          </div>
+          <div class="guide-context-block" style="margin-top:10px;padding-top:10px;border-top:0.5px solid var(--hairline);">
+            <div class="micro-head">${tr("OUTLET EDITORIAL LINE", "LIGNE HABITUELLE DU MÉDIA")}</div>
+            <div class="guide-context-row">
+              <strong>${escapeHTML(sourceName)}</strong>
+              <span class="subtle-pill"><span class="bias-dot" style="background:${biasColorVar(baselineBias)}"></span>${escapeHTML(labelFor(baselineBias))}</span>
+              <span class="subtle-pill">${escapeHTML(FACTUALITY_LABELS[factuality] || "Mostly Factual")}</span>
+            </div>
+            ${ownership ? `<p class="guide-context-meta">${tr("Ownership", "Actionnariat")} : ${escapeHTML(ownership)}</p>` : ""}
+          </div>
+        `;
+        contextEl.classList.remove("hidden");
+      } else {
+        contextEl.innerHTML = "";
+        contextEl.classList.add("hidden");
+      }
+    }
+
+    if (methodEl) {
+      methodEl.innerHTML = `
+        <div class="lens-bar center"></div>
+        <div>
+          <h4>${tr("How Sift Places Outlets & Articles", "Comment Sift classe médias et articles")}</h4>
+          <div class="micro-head">${tr("1. 5-POINT EDITORIAL GRID", "1. GRILLE EN 5 CRANS")}</div>
+          <p>${tr(
+            "Outlets are mapped on a 5-point scale (Left, Lean Left, Center, Lean Right, Right) based on recurring editorial choices, framing, ownership, and factuality.",
+            "Les médias sont positionnés sur 5 crans (Gauche, Centre gauche, Centre, Centre droit, Droite) selon leur ligne éditoriale récurrente, leur actionnariat et leur fiabilité factuelle."
+          )}</p>
+          <div class="micro-head">${tr("2. ARTICLE-BY-ARTICLE PLACEMENT", "2. POSITIONNEMENT AU CAS PAR CAS")}</div>
+          <p>${tr(
+            "Each news item starts from its outlet’s baseline and is adjusted per article when its specific wording, sources, or angle leans more factual or more opinionated.",
+            "Chaque article part de la ligne du journal puis est ajusté au cas par cas selon son angle précis, les faits mis en avant et le vocabulaire employé."
+          )}</p>
+        </div>
+      `;
+    }
+
+    openModal("guide-modal");
   }
 
   function openModal(id) {

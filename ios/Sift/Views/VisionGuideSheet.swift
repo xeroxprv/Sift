@@ -2,11 +2,18 @@ import SwiftUI
 
 struct VisionGuideSheet: View {
     @Environment(\.dismiss) private var dismiss
+    var story: StoryItem? = nil
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    if let story {
+                        storyContextCard(for: story)
+                    }
+
+                    methodologyCard
+
                     Text("How Left, Center & Right See the News")
                         .font(EditorialTheme.detailHeadline())
                         .foregroundStyle(EditorialTheme.ink)
@@ -61,6 +68,85 @@ struct VisionGuideSheet: View {
                 }
             }
         }
+    }
+
+    @ViewBuilder
+    private func storyContextCard(for story: StoryItem) -> some View {
+        let placed = story.visionComparison?.placedBias ?? story.leadSource.bias
+        let baseline = story.leadSource.bias
+        let reason = story.visionComparison?.placementReason
+            ?? story.visionComparison?.keyDifference
+            ?? (placed != baseline
+                ? "Placed in \(placed.label) for this specific article based on its framing, compared to \(story.leadSource.name)’s usual \(baseline.label) editorial line."
+                : "Placed in \(placed.label): this article’s framing aligns with \(story.leadSource.name)’s usual \(baseline.label) editorial line.")
+
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("THIS ARTICLE · CASE-BY-CASE")
+                    .font(.system(size: 10, weight: .bold))
+                    .tracking(0.8)
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                HStack(spacing: 8) {
+                    SubtleBiasTag(bias: placed)
+                    if placed != baseline {
+                        Text("Shifted from outlet baseline")
+                            .font(.system(size: 11.5, weight: .medium))
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                    }
+                }
+
+                Text(reason)
+                    .font(EditorialTheme.bodyCopy())
+                    .foregroundStyle(EditorialTheme.ink)
+                    .lineSpacing(3)
+            }
+
+            Divider()
+                .overlay(EditorialTheme.hairline)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text("OUTLET EDITORIAL LINE")
+                    .font(.system(size: 10, weight: .bold))
+                    .tracking(0.8)
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                HStack(spacing: 8) {
+                    Text(story.leadSource.name)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.ink)
+                    SubtleBiasTag(bias: baseline)
+                }
+
+                if let ownership = story.leadSource.ownership, !ownership.isEmpty {
+                    Text("Ownership: \(ownership) · \(story.leadSource.factuality.label)")
+                        .font(EditorialTheme.caption())
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                } else {
+                    Text(story.leadSource.factuality.label)
+                        .font(EditorialTheme.caption())
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                }
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(EditorialTheme.elevatedSurface)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+        )
+    }
+
+    private var methodologyCard: some View {
+        lensCard(
+            title: "How Sift Places Outlets & Articles",
+            color: EditorialTheme.biasCenter,
+            priorities: "5-point editorial grid (Left, Lean Left, Center, Lean Right, Right) calibrated from recurring editorial line, ownership, and factuality.",
+            focus: "Each story starts from its outlet’s baseline and is adjusted article-by-article based on framing, vocabulary, and factual neutrality.",
+            blindspot: "Outlet labels reflect recurring editorial tendencies; individual reports can still be purely factual or more opinionated."
+        )
     }
 
     private func lensCard(

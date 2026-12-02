@@ -362,6 +362,7 @@ private struct BriefStoryPage: View {
 
     @State private var paragraphs: [String] = []
     @State private var hdImageURL: String?
+    @State private var showingVisionGuide = false
 
     private var displayedParagraphs: [String] {
         if !paragraphs.isEmpty { return paragraphs }
@@ -460,7 +461,20 @@ private struct BriefStoryPage: View {
                             .overlay(EditorialTheme.hairline)
 
                         HStack(alignment: .center, spacing: 10) {
-                            SubtleBiasTag(bias: story.visionComparison?.placedBias ?? story.leadSource.bias)
+                            HStack(spacing: 6) {
+                                SubtleBiasTag(bias: story.visionComparison?.placedBias ?? story.leadSource.bias)
+                                Button {
+                                    showingVisionGuide = true
+                                } label: {
+                                    Image(systemName: "info.circle")
+                                        .font(.system(size: 14, weight: .medium))
+                                        .foregroundStyle(EditorialTheme.secondaryInk)
+                                        .padding(2)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(EditorialPressButtonStyle())
+                                .accessibilityLabel("Placement & methodology details")
+                            }
 
                             Spacer(minLength: 8)
 
@@ -503,6 +517,9 @@ private struct BriefStoryPage: View {
                     )
                 }
             }
+        }
+        .sheet(isPresented: $showingVisionGuide) {
+            VisionGuideSheet(story: story)
         }
         .task(id: story.id) {
             let initial = story.resume ?? []
