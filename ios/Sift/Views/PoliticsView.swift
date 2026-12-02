@@ -20,6 +20,7 @@ struct PoliticsView: View {
     @State private var selectedTheme: PoliticsTheme = .all
     @State private var searchText: String = ""
     @State private var showSavedOnly: Bool = false
+    @State private var selectedHemicyclePartyId: String? = nil
     @State private var partyAId: String = ""
     @State private var partyBId: String = ""
     @State private var activeSafariURL: PoliticsIdentifiableURL?
@@ -478,6 +479,15 @@ struct PoliticsView: View {
             noMatchingProposalsState
         } else {
             VStack(alignment: .leading, spacing: 10) {
+                if selectedTheme == .all && searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !showSavedOnly && !politicsStore.parties.isEmpty {
+                    AssembleeHemicycleCard(
+                        parties: politicsStore.parties,
+                        selectedPartyId: $selectedHemicyclePartyId,
+                        colorProvider: { party in hemicycleColor(for: party) }
+                    )
+                    .padding(.bottom, 6)
+                }
+
                 HStack(alignment: .firstTextBaseline) {
                     Text(selectedTheme == .all ? "PARTIES & CANDIDATES" : selectedTheme.displayName.uppercased())
                         .font(EditorialTheme.metaLabel())
@@ -1088,17 +1098,226 @@ struct PoliticsView: View {
 
     private func spectrumColor(for label: String) -> Color {
         let normalized = label.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+        if normalized.contains("extreme gauche") { return Color(red: 0.66, green: 0.13, blue: 0.18) }
+        if normalized.contains("gauche radicale") { return Color(red: 0.78, green: 0.16, blue: 0.25) }
+        if normalized.contains("centre gauche") { return Color(red: 0.85, green: 0.42, blue: 0.54) }
         if normalized.contains("gauche") { return EditorialTheme.biasLeft }
+        if normalized.contains("centre droit") { return Color(red: 0.30, green: 0.51, blue: 0.72) }
         if normalized.contains("centre") { return EditorialTheme.biasCenter }
+        if normalized.contains("extreme droite") { return Color(red: 0.09, green: 0.19, blue: 0.33) }
         if normalized.contains("droite") { return EditorialTheme.biasRight }
         return EditorialTheme.secondaryInk
     }
 
+    private func hemicycleColor(for party: PoliticalParty) -> Color {
+        switch party.id {
+        case "arthaud": return Color(red: 0.66, green: 0.13, blue: 0.18)
+        case "melenchon": return Color(red: 0.78, green: 0.16, blue: 0.25)
+        case "roussel": return Color(red: 0.85, green: 0.27, blue: 0.33)
+        case "tondelier": return Color(red: 0.21, green: 0.56, blue: 0.38)
+        case "glucksmann", "cazeneuve": return Color(red: 0.85, green: 0.42, blue: 0.54)
+        case "attal": return Color(red: 0.42, green: 0.36, blue: 0.65)
+        case "philippe": return Color(red: 0.30, green: 0.51, blue: 0.72)
+        case "retailleau", "bertrand": return Color(red: 0.16, green: 0.35, blue: 0.60)
+        case "le-pen": return Color(red: 0.11, green: 0.22, blue: 0.39)
+        case "zemmour": return Color(red: 0.07, green: 0.14, blue: 0.26)
+        default: return spectrumColor(for: party.spectrumLabel)
+        }
+    }
+
     private func shortSpectrumLabel(_ label: String) -> String {
         let normalized = label.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+        if normalized.contains("extreme gauche") { return "Ext. gauche" }
+        if normalized.contains("gauche radicale") { return "G. radicale" }
+        if normalized.contains("centre gauche") { return "C. gauche" }
         if normalized.contains("gauche") { return "Gauche" }
+        if normalized.contains("centre droit") { return "C. droit" }
         if normalized.contains("centre") { return "Centre" }
+        if normalized.contains("extreme droite") { return "Ext. droite" }
         if normalized.contains("droite") { return "Droite" }
         return label
+    }
+}
+
+private struct AssembleeHemicycleCard: View {
+    let parties: [PoliticalParty]
+    @Binding var selectedPartyId: String?
+    let colorProvider: (PoliticalParty) -> Color
+
+    private var selectedParty: PoliticalParty? {
+        guard let selectedPartyId else { return nil }
+        return parties.first(where: { $0.id == selectedPartyId })
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("HÉMICYCLE · ASSEMBLÉE NATIONALE")
+                    .font(EditorialTheme.metaLabel())
+                    .tracking(1.1)
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+
+                Spacer()
+
+                Text("Classification Conseil d’État")
+                    .font(.system(size: 10.5, weight: .medium))
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+            }
+
+            GeometryReader { geo in
+                let width = geo.size.width
+                let height = geo.size.height
+                let center = CGPoint(x: width / 2, y: height - 10)
+                let outerRadius = min(width * 0.48, height - 14)
+                let innerRadius = outerRadius * 0.36
+                let rowCount = 5
+                let rowGap: CGFloat = 2.5
+                let ringThickness = (outerRadius - innerRadius - CGFloat(rowCount - 1) * rowGap) / CGFloat(rowCount)
+                let count = max(1, parties.count)
+                let centerAisleDeg = 3.0
+                let sectorGapDeg = 1.6
+                let usableDeg = 180.0 - centerAisleDeg - Double(max(0, count - 2)) * sectorGapDeg
+                let sectorDeg = usableDeg / Double(count)
+
+                ZStack {
+                    Canvas { context, _ in
+                        for (index, party) in parties.enumerated() {
+                            let isSelected = selectedPartyId == nil || selectedPartyId == party.id
+                            let baseColor = colorProvider(party).opacity(isSelected ? 0.92 : 0.28)
+                            let aisleOffset = index >= count / 2 ? centerAisleDeg : 0.0
+                            let startDeg = 180.0 - (Double(index) * (sectorDeg + sectorGapDeg) + aisleOffset)
+                            let endDeg = startDeg - sectorDeg
+
+                            for row in 0..<rowCount {
+                                let r0 = innerRadius + CGFloat(row) * (ringThickness + rowGap)
+                                let r1 = r0 + ringThickness
+                                var path = Path()
+                                path.addArc(
+                                    center: center,
+                                    radius: r1,
+                                    startAngle: .degrees(-startDeg),
+                                    endAngle: .degrees(-endDeg),
+                                    clockwise: false
+                                )
+                                path.addArc(
+                                    center: center,
+                                    radius: r0,
+                                    startAngle: .degrees(-endDeg),
+                                    endAngle: .degrees(-startDeg),
+                                    clockwise: true
+                                )
+                                path.closeSubpath()
+                                context.fill(path, with: .color(baseColor))
+                            }
+                        }
+
+                        // Simplified Perchoir silhouette at bottom center
+                        let perchoirW = innerRadius * 0.72
+                        let perchoirH: CGFloat = 14
+                        let perchoirRect = CGRect(
+                            x: center.x - perchoirW / 2,
+                            y: center.y - perchoirH + 4,
+                            width: perchoirW,
+                            height: perchoirH
+                        )
+                        let perchoirPath = Path(roundedRect: perchoirRect, cornerRadius: 4)
+                        context.stroke(perchoirPath, with: .color(EditorialTheme.tertiaryInk.opacity(0.45)), lineWidth: 1)
+                    }
+                    .contentShape(Rectangle())
+                    .gesture(
+                        SpatialTapGesture()
+                            .onEnded { value in
+                                let dx = value.location.x - center.x
+                                let dy = center.y - value.location.y
+                                let dist = hypot(dx, dy)
+                                guard dist >= innerRadius * 0.75, dist <= outerRadius * 1.1 else {
+                                    withAnimation(.easeInOut(duration: 0.18)) {
+                                        selectedPartyId = nil
+                                    }
+                                    return
+                                }
+                                let angleDeg = atan2(dy, dx) * 180.0 / .pi
+                                let clamped = max(0.0, min(180.0, angleDeg))
+                                let fromLeft = 180.0 - clamped
+                                let step = 180.0 / Double(count)
+                                let idx = min(count - 1, max(0, Int(fromLeft / step)))
+                                let tappedId = parties[idx].id
+                                withAnimation(.easeInOut(duration: 0.18)) {
+                                    selectedPartyId = (selectedPartyId == tappedId) ? nil : tappedId
+                                }
+                            }
+                    )
+
+                    // Left / Center / Right micro-labels
+                    HStack {
+                        Text("EXG · GAUCHE")
+                        Spacer()
+                        Text("CENTRE")
+                        Spacer()
+                        Text("DROITE · EXD")
+                    }
+                    .font(.system(size: 9.5, weight: .semibold))
+                    .tracking(0.6)
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                }
+            }
+            .frame(height: 158)
+
+            if let party = selectedParty {
+                HStack(spacing: 10) {
+                    Circle()
+                        .fill(colorProvider(party))
+                        .frame(width: 9, height: 9)
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 6) {
+                            Text(party.shortName)
+                                .font(.system(size: 14, weight: .semibold, design: .serif))
+                                .foregroundStyle(EditorialTheme.ink)
+                            Text("· \(party.spectrumLabel)")
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+                        }
+                        Text(party.leader)
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                    }
+
+                    Spacer()
+
+                    NavigationLink(value: party) {
+                        Text("Programme →")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.canvas)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(EditorialTheme.ink)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(EditorialPressButtonStyle())
+                }
+                .padding(10)
+                .background(EditorialTheme.canvas)
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                )
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            } else {
+                Text("Touchez un secteur de l’hémicycle pour explorer un groupe.")
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                    .frame(maxWidth: .infinity, alignment: .center)
+            }
+        }
+        .padding(14)
+        .background(EditorialTheme.elevatedSurface)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+        )
     }
 }

@@ -390,8 +390,13 @@ struct PartyDetailView: View {
 
     private func spectrumColor(for label: String) -> Color {
         let normalized = label.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+        if normalized.contains("extreme gauche") { return Color(red: 0.66, green: 0.13, blue: 0.18) }
+        if normalized.contains("gauche radicale") { return Color(red: 0.78, green: 0.16, blue: 0.25) }
+        if normalized.contains("centre gauche") { return Color(red: 0.85, green: 0.42, blue: 0.54) }
         if normalized.contains("gauche") { return EditorialTheme.biasLeft }
+        if normalized.contains("centre droit") { return Color(red: 0.30, green: 0.51, blue: 0.72) }
         if normalized.contains("centre") { return EditorialTheme.biasCenter }
+        if normalized.contains("extreme droite") { return Color(red: 0.09, green: 0.19, blue: 0.33) }
         if normalized.contains("droite") { return EditorialTheme.biasRight }
         return EditorialTheme.secondaryInk
     }

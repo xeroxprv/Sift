@@ -3,11 +3,830 @@
   "country": "FR",
   "parties": [
     {
+      "id": "arthaud",
+      "name": "Lutte Ouvrière",
+      "shortName": "LO",
+      "leader": "Nathalie Arthaud",
+      "spectrumLabel": "Extrême gauche",
+      "officialProgramUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+      "proposals": [
+        {
+          "id": "arthaud-01",
+          "theme": "Économie",
+          "title": "Et pour empêcher ces profiteurs de nuire à la société, il faut réquisitionner leurs…",
+          "summary": "Dans le programme de Nathalie Arthaud, il est proposé de réquisitionner les profits des grandes entreprises et des secteurs clés pour financer massivement les services publics, les hôpitaux, les écoles et le logement social.",
+          "searchQuery": "social housing supply rent control France",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "La mesure vise une redistribution radicale des richesses captées par les actionnaires, mais son chiffrage global dépend de la valeur comptable des profits saisis, sans garantie de pérennité des flux de capitaux saisis.",
+            "legalAndEU": "Cette mesure se heurte frontalement à la Constitution (protection constitutionnelle du droit de propriété, art. 17) et aux traités européens garantissant la libre circulation des capitaux et la liberté d'entreprise.",
+            "timeline": "Une telle rupture institutionnelle nécessiterait une refonte totale de l'ordre juridique national et européen, irréalisable à court terme dans le cadre légal actuel.",
+            "concreteReality": "En pratique, une telle politique provoquerait une fuite massive des capitaux et un blocage des investissements privés, nécessitant un contrôle étatique total de l'économie."
+          },
+          "evidenceSummary": "Les données sur les inégalités de richesse (Piketty, Saez, Zucman) montrent une concentration extrême du capital, tandis que les travaux de la DREES et de l'IPP sur les services publics soulignent des besoins de financement aigus dans la santé et l'éducation.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les travaux sur les inégalités patrimoniales (WID) et les analyses critiques de la propriété privée (Cécile Renouard / Pierre Crétois) soutiennent que la socialisation des surprofits est indispensable pour répondre aux urgences sociales documentées par la DREES et les rapports sur le logement (McCrone & Stephens).",
+          "contradictingEvidence": "Les analyses économiques standards et les institutions européennes soulignent qu'une expropriation des profits et une rupture avec le droit de la concurrence détruiraient l'attractivité économique du pays, entraînant une récession profonde et une pénurie d'investissements, comme le rappellent les travaux sur l'économie publique (Bozio & Grenet).",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Économie)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+              "publisherOrJournal": "Princeton University Press",
+              "year": 2015,
+              "url": "https://doi.org/10.1515/9781400880874",
+              "kind": "study"
+            },
+            {
+              "title": "Protection sociale : cotiser plus pour socialiser plus",
+              "publisherOrJournal": "Alternatives Économiques / OFCE",
+              "year": 2025,
+              "url": "https://doi.org/10.3917/ae.462.0038",
+              "kind": "study"
+            },
+            {
+              "title": "Les dépenses de santé et l'offre de soins en France",
+              "publisherOrJournal": "DREES — Ministère de la Santé",
+              "year": 2024,
+              "url": "https://drees.solidarites-sante.gouv.fr/",
+              "kind": "study"
+            },
+            {
+              "title": "Économie des politiques publiques",
+              "publisherOrJournal": "La Découverte / IPP",
+              "year": 2010,
+              "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+              "kind": "study"
+            },
+            {
+              "title": "Housing policy in France 1",
+              "publisherOrJournal": "Routledge eBooks",
+              "year": 2017,
+              "url": "https://doi.org/10.4324/9781315103174-3",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-02",
+          "theme": "Social & Retraites",
+          "title": "On l’a vu avec la pandémie",
+          "summary": "Dans le programme de Nathalie Arthaud, la levée des brevets sur les vaccins est exigée pour faire des produits de santé des biens communs mondiaux accessibles aux pays pauvres.",
+          "searchQuery": "pandémie levée brevets vaccins serait",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "Le coût repose sur l'indemnisation potentielle des laboratoires pharmaceutiques ou la rupture unilatérale avec les mécanismes de financement de la R&D médicale internationale.",
+            "legalAndEU": "La levée des brevets se heurte aux accords de l'OMC sur les aspects des droits de propriété intellectuelle qui touchent au commerce (ADPIC) et aux réglementations de l'Union européenne sur la propriété industrielle.",
+            "timeline": "La mise en œuvre dépend de négociations internationales complexes ou d'un rapport de force mondial, s'étalant sur plusieurs années.",
+            "concreteReality": "Si elle permettrait théoriquement d'abaisser les coûts de production, sa réussite dépend de transferts technologiques complexes et effectifs vers les pays du Sud."
+          },
+          "evidenceSummary": "Les études en droit économique et technologique (Cassier, Kors) montrent que la gestion des brevets en temps de crise sanitaire constitue un frein majeur à l'accès équitable aux soins pour les pays en développement.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les travaux de Maurice Cassier et Jorge Alberto Kors soutiennent que la création d'un domaine public international des brevets pharmaceutiques est essentielle pour endiguer les pandémies mondiales et garantir un droit universel à la santé.",
+          "contradictingEvidence": "Les analyses critiques de la levée des brevets (Grudler) soulignent que cette mesure risque d'affaiblir les incitations financières privées à la recherche et au développement (R&D) biomédicale future, au détriment de l'innovation.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Santé & social)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+              "publisherOrJournal": "Princeton University Press",
+              "year": 2015,
+              "url": "https://doi.org/10.1515/9781400880874",
+              "kind": "study"
+            },
+            {
+              "title": "Protection sociale : cotiser plus pour socialiser plus",
+              "publisherOrJournal": "Alternatives Économiques / OFCE",
+              "year": 2025,
+              "url": "https://doi.org/10.3917/ae.462.0038",
+              "kind": "study"
+            },
+            {
+              "title": "La pandémie Sras Covid-19 et le concept de domaine public international des brevets sur les vaccins: Hommage à l’ami Bernard",
+              "publisherOrJournal": "Revue internationale de droit économique",
+              "year": 2022,
+              "url": "https://doi.org/10.3917/ride.344.0427",
+              "kind": "study"
+            },
+            {
+              "title": "Transfert de technologies, brevets et vaccins contre la Covid-19 : nouveaux mécanismes destinés à faire des vaccins des biens communs mondiaux",
+              "publisherOrJournal": "Cahiers Droit Sciences & Technologies",
+              "year": 2022,
+              "url": "https://doi.org/10.4000/cdst.6074",
+              "kind": "study"
+            },
+            {
+              "title": "Levée des brevets sur les vaccins anti-Covid : solution miracle ou dangereux mirage ?",
+              "publisherOrJournal": "Cahiers Droit, Sciences & Technologies",
+              "year": 2022,
+              "url": "https://doi.org/10.4000/cdst.5799",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-03",
+          "theme": "Sécurité & Immigration",
+          "title": "Non à la course à l’armement ! On veut de l’argent pour la santé, pas pour l’armée ! De…",
+          "summary": "Dans le programme de Nathalie Arthaud, il est proposé de réduire drastiquement le budget militaire pour redéployer les fonds vers la santé, l'éducation et l'augmentation des salaires.",
+          "searchQuery": "minimum wage working hours employment inflation France",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "Le redéploiement des crédits de la loi de programmation militaire vers le budget social permettrait de dégager des marges de manœuvre financières immédiates pour les services publics.",
+            "legalAndEU": "La décision relève de la souveraineté budgétaire nationale, bien qu'elle puisse entrer en tension avec les objectifs capacitaires de l'OTAN et les critères de défense de l'UE.",
+            "timeline": "Réalisable dans le cadre de la loi de finances annuelle, avec un effet budgétaire dès le premier exercice fiscal suivant la décision politique.",
+            "concreteReality": "Sur le plan pratique, cela modifierait profondément la structure industrielle de la défense, entraînant des reconversions d'activités pour les salariés du secteur."
+          },
+          "evidenceSummary": "Les rapports de la DREES documentent la crise chronique de l'offre de soins en France, tandis que les analyses de Michaël Zemmour soulignent la nécessité de trouver de nouvelles sources de financement pour la protection sociale.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les données sur les pénuries de soignants (DREES) et les analyses sur le sous-financement chronique des services publics justifient le choix d'un transfert budgétaire du secteur militaire vers le social.",
+          "contradictingEvidence": "Les analyses stratégiques et économiques de la défense rappellent qu'une réduction drastique de l'effort de défense fragilise l'autonomie stratégique du pays et détruit des emplois hautement qualifiés dans l'industrie technologique et aéronautique.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Sécurité)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+              "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+              "year": 2023,
+              "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+              "kind": "study"
+            },
+            {
+              "title": "Immigrés et descendants d'immigrés en France",
+              "publisherOrJournal": "INSEE Références",
+              "year": 2023,
+              "url": "https://www.insee.fr/fr/statistiques/6793391",
+              "kind": "study"
+            },
+            {
+              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+              "publisherOrJournal": "Princeton University Press",
+              "year": 2015,
+              "url": "https://doi.org/10.1515/9781400880874",
+              "kind": "study"
+            },
+            {
+              "title": "Protection sociale : cotiser plus pour socialiser plus",
+              "publisherOrJournal": "Alternatives Économiques / OFCE",
+              "year": 2025,
+              "url": "https://doi.org/10.3917/ae.462.0038",
+              "kind": "study"
+            },
+            {
+              "title": "Les dépenses de santé et l'offre de soins en France",
+              "publisherOrJournal": "DREES — Ministère de la Santé",
+              "year": 2024,
+              "url": "https://drees.solidarites-sante.gouv.fr/",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-04",
+          "theme": "Social & Retraites",
+          "title": "À la propriété privée d'une toute petite minorité de capitalistes, il faut opposer la…",
+          "summary": "Dans le programme de Nathalie Arthaud, la collectivisation des grands moyens de production et du secteur bancaire est présentée comme la seule alternative à la propriété privée capitaliste.",
+          "searchQuery": "propriété privée toute petite minorité",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "L'opération consiste à exproprier sans rachat les grands groupes, éliminant la charge financière d'une nationalisation indemnisée mais nécessitant une réorganisation totale de l'appareil productif.",
+            "legalAndEU": "Ce projet est totalement incompatible avec la Constitution française et les traités de l'Union européenne qui sanctuarisent le marché intérieur, la libre concurrence et le droit de propriété.",
+            "timeline": "Un tel changement systémique requiert une rupture constitutionnelle et institutionnelle majeure, sans horizon temporel standard de mise en œuvre pacifique.",
+            "concreteReality": "L'application pratique entraînerait une rupture totale des flux économiques avec les marchés mondiaux et nécessiterait une planification étatique centralisée de l'économie."
+          },
+          "evidenceSummary": "Les travaux empiriques sur les inégalités de patrimoine (Saez & Zucman, Piketty et al.) démontrent la concentration extrême des actifs productifs entre les mains d'une infime minorité de la population.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les bases de données mondiales sur les inégalités (WID.world) et les critiques philosophiques de la propriété privée (Cécile Renouard analysant Pierre Crétois) appuient l'idée que la concentration du capital nuit à la justice sociale.",
+          "contradictingEvidence": "La littérature économique dominante avertit que la collectivisation intégrale des moyens de production conduit historiquement à des inefficacités allocatives majeures, à la pénurie de biens et à l'effondrement de la productivité globale.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Institutions & société)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+              "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+              "year": 2016,
+              "url": "https://doi.org/10.3386/w20625",
+              "kind": "study"
+            },
+            {
+              "title": "World Inequality Database (WID.world) — France",
+              "publisherOrJournal": "World Inequality Lab",
+              "year": 2024,
+              "url": "https://wid.world/fr/accueil/",
+              "kind": "study"
+            },
+            {
+              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+              "publisherOrJournal": "Princeton University Press",
+              "year": 2015,
+              "url": "https://doi.org/10.1515/9781400880874",
+              "kind": "study"
+            },
+            {
+              "title": "Protection sociale : cotiser plus pour socialiser plus",
+              "publisherOrJournal": "Alternatives Économiques / OFCE",
+              "year": 2025,
+              "url": "https://doi.org/10.3917/ae.462.0038",
+              "kind": "study"
+            },
+            {
+              "title": "Pierre Crétois. La part commune. Critique de la propriété privée . Éditions Amsterdam, 2020, 220 pages, 16 €.",
+              "publisherOrJournal": "Études",
+              "year": 2020,
+              "url": "https://doi.org/10.3917/etu.4278.0115ah",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-05",
+          "theme": "Énergie & Climat",
+          "title": "Les riverains des installations doivent pouvoir connaître et contrôler, au jour le jour, ce…",
+          "summary": "Dans le programme de Nathalie Arthaud, il est exigé que les riverains disposent d'un droit de contrôle direct et quotidien sur les rejets industriels et environnementaux des installations.",
+          "searchQuery": "riverains installations doivent pouvoir connaître",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "Le coût financier est principalement supporté par les entreprises industrielles contraintes de mettre en place des systèmes de transparence et de publication des données en temps réel.",
+            "legalAndEU": "La mesure complète les directives européennes sur l'information environnementale et les ICPE (Installations Classées pour la Protection de l'Environnement), tout en renforçant les exigences de transparence.",
+            "timeline": "Mise en œuvre possible à moyen terme (1 à 3 ans) par voie législative et réglementaire.",
+            "concreteReality": "Elle renforce la démocratie environnementale locale et la pression citoyenne, à condition de doter les riverains d'une réelle capacité d'expertise indépendante."
+          },
+          "evidenceSummary": "Les scénarios de transition écologique (ADEME, RTE, GIEC) insistent sur la nécessité d'une gouvernance locale et transparente des risques environnementaux et industriels pour réussir l'acceptabilité des politiques climatiques.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les travaux prospectifs de l'ADEME et du GIEC sur l'atténuation des risques et l'implication des territoires légitiment le contrôle citoyen direct sur les pollutions industrielles locales.",
+          "contradictingEvidence": "Les industriels soulignent souvent les risques de divulgation de secrets de fabrication stratégiques et de contestations locales systématiques pouvant paralyser l'activité économique sans nécessairement améliorer l'impact écologique réel.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Écologie)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Transitions 2050 : choisir maintenant pour le climat",
+              "publisherOrJournal": "ADEME",
+              "year": 2022,
+              "url": "https://transitions2050.ademe.fr/",
+              "kind": "study"
+            },
+            {
+              "title": "Futurs énergétiques 2050",
+              "publisherOrJournal": "RTE",
+              "year": 2022,
+              "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+              "kind": "study"
+            },
+            {
+              "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+              "publisherOrJournal": "IPCC",
+              "year": 2022,
+              "url": "https://www.ipcc.ch/report/ar6/wg3/",
+              "kind": "study"
+            },
+            {
+              "title": "Qualité des eaux d’une rivière urbaine : Suivi réglementaire versus Perception des riverains Le cas du río Liberia (Costa Rica)",
+              "publisherOrJournal": "theses.fr (ABES)",
+              "year": 2018,
+              "url": "https://doi.org/10.70675/33ec0be6z4b07z444bzab72zf3340b11409e",
+              "kind": "study"
+            },
+            {
+              "title": "Territoire et patrimonialisation en Tunisie : enjeux de pouvoir ?",
+              "publisherOrJournal": "Les Cahiers d’EMAM",
+              "year": 2025,
+              "url": "https://doi.org/10.4000/13g2i",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-06",
+          "theme": "Europe & International",
+          "title": "Il faut imposer le contrôle des travailleurs sur les comptes des entreprises d'armement",
+          "summary": "Dans le programme de Nathalie Arthaud, il est exigé d'instaurer un contrôle ouvrier sur les comptes des entreprises d'armement et de réquisitionner leurs profits pour financer les écoles et les hôpitaux.",
+          "searchQuery": "nuclear renewable energy decarbonization electricity France",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "La confiscation des profits du secteur de l'armement générerait des recettes ponctuelles reversées au budget général de l'État pour les services publics.",
+            "legalAndEU": "Cette mesure se heurte aux règles constitutionnelles sur la propriété privée et aux traités de l'UE interdisant les expropriations arbitraires et les entraves à la liberté d'entreprise.",
+            "timeline": "Incompatible avec le cadre juridique actuel, sa mise en œuvre supposerait un bouleversement institutionnel radical.",
+            "concreteReality": "Pratiquement, cela paralyserait la production de défense nationale et provoquerait un retrait immédiat des sous-traitants et partenaires technologiques internationaux."
+          },
+          "evidenceSummary": "Les données de la DREES et de l'IPP sur les services publics montrent un sous-financement chronique des hôpitaux et des écoles, tandis que les études économiques évaluent les profits du secteur militaro-industriel.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les diagnostics de l'OFCE et de Michaël Zemmour sur la nécessité de capter de nouvelles ressources financières pour le modèle social justifient le ciblage des profits du secteur de l'armement.",
+          "contradictingEvidence": "Les études sur l'économie de la défense rappellent que l'industrie de l'armement repose sur des chaînes d'approvisionnement mondiales complexes et des contrats pluriannuels étatiques incompatibles avec une expropriation unilatérale.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Europe)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+              "publisherOrJournal": "Princeton University Press",
+              "year": 2015,
+              "url": "https://doi.org/10.1515/9781400880874",
+              "kind": "study"
+            },
+            {
+              "title": "Protection sociale : cotiser plus pour socialiser plus",
+              "publisherOrJournal": "Alternatives Économiques / OFCE",
+              "year": 2025,
+              "url": "https://doi.org/10.3917/ae.462.0038",
+              "kind": "study"
+            },
+            {
+              "title": "Les dépenses de santé et l'offre de soins en France",
+              "publisherOrJournal": "DREES — Ministère de la Santé",
+              "year": 2024,
+              "url": "https://drees.solidarites-sante.gouv.fr/",
+              "kind": "study"
+            },
+            {
+              "title": "Économie des politiques publiques",
+              "publisherOrJournal": "La Découverte / IPP",
+              "year": 2010,
+              "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+              "kind": "study"
+            },
+            {
+              "title": "Decarbonizing energy: Evaluating fossil fuel displacement by renewables in OECD countries",
+              "publisherOrJournal": "Environmental Science and Pollution Research",
+              "year": 2024,
+              "url": "https://doi.org/10.1007/s11356-024-33324-8",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-07",
+          "theme": "Sécurité & Immigration",
+          "title": "Régularisation de tous les sans-papiers, liberté de circulation et d'installation pour…",
+          "summary": "Dans le programme de Nathalie Arthaud, la régularisation de tous les sans-papiers et l'instauration d'une liberté totale de circulation et d'installation sont posées comme des principes fondamentaux.",
+          "searchQuery": "immigration fiscal impact crime CEPII France",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "L'impact budgétaire initial comprend des coûts administratifs d'intégration et d'accès aux prestations, compensés à terme par l'élargissement de l'assiette des cotisations sociales et fiscales.",
+            "legalAndEU": "La mesure contrevient aux accords de Schengen, au code frontières de l'UE et à l'ensemble du droit national de l'immigration et du séjour.",
+            "timeline": "Une telle réforme requiert une révision profonde des accords européens et des législations nationales sur l'asile et le séjour.",
+            "concreteReality": "En pratique, cela supprimerait la clandestinité administrative, sécuriserait les parcours professionnels des travailleurs précaires, mais modifierait fortement les flux migratoires."
+          },
+          "evidenceSummary": "Les travaux du CEPII (Philippe & Valette, 2023) et de l'INSEE (François Héran, 2023) démontrent l'absence de lien empirique fondé entre immigration et augmentation de la délinquance, et soulignent l'apport économique des travailleurs immigrés.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les recherches de François Héran (INSEE) et du CEPII sur l'intégration des immigrés soutiennent que la régularisation favorise l'insertion légale et l'activité économique formelle.",
+          "contradictingEvidence": "Les études sur l'impact de l'immigration sur le marché du travail (Jaeger et al., NBER) rappellent que des flux migratoires massifs et non régulés peuvent exercer une pression à la baisse sur les salaires des travailleurs peu qualifiés dans certains secteurs spécifiques.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Immigration)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+              "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+              "year": 2023,
+              "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+              "kind": "study"
+            },
+            {
+              "title": "Immigrés et descendants d'immigrés en France",
+              "publisherOrJournal": "INSEE Références",
+              "year": 2023,
+              "url": "https://www.insee.fr/fr/statistiques/6793391",
+              "kind": "study"
+            },
+            {
+              "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+              "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+              "year": 2016,
+              "url": "https://doi.org/10.3386/w20625",
+              "kind": "study"
+            },
+            {
+              "title": "World Inequality Database (WID.world) — France",
+              "publisherOrJournal": "World Inequality Lab",
+              "year": 2024,
+              "url": "https://wid.world/fr/accueil/",
+              "kind": "study"
+            },
+            {
+              "title": "Shift-Share Instruments and the Impact of Immigration",
+              "publisherOrJournal": "National Bureau of Economic Research",
+              "year": 2018,
+              "url": "https://doi.org/10.3386/w24285",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-08",
+          "theme": "Économie",
+          "title": "Expropriation sans indemnité ni rachat de leurs actionnaires en commençant par ceux de…",
+          "summary": "Dans le programme de Nathalie Arthaud, il est proposé d'exproprier sans indemnité ni rachat les actionnaires des industries pétrolières et de l'armement.",
+          "searchQuery": "expropriation indemnité rachat actionnaires commençant",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "L'expropriation sans indemnité annule le coût budgétaire de rachat des actions pour l'État, mais détruit instantanément la valeur boursière et la confiance des marchés financiers.",
+            "legalAndEU": "Cette mesure viole de manière flagrante la Déclaration des droits de l'homme et du citoyen de 1789 (droit de propriété inviolable et sacré, sauf indemnité juste et préalable) et les traités européens.",
+            "timeline": "Inapplicable dans le cadre constitutionnel et conventionnel en vigueur, nécessitant une sortie de l'UE et une refonte totale du droit de la propriété.",
+            "concreteReality": "L'application de cette mesure entraînerait un boycott économique international du pays, une cessation immédiate des livraisons d'hydrocarbures importés et une crise systémique."
+          },
+          "evidenceSummary": "Les recherches en histoire économique et institutionnelle (D'Angio, du Rusquec) montrent que les expropriations passées se sont toujours pliées à des règles d'indemnisation strictes encadrées par le droit public.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les thèses critiques sur la légitimité de la rente capitaliste (comme celles sur l'histoire des nationalisations sans compensation) appuient l'idée d'une reprise en main publique des secteurs stratégiques.",
+          "contradictingEvidence": "La doctrine juridique et les analyses économiques s'accordent à dire que la suppression de l'indemnisation en cas d'expropriation détruit la sécurité juridique, paralyse tout investissement futur et déclenche des contentieux internationaux massifs.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Économie)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Schneider et Cie face aux risques géopolitiques en Europe centrale et orientale (1918-1939)",
+              "publisherOrJournal": "Histoire Europe et relations internationales",
+              "year": 2010,
+              "url": "https://doi.org/10.3917/lci.006.0035",
+              "kind": "study"
+            },
+            {
+              "title": "Gouvernance entrepreneuriale et performance des institutions financières",
+              "publisherOrJournal": "theses.fr (ABES)",
+              "year": 2015,
+              "url": "https://doi.org/10.70675/e1f37653zef57z4623z885dzd6543b441dfb",
+              "kind": "study"
+            },
+            {
+              "title": "Expropriation - Indemnité - Compétence matérielle",
+              "publisherOrJournal": "Revue juridique de l'Ouest",
+              "year": 2003,
+              "url": "https://doi.org/10.3406/juro.2003.3861",
+              "kind": "study"
+            },
+            {
+              "title": "Expropriation - Rétrocession [Mémoire préalable - Compétence des juridictions judiciaires - Renonciation (non) - Modification de la destination prévue par la D.U.P. - Rétrocession impossible - Indemnité]",
+              "publisherOrJournal": "Revue Judiciaire de l'Ouest",
+              "year": 1984,
+              "url": "https://doi.org/10.3406/juro.1984.3389",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-09",
+          "theme": "Social & Retraites",
+          "title": "Je suis pour la dépénalisation du cannabis ce qui mettrait fin à la répression contre les…",
+          "summary": "Dans le programme de Nathalie Arthaud, la dépénalisation du cannabis est défendue pour mettre un terme à la répression ciblant les consommateurs et les vendeurs des quartiers populaires.",
+          "searchQuery": "suis dépénalisation cannabis mettrait répression",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "La mesure génère des économies substantielles sur les coûts de police, de justice et d'incarcération, tout en ouvrant la voie à des recettes fiscales potentielles en cas de légalisation et de régulation.",
+            "legalAndEU": "La dépénalisation est compatible avec le droit de l'UE, bien que les politiques en matière de stupéfiants restent largement encadrées par des conventions internationales de l'ONU.",
+            "timeline": "Mise en œuvre possible à court terme (1 an) par le vote d'une loi modifiant le code de la santé publique et la politique pénale.",
+            "concreteReality": "Elle réduira la surcharge des tribunaux et recentrera les forces de l'ordre sur la criminalité de grande envergure, bien que son impact sanitaire dépende des politiques de prévention associées."
+          },
+          "evidenceSummary": "La littérature en économie du travail et en politiques publiques (Card & Krueger, Zemmour) analyse l'efficacité comparée de l'allocation des ressources publiques et des politiques répressives sur l'économie sociale.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les analyses critiques des politiques pénales excessives (Cambillau) soutiennent que la répression actuelle engendre des coûts sociaux disproportionnés pour les classes populaires.",
+          "contradictingEvidence": "Certaines études de santé publique nuancent la dépénalisation en soulignant les risques potentiels d'augmentation de la consommation chez les jeunes et les coûts de santé publique induits à long terme si elle n'est pas strictement encadrée.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Santé & social)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+              "publisherOrJournal": "Princeton University Press",
+              "year": 2015,
+              "url": "https://doi.org/10.1515/9781400880874",
+              "kind": "study"
+            },
+            {
+              "title": "Protection sociale : cotiser plus pour socialiser plus",
+              "publisherOrJournal": "Alternatives Économiques / OFCE",
+              "year": 2025,
+              "url": "https://doi.org/10.3917/ae.462.0038",
+              "kind": "study"
+            },
+            {
+              "title": "Section 1. L’absence d’interprétation globale des énoncés constitutionnels",
+              "publisherOrJournal": "Presses de l'Université Toulouse Capitole eBooks",
+              "year": 2023,
+              "url": "https://doi.org/10.4000/books.putc.16315",
+              "kind": "study"
+            },
+            {
+              "title": "Bibliographie",
+              "publisherOrJournal": "DICE Éditions eBooks",
+              "year": 2020,
+              "url": "https://doi.org/10.4000/books.dice.8996",
+              "kind": "study"
+            },
+            {
+              "title": "L’usage de cannabis : entre répression excessive et dépénalisation problématique",
+              "publisherOrJournal": "Médecine & Droit",
+              "year": 2003,
+              "url": "https://doi.org/10.1016/s1246-7391(03)00003-4",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-10",
+          "theme": "Énergie & Climat",
+          "title": "En supprimant le secret commercial, en imposant leur contrôle sur l’ensemble des décisions…",
+          "summary": "Dans le programme de Nathalie Arthaud, la suppression du secret commercial et le contrôle des travailleurs doivent permettre d'instaurer la gratuité et le développement harmonieux des transports en commun.",
+          "searchQuery": "public hospital healthcare access medical deserts France",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "Le financement de la gratuité des transports repose sur la réquisition des profits des entreprises et la suppression des logiques de rentabilité commerciale du secteur.",
+            "legalAndEU": "La suppression totale du secret commercial contrevient aux directives européennes sur la protection des secrets d'affaires et à la législation sur la propriété intellectuelle.",
+            "timeline": "Un tel changement dans la gestion des entreprises et des réseaux de transport demande une transition structurelle de moyen à long terme.",
+            "concreteReality": "Pratiquement, cela transformerait la gestion des mobilités en un service public planifié, éliminant la billetterie mais nécessitant de lourds investissements pour absorber la hausse du trafic."
+          },
+          "evidenceSummary": "Les rapports de l'ADEME et de RTE sur les transitions 2050 soulignent la nécessité absolue de développer massivement les transports en commun pour décarboner la mobilité et réduire l'empreinte carbone.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les scénarios de l'ADEME sur la sobriété et le développement des alternatives routières corroborent l'urgence de repenser les transports en commun à l'échelle locale et globale.",
+          "contradictingEvidence": "Les analyses économiques des transports montrent que la gratuité totale sans tarification sociale peut saturer les réseaux existants et nécessiter des subventions publiques massives et durables pour l'entretien et le développement des infrastructures.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Écologie)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+              "publisherOrJournal": "Princeton University Press",
+              "year": 2015,
+              "url": "https://doi.org/10.1515/9781400880874",
+              "kind": "study"
+            },
+            {
+              "title": "Protection sociale : cotiser plus pour socialiser plus",
+              "publisherOrJournal": "Alternatives Économiques / OFCE",
+              "year": 2025,
+              "url": "https://doi.org/10.3917/ae.462.0038",
+              "kind": "study"
+            },
+            {
+              "title": "Transitions 2050 : choisir maintenant pour le climat",
+              "publisherOrJournal": "ADEME",
+              "year": 2022,
+              "url": "https://transitions2050.ademe.fr/",
+              "kind": "study"
+            },
+            {
+              "title": "Futurs énergétiques 2050",
+              "publisherOrJournal": "RTE",
+              "year": 2022,
+              "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+              "kind": "study"
+            },
+            {
+              "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+              "publisherOrJournal": "IPCC",
+              "year": 2022,
+              "url": "https://www.ipcc.ch/report/ar6/wg3/",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-11",
+          "theme": "Europe & International",
+          "title": "TROUPES FRANÇAISES, HORS D’AFRIQUE !",
+          "summary": "Dans le programme de Nathalie Arthaud, le retrait immédiat des troupes françaises d'Afrique est exigé pour mettre fin à toute ingérence militaire et politique.",
+          "searchQuery": "troupes françaises hors afrique",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "Le retrait militaire génère des économies sur les opérations extérieures (OPEX), redéployables vers le budget national.",
+            "legalAndEU": "La décision relève de la stricte souveraineté nationale du président de la République en tant que chef des armées, sans obstacle juridique majeur au niveau de l'UE.",
+            "timeline": "Réalisable à très court terme (quelques mois) par simple décision de l'exécutif national.",
+            "concreteReality": "Sur le plan géopolitique, cela redessine brutalement les équilibres sécuritaires dans les zones concernées et modifie la position diplomatique de la France à l'international."
+          },
+          "evidenceSummary": "Les travaux en histoire militaire et en économie politique de la colonisation (Institut Jacques Delors, Roudaire, Deroo & Champeaux) documentent l'histoire et les structures de la présence militaire française en Afrique.",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les analyses critiques de l'histoire coloniale et de la gouvernance extérieure de l'UE (Institut Jacques Delors) soutiennent que le désengagement militaire est une condition de la souveraineté des peuples africains.",
+          "contradictingEvidence": "Les experts en géopolitique soulignent qu'un retrait non préparé et unilatéral peut créer des vides sécuritaires profitables à des groupes armés non étatiques et déstabiliser durablement la région.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Europe)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+              "publisherOrJournal": "Institut Jacques Delors",
+              "year": 2024,
+              "url": "https://www.institutdelors.eu/",
+              "kind": "study"
+            },
+            {
+              "title": "Panorama des troupes coloniales françaises dans les deux guerres mondiales",
+              "publisherOrJournal": "Revue Historique des Armées",
+              "year": 2013,
+              "url": "https://doi.org/10.3917/rha.271.0072",
+              "kind": "study"
+            },
+            {
+              "title": "Économie politique de la colonisation en Afrique de l'Ouest Française",
+              "publisherOrJournal": "theses.fr (ABES)",
+              "year": 2025,
+              "url": "https://doi.org/10.70675/29b81831zc042z4969za4dfz02fcfcd4ec90",
+              "kind": "study"
+            },
+            {
+              "title": "Les troupes coloniales françaises et l’occupation de la Rhénanie (1918 - 1930)",
+              "publisherOrJournal": "Sens public",
+              "year": 2014,
+              "url": "https://doi.org/10.7202/1052413ar",
+              "kind": "study"
+            },
+            {
+              "title": "L’enseignement du français aux troupes coloniales en Afrique",
+              "publisherOrJournal": "Revue Historique des Armées",
+              "year": 2011,
+              "url": "https://doi.org/10.3917/rha.265.0014",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "arthaud-12",
+          "theme": "Sécurité & Immigration",
+          "title": "Sans travailleurs immigrés, aucun hôpital, aucun chantier du bâtiment ou de nettoyage…",
+          "summary": "Dans le programme de Nathalie Arthaud, il est affirmé que les travailleurs immigrés, essentiels au fonctionnement de l'économie, doivent se voir accorder le droit de vote à toutes les élections.",
+          "searchQuery": "immigration fiscal impact crime CEPII France",
+          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+          "feasibility": {
+            "budget": "La mesure n'a pas d'impact budgétaire direct mais renforce la citoyenneté politique des résidents étrangers non européens.",
+            "legalAndEU": "L'octroi du droit de vote aux ressortissants hors UE nécessite une révision constitutionnelle (article 88-3 de la Constitution limité aux élections municipales).",
+            "timeline": "Réalisable à moyen terme, sous réserve d'une modification de la Constitution par le Parlement ou référendum.",
+            "concreteReality": "En pratique, cela élargit la base électorale et intègre politiquement des millions de travailleurs exclus des décisions locales et nationales."
+          },
+          "evidenceSummary": "Les données de l'INSEE et de François Héran (2023) ainsi que les études du CEPII (Philippe & Valette, 2023) soulignent la centralité de la contribution des travailleurs immigrés dans les secteurs essentiels (bâtiment, santé, nettoyage, industrie).",
+          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les statistiques de l'INSEE sur l'apport des travailleurs étrangers et les travaux sur les inégalités socio-économiques (Saez & Zucman) légitiment la reconnaissance politique de ceux qui font tourner l'économie.",
+          "contradictingEvidence": "Les oppositions politiques traditionnelles à l'ouverture du droit de vote aux non-nationaux invoquent l'attachement à la notion exclusive de la nationalité civique et politique liée au pacte républicain national.",
+          "sources": [
+            {
+              "title": "Source officielle — Nathalie Arthaud (LO)",
+              "publisherOrJournal": "LO",
+              "year": null,
+              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+              "kind": "official"
+            },
+            {
+              "title": "Votons 2027 — Programme de Nathalie Arthaud (Immigration)",
+              "publisherOrJournal": "Votons 2027",
+              "year": 2027,
+              "url": "https://votons-2027.fr/candidats/arthaud/programme",
+              "kind": "institution"
+            },
+            {
+              "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+              "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+              "year": 2023,
+              "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+              "kind": "study"
+            },
+            {
+              "title": "Immigrés et descendants d'immigrés en France",
+              "publisherOrJournal": "INSEE Références",
+              "year": 2023,
+              "url": "https://www.insee.fr/fr/statistiques/6793391",
+              "kind": "study"
+            },
+            {
+              "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+              "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+              "year": 2016,
+              "url": "https://doi.org/10.3386/w20625",
+              "kind": "study"
+            },
+            {
+              "title": "World Inequality Database (WID.world) — France",
+              "publisherOrJournal": "World Inequality Lab",
+              "year": 2024,
+              "url": "https://wid.world/fr/accueil/",
+              "kind": "study"
+            },
+            {
+              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+              "publisherOrJournal": "Princeton University Press",
+              "year": 2015,
+              "url": "https://doi.org/10.1515/9781400880874",
+              "kind": "study"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "melenchon",
       "name": "La France Insoumise",
       "shortName": "LFI",
       "leader": "Jean-Luc Mélenchon",
-      "spectrumLabel": "Gauche de l’hémicycle",
+      "spectrumLabel": "Gauche radicale",
       "officialProgramUrl": "https://melenchon2027.fr/programme/livre/",
       "proposals": [
         {
@@ -826,7 +1645,7 @@
       "name": "Parti communiste français",
       "shortName": "PCF",
       "leader": "Fabien Roussel",
-      "spectrumLabel": "Gauche de l’hémicycle",
+      "spectrumLabel": "Gauche",
       "officialProgramUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
       "proposals": [
         {
@@ -1652,7 +2471,7 @@
       "name": "Les Écologistes",
       "shortName": "EELV",
       "leader": "Marine Tondelier",
-      "spectrumLabel": "Gauche de l’hémicycle",
+      "spectrumLabel": "Gauche",
       "officialProgramUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
       "proposals": [
         {
@@ -2478,7 +3297,7 @@
       "name": "Place publique",
       "shortName": "Place publique",
       "leader": "Raphaël Glucksmann",
-      "spectrumLabel": "Gauche de l’hémicycle",
+      "spectrumLabel": "Centre gauche",
       "officialProgramUrl": "https://place-publique.eu/pages/6mRSwq5tuSrSi68Cw1IADX/l-acte-i",
       "proposals": [
         {
@@ -3293,830 +4112,11 @@
       ]
     },
     {
-      "id": "arthaud",
-      "name": "Lutte Ouvrière",
-      "shortName": "LO",
-      "leader": "Nathalie Arthaud",
-      "spectrumLabel": "Gauche de l’hémicycle",
-      "officialProgramUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-      "proposals": [
-        {
-          "id": "arthaud-01",
-          "theme": "Économie",
-          "title": "Et pour empêcher ces profiteurs de nuire à la société, il faut réquisitionner leurs…",
-          "summary": "Dans le programme de Nathalie Arthaud, il est proposé de réquisitionner les profits des grandes entreprises et des secteurs clés pour financer massivement les services publics, les hôpitaux, les écoles et le logement social.",
-          "searchQuery": "social housing supply rent control France",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "La mesure vise une redistribution radicale des richesses captées par les actionnaires, mais son chiffrage global dépend de la valeur comptable des profits saisis, sans garantie de pérennité des flux de capitaux saisis.",
-            "legalAndEU": "Cette mesure se heurte frontalement à la Constitution (protection constitutionnelle du droit de propriété, art. 17) et aux traités européens garantissant la libre circulation des capitaux et la liberté d'entreprise.",
-            "timeline": "Une telle rupture institutionnelle nécessiterait une refonte totale de l'ordre juridique national et européen, irréalisable à court terme dans le cadre légal actuel.",
-            "concreteReality": "En pratique, une telle politique provoquerait une fuite massive des capitaux et un blocage des investissements privés, nécessitant un contrôle étatique total de l'économie."
-          },
-          "evidenceSummary": "Les données sur les inégalités de richesse (Piketty, Saez, Zucman) montrent une concentration extrême du capital, tandis que les travaux de la DREES et de l'IPP sur les services publics soulignent des besoins de financement aigus dans la santé et l'éducation.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les travaux sur les inégalités patrimoniales (WID) et les analyses critiques de la propriété privée (Cécile Renouard / Pierre Crétois) soutiennent que la socialisation des surprofits est indispensable pour répondre aux urgences sociales documentées par la DREES et les rapports sur le logement (McCrone & Stephens).",
-          "contradictingEvidence": "Les analyses économiques standards et les institutions européennes soulignent qu'une expropriation des profits et une rupture avec le droit de la concurrence détruiraient l'attractivité économique du pays, entraînant une récession profonde et une pénurie d'investissements, comme le rappellent les travaux sur l'économie publique (Bozio & Grenet).",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Économie)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
-              "publisherOrJournal": "Princeton University Press",
-              "year": 2015,
-              "url": "https://doi.org/10.1515/9781400880874",
-              "kind": "study"
-            },
-            {
-              "title": "Protection sociale : cotiser plus pour socialiser plus",
-              "publisherOrJournal": "Alternatives Économiques / OFCE",
-              "year": 2025,
-              "url": "https://doi.org/10.3917/ae.462.0038",
-              "kind": "study"
-            },
-            {
-              "title": "Les dépenses de santé et l'offre de soins en France",
-              "publisherOrJournal": "DREES — Ministère de la Santé",
-              "year": 2024,
-              "url": "https://drees.solidarites-sante.gouv.fr/",
-              "kind": "study"
-            },
-            {
-              "title": "Économie des politiques publiques",
-              "publisherOrJournal": "La Découverte / IPP",
-              "year": 2010,
-              "url": "https://doi.org/10.3917/dec.bozio.2010.01",
-              "kind": "study"
-            },
-            {
-              "title": "Housing policy in France 1",
-              "publisherOrJournal": "Routledge eBooks",
-              "year": 2017,
-              "url": "https://doi.org/10.4324/9781315103174-3",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-02",
-          "theme": "Social & Retraites",
-          "title": "On l’a vu avec la pandémie",
-          "summary": "Dans le programme de Nathalie Arthaud, la levée des brevets sur les vaccins est exigée pour faire des produits de santé des biens communs mondiaux accessibles aux pays pauvres.",
-          "searchQuery": "pandémie levée brevets vaccins serait",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "Le coût repose sur l'indemnisation potentielle des laboratoires pharmaceutiques ou la rupture unilatérale avec les mécanismes de financement de la R&D médicale internationale.",
-            "legalAndEU": "La levée des brevets se heurte aux accords de l'OMC sur les aspects des droits de propriété intellectuelle qui touchent au commerce (ADPIC) et aux réglementations de l'Union européenne sur la propriété industrielle.",
-            "timeline": "La mise en œuvre dépend de négociations internationales complexes ou d'un rapport de force mondial, s'étalant sur plusieurs années.",
-            "concreteReality": "Si elle permettrait théoriquement d'abaisser les coûts de production, sa réussite dépend de transferts technologiques complexes et effectifs vers les pays du Sud."
-          },
-          "evidenceSummary": "Les études en droit économique et technologique (Cassier, Kors) montrent que la gestion des brevets en temps de crise sanitaire constitue un frein majeur à l'accès équitable aux soins pour les pays en développement.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les travaux de Maurice Cassier et Jorge Alberto Kors soutiennent que la création d'un domaine public international des brevets pharmaceutiques est essentielle pour endiguer les pandémies mondiales et garantir un droit universel à la santé.",
-          "contradictingEvidence": "Les analyses critiques de la levée des brevets (Grudler) soulignent que cette mesure risque d'affaiblir les incitations financières privées à la recherche et au développement (R&D) biomédicale future, au détriment de l'innovation.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Santé & social)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
-              "publisherOrJournal": "Princeton University Press",
-              "year": 2015,
-              "url": "https://doi.org/10.1515/9781400880874",
-              "kind": "study"
-            },
-            {
-              "title": "Protection sociale : cotiser plus pour socialiser plus",
-              "publisherOrJournal": "Alternatives Économiques / OFCE",
-              "year": 2025,
-              "url": "https://doi.org/10.3917/ae.462.0038",
-              "kind": "study"
-            },
-            {
-              "title": "La pandémie Sras Covid-19 et le concept de domaine public international des brevets sur les vaccins: Hommage à l’ami Bernard",
-              "publisherOrJournal": "Revue internationale de droit économique",
-              "year": 2022,
-              "url": "https://doi.org/10.3917/ride.344.0427",
-              "kind": "study"
-            },
-            {
-              "title": "Transfert de technologies, brevets et vaccins contre la Covid-19 : nouveaux mécanismes destinés à faire des vaccins des biens communs mondiaux",
-              "publisherOrJournal": "Cahiers Droit Sciences & Technologies",
-              "year": 2022,
-              "url": "https://doi.org/10.4000/cdst.6074",
-              "kind": "study"
-            },
-            {
-              "title": "Levée des brevets sur les vaccins anti-Covid : solution miracle ou dangereux mirage ?",
-              "publisherOrJournal": "Cahiers Droit, Sciences & Technologies",
-              "year": 2022,
-              "url": "https://doi.org/10.4000/cdst.5799",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-03",
-          "theme": "Sécurité & Immigration",
-          "title": "Non à la course à l’armement ! On veut de l’argent pour la santé, pas pour l’armée ! De…",
-          "summary": "Dans le programme de Nathalie Arthaud, il est proposé de réduire drastiquement le budget militaire pour redéployer les fonds vers la santé, l'éducation et l'augmentation des salaires.",
-          "searchQuery": "minimum wage working hours employment inflation France",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "Le redéploiement des crédits de la loi de programmation militaire vers le budget social permettrait de dégager des marges de manœuvre financières immédiates pour les services publics.",
-            "legalAndEU": "La décision relève de la souveraineté budgétaire nationale, bien qu'elle puisse entrer en tension avec les objectifs capacitaires de l'OTAN et les critères de défense de l'UE.",
-            "timeline": "Réalisable dans le cadre de la loi de finances annuelle, avec un effet budgétaire dès le premier exercice fiscal suivant la décision politique.",
-            "concreteReality": "Sur le plan pratique, cela modifierait profondément la structure industrielle de la défense, entraînant des reconversions d'activités pour les salariés du secteur."
-          },
-          "evidenceSummary": "Les rapports de la DREES documentent la crise chronique de l'offre de soins en France, tandis que les analyses de Michaël Zemmour soulignent la nécessité de trouver de nouvelles sources de financement pour la protection sociale.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les données sur les pénuries de soignants (DREES) et les analyses sur le sous-financement chronique des services publics justifient le choix d'un transfert budgétaire du secteur militaire vers le social.",
-          "contradictingEvidence": "Les analyses stratégiques et économiques de la défense rappellent qu'une réduction drastique de l'effort de défense fragilise l'autonomie stratégique du pays et détruit des emplois hautement qualifiés dans l'industrie technologique et aéronautique.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Sécurité)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
-              "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
-              "year": 2023,
-              "url": "https://doi.org/10.64628/aak.uda4nu5ax",
-              "kind": "study"
-            },
-            {
-              "title": "Immigrés et descendants d'immigrés en France",
-              "publisherOrJournal": "INSEE Références",
-              "year": 2023,
-              "url": "https://www.insee.fr/fr/statistiques/6793391",
-              "kind": "study"
-            },
-            {
-              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
-              "publisherOrJournal": "Princeton University Press",
-              "year": 2015,
-              "url": "https://doi.org/10.1515/9781400880874",
-              "kind": "study"
-            },
-            {
-              "title": "Protection sociale : cotiser plus pour socialiser plus",
-              "publisherOrJournal": "Alternatives Économiques / OFCE",
-              "year": 2025,
-              "url": "https://doi.org/10.3917/ae.462.0038",
-              "kind": "study"
-            },
-            {
-              "title": "Les dépenses de santé et l'offre de soins en France",
-              "publisherOrJournal": "DREES — Ministère de la Santé",
-              "year": 2024,
-              "url": "https://drees.solidarites-sante.gouv.fr/",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-04",
-          "theme": "Social & Retraites",
-          "title": "À la propriété privée d'une toute petite minorité de capitalistes, il faut opposer la…",
-          "summary": "Dans le programme de Nathalie Arthaud, la collectivisation des grands moyens de production et du secteur bancaire est présentée comme la seule alternative à la propriété privée capitaliste.",
-          "searchQuery": "propriété privée toute petite minorité",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "L'opération consiste à exproprier sans rachat les grands groupes, éliminant la charge financière d'une nationalisation indemnisée mais nécessitant une réorganisation totale de l'appareil productif.",
-            "legalAndEU": "Ce projet est totalement incompatible avec la Constitution française et les traités de l'Union européenne qui sanctuarisent le marché intérieur, la libre concurrence et le droit de propriété.",
-            "timeline": "Un tel changement systémique requiert une rupture constitutionnelle et institutionnelle majeure, sans horizon temporel standard de mise en œuvre pacifique.",
-            "concreteReality": "L'application pratique entraînerait une rupture totale des flux économiques avec les marchés mondiaux et nécessiterait une planification étatique centralisée de l'économie."
-          },
-          "evidenceSummary": "Les travaux empiriques sur les inégalités de patrimoine (Saez & Zucman, Piketty et al.) démontrent la concentration extrême des actifs productifs entre les mains d'une infime minorité de la population.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les bases de données mondiales sur les inégalités (WID.world) et les critiques philosophiques de la propriété privée (Cécile Renouard analysant Pierre Crétois) appuient l'idée que la concentration du capital nuit à la justice sociale.",
-          "contradictingEvidence": "La littérature économique dominante avertit que la collectivisation intégrale des moyens de production conduit historiquement à des inefficacités allocatives majeures, à la pénurie de biens et à l'effondrement de la productivité globale.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Institutions & société)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
-              "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
-              "year": 2016,
-              "url": "https://doi.org/10.3386/w20625",
-              "kind": "study"
-            },
-            {
-              "title": "World Inequality Database (WID.world) — France",
-              "publisherOrJournal": "World Inequality Lab",
-              "year": 2024,
-              "url": "https://wid.world/fr/accueil/",
-              "kind": "study"
-            },
-            {
-              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
-              "publisherOrJournal": "Princeton University Press",
-              "year": 2015,
-              "url": "https://doi.org/10.1515/9781400880874",
-              "kind": "study"
-            },
-            {
-              "title": "Protection sociale : cotiser plus pour socialiser plus",
-              "publisherOrJournal": "Alternatives Économiques / OFCE",
-              "year": 2025,
-              "url": "https://doi.org/10.3917/ae.462.0038",
-              "kind": "study"
-            },
-            {
-              "title": "Pierre Crétois. La part commune. Critique de la propriété privée . Éditions Amsterdam, 2020, 220 pages, 16 €.",
-              "publisherOrJournal": "Études",
-              "year": 2020,
-              "url": "https://doi.org/10.3917/etu.4278.0115ah",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-05",
-          "theme": "Énergie & Climat",
-          "title": "Les riverains des installations doivent pouvoir connaître et contrôler, au jour le jour, ce…",
-          "summary": "Dans le programme de Nathalie Arthaud, il est exigé que les riverains disposent d'un droit de contrôle direct et quotidien sur les rejets industriels et environnementaux des installations.",
-          "searchQuery": "riverains installations doivent pouvoir connaître",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "Le coût financier est principalement supporté par les entreprises industrielles contraintes de mettre en place des systèmes de transparence et de publication des données en temps réel.",
-            "legalAndEU": "La mesure complète les directives européennes sur l'information environnementale et les ICPE (Installations Classées pour la Protection de l'Environnement), tout en renforçant les exigences de transparence.",
-            "timeline": "Mise en œuvre possible à moyen terme (1 à 3 ans) par voie législative et réglementaire.",
-            "concreteReality": "Elle renforce la démocratie environnementale locale et la pression citoyenne, à condition de doter les riverains d'une réelle capacité d'expertise indépendante."
-          },
-          "evidenceSummary": "Les scénarios de transition écologique (ADEME, RTE, GIEC) insistent sur la nécessité d'une gouvernance locale et transparente des risques environnementaux et industriels pour réussir l'acceptabilité des politiques climatiques.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les travaux prospectifs de l'ADEME et du GIEC sur l'atténuation des risques et l'implication des territoires légitiment le contrôle citoyen direct sur les pollutions industrielles locales.",
-          "contradictingEvidence": "Les industriels soulignent souvent les risques de divulgation de secrets de fabrication stratégiques et de contestations locales systématiques pouvant paralyser l'activité économique sans nécessairement améliorer l'impact écologique réel.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Écologie)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Transitions 2050 : choisir maintenant pour le climat",
-              "publisherOrJournal": "ADEME",
-              "year": 2022,
-              "url": "https://transitions2050.ademe.fr/",
-              "kind": "study"
-            },
-            {
-              "title": "Futurs énergétiques 2050",
-              "publisherOrJournal": "RTE",
-              "year": 2022,
-              "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
-              "kind": "study"
-            },
-            {
-              "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
-              "publisherOrJournal": "IPCC",
-              "year": 2022,
-              "url": "https://www.ipcc.ch/report/ar6/wg3/",
-              "kind": "study"
-            },
-            {
-              "title": "Qualité des eaux d’une rivière urbaine : Suivi réglementaire versus Perception des riverains Le cas du río Liberia (Costa Rica)",
-              "publisherOrJournal": "theses.fr (ABES)",
-              "year": 2018,
-              "url": "https://doi.org/10.70675/33ec0be6z4b07z444bzab72zf3340b11409e",
-              "kind": "study"
-            },
-            {
-              "title": "Territoire et patrimonialisation en Tunisie : enjeux de pouvoir ?",
-              "publisherOrJournal": "Les Cahiers d’EMAM",
-              "year": 2025,
-              "url": "https://doi.org/10.4000/13g2i",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-06",
-          "theme": "Europe & International",
-          "title": "Il faut imposer le contrôle des travailleurs sur les comptes des entreprises d'armement",
-          "summary": "Dans le programme de Nathalie Arthaud, il est exigé d'instaurer un contrôle ouvrier sur les comptes des entreprises d'armement et de réquisitionner leurs profits pour financer les écoles et les hôpitaux.",
-          "searchQuery": "nuclear renewable energy decarbonization electricity France",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "La confiscation des profits du secteur de l'armement générerait des recettes ponctuelles reversées au budget général de l'État pour les services publics.",
-            "legalAndEU": "Cette mesure se heurte aux règles constitutionnelles sur la propriété privée et aux traités de l'UE interdisant les expropriations arbitraires et les entraves à la liberté d'entreprise.",
-            "timeline": "Incompatible avec le cadre juridique actuel, sa mise en œuvre supposerait un bouleversement institutionnel radical.",
-            "concreteReality": "Pratiquement, cela paralyserait la production de défense nationale et provoquerait un retrait immédiat des sous-traitants et partenaires technologiques internationaux."
-          },
-          "evidenceSummary": "Les données de la DREES et de l'IPP sur les services publics montrent un sous-financement chronique des hôpitaux et des écoles, tandis que les études économiques évaluent les profits du secteur militaro-industriel.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les diagnostics de l'OFCE et de Michaël Zemmour sur la nécessité de capter de nouvelles ressources financières pour le modèle social justifient le ciblage des profits du secteur de l'armement.",
-          "contradictingEvidence": "Les études sur l'économie de la défense rappellent que l'industrie de l'armement repose sur des chaînes d'approvisionnement mondiales complexes et des contrats pluriannuels étatiques incompatibles avec une expropriation unilatérale.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Europe)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
-              "publisherOrJournal": "Princeton University Press",
-              "year": 2015,
-              "url": "https://doi.org/10.1515/9781400880874",
-              "kind": "study"
-            },
-            {
-              "title": "Protection sociale : cotiser plus pour socialiser plus",
-              "publisherOrJournal": "Alternatives Économiques / OFCE",
-              "year": 2025,
-              "url": "https://doi.org/10.3917/ae.462.0038",
-              "kind": "study"
-            },
-            {
-              "title": "Les dépenses de santé et l'offre de soins en France",
-              "publisherOrJournal": "DREES — Ministère de la Santé",
-              "year": 2024,
-              "url": "https://drees.solidarites-sante.gouv.fr/",
-              "kind": "study"
-            },
-            {
-              "title": "Économie des politiques publiques",
-              "publisherOrJournal": "La Découverte / IPP",
-              "year": 2010,
-              "url": "https://doi.org/10.3917/dec.bozio.2010.01",
-              "kind": "study"
-            },
-            {
-              "title": "Decarbonizing energy: Evaluating fossil fuel displacement by renewables in OECD countries",
-              "publisherOrJournal": "Environmental Science and Pollution Research",
-              "year": 2024,
-              "url": "https://doi.org/10.1007/s11356-024-33324-8",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-07",
-          "theme": "Sécurité & Immigration",
-          "title": "Régularisation de tous les sans-papiers, liberté de circulation et d'installation pour…",
-          "summary": "Dans le programme de Nathalie Arthaud, la régularisation de tous les sans-papiers et l'instauration d'une liberté totale de circulation et d'installation sont posées comme des principes fondamentaux.",
-          "searchQuery": "immigration fiscal impact crime CEPII France",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "L'impact budgétaire initial comprend des coûts administratifs d'intégration et d'accès aux prestations, compensés à terme par l'élargissement de l'assiette des cotisations sociales et fiscales.",
-            "legalAndEU": "La mesure contrevient aux accords de Schengen, au code frontières de l'UE et à l'ensemble du droit national de l'immigration et du séjour.",
-            "timeline": "Une telle réforme requiert une révision profonde des accords européens et des législations nationales sur l'asile et le séjour.",
-            "concreteReality": "En pratique, cela supprimerait la clandestinité administrative, sécuriserait les parcours professionnels des travailleurs précaires, mais modifierait fortement les flux migratoires."
-          },
-          "evidenceSummary": "Les travaux du CEPII (Philippe & Valette, 2023) et de l'INSEE (François Héran, 2023) démontrent l'absence de lien empirique fondé entre immigration et augmentation de la délinquance, et soulignent l'apport économique des travailleurs immigrés.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les recherches de François Héran (INSEE) et du CEPII sur l'intégration des immigrés soutiennent que la régularisation favorise l'insertion légale et l'activité économique formelle.",
-          "contradictingEvidence": "Les études sur l'impact de l'immigration sur le marché du travail (Jaeger et al., NBER) rappellent que des flux migratoires massifs et non régulés peuvent exercer une pression à la baisse sur les salaires des travailleurs peu qualifiés dans certains secteurs spécifiques.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Immigration)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
-              "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
-              "year": 2023,
-              "url": "https://doi.org/10.64628/aak.uda4nu5ax",
-              "kind": "study"
-            },
-            {
-              "title": "Immigrés et descendants d'immigrés en France",
-              "publisherOrJournal": "INSEE Références",
-              "year": 2023,
-              "url": "https://www.insee.fr/fr/statistiques/6793391",
-              "kind": "study"
-            },
-            {
-              "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
-              "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
-              "year": 2016,
-              "url": "https://doi.org/10.3386/w20625",
-              "kind": "study"
-            },
-            {
-              "title": "World Inequality Database (WID.world) — France",
-              "publisherOrJournal": "World Inequality Lab",
-              "year": 2024,
-              "url": "https://wid.world/fr/accueil/",
-              "kind": "study"
-            },
-            {
-              "title": "Shift-Share Instruments and the Impact of Immigration",
-              "publisherOrJournal": "National Bureau of Economic Research",
-              "year": 2018,
-              "url": "https://doi.org/10.3386/w24285",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-08",
-          "theme": "Économie",
-          "title": "Expropriation sans indemnité ni rachat de leurs actionnaires en commençant par ceux de…",
-          "summary": "Dans le programme de Nathalie Arthaud, il est proposé d'exproprier sans indemnité ni rachat les actionnaires des industries pétrolières et de l'armement.",
-          "searchQuery": "expropriation indemnité rachat actionnaires commençant",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "L'expropriation sans indemnité annule le coût budgétaire de rachat des actions pour l'État, mais détruit instantanément la valeur boursière et la confiance des marchés financiers.",
-            "legalAndEU": "Cette mesure viole de manière flagrante la Déclaration des droits de l'homme et du citoyen de 1789 (droit de propriété inviolable et sacré, sauf indemnité juste et préalable) et les traités européens.",
-            "timeline": "Inapplicable dans le cadre constitutionnel et conventionnel en vigueur, nécessitant une sortie de l'UE et une refonte totale du droit de la propriété.",
-            "concreteReality": "L'application de cette mesure entraînerait un boycott économique international du pays, une cessation immédiate des livraisons d'hydrocarbures importés et une crise systémique."
-          },
-          "evidenceSummary": "Les recherches en histoire économique et institutionnelle (D'Angio, du Rusquec) montrent que les expropriations passées se sont toujours pliées à des règles d'indemnisation strictes encadrées par le droit public.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les thèses critiques sur la légitimité de la rente capitaliste (comme celles sur l'histoire des nationalisations sans compensation) appuient l'idée d'une reprise en main publique des secteurs stratégiques.",
-          "contradictingEvidence": "La doctrine juridique et les analyses économiques s'accordent à dire que la suppression de l'indemnisation en cas d'expropriation détruit la sécurité juridique, paralyse tout investissement futur et déclenche des contentieux internationaux massifs.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Économie)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Schneider et Cie face aux risques géopolitiques en Europe centrale et orientale (1918-1939)",
-              "publisherOrJournal": "Histoire Europe et relations internationales",
-              "year": 2010,
-              "url": "https://doi.org/10.3917/lci.006.0035",
-              "kind": "study"
-            },
-            {
-              "title": "Gouvernance entrepreneuriale et performance des institutions financières",
-              "publisherOrJournal": "theses.fr (ABES)",
-              "year": 2015,
-              "url": "https://doi.org/10.70675/e1f37653zef57z4623z885dzd6543b441dfb",
-              "kind": "study"
-            },
-            {
-              "title": "Expropriation - Indemnité - Compétence matérielle",
-              "publisherOrJournal": "Revue juridique de l'Ouest",
-              "year": 2003,
-              "url": "https://doi.org/10.3406/juro.2003.3861",
-              "kind": "study"
-            },
-            {
-              "title": "Expropriation - Rétrocession [Mémoire préalable - Compétence des juridictions judiciaires - Renonciation (non) - Modification de la destination prévue par la D.U.P. - Rétrocession impossible - Indemnité]",
-              "publisherOrJournal": "Revue Judiciaire de l'Ouest",
-              "year": 1984,
-              "url": "https://doi.org/10.3406/juro.1984.3389",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-09",
-          "theme": "Social & Retraites",
-          "title": "Je suis pour la dépénalisation du cannabis ce qui mettrait fin à la répression contre les…",
-          "summary": "Dans le programme de Nathalie Arthaud, la dépénalisation du cannabis est défendue pour mettre un terme à la répression ciblant les consommateurs et les vendeurs des quartiers populaires.",
-          "searchQuery": "suis dépénalisation cannabis mettrait répression",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "La mesure génère des économies substantielles sur les coûts de police, de justice et d'incarcération, tout en ouvrant la voie à des recettes fiscales potentielles en cas de légalisation et de régulation.",
-            "legalAndEU": "La dépénalisation est compatible avec le droit de l'UE, bien que les politiques en matière de stupéfiants restent largement encadrées par des conventions internationales de l'ONU.",
-            "timeline": "Mise en œuvre possible à court terme (1 an) par le vote d'une loi modifiant le code de la santé publique et la politique pénale.",
-            "concreteReality": "Elle réduira la surcharge des tribunaux et recentrera les forces de l'ordre sur la criminalité de grande envergure, bien que son impact sanitaire dépende des politiques de prévention associées."
-          },
-          "evidenceSummary": "La littérature en économie du travail et en politiques publiques (Card & Krueger, Zemmour) analyse l'efficacité comparée de l'allocation des ressources publiques et des politiques répressives sur l'économie sociale.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les analyses critiques des politiques pénales excessives (Cambillau) soutiennent que la répression actuelle engendre des coûts sociaux disproportionnés pour les classes populaires.",
-          "contradictingEvidence": "Certaines études de santé publique nuancent la dépénalisation en soulignant les risques potentiels d'augmentation de la consommation chez les jeunes et les coûts de santé publique induits à long terme si elle n'est pas strictement encadrée.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Santé & social)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
-              "publisherOrJournal": "Princeton University Press",
-              "year": 2015,
-              "url": "https://doi.org/10.1515/9781400880874",
-              "kind": "study"
-            },
-            {
-              "title": "Protection sociale : cotiser plus pour socialiser plus",
-              "publisherOrJournal": "Alternatives Économiques / OFCE",
-              "year": 2025,
-              "url": "https://doi.org/10.3917/ae.462.0038",
-              "kind": "study"
-            },
-            {
-              "title": "Section 1. L’absence d’interprétation globale des énoncés constitutionnels",
-              "publisherOrJournal": "Presses de l'Université Toulouse Capitole eBooks",
-              "year": 2023,
-              "url": "https://doi.org/10.4000/books.putc.16315",
-              "kind": "study"
-            },
-            {
-              "title": "Bibliographie",
-              "publisherOrJournal": "DICE Éditions eBooks",
-              "year": 2020,
-              "url": "https://doi.org/10.4000/books.dice.8996",
-              "kind": "study"
-            },
-            {
-              "title": "L’usage de cannabis : entre répression excessive et dépénalisation problématique",
-              "publisherOrJournal": "Médecine & Droit",
-              "year": 2003,
-              "url": "https://doi.org/10.1016/s1246-7391(03)00003-4",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-10",
-          "theme": "Énergie & Climat",
-          "title": "En supprimant le secret commercial, en imposant leur contrôle sur l’ensemble des décisions…",
-          "summary": "Dans le programme de Nathalie Arthaud, la suppression du secret commercial et le contrôle des travailleurs doivent permettre d'instaurer la gratuité et le développement harmonieux des transports en commun.",
-          "searchQuery": "public hospital healthcare access medical deserts France",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "Le financement de la gratuité des transports repose sur la réquisition des profits des entreprises et la suppression des logiques de rentabilité commerciale du secteur.",
-            "legalAndEU": "La suppression totale du secret commercial contrevient aux directives européennes sur la protection des secrets d'affaires et à la législation sur la propriété intellectuelle.",
-            "timeline": "Un tel changement dans la gestion des entreprises et des réseaux de transport demande une transition structurelle de moyen à long terme.",
-            "concreteReality": "Pratiquement, cela transformerait la gestion des mobilités en un service public planifié, éliminant la billetterie mais nécessitant de lourds investissements pour absorber la hausse du trafic."
-          },
-          "evidenceSummary": "Les rapports de l'ADEME et de RTE sur les transitions 2050 soulignent la nécessité absolue de développer massivement les transports en commun pour décarboner la mobilité et réduire l'empreinte carbone.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les scénarios de l'ADEME sur la sobriété et le développement des alternatives routières corroborent l'urgence de repenser les transports en commun à l'échelle locale et globale.",
-          "contradictingEvidence": "Les analyses économiques des transports montrent que la gratuité totale sans tarification sociale peut saturer les réseaux existants et nécessiter des subventions publiques massives et durables pour l'entretien et le développement des infrastructures.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Écologie)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
-              "publisherOrJournal": "Princeton University Press",
-              "year": 2015,
-              "url": "https://doi.org/10.1515/9781400880874",
-              "kind": "study"
-            },
-            {
-              "title": "Protection sociale : cotiser plus pour socialiser plus",
-              "publisherOrJournal": "Alternatives Économiques / OFCE",
-              "year": 2025,
-              "url": "https://doi.org/10.3917/ae.462.0038",
-              "kind": "study"
-            },
-            {
-              "title": "Transitions 2050 : choisir maintenant pour le climat",
-              "publisherOrJournal": "ADEME",
-              "year": 2022,
-              "url": "https://transitions2050.ademe.fr/",
-              "kind": "study"
-            },
-            {
-              "title": "Futurs énergétiques 2050",
-              "publisherOrJournal": "RTE",
-              "year": 2022,
-              "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
-              "kind": "study"
-            },
-            {
-              "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
-              "publisherOrJournal": "IPCC",
-              "year": 2022,
-              "url": "https://www.ipcc.ch/report/ar6/wg3/",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-11",
-          "theme": "Europe & International",
-          "title": "TROUPES FRANÇAISES, HORS D’AFRIQUE !",
-          "summary": "Dans le programme de Nathalie Arthaud, le retrait immédiat des troupes françaises d'Afrique est exigé pour mettre fin à toute ingérence militaire et politique.",
-          "searchQuery": "troupes françaises hors afrique",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "Le retrait militaire génère des économies sur les opérations extérieures (OPEX), redéployables vers le budget national.",
-            "legalAndEU": "La décision relève de la stricte souveraineté nationale du président de la République en tant que chef des armées, sans obstacle juridique majeur au niveau de l'UE.",
-            "timeline": "Réalisable à très court terme (quelques mois) par simple décision de l'exécutif national.",
-            "concreteReality": "Sur le plan géopolitique, cela redessine brutalement les équilibres sécuritaires dans les zones concernées et modifie la position diplomatique de la France à l'international."
-          },
-          "evidenceSummary": "Les travaux en histoire militaire et en économie politique de la colonisation (Institut Jacques Delors, Roudaire, Deroo & Champeaux) documentent l'histoire et les structures de la présence militaire française en Afrique.",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les analyses critiques de l'histoire coloniale et de la gouvernance extérieure de l'UE (Institut Jacques Delors) soutiennent que le désengagement militaire est une condition de la souveraineté des peuples africains.",
-          "contradictingEvidence": "Les experts en géopolitique soulignent qu'un retrait non préparé et unilatéral peut créer des vides sécuritaires profitables à des groupes armés non étatiques et déstabiliser durablement la région.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Europe)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
-              "publisherOrJournal": "Institut Jacques Delors",
-              "year": 2024,
-              "url": "https://www.institutdelors.eu/",
-              "kind": "study"
-            },
-            {
-              "title": "Panorama des troupes coloniales françaises dans les deux guerres mondiales",
-              "publisherOrJournal": "Revue Historique des Armées",
-              "year": 2013,
-              "url": "https://doi.org/10.3917/rha.271.0072",
-              "kind": "study"
-            },
-            {
-              "title": "Économie politique de la colonisation en Afrique de l'Ouest Française",
-              "publisherOrJournal": "theses.fr (ABES)",
-              "year": 2025,
-              "url": "https://doi.org/10.70675/29b81831zc042z4969za4dfz02fcfcd4ec90",
-              "kind": "study"
-            },
-            {
-              "title": "Les troupes coloniales françaises et l’occupation de la Rhénanie (1918 - 1930)",
-              "publisherOrJournal": "Sens public",
-              "year": 2014,
-              "url": "https://doi.org/10.7202/1052413ar",
-              "kind": "study"
-            },
-            {
-              "title": "L’enseignement du français aux troupes coloniales en Afrique",
-              "publisherOrJournal": "Revue Historique des Armées",
-              "year": 2011,
-              "url": "https://doi.org/10.3917/rha.265.0014",
-              "kind": "study"
-            }
-          ]
-        },
-        {
-          "id": "arthaud-12",
-          "theme": "Sécurité & Immigration",
-          "title": "Sans travailleurs immigrés, aucun hôpital, aucun chantier du bâtiment ou de nettoyage…",
-          "summary": "Dans le programme de Nathalie Arthaud, il est affirmé que les travailleurs immigrés, essentiels au fonctionnement de l'économie, doivent se voir accorder le droit de vote à toutes les élections.",
-          "searchQuery": "immigration fiscal impact crime CEPII France",
-          "officialSourceUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-          "feasibility": {
-            "budget": "La mesure n'a pas d'impact budgétaire direct mais renforce la citoyenneté politique des résidents étrangers non européens.",
-            "legalAndEU": "L'octroi du droit de vote aux ressortissants hors UE nécessite une révision constitutionnelle (article 88-3 de la Constitution limité aux élections municipales).",
-            "timeline": "Réalisable à moyen terme, sous réserve d'une modification de la Constitution par le Parlement ou référendum.",
-            "concreteReality": "En pratique, cela élargit la base électorale et intègre politiquement des millions de travailleurs exclus des décisions locales et nationales."
-          },
-          "evidenceSummary": "Les données de l'INSEE et de François Héran (2023) ainsi que les études du CEPII (Philippe & Valette, 2023) soulignent la centralité de la contribution des travailleurs immigrés dans les secteurs essentiels (bâtiment, santé, nettoyage, industrie).",
-          "supportingEvidence": "Dans le programme de Nathalie Arthaud, les statistiques de l'INSEE sur l'apport des travailleurs étrangers et les travaux sur les inégalités socio-économiques (Saez & Zucman) légitiment la reconnaissance politique de ceux qui font tourner l'économie.",
-          "contradictingEvidence": "Les oppositions politiques traditionnelles à l'ouverture du droit de vote aux non-nationaux invoquent l'attachement à la notion exclusive de la nationalité civique et politique liée au pacte républicain national.",
-          "sources": [
-            {
-              "title": "Source officielle — Nathalie Arthaud (LO)",
-              "publisherOrJournal": "LO",
-              "year": null,
-              "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
-              "kind": "official"
-            },
-            {
-              "title": "Votons 2027 — Programme de Nathalie Arthaud (Immigration)",
-              "publisherOrJournal": "Votons 2027",
-              "year": 2027,
-              "url": "https://votons-2027.fr/candidats/arthaud/programme",
-              "kind": "institution"
-            },
-            {
-              "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
-              "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
-              "year": 2023,
-              "url": "https://doi.org/10.64628/aak.uda4nu5ax",
-              "kind": "study"
-            },
-            {
-              "title": "Immigrés et descendants d'immigrés en France",
-              "publisherOrJournal": "INSEE Références",
-              "year": 2023,
-              "url": "https://www.insee.fr/fr/statistiques/6793391",
-              "kind": "study"
-            },
-            {
-              "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
-              "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
-              "year": 2016,
-              "url": "https://doi.org/10.3386/w20625",
-              "kind": "study"
-            },
-            {
-              "title": "World Inequality Database (WID.world) — France",
-              "publisherOrJournal": "World Inequality Lab",
-              "year": 2024,
-              "url": "https://wid.world/fr/accueil/",
-              "kind": "study"
-            },
-            {
-              "title": "Myth and Measurement: The New Economics of the Minimum Wage",
-              "publisherOrJournal": "Princeton University Press",
-              "year": 2015,
-              "url": "https://doi.org/10.1515/9781400880874",
-              "kind": "study"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "cazeneuve",
       "name": "La Convention",
       "shortName": "La Convention",
       "leader": "Bernard Cazeneuve",
-      "spectrumLabel": "Gauche de l’hémicycle",
+      "spectrumLabel": "Centre gauche",
       "officialProgramUrl": "https://bc2027.fr/",
       "proposals": [
         {
@@ -4935,7 +4935,7 @@
       "name": "Renaissance",
       "shortName": "Renaissance",
       "leader": "Gabriel Attal",
-      "spectrumLabel": "Centre de l’hémicycle",
+      "spectrumLabel": "Centre",
       "officialProgramUrl": "https://attalpresident.fr/programme",
       "proposals": [
         {
@@ -5761,7 +5761,7 @@
       "name": "Horizons",
       "shortName": "Horizons",
       "leader": "Édouard Philippe",
-      "spectrumLabel": "Droite de l’hémicycle",
+      "spectrumLabel": "Centre droit",
       "officialProgramUrl": "https://www.edouardphilippe.fr/",
       "proposals": [
         {
@@ -6580,7 +6580,7 @@
       "name": "Les Républicains",
       "shortName": "LR",
       "leader": "Bruno Retailleau",
-      "spectrumLabel": "Droite de l’hémicycle",
+      "spectrumLabel": "Droite",
       "officialProgramUrl": "https://www.avecretailleau.fr/projet",
       "proposals": [
         {
@@ -7399,7 +7399,7 @@
       "name": "Nous France (ex-LR)",
       "shortName": "Nous France",
       "leader": "Xavier Bertrand",
-      "spectrumLabel": "Droite de l’hémicycle",
+      "spectrumLabel": "Droite",
       "officialProgramUrl": "https://www.nousfrance.fr/vision/",
       "proposals": [
         {
@@ -8211,7 +8211,7 @@
       "name": "Rassemblement National",
       "shortName": "RN",
       "leader": "Marine Le Pen",
-      "spectrumLabel": "Droite de l’hémicycle",
+      "spectrumLabel": "Extrême droite",
       "officialProgramUrl": "https://rassemblementnational.fr/22-mesures",
       "proposals": [
         {
@@ -9030,7 +9030,7 @@
       "name": "Reconquête",
       "shortName": "Reconquête",
       "leader": "Éric Zemmour",
-      "spectrumLabel": "Droite de l’hémicycle",
+      "spectrumLabel": "Extrême droite",
       "officialProgramUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
       "proposals": [
         {
