@@ -85,6 +85,10 @@ struct PoliticsView: View {
                 ThinkerDetailView(thinker: thinker)
                     .environmentObject(politicsStore)
             }
+            .navigationDestination(for: PoliticalParty.self) { party in
+                PartyDetailView(party: party, initialTheme: selectedTheme)
+                    .environmentObject(politicsStore)
+            }
             .sheet(item: $activeSafariURL) { item in
                 SafariView(url: item.url, entersReaderIfAvailable: false)
                     .ignoresSafeArea()
@@ -299,99 +303,72 @@ struct PoliticsView: View {
     }
 
     private func partyCard(party: PoliticalParty, proposals: [PolicyProposal]) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top, spacing: 10) {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 8) {
-                        Text(party.shortName)
-                            .font(EditorialTheme.metaLabel())
-                            .tracking(1.0)
-                            .foregroundStyle(EditorialTheme.canvas)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(EditorialTheme.ink)
-                            .clipShape(Capsule())
+        NavigationLink(value: party) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .top, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 8) {
+                            Text(party.shortName)
+                                .font(EditorialTheme.metaLabel())
+                                .tracking(1.0)
+                                .foregroundStyle(EditorialTheme.canvas)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(EditorialTheme.ink)
+                                .clipShape(Capsule())
 
-                        Text(party.spectrumLabel)
-                            .font(.system(size: 11, weight: .medium))
+                            Text(party.spectrumLabel)
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(EditorialTheme.canvas)
+                                .clipShape(Capsule())
+                                .overlay(
+                                    Capsule()
+                                        .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                                )
+                        }
+
+                        Text(party.name)
+                            .font(EditorialTheme.heroHeadline())
+                            .foregroundStyle(EditorialTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+
+                        Text(party.leader)
+                            .font(EditorialTheme.caption())
                             .foregroundStyle(EditorialTheme.secondaryInk)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(EditorialTheme.canvas)
-                            .clipShape(Capsule())
-                            .overlay(
-                                Capsule()
-                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-                            )
                     }
 
-                    Text(party.name)
-                        .font(EditorialTheme.heroHeadline())
-                        .foregroundStyle(EditorialTheme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer()
 
-                    Text(party.leader)
-                        .font(EditorialTheme.caption())
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .padding(.top, 4)
+                }
+
+                HStack(spacing: 8) {
+                    Text("\(proposals.count) \(proposals.count == 1 ? "proposal" : "proposals")")
+                        .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(EditorialTheme.secondaryInk)
-                }
 
-                Spacer()
+                    Spacer()
 
-                Text("\(proposals.count) \(proposals.count == 1 ? "proposal" : "proposals")")
-                    .font(EditorialTheme.metaLabel())
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
-            }
-
-            if let programURL = URL(string: party.officialProgramUrl) {
-                Button {
-                    activeSafariURL = PoliticsIdentifiableURL(url: programURL)
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: "doc.text")
-                            .font(.system(size: 11.5, weight: .semibold))
-                        Text("Official Program")
-                            .font(.system(size: 12.5, weight: .medium))
-                        Image(systemName: "arrow.up.right")
-                            .font(.system(size: 10.5, weight: .semibold))
-                    }
-                    .foregroundStyle(EditorialTheme.ink)
-                    .padding(.horizontal, 11)
-                    .padding(.vertical, 6)
-                    .background(EditorialTheme.canvas)
-                    .clipShape(Capsule())
-                    .overlay(
-                        Capsule()
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-                    )
-                }
-                .buttonStyle(EditorialPressButtonStyle())
-            }
-
-            Divider()
-                .overlay(EditorialTheme.hairline)
-
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(Array(proposals.enumerated()), id: \.element.id) { index, proposal in
-                    NavigationLink(value: ProposalRoute(party: party, proposal: proposal)) {
-                        proposalRow(proposal: proposal)
-                    }
-                    .buttonStyle(EditorialPressButtonStyle())
-
-                    if index < proposals.count - 1 {
-                        Divider()
-                            .overlay(EditorialTheme.hairline)
-                            .padding(.vertical, 10)
-                    }
+                    Text("Open program →")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
                 }
             }
+            .padding(14)
+            .background(EditorialTheme.elevatedSurface)
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
         }
-        .padding(16)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-        )
+        .buttonStyle(EditorialPressButtonStyle())
     }
 
     private func proposalRow(proposal: PolicyProposal) -> some View {

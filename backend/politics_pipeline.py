@@ -203,28 +203,36 @@ def _make_concise_title(verbatim_text: str) -> str:
 def _build_search_query(theme: str, verbatim_text: str) -> str:
     """Build a focused academic search query from theme and measure text."""
     m = verbatim_text.lower()
-    if "immigr" in m or "asile" in m or "oqtf" in m or "fronti" in m:
-        return "immigration fiscal impact crime France"
-    if "délinquance" in m or "prison" in m or "police" in m or "justice" in m:
-        return "criminal justice deterrence incarceration crime economics"
-    if "retraite" in m or "pension" in m:
-        return "pension reform retirement age labor market France"
-    if "smic" in m or "salaire" in m or "35 heures" in m or "temps de travail" in m:
-        return "minimum wage employment working hours France"
-    if "isf" in m or "patrimoine" in m or "milliardaire" in m or "impôt" in m or "fiscal" in m or "taxe" in m:
-        return "wealth tax inequality capital taxation France"
-    if "nucléaire" in m or "renouvelable" in m or "électricité" in m or "énergie" in m:
-        return "nuclear renewable energy decarbonization France 2050"
-    if "climat" in m or "carbone" in m or "écolog" in m or "décroissance" in m or "sobriété" in m:
-        return "climate mitigation decarbonization ecological transition"
-    if "logement" in m or "loyer" in m:
-        return "housing supply rent control social housing"
-    if "hôpital" in m or "santé" in m or "médecin" in m:
-        return "healthcare access hospital funding France"
-    if "école" in m or "éducation" in m or "université" in m or "enseign" in m or "parcoursup" in m:
-        return "education inequality public schooling France"
-    if "europe" in m or "ue " in m or "traité" in m or "euro" in m or "souveraineté" in m:
-        return "European Union fiscal rules industrial policy"
+    if any(w in m for w in ("immigr", "asile", "oqtf", "fronti", "titre de séjour", "régularisation")):
+        return "immigration fiscal impact crime CEPII France"
+    if any(w in m for w in ("délinquance", "prison", "police", "peine", "récidive", "victime", "bracelet")):
+        return "policing sentencing deterrence recidivism criminal justice"
+    if any(w in m for w in ("logement", "loyer", "hlm", "hébergement")):
+        return "social housing supply rent control France"
+    if any(w in m for w in ("étudiant", "jeune", "bourse", "rsa", "revenu d'autonomie", "garantie d'autonomie")):
+        return "youth basic income student grant higher education"
+    if any(w in m for w in ("retraite", "pension", "annuité", "64 ans", "60 ans")):
+        return "pension reform retirement age sustainability France"
+    if any(w in m for w in ("smic", "salaire", "pouvoir d'achat", "35 heures", "32 heures", "temps de travail")):
+        return "minimum wage working hours employment inflation France"
+    if any(w in m for w in ("isf", "zucman", "patrimoine", "milliardaire", "exit tax", "impôt", "fiscal", "taxe", "dividende")):
+        return "wealth tax capital taxation inequality Piketty Zucman"
+    if any(w in m for w in ("pesticide", "glyphosate", "engrais", "agriculture", "agricole", "agroécolog")):
+        return "pesticides agroecology sustainable agriculture food policy"
+    if any(w in m for w in ("nucléaire", "epr", "renouvelable", "éolien", "solaire", "électricité", "énergie")):
+        return "nuclear renewable energy decarbonization electricity France"
+    if any(w in m for w in ("hôpital", "santé", "médecin", "désert médical", "soin", "sécurité sociale", "infirmier")):
+        return "public hospital healthcare access medical deserts France"
+    if any(w in m for w in ("école", "éducation", "université", "enseign", "professeur", "parcoursup", "mixité")):
+        return "public education class size teacher pay inequality France"
+    if any(w in m for w in ("référendum", "ric", "constituante", "proportionnelle", "49.3", "démocratie", "média")):
+        return "direct democracy citizens assembly proportional representation"
+    if any(w in m for w in ("otan", "défense", "armée", "militaire", "ukraine")):
+        return "NATO European defense strategic autonomy security"
+    if any(w in m for w in ("climat", "carbone", "ges", "décroissance", "sobriété", "ferroviaire", "train")):
+        return "decarbonization climate policy rail transport ecological transition"
+    if re.search(r"\b(?:europe|européen|européenne|ue|traité|euro|souveraineté|bruxelles|schengen)\b", m):
+        return "European Union fiscal rules Stability Growth Pact"
 
     stopwords = {
         "les", "des", "une", "pour", "dans", "avec", "sans", "sur", "par", "plus",

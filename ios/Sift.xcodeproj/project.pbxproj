@@ -29,6 +29,7 @@
 		822D2EA1782DB16FF9BE64E8 /* PoliticsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73BC895BF45E81F2F18158C8 /* PoliticsModels.swift */; };
 		9303B0E41F61643B733577BC /* SiftWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF7FCE262EA406D778A07149 /* SiftWidget.swift */; };
 		9B5A8111DF3DB5D94DA2347F /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 133F91C891C6AE2C4424F646 /* NotificationService.swift */; };
+		9E840F4DDB7F32CBE446B4EF /* PartyDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C09F5570A9F49F9470548C3 /* PartyDetailView.swift */; };
 		A0FC284DCF36BD527AEC85FA /* PoliticsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F60B1E8B398D530F49AA1A /* PoliticsStore.swift */; };
 		A46772F7AD65BAC05E40E5EA /* BiasMicroViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7170CF530607BDBE0F1617CC /* BiasMicroViews.swift */; };
 		B582DE392F7CF7CFF2C82891 /* NewsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42FD2002051E11C12D8E3B0 /* NewsModels.swift */; };
@@ -78,6 +79,7 @@
 		0CB6D5DF221D349DBC68ED0C /* seed_feed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seed_feed.json; sourceTree = "<group>"; };
 		133F91C891C6AE2C4424F646 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		167448EE15C661DE48395F22 /* StoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryDetailView.swift; sourceTree = "<group>"; };
+		1C09F5570A9F49F9470548C3 /* PartyDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartyDetailView.swift; sourceTree = "<group>"; };
 		24A5C3BE8763DF49CE531CD3 /* ThinkerDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThinkerDetailView.swift; sourceTree = "<group>"; };
 		24EDC3531142C71AF8E68155 /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
 		265C9623A8F7383120C491C9 /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
@@ -157,6 +159,7 @@
 				24EDC3531142C71AF8E68155 /* FeedView.swift */,
 				EBED1DF6CCB49985373ED5D1 /* MorningBriefView.swift */,
 				65CBBD4E075FEB4444CA823E /* OnboardingTourView.swift */,
+				1C09F5570A9F49F9470548C3 /* PartyDetailView.swift */,
 				3FD7FE08CA485BDD3FCBA11F /* PoliticsView.swift */,
 				BEB91CEC9581DBFF90A4B1B8 /* ProposalDetailView.swift */,
 				F00A5D441083793F6BB89040 /* RootView.swift */,
@@ -349,6 +352,7 @@
 				9B5A8111DF3DB5D94DA2347F /* NotificationService.swift in Sources */,
 				FC92021D41CD0C77623DEB5F /* OnDeviceRSSService.swift in Sources */,
 				6054C8B3ACF8DBFB75254DD5 /* OnboardingTourView.swift in Sources */,
+				9E840F4DDB7F32CBE446B4EF /* PartyDetailView.swift in Sources */,
 				822D2EA1782DB16FF9BE64E8 /* PoliticsModels.swift in Sources */,
 				A0FC284DCF36BD527AEC85FA /* PoliticsStore.swift in Sources */,
 				51B0C6DAA225916B54D815FC /* PoliticsView.swift in Sources */,

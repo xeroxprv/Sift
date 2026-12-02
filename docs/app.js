@@ -14,7 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV12: "sift.pwa.seenUpdate.1.2",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v5"
+    politicsFr: "sift.pwa.politicsFr.v6"
   };
 
   const POLITICS_THEMES = [
@@ -3131,24 +3131,10 @@
           (pr) => selectedTheme === "All" || pr.theme === selectedTheme
         );
         if (selectedTheme !== "All" && !proposals.length) return "";
-        const programLink = party.officialProgramUrl
-          ? `<a class="politics-official-link" href="${escapeHTML(party.officialProgramUrl)}" target="_blank" rel="noopener noreferrer">Official Program ↗</a>`
-          : "";
-
-        const proposalsHTML = proposals.map((pr) => `
-          <button class="politics-proposal-row" data-party-id="${escapeHTML(party.id)}" data-proposal-id="${escapeHTML(pr.id)}" type="button">
-            <div class="politics-proposal-main">
-              <span class="politics-theme-tag">${escapeHTML(pr.theme || "")}</span>
-              <div class="politics-proposal-title">${escapeHTML(pr.title || "")}</div>
-              <div class="politics-proposal-summary">${escapeHTML(pr.summary || "")}</div>
-            </div>
-            <span class="politics-row-chevron" aria-hidden="true">›</span>
-          </button>
-        `).join("");
 
         return `
-          <article class="politics-party-card">
-            <div class="politics-party-head">
+          <button class="politics-party-card politics-party-compact-card" data-party-id="${escapeHTML(party.id)}" type="button" style="width:100%;text-align:left;cursor:pointer;">
+            <div class="politics-party-head" style="margin-bottom:6px;">
               <div class="politics-party-identity">
                 <div class="politics-party-title-row">
                   <h2 class="politics-party-name">${escapeHTML(party.name || "")}</h2>
@@ -3159,12 +3145,13 @@
                   ${party.spectrumLabel ? `<span class="politics-spectrum-pill">${escapeHTML(party.spectrumLabel)}</span>` : ""}
                 </div>
               </div>
-              ${programLink}
+              <span class="politics-row-chevron" aria-hidden="true">›</span>
             </div>
-            <div class="politics-proposals-list">
-              ${proposalsHTML}
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--secondary);">
+              <span>${proposals.length} ${proposals.length === 1 ? "proposal" : "proposals"}</span>
+              <span>Open program →</span>
             </div>
-          </article>
+          </button>
         `;
       }).join("");
 
@@ -3222,6 +3209,47 @@
         <div class="empty-state-title">No proposals in this theme</div>
       </div>
     `);
+  }
+
+  function openParty(partyId) {
+    const party = (state.politicsData?.parties || []).find((p) => p.id === partyId);
+    const container = document.getElementById("proposal-detail-scroll");
+    if (!party || !container) return;
+
+    const proposals = (party.proposals || []).filter(
+      (pr) => state.politicsTheme === "All" || pr.theme === state.politicsTheme
+    );
+    const programLink = party.officialProgramUrl
+      ? `<a class="politics-official-link" href="${escapeHTML(party.officialProgramUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-bottom:16px;">Full Program on Votons 2027 ↗</a>`
+      : "";
+    const proposalsHTML = proposals.map((pr) => `
+      <button class="politics-proposal-row" data-party-id="${escapeHTML(party.id)}" data-proposal-id="${escapeHTML(pr.id)}" type="button">
+        <div class="politics-proposal-main">
+          <span class="politics-theme-tag">${escapeHTML(pr.theme || "")}</span>
+          <div class="politics-proposal-title">${escapeHTML(pr.title || "")}</div>
+          <div class="politics-proposal-summary">${escapeHTML(pr.summary || "")}</div>
+        </div>
+        <span class="politics-row-chevron" aria-hidden="true">›</span>
+      </button>
+    `).join("");
+
+    container.innerHTML = `
+      <div class="story-meta">
+        <span>${escapeHTML(party.shortName || "")}</span>
+        ${party.spectrumLabel ? `<span class="dot-sep">·</span><span>${escapeHTML(party.spectrumLabel)}</span>` : ""}
+      </div>
+      <h1 class="detail-headline">${escapeHTML(party.name || "")}</h1>
+      ${party.leader ? `<div style="font-size:13.5px;font-weight:600;color:var(--secondary);margin:-6px 0 12px;">${escapeHTML(party.leader)}</div>` : ""}
+      ${programLink}
+      <div class="politics-party-card">
+        <div class="politics-proposals-list">
+          ${proposalsHTML || `<div class="empty-state"><div class="empty-state-title">No proposals in this theme</div></div>`}
+        </div>
+      </div>
+    `;
+    const overlay = document.getElementById("proposal-detail");
+    container.scrollTop = 0;
+    showAnimatedLayer(overlay);
   }
 
   function openThinker(thinkerId) {
@@ -3949,6 +3977,11 @@
         const thinkerCard = e.target.closest(".politics-thinker-card");
         if (thinkerCard) {
           openThinker(thinkerCard.dataset.thinkerId);
+          return;
+        }
+        const partyCard = e.target.closest(".politics-party-compact-card");
+        if (partyCard) {
+          openParty(partyCard.dataset.partyId);
           return;
         }
         const row = e.target.closest(".politics-proposal-row");
