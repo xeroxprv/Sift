@@ -3,7 +3,7 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject private var store: NewsStore
     @AppStorage("sift.hasCompletedOnboarding.v1") private var hasCompletedOnboarding = false
-    @AppStorage("sift.seenUpdate.1.4") private var hasSeenV14 = false
+    @AppStorage("sift.seenUpdate.1.5") private var hasSeenV15 = false
     @State private var selectedTab: Tab = .today
     @State private var showingOnboarding = false
     @State private var showingWhatsNew = false
@@ -46,7 +46,7 @@ struct RootView: View {
             guard !store.showMorningBriefFromLink && store.deepLinkedStory == nil else { return }
             if !hasCompletedOnboarding {
                 showingOnboarding = true
-            } else if !hasSeenV14 {
+            } else if !hasSeenV15 {
                 showingWhatsNew = true
             }
         }
@@ -67,15 +67,15 @@ struct RootView: View {
         .fullScreenCover(isPresented: $showingOnboarding) {
             OnboardingTourView {
                 hasCompletedOnboarding = true
-                hasSeenV14 = true
+                hasSeenV15 = true
                 showingOnboarding = false
             }
         }
         .sheet(isPresented: $showingWhatsNew, onDismiss: {
-            hasSeenV14 = true
+            hasSeenV15 = true
         }) {
             WhatsNewSheet {
-                hasSeenV14 = true
+                hasSeenV15 = true
                 showingWhatsNew = false
             }
             .presentationDetents([.large])
@@ -92,30 +92,53 @@ private struct WhatsNewItem: Identifiable {
 }
 
 private struct WhatsNewSheet: View {
+    @EnvironmentObject private var store: NewsStore
     let onContinue: () -> Void
 
-    private let items: [WhatsNewItem] = [
-        WhatsNewItem(
-            icon: "hand.tap",
-            title: "Instagram-Style Morning Brief",
-            detail: "Tap the left or right edge—or swipe horizontally—to move between Morning Brief stories."
-        ),
-        WhatsNewItem(
-            icon: "building.columns",
-            title: "Votons 2027 & Compact Party Cards",
-            detail: "Browse 12 French candidates with dedicated party pages, theme filters, and topic-matched academic studies."
-        ),
-        WhatsNewItem(
-            icon: "books.vertical.fill",
-            title: "3-Block Fact-Checking & Varied Research",
-            detail: "Separate Empirical Data, Supporting Studies, and Counter-Evidence across Piketty, CEPII, OFCE, ADEME & Jason Hickel."
-        ),
-        WhatsNewItem(
-            icon: "globe",
-            title: "Editorial UI Polish & EN/FR Toggle",
-            detail: "Refined spacing, cleaner reading typography, and an instant English / Français switch in Settings."
-        )
-    ]
+    private var items: [WhatsNewItem] {
+        [
+            WhatsNewItem(
+                icon: "building.columns",
+                title: store.t("Interactive National Assembly Hemicycle", "Hémicycle interactif de l’Assemblée nationale"),
+                detail: store.t(
+                    "Explore all 12 French parties ordered by Conseil d’État classification with 144 full untruncated proposals from Votons 2027.",
+                    "Explorez les 12 partis classés selon le Conseil d’État avec 144 mesures complètes sourcées sur Votons 2027."
+                )
+            ),
+            WhatsNewItem(
+                icon: "arrow.left.arrow.right",
+                title: store.t("1v1 Comparator, Bookmarks & Scorecards", "Comparateur 1v1, Favoris & Jauges de faisabilité"),
+                detail: store.t(
+                    "Compare two parties side-by-side by theme, save your favorite proposals, and scan Budget, Legal/EU, and Timeline pills.",
+                    "Comparez deux partis côte à côte par thème, enregistrez vos mesures favorites et consultez les jauges Budget, Cadre légal & UE et Horizon."
+                )
+            ),
+            WhatsNewItem(
+                icon: "books.vertical.fill",
+                title: store.t("6 Economic & Policy Thinkers", "6 Penseurs & Recherche économique"),
+                detail: store.t(
+                    "Horizontal dossier carousel featuring Jason Hickel, Thomas Piketty, Gabriel Zucman, Jean Tirole, Esther Duflo, and Philippe Aghion.",
+                    "Carrousel de dossiers complets : Jason Hickel, Thomas Piketty, Gabriel Zucman, Jean Tirole, Esther Duflo et Philippe Aghion."
+                )
+            ),
+            WhatsNewItem(
+                icon: "info.circle",
+                title: store.t("Recalibrated Media Grid & Case-by-Case (i)", "Grille médias recalibrée & Popup (i) au cas par cas"),
+                detail: store.t(
+                    "Updated French media placements plus an (i) button on every article and Morning Brief card explaining why it’s placed where it is.",
+                    "Positionnements médias FR affinés et bouton (i) sur chaque article et Morning Brief détaillant le classement au cas par cas, l’actionnariat et la méthodologie."
+                )
+            ),
+            WhatsNewItem(
+                icon: "hand.tap",
+                title: store.t("Fluid Morning Brief Swipe", "Morning Brief plus fluide"),
+                detail: store.t(
+                    "120Hz paged horizontal swipe and edge-tap navigation across your curated Morning Brief stories.",
+                    "Navigation fluide par swipe horizontal et tap sur les bords dans le Morning Brief."
+                )
+            )
+        ]
+    }
 
     var body: some View {
         NavigationStack {
@@ -123,12 +146,12 @@ private struct WhatsNewSheet: View {
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 22) {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("SIFT · V1.4 UPDATE")
+                            Text(store.t("SIFT · V1.5 UPDATE", "SIFT · MISE À JOUR V1.5"))
                                 .font(EditorialTheme.metaLabel())
                                 .tracking(1.4)
                                 .foregroundStyle(EditorialTheme.secondaryInk)
 
-                            Text("What’s New in Sift")
+                            Text(store.t("What’s New in Sift 1.5", "Les nouveautés de Sift 1.5"))
                                 .font(.system(size: 28, weight: .bold, design: .serif))
                                 .foregroundStyle(EditorialTheme.ink)
                         }
