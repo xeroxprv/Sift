@@ -187,17 +187,8 @@ def _map_votons_theme(raw_theme: str, measure_text: str) -> str:
 
 
 def _make_concise_title(verbatim_text: str) -> str:
-    """Create a clean, readable title from a verbatim Phare measure."""
-    text = _clean_text(verbatim_text)
-    for sep in (": ", " : ", "; ", " ; ", ". "):
-        if sep in text:
-            head = text.split(sep, 1)[0].strip()
-            if 22 <= len(head) <= 95:
-                return head
-    if len(text) <= 95:
-        return text
-    cut = text[:92].rsplit(" ", 1)[0].rstrip(",;:")
-    return f"{cut}…"
+    """Return the full cleaned Phare measure text without truncation."""
+    return _clean_text(verbatim_text)
 
 
 def _build_search_query(theme: str, verbatim_text: str) -> str:

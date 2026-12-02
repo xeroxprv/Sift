@@ -962,7 +962,6 @@ struct PoliticsView: View {
                 .font(.system(size: 14, weight: .semibold, design: .serif))
                 .foregroundStyle(EditorialTheme.ink)
                 .lineSpacing(1.5)
-                .lineLimit(3)
                 .multilineTextAlignment(.leading)
 
             Text(proposal.summary)
