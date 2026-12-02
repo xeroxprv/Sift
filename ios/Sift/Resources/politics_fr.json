@@ -10023,6 +10023,601 @@
           ]
         }
       ]
+    },
+    {
+      "id": "thomas-piketty",
+      "name": "Thomas Piketty",
+      "role": "Économiste · Directeur d'études à l'EHESS & PSE",
+      "focusLabel": "Inégalités · Fiscalité progressive · Socialisme participatif",
+      "bio": "Thomas Piketty étudie la dynamique historique des inégalités de revenus et de patrimoines, notamment au sein du World Inequality Lab. Ses travaux montrent que lorsque le rendement du capital dépasse durablement la croissance économique (r > g), les écarts de richesse s'accroissent mécaniquement en l'absence de régulation fiscale et démocratique.",
+      "videos": [],
+      "academicDebates": "Les travaux de Piketty ont relancé le débat mondial sur la concentration des patrimoines et le rôle des institutions fiscales. Ses détracteurs (Mankiw, Auerbach, Rognlie) contestent la pérennité de r > g après fiscalité et dépréciation du capital immobilier, et mettent en garde contre les effets désincitatifs ou l'exil fiscal liés à une très forte progressivité sur les hauts patrimoines.",
+      "studies": [
+        {
+          "title": "Income Inequality in the United States, 1913–1998",
+          "publisherOrJournal": "Quarterly Journal of Economics",
+          "year": 2003,
+          "url": "https://doi.org/10.1162/00335530360535135",
+          "kind": "study"
+        },
+        {
+          "title": "Distributional National Accounts: Methods and Estimates for the United States",
+          "publisherOrJournal": "Quarterly Journal of Economics",
+          "year": 2018,
+          "url": "https://doi.org/10.1093/qje/qjx043",
+          "kind": "study"
+        },
+        {
+          "title": "Capital et Idéologie",
+          "publisherOrJournal": "Éditions du Seuil",
+          "year": 2019,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        }
+      ],
+      "coreIdeas": [
+        {
+          "id": "piketty-impot-fortune-heritage",
+          "theme": "Économie",
+          "title": "Impôt progressif sur les grandes fortunes & dotation universelle en capital",
+          "summary": "Instaurer un impôt annuel fortement progressif sur les très hauts patrimoines et les successions afin de financer un héritage minimal pour tous à 25 ans (environ 120 000 € en France) et réduire la concentration héréditaire du capital.",
+          "searchQuery": "Thomas Piketty impôt fortune dotation universelle capital",
+          "officialSourceUrl": "https://wid.world/fr/accueil/",
+          "feasibility": {
+            "budget": "Auto-financé par construction dans le modèle de Piketty : les recettes des trois impôts progressifs (fortune, succession, revenu) couvrent la dotation et les investissements sociaux.",
+            "legalAndEU": "Faisable au niveau national mais exposée à la concurrence fiscale intra-européenne en l'absence d'harmonisation ou d'exit tax renforcée.",
+            "timeline": "Mise en place législative sur 1 à 2 ans, avec montée en charge progressive des barèmes et du versement sur 5 ans.",
+            "concreteReality": "L'expérience historique de l'ISF et des droits de succession montre une forte sensibilité politique et des défis d'évaluation pour les actifs professionnels non cotés."
+          },
+          "evidenceSummary": "Les séries longues du World Inequality Lab (QJE 2003, 2018) documentent le retour de l'importance de l'héritage dans le patrimoine total en Europe depuis les années 1980.",
+          "supportingEvidence": "Piketty, Saez et Zucman montrent que la progressivité fiscale d'après-guerre a coïncidé avec une forte croissance et une compression historique des inégalités patrimoniales.",
+          "contradictingEvidence": "Plusieurs économistes soulignent les risques d'érosion de l'assiette par expatriation fiscale, de sous-investissement entrepreneurial et de difficultés de liquidité pour les fondateurs d'entreprises.",
+          "sources": [
+            {
+              "title": "Distributional National Accounts: Methods and Estimates for the United States",
+              "publisherOrJournal": "Quarterly Journal of Economics",
+              "year": 2018,
+              "url": "https://doi.org/10.1093/qje/qjx043",
+              "kind": "study"
+            },
+            {
+              "title": "World Inequality Database (WID.world)",
+              "publisherOrJournal": "World Inequality Lab",
+              "year": 2024,
+              "url": "https://wid.world/fr/accueil/",
+              "kind": "institution"
+            }
+          ]
+        },
+        {
+          "id": "piketty-cogestion-entreprises",
+          "theme": "Social & Retraites",
+          "title": "Partage du pouvoir dans l'entreprise & cogestion à 50 %",
+          "summary": "Attribuer la moitié des droits de vote dans les conseils d'administration aux représentants des salariés et plafonner les droits de vote d'un même actionnaire afin de rééquilibrer la gouvernance au-delà du modèle actionnarial.",
+          "searchQuery": "Thomas Piketty cogestion salariés gouvernance entreprise",
+          "officialSourceUrl": "https://wid.world/fr/accueil/",
+          "feasibility": {
+            "budget": "Coût budgétaire public quasi nul ; réorganisation interne de la gouvernance des grandes et moyennes entreprises.",
+            "legalAndEU": "Compatible avec le droit européen (les modèles allemand et nordique de Mitbestimmung existent déjà dans l'UE), nécessitant une réforme du Code de commerce français.",
+            "timeline": "Réforme applicable sous 2 à 3 ans pour les entreprises dépassant un seuil d'effectifs, avec phase de formation des représentants.",
+            "concreteReality": "La France compte déjà des administrateurs salariés dans les grandes entreprises (loi Pacte), mais passer à 50 % transformerait profondément le dialogue social et l'accès aux capitaux."
+          },
+          "evidenceSummary": "Les études comparatives sur la cogestion allemande et scandinave observent une meilleure stabilité de l'emploi et un investissement accru dans la formation sans perte majeure de productivité.",
+          "supportingEvidence": "Jäger, Schoefer et Heining (QJE, 2021) montrent que la cogestion en Allemagne n'a pas réduit les salaires ni l'investissement tout en améliorant la coopération interne.",
+          "contradictingEvidence": "Les représentants patronaux craignent un ralentissement des décisions stratégiques, une moindre attractivité pour les investisseurs internationaux et une conflictualité accrue.",
+          "sources": [
+            {
+              "title": "Labor in the Boardroom",
+              "publisherOrJournal": "Quarterly Journal of Economics",
+              "year": 2021,
+              "url": "https://doi.org/10.1093/qje/qjaa038",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "piketty-budget-europeen-democratique",
+          "theme": "Europe & International",
+          "title": "Assemblée parlementaire de la zone euro & fiscalité commune",
+          "summary": "Créer une assemblée démocratique dédiée aux pays volontaires de la zone euro pour voter un impôt commun sur les bénéfices des multinationales, les hauts revenus et les émissions carbone, et financer les biens publics européens.",
+          "searchQuery": "Thomas Piketty assemblée parlementaire zone euro traité T-Dem",
+          "officialSourceUrl": "https://wid.world/fr/accueil/",
+          "feasibility": {
+            "budget": "Permettrait de mutualiser jusqu'à 2 à 4 % du PIB européen pour la transition écologique, la recherche et la cohésion sociale.",
+            "legalAndEU": "Nécessite un nouveau traité intergouvernemental (type traité de démocratisation T-Dem) ou une coopération renforcée contournant la règle d'unanimité fiscale.",
+            "timeline": "Horizon de moyen à long terme (5 à 10 ans) dépendant d'un accord politique franco-allemand et d'une coalition d'États membres.",
+            "concreteReality": "Le plan NextGenerationEU a montré la possibilité d'un endettement commun ponctuel, mais plusieurs États membres restent opposés à une fiscalité fédérale permanente."
+          },
+          "evidenceSummary": "Les propositions de fédéralisme budgétaire européen s'appuient sur les limites des politiques purement monétaires face aux chocs asymétriques et au financement de la transition verte.",
+          "supportingEvidence": "Les travaux de Piketty et Hennette soulignent que la capacité d'emprunt et d'investissement de l'UE reste bridée par la faiblesse du budget fédéral (~1 % du PIB).",
+          "contradictingEvidence": "Les économistes attachés à la souveraineté budgétaire nationale pointent les risques d'aléa moral et l'absence de consensus politique entre pays créanciers et débiteurs.",
+          "sources": [
+            {
+              "title": "Pour un traité de démocratisation de l'Europe",
+              "publisherOrJournal": "Éditions du Seuil",
+              "year": 2017,
+              "url": "https://wid.world/fr/accueil/",
+              "kind": "study"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gabriel-zucman",
+      "name": "Gabriel Zucman",
+      "role": "Économiste · Professeur à PSE, ENS & UC Berkeley",
+      "focusLabel": "Paradis fiscaux · Impôt minimum mondial · Justice fiscale",
+      "bio": "Gabriel Zucman est spécialiste de l'évasion fiscale, des paradis fiscaux et de la mesure des inégalités mondiales de patrimoine. Auteur du rapport commandé par la présidence brésilienne du G20 en 2024, il défend l'instauration d'un impôt minimum mondial sur les milliardaires et une réforme en profondeur de la fiscalité des multinationales.",
+      "videos": [],
+      "academicDebates": "Les estimations empiriques de Zucman sur la richesse cachée offshore et le transfert de bénéfices des multinationales font référence dans les institutions internationales (OCDE, G20, UE). Les débats portent sur l'élasticité de l'exil fiscal face à un impôt minimum sur la fortune non coordonnée à 100 %, ainsi que sur la valorisation annuelle des actifs illiquides et des participations non cotées.",
+      "studies": [
+        {
+          "title": "The Missing Wealth of Nations: Are Europe and the U.S. Net Debtors or Net Creditors?",
+          "publisherOrJournal": "Quarterly Journal of Economics",
+          "year": 2013,
+          "url": "https://doi.org/10.1093/qje/qjt012",
+          "kind": "study"
+        },
+        {
+          "title": "Tax Evasion and Inequality",
+          "publisherOrJournal": "American Economic Review",
+          "year": 2019,
+          "url": "https://doi.org/10.1257/aer.20172043",
+          "kind": "study"
+        },
+        {
+          "title": "The Missing Profits of Nations",
+          "publisherOrJournal": "Review of Economic Studies",
+          "year": 2023,
+          "url": "https://doi.org/10.1093/restud/rdac049",
+          "kind": "study"
+        },
+        {
+          "title": "A Blueprint for a Coordinated Minimum Effective Taxation Standard for Ultra-High-Net-Worth Individuals",
+          "publisherOrJournal": "G20 Brazil / EU Tax Observatory",
+          "year": 2024,
+          "url": "https://www.taxobservatory.eu/publication/a-blueprint-for-a-coordinated-minimum-effective-taxation-standard-for-ultra-high-net-worth-individuals/",
+          "kind": "institution"
+        }
+      ],
+      "coreIdeas": [
+        {
+          "id": "zucman-impot-minimum-milliardaires",
+          "theme": "Économie",
+          "title": "Impôt minimum mondial de 2 % sur les milliardaires",
+          "summary": "Garantir que chaque foyer milliardaire acquitte chaque année au moins l'équivalent de 2 % de sa fortune nette en impôts directs (impôt sur le revenu et sur le patrimoine combinés), afin de corriger la régressivité fiscale au sommet de la distribution.",
+          "searchQuery": "Gabriel Zucman impôt minimum 2% milliardaires G20",
+          "officialSourceUrl": "https://www.taxobservatory.eu/publication/a-blueprint-for-a-coordinated-minimum-effective-taxation-standard-for-ultra-high-net-worth-individuals/",
+          "feasibility": {
+            "budget": "Rendement estimé entre 200 et 250 milliards de dollars par an à l'échelle mondiale (environ 15 à 25 milliards d'euros en France selon le seuil retenu).",
+            "legalAndEU": "Peut être adopté par une coalition de pays volontaires (comme le pilier 2 de l'OCDE) avec clause d'imposition des résidents partis pour raisons fiscales.",
+            "timeline": "Négociation internationale sur 2 à 5 ans ; transposable plus rapidement à l'échelle nationale ou européenne sous forme d'impôt plancher.",
+            "concreteReality": "Le G20 de Rio (2024) a inscrit la coopération sur la fiscalité des ultra-riches à son agenda, mais les États-Unis et plusieurs paradis fiscaux restent réticents."
+          },
+          "evidenceSummary": "Les données fiscales croisées en France, aux États-Unis et aux Pays-Bas montrent que le taux effectif d'imposition (impôt sur le revenu inclus) baisse fortement au-dessus de 0,1 % des plus riches.",
+          "supportingEvidence": "Bach, Bozio et al. (IPP, 2023) confirment en France une forte dégressivité de l'impôt au niveau des 0,0002 % les plus riches en raison de l'accumulation via des holdings.",
+          "contradictingEvidence": "Les critiques pointent le risque d'exil fiscal en cas d'application unilatérale en France, la volatilité des valorisations boursières et des enjeux constitutionnels sur le caractère confiscatoire.",
+          "sources": [
+            {
+              "title": "A Blueprint for a Coordinated Minimum Effective Taxation Standard for Ultra-High-Net-Worth Individuals",
+              "publisherOrJournal": "EU Tax Observatory / G20",
+              "year": 2024,
+              "url": "https://www.taxobservatory.eu/publication/a-blueprint-for-a-coordinated-minimum-effective-taxation-standard-for-ultra-high-net-worth-individuals/",
+              "kind": "institution"
+            },
+            {
+              "title": "Quels impôts les milliardaires paient-ils ?",
+              "publisherOrJournal": "Institut des Politiques Publiques (IPP)",
+              "year": 2023,
+              "url": "https://www.ipp.eu/publication/quels-impots-les-milliardaires-paient-ils/",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "zucman-taxation-unitaire-multinationales",
+          "theme": "Europe & International",
+          "title": "Impôt minimal effectif à 25 % sur les multinationales & répartition unitaire",
+          "summary": "Relever le taux minimum mondial de l'impôt sur les sociétés de 15 % à 25 % tout en supprimant les niches qui vident l'assiette, et répartir les profits mondiaux au prorata des ventes réelles dans chaque pays.",
+          "searchQuery": "Gabriel Zucman multinationales impôt minimum 25% paradis fiscaux",
+          "officialSourceUrl": "https://doi.org/10.1093/restud/rdac049",
+          "feasibility": {
+            "budget": "Réduction massive du manque à gagner fiscal mondial (estimé à près de 1 000 milliards de dollars de profits transférés chaque année vers les paradis fiscaux).",
+            "legalAndEU": "L'UE applique déjà le pilier 2 à 15 % depuis 2024 ; passer à 25 % et revoir les règles d'allocation exige une directive européenne à l'unanimité ou un mécanisme unilatéral de « percepteur en dernier ressort ».",
+            "timeline": "Renégociation internationale ou européenne sur 3 à 6 ans.",
+            "concreteReality": "L'accord OCDE de 2021 à 15 % a prouvé qu'un plancher mondial est techniquement viable, mais ses exemptions réduisent fortement les recettes attendues."
+          },
+          "evidenceSummary": "L'étude Tørsløv, Wier et Zucman (REStud, 2023) estime qu'environ 36 % des bénéfices étrangers des multinationales sont logés dans des paradis fiscaux.",
+          "supportingEvidence": "Les travaux de l'EU Tax Observatory montrent que la règle du percepteur en dernier ressort empêche le nivellement par le bas même si certains pays refusent de coopérer.",
+          "contradictingEvidence": "Les gouvernements des petits États ou économies à fiscalité attractive invoquent le droit à la compétitivité fiscale pour attirer les investissements directs.",
+          "sources": [
+            {
+              "title": "The Missing Profits of Nations",
+              "publisherOrJournal": "Review of Economic Studies",
+              "year": 2023,
+              "url": "https://doi.org/10.1093/restud/rdac049",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "zucman-cadastre-financier-europeen",
+          "theme": "Économie",
+          "title": "Cadastre financier européen & registre public des bénéficiaires effectifs",
+          "summary": "Mettre en place un registre centralisé et interconnecté à l'échelle européenne recensant les détenteurs réels des actions, obligations, fonds et biens immobiliers pour rendre l'évasion fiscale vérifiable.",
+          "searchQuery": "Gabriel Zucman cadastre financier européen transparence",
+          "officialSourceUrl": "https://doi.org/10.1257/aer.20172043",
+          "feasibility": {
+            "budget": "Coût administratif modéré (quelques dizaines de millions d'euros d'infrastructure numérique), très inférieur aux gains de recouvrement fiscal attendus.",
+            "legalAndEU": "La création d'un registre européen nécessite un règlement européen conciliant lutte anti-blanchiment et protection de la vie privée (jurisprudence CJUE sur l'accès public).",
+            "timeline": "Déploiement technique sur 2 à 4 ans en s'appuyant sur les dépositaires centraux de titres existants.",
+            "concreteReality": "L'échange automatique d'informations bancaires (CRS) a déjà réduit l'évasion bancaire simple, mais les actifs immobiliers et sociétés écrans restent partiellement opaques."
+          },
+          "evidenceSummary": "L'analyse des fuites de données (Panama Papers, Swiss Leaks) combinée aux données fiscales scandinaves révèle une évasion concentrée dans le 0,01 % le plus riche.",
+          "supportingEvidence": "Alstadsæter, Johannesen et Zucman (AER, 2019) montrent que l'évasion fiscale atteint environ 25 % des impôts dus pour les 0,01 % les plus riches en Scandinavie.",
+          "contradictingEvidence": "La Cour de justice de l'Union européenne (2022) a restreint l'accès grand public aux registres des bénéficiaires effectifs au nom du respect de la vie privée.",
+          "sources": [
+            {
+              "title": "Tax Evasion and Inequality",
+              "publisherOrJournal": "American Economic Review",
+              "year": 2019,
+              "url": "https://doi.org/10.1257/aer.20172043",
+              "kind": "study"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jean-tirole",
+      "name": "Jean Tirole",
+      "role": "Économiste (Prix Nobel 2014) · TSE & Académie des sciences morales et politiques",
+      "focusLabel": "Régulation des marchés · Concurrence · Biens communs",
+      "bio": "Lauréat du prix Nobel d'économie 2014, Jean Tirole a renouvelé l'analyse de la puissance de marché, des plateformes numériques et de la régulation des monopoles. Dans ses travaux et rapports publics (notamment le rapport Blanchard-Tirole), il défend une économie de marché encadrée par des incitations claires, une tarification carbone universelle et une protection sociale efficace.",
+      "videos": [],
+      "academicDebates": "L'approche néo-institutionnelle et incitative de Tirole met l'accent sur la correction des défaillances de marché (externalités, asymétries d'information, monopoles naturels) plutôt que sur le dirigisme direct. Les débats portent sur l'acceptabilité sociale de la tarification carbone face aux inégalités territoriales et sur la suffisance des outils de concurrence face à l'essor très rapide des géants de l'IA.",
+      "studies": [
+        {
+          "title": "Platform Competition in Two-Sided Markets",
+          "publisherOrJournal": "Journal of the European Economic Association",
+          "year": 2003,
+          "url": "https://doi.org/10.1162/154247603322493212",
+          "kind": "study"
+        },
+        {
+          "title": "Économie du bien commun",
+          "publisherOrJournal": "Presses Universitaires de France (PUF)",
+          "year": 2016,
+          "url": "https://www.tse-fr.eu/people/jean-tirole",
+          "kind": "study"
+        },
+        {
+          "title": "Les grands défis économiques (Rapport Blanchard-Tirole)",
+          "publisherOrJournal": "Commission internationale sur les grands défis économiques",
+          "year": 2021,
+          "url": "https://www.strategie.gouv.fr/publications/grands-defis-economiques",
+          "kind": "institution"
+        }
+      ],
+      "coreIdeas": [
+        {
+          "id": "tirole-prix-carbone-universel",
+          "theme": "Énergie & Climat",
+          "title": "Tarification carbone universelle & redistribution aux ménages modestes",
+          "summary": "Instaurer un prix du carbone élevé, prévisible et uniforme sur l'ensemble des secteurs (complété par un mécanisme d'ajustement aux frontières), tout en reversant intégralement les recettes aux ménages modestes et vulnérables.",
+          "searchQuery": "Jean Tirole prix carbone universel redistribution climat",
+          "officialSourceUrl": "https://www.strategie.gouv.fr/publications/grands-defis-economiques",
+          "feasibility": {
+            "budget": "Neutre voire excédentaire pour les finances publiques : les recettes du prix carbone financent le chèque de compensation et les investissements verts.",
+            "legalAndEU": "Pleinement aligné avec le système européen d'échange de quotas (ETS 1 & ETS 2) et le mécanisme d'ajustement carbone aux frontières (MACF).",
+            "timeline": "Montée en puissance progressive sur 5 à 10 ans via le calendrier ETS 2 européen (2027) et les transferts ciblés.",
+            "concreteReality": "La crise des Gilets jaunes en 2018 a montré qu'une taxe carbone sans compensation immédiate, lisible et adaptée aux zones rurales déclenche un rejet politique massif."
+          },
+          "evidenceSummary": "Le consensus économique standard (rapport Blanchard-Tirole 2021) considère le prix du carbone comme l'outil le moins coûteux pour orienter conjointement entreprises et consommateurs vers la décarbonation.",
+          "supportingEvidence": "L'expérience suédoise ou britannique montre qu'un prix carbone combiné à une baisse d'autres impôts réduit sensiblement les émissions industrielles et électriques.",
+          "contradictingEvidence": "Les économistes hétérodoxes et certains spécialistes de la transition soulignent que les signaux-prix seuls ne suffisent pas face aux goulets d'étranglement d'infrastructure (réseaux, rail, logement).",
+          "sources": [
+            {
+              "title": "Les grands défis économiques (Rapport Blanchard-Tirole)",
+              "publisherOrJournal": "France Stratégie",
+              "year": 2021,
+              "url": "https://www.strategie.gouv.fr/publications/grands-defis-economiques",
+              "kind": "institution"
+            }
+          ]
+        },
+        {
+          "id": "tirole-regulation-plateformes-numeriques",
+          "theme": "Économie",
+          "title": "Régulation ex-ante des grandes plateformes numériques",
+          "summary": "Encadrer les géants du numérique par des règles de concurrence agiles (interopérabilité obligatoire, portabilité des données, contrôle des rachats préventifs de start-ups) plutôt que des sanctions tardives ex-post.",
+          "searchQuery": "Jean Tirole régulation plateformes numériques DMA concurrence",
+          "officialSourceUrl": "https://doi.org/10.1162/154247603322493212",
+          "feasibility": {
+            "budget": "Coût public faible, reposant sur le renforcement des autorités de concurrence nationales et européennes.",
+            "legalAndEU": "Directement traduit au niveau européen par le Digital Markets Act (DMA) entré en vigueur en 2024.",
+            "timeline": "Application immédiate via le DMA, avec ajustements continus face aux modèles d'IA générative.",
+            "concreteReality": "Les effets de réseau et l'accès massif aux données rendent la contestabilité des marchés très difficile sans interopérabilité technique effective."
+          },
+          "evidenceSummary": "La théorie des marchés bifaces (Rochet et Tirole, JEEA 2003) explique pourquoi les plateformes tendent naturellement vers la concentration monopolistique.",
+          "supportingEvidence": "Les travaux de Tirole et Crémer ont directement inspiré l'architecture réglementaire du DMA européen pour préserver l'innovation.",
+          "contradictingEvidence": "Certains analystes redoutent qu'une régulation trop stricte ne freine l'émergence de champions européens de l'IA ou n'alourdisse l'expérience utilisateur.",
+          "sources": [
+            {
+              "title": "Platform Competition in Two-Sided Markets",
+              "publisherOrJournal": "Journal of the European Economic Association",
+              "year": 2003,
+              "url": "https://doi.org/10.1162/154247603322493212",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "tirole-reforme-marche-travail-bonus-malus",
+          "theme": "Social & Retraites",
+          "title": "Responsabilisation des employeurs via un bonus-malus sur l'assurance-chômage",
+          "summary": "Moduler les cotisations chômage des entreprises selon leur recours effectif aux contrats très courts et aux licenciements afin d'internaliser le coût collectif de la précarité tout en sécurisant les transitions.",
+          "searchQuery": "Jean Tirole bonus malus assurance chômage contrat travail",
+          "officialSourceUrl": "https://www.tse-fr.eu/people/jean-tirole",
+          "feasibility": {
+            "budget": "Équilibre financier conçu comme neutre pour l'Unédic, les cotisations des entreprises à forte rotation compensant les allègements pour les entreprises stables.",
+            "legalAndEU": "Compétence nationale ; un bonus-malus partiel existe déjà en France dans sept secteurs depuis 2022.",
+            "timeline": "Généralisable à l'ensemble des secteurs sur 1 à 2 ans par voie réglementaire et négociation paritaire.",
+            "concreteReality": "Se heurte à la résistance des secteurs à forte saisonnalité (hôtellerie, intérim, événementiel) et à la complexité de calcul pour les PME."
+          },
+          "evidenceSummary": "Les travaux de Blanchard et Tirole (2003, 2008) démontrent que l'absence de tarification à l'expérience (« experience rating ») subventionne indirectement les contrats courts au détriment de l'emploi stable.",
+          "supportingEvidence": "Aux États-Unis, le système d'experience rating réduit la fréquence des licenciements temporaires dans les secteurs cycliques.",
+          "contradictingEvidence": "Les organisations patronales estiment que ce mécanisme pénalise les secteurs soumis à une demande volatile et peut freiner l'embauche.",
+          "sources": [
+            {
+              "title": "The Optimal Design of Unemployment Insurance and Employment Protection",
+              "publisherOrJournal": "Journal of the European Economic Association",
+              "year": 2008,
+              "url": "https://doi.org/10.1162/JEEA.2008.6.1.45",
+              "kind": "study"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esther-duflo",
+      "name": "Esther Duflo",
+      "role": "Économiste (Prix Nobel 2019) · Professeure au MIT, Collège de France & PSE",
+      "focusLabel": "Évaluation expérimentale · Pauvreté · Climat & Développement",
+      "bio": "Lauréate du prix Nobel d'économie 2019 avec Abhijit Banerjee et Michael Kremer, Esther Duflo a transformé l'économie du développement grâce aux expérimentations aléatoires contrôlées (RCT) pour tester concrètement l'efficacité des politiques publiques. Elle porte aussi un plaidoyer majeur pour un financement mondial de l'adaptation climatique des pays pauvres.",
+      "videos": [],
+      "academicDebates": "La méthode expérimentale (RCT) promue par Duflo et le réseau J-PAL est saluée pour sa rigueur causale et sa capacité à améliorer des dispositifs concrets (santé, école, emploi). Ses critiques (Angus Deaton, Dani Rodrik, Lant Pritchett) soulignent les limites de validité externe d'un contexte à l'autre et rappellent que les grandes transformations macroéconomiques ou institutionnelles ne se prêtent pas toujours à l'expérimentation aléatoire.",
+      "studies": [
+        {
+          "title": "Poor Economics: A Radical Rethinking of the Way to Fight Global Poverty",
+          "publisherOrJournal": "PublicAffairs (avec Abhijit Banerjee)",
+          "year": 2011,
+          "url": "https://www.povertyactionlab.org/",
+          "kind": "study"
+        },
+        {
+          "title": "The Economist as Plumber",
+          "publisherOrJournal": "American Economic Review",
+          "year": 2017,
+          "url": "https://doi.org/10.1257/aer.p20171153",
+          "kind": "study"
+        },
+        {
+          "title": "Good Economics for Hard Times",
+          "publisherOrJournal": "PublicAffairs / Seuil (avec Abhijit Banerjee)",
+          "year": 2019,
+          "url": "https://www.college-de-france.fr/fr/chaire-pauvrete-et-politiques-publiques-chaire-statutaire",
+          "kind": "study"
+        }
+      ],
+      "coreIdeas": [
+        {
+          "id": "duflo-evaluation-experimentale-politiques",
+          "theme": "Éducation & Santé",
+          "title": "Évaluation expérimentale systématique des politiques publiques",
+          "summary": "Généraliser les essais contrôlés randomisés avant le déploiement national des réformes éducatives, sanitaires ou d'insertion, afin d'identifier les interventions à fort impact réel et d'abandonner les dispositifs inefficaces.",
+          "searchQuery": "Esther Duflo évaluation expérimentale RCT politiques publiques éducation",
+          "officialSourceUrl": "https://doi.org/10.1257/aer.p20171153",
+          "feasibility": {
+            "budget": "Coût marginal faible (souvent inférieur à 1 % du budget du programme testé) permettant d'éviter des milliards d'euros de dépenses publiques inefficaces.",
+            "legalAndEU": "Pleinement compatible avec le droit français et européen ; des expérimentations locales existent déjà (ex. dédoublement des classes, mentorat, TZCLD).",
+            "timeline": "Cycles d'évaluation de 1 à 3 ans avant généralisation nationale.",
+            "concreteReality": "Le calendrier politique court pousse souvent les gouvernements à généraliser des réformes avant d'attendre les résultats complets d'évaluation."
+          },
+          "evidenceSummary": "Plus de 1 500 évaluations J-PAL montrent que des ajustements précis (tutorat ciblé, gratuité de la prévention, simplification administrative) multiplient l'efficacité par euro dépensé.",
+          "supportingEvidence": "Les expérimentations en éducation (« Teaching at the Right Level ») ou en santé préventive ont produit des gains mesurables et reproductibles à faible coût.",
+          "contradictingEvidence": "Deaton (2010) souligne que l'effet moyen mesuré dans un territoire donné ne garantit pas le même résultat à grande échelle (« scaling-up ») ou dans un autre contexte social.",
+          "sources": [
+            {
+              "title": "The Economist as Plumber",
+              "publisherOrJournal": "American Economic Review",
+              "year": 2017,
+              "url": "https://doi.org/10.1257/aer.p20171153",
+              "kind": "study"
+            },
+            {
+              "title": "Abdul Latif Jameel Poverty Action Lab (J-PAL)",
+              "publisherOrJournal": "MIT / PSE",
+              "year": 2024,
+              "url": "https://www.povertyactionlab.org/",
+              "kind": "institution"
+            }
+          ]
+        },
+        {
+          "id": "duflo-solidarite-climatique-nord-sud",
+          "theme": "Europe & International",
+          "title": "Fonds mondial d'adaptation climatique financé par la fiscalité internationale",
+          "summary": "Mobiliser au moins 500 milliards de dollars par an via un impôt minimum mondial sur les milliardaires et les multinationales pour indemniser les pays pauvres face aux pertes climatiques et financer leur adaptation.",
+          "searchQuery": "Esther Duflo solidarité climatique pays pauvres impôt mondial",
+          "officialSourceUrl": "https://www.college-de-france.fr/fr/chaire-pauvrete-et-politiques-publiques-chaire-statutaire",
+          "feasibility": {
+            "budget": "Transferts de l'ordre de 0,5 % du PIB des pays riches, couverts par les propositions de fiscalité internationale coordonnée (type Zucman).",
+            "legalAndEU": "Exige des accords multilatéraux (COP, G20) ou des contributions européennes dédiées au fonds « Pertes et préjudices ».",
+            "timeline": "Construction diplomatique sur 3 à 8 ans en lien avec les négociations climatiques annuelles.",
+            "concreteReality": "Les engagements passés des pays riches (100 Md$/an promis dès 2009) ont pris plus d'une décennie à être atteints, illustrant la difficulté de mise en œuvre."
+          },
+          "evidenceSummary": "Les projections démographiques et sanitaires montrent que la hausse des températures frappe de façon disproportionnée la mortalité et la productivité agricole des pays à bas revenus.",
+          "supportingEvidence": "Les travaux de Carleton et al. (QJE, 2022) estiment un coût social du carbone particulièrement élevé dans les régions chaudes et pauvres, justifiant des transferts directs.",
+          "contradictingEvidence": "Les contraintes budgétaires domestiques dans les pays de l'OCDE et la montée du souverainisme compliquent l'acceptation politique de transferts internationaux massifs.",
+          "sources": [
+            {
+              "title": "Valuing the Global Mortality Consequences of Climate Change Accounting for Adaptation Costs",
+              "publisherOrJournal": "Quarterly Journal of Economics",
+              "year": 2022,
+              "url": "https://doi.org/10.1093/qje/qjac020",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "duflo-filets-sociaux-dignification",
+          "theme": "Social & Retraites",
+          "title": "Automatisation des aides sociales & lutte contre le non-recours",
+          "summary": "Verser automatiquement les prestations sociales (RSA, prime d'activité, bourses) à la source et remplacer les démarches punitives par un accompagnement bienveillant et personnalisé des bénéficiaires.",
+          "searchQuery": "Esther Duflo non recours aides sociales automatisation dignité",
+          "officialSourceUrl": "https://www.college-de-france.fr/fr/chaire-pauvrete-et-politiques-publiques-chaire-statutaire",
+          "feasibility": {
+            "budget": "Hausse mécanique de la dépense sociale si le non-recours (environ 30 % pour le RSA) diminue, compensée par une baisse des coûts de contrôle et d'exclusion durable.",
+            "legalAndEU": "Compétence nationale ; la France expérimente déjà la « solidarité à la source » depuis 2024-2025 via la déclaration sociale pré-remplie.",
+            "timeline": "Déploiement progressif sur 1 à 3 ans via l'interconnexion des données fiscales et sociales (CAF, France Travail).",
+            "concreteReality": "Les obstacles sont surtout techniques (interopérabilité des bases de données, régularisations d'indus) et politiques sur la conditionnalité."
+          },
+          "evidenceSummary": "Les études comportementales et expérimentales montrent que la complexité administrative et la stigmatisation excluent les ménages les plus fragiles sans améliorer le retour à l'emploi.",
+          "supportingEvidence": "Banerjee et Duflo (2019) documentent que les transferts sans condition excessive ne réduisent pas l'offre de travail et améliorent la santé mentale et l'insertion.",
+          "contradictingEvidence": "Les partisans de la conditionnalité stricte (heures d'activité obligatoires) soutiennent qu'elle renforce l'acceptabilité sociale de l'aide et accélère la reprise d'emploi.",
+          "sources": [
+            {
+              "title": "Chaire Pauvreté et politiques publiques",
+              "publisherOrJournal": "Collège de France",
+              "year": 2024,
+              "url": "https://www.college-de-france.fr/fr/chaire-pauvrete-et-politiques-publiques-chaire-statutaire",
+              "kind": "institution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "philippe-aghion",
+      "name": "Philippe Aghion",
+      "role": "Économiste · Professeur au Collège de France, INSEAD & LSE",
+      "focusLabel": "Croissance schumpétérienne · Innovation · État investisseur",
+      "bio": "Co-fondateur avec Peter Howitt de la théorie moderne de la croissance endogène par « destruction créatrice », Philippe Aghion étudie comment l'innovation, la concurrence et l'éducation tirent la prospérité à long terme. Il plaide pour un État stratège investissant dans les ruptures technologiques (IA, technologies vertes) associé à une flexisécurité à la nordique.",
+      "videos": [],
+      "academicDebates": "Le paradigme schumpétérien d'Aghion est au cœur des stratégies européennes de croissance verte et de réindustrialisation technologique. Il s'oppose frontalement aux approches de post-croissance (Hickel, Parrique) qui contestent la possibilité d'un découplage absolu suffisamment rapide par le seul progrès technique, ainsi qu'aux visions purement néoclassiques méfiantes envers toute politique industrielle ciblée.",
+      "studies": [
+        {
+          "title": "A Model of Growth Through Creative Destruction",
+          "publisherOrJournal": "Econometrica (avec Peter Howitt)",
+          "year": 1992,
+          "url": "https://doi.org/10.2307/2951599",
+          "kind": "study"
+        },
+        {
+          "title": "Directed Technical Change and the Environment",
+          "publisherOrJournal": "American Economic Review (avec Acemoglu, Bursztyn, Hemous)",
+          "year": 2012,
+          "url": "https://doi.org/10.1257/aer.102.1.131",
+          "kind": "study"
+        },
+        {
+          "title": "Le Pouvoir de la destruction créatrice",
+          "publisherOrJournal": "Odile Jacob (avec Céline Antonin et Simon Bunel)",
+          "year": 2020,
+          "url": "https://www.college-de-france.fr/fr/chaire-economie-des-institutions-de-linnovation-et-de-la-croissance",
+          "kind": "study"
+        }
+      ],
+      "coreIdeas": [
+        {
+          "id": "aghion-etat-investisseur-ia-climat",
+          "theme": "Économie",
+          "title": "État investisseur dans l'innovation de rupture & concurrence",
+          "summary": "Créer des agences publiques agiles de type DARPA pour cofinancer la recherche fondamentale et les technologies de rupture (IA, biotech, énergie propre), tout en maintenant une forte concurrence pour éviter les rentes établies.",
+          "searchQuery": "Philippe Aghion innovation rupture DARPA concurrence IA",
+          "officialSourceUrl": "https://doi.org/10.2307/2951599",
+          "feasibility": {
+            "budget": "Exige une réorientation de plusieurs milliards d'euros par an vers la R&D amont, les universités et le capital-risque européen (rapport Commission IA 2024 : 5 Md€/an en France).",
+            "legalAndEU": "Compatible avec les règles européennes via les Projets importants d'intérêt européen commun (PIIEC) et l'union des marchés de capitaux.",
+            "timeline": "Impact économique mesurable sur 5 à 15 ans, le temps que la recherche fondamentale se diffuse dans le tissu productif.",
+            "concreteReality": "L'Europe souffre d'un déficit de financements privés en phase de croissance (scale-ups) par rapport aux États-Unis, malgré une recherche publique solide."
+          },
+          "evidenceSummary": "La littérature sur la croissance endogène (Aghion & Howitt, 1992 ; Aghion et al., 2020) relie directement le rattrapage de productivité à l'intensité de la R&D et à l'entrée de nouveaux innovateurs.",
+          "supportingEvidence": "Acemoglu, Aghion et al. (AER, 2012) montrent qu'associer subventions à l'innovation verte et prix du carbone évite une récession tout en réorientant durablement la technologie.",
+          "contradictingEvidence": "Les économistes écologiques rappellent l'effet rebond (paradoxe de Jevons) et estiment que l'innovation technologique ne réduit pas assez vite les émissions absolues sans sobriété.",
+          "sources": [
+            {
+              "title": "Directed Technical Change and the Environment",
+              "publisherOrJournal": "American Economic Review",
+              "year": 2012,
+              "url": "https://doi.org/10.1257/aer.102.1.131",
+              "kind": "study"
+            },
+            {
+              "title": "IA : notre ambition pour la France (Commission de l'intelligence artificielle)",
+              "publisherOrJournal": "Gouvernement français",
+              "year": 2024,
+              "url": "https://www.info.gouv.fr/actualite/ia-notre-ambition-pour-la-france",
+              "kind": "institution"
+            }
+          ]
+        },
+        {
+          "id": "aghion-flexisecurite-formation-continue",
+          "theme": "Social & Retraites",
+          "title": "Flexisécurité à la danoise & investissement massif dans la formation",
+          "summary": "Accompagner les mutations technologiques (IA, décarbonation) en combinant souplesse d'embauche, indemnisation chômage généreuse et reconversion professionnelle intensive pour protéger les travailleurs plutôt que les emplois figés.",
+          "searchQuery": "Philippe Aghion flexisécurité Danemark destruction créatrice formation",
+          "officialSourceUrl": "https://www.college-de-france.fr/fr/chaire-economie-des-institutions-de-linnovation-et-de-la-croissance",
+          "feasibility": {
+            "budget": "Coût élevé en politiques actives de l'emploi (environ 1,5 à 2 % du PIB au Danemark), partiellement compensé par un taux d'emploi plus élevé.",
+            "legalAndEU": "Compétence nationale, pouvant s'appuyer sur le Fonds social européen (FSE+) pour la reconversion des bassins industriels.",
+            "timeline": "Transformation institutionnelle sur 3 à 7 ans exigeant une refonte de la gouvernance de la formation professionnelle.",
+            "concreteReality": "Transposer le modèle danois en France suppose un haut niveau de confiance entre syndicats et patronat et un suivi individuel très exigeant des chômeurs."
+          },
+          "evidenceSummary": "Les travaux d'Aghion et al. (2020) montrent que la destruction créatrice améliore le bien-être global uniquement si les perdants de la transition sont protégés par des filets solides et la formation.",
+          "supportingEvidence": "Les pays nordiques affichent à la fois un fort renouvellement des emplois, un taux de pauvreté faible et une forte adoption des technologies numériques.",
+          "contradictingEvidence": "Les syndicats craignent qu'une réforme importée ne retienne que la « flexibilité » (licenciements facilités) sans financer durablement la « sécurité » et la formation.",
+          "sources": [
+            {
+              "title": "Le Pouvoir de la destruction créatrice",
+              "publisherOrJournal": "Odile Jacob",
+              "year": 2020,
+              "url": "https://www.college-de-france.fr/fr/chaire-economie-des-institutions-de-linnovation-et-de-la-croissance",
+              "kind": "study"
+            }
+          ]
+        },
+        {
+          "id": "aghion-politique-industrielle-verte-eu",
+          "theme": "Énergie & Climat",
+          "title": "Politique industrielle verte européenne & marché unique des capitaux",
+          "summary": "Répondre aux subventions américaines (IRA) et chinoises par une politique industrielle européenne ciblée sur la compétitivité propre (batteries, hydrogène, nucléaire, réseaux) adossée à une union des marchés de capitaux.",
+          "searchQuery": "Philippe Aghion politique industrielle verte Europe union marchés capitaux",
+          "officialSourceUrl": "https://doi.org/10.1257/aer.102.1.131",
+          "feasibility": {
+            "budget": "Mobilisation combinée d'épargne privée européenne et d'emprunts communs ciblés (dans l'esprit du rapport Draghi 2024).",
+            "legalAndEU": "Exige un assouplissement encadré des aides d'État pour éviter que seuls les pays à forte marge budgétaire (Allemagne) ne subventionnent leur industrie.",
+            "timeline": "Déploiement sur 5 à 10 ans pour bâtir des chaînes de valeur bas-carbone autonomes en Europe.",
+            "concreteReality": "Les divergences nationales sur le mix énergétique (nucléaire vs renouvelables) et le financement commun ralentissent la prise de décision européenne."
+          },
+          "evidenceSummary": "Aghion et al. (AER, 2012) établissent que le progrès technique est endogène : sans soutien initial massif aux technologies propres, l'inertie des filières fossiles bloque la transition.",
+          "supportingEvidence": "La baisse spectaculaire du coût du solaire et des batteries démontre l'effet des rendements croissants d'échelle induits par les politiques industrielles.",
+          "contradictingEvidence": "Les économistes libéraux orthodoxes mettent en garde contre le risque pour l'État de « choisir les gagnants » (« picking winners ») et de gaspiller des fonds publics.",
+          "sources": [
+            {
+              "title": "Directed Technical Change and the Environment",
+              "publisherOrJournal": "American Economic Review",
+              "year": 2012,
+              "url": "https://doi.org/10.1257/aer.102.1.131",
+              "kind": "study"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

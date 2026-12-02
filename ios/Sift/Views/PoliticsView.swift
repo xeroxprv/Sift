@@ -19,11 +19,15 @@ struct PoliticsView: View {
     @State private var viewMode: ViewMode = .byParty
     @State private var selectedTheme: PoliticsTheme = .all
     @State private var searchText: String = ""
+    @State private var showSavedOnly: Bool = false
+    @State private var partyAId: String = ""
+    @State private var partyBId: String = ""
     @State private var activeSafariURL: PoliticsIdentifiableURL?
 
     enum ViewMode: String, CaseIterable, Identifiable {
         case byParty = "By Party"
         case byTheme = "By Theme"
+        case compare = "Compare"
 
         var id: String { rawValue }
     }
@@ -42,9 +46,12 @@ struct PoliticsView: View {
                             .padding(.horizontal, 20)
                             .padding(.bottom, 10)
 
-                        politicsSearchBar
-                            .padding(.horizontal, 20)
-                            .padding(.bottom, 10)
+                        HStack(spacing: 8) {
+                            politicsSearchBar
+                            savedFilterPill
+                        }
+                        .padding(.horizontal, 20)
+                        .padding(.bottom, 10)
 
                         themeFilterStrip
                             .padding(.bottom, 8)
@@ -72,10 +79,13 @@ struct PoliticsView: View {
                                     .padding(.top, 8)
                             }
 
-                            if viewMode == .byParty {
+                            switch viewMode {
+                            case .byParty:
                                 byPartyContent
-                            } else {
+                            case .byTheme:
                                 byThemeContent
+                            case .compare:
+                                compareContent
                             }
                         }
                     }
@@ -120,48 +130,55 @@ struct PoliticsView: View {
 
                 Spacer()
 
-                Text("DOSSIER")
+                Text("\(politicsStore.thinkers.count) \(politicsStore.thinkers.count == 1 ? "DOSSIER" : "DOSSIERS")")
                     .font(.system(size: 10, weight: .semibold))
                     .tracking(1.0)
+                    .monospacedDigit()
                     .foregroundStyle(EditorialTheme.tertiaryInk)
             }
             .padding(.horizontal, 20)
             .padding(.top, 16)
 
-            ForEach(politicsStore.thinkers) { thinker in
-                NavigationLink(value: thinker) {
-                    thinkerCard(thinker)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 12) {
+                    ForEach(politicsStore.thinkers) { thinker in
+                        NavigationLink(value: thinker) {
+                            thinkerCard(thinker)
+                                .frame(width: 268, alignment: .topLeading)
+                        }
+                        .buttonStyle(EditorialPressButtonStyle())
+                    }
                 }
-                .buttonStyle(EditorialPressButtonStyle())
                 .padding(.horizontal, 20)
+                .padding(.vertical, 2)
             }
         }
         .padding(.bottom, 12)
     }
 
     private func thinkerCard(_ thinker: ThinkerProfile) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center, spacing: 8) {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .center, spacing: 6) {
                 Text(thinker.focusLabel)
-                    .font(.system(size: 10.5, weight: .semibold))
+                    .font(.system(size: 10, weight: .semibold))
                     .tracking(0.4)
                     .foregroundStyle(EditorialTheme.secondaryInk)
                     .lineLimit(1)
 
-                Spacer(minLength: 8)
+                Spacer(minLength: 6)
 
                 if thinker.videos.first != nil {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 3.5) {
                         Image(systemName: "play.fill")
-                            .font(.system(size: 8.5, weight: .bold))
+                            .font(.system(size: 8, weight: .bold))
                             .foregroundStyle(EditorialTheme.biasRight)
                         Text("INTERVIEW")
-                            .font(.system(size: 9.5, weight: .semibold))
-                            .tracking(0.7)
+                            .font(.system(size: 9, weight: .semibold))
+                            .tracking(0.6)
                             .foregroundStyle(EditorialTheme.ink)
                     }
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3.5)
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 3)
                     .background(EditorialTheme.canvas)
                     .clipShape(Capsule())
                     .overlay(
@@ -172,30 +189,33 @@ struct PoliticsView: View {
                 }
             }
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2.5) {
                 Text(thinker.name)
-                    .font(.system(size: 20, weight: .semibold, design: .serif))
+                    .font(.system(size: 18, weight: .semibold, design: .serif))
                     .foregroundStyle(EditorialTheme.ink)
+                    .lineLimit(1)
 
                 Text(thinker.role)
-                    .font(.system(size: 12.5, weight: .medium))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(EditorialTheme.secondaryInk)
-                    .lineSpacing(2)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .lineSpacing(1.5)
+                    .lineLimit(2)
+                    .frame(height: 33, alignment: .topLeading)
             }
 
             Text(thinker.bio)
-                .font(EditorialTheme.summaryCopy())
+                .font(.system(size: 13))
                 .foregroundStyle(EditorialTheme.ink.opacity(0.84))
-                .lineSpacing(3)
+                .lineSpacing(2.5)
                 .lineLimit(3)
                 .multilineTextAlignment(.leading)
+                .frame(height: 54, alignment: .topLeading)
 
             Divider()
                 .overlay(EditorialTheme.hairline.opacity(0.8))
 
-            HStack(spacing: 6) {
-                Text("\(thinker.coreIdeas.count) proposals")
+            HStack(spacing: 5) {
+                Text("\(thinker.coreIdeas.count) ideas")
                     .monospacedDigit()
                 Text("·")
                     .foregroundStyle(EditorialTheme.tertiaryInk)
@@ -208,19 +228,19 @@ struct PoliticsView: View {
                         .monospacedDigit()
                 }
 
-                Spacer(minLength: 6)
+                Spacer(minLength: 4)
 
-                HStack(spacing: 4) {
+                HStack(spacing: 3) {
                     Text("Dossier")
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 10.5, weight: .semibold))
+                        .font(.system(size: 10, weight: .semibold))
                 }
                 .foregroundStyle(EditorialTheme.ink)
             }
-            .font(.system(size: 11.5, weight: .medium))
+            .font(.system(size: 11, weight: .medium))
             .foregroundStyle(EditorialTheme.secondaryInk)
         }
-        .padding(16)
+        .padding(14)
         .background(EditorialTheme.elevatedSurface)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
@@ -382,6 +402,52 @@ struct PoliticsView: View {
         )
     }
 
+    private var savedFilterPill: some View {
+        let savedCount = politicsStore.savedProposalIDs.count
+        return Button {
+            if reduceMotion {
+                showSavedOnly.toggle()
+            } else {
+                withAnimation(EditorialMotion.spring) {
+                    showSavedOnly.toggle()
+                }
+            }
+        } label: {
+            HStack(spacing: 5) {
+                Image(systemName: showSavedOnly ? "bookmark.fill" : "bookmark")
+                    .font(.system(size: 11.5, weight: .semibold))
+                Text("Saved")
+                    .font(.system(size: 12.5, weight: showSavedOnly ? .semibold : .medium))
+                if savedCount > 0 {
+                    Text("\(savedCount)")
+                        .font(.system(size: 10.5, weight: .semibold))
+                        .monospacedDigit()
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 1)
+                        .background(
+                            showSavedOnly
+                                ? EditorialTheme.canvas.opacity(0.2)
+                                : EditorialTheme.canvas
+                        )
+                        .clipShape(Capsule())
+                }
+            }
+            .foregroundStyle(showSavedOnly ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
+            .padding(.horizontal, 11)
+            .padding(.vertical, 8.5)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(showSavedOnly ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: showSavedOnly ? 0 : 0.6)
+            )
+            .fixedSize()
+        }
+        .buttonStyle(EditorialPressButtonStyle())
+    }
+
     // MARK: - By Party
 
     private var filteredParties: [(party: PoliticalParty, proposals: [PolicyProposal])] {
@@ -394,6 +460,7 @@ struct PoliticsView: View {
             )
             let matching = party.proposals.filter { proposal in
                 guard matchesSelectedTheme(proposal) else { return false }
+                if showSavedOnly && !politicsStore.isSaved(proposal) { return false }
                 if q.isEmpty || partyMatch { return true }
                 return proposal.title.lowercased().contains(q)
                     || proposal.summary.lowercased().contains(q)
@@ -515,10 +582,23 @@ struct PoliticsView: View {
 
     // MARK: - By Theme
 
+    private func matchesProposalFilters(_ proposal: PolicyProposal, party: PoliticalParty) -> Bool {
+        guard matchesSelectedTheme(proposal) else { return false }
+        if showSavedOnly && !politicsStore.isSaved(proposal) { return false }
+        let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !q.isEmpty else { return true }
+        return party.name.lowercased().contains(q)
+            || party.shortName.lowercased().contains(q)
+            || party.leader.lowercased().contains(q)
+            || proposal.title.lowercased().contains(q)
+            || proposal.summary.lowercased().contains(q)
+            || proposal.theme.lowercased().contains(q)
+    }
+
     private var filteredThemeProposals: [(party: PoliticalParty, proposal: PolicyProposal)] {
         politicsStore.parties.flatMap { party in
             party.proposals.compactMap { proposal in
-                matchesSelectedTheme(proposal) ? (party: party, proposal: proposal) : nil
+                matchesProposalFilters(proposal, party: party) ? (party: party, proposal: proposal) : nil
             }
         }
     }
@@ -550,6 +630,11 @@ struct PoliticsView: View {
                         themeProposalCard(party: entry.party, proposal: entry.proposal)
                     }
                     .buttonStyle(EditorialPressButtonStyle())
+                    .overlay(alignment: .topTrailing) {
+                        bookmarkButton(for: entry.proposal)
+                            .padding(.top, 13)
+                            .padding(.trailing, 13)
+                    }
                 }
             }
             .padding(.horizontal, 20)
@@ -588,6 +673,7 @@ struct PoliticsView: View {
                         .foregroundStyle(EditorialTheme.tertiaryInk)
                 }
                 .fixedSize()
+                .padding(.trailing, 28)
             }
 
             HStack(spacing: 5) {
@@ -641,6 +727,299 @@ struct PoliticsView: View {
         )
     }
 
+    // MARK: - Compare
+
+    private var resolvedPartyA: PoliticalParty? {
+        if let selected = politicsStore.parties.first(where: { $0.id == partyAId }) {
+            return selected
+        }
+        return politicsStore.parties.first(where: {
+            $0.shortName.caseInsensitiveCompare("LFI") == .orderedSame
+                || $0.id.lowercased().contains("lfi")
+        }) ?? politicsStore.parties.first
+    }
+
+    private var resolvedPartyB: PoliticalParty? {
+        if let selected = politicsStore.parties.first(where: { $0.id == partyBId }) {
+            return selected
+        }
+        return politicsStore.parties.first(where: {
+            $0.shortName.caseInsensitiveCompare("RN") == .orderedSame
+                || $0.id.lowercased().contains("rn")
+        }) ?? politicsStore.parties.last
+    }
+
+    private var compareThemes: [PoliticsTheme] {
+        if selectedTheme != .all {
+            return [selectedTheme]
+        }
+        return PoliticsTheme.allCases.filter { $0 != .all }
+    }
+
+    @ViewBuilder
+    private var compareContent: some View {
+        if let partyA = resolvedPartyA, let partyB = resolvedPartyB {
+            let themeSections = compareThemes.compactMap { theme -> (theme: PoliticsTheme, a: [PolicyProposal], b: [PolicyProposal])? in
+                let aProps = partyA.proposals.filter {
+                    resolvePoliticsTheme(for: $0) == theme && matchesProposalFilters($0, party: partyA)
+                }
+                let bProps = partyB.proposals.filter {
+                    resolvePoliticsTheme(for: $0) == theme && matchesProposalFilters($0, party: partyB)
+                }
+                guard !aProps.isEmpty || !bProps.isEmpty else { return nil }
+                return (theme: theme, a: aProps, b: bProps)
+            }
+
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 8) {
+                    comparePartyPicker(label: "PARTY A", selected: partyA) { chosen in
+                        partyAId = chosen.id
+                    }
+
+                    Button {
+                        let currentA = partyA.id
+                        let currentB = partyB.id
+                        partyAId = currentB
+                        partyBId = currentA
+                    } label: {
+                        Image(systemName: "arrow.left.arrow.right")
+                            .font(.system(size: 11.5, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                            .frame(width: 28, height: 28)
+                            .background(EditorialTheme.elevatedSurface)
+                            .clipShape(Circle())
+                            .overlay(
+                                Circle()
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                            )
+                    }
+                    .buttonStyle(EditorialPressButtonStyle())
+
+                    comparePartyPicker(label: "PARTY B", selected: partyB) { chosen in
+                        partyBId = chosen.id
+                    }
+                }
+
+                if themeSections.isEmpty {
+                    noMatchingProposalsState
+                } else {
+                    ForEach(themeSections, id: \.theme.id) { section in
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack(spacing: 6) {
+                                Image(systemName: section.theme.systemImage)
+                                    .font(.system(size: 10.5, weight: .semibold))
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
+                                Text(section.theme.displayName.uppercased())
+                                    .font(EditorialTheme.metaLabel())
+                                    .tracking(1.1)
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
+
+                                Spacer()
+
+                                Text("\(partyA.shortName) \(section.a.count) · \(partyB.shortName) \(section.b.count)")
+                                    .font(.system(size: 10.5, weight: .medium))
+                                    .monospacedDigit()
+                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                            }
+
+                            HStack(alignment: .top, spacing: 10) {
+                                compareColumn(party: partyA, proposals: section.a)
+                                    .frame(maxWidth: .infinity, alignment: .topLeading)
+
+                                compareColumn(party: partyB, proposals: section.b)
+                                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                            }
+                        }
+                        .padding(.top, 2)
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
+        } else {
+            emptyState
+        }
+    }
+
+    private func comparePartyPicker(
+        label: String,
+        selected: PoliticalParty,
+        onSelect: @escaping (PoliticalParty) -> Void
+    ) -> some View {
+        Menu {
+            ForEach(politicsStore.parties) { party in
+                Button {
+                    onSelect(party)
+                } label: {
+                    if party.id == selected.id {
+                        Label("\(party.shortName) · \(party.leader)", systemImage: "checkmark")
+                    } else {
+                        Text("\(party.shortName) · \(party.leader)")
+                    }
+                }
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 5) {
+                    Circle()
+                        .fill(spectrumColor(for: selected.spectrumLabel))
+                        .frame(width: 5.5, height: 5.5)
+                    Text(label)
+                        .font(.system(size: 9.5, weight: .semibold))
+                        .tracking(0.8)
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                    Spacer(minLength: 2)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.system(size: 9.5, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                }
+
+                Text(selected.shortName)
+                    .font(.system(size: 15, weight: .semibold, design: .serif))
+                    .foregroundStyle(EditorialTheme.ink)
+                    .lineLimit(1)
+
+                Text(selected.leader)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                    .lineLimit(1)
+            }
+            .padding(.horizontal, 11)
+            .padding(.vertical, 9)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(EditorialTheme.elevatedSurface)
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+            )
+        }
+        .buttonStyle(EditorialPressButtonStyle())
+    }
+
+    @ViewBuilder
+    private func compareColumn(party: PoliticalParty, proposals: [PolicyProposal]) -> some View {
+        if proposals.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(party.shortName)
+                    .font(.system(size: 10, weight: .semibold))
+                    .tracking(0.6)
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                Text("No proposal in this filter")
+                    .font(.system(size: 12))
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                    .multilineTextAlignment(.leading)
+            }
+            .padding(11)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(EditorialTheme.elevatedSurface.opacity(0.55))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(EditorialTheme.hairline.opacity(0.6), style: StrokeStyle(lineWidth: 0.6, dash: [3, 3]))
+            )
+        } else {
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(proposals) { proposal in
+                    NavigationLink(value: ProposalRoute(party: party, proposal: proposal)) {
+                        compareProposalCard(party: party, proposal: proposal)
+                    }
+                    .buttonStyle(EditorialPressButtonStyle())
+                    .overlay(alignment: .topTrailing) {
+                        bookmarkButton(for: proposal)
+                            .padding(.top, 9)
+                            .padding(.trailing, 9)
+                    }
+                }
+            }
+        }
+    }
+
+    private func compareProposalCard(party: PoliticalParty, proposal: PolicyProposal) -> some View {
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(spacing: 5) {
+                Circle()
+                    .fill(spectrumColor(for: party.spectrumLabel))
+                    .frame(width: 5, height: 5)
+                Text(party.shortName)
+                    .font(.system(size: 10, weight: .semibold))
+                    .tracking(0.6)
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                Spacer(minLength: 20)
+            }
+
+            Text(proposal.title)
+                .font(.system(size: 14, weight: .semibold, design: .serif))
+                .foregroundStyle(EditorialTheme.ink)
+                .lineSpacing(1.5)
+                .lineLimit(3)
+                .multilineTextAlignment(.leading)
+
+            Text(proposal.summary)
+                .font(.system(size: 11.5))
+                .foregroundStyle(EditorialTheme.secondaryInk)
+                .lineSpacing(1.5)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+
+            VStack(alignment: .leading, spacing: 4) {
+                compactFeasibilityBadge(
+                    icon: "eurosign.circle",
+                    text: proposal.feasibility.budget
+                )
+                compactFeasibilityBadge(
+                    icon: "globe.europe.africa",
+                    text: proposal.feasibility.legalAndEU
+                )
+            }
+            .padding(.top, 2)
+        }
+        .padding(11)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(EditorialTheme.elevatedSurface)
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+        )
+    }
+
+    private func compactFeasibilityBadge(icon: String, text: String) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: icon)
+                .font(.system(size: 9.5, weight: .semibold))
+                .foregroundStyle(EditorialTheme.secondaryInk)
+            Text(text)
+                .font(.system(size: 10, weight: .medium))
+                .foregroundStyle(EditorialTheme.secondaryInk)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 6.5)
+        .padding(.vertical, 3.5)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(EditorialTheme.canvas)
+        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                .stroke(EditorialTheme.hairline.opacity(0.8), lineWidth: 0.5)
+        )
+    }
+
+    private func bookmarkButton(for proposal: PolicyProposal) -> some View {
+        let saved = politicsStore.isSaved(proposal)
+        return Button {
+            politicsStore.toggleSaved(proposal)
+        } label: {
+            Image(systemName: saved ? "bookmark.fill" : "bookmark")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(saved ? EditorialTheme.biasRight : EditorialTheme.tertiaryInk)
+                .frame(width: 24, height: 24)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(saved ? "Remove saved proposal" : "Save proposal")
+    }
+
     // MARK: - Empty States
 
     private var emptyState: some View {
@@ -658,13 +1037,17 @@ struct PoliticsView: View {
 
     private var noMatchingProposalsState: some View {
         VStack(spacing: 10) {
-            Text("No proposals in this theme")
+            Text(showSavedOnly ? "No saved proposals" : "No proposals in this theme")
                 .font(EditorialTheme.cardHeadline())
                 .foregroundStyle(EditorialTheme.ink)
-            Text("Select another theme filter above to view proposals.")
-                .font(EditorialTheme.summaryCopy())
-                .foregroundStyle(EditorialTheme.secondaryInk)
-                .multilineTextAlignment(.center)
+            Text(
+                showSavedOnly
+                    ? "Tap the bookmark icon on any proposal to save it for quick access."
+                    : "Select another theme filter above to view proposals."
+            )
+            .font(EditorialTheme.summaryCopy())
+            .foregroundStyle(EditorialTheme.secondaryInk)
+            .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 56)

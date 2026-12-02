@@ -9,11 +9,14 @@ final class PoliticsStore: ObservableObject {
     @Published var country: String = "FR"
     @Published var isRefreshing: Bool = false
     @Published var lastError: String?
+    @Published var savedProposalIDs: Set<String> = []
 
     private static let remoteURL = URL(string: "https://xeroxprv.github.io/Sift/politics_fr.json")!
-    private static let cacheFileName = "politics_fr_cache_v6.json"
+    private static let cacheFileName = "politics_fr_cache_v7.json"
+    private static let savedProposalsKey = "sift_saved_politics_proposals_v1"
 
     init() {
+        loadSavedProposals()
         loadInitialDataset()
         Task {
             await refresh()
@@ -55,6 +58,27 @@ final class PoliticsStore: ObservableObject {
         }
     }
 
+    func isSaved(_ proposal: PolicyProposal) -> Bool {
+        savedProposalIDs.contains(proposal.id)
+    }
+
+    func toggleSaved(_ proposal: PolicyProposal) {
+        if savedProposalIDs.contains(proposal.id) {
+            savedProposalIDs.remove(proposal.id)
+        } else {
+            savedProposalIDs.insert(proposal.id)
+        }
+        persistSavedProposals()
+    }
+
+    func savedProposals() -> [(party: PoliticalParty, proposal: PolicyProposal)] {
+        parties.flatMap { party in
+            party.proposals.compactMap { proposal in
+                savedProposalIDs.contains(proposal.id) ? (party: party, proposal: proposal) : nil
+            }
+        }
+    }
+
     /// Queries OpenAlex and Crossref directly on-device with zero API key.
     func fetchLiveStudies(for proposal: PolicyProposal) async -> [PolicySource] {
         let rawQuery = proposal.searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -82,6 +106,17 @@ final class PoliticsStore: ObservableObject {
         }
 
         return Array(deduped.prefix(8))
+    }
+
+    // MARK: - Saved Proposals
+
+    private func loadSavedProposals() {
+        let ids = UserDefaults.standard.stringArray(forKey: Self.savedProposalsKey) ?? []
+        savedProposalIDs = Set(ids)
+    }
+
+    private func persistSavedProposals() {
+        UserDefaults.standard.set(savedProposalIDs.sorted(), forKey: Self.savedProposalsKey)
     }
 
     // MARK: - Initial Load & Caching

@@ -35,6 +35,26 @@ private enum EvidenceBlockKind {
     }
 }
 
+private enum FeasibilitySignal {
+    case favorable
+    case moderate
+    case complex
+
+    var dotColor: Color {
+        switch self {
+        case .favorable: return Color(red: 0.24, green: 0.52, blue: 0.38)
+        case .moderate: return Color(red: 0.76, green: 0.53, blue: 0.18)
+        case .complex: return EditorialTheme.biasRight
+        }
+    }
+}
+
+private struct FeasibilityPillMetric {
+    let title: String
+    let statusLabel: String
+    let signal: FeasibilitySignal
+}
+
 struct ProposalDetailView: View {
     @EnvironmentObject private var politicsStore: PoliticsStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -73,6 +93,18 @@ struct ProposalDetailView: View {
         }
         .background(EditorialTheme.canvas.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    politicsStore.toggleSaved(proposal)
+                } label: {
+                    Image(systemName: politicsStore.isSaved(proposal) ? "bookmark.fill" : "bookmark")
+                        .font(.system(size: 15))
+                        .foregroundStyle(EditorialTheme.ink)
+                }
+                .accessibilityLabel(politicsStore.isSaved(proposal) ? "Remove bookmark" : "Save proposal")
+            }
+        }
         .sheet(item: $activeURL) { item in
             SafariView(url: item.url, entersReaderIfAvailable: false)
                 .ignoresSafeArea()
@@ -220,6 +252,8 @@ struct ProposalDetailView: View {
                     .foregroundStyle(EditorialTheme.secondaryInk)
             }
 
+            feasibilityScorecard
+
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                     feasibilityRow(
@@ -244,6 +278,139 @@ struct ProposalDetailView: View {
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
         }
+    }
+
+    private var feasibilityScorecard: some View {
+        let pills = [
+            budgetPillMetric(from: proposal.feasibility.budget),
+            legalPillMetric(from: proposal.feasibility.legalAndEU),
+            timelinePillMetric(from: proposal.feasibility.timeline)
+        ]
+
+        return HStack(alignment: .top, spacing: 8) {
+            ForEach(Array(pills.enumerated()), id: \.offset) { _, pill in
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(pill.title)
+                        .font(.system(size: 10.5, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+
+                    HStack(spacing: 5) {
+                        Circle()
+                            .fill(pill.signal.dotColor)
+                            .frame(width: 7, height: 7)
+
+                        Text(pill.statusLabel)
+                            .font(.system(size: 11.5, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.ink)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                    }
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 9)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(EditorialTheme.elevatedSurface)
+                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                )
+            }
+        }
+    }
+
+    private func normalizedFeasibilityText(_ raw: String) -> String {
+        raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "fr_FR"))
+    }
+
+    private func containsAny(_ text: String, keywords: [String]) -> Bool {
+        keywords.contains { text.contains($0) }
+    }
+
+    private func budgetPillMetric(from raw: String) -> FeasibilityPillMetric {
+        let text = normalizedFeasibilityText(raw)
+        let title = "Budget / Impact"
+        guard !text.isEmpty else {
+            return FeasibilityPillMetric(title: title, statusLabel: "Non précisé", signal: .moderate)
+        }
+
+        let favorableKeywords = [
+            "n'induit pas de cout", "sans cout", "faible cout", "cout limite",
+            "impact budgetaire direct pour l'etat est limite", "budgetaire limite",
+            "autofinance", "recettes nettes", "neutre", "economies"
+        ]
+        let moderateKeywords = ["a chiffrer", "selon l'arbitrage", "redeploy", "redeploiement"]
+        let complexKeywords = [
+            "dizaines de milliards", "centaines de milliards", "milliards",
+            "cout eleve", "lourd", "deficit", "pression sur les notations", "endettement"
+        ]
+
+        if containsAny(text, keywords: favorableKeywords) {
+            return FeasibilityPillMetric(title: title, statusLabel: "Maîtrisé", signal: .favorable)
+        }
+        if containsAny(text, keywords: moderateKeywords) {
+            return FeasibilityPillMetric(title: title, statusLabel: "À chiffrer", signal: .moderate)
+        }
+        if containsAny(text, keywords: complexKeywords) {
+            return FeasibilityPillMetric(title: title, statusLabel: "Élevé", signal: .complex)
+        }
+        return FeasibilityPillMetric(title: title, statusLabel: "Modéré", signal: .moderate)
+    }
+
+    private func legalPillMetric(from raw: String) -> FeasibilityPillMetric {
+        let text = normalizedFeasibilityText(raw)
+        let title = "Cadre Légal & UE"
+        guard !text.isEmpty else {
+            return FeasibilityPillMetric(title: title, statusLabel: "Non précisé", signal: .moderate)
+        }
+
+        let complexKeywords = [
+            "se heurte", "contraire", "incompatible", "unanimite",
+            "modification des traites", "revision constitutionnelle", "referendum",
+            "contentieux", "infraction", "interdisant", "blocage", "derogation",
+            "remise en cause"
+        ]
+        let favorableKeywords = [
+            "totalement conforme", "conforme au droit", "compatible",
+            "s'inscrit dans le cadre", "competence exclusive", "competence nationale",
+            "souverainete", "sans contrariete", "aucun obstacle"
+        ]
+
+        if containsAny(text, keywords: complexKeywords) {
+            return FeasibilityPillMetric(title: title, statusLabel: "Complexe", signal: .complex)
+        }
+        if containsAny(text, keywords: favorableKeywords) {
+            return FeasibilityPillMetric(title: title, statusLabel: "Compatible", signal: .favorable)
+        }
+        return FeasibilityPillMetric(title: title, statusLabel: "Conditionnel", signal: .moderate)
+    }
+
+    private func timelinePillMetric(from raw: String) -> FeasibilityPillMetric {
+        let text = normalizedFeasibilityText(raw)
+        let title = "Horizon / Délai"
+        guard !text.isEmpty else {
+            return FeasibilityPillMetric(title: title, statusLabel: "Non précisé", signal: .moderate)
+        }
+
+        let favorableKeywords = [
+            "immediat", "premiers mois", "premiere annee", "100 jours",
+            "rapide", "court terme", "6 mois", "12 mois", "des l'adoption"
+        ]
+        let complexKeywords = [
+            "long terme", "2030", "2032", "2035", "2040", "2050",
+            "pluriannuel", "decennie", "plusieurs mandats", "ratification"
+        ]
+
+        if containsAny(text, keywords: favorableKeywords) {
+            return FeasibilityPillMetric(title: title, statusLabel: "Court terme", signal: .favorable)
+        }
+        if containsAny(text, keywords: complexKeywords) {
+            return FeasibilityPillMetric(title: title, statusLabel: "Long terme", signal: .complex)
+        }
+        return FeasibilityPillMetric(title: title, statusLabel: "Moyen terme", signal: .moderate)
     }
 
     private func feasibilityRow(icon: String, label: String, value: String) -> some View {
