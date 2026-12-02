@@ -27,15 +27,24 @@ struct SettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section(store.t("App Language", "Langue de l’application")) {
+                    Picker(store.t("Language", "Langue"), selection: $store.appLanguage) {
+                        ForEach(AppLanguage.allCases) { lang in
+                            Text(lang.displayName).tag(lang)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+
                 Section {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
-                            Text("Preferred Topics")
+                            Text(store.t("Preferred Topics", "Thèmes préférés"))
                                 .font(.system(size: 14, weight: .medium))
                                 .foregroundStyle(EditorialTheme.ink)
                             Spacer()
                             if store.preferredCategories.isEmpty {
-                                Text("All topics")
+                                Text(store.t("All topics", "Tous les thèmes"))
                                     .font(.system(size: 12))
                                     .foregroundStyle(EditorialTheme.tertiaryInk)
                             }
@@ -83,19 +92,19 @@ struct SettingsSheet: View {
                     .padding(.vertical, 4)
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Followed Keywords")
+                        Text(store.t("Followed Keywords", "Mots-clés suivis"))
                             .font(.system(size: 14, weight: .medium))
                             .foregroundStyle(EditorialTheme.ink)
 
                         HStack(spacing: 8) {
-                            TextField("e.g. AI, ECB, climate…", text: $newFollowedKeyword)
+                            TextField(store.t("e.g. AI, ECB, climate…", "ex. IA, BCE, climat…"), text: $newFollowedKeyword)
                                 .font(.system(size: 14))
                                 .textInputAutocapitalization(.never)
                                 .autocorrectionDisabled()
                                 .submitLabel(.done)
                                 .onSubmit { commitFollowedKeyword() }
 
-                            Button("Add") {
+                            Button(store.t("Add", "Ajouter")) {
                                 commitFollowedKeyword()
                             }
                             .font(.system(size: 13, weight: .semibold))
@@ -121,19 +130,19 @@ struct SettingsSheet: View {
                     .padding(.vertical, 4)
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Muted Keywords")
+                        Text(store.t("Muted Keywords", "Mots-clés masqués"))
                             .font(.system(size: 14, weight: .medium))
                             .foregroundStyle(EditorialTheme.ink)
 
                         HStack(spacing: 8) {
-                            TextField("Hide stories mentioning…", text: $newMutedKeyword)
+                            TextField(store.t("Hide stories mentioning…", "Masquer les articles contenant…"), text: $newMutedKeyword)
                                 .font(.system(size: 14))
                                 .textInputAutocapitalization(.never)
                                 .autocorrectionDisabled()
                                 .submitLabel(.done)
                                 .onSubmit { commitMutedKeyword() }
 
-                            Button("Add") {
+                            Button(store.t("Add", "Ajouter")) {
                                 commitMutedKeyword()
                             }
                             .font(.system(size: 13, weight: .semibold))
@@ -160,38 +169,38 @@ struct SettingsSheet: View {
 
                     Stepper(value: $store.morningBriefLength, in: 5...10) {
                         HStack {
-                            Text("Morning Brief length")
+                            Text(store.t("Morning Brief length", "Longueur du Morning Brief"))
                             Spacer()
-                            Text("\(store.morningBriefLength) stories")
+                            Text(store.t("\(store.morningBriefLength) stories", "\(store.morningBriefLength) articles"))
                                 .foregroundStyle(EditorialTheme.secondaryInk)
                                 .monospacedDigit()
                         }
                     }
 
-                    Toggle("Daily Morning Brief reminder", isOn: $store.morningBriefReminderEnabled)
+                    Toggle(store.t("Daily Morning Brief reminder", "Rappel quotidien Morning Brief"), isOn: $store.morningBriefReminderEnabled)
 
                     if store.morningBriefReminderEnabled {
                         DatePicker(
-                            "Reminder time",
+                            store.t("Reminder time", "Heure du rappel"),
                             selection: reminderTimeBinding,
                             displayedComponents: .hourAndMinute
                         )
                         .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
                     }
                 } header: {
-                    Text("Feed & Morning Brief")
+                    Text(store.t("Feed & Morning Brief", "Fil & Morning Brief"))
                 } footer: {
-                    Text("Preferred topics and followed keywords boost matching stories in your feed and Morning Brief. Muted keywords hide matching stories.")
+                    Text(store.t("Preferred topics and followed keywords boost matching stories in your feed and Morning Brief. Muted keywords hide matching stories.", "Les thèmes préférés et mots-clés suivis mettent en avant les articles correspondants. Les mots-clés masqués les filtrent."))
                 }
 
-                Section("Reading Experience") {
-                    Toggle("Subtle bias indicator in feed", isOn: $store.showBiasInFeed)
-                    Toggle("Open articles in Reader Mode", isOn: $store.openInReaderMode)
-                    Toggle("Include French sources", isOn: $store.includeFrenchNews)
-                    Button("Left, Center & Right Guide") {
+                Section(store.t("Reading Experience", "Lecture")) {
+                    Toggle(store.t("Subtle bias indicator in feed", "Indicateur de biais discret"), isOn: $store.showBiasInFeed)
+                    Toggle(store.t("Open articles in Reader Mode", "Ouvrir en mode Lecteur"), isOn: $store.openInReaderMode)
+                    Toggle(store.t("Include French sources", "Inclure les sources françaises"), isOn: $store.includeFrenchNews)
+                    Button(store.t("Left, Center & Right Guide", "Guide Gauche, Centre & Droite")) {
                         showingVisionGuide = true
                     }
-                    Button("Replay Welcome Tour") {
+                    Button(store.t("Replay Welcome Tour", "Revoir la présentation")) {
                         dismiss()
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
                             NotificationCenter.default.post(name: .siftReplayOnboardingTour, object: nil)
@@ -209,22 +218,22 @@ struct SettingsSheet: View {
                     .autocorrectionDisabled()
 
                     if !store.cloudFeedURL.isEmpty {
-                        Button("Use On-Device Live RSS") {
+                        Button(store.t("Use On-Device Live RSS", "Utiliser le RSS local")) {
                             store.cloudFeedURL = ""
                         }
                     }
                 } header: {
-                    Text("Optional Cloud Pipeline")
+                    Text(store.t("Optional Cloud Pipeline", "Pipeline Cloud (optionnel)"))
                 } footer: {
-                    Text("Leave blank to fetch and cluster live RSS directly on your iPhone. Paste your GitHub Pages feed.json URL to use cloud clustering & Gemini summaries.")
+                    Text(store.t("Leave blank to fetch and cluster live RSS directly on your iPhone. Paste your GitHub Pages feed.json URL to use cloud clustering & Gemini summaries.", "Laissez vide pour récupérer les flux RSS sur l’iPhone, ou collez l’URL feed.json GitHub Pages."))
                 }
 
-                Section("Feed Status") {
-                    LabeledContent("Stories loaded", value: "\(store.stories.count)")
+                Section(store.t("Feed Status", "État du flux")) {
+                    LabeledContent(store.t("Stories loaded", "Articles chargés"), value: "\(store.stories.count)")
                     if !store.generatedAt.isEmpty {
-                        LabeledContent("Last updated", value: EditorialDateParser.relativeString(from: store.generatedAt))
+                        LabeledContent(store.t("Last updated", "Dernière mise à jour"), value: EditorialDateParser.relativeString(from: store.generatedAt))
                     }
-                    Button("Refresh Now") {
+                    Button(store.t("Refresh Now", "Actualiser")) {
                         Task {
                             await store.refresh()
                         }
@@ -232,11 +241,11 @@ struct SettingsSheet: View {
                 }
             }
             .animation(reduceMotion ? .none : EditorialMotion.spring, value: store.morningBriefReminderEnabled)
-            .navigationTitle("Settings")
+            .navigationTitle(store.t("Settings", "Réglages"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") {
+                    Button(store.t("Done", "OK")) {
                         dismiss()
                     }
                     .fontWeight(.semibold)

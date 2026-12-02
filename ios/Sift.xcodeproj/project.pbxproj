@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0E7FD86DDE7A8091AAA78C93 /* AppLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A861E76B054AC27E8B9897 /* AppLocalization.swift */; };
 		1A15ED636BDE063DBBD8EF4E /* StoryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A603F4133A9DBA29BE3C4362 /* StoryRow.swift */; };
 		1C477FD09BEDCADEA87B6FEB /* ThinkerDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A5C3BE8763DF49CE531CD3 /* ThinkerDetailView.swift */; };
 		33BA453B6E65F15024DF1232 /* seed_feed.json in Resources */ = {isa = PBXBuildFile; fileRef = 0CB6D5DF221D349DBC68ED0C /* seed_feed.json */; };
@@ -70,6 +71,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		05A861E76B054AC27E8B9897 /* AppLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLocalization.swift; sourceTree = "<group>"; };
 		08B127D3491D0E77696F1D55 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		09FA43BEDCE51050E9252360 /* SiftWidgetExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SiftWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		0B4010C7BA5B6D0C9DFE0520 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -173,6 +175,7 @@
 			isa = PBXGroup;
 			children = (
 				7E76F31CA460B542FCE82B70 /* AcademicConfrontationService.swift */,
+				05A861E76B054AC27E8B9897 /* AppLocalization.swift */,
 				9C82052290543FD66AB8180E /* LiveTopicSearchService.swift */,
 				35ADDC2D96C971DB974D026D /* NewsStore.swift */,
 				133F91C891C6AE2C4424F646 /* NotificationService.swift */,
@@ -335,6 +338,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				69AE86EA1B9A41BB9E6CB1F1 /* AcademicConfrontationService.swift in Sources */,
+				0E7FD86DDE7A8091AAA78C93 /* AppLocalization.swift in Sources */,
 				A46772F7AD65BAC05E40E5EA /* BiasMicroViews.swift in Sources */,
 				5919B28066421E9ED3B5728A /* EditorialTheme.swift in Sources */,
 				5F6AEADA520E5D8D01291631 /* FeedView.swift in Sources */,

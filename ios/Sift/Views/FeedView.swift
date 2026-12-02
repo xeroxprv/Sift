@@ -261,13 +261,17 @@ struct FeedView: View {
 
                     Spacer()
 
-                    Text(isCaughtUp ? "Caught up" : "\(done)/\(total) read")
+                    Text(isCaughtUp ? store.t("Caught up", "À jour") : store.t("\(done)/\(total) read", "\(done)/\(total) lus"))
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundStyle(EditorialTheme.tertiaryInk)
                 }
 
                 HStack {
-                    Text(isCaughtUp ? "You’ve read today’s \(total) essential stories." : "Today’s \(total) essential stories, summarized.")
+                    Text(
+                        isCaughtUp
+                            ? store.t("You’ve read today’s \(total) essential stories.", "Vous avez lu les \(total) sujets essentiels du jour.")
+                            : store.t("Today’s \(total) essential stories, summarized.", "Les \(total) sujets essentiels du jour, résumés.")
+                    )
                         .font(.system(size: 15.5, weight: .medium, design: .serif))
                         .foregroundStyle(EditorialTheme.ink)
                         .lineLimit(1)

@@ -85,6 +85,7 @@
         showBiasInFeed: true,
         includeFrenchNews: true,
         theme: "auto",
+        language: "en",
         preferredCategories: [],
         followedKeywords: [],
         mutedKeywords: [],
@@ -94,6 +95,34 @@
       loadJSON(STORAGE_KEYS.settings, {})
     )
   };
+
+  function tr(en, fr) {
+    return (state.settings.language || "en") === "fr" ? fr : en;
+  }
+
+  function applyLanguage() {
+    const lang = state.settings.language === "fr" ? "fr" : "en";
+    document.documentElement.lang = lang === "fr" ? "fr-FR" : "en";
+    document.querySelectorAll("[data-i18n-en]").forEach((el) => {
+      const val = lang === "fr" ? el.getAttribute("data-i18n-fr") : el.getAttribute("data-i18n-en");
+      if (val) el.textContent = val;
+    });
+    const tabMap = {
+      today: tr("Today", "À la une"),
+      politics: tr("Politics", "Politique"),
+      saved: tr("Saved", "Enregistrés"),
+      search: tr("Search", "Recherche")
+    };
+    document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => {
+      const span = btn.querySelector("span");
+      const label = tabMap[btn.dataset.tab];
+      if (span && label) span.textContent = label;
+    });
+    const settingsTitle = document.querySelector("#settings-modal .sheet-header h2");
+    if (settingsTitle) settingsTitle.textContent = tr("Settings", "Réglages");
+    const settingsClose = document.getElementById("settings-close");
+    if (settingsClose) settingsClose.textContent = tr("Done", "OK");
+  }
 
   function todayDateKey() {
     return new Date().toISOString().slice(0, 10);
@@ -2101,10 +2130,10 @@
         <button id="open-brief-btn" class="brief-banner-card">
           <div class="brief-banner-top">
             <span>${caughtUp ? "✓" : "☀"} ${escapeHTML(getBriefEditionTitle().toUpperCase())}</span>
-            <span style="color:var(--tertiary);">${caughtUp ? "Caught up" : `${doneCount}/${briefList.length} read`}</span>
+            <span style="color:var(--tertiary);">${caughtUp ? tr("Caught up", "À jour") : tr(`${doneCount}/${briefList.length} read`, `${doneCount}/${briefList.length} lus`)}</span>
           </div>
           <div class="brief-banner-main">
-            <span class="brief-banner-title">${caughtUp ? `You’ve read today’s ${briefList.length} essential stories.` : `Today’s ${briefList.length} essential stories, summarized.`}</span>
+            <span class="brief-banner-title">${caughtUp ? tr(`You’ve read today’s ${briefList.length} essential stories.`, `Vous avez lu les ${briefList.length} sujets essentiels du jour.`) : tr(`Today’s ${briefList.length} essential stories, summarized.`, `Les ${briefList.length} sujets essentiels du jour, résumés.`)}</span>
             <span style="color:var(--secondary);font-size:14px;">→</span>
           </div>
           <div class="brief-progress-bars">
@@ -3680,6 +3709,7 @@
     const toggleBias = document.getElementById("toggle-bias");
     const toggleFrench = document.getElementById("toggle-french");
     const themeSelect = document.getElementById("theme-select");
+    const languageSelect = document.getElementById("language-select");
     const toggleForYou = document.getElementById("toggle-for-you");
     const briefLengthDec = document.getElementById("brief-length-dec");
     const briefLengthInc = document.getElementById("brief-length-inc");
@@ -3769,6 +3799,16 @@
       saveJSON(STORAGE_KEYS.settings, state.settings);
       applyTheme();
     });
+    if (languageSelect) {
+      languageSelect.value = state.settings.language || "en";
+      languageSelect.addEventListener("change", () => {
+        state.settings.language = languageSelect.value === "fr" ? "fr" : "en";
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        applyLanguage();
+        renderAll();
+      });
+    }
+    applyLanguage();
 
     if (toggleForYou) {
       toggleForYou.addEventListener("change", () => {

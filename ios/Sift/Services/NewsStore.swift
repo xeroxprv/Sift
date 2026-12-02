@@ -98,6 +98,13 @@ final class NewsStore: ObservableObject {
             }
         }
     }
+    @Published var appLanguage: AppLanguage {
+        didSet { defaults.set(appLanguage.rawValue, forKey: Keys.appLanguage) }
+    }
+
+    func t(_ en: String, _ fr: String) -> String {
+        L10n.t(en, fr, lang: appLanguage)
+    }
 
     private let defaults = UserDefaults.standard
 
@@ -118,6 +125,7 @@ final class NewsStore: ObservableObject {
         static let briefReminderEnabled = "sift.briefReminderEnabled"
         static let briefReminderHour = "sift.briefReminderHour"
         static let briefReminderMinute = "sift.briefReminderMinute"
+        static let appLanguage = "sift.appLanguage"
     }
 
     init() {
@@ -130,13 +138,15 @@ final class NewsStore: ObservableObject {
             Keys.forYouOnly: false,
             Keys.briefReminderEnabled: false,
             Keys.briefReminderHour: 8,
-            Keys.briefReminderMinute: 0
+            Keys.briefReminderMinute: 0,
+            Keys.appLanguage: AppLanguage.en.rawValue
         ])
 
         self.showBiasInFeed = defaults.bool(forKey: Keys.showBiasInFeed)
         self.openInReaderMode = defaults.bool(forKey: Keys.openInReaderMode)
         self.includeFrenchNews = defaults.bool(forKey: Keys.includeFrenchNews)
         self.cloudFeedURL = defaults.string(forKey: Keys.cloudFeedURL) ?? ""
+        self.appLanguage = AppLanguage(rawValue: defaults.string(forKey: Keys.appLanguage) ?? "en") ?? .en
         let rawCategories = defaults.stringArray(forKey: Keys.preferredCategories) ?? []
         self.preferredCategories = Set(rawCategories.compactMap(NewsCategory.init(rawValue:)))
         self.followedKeywords = defaults.stringArray(forKey: Keys.followedKeywords) ?? []

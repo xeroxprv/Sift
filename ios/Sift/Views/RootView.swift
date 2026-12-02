@@ -19,25 +19,25 @@ struct RootView: View {
         TabView(selection: $selectedTab) {
             FeedView()
                 .tabItem {
-                    Label("Today", systemImage: "newspaper")
+                    Label(store.t("Today", "À la une"), systemImage: "newspaper")
                 }
                 .tag(Tab.today)
 
             PoliticsView()
                 .tabItem {
-                    Label("Politics", systemImage: "building.columns")
+                    Label(store.t("Politics", "Politique"), systemImage: "building.columns")
                 }
                 .tag(Tab.politics)
 
             SavedView()
                 .tabItem {
-                    Label("Saved", systemImage: "bookmark")
+                    Label(store.t("Saved", "Enregistrés"), systemImage: "bookmark")
                 }
                 .tag(Tab.saved)
 
             SearchView()
                 .tabItem {
-                    Label("Search", systemImage: "magnifyingglass")
+                    Label(store.t("Search", "Recherche"), systemImage: "magnifyingglass")
                 }
                 .tag(Tab.search)
         }
