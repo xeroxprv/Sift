@@ -87,7 +87,7 @@ struct PartyDetailView: View {
 
                 Spacer(minLength: 6)
 
-                Text("\(party.proposals.count) proposals")
+                Text("\(party.proposals.count) mesures")
                     .font(.system(size: 11, weight: .medium))
                     .monospacedDigit()
                     .foregroundStyle(EditorialTheme.tertiaryInk)
@@ -115,7 +115,7 @@ struct PartyDetailView: View {
                             .foregroundStyle(EditorialTheme.secondaryInk)
 
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("Official Program Source")
+                            Text("Source du programme officiel")
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(EditorialTheme.ink)
 
@@ -232,7 +232,7 @@ struct PartyDetailView: View {
                 Text(
                     selectedTheme == .all
                         ? "\(filteredProposals.count) measures"
-                        : "\(filteredProposals.count) of \(party.proposals.count)"
+                        : "\(filteredProposals.count) sur \(party.proposals.count)"
                 )
                 .font(.system(size: 11, weight: .medium))
                 .monospacedDigit()
@@ -296,7 +296,7 @@ struct PartyDetailView: View {
                 Text("\(proposal.sources.count) \(proposal.sources.count == 1 ? "source" : "sources")")
                     .monospacedDigit()
                 Text("·")
-                Text("Feasibility & Evidence")
+                Text("Faisabilité & Preuves")
 
                 Spacer(minLength: 6)
 
@@ -321,12 +321,12 @@ struct PartyDetailView: View {
 
     private var emptyThemeState: some View {
         VStack(spacing: 12) {
-            Text("No flagship proposals in \(selectedTheme.displayName)")
+            Text("Aucune mesure phare dans \(selectedTheme.displayName)")
                 .font(.system(size: 16, weight: .semibold, design: .serif))
                 .foregroundStyle(EditorialTheme.ink)
                 .multilineTextAlignment(.center)
 
-            Text("\(party.name) has \(party.proposals.count) proposals across other themes.")
+            Text("\(party.name) compte \(party.proposals.count) mesures sur d’autres thèmes.")
                 .font(EditorialTheme.summaryCopy())
                 .foregroundStyle(EditorialTheme.secondaryInk)
                 .multilineTextAlignment(.center)
@@ -340,7 +340,7 @@ struct PartyDetailView: View {
                     }
                 }
             } label: {
-                Text("Show All Proposals")
+                Text("Afficher toutes les mesures")
                     .font(.system(size: 12.5, weight: .semibold))
                     .foregroundStyle(EditorialTheme.canvas)
                     .padding(.horizontal, 14)

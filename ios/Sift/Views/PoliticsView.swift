@@ -26,9 +26,9 @@ struct PoliticsView: View {
     @State private var activeSafariURL: PoliticsIdentifiableURL?
 
     enum ViewMode: String, CaseIterable, Identifiable {
-        case byParty = "By Party"
-        case byTheme = "By Theme"
-        case compare = "Compare"
+        case byParty = "Par Parti"
+        case byTheme = "Par Thème"
+        case compare = "Comparer"
 
         var id: String { rawValue }
     }
@@ -124,7 +124,7 @@ struct PoliticsView: View {
     private var thinkersSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text("THINKERS & ECONOMIC RESEARCH")
+                Text("PENSEURS & RECHERCHE ÉCONOMIQUE")
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.2)
                     .foregroundStyle(EditorialTheme.secondaryInk)
@@ -216,16 +216,16 @@ struct PoliticsView: View {
                 .overlay(EditorialTheme.hairline.opacity(0.8))
 
             HStack(spacing: 5) {
-                Text("\(thinker.coreIdeas.count) ideas")
+                Text("\(thinker.coreIdeas.count) idées")
                     .monospacedDigit()
                 Text("·")
                     .foregroundStyle(EditorialTheme.tertiaryInk)
-                Text("\(thinker.studies.count) studies")
+                Text("\(thinker.studies.count) études")
                     .monospacedDigit()
                 if !thinker.videos.isEmpty {
                     Text("·")
                         .foregroundStyle(EditorialTheme.tertiaryInk)
-                    Text("\(thinker.videos.count) video")
+                    Text("\(thinker.videos.count) vidéo")
                         .monospacedDigit()
                 }
 
@@ -255,12 +255,12 @@ struct PoliticsView: View {
     private var mastheadHeader: some View {
         HStack(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 3) {
-                Text("FRANCE · PROGRAMS & FEASIBILITY")
+                Text("FRANCE · PROGRAMMES & FAISABILITÉ")
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.4)
                     .foregroundStyle(EditorialTheme.tertiaryInk)
 
-                Text("Politics")
+                Text("Politique")
                     .font(EditorialTheme.mastheadTitle())
                     .foregroundStyle(EditorialTheme.ink)
             }
@@ -273,7 +273,7 @@ struct PoliticsView: View {
                     .tint(EditorialTheme.secondaryInk)
                     .padding(.bottom, 6)
             } else if !politicsStore.parties.isEmpty {
-                Text("\(politicsStore.parties.count) CANDIDATES")
+                Text("\(politicsStore.parties.count) CANDIDATS")
                     .font(.system(size: 10, weight: .semibold))
                     .tracking(1.0)
                     .monospacedDigit()
@@ -375,7 +375,7 @@ struct PoliticsView: View {
                 .font(.system(size: 13.5, weight: .medium))
                 .foregroundStyle(EditorialTheme.tertiaryInk)
 
-            TextField("Search candidates or proposals…", text: $searchText)
+            TextField("Rechercher un candidat ou une mesure…", text: $searchText)
                 .font(.system(size: 14))
                 .foregroundStyle(EditorialTheme.ink)
                 .textInputAutocapitalization(.never)
@@ -417,7 +417,7 @@ struct PoliticsView: View {
             HStack(spacing: 5) {
                 Image(systemName: showSavedOnly ? "bookmark.fill" : "bookmark")
                     .font(.system(size: 11.5, weight: .semibold))
-                Text("Saved")
+                Text("Favoris")
                     .font(.system(size: 12.5, weight: showSavedOnly ? .semibold : .medium))
                 if savedCount > 0 {
                     Text("\(savedCount)")
@@ -489,14 +489,14 @@ struct PoliticsView: View {
                 }
 
                 HStack(alignment: .firstTextBaseline) {
-                    Text(selectedTheme == .all ? "PARTIES & CANDIDATES" : selectedTheme.displayName.uppercased())
+                    Text(selectedTheme == .all ? "PARTIS & CANDIDATS" : selectedTheme.displayName.uppercased())
                         .font(EditorialTheme.metaLabel())
                         .tracking(1.2)
                         .foregroundStyle(EditorialTheme.secondaryInk)
 
                     Spacer()
 
-                    Text("\(items.count) \(items.count == 1 ? "program" : "programs")")
+                    Text("\(items.count) \(items.count == 1 ? "programme" : "programmes")")
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(EditorialTheme.tertiaryInk)
@@ -530,7 +530,7 @@ struct PoliticsView: View {
 
                     Spacer(minLength: 8)
 
-                    Text("\(proposals.count) \(proposals.count == 1 ? "proposal" : "proposals")")
+                    Text("\(proposals.count) \(proposals.count == 1 ? "mesure" : "mesures")")
                         .font(.system(size: 11.5, weight: .semibold))
                         .monospacedDigit()
                         .foregroundStyle(EditorialTheme.tertiaryInk)
@@ -628,7 +628,7 @@ struct PoliticsView: View {
 
                     Spacer()
 
-                    Text("\(items.count) \(items.count == 1 ? "proposal" : "proposals")")
+                    Text("\(items.count) \(items.count == 1 ? "mesure" : "mesures")")
                         .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(EditorialTheme.tertiaryInk)
@@ -716,7 +716,7 @@ struct PoliticsView: View {
                 .padding(.top, 1)
 
             HStack {
-                Text("\(proposal.sources.count) sources · Feasibility & Evidence")
+                Text("\(proposal.sources.count) sources · Faisabilité & Preuves")
                     .font(EditorialTheme.caption())
                     .monospacedDigit()
                     .foregroundStyle(EditorialTheme.tertiaryInk)
@@ -1033,10 +1033,10 @@ struct PoliticsView: View {
 
     private var emptyState: some View {
         VStack(spacing: 10) {
-            Text("No political programs loaded yet")
+            Text("Aucun programme chargé pour le moment")
                 .font(EditorialTheme.cardHeadline())
                 .foregroundStyle(EditorialTheme.ink)
-            Text("Pull down to refresh.")
+            Text("Tirez vers le bas pour actualiser.")
                 .font(EditorialTheme.summaryCopy())
                 .foregroundStyle(EditorialTheme.secondaryInk)
         }
@@ -1046,13 +1046,13 @@ struct PoliticsView: View {
 
     private var noMatchingProposalsState: some View {
         VStack(spacing: 10) {
-            Text(showSavedOnly ? "No saved proposals" : "No proposals in this theme")
+            Text(showSavedOnly ? "Aucune mesure enregistrée" : "Aucune mesure dans ce thème")
                 .font(EditorialTheme.cardHeadline())
                 .foregroundStyle(EditorialTheme.ink)
             Text(
                 showSavedOnly
-                    ? "Tap the bookmark icon on any proposal to save it for quick access."
-                    : "Select another theme filter above to view proposals."
+                    ? "Touchez l’icône marque-page sur une mesure pour la retrouver ici."
+                    : "Sélectionnez un autre thème ci-dessus pour afficher les mesures."
             )
             .font(EditorialTheme.summaryCopy())
             .foregroundStyle(EditorialTheme.secondaryInk)

@@ -4234,7 +4234,21 @@
     document.getElementById("settings-close").addEventListener("click", () => closeModal("settings-modal"));
     document.getElementById("guide-close").addEventListener("click", () => closeModal("guide-modal"));
     document.getElementById("whats-new-close").addEventListener("click", () => closeModal("whats-new-modal"));
-    document.getElementById("whats-new-continue").addEventListener("click", () => closeModal("whats-new-modal"));
+    document.getElementById("whats-new-continue").addEventListener("click", () => {
+      if (historyIndex < UPDATE_RELEASES.length - 1 && historyOpenedFromSettings) {
+        goToHistorySlide(historyIndex + 1);
+      } else {
+        closeModal("whats-new-modal");
+      }
+    });
+    const historyTabs = document.getElementById("whats-new-version-tabs");
+    if (historyTabs) {
+      historyTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-history-ver]");
+        if (!btn) return;
+        goToHistorySlide(Number(btn.dataset.historyVer) || 0);
+      });
+    }
     document.getElementById("open-guide-from-settings").addEventListener("click", () => {
       closeModal("settings-modal");
       openBiasGuide(null);
@@ -4243,6 +4257,13 @@
       closeModal("settings-modal");
       openOnboarding(0);
     });
+    const openHistoryBtn = document.getElementById("open-history-from-settings");
+    if (openHistoryBtn) {
+      openHistoryBtn.addEventListener("click", () => {
+        closeModal("settings-modal");
+        openUpdateHistory(0, true);
+      });
+    }
     document.getElementById("onboarding-skip").addEventListener("click", completeOnboarding);
     document.getElementById("onboarding-prev").addEventListener("click", () => goToOnboardingSlide(onboardingIndex - 1));
     document.getElementById("onboarding-next").addEventListener("click", () => {
@@ -4677,6 +4698,157 @@
     } catch {}
   }
 
+  let historyIndex = 0;
+  let historyOpenedFromSettings = false;
+  const UPDATE_RELEASES = [
+    {
+      version: "V1.5",
+      kickerEn: "SIFT · V1.5 UPDATE",
+      kickerFr: "SIFT · MISE À JOUR V1.5",
+      titleEn: "Hemicycle, Comparator & 6 Thinkers",
+      titleFr: "Hémicycle, Comparateur & 6 Penseurs",
+      items: [
+        {
+          badge: "01",
+          titleEn: "Interactive National Assembly Hemicycle",
+          titleFr: "Hémicycle interactif de l’Assemblée nationale",
+          descEn: "12 parties classified by Conseil d’État order with 144 full untruncated proposals from Votons 2027.",
+          descFr: "12 partis classés selon le Conseil d’État avec 144 mesures complètes sourcées sur Votons 2027."
+        },
+        {
+          badge: "02",
+          titleEn: "1v1 Comparator, Bookmarks & Scorecards",
+          titleFr: "Comparateur 1v1, Favoris & Jauges",
+          descEn: "Compare any two parties by theme, save proposals, and scan Budget, Legal/EU, and Timeline pills.",
+          descFr: "Comparez deux partis par thème, enregistrez vos mesures et scannez les jauges Budget, Légal & UE et Horizon."
+        },
+        {
+          badge: "03",
+          titleEn: "6 Economic & Policy Thinkers",
+          titleFr: "6 Penseurs & Recherche économique",
+          descEn: "Horizontal carousel featuring Hickel, Piketty, Zucman, Tirole, Duflo, and Aghion.",
+          descFr: "Carrousel de dossiers complets : Hickel, Piketty, Zucman, Tirole, Duflo et Aghion."
+        },
+        {
+          badge: "04",
+          titleEn: "Recalibrated Media Grid & Case-by-Case (i)",
+          titleFr: "Grille médias recalibrée & Popup (i)",
+          descEn: "Updated French media placements plus an (i) guide on every story and Morning Brief card.",
+          descFr: "Positionnements médias FR affinés et bouton (i) détaillant le classement au cas par cas."
+        }
+      ]
+    },
+    {
+      version: "V1.4",
+      kickerEn: "SIFT · V1.4 UPDATE",
+      kickerFr: "SIFT · MISE À JOUR V1.4",
+      titleEn: "Morning Brief Swipe & Fact-Checking",
+      titleFr: "Swipe Morning Brief & Fact-Checking",
+      items: [
+        {
+          badge: "01",
+          titleEn: "Instagram-Style Morning Brief",
+          titleFr: "Morning Brief style Stories",
+          descEn: "Responsive horizontal swipe and edge-tap navigation across Morning Brief stories.",
+          descFr: "Navigation fluide par swipe horizontal et tap sur les bords dans le Morning Brief."
+        },
+        {
+          badge: "02",
+          titleEn: "3-Block Fact-Checking",
+          titleFr: "Fact-checking en 3 blocs",
+          descEn: "Separate Empirical Data, Supporting Studies, and Counter-Evidence across CEPII, OFCE & ADEME.",
+          descFr: "Données empiriques, études pour et arguments contre séparés clairement."
+        },
+        {
+          badge: "03",
+          titleEn: "Instant EN / FR Switch",
+          titleFr: "Bascule EN / FR instantanée",
+          descEn: "Full bilingual support across feed, settings, and political research.",
+          descFr: "Support bilingue complet dans le flux, les réglages et les dossiers."
+        }
+      ]
+    },
+    {
+      version: "V1.2",
+      kickerEn: "SIFT · V1.2 UPDATE",
+      kickerFr: "SIFT · MISE À JOUR V1.2",
+      titleEn: "Personalization & Clean Reader",
+      titleFr: "Personnalisation & Lecture épurée",
+      items: [
+        {
+          badge: "01",
+          titleEn: "For You Feed & Brief Length",
+          titleFr: "Flux « Pour vous » & Durée du Brief",
+          descEn: "Follow or mute keywords, pick favorite topics, and customize your 5–10 story Morning Brief.",
+          descFr: "Suivez ou masquez des mots-clés, choisissez vos thèmes et réglez la longueur du Morning Brief."
+        },
+        {
+          badge: "02",
+          titleEn: "Full-Text Clean Reader",
+          titleFr: "Lecteur complet épuré",
+          descEn: "Expandable verbatim summaries with already-read tracking across the app.",
+          descFr: "Résumés complets extensibles avec suivi des articles déjà lus."
+        },
+        {
+          badge: "03",
+          titleEn: "Sharper Multi-Source Clustering",
+          titleFr: "Regroupement multi-sources affiné",
+          descEn: "Tighter headline and entity matching across 80+ international and French outlets.",
+          descFr: "Regroupement plus précis des sujets entre plus de 80 médias."
+        }
+      ]
+    }
+  ];
+
+  function goToHistorySlide(idx) {
+    historyIndex = Math.max(0, Math.min(UPDATE_RELEASES.length - 1, Number(idx) || 0));
+    const rel = UPDATE_RELEASES[historyIndex];
+    const host = document.getElementById("whats-new-slides-host");
+    const dotsEl = document.getElementById("whats-new-dots");
+    const ctaBtn = document.getElementById("whats-new-continue");
+
+    document.querySelectorAll(".history-ver-pill").forEach((btn, i) => {
+      btn.classList.toggle("active", i === historyIndex);
+    });
+    if (dotsEl) {
+      dotsEl.innerHTML = UPDATE_RELEASES.map((_, i) =>
+        `<span class="history-dot ${i === historyIndex ? "active" : ""}"></span>`
+      ).join("");
+    }
+    if (ctaBtn) {
+      if (historyOpenedFromSettings && historyIndex < UPDATE_RELEASES.length - 1) {
+        ctaBtn.textContent = tr("Next Version", "Version précédente");
+      } else {
+        ctaBtn.textContent = tr("Continue Reading", "Continuer la lecture");
+      }
+    }
+    if (host && rel) {
+      host.innerHTML = `
+        <div class="history-slide-enter">
+          <div class="whats-new-kicker">${escapeHTML(tr(rel.kickerEn, rel.kickerFr))}</div>
+          <h3 class="whats-new-title">${escapeHTML(tr(rel.titleEn, rel.titleFr))}</h3>
+          <div class="whats-new-list">
+            ${rel.items.map((item, i) => `
+              <div class="whats-new-item history-card-anim" style="--card-delay:${i * 75}ms;">
+                <span class="whats-new-badge">${escapeHTML(item.badge)}</span>
+                <div class="whats-new-copy">
+                  <h4>${escapeHTML(tr(item.titleEn, item.titleFr))}</h4>
+                  <p>${escapeHTML(tr(item.descEn, item.descFr))}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  function openUpdateHistory(startIndex = 0, fromSettings = false) {
+    historyOpenedFromSettings = fromSettings;
+    openModal("whats-new-modal");
+    goToHistorySlide(startIndex);
+  }
+
   function openBiasGuide(story = null) {
     const contextEl = document.getElementById("guide-story-context");
     const methodEl = document.getElementById("guide-methodology");
@@ -4809,7 +4981,7 @@
       localStorage.setItem(STORAGE_KEYS.whatsNewV15, "1");
       openOnboarding(0);
     } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV15) !== "1") {
-      openModal("whats-new-modal");
+      openUpdateHistory(0, false);
     }
   } catch {}
   loadOutletDirectory();

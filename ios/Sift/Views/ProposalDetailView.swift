@@ -150,7 +150,7 @@ struct ProposalDetailView: View {
                 Text(party.name)
                     .font(.system(size: 15, weight: .semibold, design: .serif))
                     .foregroundStyle(EditorialTheme.ink)
-                Text("Leader · \(party.leader)")
+                Text("Dirigeant · \(party.leader)")
                     .font(EditorialTheme.caption())
                     .foregroundStyle(EditorialTheme.secondaryInk)
             }
@@ -199,7 +199,7 @@ struct ProposalDetailView: View {
                             )
 
                         VStack(alignment: .leading, spacing: 1.5) {
-                            Text("Official Program Source")
+                            Text("Source du programme officiel")
                                 .font(.system(size: 13.5, weight: .semibold))
                                 .foregroundStyle(EditorialTheme.ink)
                             if let host = cleanHost(for: url) {
@@ -236,9 +236,9 @@ struct ProposalDetailView: View {
     private var feasibilitySection: some View {
         let rows: [(icon: String, label: String, value: String)] = [
             ("eurosign.circle", "Budget", proposal.feasibility.budget),
-            ("scale.3d", "Legal & EU Framework", proposal.feasibility.legalAndEU),
-            ("calendar", "Timeline", proposal.feasibility.timeline),
-            ("wrench.and.screwdriver", "Concrete Reality", proposal.feasibility.concreteReality)
+            ("scale.3d", "Cadre Légal & UE", proposal.feasibility.legalAndEU),
+            ("calendar", "Horizon / Délai", proposal.feasibility.timeline),
+            ("wrench.and.screwdriver", "Réalité concrète", proposal.feasibility.concreteReality)
         ].filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
         return VStack(alignment: .leading, spacing: 12) {
@@ -246,7 +246,7 @@ struct ProposalDetailView: View {
                 Image(systemName: "checklist")
                     .font(.system(size: 11.5, weight: .semibold))
                     .foregroundStyle(EditorialTheme.secondaryInk)
-                Text("CONCRETE FEASIBILITY")
+                Text("FAISABILITÉ CONCRÈTE")
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.2)
                     .foregroundStyle(EditorialTheme.secondaryInk)

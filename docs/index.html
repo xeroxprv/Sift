@@ -285,6 +285,11 @@
               <span>Replay Welcome Tour</span>
               <span class="chevron">›</span>
             </button>
+            <div class="hairline-divider"></div>
+            <button id="open-history-from-settings" class="sheet-row action-row">
+              <span data-i18n-en="Update History · V1.5" data-i18n-fr="Historique des mises à jour · V1.5">Update History · V1.5</span>
+              <span class="chevron">›</span>
+            </button>
           </div>
 
           <div id="settings-customize-section" class="sheet-group-label">FEED &amp; MORNING BRIEF</div>
@@ -410,49 +415,17 @@
     <div id="whats-new-modal" class="sheet-backdrop hidden" aria-hidden="true">
       <div class="sheet-panel">
         <header class="sheet-header">
-          <h2 data-i18n-en="What’s New · V1.5" data-i18n-fr="Nouveautés · V1.5">What’s New · V1.5</h2>
+          <h2 id="whats-new-modal-heading" data-i18n-en="Update History · V1.5" data-i18n-fr="Historique · V1.5">Update History · V1.5</h2>
           <button id="whats-new-close" class="done-btn" data-i18n-en="Done" data-i18n-fr="OK">Done</button>
         </header>
         <div class="sheet-body">
-          <div class="whats-new-kicker" data-i18n-en="SIFT · V1.5 UPDATE" data-i18n-fr="SIFT · MISE À JOUR V1.5">SIFT · V1.5 UPDATE</div>
-          <h3 class="whats-new-title" data-i18n-en="What’s New in Sift 1.5" data-i18n-fr="Les nouveautés de Sift 1.5">What’s New in Sift 1.5</h3>
-          <div class="whats-new-list">
-            <div class="whats-new-item">
-              <span class="whats-new-badge">01</span>
-              <div class="whats-new-copy">
-                <h4 data-i18n-en="Politics 2027 &amp; Interactive Hemicycle" data-i18n-fr="Onglet Politique 2027 &amp; Hémicycle interactif">Politics 2027 &amp; Interactive Hemicycle</h4>
-                <p data-i18n-en="Explore all 12 French parties placed on the National Assembly hemicycle (Conseil d’État classification) with 144 full untruncated proposals from Votons 2027." data-i18n-fr="Explorez les 12 partis placés sur l’hémicycle de l’Assemblée nationale (classification Conseil d’État) avec 144 mesures complètes sourcées sur Votons 2027.">Explore all 12 French parties placed on the National Assembly hemicycle (Conseil d’État classification) with 144 full untruncated proposals from Votons 2027.</p>
-              </div>
-            </div>
-            <div class="whats-new-item">
-              <span class="whats-new-badge">02</span>
-              <div class="whats-new-copy">
-                <h4 data-i18n-en="1v1 Party Comparator, Bookmarks &amp; Scorecards" data-i18n-fr="Comparateur 1v1, Favoris &amp; Jauges de faisabilité">1v1 Party Comparator, Bookmarks &amp; Scorecards</h4>
-                <p data-i18n-en="Compare any two parties side-by-side by theme, bookmark key proposals, and scan Budget, Legal/EU, and Timeline feasibility pills at a glance." data-i18n-fr="Comparez deux partis côte à côte par thème, enregistrez vos mesures favorites et consultez les jauges Budget, Cadre légal &amp; UE et Horizon en un coup d’œil.">Compare any two parties side-by-side by theme, bookmark key proposals, and scan Budget, Legal/EU, and Timeline feasibility pills at a glance.</p>
-              </div>
-            </div>
-            <div class="whats-new-item">
-              <span class="whats-new-badge">03</span>
-              <div class="whats-new-copy">
-                <h4 data-i18n-en="6 Economic &amp; Policy Thinkers" data-i18n-fr="6 Penseurs &amp; Recherche économique">6 Economic &amp; Policy Thinkers</h4>
-                <p data-i18n-en="Browse dossiers on Jason Hickel, Thomas Piketty, Gabriel Zucman, Jean Tirole, Esther Duflo, and Philippe Aghion with core proposals, debates, and peer-reviewed studies." data-i18n-fr="Parcourez les dossiers de Jason Hickel, Thomas Piketty, Gabriel Zucman, Jean Tirole, Esther Duflo et Philippe Aghion avec leurs idées phares, débats et études.">Browse dossiers on Jason Hickel, Thomas Piketty, Gabriel Zucman, Jean Tirole, Esther Duflo, and Philippe Aghion with core proposals, debates, and peer-reviewed studies.</p>
-              </div>
-            </div>
-            <div class="whats-new-item">
-              <span class="whats-new-badge">04</span>
-              <div class="whats-new-copy">
-                <h4 data-i18n-en="Recalibrated Media Grid &amp; Case-by-Case (i) Guide" data-i18n-fr="Grille médias recalibrée &amp; Popup (i) au cas par cas">Recalibrated Media Grid &amp; Case-by-Case (i) Guide</h4>
-                <p data-i18n-en="Updated French outlet placements plus an (i) button on every story and Morning Brief card showing why that specific piece was placed where it is, outlet baseline, ownership, and methodology." data-i18n-fr="Positionnements médias FR affinés et bouton (i) sur chaque article et Morning Brief détaillant la raison précise du classement, la ligne habituelle, l’actionnariat et la méthodologie.">Updated French outlet placements plus an (i) button on every story and Morning Brief card showing why that specific piece was placed where it is, outlet baseline, ownership, and methodology.</p>
-              </div>
-            </div>
-            <div class="whats-new-item">
-              <span class="whats-new-badge">05</span>
-              <div class="whats-new-copy">
-                <h4 data-i18n-en="Smoother Morning Brief &amp; Auto-Updates" data-i18n-fr="Morning Brief plus fluide &amp; mises à jour auto">Smoother Morning Brief &amp; Auto-Updates</h4>
-                <p data-i18n-en="Responsive left/right swipe and edge-tap navigation across Morning Brief stories, plus automatic cache refresh when new Sift updates ship." data-i18n-fr="Swipe gauche/droite réactif et tap sur les bords dans le Morning Brief, avec rafraîchissement automatique dès qu’une nouvelle version arrive.">Responsive left/right swipe and edge-tap navigation across Morning Brief stories, plus automatic cache refresh when new Sift updates ship.</p>
-              </div>
-            </div>
+          <div id="whats-new-version-tabs" class="history-version-tabs" role="tablist">
+            <button type="button" class="history-ver-pill active" data-history-ver="0">V1.5</button>
+            <button type="button" class="history-ver-pill" data-history-ver="1">V1.4</button>
+            <button type="button" class="history-ver-pill" data-history-ver="2">V1.2</button>
           </div>
+          <div id="whats-new-slides-host"></div>
+          <div class="history-dots" id="whats-new-dots"></div>
           <button id="whats-new-continue" class="whats-new-cta" data-i18n-en="Continue Reading" data-i18n-fr="Continuer la lecture">Continue Reading</button>
         </div>
       </div>

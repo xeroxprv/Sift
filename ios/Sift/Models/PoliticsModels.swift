@@ -13,7 +13,7 @@ enum PoliticsTheme: String, Codable, CaseIterable, Identifiable, Hashable {
 
     var displayName: String {
         switch self {
-        case .all: return "All"
+        case .all: return "Tous"
         case .economie: return "Économie"
         case .energie: return "Énergie & Climat"
         case .social: return "Social & Retraites"

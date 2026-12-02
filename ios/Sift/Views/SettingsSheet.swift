@@ -7,6 +7,7 @@ struct SettingsSheet: View {
     @Namespace private var languageNamespace
 
     @State private var showingVisionGuide = false
+    @State private var showingUpdateHistory = false
     @State private var newFollowedKeyword = ""
     @State private var newMutedKeyword = ""
 
@@ -188,6 +189,25 @@ struct SettingsSheet: View {
                     }
                     .listRowBackground(EditorialTheme.elevatedSurface)
                     .listRowSeparatorTint(EditorialTheme.hairline)
+
+                    Button {
+                        showingUpdateHistory = true
+                    } label: {
+                        HStack {
+                            Label(
+                                store.t("Update History · V1.5", "Historique des mises à jour · V1.5"),
+                                systemImage: "clock.arrow.circlepath"
+                            )
+                            .font(.system(size: 14.5, weight: .medium))
+                            .foregroundStyle(EditorialTheme.ink)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 11.5, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                        }
+                    }
+                    .listRowBackground(EditorialTheme.elevatedSurface)
+                    .listRowSeparatorTint(EditorialTheme.hairline)
                 } header: {
                     editorialSectionHeader(store.t("Reading Experience", "Lecture"))
                 }
@@ -291,6 +311,10 @@ struct SettingsSheet: View {
             }
             .sheet(isPresented: $showingVisionGuide) {
                 VisionGuideSheet()
+            }
+            .sheet(isPresented: $showingUpdateHistory) {
+                UpdateHistorySheet()
+                    .environmentObject(store)
             }
         }
     }
@@ -657,6 +681,250 @@ struct SettingsSheet: View {
         } else {
             withAnimation(EditorialMotion.snappy) {
                 updates()
+            }
+        }
+    }
+}
+
+// MARK: - Animated Update History Sheet
+
+private struct HistoryRelease: Identifiable {
+    let id: String
+    let versionLabel: String
+    let kicker: String
+    let title: String
+    let features: [(icon: String, title: String, detail: String)]
+}
+
+private struct UpdateHistorySheet: View {
+    @EnvironmentObject private var store: NewsStore
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var currentPage: Int = 0
+
+    private var releases: [HistoryRelease] {
+        [
+            HistoryRelease(
+                id: "v1.5",
+                versionLabel: "V1.5",
+                kicker: store.t("SIFT · V1.5 UPDATE", "SIFT · MISE À JOUR V1.5"),
+                title: store.t("Hemicycle, Comparator & 6 Thinkers", "Hémicycle, Comparateur & 6 Penseurs"),
+                features: [
+                    ("building.columns", store.t("Interactive National Assembly Hemicycle", "Hémicycle interactif de l’Assemblée nationale"), store.t("12 parties classified by Conseil d’État order with 144 full untruncated Votons 2027 proposals.", "12 partis classés selon le Conseil d’État avec 144 mesures complètes sourcées sur Votons 2027.")),
+                    ("arrow.left.arrow.right", store.t("1v1 Comparator, Bookmarks & Scorecards", "Comparateur 1v1, Favoris & Jauges"), store.t("Compare any two parties by theme, bookmark proposals, and scan Budget / Legal / Timeline pills.", "Comparez deux partis par thème, enregistrez vos mesures et scannez les jauges Budget / Légal / Horizon.")),
+                    ("books.vertical.fill", store.t("6 Economic & Policy Thinkers", "6 Penseurs & Recherche économique"), store.t("Horizontal carousel featuring Hickel, Piketty, Zucman, Tirole, Duflo, and Aghion.", "Carrousel de dossiers : Hickel, Piketty, Zucman, Tirole, Duflo et Aghion.")),
+                    ("info.circle", store.t("Recalibrated Media Grid & Case-by-Case (i)", "Grille médias & Popup (i) au cas par cas"), store.t("Updated French media placements with an (i) button on every story and Morning Brief card.", "Positionnements médias FR affinés et bouton (i) sur chaque article et Morning Brief."))
+                ]
+            ),
+            HistoryRelease(
+                id: "v1.4",
+                versionLabel: "V1.4",
+                kicker: store.t("SIFT · V1.4 UPDATE", "SIFT · MISE À JOUR V1.4"),
+                title: store.t("Morning Brief Swipe & Fact-Checking", "Swipe Morning Brief & Fact-Checking"),
+                features: [
+                    ("hand.tap", store.t("Instagram-Style Morning Brief", "Morning Brief style Stories"), store.t("120Hz horizontal swipe and edge-tap navigation between curated Morning Brief stories.", "Navigation fluide par swipe horizontal et tap sur les bords dans le Morning Brief.")),
+                    ("checklist", store.t("3-Block Fact-Checking", "Fact-checking en 3 blocs"), store.t("Separate Empirical Data, Supporting Studies, and Counter-Evidence across CEPII, OFCE & ADEME.", "Données empiriques, études pour et arguments contre séparés clairement.")),
+                    ("globe", store.t("Instant EN / FR Switch", "Bascule EN / FR instantanée"), store.t("Full bilingual support across feed, settings, and political research.", "Support bilingue complet dans le flux, les réglages et les dossiers."))
+                ]
+            ),
+            HistoryRelease(
+                id: "v1.2",
+                versionLabel: "V1.2",
+                kicker: store.t("SIFT · V1.2 UPDATE", "SIFT · MISE À JOUR V1.2"),
+                title: store.t("Personalization & Clean Reader", "Personnalisation & Lecture épurée"),
+                features: [
+                    ("slider.horizontal.3", store.t("For You Feed & Brief Length", "Flux « Pour vous » & Durée du Brief"), store.t("Follow or mute keywords, pick favorite topics, and customize your 5–10 story Morning Brief.", "Suivez ou masquez des mots-clés, choisissez vos thèmes et réglez la longueur du Morning Brief.")),
+                    ("doc.text.magnifyingglass", store.t("Full-Text Clean Reader", "Lecteur complet épuré"), store.t("Expandable verbatim summaries with already-read tracking across the app.", "Résumés complets extensibles avec suivi des articles déjà lus.")),
+                    ("square.stack.3d.up", store.t("Sharper Multi-Source Clustering", "Regroupement multi-sources affiné"), store.t("Tighter headline and entity matching across 80+ international and French outlets.", "Regroupement plus précis des sujets entre plus de 80 médias."))
+                ]
+            )
+        ]
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                HStack(spacing: 8) {
+                    ForEach(Array(releases.enumerated()), id: \.element.id) { idx, rel in
+                        let isSelected = currentPage == idx
+                        Button {
+                            if reduceMotion {
+                                currentPage = idx
+                            } else {
+                                withAnimation(EditorialMotion.spring) {
+                                    currentPage = idx
+                                }
+                            }
+                        } label: {
+                            Text(rel.versionLabel)
+                                .font(.system(size: 12.5, weight: isSelected ? .semibold : .medium))
+                                .foregroundStyle(isSelected ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 6.5)
+                                .background(
+                                    Capsule()
+                                        .fill(isSelected ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
+                                )
+                                .overlay(
+                                    Capsule()
+                                        .stroke(EditorialTheme.hairline, lineWidth: isSelected ? 0 : 0.6)
+                                )
+                        }
+                        .buttonStyle(EditorialPressButtonStyle())
+                    }
+                }
+                .padding(.top, 10)
+                .padding(.bottom, 6)
+
+                TabView(selection: $currentPage) {
+                    ForEach(Array(releases.enumerated()), id: \.element.id) { idx, release in
+                        HistoryReleaseSlide(
+                            release: release,
+                            isActive: currentPage == idx,
+                            reduceMotion: reduceMotion
+                        )
+                        .tag(idx)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .animation(reduceMotion ? .none : EditorialMotion.spring, value: currentPage)
+
+                VStack(spacing: 14) {
+                    HStack(spacing: 7) {
+                        ForEach(0..<releases.count, id: \.self) { idx in
+                            Capsule()
+                                .fill(idx == currentPage ? EditorialTheme.ink : EditorialTheme.hairline)
+                                .frame(width: idx == currentPage ? 22 : 6, height: 6)
+                                .animation(reduceMotion ? .none : EditorialMotion.spring, value: currentPage)
+                        }
+                    }
+
+                    Button {
+                        if currentPage < releases.count - 1 {
+                            if reduceMotion {
+                                currentPage += 1
+                            } else {
+                                withAnimation(EditorialMotion.spring) {
+                                    currentPage += 1
+                                }
+                            }
+                        } else {
+                            dismiss()
+                        }
+                    } label: {
+                        Text(currentPage < releases.count - 1 ? store.t("Next Version", "Version précédente") : store.t("Done", "Fermer"))
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.canvas)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(EditorialTheme.ink)
+                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    }
+                    .buttonStyle(EditorialPressButtonStyle())
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 10)
+                .padding(.bottom, 16)
+                .background(EditorialTheme.canvas)
+            }
+            .background(EditorialTheme.canvas.ignoresSafeArea())
+            .navigationTitle(store.t("Update History", "Historique des mises à jour"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(store.t("Done", "OK")) {
+                        dismiss()
+                    }
+                    .font(.system(size: 14.5, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.ink)
+                }
+            }
+        }
+    }
+}
+
+private struct HistoryReleaseSlide: View {
+    let release: HistoryRelease
+    let isActive: Bool
+    let reduceMotion: Bool
+    @State private var revealed = false
+
+    var body: some View {
+        ScrollView(.vertical, showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(release.kicker)
+                        .font(EditorialTheme.metaLabel())
+                        .tracking(1.4)
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+
+                    Text(release.title)
+                        .font(.system(size: 25, weight: .bold, design: .serif))
+                        .foregroundStyle(EditorialTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .opacity(revealed ? 1 : 0)
+                .offset(y: revealed ? 0 : 12)
+                .animation(reduceMotion ? .none : EditorialMotion.spring, value: revealed)
+
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(Array(release.features.enumerated()), id: \.offset) { idx, item in
+                        HStack(alignment: .top, spacing: 14) {
+                            Image(systemName: item.icon)
+                                .font(.system(size: 16, weight: .medium))
+                                .foregroundStyle(EditorialTheme.ink)
+                                .frame(width: 30, height: 30)
+                                .background(EditorialTheme.canvas)
+                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                                )
+
+                            VStack(alignment: .leading, spacing: 3.5) {
+                                Text(item.title)
+                                    .font(.system(size: 15.5, weight: .semibold, design: .serif))
+                                    .foregroundStyle(EditorialTheme.ink)
+                                    .fixedSize(horizontal: false, vertical: true)
+
+                                Text(item.detail)
+                                    .font(.system(size: 13.5))
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
+                                    .lineSpacing(3)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .padding(14)
+                        .background(EditorialTheme.elevatedSurface)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                        )
+                        .opacity(revealed ? 1 : 0)
+                        .offset(y: revealed ? 0 : 18)
+                        .scaleEffect(revealed ? 1 : 0.97)
+                        .animation(
+                            reduceMotion ? .none : EditorialMotion.spring.delay(Double(idx) * 0.07 + 0.06),
+                            value: revealed
+                        )
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 14)
+            .padding(.bottom, 24)
+        }
+        .onAppear {
+            if isActive { revealed = true }
+        }
+        .onChange(of: isActive) { _, active in
+            if active {
+                revealed = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.04) {
+                    revealed = true
+                }
             }
         }
     }

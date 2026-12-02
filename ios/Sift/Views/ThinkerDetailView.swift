@@ -72,7 +72,7 @@ struct ThinkerDetailView: View {
     private var headerSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text("THINKERS & ECONOMIC RESEARCH")
+                Text("PENSEURS & RECHERCHE ÉCONOMIQUE")
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.2)
                     .foregroundStyle(EditorialTheme.tertiaryInk)
@@ -119,11 +119,11 @@ struct ThinkerDetailView: View {
                 .padding(.top, 2)
 
             HStack(spacing: 8) {
-                Text("\(thinker.coreIdeas.count) proposals")
+                Text("\(thinker.coreIdeas.count) mesures")
                     .monospacedDigit()
                 Text("·")
                     .foregroundStyle(EditorialTheme.tertiaryInk)
-                Text("\(thinker.studies.count) peer-reviewed studies")
+                Text("\(thinker.studies.count) études scientifiques")
                     .monospacedDigit()
                 if !thinker.videos.isEmpty {
                     Text("·")

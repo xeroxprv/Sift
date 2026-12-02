@@ -4431,6 +4431,77 @@ html, body {
   text-decoration: none;
 }
 
+/* Animated Update History in Settings */
+.history-version-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.history-ver-pill {
+  border: 0.6px solid var(--hairline);
+  background: var(--elevated);
+  color: var(--secondary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.history-ver-pill.active {
+  background: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.history-dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px 0 4px;
+}
+
+.history-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hairline);
+  transition: width 220ms var(--ease-editorial), background-color 220ms ease;
+}
+
+.history-dot.active {
+  width: 22px;
+  background: var(--ink);
+}
+
+.history-slide-enter .whats-new-kicker,
+.history-slide-enter .whats-new-title {
+  animation: historyCardReveal 420ms var(--ease-tour) both;
+}
+
+.history-card-anim {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.975);
+  animation: historyCardReveal 460ms var(--ease-tour) forwards;
+  animation-delay: calc(60ms + var(--card-delay, 0ms));
+}
+
+@keyframes historyCardReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
