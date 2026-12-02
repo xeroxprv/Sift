@@ -478,7 +478,7 @@ html, body {
 .surface-card {
   background: var(--elevated);
   border: 0.5px solid var(--hairline);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 15px 16px;
 }
 
@@ -1148,8 +1148,8 @@ html, body {
   text-align: left;
   background: var(--elevated);
   border: 0.5px solid var(--hairline);
-  border-radius: 8px;
-  padding: 14px;
+  border-radius: 12px;
+  padding: 14px 16px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -1219,7 +1219,17 @@ html, body {
   transform: scaleX(1);
 }
 
+#brief-overlay {
+  touch-action: pan-y;
+}
+
+#brief-body {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
 .brief-page-content {
+  min-height: 100%;
   will-change: transform, opacity;
 }
 

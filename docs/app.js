@@ -3692,35 +3692,42 @@
       renderBriefPage(1);
     });
 
-    const briefScroll = document.getElementById("brief-scroll");
-    if (briefScroll) {
+    const briefOverlay = document.getElementById("brief-overlay");
+    const briefBody = document.getElementById("brief-body");
+    if (briefOverlay) {
       let touchStartX = 0;
       let touchStartY = 0;
-      briefScroll.addEventListener("touchstart", (e) => {
-        if (!e.touches || !e.touches[0]) return;
+      let touchStartTime = 0;
+      briefOverlay.addEventListener("touchstart", (e) => {
+        if (!state.briefOpen || !e.touches || e.touches.length !== 1) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
+        touchStartTime = Date.now();
       }, { passive: true });
-      briefScroll.addEventListener("touchend", (e) => {
-        if (!e.changedTouches || !e.changedTouches[0]) return;
+      briefOverlay.addEventListener("touchend", (e) => {
+        if (!state.briefOpen || !e.changedTouches || !e.changedTouches[0]) return;
+        if (e.target.closest("input, select")) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        const dt = Date.now() - touchStartTime;
+        if (dt < 800 && Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy) * 1.15) {
           if (dx < 0) {
             state.briefIndex += 1;
             renderBriefPage(1);
-          } else {
-            state.briefIndex = Math.max(0, state.briefIndex - 1);
+          } else if (state.briefIndex > 0) {
+            state.briefIndex -= 1;
             renderBriefPage(-1);
           }
         }
       }, { passive: true });
-      briefScroll.addEventListener("click", (e) => {
+    }
+    if (briefBody) {
+      briefBody.addEventListener("click", (e) => {
         if (e.target.closest("button, a, input, select")) return;
-        const rect = briefScroll.getBoundingClientRect();
+        const rect = briefBody.getBoundingClientRect();
         const x = e.clientX - rect.left;
-        if (x < rect.width * 0.22) {
-          state.briefIndex = Math.max(0, state.briefIndex - 1);
+        if (x < rect.width * 0.22 && state.briefIndex > 0) {
+          state.briefIndex -= 1;
           renderBriefPage(-1);
         } else if (x > rect.width * 0.78) {
           state.briefIndex += 1;
@@ -4136,7 +4143,16 @@
 
   function registerSW() {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      let swReloading = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!swReloading) {
+          swReloading = true;
+          window.location.reload();
+        }
+      });
+      navigator.serviceWorker.register("./sw.js").then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
     }
   }
 
