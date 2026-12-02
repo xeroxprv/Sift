@@ -1,38 +1,458 @@
 [
   {
-    "id": "9f2ad0816cfe603f",
+    "id": "c4053d2778afda24",
+    "title": "Situation \"absurde\", \"défaillance de l’Etat\"… La droite et l'extrême droite au soutien de Robert Ménard, condamné pour avoir refusé de marier un Algérien sous OQTF",
+    "publishedAt": "2026-12-02T10:20:20Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "59d7b033ded8a0a6",
+    "title": "Banquets du Canon français : La chanson « Bella Ciao » pas forcément antifa ?",
+    "publishedAt": "2026-12-02T10:17:28Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "ccf96c42211aedc5",
+    "title": "Congress forces a reckoning over environmentalism",
+    "publishedAt": "2026-12-02T10:15:04Z",
+    "outlet": "Axios",
+    "region": "global"
+  },
+  {
+    "id": "18f598e96e00fa24",
+    "title": "Warren Buffett, the last value investor",
+    "publishedAt": "2026-12-02T10:10:06Z",
+    "outlet": "Axios",
+    "region": "global"
+  },
+  {
+    "id": "31e52617e17736a2",
+    "title": "Schumer's theory of power",
+    "publishedAt": "2026-12-02T10:10:06Z",
+    "outlet": "Axios",
+    "region": "global"
+  },
+  {
+    "id": "1a19069f9ae4271a",
+    "title": "\"The Axios Show\": Microsoft's AI boss on the thin line between AI wealth and ruin",
+    "publishedAt": "2026-12-02T10:00:11Z",
+    "outlet": "Axios",
+    "region": "global"
+  },
+  {
+    "id": "785cabbbc6156724",
+    "title": "L'acteur britannique Michael Caine, \"géant\" du cinéma, est mort à 93 ans",
+    "publishedAt": "2026-12-02T09:18:05Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
+    "id": "867f3872c71d009b",
+    "title": "\"Sur l'Otan, sur l'Ukraine et sur l'Europe, je souscris à chaque mot de l'accord\" avec LFI pour la présidentielle, affirme Marine Tondelier",
+    "publishedAt": "2026-12-02T08:27:29Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "d25393cb7fee66c0",
     "title": "Le chirurgien Alain Carpentier, pionnier du cœur artificiel, est mort à l'âge de 93 ans",
     "publishedAt": "2026-12-02T07:22:25Z",
     "outlet": "France 24",
     "region": "fr"
   },
   {
-    "id": "917d21b94d572662",
+    "id": "b4ae8e23d426f3df",
+    "title": "Le Pentagone affirme que la Chine a testé une nouvelle arme dans l'espace",
+    "publishedAt": "2026-12-02T11:04:32Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
+    "id": "fe0271757e1fac8a",
+    "title": "Iranian drone that killed six soldiers in Kuwait evaded US defences, Army inquiry says",
+    "publishedAt": "2026-12-02T10:22:45Z",
+    "outlet": "Euronews",
+    "region": "global"
+  },
+  {
+    "id": "cba27e35c20c7866",
+    "title": "China and North Korea draw closer as Xi and Kim agree to deepen cooperation",
+    "publishedAt": "2026-12-02T10:22:26Z",
+    "outlet": "NPR",
+    "region": "global"
+  },
+  {
+    "id": "c237fd4c98f0926c",
     "title": "Liban: nuit de troubles après la présentation devant la justice de cinq membres du Hezbollah",
     "publishedAt": "2026-12-02T07:06:03Z",
     "outlet": "RFI",
     "region": "fr"
   },
   {
-    "id": "1f8ddaee1a548637",
-    "title": "Sur le marché immobilier, les taux d'emprunt atteignent 4% et le nombre de ventes chute",
-    "publishedAt": "2026-12-02T07:36:25Z",
+    "id": "77af76749bee9a37",
+    "title": "États-Unis : un Français de 21 ans, soupçonné d'avoir tué son ex-petite amie, risque la peine de mort",
+    "publishedAt": "2026-12-02T10:01:46Z",
     "outlet": "Franceinfo",
     "region": "fr"
   },
   {
-    "id": "48f29b297f3b70c9",
-    "title": "Senate banking chair ‘prepared to compel’ Lutnick to testify on Nvidia after he backs out",
-    "publishedAt": "2026-12-02T04:20:11Z",
+    "id": "134380e3baff0609",
+    "title": "UE: les véhicules électriques plus vendus que ceux à essence sur douze mois, une première",
+    "publishedAt": "2026-12-02T10:13:32Z",
+    "outlet": "RFI",
+    "region": "fr"
+  },
+  {
+    "id": "9a45347ceca331da",
+    "title": "\"C'est à celui qui sera le mieux placé d'y aller\" : la vice-présidente d'Horizons Christelle Morançais met la pression sur Edouard Philippe pour la présidentielle",
+    "publishedAt": "2026-12-02T09:56:19Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "deae793104d9c287",
+    "title": "Nvidia : Jensen Huang aurait avoué sous serment que des puces ont été détournées vers la Chine",
+    "publishedAt": "2026-12-02T09:36:13Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "b310cb5f452deb9d",
+    "title": "En Californie, les pluies torrentielles sèment la panique, un homme est porté disparu",
+    "publishedAt": "2026-12-02T10:04:01Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "7559968f7a08d299",
+    "title": "Mort de Michael Caine : de \"Zulu\" à \"Batman Begins\", le géant du cinéma britannique en huit films",
+    "publishedAt": "2026-12-02T09:16:16Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "8689f5e3d5172d23",
+    "title": "Cisjordanie : le pape Léon XIV dénonce des attaques «à caractère raciste et antichrétien» contre des lieux de culte",
+    "publishedAt": "2026-12-02T10:51:31Z",
+    "outlet": "Le Figaro",
+    "region": "fr"
+  },
+  {
+    "id": "14fff9ea0c56b5d8",
+    "title": "\"Deux candidats bloqués dans les années 70\" : Jean-Noël Barrot dénonce la volonté de Jean-Luc Mélenchon et de Marine Le Pen de \"faire sortir\" la France de l'Otan",
+    "publishedAt": "2026-12-02T10:40:34Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "57f010f47e686ecc",
+    "title": "La Russie annonce avoir abattu 852 drones ukrainiens dans une vague d'attaques qui a fait trois morts",
+    "publishedAt": "2026-12-02T08:42:47Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "c19b271fa3f06661",
+    "title": "Xi Jinping dit être parvenu à \"d'importants accords\" avec Kim Jong-un lors de sa visite à Pékin",
+    "publishedAt": "2026-12-02T07:59:08Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
+    "id": "59b9e1f4edc490d5",
+    "title": "Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
+    "publishedAt": "2026-12-02T08:28:24Z",
     "outlet": "CNBC",
     "region": "global"
   },
   {
-    "id": "32d4f94b8da64ae7",
-    "title": "The Political Odd Couple Poised to Govern Spain",
-    "publishedAt": "2026-12-02T03:00:00Z",
-    "outlet": "The Wall Street Journal",
+    "id": "4f430b5f6c011cf5",
+    "title": "Fujifilm’s new X-T6 has an upgraded sensor with white pixels that improve autofocus",
+    "publishedAt": "2026-12-02T10:00:00Z",
+    "outlet": "The Verge",
     "region": "global"
+  },
+  {
+    "id": "f6ec8245c15d0bc1",
+    "title": "« Une pure masterclass » : le succès fou du playback de Leïla Bekhti sur du Céline Dion dans « Quotidien »",
+    "publishedAt": "2026-12-02T09:55:30Z",
+    "outlet": "Le Parisien",
+    "region": "fr"
+  },
+  {
+    "id": "a3844a6bb3330a40",
+    "title": "Ayanna Pressley hospitalized with ‘debilitating head pain",
+    "publishedAt": "2026-12-02T03:25:40Z",
+    "outlet": "The Hill",
+    "region": "global"
+  },
+  {
+    "id": "44028d5d267e4343",
+    "title": "Le milliardaire américain Warren Buffett est mort à 96 ans",
+    "publishedAt": "2026-12-02T09:41:59Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "bddf402641b05fe6",
+    "title": "Wildfires as big as 230 football pitches – and other confusing analogies for climate reporting",
+    "publishedAt": "2026-12-02T11:02:46Z",
+    "outlet": "The Conversation",
+    "region": "global"
+  },
+  {
+    "id": "f455e4def8eccd7f",
+    "title": "Pimple-popping videos: the psychology behind the appeal",
+    "publishedAt": "2026-12-02T11:02:14Z",
+    "outlet": "The Conversation",
+    "region": "global"
+  },
+  {
+    "id": "d5190100ebc67258",
+    "title": "Hundreds of black holes are revealing secrets of the universe",
+    "publishedAt": "2026-12-02T11:01:21Z",
+    "outlet": "The Conversation",
+    "region": "global"
+  },
+  {
+    "id": "de2c545c1899b21f",
+    "title": "Congress turns up heat on Nvidia as top lawyer faces questions over suspected Chinese spy ties",
+    "publishedAt": "2026-12-02T11:00:52Z",
+    "outlet": "Fox News",
+    "region": "global"
+  },
+  {
+    "id": "051e7eeb37f3a34f",
+    "title": "Media Research Center urges Federal Trade Commission to open formal investigation into Apple News bias claims",
+    "publishedAt": "2026-12-02T11:00:26Z",
+    "outlet": "Fox News",
+    "region": "global"
+  },
+  {
+    "id": "f514572b76bf280f",
+    "title": "Mother of slain college hockey player allegedly killed by illegal immigrant vows long fight for justice",
+    "publishedAt": "2026-12-02T11:00:25Z",
+    "outlet": "Fox News",
+    "region": "global"
+  },
+  {
+    "id": "af3dfb054f85761e",
+    "title": "Mandatory 18% tip for counter service sparks hot debate as dive bar owner responds",
+    "publishedAt": "2026-12-02T11:00:11Z",
+    "outlet": "Fox News",
+    "region": "global"
+  },
+  {
+    "id": "efca45671c9afa0b",
+    "title": "Bezos vs. Musk and the Battle of the “Space Dorks”",
+    "publishedAt": "2026-12-02T11:00:00Z",
+    "outlet": "Mother Jones",
+    "region": "global"
+  },
+  {
+    "id": "55f291947dfb4661",
+    "title": "Avec l’essai d’Attissogbe contre les Boks, ces exploits jubilatoires du sport français qu’on peut revoir 800 fois",
+    "publishedAt": "2026-12-02T10:58:09Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "2f64765ac1e78490",
+    "title": "Risk of Ukraine war spreading to other countries has grown in an alarming way, Rubio says – Europe live",
+    "publishedAt": "2026-12-02T10:54:26Z",
+    "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
+    "id": "245e8ce419d034f0",
+    "title": "Papua New Guinea rejects Bougainville’s bid for independence in ‘defining moment’ for Pacific nation",
+    "publishedAt": "2026-12-02T04:11:43Z",
+    "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
+    "id": "830423317e1cd5d8",
+    "title": "The Fourth Circuit Returns to Chatrie—This Time Focused on the Warrant",
+    "publishedAt": "2026-12-02T10:48:55Z",
+    "outlet": "Reason",
+    "region": "global"
+  },
+  {
+    "id": "83bd88e9984252ac",
+    "title": "Jumping, hopping and skipping can help over-50s stay independent as they get older – here’s what the evidence says",
+    "publishedAt": "2026-12-02T10:48:37Z",
+    "outlet": "The Conversation",
+    "region": "global"
+  },
+  {
+    "id": "bf7ea61f46ffdb3a",
+    "title": "Audiences TV : « Tom et Lola » en tête sur France 3, Malik Bentalha plus fort qu’Élodie Poux",
+    "publishedAt": "2026-12-02T09:23:03Z",
+    "outlet": "Le Parisien",
+    "region": "fr"
+  },
+  {
+    "id": "1f8acd49b014c39f",
+    "title": "Santé : la Mutualité dénonce un forfait ambulatoire qui va peser sur les séniors",
+    "publishedAt": "2026-12-02T09:22:00Z",
+    "outlet": "Boursorama",
+    "region": "fr"
+  },
+  {
+    "id": "785c3551bed2cdc3",
+    "title": "Germany rejects call for Nato to shoot down Russian missiles over Ukraine",
+    "publishedAt": "2026-12-02T10:40:46Z",
+    "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
+    "id": "0ee711b2833d94b9",
+    "title": "Toulouse : « Tout le monde perd des élèves »… Pas une, pas deux, mais trois écoles maternelles menacées de fermeture",
+    "publishedAt": "2026-12-02T10:40:30Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "98d7bae74150f44d",
+    "title": "Top AI builders are telling us plainly: They don't trust themselves to control what they're making",
+    "publishedAt": "2026-12-02T10:39:56Z",
+    "outlet": "Axios",
+    "region": "global"
+  },
+  {
+    "id": "17c0df3499ea59e6",
+    "title": "Pentagon accuses China of testing a space-based weapon",
+    "publishedAt": "2026-12-02T10:48:10Z",
+    "outlet": "France 24",
+    "region": "global"
+  },
+  {
+    "id": "00f4764286a29a94",
+    "title": "Au Salvador, plus de 500 membres présumés d’un gang jugés collectivement",
+    "publishedAt": "2026-12-02T09:07:12Z",
+    "outlet": "Libération",
+    "region": "fr"
+  },
+  {
+    "id": "412b69dbc1acd77d",
+    "title": "Trump's roadmap to paying for medical AI",
+    "publishedAt": "2026-12-02T10:30:35Z",
+    "outlet": "Axios",
+    "region": "global"
+  },
+  {
+    "id": "77f2977064c08183",
+    "title": "Jensen Huang jugé \"très naïf\" et peu transparent par des poids lourds du Congrès",
+    "publishedAt": "2026-12-02T09:07:46Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
+    "id": "d4b5459bb0609bad",
+    "title": "La scandaleuse déshumanisation des Palestiniens",
+    "publishedAt": "2026-12-02T09:45:08Z",
+    "outlet": "Le Monde",
+    "region": "fr"
+  },
+  {
+    "id": "b13df1722c252f8f",
+    "title": "Mobilisation étudiante : « On voit mal comment l’université pourrait sortir gagnante de ce mouvement »",
+    "publishedAt": "2026-12-02T09:00:02Z",
+    "outlet": "Le Monde",
+    "region": "fr"
+  },
+  {
+    "id": "e9929e31820ca098",
+    "title": "États-Unis : le célèbre investisseur Warren Buffet décède à 96 ans",
+    "publishedAt": "2026-12-02T08:59:48Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
+    "id": "6a58efc97ee61989",
+    "title": "Microsoft veteran reminds devs that version control won't number their releases",
+    "publishedAt": "2026-12-02T10:15:00Z",
+    "outlet": "The Register",
+    "region": "global"
+  },
+  {
+    "id": "8e73af6c2aeaaa89",
+    "title": "Présidentielle 2027 : C’est quoi ces simulateurs prédictifs qui veulent ringardiser les sondages ?",
+    "publishedAt": "2026-12-02T10:11:43Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "99c9a89b7a2cc03c",
+    "title": "Victime d'une fracture du péroné Louis Bielle-Biarrey va être opéré et devrait manquer le prochain Tournoi des Six Nations",
+    "publishedAt": "2026-12-02T08:39:11Z",
+    "outlet": "L'Équipe",
+    "region": "fr"
+  },
+  {
+    "id": "13cacfe24172a2e9",
+    "title": "Une frappe russe sur une gare routière à Kharkiv, dans l'est de l'Ukraine, fait au moins six morts selon les autorités locales",
+    "publishedAt": "2026-12-02T10:18:17Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "1802281ab0ad1c96",
+    "title": "Emmanuel Macron ne ferme pas la porte à une nouvelle candidature à la présidentielle en 2032, sans savoir s'il sera \"la bonne personne au bon moment\"",
+    "publishedAt": "2026-12-02T06:57:10Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "478edc66b44db52d",
+    "title": "Scoop: Sen. Bernie Sanders will declare AI a national emergency on the Senate floor Wednesday.",
+    "publishedAt": "2026-12-02T10:00:10Z",
+    "outlet": "Axios",
+    "region": "global"
+  },
+  {
+    "id": "b0b3451f9cc7fdeb",
+    "title": "House Democrat #260 has a warning for his party",
+    "publishedAt": "2026-12-02T10:00:00Z",
+    "outlet": "Politico",
+    "region": "global"
+  },
+  {
+    "id": "e822ae3fed8ef590",
+    "title": "Le chanteur ougandais Jose Chameleone, très populaire en Afrique de l'Est, est mort à 47 ans",
+    "publishedAt": "2026-12-02T10:07:23Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "ade4d8db66a307fb",
+    "title": "RD Congo : le groupe armé FRN (ex-M23) menace à nouveau la ville d’Uvira",
+    "publishedAt": "2026-12-02T09:48:50Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
+    "id": "3f3978c72a6b8be4",
+    "title": "Senate Democrats move to curb Iran war funds as oil slips past U.S. blockade",
+    "publishedAt": "2026-12-02T06:43:32Z",
+    "outlet": "CNBC",
+    "region": "global"
+  },
+  {
+    "id": "db8e74dbb60acf5c",
+    "title": "Chinese man to be charged with murder after pushing woman onto Tokyo train tracks",
+    "publishedAt": "2026-12-02T07:19:41Z",
+    "outlet": "BBC News",
+    "region": "global"
+  },
+  {
+    "id": "c91de32443934eeb",
+    "title": "Estonie : le retour du \"rideau de fer\" ?",
+    "publishedAt": "2026-12-02T09:40:37Z",
+    "outlet": "France 24",
+    "region": "fr"
   },
   {
     "id": "b4e892b04cec124f",
@@ -42,52 +462,171 @@
     "region": "fr"
   },
   {
-    "id": "8c13d89e626ebbb8",
+    "id": "1e658a6e6ff5647b",
+    "title": "L’amour entre camionneurs est gay dans « Du fioul dans les artères »",
+    "publishedAt": "2026-12-02T09:37:43Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "558f28df682e3baa",
+    "title": "Quiz ‑ Les catalogues de jouets de Noël",
+    "publishedAt": "2026-12-02T09:37:09Z",
+    "outlet": "The Conversation",
+    "region": "fr"
+  },
+  {
+    "id": "90aace830dd2a71a",
+    "title": "L'essor de la pompe à chaleur, considérée comme \"un chauffage d'avenir\" face à la hausse des prix du gaz",
+    "publishedAt": "2026-12-02T08:08:00Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "3effbeada2643bc6",
+    "title": "Un pétrolier transportant du diesel russe s'éloigne des côtes américaines, selon des données maritimes",
+    "publishedAt": "2026-12-02T08:07:23Z",
+    "outlet": "Boursorama",
+    "region": "fr"
+  },
+  {
+    "id": "4b81effc16c62379",
+    "title": "Oxford University Press crowns 'slopaganda' its 2026 Word of the Year",
+    "publishedAt": "2026-12-02T09:31:00Z",
+    "outlet": "The Register",
+    "region": "global"
+  },
+  {
+    "id": "7ae4a552dbbcae33",
+    "title": "What’s wrong with Josh Allen, and can the Bills fix it?",
+    "publishedAt": "2026-12-02T09:30:27Z",
+    "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
+    "id": "a6048a6f0f659e42",
+    "title": "China and North Korea draw closer as Xi says he and Kim agree to deepen cooperation",
+    "publishedAt": "2026-12-02T09:40:35Z",
+    "outlet": "ABC News",
+    "region": "global"
+  },
+  {
+    "id": "fa3cbdb54fb8aa11",
+    "title": "Régulation : l’Arcep a 30 ans et bientôt un nouveau président",
+    "publishedAt": "2026-12-02T07:51:33Z",
+    "outlet": "ZDNET",
+    "region": "fr"
+  },
+  {
+    "id": "9342a58378b3a841",
+    "title": "Île Bougainville : la Papouasie-Nouvelle-Guinée refuse l’indépendance tant attendue",
+    "publishedAt": "2026-12-02T11:03:01Z",
+    "outlet": "La Croix",
+    "region": "fr"
+  },
+  {
+    "id": "d3042263d4a80bb6",
+    "title": "Allegiant Air to install Amazon Leo Wi-Fi, the last major U.S. carrier to add in-flight internet",
+    "publishedAt": "2026-12-02T06:00:01Z",
+    "outlet": "CNBC",
+    "region": "global"
+  },
+  {
+    "id": "540373141229a344",
+    "title": "RD Congo : pourquoi 15 Français ont-ils été arrêtés à Kinshasa ?",
+    "publishedAt": "2026-12-02T09:17:27Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
+    "id": "b17966f076c18cf6",
+    "title": "Sur le marché immobilier, les taux d'emprunt atteignent 4% et le nombre de ventes chute",
+    "publishedAt": "2026-12-02T07:36:25Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "756326c3b954082a",
+    "title": "‘Goldmine’ of data from Gaia telescope unwraps mysteries of Milky Way",
+    "publishedAt": "2026-12-02T09:00:26Z",
+    "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
+    "id": "fd6808f604c83cba",
+    "title": "Incendie de l’hôtel de ville de Namur : la police arrête un suspect tôt ce mercredi matin, il logeait chez un ami",
+    "publishedAt": "2026-12-02T07:34:14Z",
+    "outlet": "RTL Info",
+    "region": "fr"
+  },
+  {
+    "id": "4bfd6131f243e279",
+    "title": "\"C'est l'empereur de Chine\" : Alexandre Boyon et Camille Lacourt ont vibré devant Léon Marchand à Pékin",
+    "publishedAt": "2026-12-02T07:29:10Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "ca39b50c820272e2",
+    "title": "DIRECT. Présidentielle: Gabriel Attal estime qu’un \"mode de départage\" des candidats de la droite et du centre doit être proposé avant Noël",
+    "publishedAt": "2026-12-02T06:01:46Z",
+    "outlet": "BFMTV",
+    "region": "fr"
+  },
+  {
+    "id": "10c046be9da44e8e",
+    "title": "India passes bill to expand Parliament and reserve a third of seats for women",
+    "publishedAt": "2026-12-02T09:02:58Z",
+    "outlet": "NBC News",
+    "region": "global"
+  },
+  {
+    "id": "2bbc3c2c47513e9e",
+    "title": "Factual Clarifications in Khaya v. Cook County",
+    "publishedAt": "2026-12-02T08:43:46Z",
+    "outlet": "Reason",
+    "region": "global"
+  },
+  {
+    "id": "8e80d9f8a3ba7294",
+    "title": "MLB locks out its players in salary cap fight that risks 2027 season",
+    "publishedAt": "2026-12-02T05:29:32Z",
+    "outlet": "NPR",
+    "region": "global"
+  },
+  {
+    "id": "49a5cd15d6b734f9",
     "title": "Emmanuel Macron va annoncer \"dans quelques jours\" la construction de huit nouveaux réacteurs nucléaires en France",
     "publishedAt": "2026-12-02T05:25:34Z",
     "outlet": "Franceinfo",
     "region": "fr"
   },
   {
-    "id": "04f2ab20b34bfb0b",
-    "title": "Le nombre de personnes pauvres en France a bondi de près de 50% en 20 ans pour atteindre 5,6 millions",
-    "publishedAt": "2026-12-02T07:38:38Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "49e09edffc99964c",
-    "title": "La Papouasie-Nouvelle-Guinée rejette l’indépendance de l’île de Bougainville",
-    "publishedAt": "2026-12-02T07:55:53Z",
+    "id": "805c3749191c2c26",
+    "title": "Au deuxième jour du procès des viols de l’école Saint-Genès, le récit de l’alerte ignorée d’une mère d’élève en 2011",
+    "publishedAt": "2026-12-02T07:46:54Z",
     "outlet": "Le Monde",
     "region": "fr"
   },
   {
-    "id": "b302281ad1d7e2d0",
-    "title": "Atlético de Madrid : le curieux nouveau message de Julián Alvarez au FC Barcelone",
-    "publishedAt": "2026-12-02T07:10:00Z",
-    "outlet": "Foot Mercato",
+    "id": "05ba361475e454a4",
+    "title": "L'édito éco du mercredi 02 décembre 2026",
+    "publishedAt": "2026-12-02T06:52:50Z",
+    "outlet": "Radio France",
     "region": "fr"
   },
   {
-    "id": "af0ba859dc306b84",
-    "title": "Asian stocks pick up as AI demand resumes",
-    "publishedAt": "2026-12-02T07:00:51Z",
-    "outlet": "Financial Times",
-    "region": "global"
-  },
-  {
-    "id": "3e603abb7418fa87",
-    "title": "Israël : qui sont ces députés arabes qui pourraient faire tomber Benyamin Netanyahou ?",
-    "publishedAt": "2026-12-02T07:00:13Z",
-    "outlet": "Marianne",
+    "id": "7a6a56d4680f4066",
+    "title": "Pays de Montbéliard. Violent incendie à Hyémondans : une grange de 300 m2 et une maison détruites",
+    "publishedAt": "2026-12-02T06:48:51Z",
+    "outlet": "L'Est Républicain",
     "region": "fr"
   },
   {
-    "id": "85575a4e01456ddb",
-    "title": "\"On a plus que doublé notre activité\" : les centres antipoison débordés, car des IA renvoient presque systématiquement vers eux",
-    "publishedAt": "2026-12-02T05:13:33Z",
-    "outlet": "Franceinfo",
+    "id": "112b125ed6a8e256",
+    "title": "Cinéma: «Les horizons disparus» de Julien Elie, de Boca Chica aux étoiles dans le sillage de Starship",
+    "publishedAt": "2026-12-02T08:25:22Z",
+    "outlet": "RFI",
     "region": "fr"
   },
   {
@@ -98,39 +637,53 @@
     "region": "fr"
   },
   {
-    "id": "11035c1e01d719ab",
-    "title": "Les voitures électriques neuves sont désormais plus vendues que les thermiques en France, mais elles restent très minoritaires sur les routes",
-    "publishedAt": "2026-12-02T05:00:29Z",
+    "id": "bd48c86aaf1685f8",
+    "title": "Golf. À 50 ans, Tiger Woods se dit « excité » à l’idée de reprendre la compétition après deux ans et demi loin des greens…",
+    "publishedAt": "2026-12-02T06:45:05Z",
+    "outlet": "Ouest-France",
+    "region": "fr"
+  },
+  {
+    "id": "ba9c94286d692fb2",
+    "title": "Cinq questions sur le DPI-A, ce test génétique des embryons qu'une proposition de loi veut autoriser en France",
+    "publishedAt": "2026-12-02T05:03:07Z",
     "outlet": "Franceinfo",
     "region": "fr"
   },
   {
-    "id": "9daf91e090e30a8c",
-    "title": "Espagne : Au moins quatre morts et plusieurs blessés dans un incendie près de Barcelone",
-    "publishedAt": "2026-12-02T07:58:31Z",
-    "outlet": "20 Minutes",
+    "id": "b8c324c1b6947a48",
+    "title": "Réseau 2G : Bouygues Telecom et SFR entament la dernière phase de fermeture",
+    "publishedAt": "2026-12-02T06:41:04Z",
+    "outlet": "Univers Freebox",
     "region": "fr"
   },
   {
-    "id": "bd67c38c4931a49e",
-    "title": "EN DIRECT, guerre en Ukraine : l’émissaire américain Jared Kushner évoque des « avancées positives » dans les échanges avec les Européens et les Ukrainiens",
-    "publishedAt": "2026-12-02T06:20:10Z",
-    "outlet": "Le Monde",
+    "id": "30750f637800fff8",
+    "title": "Prix des carburants : voici les tarifs en France ce mercredi 2 décembre 2026",
+    "publishedAt": "2026-12-02T06:37:00Z",
+    "outlet": "Roole Média",
     "region": "fr"
   },
   {
-    "id": "4b4897d2b68fb265",
-    "title": "Papua New Guinea rejects Bougainville’s bid for independence in ‘defining moment’ for Pacific nation",
-    "publishedAt": "2026-12-02T04:11:43Z",
-    "outlet": "The Guardian",
+    "id": "72d60adfa478ac69",
+    "title": "Regulation Set M-D Is Now Live in Pokémon Champions",
+    "publishedAt": "2026-12-02T06:15:25Z",
+    "outlet": "Pokemon.com",
     "region": "global"
   },
   {
-    "id": "ba7e12cc654b0407",
-    "title": "\"C'est l'empereur de Chine\" : Alexandre Boyon et Camille Lacourt ont vibré devant Léon Marchand à Pékin",
-    "publishedAt": "2026-12-02T06:07:00Z",
-    "outlet": "Franceinfo",
+    "id": "26c528e476750752",
+    "title": "Somalie: des frappes de drone «fantômes» dans les montagnes Golis, les Émirats soupçonnés",
+    "publishedAt": "2026-12-02T11:04:33Z",
+    "outlet": "RFI",
     "region": "fr"
+  },
+  {
+    "id": "c5853e36352b2a2f",
+    "title": "El Salvador puts over 500 suspected Barrio 18 gang members on trial",
+    "publishedAt": "2026-12-02T11:02:38Z",
+    "outlet": "Euronews",
+    "region": "global"
   },
   {
     "id": "1e9743e029363f1f",
@@ -140,17 +693,17 @@
     "region": "fr"
   },
   {
-    "id": "ff2fffccdcab951b",
-    "title": "Warren Buffett bet on Japan when few others would. It became a $20 billion triumph",
-    "publishedAt": "2026-12-02T04:21:06Z",
-    "outlet": "CNBC",
-    "region": "global"
+    "id": "54a8fa52cc77eae8",
+    "title": "À 6 ans, il revendait ses chewing-gums à l'unité : le milliardaire Warren Buffett, légende de la bourse, est mort à 96 ans",
+    "publishedAt": "2026-12-02T11:01:15Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
   },
   {
-    "id": "174c3c1b53cf5693",
-    "title": "XV de France : Louis Bielle-Biarrey absent quatre mois après sa blessure contre l’Afrique du Sud",
-    "publishedAt": "2026-12-02T07:25:56Z",
-    "outlet": "20 Minutes",
+    "id": "edcd3bb14532f3f1",
+    "title": "Avec Rayman Legends Retold, la mascotte d’Ubisoft fait un retour en fanfare",
+    "publishedAt": "2026-12-02T11:00:00Z",
+    "outlet": "Numerama",
     "region": "fr"
   },
   {
@@ -161,10 +714,31 @@
     "region": "global"
   },
   {
-    "id": "c043113b5cfa0a1a",
-    "title": "Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy",
-    "publishedAt": "2026-12-02T04:12:42Z",
-    "outlet": "CNBC",
+    "id": "209c874435ef9bdd",
+    "title": "France-Sénégal: une agence russe derrière la fuite de documents militaires confidentiels",
+    "publishedAt": "2026-12-02T06:03:38Z",
+    "outlet": "RFI",
+    "region": "fr"
+  },
+  {
+    "id": "92d0028f9d57e41d",
+    "title": "International efforts intensify to revive stalled Libya talks",
+    "publishedAt": "2026-12-02T10:55:00Z",
+    "outlet": "DW News",
+    "region": "global"
+  },
+  {
+    "id": "e18d3df17283f8a6",
+    "title": "Le Conseil des ministres ouvre la porte à une possible utilisation de l'article 49.3 de la Constitution pour faire adopter le budget 2027",
+    "publishedAt": "2026-12-02T10:52:32Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "3e405e1fa12376f4",
+    "title": "Republicans say Huang was evasive in testimony and had 'wilful blindness' in China spy scandal",
+    "publishedAt": "2026-12-02T10:51:48Z",
+    "outlet": "BBC News",
     "region": "global"
   },
   {
@@ -175,6 +749,27 @@
     "region": "fr"
   },
   {
+    "id": "7c86c646c2551294",
+    "title": "Gironde : visé par des accusations de harcèlement, le vice-président socialiste Jean-François Égron suspendu de ses fonctions exécutives au Département",
+    "publishedAt": "2026-12-02T07:34:59Z",
+    "outlet": "Sud Ouest",
+    "region": "fr"
+  },
+  {
+    "id": "e28e0d9f81baede9",
+    "title": "Rubio warns Ukraine war ‘metastasizing’ across Europe as Russia’s neighbors tighten borders",
+    "publishedAt": "2026-12-02T10:49:20Z",
+    "outlet": "CNBC",
+    "region": "global"
+  },
+  {
+    "id": "8cf02b1adfb03764",
+    "title": "UK to sanction 'Russia's answer' to Starlink satellite system",
+    "publishedAt": "2026-12-02T10:48:04Z",
+    "outlet": "BBC News",
+    "region": "global"
+  },
+  {
     "id": "56c10940fb9682cb",
     "title": "Russie: la chaîne RT ressuscite Dostoïevski en chroniqueur pro-pouvoir",
     "publishedAt": "2026-12-02T07:12:10Z",
@@ -182,10 +777,24 @@
     "region": "fr"
   },
   {
-    "id": "6ec11f4a7d964622",
-    "title": "California officials vote to strip John Wayne's name from airport",
-    "publishedAt": "2026-12-02T02:40:16Z",
-    "outlet": "BBC News",
+    "id": "d52b9394c6142966",
+    "title": "Trump says U.S. doesn't need a deal with Iran to end the war",
+    "publishedAt": "2026-12-02T10:47:01Z",
+    "outlet": "CBS News",
+    "region": "global"
+  },
+  {
+    "id": "58a08cc2c5a76045",
+    "title": "Huang’s Maybach misstep",
+    "publishedAt": "2026-12-02T10:45:00Z",
+    "outlet": "Politico",
+    "region": "global"
+  },
+  {
+    "id": "7d2926275f5a4b3f",
+    "title": "China recently conducted space-based weapons system test, Pentagon says",
+    "publishedAt": "2026-12-02T10:44:02Z",
+    "outlet": "Euronews",
     "region": "global"
   },
   {
@@ -196,6 +805,20 @@
     "region": "fr"
   },
   {
+    "id": "81d317afd3db2da8",
+    "title": "En RDC, une table ronde pour remettre à plat un système fiscal jugé trop lourd et trop dispersé",
+    "publishedAt": "2026-12-02T10:41:28Z",
+    "outlet": "RFI",
+    "region": "fr"
+  },
+  {
+    "id": "6483f86429966a48",
+    "title": "EN DIRECT Guerre en Ukraine : Six morts dans une frappe russe sur une gare routière, les Américains redoutent que le conflit se « métastase »…",
+    "publishedAt": "2026-12-02T05:08:05Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
     "id": "d9d99c72c21e702c",
     "title": "\"On est en train de révolutionner la guerre de demain\" : la France développe son programme d'unité robotique autonome",
     "publishedAt": "2026-12-02T05:41:11Z",
@@ -203,38 +826,45 @@
     "region": "fr"
   },
   {
-    "id": "f923ce205f58281e",
+    "id": "9abafb67132a1ccb",
     "title": "Les actions liées à Donald Trump progressent",
     "publishedAt": "2026-12-02T05:41:09Z",
     "outlet": "Boursorama",
     "region": "fr"
   },
   {
-    "id": "dc9585eda1e9141a",
-    "title": "Ayanna Pressley hospitalized with ‘debilitating head pain",
-    "publishedAt": "2026-12-02T03:25:40Z",
-    "outlet": "The Hill",
+    "id": "f78db196bff7edec",
+    "title": "\"C'est très humiliant d'en être arrivé là\" : à Kiev, la précarité touche de plus en plus de personnes",
+    "publishedAt": "2026-12-02T10:38:43Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "fd9f2c113bfc7a21",
+    "title": "Buffett’s death mourned by business world: ‘We lost a legend’: Live updates",
+    "publishedAt": "2026-12-02T10:38:22Z",
+    "outlet": "CNBC",
     "region": "global"
   },
   {
-    "id": "6a04fbf4fb0e6e68",
-    "title": "Justice Dept. served Nvidia subpoenas related to Megaspeed, formerly run by Alice Huang",
-    "publishedAt": "2026-12-02T04:41:56Z",
-    "outlet": "NBC News",
+    "id": "f7c4202f7c2ff5f5",
+    "title": "S&P 500 futures edge lower after stocks begin December on a positive note: Live updates",
+    "publishedAt": "2026-12-02T10:34:31Z",
+    "outlet": "CNBC",
     "region": "global"
   },
   {
-    "id": "3d9edaffafbb4863",
-    "title": "Milan’s La Scala to drop blackface from Otello for first time in its history",
-    "publishedAt": "2026-12-02T07:00:25Z",
-    "outlet": "The Guardian",
-    "region": "global"
+    "id": "74679a7f683cedd4",
+    "title": "Panne en cours chez OVHcloud : l’hébergeur français rencontre des perturbations majeures",
+    "publishedAt": "2026-12-02T10:33:47Z",
+    "outlet": "Numerama",
+    "region": "fr"
   },
   {
-    "id": "933b510cab247ed2",
-    "title": "EVs outsell petrol cars in EU over a full year for the first time",
-    "publishedAt": "2026-12-02T07:00:23Z",
-    "outlet": "The Guardian",
+    "id": "44550c269eb28d2d",
+    "title": "Sen. Britt talks midterm losses and 2028 strategy over Alabama BBQ",
+    "publishedAt": "2026-12-02T10:24:25Z",
+    "outlet": "Politico",
     "region": "global"
   },
   {
@@ -245,485 +875,51 @@
     "region": "global"
   },
   {
-    "id": "1dc638275f3f240c",
-    "title": "PC gaming, ordinateur portable, composants : 7 idées de cadeaux tech AMD pour Noël [Sponso]",
-    "publishedAt": "2026-12-02T06:47:00Z",
-    "outlet": "Numerama",
-    "region": "fr"
-  },
-  {
-    "id": "6a7869b6c2e64da1",
-    "title": "One person missing and many others rescued as powerful storm hits southern California",
-    "publishedAt": "2026-12-02T06:45:21Z",
-    "outlet": "The Guardian",
+    "id": "d9a45e1bbe361f80",
+    "title": "US considering new Arctic strategy that would push allies to ramp up security spending",
+    "publishedAt": "2026-12-02T10:18:44Z",
+    "outlet": "BBC News",
     "region": "global"
   },
   {
-    "id": "4cd76c5d9722aa6f",
+    "id": "92e15fd78c9c1ce6",
+    "title": "Several injured in fire at Central African Republic facility housing US-deported migrants",
+    "publishedAt": "2026-12-02T10:12:34Z",
+    "outlet": "BBC News",
+    "region": "global"
+  },
+  {
+    "id": "d55c0719a5af867f",
+    "title": "Nvidia CEO Jensen Huang had ‘willful blindness’ on chips and national security, Mast says",
+    "publishedAt": "2026-12-02T03:32:08Z",
+    "outlet": "CNBC",
+    "region": "global"
+  },
+  {
+    "id": "ea4bde0fa9e417bd",
     "title": "Uncrustables shortage risk grows as surging sandwich demand outpaces Smucker plants",
     "publishedAt": "2026-12-01T23:56:35Z",
     "outlet": "Fox Business",
     "region": "global"
   },
   {
-    "id": "2c2eb1f1e3f88c6f",
-    "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
-    "publishedAt": "2026-12-02T05:11:23Z",
-    "outlet": "The New York Times",
+    "id": "6091ae2f61cd4fdb",
+    "title": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
+    "publishedAt": "2026-12-02T10:11:12Z",
+    "outlet": "CNBC",
     "region": "global"
   },
   {
-    "id": "69f5903445a622e8",
-    "title": "Bretagne : « Il va me manquer »… Le dernier gardien de phare a quitté son « bon copain » et pris sa retraite",
-    "publishedAt": "2026-12-02T06:32:36Z",
-    "outlet": "20 Minutes",
-    "region": "fr"
-  },
-  {
-    "id": "61c8a35a8e2ecdad",
-    "title": "«C’est le prix que nous payons pour être avant toute chose palestiniens, puis chrétiens» : en Cisjordanie, des attaques en série contre les églises",
-    "publishedAt": "2026-12-02T05:07:17Z",
+    "id": "07e51238797669e0",
+    "title": "Soupe de nouilles au bœuf, tofu, pains vapeur : la cuisine chinoise au patrimoine immatériel de l'Unesco",
+    "publishedAt": "2026-12-02T08:10:32Z",
     "outlet": "Le Figaro",
-    "region": "fr"
-  },
-  {
-    "id": "d62cb8878c0d129d",
-    "title": "Young people furious after Democrats pick Schumer as majority leader: ‘A vote for the status quo’",
-    "publishedAt": "2026-12-01T23:51:15Z",
-    "outlet": "The Guardian",
-    "region": "global"
-  },
-  {
-    "id": "56a6a506d3b2a19a",
-    "title": "Warren Buffett remembered as 'one of a kind': 'We've lost a legend'",
-    "publishedAt": "2026-12-02T06:29:39Z",
-    "outlet": "Fox Business",
-    "region": "global"
-  },
-  {
-    "id": "f7ee6c94aaa269f6",
-    "title": "Ukraine: la ville de Tcherkassy au centre du pays prise pour cible par la Russie",
-    "publishedAt": "2026-12-02T06:24:53Z",
-    "outlet": "RFI",
-    "region": "fr"
-  },
-  {
-    "id": "a8e77ce1cb73a73c",
-    "title": "Russian Experts Are Helping Iran With ICBM Technologies",
-    "publishedAt": "2026-12-02T05:00:00Z",
-    "outlet": "The Wall Street Journal",
-    "region": "global"
-  },
-  {
-    "id": "6d93d40e09d3a39d",
-    "title": "Les contenus générés par IA et destinés aux clients de l’UE doivent désormais être marqués d’un filigrane",
-    "publishedAt": "2026-12-02T05:00:00Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
-    "id": "13a8cf827bd89da9",
-    "title": "Chili : Les 14 sportifs français accusés d’avoir détérioré un site archéologique sacré devant la justice",
-    "publishedAt": "2026-12-02T06:22:28Z",
-    "outlet": "20 Minutes",
     "region": "fr"
   },
   {
     "id": "116e766eb8bd8270",
     "title": "Présidentielle 2027 : «Début janvier, c’est à celui qui sera le mieux placé d’y aller», le coup de pression de Christelle Morançais à Édouard Philippe",
     "publishedAt": "2026-12-02T08:08:41Z",
-    "outlet": "Le Figaro",
-    "region": "fr"
-  },
-  {
-    "id": "630235fadb360e0c",
-    "title": "Mali: détenu depuis sept mois à la direction de la Sécurité d'État, Mountaga Tall «ne parle pas»",
-    "publishedAt": "2026-12-02T06:07:00Z",
-    "outlet": "RFI",
-    "region": "fr"
-  },
-  {
-    "id": "0051a8fec1e6e027",
-    "title": "« Je regrette d’avoir fait ces études » : Lotfi, jeune graphiste désabusé face à l’essor de l’IA",
-    "publishedAt": "2026-12-02T04:38:00Z",
-    "outlet": "Le Parisien",
-    "region": "fr"
-  },
-  {
-    "id": "e6f9dc9c2f5c7e86",
-    "title": "L'investisseur américain Warren Buffett, l'un des hommes les plus riches de la planète, est mort à l'âge de 96 ans",
-    "publishedAt": "2026-12-02T06:17:19Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "2aa5ec4d91f5cee9",
-    "title": "Beagle sniffing out threats to America's food supply intercepts nearly 15,000 pounds of agricultural products",
-    "publishedAt": "2026-12-02T06:01:18Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "2ae1cbebcd92d28c",
-    "title": "La population des Etats-Unis pourrait connaître un recul historique en 2026, sous l’effet de la politique migratoire de Donald Trump",
-    "publishedAt": "2026-12-02T04:30:39Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
-    "id": "46f970f64ae72c63",
-    "title": "The Best Heretical Ideas in Networking (so far)",
-    "publishedAt": "2026-12-02T05:52:37Z",
-    "outlet": "The Register",
-    "region": "global"
-  },
-  {
-    "id": "95eedb4b500c58dd",
-    "title": "Commissioner letter to fans December 2026",
-    "publishedAt": "2026-12-02T05:08:00Z",
-    "outlet": "MLB.com",
-    "region": "global"
-  },
-  {
-    "id": "5d88cabf931f729e",
-    "title": "House passes BAAJA permitting bill sought by energy, tech sectors",
-    "publishedAt": "2026-12-01T23:04:20Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "40bf5fa8c224985c",
-    "title": "Présidentielle 2027 : Emmanuel Macron, l’impossible retrait",
-    "publishedAt": "2026-12-02T05:00:12Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
-    "id": "929aca7c73b7cc24",
-    "title": "Michael Caine: A Life in Pictures",
-    "publishedAt": "2026-12-02T04:01:00Z",
-    "outlet": "The New York Times",
-    "region": "global"
-  },
-  {
-    "id": "f71d0d3ba728bb78",
-    "title": "In Another Blow to Europe’s Left, Sweden Forms a Center-Right Government",
-    "publishedAt": "2026-12-02T03:46:02Z",
-    "outlet": "The New York Times",
-    "region": "global"
-  },
-  {
-    "id": "fbc10ae76f56e9c4",
-    "title": "Bye-Bye, Bibi",
-    "publishedAt": "2026-12-02T05:05:00Z",
-    "outlet": "The American Conservative",
-    "region": "global"
-  },
-  {
-    "id": "ade0c5a0d2a76647",
-    "title": "Authorities Probe Suspicious Package at U.K. Air Base After Positive Test",
-    "publishedAt": "2026-12-01T22:23:00Z",
-    "outlet": "The Wall Street Journal",
-    "region": "global"
-  },
-  {
-    "id": "9ad49d93b80df36e",
-    "title": "Ukraine’s Libya Attack Exposes Dangers of Western Backing",
-    "publishedAt": "2026-12-02T05:03:00Z",
-    "outlet": "The American Conservative",
-    "region": "global"
-  },
-  {
-    "id": "b8dbd229367cd238",
-    "title": "How Yemen and Lebanon Can Spoil U.S.–Iran Peace",
-    "publishedAt": "2026-12-02T05:03:00Z",
-    "outlet": "The American Conservative",
-    "region": "global"
-  },
-  {
-    "id": "393af2cde6beeb7c",
-    "title": "ABC's Victory Is the Latest in a Long Line of Judicial Rebukes Provoked by Trump's Assaults on Free Speech",
-    "publishedAt": "2026-12-02T05:01:43Z",
-    "outlet": "Reason",
-    "region": "global"
-  },
-  {
-    "id": "55e66ae8a962fbf8",
-    "title": "Israel Likely Committed War Crimes in Lebanon During War With Hezbollah, U.N. Investigation Says",
-    "publishedAt": "2026-12-02T03:34:40Z",
-    "outlet": "The New York Times",
-    "region": "global"
-  },
-  {
-    "id": "1ad968f9f248328f",
-    "title": "Warren Buffett, the billionaire sage of investing, dies at age 96",
-    "publishedAt": "2026-12-02T01:10:27Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "484a507ea1581efe",
-    "title": "Nvidia enters its new era of distraction",
-    "publishedAt": "2026-12-01T22:01:36Z",
-    "outlet": "Axios",
-    "region": "global"
-  },
-  {
-    "id": "e0aff6e9792df849",
-    "title": "Airbus flies autonomous helicopter it thinks could become a mothership for drones",
-    "publishedAt": "2026-12-02T04:40:57Z",
-    "outlet": "The Register",
-    "region": "global"
-  },
-  {
-    "id": "6355fefd98cb4386",
-    "title": "Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
-    "publishedAt": "2026-12-02T08:10:11Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "f7c4202f7c2ff5f5",
-    "title": "S&P 500 futures edge lower after stocks begin December on a positive note: Live updates",
-    "publishedAt": "2026-12-02T08:07:40Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "9ff6e4a6d4214d4b",
-    "title": "Surfers ride through flooded streets as powerful storm hits California",
-    "publishedAt": "2026-12-02T08:04:03Z",
-    "outlet": "Euronews",
-    "region": "global"
-  },
-  {
-    "id": "1b5e0a8dab381830",
-    "title": "Présidentielle 2027 : \"L'union, il y a ceux qui en parlent et il y a ceux qui la font\", lance Marine Tondelier, après le rapprochement des Ecologistes et de LFI",
-    "publishedAt": "2026-12-02T08:03:34Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "f4ce45ea36f96101",
-    "title": "United Nations accuses Israel of committing war crimes in Lebanon",
-    "publishedAt": "2026-12-02T08:00:12Z",
-    "outlet": "CBS News",
-    "region": "global"
-  },
-  {
-    "id": "0d100b5173c618bb",
-    "title": "Origins of Kirk Cousins' Georgia pound cake gift from Falcons staff revealed after Vikings win",
-    "publishedAt": "2026-12-02T04:25:08Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "22de48ff3b21deb0",
-    "title": "Open Thread",
-    "publishedAt": "2026-12-02T08:00:00Z",
-    "outlet": "Reason",
-    "region": "global"
-  },
-  {
-    "id": "eefa00db3daea69a",
-    "title": "Ireland Baldwin gives birth to baby No. 2 with boyfriend RAC",
-    "publishedAt": "2026-12-02T02:59:00Z",
-    "outlet": "Page Six",
-    "region": "global"
-  },
-  {
-    "id": "fce438349820a881",
-    "title": "Warren Buffett, legendary investor and former Berkshire Hathaway CEO, dies at 96",
-    "publishedAt": "2026-12-01T23:21:11Z",
-    "outlet": "France 24",
-    "region": "global"
-  },
-  {
-    "id": "12b921d59225ce40",
-    "title": "Top Republican accuses Jensen Huang of ‘wilful blindness’ after Nvidia CEO appears before House members",
-    "publishedAt": "2026-12-02T04:13:24Z",
-    "outlet": "The Guardian",
-    "region": "global"
-  },
-  {
-    "id": "b7744c62bc50764b",
-    "title": "\"Can you walk on it?\": Trump gifted carpet with his face on it by Azerbaijan's Aliyev",
-    "publishedAt": "2026-12-02T07:47:42Z",
-    "outlet": "Euronews",
-    "region": "global"
-  },
-  {
-    "id": "4902d73f24290311",
-    "title": "Tests des embryons lors de parcours de PMA : la députée Constance de Pélichy dénonce une \"médecine à deux vitesses\"",
-    "publishedAt": "2026-12-02T07:44:48Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "0c92b8515affa047",
-    "title": "Parents sue Google to bar Gemini AI tools from classrooms",
-    "publishedAt": "2026-12-02T02:38:00Z",
-    "outlet": "Reuters",
-    "region": "global"
-  },
-  {
-    "id": "b7e9c7f93d899ba3",
-    "title": "'Gnarly' storm causes flash flooding and rescues across southern California",
-    "publishedAt": "2026-12-02T02:37:27Z",
-    "outlet": "BBC News",
-    "region": "global"
-  },
-  {
-    "id": "5b8356667e09a0ee",
-    "title": "\"La jeunesse se fait taper quand elle s'exprime\", affirme Amine Kessaci en faisant allusion à la mobilisation des lycéens",
-    "publishedAt": "2026-12-02T07:34:46Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "913e692ab26c9e67",
-    "title": "Le Parlement adopte définitivement une loi élargissant l'indemnisation des victimes des essais nucléaires français en Algérie et en Polynésie française",
-    "publishedAt": "2026-12-02T07:32:08Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "72914bfd27e9e85f",
-    "title": "US House of Representatives passes bill to compel the release of more Epstein records",
-    "publishedAt": "2026-12-02T07:25:56Z",
-    "outlet": "Euronews",
-    "region": "global"
-  },
-  {
-    "id": "9692ff2004b7bb0f",
-    "title": "Rockstar a corrigé le bug pour jouer en vue FPS à GTA 6, alors un autre a été trouvé",
-    "publishedAt": "2026-12-02T07:24:31Z",
-    "outlet": "Numerama",
-    "region": "fr"
-  },
-  {
-    "id": "5b2287a63385ce5f",
-    "title": "En direct : des médias houthis font état de frappes saoudiennes sur plusieurs villes du Yémen",
-    "publishedAt": "2026-12-02T04:00:21Z",
-    "outlet": "France 24",
-    "region": "fr"
-  },
-  {
-    "id": "e757d88432339257",
-    "title": "Senators Demand Investigation Into Trump Administration’s Diminished Oversight of Campus Sexual Assaults",
-    "publishedAt": "2026-12-02T00:20:00Z",
-    "outlet": "ProPublica",
-    "region": "global"
-  },
-  {
-    "id": "4d8e48232a81c34b",
-    "title": "Pioneering French cardiac surgeon Alain Carpentier dies at 93",
-    "publishedAt": "2026-12-02T07:13:46Z",
-    "outlet": "France 24",
-    "region": "global"
-  },
-  {
-    "id": "0322b0bcdd65881c",
-    "title": "Iowa Football Inside Top-10 Of College Football Playoff Rankings",
-    "publishedAt": "2026-12-02T00:48:55Z",
-    "outlet": "247Sports",
-    "region": "global"
-  },
-  {
-    "id": "f6e704064fb4fd5c",
-    "title": "\"Willful blindness\": GOP chair rips Nvidia CEO Jensen Huang after 12-hour House grilling",
-    "publishedAt": "2026-12-02T03:32:29Z",
-    "outlet": "Axios",
-    "region": "global"
-  },
-  {
-    "id": "c944a6a3897e1a20",
-    "title": "Huang told lawmakers Vance urged Nvidia board to reinstate him: Khanna",
-    "publishedAt": "2026-12-02T03:26:10Z",
-    "outlet": "Axios",
-    "region": "global"
-  },
-  {
-    "id": "a924c2aceb0ca438",
-    "title": "Europe’s Planet A looks beyond climate tech with new $215M fund",
-    "publishedAt": "2026-12-02T07:00:00Z",
-    "outlet": "TechCrunch",
-    "region": "global"
-  },
-  {
-    "id": "31dd3eeeb74631cd",
-    "title": "Mobilisation du 1er décembre : Beaucoup moins de monde dans la rue, de 48.000 à 100.000 manifestants",
-    "publishedAt": "2026-12-01T20:10:41Z",
-    "outlet": "20 Minutes",
-    "region": "fr"
-  },
-  {
-    "id": "60fa6cf76329eaa2",
-    "title": "Live: Saudi Arabia strikes cities across Yemen, Houthi media reports",
-    "publishedAt": "2026-12-02T06:52:49Z",
-    "outlet": "France 24",
-    "region": "global"
-  },
-  {
-    "id": "acfbe4a3ee352736",
-    "title": "Former cheerleader accused of putting newborn in hospital trash moves to drop murder charge",
-    "publishedAt": "2026-12-02T03:16:36Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "40ca7669d14fb99d",
-    "title": "Senate Democrats move to curb Iran war funds as oil slips past U.S. blockade",
-    "publishedAt": "2026-12-02T06:43:32Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "fc22e7cd2fc5dbed",
-    "title": "Football: Olise, Upamecano, Pavard... French players shine around Europe",
-    "publishedAt": "2026-12-02T06:41:26Z",
-    "outlet": "France 24",
-    "region": "global"
-  },
-  {
-    "id": "9edb0147ad492ee4",
-    "title": "Les Taliban bientôt maîtres de l'ambassade afghane à Paris",
-    "publishedAt": "2026-12-02T06:40:02Z",
-    "outlet": "France 24",
-    "region": "fr"
-  },
-  {
-    "id": "33f735883cfe1966",
-    "title": "Ilhan Omar predicts Trump's 'low quality' renovation projects will 'demolish' themselves",
-    "publishedAt": "2026-12-02T03:03:14Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "a2542fdf8327353b",
-    "title": "Rogan says he will no longer have politicians on his show: ‘It’s dirty business’",
-    "publishedAt": "2026-12-01T23:41:53Z",
-    "outlet": "The Hill",
-    "region": "global"
-  },
-  {
-    "id": "9a746f8553788fd2",
-    "title": "Would Nidal Hasan's execution have deterred more crime",
-    "publishedAt": "2026-12-02T06:32:00Z",
-    "outlet": "DW News",
-    "region": "global"
-  },
-  {
-    "id": "4ebb5e1953e279f5",
-    "title": "Un million de satellites pour l’IA de Musk : l’ESO a calculé le désastre pour l’astronomie",
-    "publishedAt": "2026-12-02T06:31:00Z",
-    "outlet": "Numerama",
-    "region": "fr"
-  },
-  {
-    "id": "07e51238797669e0",
-    "title": "Soupe de nouilles au bœuf, tofu, pains vapeur : la cuisine chinoise au patrimoine immatériel de l'Unesco",
-    "publishedAt": "2026-12-02T08:10:32Z",
     "outlet": "Le Figaro",
     "region": "fr"
   },
@@ -749,6 +945,20 @@
     "region": "fr"
   },
   {
+    "id": "9ff6e4a6d4214d4b",
+    "title": "Surfers ride through flooded streets as powerful storm hits California",
+    "publishedAt": "2026-12-02T08:04:03Z",
+    "outlet": "Euronews",
+    "region": "global"
+  },
+  {
+    "id": "1b5e0a8dab381830",
+    "title": "Présidentielle 2027 : \"L'union, il y a ceux qui en parlent et il y a ceux qui la font\", lance Marine Tondelier, après le rapprochement des Ecologistes et de LFI",
+    "publishedAt": "2026-12-02T08:03:34Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
     "id": "425877c133d87978",
     "title": "«En Bretagne, il y a une tradition des banquets, et ça s’appelle des fest-noz» : à Vannes, l’édition du Canon français déjà sous tension",
     "publishedAt": "2026-12-02T08:03:00Z",
@@ -770,10 +980,10 @@
     "region": "fr"
   },
   {
-    "id": "6cfdc93f51993b9e",
-    "title": "Trump and Hegseth’s comments could help the Fort Hood shooter avoid execution",
-    "publishedAt": "2026-12-02T01:20:23Z",
-    "outlet": "AP News",
+    "id": "f4ce45ea36f96101",
+    "title": "United Nations accuses Israel of committing war crimes in Lebanon",
+    "publishedAt": "2026-12-02T08:00:12Z",
+    "outlet": "CBS News",
     "region": "global"
   },
   {
@@ -805,6 +1015,13 @@
     "region": "fr"
   },
   {
+    "id": "22de48ff3b21deb0",
+    "title": "Open Thread",
+    "publishedAt": "2026-12-02T08:00:00Z",
+    "outlet": "Reason",
+    "region": "global"
+  },
+  {
     "id": "e67095a3d790e543",
     "title": "Dear Abby: Is it wrong to keep my secret relationship going when I want it to end?",
     "publishedAt": "2026-12-02T08:00:00Z",
@@ -819,24 +1036,24 @@
     "region": "fr"
   },
   {
-    "id": "4592564a0db535a8",
-    "title": "Any country with a threat in its airspace has a right to knock it down, says Rubio",
-    "publishedAt": "2026-12-02T01:17:14Z",
-    "outlet": "Reuters",
-    "region": "global"
+    "id": "9daf91e090e30a8c",
+    "title": "Espagne : Au moins quatre morts et plusieurs blessés dans un incendie près de Barcelone",
+    "publishedAt": "2026-12-02T07:58:31Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "49e09edffc99964c",
+    "title": "La Papouasie-Nouvelle-Guinée rejette l’indépendance de l’île de Bougainville",
+    "publishedAt": "2026-12-02T07:55:53Z",
+    "outlet": "Le Monde",
+    "region": "fr"
   },
   {
     "id": "d2dd2a5ec831fdfd",
     "title": "Un homme se jette dans la Maine à Angers : malgré des moyens importants mobilisés par les pompiers pour le secourir, il reste introuvable",
     "publishedAt": "2026-12-02T07:55:32Z",
     "outlet": "Ouest-France",
-    "region": "fr"
-  },
-  {
-    "id": "fe74f01423c9417d",
-    "title": "EXCLUSIF - Présidentielle 2027 : Lisnard au second tour en cas de candidature unique droite-centre",
-    "publishedAt": "2026-12-02T04:34:20Z",
-    "outlet": "Sud Radio",
     "region": "fr"
   },
   {
@@ -861,31 +1078,17 @@
     "region": "global"
   },
   {
-    "id": "ed2786420c7e9069",
-    "title": "Football : Olise, Upamecano, Pavard... Les Français brillent en Europe",
-    "publishedAt": "2026-12-02T06:08:07Z",
-    "outlet": "France 24",
-    "region": "fr"
+    "id": "b7744c62bc50764b",
+    "title": "\"Can you walk on it?\": Trump gifted carpet with his face on it by Azerbaijan's Aliyev",
+    "publishedAt": "2026-12-02T07:47:42Z",
+    "outlet": "Euronews",
+    "region": "global"
   },
   {
-    "id": "7ab25c503dd17787",
-    "title": "Au volant du Volkswagen ID. Cross : j’ai été surprise par son confort pour ce gabarit",
-    "publishedAt": "2026-12-02T06:07:00Z",
-    "outlet": "Numerama",
-    "region": "fr"
-  },
-  {
-    "id": "c9be0edb212e4909",
-    "title": "Au deuxième jour du procès des viols de l’école Saint-Genès, le récit de l’alerte ignorée d’une mère d’élève en 2011",
-    "publishedAt": "2026-12-02T07:46:55Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
-    "id": "dbe3fc3b8ed0e1af",
-    "title": "Le milliardaire américain Warren Buffett, grand oracle de la finance, est mort",
-    "publishedAt": "2026-12-01T23:25:26Z",
-    "outlet": "France 24",
+    "id": "4902d73f24290311",
+    "title": "Tests des embryons lors de parcours de PMA : la députée Constance de Pélichy dénonce une \"médecine à deux vitesses\"",
+    "publishedAt": "2026-12-02T07:44:48Z",
+    "outlet": "Franceinfo",
     "region": "fr"
   },
   {
@@ -901,6 +1104,216 @@
     "publishedAt": "2026-12-02T07:41:46Z",
     "outlet": "BFMTV",
     "region": "fr"
+  },
+  {
+    "id": "04f2ab20b34bfb0b",
+    "title": "Le nombre de personnes pauvres en France a bondi de près de 50% en 20 ans pour atteindre 5,6 millions",
+    "publishedAt": "2026-12-02T07:38:38Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "5b8356667e09a0ee",
+    "title": "\"La jeunesse se fait taper quand elle s'exprime\", affirme Amine Kessaci en faisant allusion à la mobilisation des lycéens",
+    "publishedAt": "2026-12-02T07:34:46Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "913e692ab26c9e67",
+    "title": "Le Parlement adopte définitivement une loi élargissant l'indemnisation des victimes des essais nucléaires français en Algérie et en Polynésie française",
+    "publishedAt": "2026-12-02T07:32:08Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "174c3c1b53cf5693",
+    "title": "XV de France : Louis Bielle-Biarrey absent quatre mois après sa blessure contre l’Afrique du Sud",
+    "publishedAt": "2026-12-02T07:25:56Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "72914bfd27e9e85f",
+    "title": "US House of Representatives passes bill to compel the release of more Epstein records",
+    "publishedAt": "2026-12-02T07:25:56Z",
+    "outlet": "Euronews",
+    "region": "global"
+  },
+  {
+    "id": "9692ff2004b7bb0f",
+    "title": "Rockstar a corrigé le bug pour jouer en vue FPS à GTA 6, alors un autre a été trouvé",
+    "publishedAt": "2026-12-02T07:24:31Z",
+    "outlet": "Numerama",
+    "region": "fr"
+  },
+  {
+    "id": "4d8e48232a81c34b",
+    "title": "Pioneering French cardiac surgeon Alain Carpentier dies at 93",
+    "publishedAt": "2026-12-02T07:13:46Z",
+    "outlet": "France 24",
+    "region": "global"
+  },
+  {
+    "id": "b302281ad1d7e2d0",
+    "title": "Atlético de Madrid : le curieux nouveau message de Julián Alvarez au FC Barcelone",
+    "publishedAt": "2026-12-02T07:10:00Z",
+    "outlet": "Foot Mercato",
+    "region": "fr"
+  },
+  {
+    "id": "af0ba859dc306b84",
+    "title": "Asian stocks pick up as AI demand resumes",
+    "publishedAt": "2026-12-02T07:00:51Z",
+    "outlet": "Financial Times",
+    "region": "global"
+  },
+  {
+    "id": "3d9edaffafbb4863",
+    "title": "Milan’s La Scala to drop blackface from Otello for first time in its history",
+    "publishedAt": "2026-12-02T07:00:25Z",
+    "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
+    "id": "933b510cab247ed2",
+    "title": "EVs outsell petrol cars in EU over a full year for the first time",
+    "publishedAt": "2026-12-02T07:00:23Z",
+    "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
+    "id": "3e603abb7418fa87",
+    "title": "Israël : qui sont ces députés arabes qui pourraient faire tomber Benyamin Netanyahou ?",
+    "publishedAt": "2026-12-02T07:00:13Z",
+    "outlet": "Marianne",
+    "region": "fr"
+  },
+  {
+    "id": "a924c2aceb0ca438",
+    "title": "Europe’s Planet A looks beyond climate tech with new $215M fund",
+    "publishedAt": "2026-12-02T07:00:00Z",
+    "outlet": "TechCrunch",
+    "region": "global"
+  },
+  {
+    "id": "60fa6cf76329eaa2",
+    "title": "Live: Saudi Arabia strikes cities across Yemen, Houthi media reports",
+    "publishedAt": "2026-12-02T06:52:49Z",
+    "outlet": "France 24",
+    "region": "global"
+  },
+  {
+    "id": "1dc638275f3f240c",
+    "title": "PC gaming, ordinateur portable, composants : 7 idées de cadeaux tech AMD pour Noël [Sponso]",
+    "publishedAt": "2026-12-02T06:47:00Z",
+    "outlet": "Numerama",
+    "region": "fr"
+  },
+  {
+    "id": "6a7869b6c2e64da1",
+    "title": "One person missing and many others rescued as powerful storm hits southern California",
+    "publishedAt": "2026-12-02T06:45:21Z",
+    "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
+    "id": "fc22e7cd2fc5dbed",
+    "title": "Football: Olise, Upamecano, Pavard... French players shine around Europe",
+    "publishedAt": "2026-12-02T06:41:26Z",
+    "outlet": "France 24",
+    "region": "global"
+  },
+  {
+    "id": "9edb0147ad492ee4",
+    "title": "Les Taliban bientôt maîtres de l'ambassade afghane à Paris",
+    "publishedAt": "2026-12-02T06:40:02Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
+    "id": "69f5903445a622e8",
+    "title": "Bretagne : « Il va me manquer »… Le dernier gardien de phare a quitté son « bon copain » et pris sa retraite",
+    "publishedAt": "2026-12-02T06:32:36Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "9a746f8553788fd2",
+    "title": "Would Nidal Hasan's execution have deterred more crime",
+    "publishedAt": "2026-12-02T06:32:00Z",
+    "outlet": "DW News",
+    "region": "global"
+  },
+  {
+    "id": "4ebb5e1953e279f5",
+    "title": "Un million de satellites pour l’IA de Musk : l’ESO a calculé le désastre pour l’astronomie",
+    "publishedAt": "2026-12-02T06:31:00Z",
+    "outlet": "Numerama",
+    "region": "fr"
+  },
+  {
+    "id": "56a6a506d3b2a19a",
+    "title": "Warren Buffett remembered as 'one of a kind': 'We've lost a legend'",
+    "publishedAt": "2026-12-02T06:29:39Z",
+    "outlet": "Fox Business",
+    "region": "global"
+  },
+  {
+    "id": "f7ee6c94aaa269f6",
+    "title": "Ukraine: la ville de Tcherkassy au centre du pays prise pour cible par la Russie",
+    "publishedAt": "2026-12-02T06:24:53Z",
+    "outlet": "RFI",
+    "region": "fr"
+  },
+  {
+    "id": "13a8cf827bd89da9",
+    "title": "Chili : Les 14 sportifs français accusés d’avoir détérioré un site archéologique sacré devant la justice",
+    "publishedAt": "2026-12-02T06:22:28Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "bd67c38c4931a49e",
+    "title": "EN DIRECT, guerre en Ukraine : l’émissaire américain Jared Kushner évoque des « avancées positives » dans les échanges avec les Européens et les Ukrainiens",
+    "publishedAt": "2026-12-02T06:20:10Z",
+    "outlet": "Le Monde",
+    "region": "fr"
+  },
+  {
+    "id": "e6f9dc9c2f5c7e86",
+    "title": "L'investisseur américain Warren Buffett, l'un des hommes les plus riches de la planète, est mort à l'âge de 96 ans",
+    "publishedAt": "2026-12-02T06:17:19Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "ed2786420c7e9069",
+    "title": "Football : Olise, Upamecano, Pavard... Les Français brillent en Europe",
+    "publishedAt": "2026-12-02T06:08:07Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
+    "id": "630235fadb360e0c",
+    "title": "Mali: détenu depuis sept mois à la direction de la Sécurité d'État, Mountaga Tall «ne parle pas»",
+    "publishedAt": "2026-12-02T06:07:00Z",
+    "outlet": "RFI",
+    "region": "fr"
+  },
+  {
+    "id": "7ab25c503dd17787",
+    "title": "Au volant du Volkswagen ID. Cross : j’ai été surprise par son confort pour ce gabarit",
+    "publishedAt": "2026-12-02T06:07:00Z",
+    "outlet": "Numerama",
+    "region": "fr"
+  },
+  {
+    "id": "2aa5ec4d91f5cee9",
+    "title": "Beagle sniffing out threats to America's food supply intercepts nearly 15,000 pounds of agricultural products",
+    "publishedAt": "2026-12-02T06:01:18Z",
+    "outlet": "Fox News",
+    "region": "global"
   },
   {
     "id": "83897e653aad49c7",
@@ -928,6 +1341,13 @@
     "title": "Knicks fail to get to free-throw line for entire second half in loss to Bulls: ‘A little puzzling’",
     "publishedAt": "2026-12-02T05:54:25Z",
     "outlet": "New York Post",
+    "region": "global"
+  },
+  {
+    "id": "46f970f64ae72c63",
+    "title": "The Best Heretical Ideas in Networking (so far)",
+    "publishedAt": "2026-12-02T05:52:37Z",
+    "outlet": "The Register",
     "region": "global"
   },
   {
@@ -1057,13 +1477,6 @@
     "region": "fr"
   },
   {
-    "id": "b59fe98e9bef02c6",
-    "title": "MLB locks out its players in salary cap fight that risks 2027 season",
-    "publishedAt": "2026-12-02T05:29:32Z",
-    "outlet": "NPR",
-    "region": "global"
-  },
-  {
     "id": "e151c92ec1600d2c",
     "title": "«Le plus grand investisseur de tous les temps», «unique en son genre»… Les hommages affluent après la mort de Warren Buffett",
     "publishedAt": "2026-12-02T05:28:19Z",
@@ -1106,11 +1519,25 @@
     "region": "fr"
   },
   {
+    "id": "85575a4e01456ddb",
+    "title": "\"On a plus que doublé notre activité\" : les centres antipoison débordés, car des IA renvoient presque systématiquement vers eux",
+    "publishedAt": "2026-12-02T05:13:33Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
     "id": "bc873b286c7cb192",
     "title": "\"On a plus que doublé notre activité\" : les centres antipoison débordés par les appels liés à l'IA",
     "publishedAt": "2026-12-02T05:13:33Z",
     "outlet": "Franceinfo",
     "region": "fr"
+  },
+  {
+    "id": "2c2eb1f1e3f88c6f",
+    "title": "Israel’s Eisenkot Poised to Form New Government Without Netanyahu",
+    "publishedAt": "2026-12-02T05:11:23Z",
+    "outlet": "The New York Times",
+    "region": "global"
   },
   {
     "id": "b272938391792cc4",
@@ -1120,6 +1547,41 @@
     "region": "fr"
   },
   {
+    "id": "95eedb4b500c58dd",
+    "title": "Commissioner letter to fans December 2026",
+    "publishedAt": "2026-12-02T05:08:00Z",
+    "outlet": "MLB.com",
+    "region": "global"
+  },
+  {
+    "id": "61c8a35a8e2ecdad",
+    "title": "«C’est le prix que nous payons pour être avant toute chose palestiniens, puis chrétiens» : en Cisjordanie, des attaques en série contre les églises",
+    "publishedAt": "2026-12-02T05:07:17Z",
+    "outlet": "Le Figaro",
+    "region": "fr"
+  },
+  {
+    "id": "fbc10ae76f56e9c4",
+    "title": "Bye-Bye, Bibi",
+    "publishedAt": "2026-12-02T05:05:00Z",
+    "outlet": "The American Conservative",
+    "region": "global"
+  },
+  {
+    "id": "9ad49d93b80df36e",
+    "title": "Ukraine’s Libya Attack Exposes Dangers of Western Backing",
+    "publishedAt": "2026-12-02T05:03:00Z",
+    "outlet": "The American Conservative",
+    "region": "global"
+  },
+  {
+    "id": "b8dbd229367cd238",
+    "title": "How Yemen and Lebanon Can Spoil U.S.–Iran Peace",
+    "publishedAt": "2026-12-02T05:03:00Z",
+    "outlet": "The American Conservative",
+    "region": "global"
+  },
+  {
     "id": "5880b7c920423aeb",
     "title": "Jusqu’à combien devra-t-on payer l’eau dans le futur ?",
     "publishedAt": "2026-12-02T05:02:36Z",
@@ -1127,9 +1589,30 @@
     "region": "fr"
   },
   {
+    "id": "393af2cde6beeb7c",
+    "title": "ABC's Victory Is the Latest in a Long Line of Judicial Rebukes Provoked by Trump's Assaults on Free Speech",
+    "publishedAt": "2026-12-02T05:01:43Z",
+    "outlet": "Reason",
+    "region": "global"
+  },
+  {
+    "id": "11035c1e01d719ab",
+    "title": "Les voitures électriques neuves sont désormais plus vendues que les thermiques en France, mais elles restent très minoritaires sur les routes",
+    "publishedAt": "2026-12-02T05:00:29Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
     "id": "5cb6b4efe447264c",
     "title": "« On nous a dit qu’il fallait doubler les postes d’insertion, et maintenant, qu’il faut tout stopper » : les structures d’insertion vers l’emploi déstabilisées par les baisses de financement de l’Etat",
     "publishedAt": "2026-12-02T05:00:22Z",
+    "outlet": "Le Monde",
+    "region": "fr"
+  },
+  {
+    "id": "40bf5fa8c224985c",
+    "title": "Présidentielle 2027 : Emmanuel Macron, l’impossible retrait",
+    "publishedAt": "2026-12-02T05:00:12Z",
     "outlet": "Le Monde",
     "region": "fr"
   },
@@ -1162,11 +1645,39 @@
     "region": "fr"
   },
   {
+    "id": "a8e77ce1cb73a73c",
+    "title": "Russian Experts Are Helping Iran With ICBM Technologies",
+    "publishedAt": "2026-12-02T05:00:00Z",
+    "outlet": "The Wall Street Journal",
+    "region": "global"
+  },
+  {
+    "id": "6d93d40e09d3a39d",
+    "title": "Les contenus générés par IA et destinés aux clients de l’UE doivent désormais être marqués d’un filigrane",
+    "publishedAt": "2026-12-02T05:00:00Z",
+    "outlet": "Le Monde",
+    "region": "fr"
+  },
+  {
     "id": "2e313fc1c460c83c",
     "title": "L’Amazonie brésilienne a subi un nombre record d’incendies pour un mois de novembre en vingt-deux ans",
     "publishedAt": "2026-12-02T04:58:56Z",
     "outlet": "Le Monde",
     "region": "fr"
+  },
+  {
+    "id": "6a04fbf4fb0e6e68",
+    "title": "Justice Dept. served Nvidia subpoenas related to Megaspeed, formerly run by Alice Huang",
+    "publishedAt": "2026-12-02T04:41:56Z",
+    "outlet": "NBC News",
+    "region": "global"
+  },
+  {
+    "id": "e0aff6e9792df849",
+    "title": "Airbus flies autonomous helicopter it thinks could become a mothership for drones",
+    "publishedAt": "2026-12-02T04:40:57Z",
+    "outlet": "The Register",
+    "region": "global"
   },
   {
     "id": "ba6d16f48ef8db19",
@@ -1183,10 +1694,31 @@
     "region": "global"
   },
   {
+    "id": "0051a8fec1e6e027",
+    "title": "« Je regrette d’avoir fait ces études » : Lotfi, jeune graphiste désabusé face à l’essor de l’IA",
+    "publishedAt": "2026-12-02T04:38:00Z",
+    "outlet": "Le Parisien",
+    "region": "fr"
+  },
+  {
+    "id": "fe74f01423c9417d",
+    "title": "EXCLUSIF - Présidentielle 2027 : Lisnard au second tour en cas de candidature unique droite-centre",
+    "publishedAt": "2026-12-02T04:34:20Z",
+    "outlet": "Sud Radio",
+    "region": "fr"
+  },
+  {
     "id": "a5e096d11de4d036",
     "title": "Guerre en Ukraine : Que s’est-il passé à Komyshuvakha, théâtre d’un nouveau crime de guerre russe sur des civils ?",
     "publishedAt": "2026-12-02T04:32:36Z",
     "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "2ae1cbebcd92d28c",
+    "title": "La population des Etats-Unis pourrait connaître un recul historique en 2026, sous l’effet de la politique migratoire de Donald Trump",
+    "publishedAt": "2026-12-02T04:30:39Z",
+    "outlet": "Le Monde",
     "region": "fr"
   },
   {
@@ -1197,10 +1729,38 @@
     "region": "global"
   },
   {
+    "id": "0d100b5173c618bb",
+    "title": "Origins of Kirk Cousins' Georgia pound cake gift from Falcons staff revealed after Vikings win",
+    "publishedAt": "2026-12-02T04:25:08Z",
+    "outlet": "Fox News",
+    "region": "global"
+  },
+  {
+    "id": "ff2fffccdcab951b",
+    "title": "Warren Buffett bet on Japan when few others would. It became a $20 billion triumph",
+    "publishedAt": "2026-12-02T04:21:06Z",
+    "outlet": "CNBC",
+    "region": "global"
+  },
+  {
+    "id": "48f29b297f3b70c9",
+    "title": "Senate banking chair ‘prepared to compel’ Lutnick to testify on Nvidia after he backs out",
+    "publishedAt": "2026-12-02T04:20:11Z",
+    "outlet": "CNBC",
+    "region": "global"
+  },
+  {
     "id": "8c96e2fd315c34b9",
     "title": "Manfred hopeful for full season but notes players' lack of 'engagement' on cap proposal",
     "publishedAt": "2026-12-02T04:15:00Z",
     "outlet": "ESPN",
+    "region": "global"
+  },
+  {
+    "id": "12b921d59225ce40",
+    "title": "Top Republican accuses Jensen Huang of ‘wilful blindness’ after Nvidia CEO appears before House members",
+    "publishedAt": "2026-12-02T04:13:24Z",
+    "outlet": "The Guardian",
     "region": "global"
   },
   {
@@ -1209,6 +1769,27 @@
     "publishedAt": "2026-12-02T04:13:06Z",
     "outlet": "The Guardian",
     "region": "global"
+  },
+  {
+    "id": "c043113b5cfa0a1a",
+    "title": "Nvidia’s Jensen Huang says he didn’t believe Alice Huang was a Chinese spy",
+    "publishedAt": "2026-12-02T04:12:42Z",
+    "outlet": "CNBC",
+    "region": "global"
+  },
+  {
+    "id": "929aca7c73b7cc24",
+    "title": "Michael Caine: A Life in Pictures",
+    "publishedAt": "2026-12-02T04:01:00Z",
+    "outlet": "The New York Times",
+    "region": "global"
+  },
+  {
+    "id": "5b2287a63385ce5f",
+    "title": "En direct : des médias houthis font état de frappes saoudiennes sur plusieurs villes du Yémen",
+    "publishedAt": "2026-12-02T04:00:21Z",
+    "outlet": "France 24",
+    "region": "fr"
   },
   {
     "id": "b0ca77bffb666c16",
@@ -1232,6 +1813,13 @@
     "region": "fr"
   },
   {
+    "id": "f71d0d3ba728bb78",
+    "title": "In Another Blow to Europe’s Left, Sweden Forms a Center-Right Government",
+    "publishedAt": "2026-12-02T03:46:02Z",
+    "outlet": "The New York Times",
+    "region": "global"
+  },
+  {
     "id": "babcf5bcf62f80b2",
     "title": "Jim Chalmers concedes federal Labor is on notice, but rejects calls for policy reset and gas tax",
     "publishedAt": "2026-12-02T03:42:01Z",
@@ -1246,10 +1834,38 @@
     "region": "global"
   },
   {
+    "id": "55e66ae8a962fbf8",
+    "title": "Israel Likely Committed War Crimes in Lebanon During War With Hezbollah, U.N. Investigation Says",
+    "publishedAt": "2026-12-02T03:34:40Z",
+    "outlet": "The New York Times",
+    "region": "global"
+  },
+  {
+    "id": "f6e704064fb4fd5c",
+    "title": "\"Willful blindness\": GOP chair rips Nvidia CEO Jensen Huang after 12-hour House grilling",
+    "publishedAt": "2026-12-02T03:32:29Z",
+    "outlet": "Axios",
+    "region": "global"
+  },
+  {
+    "id": "c944a6a3897e1a20",
+    "title": "Huang told lawmakers Vance urged Nvidia board to reinstate him: Khanna",
+    "publishedAt": "2026-12-02T03:26:10Z",
+    "outlet": "Axios",
+    "region": "global"
+  },
+  {
     "id": "881ec3079c92a93a",
     "title": "Lanlan Yang admits drunken Sydney crash of $1.5m Rolls Royce that injured Kyle Sandilands’ driver",
     "publishedAt": "2026-12-02T03:19:07Z",
     "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
+    "id": "acfbe4a3ee352736",
+    "title": "Former cheerleader accused of putting newborn in hospital trash moves to drop murder charge",
+    "publishedAt": "2026-12-02T03:16:36Z",
+    "outlet": "Fox News",
     "region": "global"
   },
   {
@@ -1274,18 +1890,18 @@
     "region": "fr"
   },
   {
+    "id": "33f735883cfe1966",
+    "title": "Ilhan Omar predicts Trump's 'low quality' renovation projects will 'demolish' themselves",
+    "publishedAt": "2026-12-02T03:03:14Z",
+    "outlet": "Fox News",
+    "region": "global"
+  },
+  {
     "id": "2a2f33a6ae4d60c6",
     "title": "Opération portes ouvertes dans une nouvelle prison",
     "publishedAt": "2026-12-02T03:01:13Z",
     "outlet": "La Croix",
     "region": "fr"
-  },
-  {
-    "id": "3add270c2ab09aba",
-    "title": "Nvidia CEO Jensen Huang had ‘willful blindness’ on chips and national security, Mast says",
-    "publishedAt": "2026-12-02T03:00:55Z",
-    "outlet": "CNBC",
-    "region": "global"
   },
   {
     "id": "aa305804ebca6af2",
@@ -1309,10 +1925,24 @@
     "region": "fr"
   },
   {
+    "id": "32d4f94b8da64ae7",
+    "title": "The Political Odd Couple Poised to Govern Spain",
+    "publishedAt": "2026-12-02T03:00:00Z",
+    "outlet": "The Wall Street Journal",
+    "region": "global"
+  },
+  {
     "id": "004011a10c6a192f",
     "title": "Dem Rep. Ayanna Pressley hospitalized after suffering medical scare inside Capitol",
     "publishedAt": "2026-12-02T02:59:15Z",
     "outlet": "New York Post",
+    "region": "global"
+  },
+  {
+    "id": "eefa00db3daea69a",
+    "title": "Ireland Baldwin gives birth to baby No. 2 with boyfriend RAC",
+    "publishedAt": "2026-12-02T02:59:00Z",
+    "outlet": "Page Six",
     "region": "global"
   },
   {
@@ -1334,6 +1964,27 @@
     "title": "S&P 500 futures are flat after stocks begin December on a positive note: Live updates",
     "publishedAt": "2026-12-02T02:40:24Z",
     "outlet": "CNBC",
+    "region": "global"
+  },
+  {
+    "id": "6ec11f4a7d964622",
+    "title": "California officials vote to strip John Wayne's name from airport",
+    "publishedAt": "2026-12-02T02:40:16Z",
+    "outlet": "BBC News",
+    "region": "global"
+  },
+  {
+    "id": "0c92b8515affa047",
+    "title": "Parents sue Google to bar Gemini AI tools from classrooms",
+    "publishedAt": "2026-12-02T02:38:00Z",
+    "outlet": "Reuters",
+    "region": "global"
+  },
+  {
+    "id": "b7e9c7f93d899ba3",
+    "title": "'Gnarly' storm causes flash flooding and rescues across southern California",
+    "publishedAt": "2026-12-02T02:37:27Z",
+    "outlet": "BBC News",
     "region": "global"
   },
   {
@@ -1435,6 +2086,13 @@
     "region": "fr"
   },
   {
+    "id": "6cfdc93f51993b9e",
+    "title": "Trump and Hegseth’s comments could help the Fort Hood shooter avoid execution",
+    "publishedAt": "2026-12-02T01:20:23Z",
+    "outlet": "AP News",
+    "region": "global"
+  },
+  {
     "id": "babcf5bcf62f80b2",
     "title": "Economic growth slows as Australians tighten their belts amid higher interest rates and oil prices",
     "publishedAt": "2026-12-02T01:18:23Z",
@@ -1447,6 +2105,20 @@
     "publishedAt": "2026-12-02T01:17:28Z",
     "outlet": "Le Monde",
     "region": "fr"
+  },
+  {
+    "id": "4592564a0db535a8",
+    "title": "Any country with a threat in its airspace has a right to knock it down, says Rubio",
+    "publishedAt": "2026-12-02T01:17:14Z",
+    "outlet": "Reuters",
+    "region": "global"
+  },
+  {
+    "id": "1ad968f9f248328f",
+    "title": "Warren Buffett, the billionaire sage of investing, dies at age 96",
+    "publishedAt": "2026-12-02T01:10:27Z",
+    "outlet": "CNBC",
+    "region": "global"
   },
   {
     "id": "87801c7990a94e32",
@@ -1474,6 +2146,13 @@
     "title": "Chicago Bears stadium, data center bills top Illinois lawmakers’ veto session agenda as speaker race looms",
     "publishedAt": "2026-12-02T00:49:59Z",
     "outlet": "Chicago Tribune",
+    "region": "global"
+  },
+  {
+    "id": "0322b0bcdd65881c",
+    "title": "Iowa Football Inside Top-10 Of College Football Playoff Rankings",
+    "publishedAt": "2026-12-02T00:48:55Z",
+    "outlet": "247Sports",
     "region": "global"
   },
   {
@@ -1523,6 +2202,13 @@
     "title": "California sues Berkshire's Pilot unit for allegedly manipulating gas prices",
     "publishedAt": "2026-12-02T00:22:00Z",
     "outlet": "Reuters",
+    "region": "global"
+  },
+  {
+    "id": "e757d88432339257",
+    "title": "Senators Demand Investigation Into Trump Administration’s Diminished Oversight of Campus Sexual Assaults",
+    "publishedAt": "2026-12-02T00:20:00Z",
+    "outlet": "ProPublica",
     "region": "global"
   },
   {
@@ -1610,6 +2296,13 @@
     "region": "global"
   },
   {
+    "id": "d62cb8878c0d129d",
+    "title": "Young people furious after Democrats pick Schumer as majority leader: ‘A vote for the status quo’",
+    "publishedAt": "2026-12-01T23:51:15Z",
+    "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
     "id": "5aa6736df2b45114",
     "title": "Dezi Freeman hid in NSW caves and was helped by multiple people during time on the run, court hears",
     "publishedAt": "2026-12-01T23:50:22Z",
@@ -1649,6 +2342,13 @@
     "title": "The Trainium4 choo-choo is still rolling down the track, with bigger promises than before",
     "publishedAt": "2026-12-01T23:43:48Z",
     "outlet": "The Register",
+    "region": "global"
+  },
+  {
+    "id": "a2542fdf8327353b",
+    "title": "Rogan says he will no longer have politicians on his show: ‘It’s dirty business’",
+    "publishedAt": "2026-12-01T23:41:53Z",
+    "outlet": "The Hill",
     "region": "global"
   },
   {
@@ -1715,10 +2415,24 @@
     "region": "fr"
   },
   {
+    "id": "dbe3fc3b8ed0e1af",
+    "title": "Le milliardaire américain Warren Buffett, grand oracle de la finance, est mort",
+    "publishedAt": "2026-12-01T23:25:26Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
     "id": "c1316d136656b9f0",
     "title": "You can now use Claude by talking to your Apple Watch",
     "publishedAt": "2026-12-01T23:25:16Z",
     "outlet": "TechCrunch",
+    "region": "global"
+  },
+  {
+    "id": "fce438349820a881",
+    "title": "Warren Buffett, legendary investor and former Berkshire Hathaway CEO, dies at 96",
+    "publishedAt": "2026-12-01T23:21:11Z",
+    "outlet": "France 24",
     "region": "global"
   },
   {
@@ -1811,6 +2525,13 @@
     "publishedAt": "2026-12-01T23:04:25Z",
     "outlet": "RFI",
     "region": "fr"
+  },
+  {
+    "id": "5d88cabf931f729e",
+    "title": "House passes BAAJA permitting bill sought by energy, tech sectors",
+    "publishedAt": "2026-12-01T23:04:20Z",
+    "outlet": "CNBC",
+    "region": "global"
   },
   {
     "id": "6ddda3ec2e2cbbd7",
@@ -1946,6 +2667,13 @@
     "region": "global"
   },
   {
+    "id": "ade0c5a0d2a76647",
+    "title": "Authorities Probe Suspicious Package at U.K. Air Base After Positive Test",
+    "publishedAt": "2026-12-01T22:23:00Z",
+    "outlet": "The Wall Street Journal",
+    "region": "global"
+  },
+  {
     "id": "cde51100bcf43007",
     "title": "‘A heavy responsibility’: Chuck Schumer vows to fight ‘dark cloud of Trump’ after winning Senate majority leader — live",
     "publishedAt": "2026-12-01T22:21:22Z",
@@ -2061,6 +2789,13 @@
     "id": "7a23183e5f54a1a8",
     "title": "Lutnick reportedly backs out of Senate testimony on Nvidia's chip exports",
     "publishedAt": "2026-12-01T22:01:48Z",
+    "outlet": "Axios",
+    "region": "global"
+  },
+  {
+    "id": "484a507ea1581efe",
+    "title": "Nvidia enters its new era of distraction",
+    "publishedAt": "2026-12-01T22:01:36Z",
     "outlet": "Axios",
     "region": "global"
   },
@@ -2555,6 +3290,13 @@
     "region": "global"
   },
   {
+    "id": "31dd3eeeb74631cd",
+    "title": "Mobilisation du 1er décembre : Beaucoup moins de monde dans la rue, de 48.000 à 100.000 manifestants",
+    "publishedAt": "2026-12-01T20:10:41Z",
+    "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
     "id": "a10c859e5470fb76",
     "title": "US House advances Trump-backed energy permitting bill",
     "publishedAt": "2026-12-01T20:09:20Z",
@@ -2756,747 +3498,5 @@
     "publishedAt": "2026-12-01T19:23:43Z",
     "outlet": "NPR",
     "region": "global"
-  },
-  {
-    "id": "2bcebb75200dd54b",
-    "title": "Claude comes to Apple Watch for voice chats on all 6 plans, including Free",
-    "publishedAt": "2026-12-01T19:22:00Z",
-    "outlet": "MLQ.ai",
-    "region": "global"
-  },
-  {
-    "id": "9cf443c6e0bf2738",
-    "title": "Affaire Zecler : Les trois policiers ne font pas appel, leur condamnation est définitive",
-    "publishedAt": "2026-12-01T19:21:46Z",
-    "outlet": "20 Minutes",
-    "region": "fr"
-  },
-  {
-    "id": "a840d4d6ef94a982",
-    "title": "Handing out grades for every first-year Power 4 coach in college football this season",
-    "publishedAt": "2026-12-01T19:19:10Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "0fc90ad42eee1166",
-    "title": "EN DIRECT - Présidentielle 2027 : «Un phénomène», le président argentin Javier Milei adoube la candidature de David Lisnard",
-    "publishedAt": "2026-12-01T19:19:03Z",
-    "outlet": "Le Figaro",
-    "region": "fr"
-  },
-  {
-    "id": "84497ddfa0e25318",
-    "title": "Data centers : le défi de l'acceptabilité - 01/12",
-    "publishedAt": "2026-12-01T19:18:13Z",
-    "outlet": "BFMTV",
-    "region": "fr"
-  },
-  {
-    "id": "d81bce56fcdbff50",
-    "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
-    "publishedAt": "2026-12-01T19:17:08Z",
-    "outlet": "Ars Technica",
-    "region": "global"
-  },
-  {
-    "id": "4cf1a65366e7b1fd",
-    "title": "Pink’s husband Carey Hart pictured without his wedding ring — hours after Raya dating app profile was exposed",
-    "publishedAt": "2026-12-01T19:16:00Z",
-    "outlet": "Page Six",
-    "region": "global"
-  },
-  {
-    "id": "23f4f31a81e288dd",
-    "title": "CISA warns of 'numerous' AI attacks on US government, critical infrastructure systems",
-    "publishedAt": "2026-12-01T19:15:38Z",
-    "outlet": "The Register",
-    "region": "global"
-  },
-  {
-    "id": "a4e7e75f663d387e",
-    "title": "Sébastien Martin, ministre délégué à l’industrie : « Sans l’accord franco-allemand sur l’automobile, BYD n’aurait pas choisi la France »",
-    "publishedAt": "2026-12-01T19:15:13Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
-    "id": "501b8d425c95d673",
-    "title": "L’Europe tente de préserver son industrie automobile face à l’offensive des constructeurs chinois de véhicules électriques",
-    "publishedAt": "2026-12-01T19:15:10Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
-    "id": "1f2f4cb65172e0c0",
-    "title": "New York Film Critics Circle Voting Underway For Best Of 2026 (Updating Live)",
-    "publishedAt": "2026-12-01T19:13:00Z",
-    "outlet": "Deadline",
-    "region": "global"
-  },
-  {
-    "id": "216a8daf2728258e",
-    "title": "Quatre mois d'absence pour le joueur de rugby Louis Bielle-Biarrey après sa blessure avec le XV de France",
-    "publishedAt": "2026-12-01T19:12:36Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "7fa2e02a25aedbca",
-    "title": "Drag queens dressed as Dolly Parton fight Ohio drag ban: ‘She was part of this community’",
-    "publishedAt": "2026-12-01T19:11:17Z",
-    "outlet": "The Guardian",
-    "region": "global"
-  },
-  {
-    "id": "60195cc989513df3",
-    "title": "Permitting reform bill passes key procedural test in the House",
-    "publishedAt": "2026-12-01T19:10:19Z",
-    "outlet": "The Hill",
-    "region": "global"
-  },
-  {
-    "id": "8f73a1dd384167b6",
-    "title": "Doctor on vacation is killed by roaming hippo while on late-night walk with husband",
-    "publishedAt": "2026-12-01T19:10:09Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "e8e2f4ab5d48f7d6",
-    "title": "Huw Edwards latest: Channel 4 pulls documentary hours before broadcast",
-    "publishedAt": "2026-12-01T19:09:00Z",
-    "outlet": "Sky News",
-    "region": "global"
-  },
-  {
-    "id": "86884b20bf861656",
-    "title": "Dog the Bounty Hunter says most bounty money came from TV show despite catching over 10K felons",
-    "publishedAt": "2026-12-01T19:08:59Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "10d1dd08a0643e92",
-    "title": "Philippines : au procès de Rodrigo Duterte, les familles des victimes espèrent que « la vérité éclatera »",
-    "publishedAt": "2026-12-01T19:03:06Z",
-    "outlet": "La Croix",
-    "region": "fr"
-  },
-  {
-    "id": "b8e832e8d6aec8de",
-    "title": "Guerre en Ukraine : La capitale Kiev attaquée en plein jour, l’Otan se considère « plus puissant » que la Russie",
-    "publishedAt": "2026-12-01T19:03:05Z",
-    "outlet": "20 Minutes",
-    "region": "fr"
-  },
-  {
-    "id": "91e4d2a6657aea8a",
-    "title": "Doctors share current recommendations for measles vaccination guidelines",
-    "publishedAt": "2026-12-01T19:03:00Z",
-    "outlet": "WLWT",
-    "region": "global"
-  },
-  {
-    "id": "9d9dfb48747b626f",
-    "title": "Adults, what year were you vaccinated for measles? It matters | Expert Opinion",
-    "publishedAt": "2026-12-01T19:03:00Z",
-    "outlet": "Inquirer.com",
-    "region": "global"
-  },
-  {
-    "id": "de792602ef8ba43a",
-    "title": "New Android drop makes it easier to multitask, share photos, and keep up with email",
-    "publishedAt": "2026-12-01T19:00:41Z",
-    "outlet": "Ars Technica",
-    "region": "global"
-  },
-  {
-    "id": "4b399f475bbe5a49",
-    "title": "Top Republican warns foreign adversaries are invading America from an unlikely place",
-    "publishedAt": "2026-12-01T19:00:22Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "b1b00432094b8811",
-    "title": "XV de France - Sondage. Où situez-vous ce France - Afrique du Sud dans la légende de l'équipe de France",
-    "publishedAt": "2026-12-01T18:59:00Z",
-    "outlet": "Rugbyrama",
-    "region": "fr"
-  },
-  {
-    "id": "52598be1923faeaa",
-    "title": "Emmanuel Macron appelle à réduire la dépendance de l'Europe envers Nvidia et à diversifier ses approvisionnements en semi-conducteurs",
-    "publishedAt": "2026-12-01T18:58:48Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "ca93847cbe830403",
-    "title": "Air Force Major Who Called for Trump's Removal Released From Solitary Confinement",
-    "publishedAt": "2026-12-01T18:55:20Z",
-    "outlet": "Reason",
-    "region": "global"
-  },
-  {
-    "id": "81248979f1a7324d",
-    "title": "On the eve of a lockout, MLB is running influencer-driven pro-salary cap ads",
-    "publishedAt": "2026-12-01T18:54:58Z",
-    "outlet": "The Verge",
-    "region": "global"
-  },
-  {
-    "id": "20aa650b8adfcbd4",
-    "title": "Nvidia's Huang to defend China chip sales amid scandal",
-    "publishedAt": "2026-12-01T18:51:59Z",
-    "outlet": "Axios",
-    "region": "global"
-  },
-  {
-    "id": "6fead212959d4068",
-    "title": "Surprise pour les fans de Rennes, Lyon, Marseille ou Monaco : la Ligue Europa et la Ligue Conférence changent de diffuseur en pleine saison",
-    "publishedAt": "2026-12-01T18:50:47Z",
-    "outlet": "Ouest-France",
-    "region": "fr"
-  },
-  {
-    "id": "cc79cb4d1f6ece69",
-    "title": "Guillaume Tabard : « À droite et au centre, une perte de temps qui ridiculise les candidats et exaspère les électeurs »",
-    "publishedAt": "2026-12-01T18:50:00Z",
-    "outlet": "Le Figaro",
-    "region": "fr"
-  },
-  {
-    "id": "3b9d472ee2fb6004",
-    "title": "Trump given a rug with his face on it by Azerbaijan’s president",
-    "publishedAt": "2026-12-01T18:49:45Z",
-    "outlet": "The Hill",
-    "region": "global"
-  },
-  {
-    "id": "526ebeff336ab385",
-    "title": "Israël: face aux avancées de Gadi Eisenkot, Benyamin Netanyahu s’active et appelle à manifester",
-    "publishedAt": "2026-12-01T18:47:53Z",
-    "outlet": "RFI",
-    "region": "fr"
-  },
-  {
-    "id": "2c475780fa5a66e4",
-    "title": "Chile arrests French athletes for desecrating archaeological site",
-    "publishedAt": "2026-12-01T18:47:17Z",
-    "outlet": "Al Jazeera",
-    "region": "global"
-  },
-  {
-    "id": "b87d45f639831a25",
-    "title": "10-year Treasury yield moves back above 5%",
-    "publishedAt": "2026-12-01T18:46:57Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "02b75cacde96a0df",
-    "title": "Lecornu prêt à engager sa responsabilité pour faire passer le budget",
-    "publishedAt": "2026-12-01T18:42:32Z",
-    "outlet": "Notre Temps",
-    "region": "fr"
-  },
-  {
-    "id": "23c03eacf8b7cc1d",
-    "title": "Trump says he averted 'market collapse' by pressing Nvidia to reinstate Huang",
-    "publishedAt": "2026-12-01T18:42:12Z",
-    "outlet": "Fox Business",
-    "region": "global"
-  },
-  {
-    "id": "72530bc7113810a2",
-    "title": "Jensen Huang: \"I do not believe that I ever provided\" secret info to Alice Huang",
-    "publishedAt": "2026-12-01T18:40:54Z",
-    "outlet": "Ars Technica",
-    "region": "global"
-  },
-  {
-    "id": "72530bc7113810a2",
-    "title": "Jensen Huang doesn't think he gave secret info to Chinese spy, he tells Congress",
-    "publishedAt": "2026-12-01T18:40:54Z",
-    "outlet": "Ars Technica",
-    "region": "global"
-  },
-  {
-    "id": "71c07bd6819fb53c",
-    "title": "Wear OS 7.1 December update rolling out to Pixel Watch 5, 4, & 3",
-    "publishedAt": "2026-12-01T18:40:00Z",
-    "outlet": "9to5Google",
-    "region": "global"
-  },
-  {
-    "id": "f95263bf7e49bffc",
-    "title": "Repérer une image créée par IA : trois outils gratuits et le faux réflexe qui fausse tous les tests",
-    "publishedAt": "2026-12-01T18:38:09Z",
-    "outlet": "Selectra",
-    "region": "fr"
-  },
-  {
-    "id": "5d8c57f74d825f51",
-    "title": "SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds",
-    "publishedAt": "2026-12-01T18:37:32Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "6c20c5682c944ddd",
-    "title": "NFL great defends Kyle Juszczyk after Seahawks player takes trash talk into the gutter",
-    "publishedAt": "2026-12-01T18:37:07Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "a75a63ddfeb1a816",
-    "title": "Restricted Nvidia Chips Found at Firms in China Linked to Alice Huang",
-    "publishedAt": "2026-12-01T18:36:37Z",
-    "outlet": "The New York Times",
-    "region": "global"
-  },
-  {
-    "id": "5a6cb72ab76b70f1",
-    "title": "Climate protesters block Hakeem Jeffries’ office over fossil fuel bill: ‘No New Data Centers’",
-    "publishedAt": "2026-12-01T18:36:25Z",
-    "outlet": "The Guardian",
-    "region": "global"
-  },
-  {
-    "id": "8e0bc73ed902b886",
-    "title": "La Norvège applique des quotas de genre dans les admissions universitaires en raison d'une pénurie d'étudiants masculins.",
-    "publishedAt": "2026-12-01T18:36:13Z",
-    "outlet": "Vietnam.vn",
-    "region": "fr"
-  },
-  {
-    "id": "ac91733cac91121f",
-    "title": "Trump Accounts get billions from major donors, but most children still haven't claimed funds",
-    "publishedAt": "2026-12-01T18:35:54Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "9d8e04f4fa48999b",
-    "title": "Cerebras stock soars 19% on Nvidia AI inference partnership",
-    "publishedAt": "2026-12-01T18:35:00Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "a75974fd1babbad3",
-    "title": "Disparition de Marion Wagon : ce que l'on sait de l'agriculteur qui possède la propriété sur laquelle des fouilles sont menées",
-    "publishedAt": "2026-12-01T18:34:57Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "21e48127ab9c2927",
-    "title": "Michael Caine, the Oscar-winning actor whose career spanned nearly 8 decades, has died at 93",
-    "publishedAt": "2026-12-01T18:34:13Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "e95a1f85898f80bb",
-    "title": "Trois jeunes sur quatre ne se protègent pas contre le VIH : voici pourquoi",
-    "publishedAt": "2026-12-01T18:32:39Z",
-    "outlet": "Le Télégramme",
-    "region": "fr"
-  },
-  {
-    "id": "bb88ad827c714bcb",
-    "title": "Rôles genrés, sexisme, injonctions à la masculinité: Sidaction alerte sur un retour à des valeurs traditionnelles qui mettent en péril la santé sexuelle",
-    "publishedAt": "2026-12-01T18:32:39Z",
-    "outlet": "BFMTV",
-    "region": "fr"
-  },
-  {
-    "id": "46622a5c08a1b239",
-    "title": "The Guardian view on the politics of atmosphere in sport: let the fans bring the noise | Editorial",
-    "publishedAt": "2026-12-01T18:31:34Z",
-    "outlet": "The Guardian",
-    "region": "global"
-  },
-  {
-    "id": "fbec48adfae5bcfe",
-    "title": "Reçu avec faste à Pékin, Kim Jong-un joue sur la concurrence entre grandes puissances",
-    "publishedAt": "2026-12-01T18:30:37Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
-    "id": "2b21b3e0468264a3",
-    "title": "Kim Jong-un, reçu avec faste en Chine, joue sur la concurrence entre grandes puissances",
-    "publishedAt": "2026-12-01T18:30:36Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
-    "id": "c48e5a9323e00d46",
-    "title": "Christa Pike being held in isolation, attorneys say",
-    "publishedAt": "2026-12-01T18:30:19Z",
-    "outlet": "The Hill",
-    "region": "global"
-  },
-  {
-    "id": "3c35999c0cb18d28",
-    "title": "Best Buy confirms Blu-ray discs are returning to most of its stores",
-    "publishedAt": "2026-12-01T18:30:04Z",
-    "outlet": "Ars Technica",
-    "region": "global"
-  },
-  {
-    "id": "bf9b751835b4d7bf",
-    "title": "Welcome to the December issue of The Highlight",
-    "publishedAt": "2026-12-01T18:30:00Z",
-    "outlet": "Vox",
-    "region": "global"
-  },
-  {
-    "id": "e4eeb97630cdff13",
-    "title": "Sébastien Lecornu au Figaro : « L’absence de budget provoquerait un désordre absolu, une dinguerie »",
-    "publishedAt": "2026-12-01T18:30:00Z",
-    "outlet": "Le Figaro",
-    "region": "fr"
-  },
-  {
-    "id": "ae4c35fca7bebbd7",
-    "title": "Disparition de Manon Wagon : le profil troublant de l’agriculteur au cœur des nouvelles investigations",
-    "publishedAt": "2026-12-01T18:28:24Z",
-    "outlet": "Le Figaro",
-    "region": "fr"
-  },
-  {
-    "id": "f6973e55b39fc7bb",
-    "title": "Alstom, qui pâtit de ses retards de livraison, réorganise sa production et son ingénierie",
-    "publishedAt": "2026-12-01T18:25:26Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
-    "id": "f2151bd4efda5072",
-    "title": "Plan de paix pour Gaza : un premier pas pour le déploiement de la Force internationale de stabilisation",
-    "publishedAt": "2026-12-01T18:24:37Z",
-    "outlet": "Ouest-France",
-    "region": "fr"
-  },
-  {
-    "id": "2ea493c32a6e97dc",
-    "title": "Agression de Michel Zecler : les trois policiers n’ont pas fait appel et sont donc définitivement condamnés",
-    "publishedAt": "2026-12-01T18:24:28Z",
-    "outlet": "Libération",
-    "region": "fr"
-  },
-  {
-    "id": "0b31c4a69f07230d",
-    "title": "Michael Caine Dies at 93: Oscar-Winning Actor Appeared in More Than 100 Films",
-    "publishedAt": "2026-12-01T18:24:13Z",
-    "outlet": "The New York Times",
-    "region": "global"
-  },
-  {
-    "id": "c2e6fe4b273ec609",
-    "title": "3 tankers hit mines near Strait of Hormuz, Iran says",
-    "publishedAt": "2026-12-01T18:23:48Z",
-    "outlet": "The Hill",
-    "region": "global"
-  },
-  {
-    "id": "8e4ad7b6a0c35f27",
-    "title": "Fascism won’t be defeated by economic centrism – look at the far right’s victory in Spain | Naomi Klein and Astra Taylor",
-    "publishedAt": "2026-12-01T18:22:41Z",
-    "outlet": "The Guardian",
-    "region": "global"
-  },
-  {
-    "id": "b10e49f2ea32a4f2",
-    "title": "Un monde, un regard — Guy Savoy, le grand roman de la cuisine",
-    "publishedAt": "2026-12-01T18:22:29Z",
-    "outlet": "Public Sénat",
-    "region": "fr"
-  },
-  {
-    "id": "dc02f69e5b2568e1",
-    "title": "Leur installation a créé un schisme : le Saint-Siège confirme l’excommunication des évêques de la Fraternité Saint-Pie X",
-    "publishedAt": "2026-12-01T18:21:20Z",
-    "outlet": "Ouest-France",
-    "region": "fr"
-  },
-  {
-    "id": "7c348abf26e2d3f3",
-    "title": "Lebanese soldier killed during pro-Hezbollah rally in Beirut",
-    "publishedAt": "2026-12-01T18:20:59Z",
-    "outlet": "Al Jazeera",
-    "region": "global"
-  },
-  {
-    "id": "de7aafa3e8f36c3d",
-    "title": "U.K. Party Wants To Ban Smart Glasses for Anyone Who Isn't Blind",
-    "publishedAt": "2026-12-01T18:20:08Z",
-    "outlet": "Reason",
-    "region": "global"
-  },
-  {
-    "id": "7cd8929aca27790a",
-    "title": "House Speaker Johnson says Nvidia's Jensen Huang viewed as 'indispensable figure' in tech industry",
-    "publishedAt": "2026-12-01T18:19:48Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "d561e875aba8bc0f",
-    "title": "« Fatherland », « Astérix, le royaume de Nubie » et « les Horizons perdus » : les films à voir au cinéma cette semaine",
-    "publishedAt": "2026-12-01T18:16:15Z",
-    "outlet": "L'Humanité",
-    "region": "fr"
-  },
-  {
-    "id": "d0b2a54b4b8d54b0",
-    "title": "Trump reacts to learning Schumer staying on as Dem leader: 'He deserves it'",
-    "publishedAt": "2026-12-01T18:15:31Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "b49e1acdcb2dd571",
-    "title": "Bordeaux. « On pensait pouvoir en venir à bout d’ici quinze à vingt ans… Ce ne sera plus possible » : la lutte contre le sida continue malgré les inquiétudes",
-    "publishedAt": "2026-12-01T18:12:59Z",
-    "outlet": "Sud Ouest",
-    "region": "fr"
-  },
-  {
-    "id": "e722fe71d4928ccb",
-    "title": "At least six people reportedly stranded amid floodwaters as storms pummel southern California – live",
-    "publishedAt": "2026-12-01T18:11:33Z",
-    "outlet": "The Guardian",
-    "region": "global"
-  },
-  {
-    "id": "bcf76b978f68b7f7",
-    "title": "Former Ravens Pro Bowl DT Haloti Ngata dies at 42",
-    "publishedAt": "2026-12-01T18:11:21Z",
-    "outlet": "ESPN",
-    "region": "global"
-  },
-  {
-    "id": "b0dcc85d1566861f",
-    "title": "Sandy Hook Families React to Supreme Court’s Review of AR-15 Ban",
-    "publishedAt": "2026-12-01T18:10:57Z",
-    "outlet": "The New York Times",
-    "region": "global"
-  },
-  {
-    "id": "8f2340f2a59a121e",
-    "title": "Voiture électrique : derrière un record de ventes, des véhicules toujours inaccessibles aux plus modestes",
-    "publishedAt": "2026-12-01T18:10:25Z",
-    "outlet": "Ouest-France",
-    "region": "fr"
-  },
-  {
-    "id": "82800c158e265f1d",
-    "title": "Cinéma : mort de Michael Caine, acteur britannique oscarisé",
-    "publishedAt": "2026-12-01T18:10:23Z",
-    "outlet": "La Croix",
-    "region": "fr"
-  },
-  {
-    "id": "870bc2b66c4714b5",
-    "title": "Behold, the trailer for Amazon MGM's live-action Voltron",
-    "publishedAt": "2026-12-01T18:07:21Z",
-    "outlet": "Ars Technica",
-    "region": "global"
-  },
-  {
-    "id": "07a5ef36aabea310",
-    "title": "Hear Ye, Hear Ye: The U.K. Wants To Make Crossbows Illegal",
-    "publishedAt": "2026-12-01T18:04:18Z",
-    "outlet": "Reason",
-    "region": "global"
-  },
-  {
-    "id": "a666599f4e08b69f",
-    "title": "Vives tensions à Beyrouth en raison de poursuites judiciaires contre le Hezbollah",
-    "publishedAt": "2026-12-01T18:02:00Z",
-    "outlet": "Boursorama",
-    "region": "fr"
-  },
-  {
-    "id": "1a0bd4e30f91b0f5",
-    "title": "Estonia closes border with Russia after officials blame Moscow for acts of sabotage",
-    "publishedAt": "2026-12-01T18:00:40Z",
-    "outlet": "PBS NewsHour",
-    "region": "global"
-  },
-  {
-    "id": "8560b20904494648",
-    "title": "Présidentielle 2027 : Marine Le Pen résiste malgré la dynamique de David Lisnard et la polémique Jordan Bardella",
-    "publishedAt": "2026-12-01T18:00:32Z",
-    "outlet": "Le Figaro",
-    "region": "fr"
-  },
-  {
-    "id": "41d249a1642bd972",
-    "title": "Présidentielle 2027 : Lisnard seul candidat de la droite et du centre donné au second tour face à Le Pen… Découvrez le sondage du Figaro",
-    "publishedAt": "2026-12-01T17:59:21Z",
-    "outlet": "Le Figaro",
-    "region": "fr"
-  },
-  {
-    "id": "0a119470d14d2efe",
-    "title": "Suspect in DC Thanksgiving crime spree IDs himself as Grand Theft Auto VI protagonist",
-    "publishedAt": "2026-12-01T17:59:08Z",
-    "outlet": "The Guardian",
-    "region": "global"
-  },
-  {
-    "id": "1668deb0b60d7e77",
-    "title": "Le maire de Béziers, Robert Ménard, condamné à 10 000 euros d'amende et un an d'inéligibilité pour avoir refusé de célébrer le mariage d'un étranger sous OQTF",
-    "publishedAt": "2026-12-01T17:57:17Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "4071d90b0647ff3a",
-    "title": "Best Sportsbook Promos for Tuesday's NBA: Claim up to $2000 Betting on Knicks-Bulls, Timberwolves-Trail Blazer",
-    "publishedAt": "2026-12-01T17:57:06Z",
-    "outlet": "Fox News",
-    "region": "global"
-  },
-  {
-    "id": "cb5d56eac249e336",
-    "title": "« Plus le temps passe, plus on voit qu’il n’y a pas d’issue » : la situation de blocage entre Philippe, Lisnard, Retailleau et Attal « inquiète » à droite",
-    "publishedAt": "2026-12-01T17:55:43Z",
-    "outlet": "Public Sénat",
-    "region": "fr"
-  },
-  {
-    "id": "17cea26535846d0f",
-    "title": "The dreaded Pap smear is on the verge of a major transformation",
-    "publishedAt": "2026-12-01T17:55:00Z",
-    "outlet": "Vox",
-    "region": "global"
-  },
-  {
-    "id": "709932924f9b0c19",
-    "title": "Anthropic’s stock keeps rising — and this analyst says it’s time to ‘own the leader’",
-    "publishedAt": "2026-12-01T17:54:00Z",
-    "outlet": "MarketWatch",
-    "region": "global"
-  },
-  {
-    "id": "e50f3871e4d7f6b8",
-    "title": "Ce n'était plus arrivé depuis la grippe espagnole de 1918: la population des États-Unis devrait reculer cette année pour la 1ere fois depuis 108 ans",
-    "publishedAt": "2026-12-01T17:52:35Z",
-    "outlet": "BFMTV",
-    "region": "fr"
-  },
-  {
-    "id": "85ef49ed8f05e8fb",
-    "title": "Coming to XBOX Game Pass: There Are No Ghosts at the Grand, Schedule I, Doki Doki Literature Club Plus!, and More",
-    "publishedAt": "2026-12-01T17:51:52Z",
-    "outlet": "XBOX Wire",
-    "region": "global"
-  },
-  {
-    "id": "775337bf950fb5fa",
-    "title": "🔴 British Oscar-winning actor Michael Caine dies at 93",
-    "publishedAt": "2026-12-01T17:49:43Z",
-    "outlet": "France 24",
-    "region": "global"
-  },
-  {
-    "id": "73433e0f600f0e66",
-    "title": "UN says Israel and Hezbollah may have committed war crimes in Lebanon conflict",
-    "publishedAt": "2026-12-01T17:47:29Z",
-    "outlet": "BBC News",
-    "region": "global"
-  },
-  {
-    "id": "656721c53e71e8fe",
-    "title": "The Senators Who Voted for Van Hollen Over Schumer for Democratic Majority Leader",
-    "publishedAt": "2026-12-01T17:47:18Z",
-    "outlet": "Time",
-    "region": "global"
-  },
-  {
-    "id": "bdf7789fa4c0fad7",
-    "title": "Russian attack hits UK ambassador’s residence in Kyiv",
-    "publishedAt": "2026-12-01T17:46:33Z",
-    "outlet": "Financial Times",
-    "region": "global"
-  },
-  {
-    "id": "8367c21293f04bbc",
-    "title": "Procès de l'agression de Michel Zecler: personne n'a fait appel, la condamnation des trois policiers définitive",
-    "publishedAt": "2026-12-01T17:46:29Z",
-    "outlet": "BFMTV",
-    "region": "fr"
-  },
-  {
-    "id": "0e68c64e37de20bb",
-    "title": "Senate Republicans Advance Trump Ally for Federal Watchdog Role at G.A.O.",
-    "publishedAt": "2026-12-01T17:45:36Z",
-    "outlet": "The New York Times",
-    "region": "global"
-  },
-  {
-    "id": "baa2f043b464a9b5",
-    "title": "Amazon releases open-weight AI model as potential China crackdown looms",
-    "publishedAt": "2026-12-01T17:45:01Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "0cc141236bf31bea",
-    "title": "Amazon donne un coup de pied dans la fourmilière de l'IA open-source",
-    "publishedAt": "2026-12-01T17:45:00Z",
-    "outlet": "Boursorama",
-    "region": "fr"
-  },
-  {
-    "id": "60a242bd4ca9b0b3",
-    "title": "British ambassador’s Kyiv residence damaged by ‘reckless Russian attack’, UK PM says – as it happened",
-    "publishedAt": "2026-12-01T17:43:22Z",
-    "outlet": "The Guardian",
-    "region": "global"
-  },
-  {
-    "id": "6ac7549e5a37dbfa",
-    "title": "Les démocrates reconduisent Chuck Schumer à leur tête au Sénat, malgré une fronde progressiste après les élections de mi-mandat",
-    "publishedAt": "2026-12-01T17:42:55Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
-    "id": "1ad78c41401330d7",
-    "title": "« Astérix : Le Royaume de Nubie » : Pourquoi l’album illustré n’est pas un album comme les autres ?",
-    "publishedAt": "2026-12-01T17:42:17Z",
-    "outlet": "20 Minutes",
-    "region": "fr"
-  },
-  {
-    "id": "6c32d7b2c93071f1",
-    "title": "Stock futures rise as Wall Street looks to open December on a strong footing (SPX:)",
-    "publishedAt": "2026-12-01T17:41:13Z",
-    "outlet": "Seeking Alpha",
-    "region": "global"
-  },
-  {
-    "id": "9b520ab179ed22f6",
-    "title": "What to know about the US permitting bill, from datacenters to Trump’s arch",
-    "publishedAt": "2026-12-01T17:39:02Z",
-    "outlet": "The Guardian",
-    "region": "global"
-  },
-  {
-    "id": "3c4c6a92432fffdf",
-    "title": "PSG : “Dembélé à droite permet de changer le profil de l’équipe”, estime Rothen",
-    "publishedAt": "2026-12-01T17:37:34Z",
-    "outlet": "BFMTV",
-    "region": "fr"
   }
 ]
