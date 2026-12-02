@@ -11,8 +11,8 @@
   --access-free: #3D7A5E;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-tour: cubic-bezier(0.34, 1.32, 0.64, 1);
-  --serif: Georgia, "New York", "Times New Roman", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --serif: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -2982,25 +2982,45 @@ html, body {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
+  padding-bottom: 12px;
+}
+
+.politics-candidate-count {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tertiary);
+  padding-bottom: 6px;
+}
+
+.politics-controls-wrap {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .politics-mode-toggle {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   background: var(--elevated);
-  border: 0.5px solid var(--hairline);
+  border: 0.6px solid var(--hairline);
   border-radius: 999px;
-  padding: 3px;
-  gap: 2px;
+  padding: 3.5px;
+  gap: 4px;
 }
 
 .politics-mode-btn {
+  flex: 1;
   border: none;
   background: transparent;
   color: var(--secondary);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13.5px;
   font-weight: 500;
-  padding: 5px 12px;
+  padding: 8.5px 10px;
   border-radius: 999px;
   cursor: pointer;
   transition: background-color 180ms var(--ease-editorial), color 180ms var(--ease-editorial);
@@ -3009,10 +3029,12 @@ html, body {
 .politics-mode-btn.active {
   background: var(--ink);
   color: var(--canvas);
+  font-weight: 600;
 }
 
 .politics-theme-chips {
-  padding: 0 20px 14px;
+  padding: 0 20px 10px;
+  gap: 8px;
 }
 
 .politics-theme-chips .pill-btn {
@@ -3020,11 +3042,20 @@ html, body {
   flex-shrink: 0;
 }
 
+.politics-theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px !important;
+  font-size: 12.5px !important;
+  border-radius: 999px !important;
+}
+
 .politics-list {
-  padding: 14px 20px 28px;
+  padding: 16px 20px 32px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
 }
 
 .politics-neutrality-note {
@@ -3382,12 +3413,631 @@ html, body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 20px 10px;
+  padding: 0;
 }
 
 .politics-search-wrap {
   flex: 1;
   margin-top: 0;
+  border-radius: 10px;
+  padding: 8.5px 12px;
+  border: 0.6px solid var(--hairline);
+}
+
+/* iOS 1:1 Section Eyebrows & Dividers */
+.ios-section-eyebrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  color: var(--secondary);
+  margin-bottom: 10px;
+}
+
+.ios-section-count {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tertiary);
+}
+
+.ios-card-divider {
+  height: 0.5px;
+  background: var(--hairline);
+  opacity: 0.85;
+  margin: 2px 0;
+}
+
+/* iOS 1:1 Thinkers Carousel */
+.politics-thinkers-block {
+  margin-bottom: 6px;
+}
+
+.politics-thinkers-carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  margin: 0 -20px;
+  padding: 2px 20px 8px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.politics-thinkers-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.ios-thinker-card {
+  flex: 0 0 268px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--elevated);
+  border: 0.75px solid var(--hairline);
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: transform 140ms var(--ease-editorial), opacity 140ms ease;
+}
+
+.ios-thinker-card:active {
+  transform: scale(0.985);
+  opacity: 0.9;
+}
+
+.ios-thinker-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ios-thinker-focus {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios-interview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--canvas);
+  border: 0.6px solid var(--hairline);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.ios-play-tri {
+  font-size: 8px;
+  color: var(--bias-right);
+}
+
+.ios-thinker-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+
+.ios-thinker-name {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios-thinker-role {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 33px;
+}
+
+.ios-thinker-bio {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.38;
+  color: var(--ink);
+  opacity: 0.84;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 54px;
+}
+
+.ios-thinker-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+}
+
+.ios-thinker-cta {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* iOS 1:1 Party Cards Stack */
+.ios-party-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ios-party-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 15px;
+  background: var(--elevated);
+  border: 0.6px solid var(--hairline);
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: transform 140ms var(--ease-editorial), opacity 140ms ease;
+}
+
+.ios-party-card:active {
+  transform: scale(0.985);
+  opacity: 0.9;
+}
+
+.ios-party-eyebrow,
+.ios-party-detail-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ios-party-spec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.ios-party-detail-eyebrow .ios-party-spec {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.ios-party-count {
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tertiary);
+  white-space: nowrap;
+}
+
+.ios-party-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ios-party-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ios-party-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ios-party-name {
+  font-family: var(--serif);
+  font-size: 18.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.ios-party-short-pill {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+  background: var(--canvas);
+  border: 0.5px solid var(--hairline);
+  border-radius: 999px;
+  padding: 2px 6.5px;
+}
+
+.ios-party-leader {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.ios-chevron {
+  color: var(--tertiary);
+  flex-shrink: 0;
+}
+
+/* iOS 1:1 Theme & Party Proposal Cards */
+.ios-theme-proposal-card {
+  background: var(--elevated);
+  border: 0.6px solid var(--hairline);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ios-theme-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ios-theme-card-party {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ios-ink-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 8.5px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.ios-theme-card-leader {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios-theme-card-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ios-mini-spec {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--tertiary);
+  white-space: nowrap;
+}
+
+.ios-theme-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ios-theme-card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--tertiary);
+}
+
+.ios-theme-card-title {
+  font-family: var(--serif);
+  font-size: 17.5px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.ios-party-proposal-title {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.ios-theme-card-summary {
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ios-theme-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--tertiary);
+}
+
+.ios-compare-title {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.ios-compare-summary {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--secondary);
+  margin-top: 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* iOS 1:1 Detail Views (Party & Proposal) */
+.ios-source-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  background: var(--elevated);
+  border: 0.6px solid var(--hairline);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  margin-top: 6px;
+}
+
+.ios-source-icon-box {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--canvas);
+  border: 0.5px solid var(--hairline);
+  color: var(--secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ios-source-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ios-source-text strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ios-source-text span {
+  font-size: 11px;
+  color: var(--tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ios-source-arrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.ios-party-theme-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 14px -20px 0;
+  padding: 2px 20px 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ios-party-theme-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.ios-pill-count {
+  font-size: 11px;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.ios-proposal-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ios-proposal-party-meta {
+  margin-top: 10px;
+}
+
+.ios-proposal-party-name {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ios-proposal-party-leader {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--secondary);
+  margin-top: 2px;
+}
+
+.ios-feasibility-card {
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ios-feasibility-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  position: relative;
+}
+
+.ios-feasibility-row + .ios-feasibility-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 52px;
+  right: 0;
+  height: 0.5px;
+  background: var(--hairline);
+}
+
+.ios-feasibility-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--canvas);
+  border: 0.5px solid var(--hairline);
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ios-feasibility-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ios-feasibility-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin-bottom: 3px;
+}
+
+.ios-feasibility-val {
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.ios-evidence-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ios-evidence-card {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 14px 15px;
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 10px;
+}
+
+.ios-evidence-bar {
+  width: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ios-evidence-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ios-evidence-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.ios-evidence-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
 }
 
 .politics-saved-pill {
@@ -3414,75 +4064,7 @@ html, body {
   border-color: var(--ink);
 }
 
-.politics-thinkers-block {
-  margin-bottom: 14px;
-}
 
-.politics-thinkers-carousel {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch;
-}
-
-.politics-thinkers-carousel::-webkit-scrollbar {
-  display: none;
-}
-
-.politics-thinker-card {
-  flex: 0 0 264px;
-  scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  cursor: pointer;
-  margin-bottom: 0;
-}
-
-.thinker-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.thinker-card-name {
-  font-family: var(--serif);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.2;
-}
-
-.thinker-card-role {
-  font-size: 11.5px;
-  color: var(--secondary);
-  margin-top: 3px;
-}
-
-.thinker-card-bio {
-  font-size: 12.5px;
-  line-height: 1.42;
-  color: var(--ink);
-  opacity: 0.85;
-  margin: 8px 0 10px;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.thinker-card-foot {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--secondary);
-}
 
 .politics-party-compact-card {
   width: 100%;
