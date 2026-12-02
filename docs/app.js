@@ -14,7 +14,8 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV12: "sift.pwa.seenUpdate.1.2",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v6"
+    politicsFr: "sift.pwa.politicsFr.v9",
+    savedProposals: "sift.pwa.savedProposals.v1"
   };
 
   const POLITICS_THEMES = [
@@ -70,6 +71,12 @@
     politicsData: loadJSON(STORAGE_KEYS.politicsFr, null),
     politicsMode: "party",
     politicsTheme: "All",
+    politicsSearch: "",
+    politicsSavedOnly: false,
+    savedProposalIds: loadJSON(STORAGE_KEYS.savedProposals, []),
+    politicsCompareA: "melenchon",
+    politicsCompareB: "le-pen",
+    politicsHemicyclePartyId: null,
     activeProposal: null,
     liveProposalStudies: {},
     briefIndex: 0,
@@ -3068,119 +3075,214 @@
     }).join("");
   }
 
-  function renderPolitics() {
-    const container = document.getElementById("politics-list");
-    if (!container) return;
-
-    const quickIdeas = state.language === "fr"
-      ? [
-          "Comparateur de programmes",
-          "Fact-checking en direct",
-          "Impact économique & études",
-          "Suivi des promesses"
-        ]
-      : [
-          "Program comparison",
-          "Live fact-checking",
-          "Economic & academic impact",
-          "Promise tracker"
-        ];
-
-    container.innerHTML = `
-      <div class="surface-card politics-feedback-card">
-        <div class="meta-label tracked" style="color:var(--tertiary);margin-bottom:6px;">
-          ${tr("POLITICS TAB · IN BETA", "ONGLET POLITIQUE · EN BÊTA")}
-        </div>
-        <h2 style="font-family:var(--serif);font-size:21px;line-height:1.25;margin:0 0 8px;color:var(--ink);">
-          ${tr("What would you like to see here?", "Qu’aimeriez-vous voir dans cet onglet ?")}
-        </h2>
-        <p style="font-size:14px;line-height:1.5;color:var(--secondary);margin:0 0 14px;">
-          ${tr(
-            "Tap a topic or write a few words — send in one tap with no account needed.",
-            "Touchez une idée ou écrivez quelques mots — envoyez en un geste, sans compte requis."
-          )}
-        </p>
-        <div class="politics-idea-chips" id="politics-idea-chips">
-          ${quickIdeas.map((idea) => `
-            <button type="button" class="politics-idea-chip" data-idea="${escapeHTML(idea)}">${escapeHTML(idea)}</button>
-          `).join("")}
-        </div>
-        <textarea
-          id="politics-feedback-input"
-          class="politics-feedback-input"
-          rows="2"
-          placeholder="${escapeHTML(tr("Or write your idea in a few words…", "Ou écrivez votre idée en quelques mots…"))}"
-        ></textarea>
-        <div class="politics-feedback-actions">
-          <button type="button" id="politics-send-mail" class="pill-cta">
-            ${tr("Send by Email", "Envoyer par mail")}
-          </button>
-          <button type="button" id="politics-send-github" class="politics-secondary-btn">
-            ${tr("Post on GitHub ↗", "Poster sur GitHub ↗")}
-          </button>
-        </div>
-        <div id="politics-feedback-status" class="politics-feedback-status" aria-live="polite"></div>
-      </div>
-    `;
-
-    const inputEl = document.getElementById("politics-feedback-input");
-    const statusEl = document.getElementById("politics-feedback-status");
-    const selectedIdeas = new Set();
-
-    container.querySelectorAll(".politics-idea-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const idea = chip.dataset.idea || "";
-        if (selectedIdeas.has(idea)) {
-          selectedIdeas.delete(idea);
-          chip.classList.remove("active");
-        } else {
-          selectedIdeas.add(idea);
-          chip.classList.add("active");
-        }
-      });
-    });
-
-    function buildFeedbackPayload() {
-      const customText = (inputEl?.value || "").trim();
-      const chipsText = Array.from(selectedIdeas);
-      const lines = [];
-      if (chipsText.length) {
-        lines.push(`${tr("Interests", "Thèmes souhaités")}: ${chipsText.join(", ")}`);
-      }
-      if (customText) {
-        lines.push(`${tr("Details", "Précisions")}: ${customText}`);
-      }
-      if (!lines.length) {
-        lines.push(tr("I’d love to see:", "J’aimerais voir dans l’onglet Politique : "));
-      }
-      const titleBase = chipsText[0] || (customText ? customText.slice(0, 48) : "Politics Tab Suggestion");
-      return {
-        title: `Sift Politics Feedback: ${titleBase}`,
-        body: lines.join("\n\n")
-      };
-    }
-
-    document.getElementById("politics-send-mail")?.addEventListener("click", () => {
-      const { title, body } = buildFeedbackPayload();
-      const mailto = `mailto:orlan.loison@gmail.com?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-      window.location.href = mailto;
-      if (statusEl) {
-        statusEl.textContent = tr("Ready in your Mail app ✓", "Prêt dans votre app Mail ✓");
-      }
-    });
-
-    document.getElementById("politics-send-github")?.addEventListener("click", () => {
-      const { title, body } = buildFeedbackPayload();
-      const ghUrl = `https://github.com/xeroxprv/Sift/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-      window.open(ghUrl, "_blank", "noopener,noreferrer");
-      if (statusEl) {
-        statusEl.textContent = tr("Opened pre-filled GitHub issue ✓", "Issue GitHub pré-remplie ouverte ✓");
-      }
-    });
+  function isProposalSaved(proposalId) {
+    return Array.isArray(state.savedProposalIds) && state.savedProposalIds.includes(proposalId);
   }
 
-  function _legacyRenderPoliticsDisabled() {
+  function toggleProposalSaved(proposalId) {
+    if (!proposalId) return;
+    const set = new Set(state.savedProposalIds || []);
+    if (set.has(proposalId)) set.delete(proposalId);
+    else set.add(proposalId);
+    state.savedProposalIds = Array.from(set);
+    saveJSON(STORAGE_KEYS.savedProposals, state.savedProposalIds);
+    updatePoliticsSavedPill();
+    if (state.activeTab === "politics") renderPolitics();
+    if (state.activeProposal && state.activeProposal.proposalId === proposalId) {
+      renderProposalDetail(state.activeProposal.partyId, state.activeProposal.proposalId);
+    }
+  }
+
+  function updatePoliticsSavedPill() {
+    const pill = document.getElementById("politics-saved-pill");
+    const label = document.getElementById("politics-saved-label");
+    if (!pill) return;
+    const count = (state.savedProposalIds || []).length;
+    pill.classList.toggle("active", state.politicsSavedOnly);
+    pill.setAttribute("aria-pressed", state.politicsSavedOnly ? "true" : "false");
+    if (label) {
+      const base = tr("Saved", "Favoris");
+      label.textContent = count > 0 ? `${base} (${count})` : base;
+    }
+  }
+
+  function politicsSpectrumColor(label) {
+    const n = String(label || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    if (n.includes("extreme gauche")) return "#A8202D";
+    if (n.includes("gauche radicale")) return "#C72940";
+    if (n.includes("centre gauche")) return "#D96B8A";
+    if (n.includes("gauche")) return "var(--bias-left)";
+    if (n.includes("centre droit")) return "#4D82B8";
+    if (n.includes("centre")) return "var(--bias-center)";
+    if (n.includes("extreme droite")) return "#183153";
+    if (n.includes("droite")) return "var(--bias-right)";
+    return "var(--secondary)";
+  }
+
+  function hemicyclePartyColor(party) {
+    switch (party?.id) {
+      case "arthaud": return "#A8202D";
+      case "melenchon": return "#C72940";
+      case "roussel": return "#D94554";
+      case "tondelier": return "#368F61";
+      case "glucksmann":
+      case "cazeneuve": return "#D96B8A";
+      case "attal": return "#6B5CA5";
+      case "philippe": return "#4D82B8";
+      case "retailleau":
+      case "bertrand": return "#295999";
+      case "le-pen": return "#1C3863";
+      case "zemmour": return "#122442";
+      default: return politicsSpectrumColor(party?.spectrumLabel);
+    }
+  }
+
+  function evaluateFeasibilitySignals(f) {
+    const budgetText = String(f?.budget || "").toLowerCase();
+    let budgetColor = "#4D82B8";
+    let budgetStatus = tr("Moderate", "Modéré");
+    if (/milliard|coût élevé|lourd|massif|déficit|forte hausse/.test(budgetText)) {
+      budgetColor = "#C72940";
+      budgetStatus = tr("High impact", "Fort impact");
+    } else if (/faible|neutre|recette|autofinanc|économ/.test(budgetText)) {
+      budgetColor = "#368F61";
+      budgetStatus = tr("Contained", "Maîtrisé");
+    }
+
+    const legalText = String(f?.legalAndEU || "").toLowerCase();
+    let legalColor = "#368F61";
+    let legalStatus = tr("National law", "Loi nationale");
+    if (/constitution|traité|ue|européen|incompatib|référendum|conflit|cour/.test(legalText)) {
+      legalColor = "#C72940";
+      legalStatus = tr("Const. / EU", "Constit. / UE");
+    } else if (/décret|directive|négociation|majorité/.test(legalText)) {
+      budgetColor = budgetColor;
+      legalColor = "#C88A2B";
+      legalStatus = tr("Complex", "Complexe");
+    }
+
+    const timeText = String(f?.timeline || "").toLowerCase();
+    let timeColor = "#C88A2B";
+    let timeStatus = tr("Medium term", "Moyen terme");
+    if (/immédiat|100 jours|décret|rapide|mois|1 an/.test(timeText)) {
+      timeColor = "#368F61";
+      timeStatus = tr("Short term", "Court terme");
+    } else if (/long|10 ans|15 ans|2035|2040|2050|décennie|pluriannuel/.test(timeText)) {
+      timeColor = "#C72940";
+      timeStatus = tr("Long term", "Long terme");
+    }
+
+    return [
+      { label: tr("Budget / Impact", "Budget / Impact"), status: budgetStatus, color: budgetColor },
+      { label: tr("Legal & EU", "Cadre Légal & UE"), status: legalStatus, color: legalColor },
+      { label: tr("Timeline", "Horizon / Délai"), status: timeStatus, color: timeColor }
+    ];
+  }
+
+  function renderBookmarkIconBtn(proposalId) {
+    const saved = isProposalSaved(proposalId);
+    return `
+      <button type="button" class="politics-bookmark-btn ${saved ? "is-saved" : ""}" data-toggle-proposal-save="${escapeHTML(proposalId)}" aria-label="${saved ? tr("Remove bookmark", "Retirer des favoris") : tr("Save proposal", "Enregistrer la mesure")}">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        </svg>
+      </button>
+    `;
+  }
+
+  function buildHemicycleHTML(parties) {
+    if (!parties || !parties.length) return "";
+    const count = parties.length;
+    const selectedId = state.politicsHemicyclePartyId;
+    const selectedParty = selectedId ? parties.find((p) => p.id === selectedId) : null;
+
+    const cx = 180;
+    const cy = 152;
+    const outerR = 140;
+    const innerR = 52;
+    const rows = 5;
+    const rowGap = 3.2;
+    const ringThick = (outerR - innerR - (rows - 1) * rowGap) / rows;
+    const centerAisleDeg = 3.4;
+    const sectorGapDeg = 1.6;
+    const usableDeg = 180 - centerAisleDeg - Math.max(0, count - 2) * sectorGapDeg;
+    const sectorDeg = usableDeg / count;
+
+    const toXY = (r, deg) => {
+      const rad = (deg * Math.PI) / 180;
+      return [cx + r * Math.cos(rad), cy - r * Math.sin(rad)];
+    };
+
+    const sectorsSVG = parties.map((party, index) => {
+      const isSelected = !selectedId || selectedId === party.id;
+      const opacity = isSelected ? 0.92 : 0.28;
+      const fill = hemicyclePartyColor(party);
+      const aisleOffset = index >= Math.floor(count / 2) ? centerAisleDeg : 0;
+      const startDeg = 180 - (index * (sectorDeg + sectorGapDeg) + aisleOffset);
+      const endDeg = startDeg - sectorDeg;
+
+      const paths = [];
+      for (let row = 0; row < rows; row++) {
+        const r0 = innerR + row * (ringThick + rowGap);
+        const r1 = r0 + ringThick;
+        const [x1, y1] = toXY(r1, startDeg);
+        const [x2, y2] = toXY(r1, endDeg);
+        const [x3, y3] = toXY(r0, endDeg);
+        const [x4, y4] = toXY(r0, startDeg);
+        paths.push(
+          `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r1.toFixed(1)} ${r1.toFixed(1)} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${r0.toFixed(1)} ${r0.toFixed(1)} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z" fill="${fill}" fill-opacity="${opacity}" />`
+        );
+      }
+
+      return `<g class="hemicycle-sector" data-hemicycle-id="${escapeHTML(party.id)}" role="button" tabindex="0" aria-label="${escapeHTML(party.shortName)} (${escapeHTML(party.spectrumLabel || "")})"><title>${escapeHTML(party.shortName)} · ${escapeHTML(party.spectrumLabel || "")}</title>${paths.join("")}</g>`;
+    }).join("");
+
+    const previewHTML = selectedParty
+      ? `
+        <div class="hemicycle-preview">
+          <div class="hemicycle-preview-left">
+            <span class="bias-dot" style="background:${hemicyclePartyColor(selectedParty)};width:9px;height:9px;"></span>
+            <div>
+              <div class="hemicycle-preview-title">
+                <strong>${escapeHTML(selectedParty.shortName)}</strong>
+                <span>· ${escapeHTML(selectedParty.spectrumLabel || "")}</span>
+              </div>
+              <div class="hemicycle-preview-sub">${escapeHTML(selectedParty.leader || selectedParty.name || "")}</div>
+            </div>
+          </div>
+          <div class="hemicycle-preview-actions">
+            <button type="button" class="hemicycle-compare-btn" data-hemicycle-compare="${escapeHTML(selectedParty.id)}">${tr("Compare", "Comparer")}</button>
+            <button type="button" class="hemicycle-open-btn" data-party-id="${escapeHTML(selectedParty.id)}">${tr("Program →", "Programme →")}</button>
+          </div>
+        </div>
+      `
+      : `<div class="hemicycle-hint">${tr("Tap any sector of the hemicycle to explore a group.", "Touchez un secteur de l’hémicycle pour explorer un groupe.")}</div>`;
+
+    return `
+      <div class="politics-hemicycle-card">
+        <div class="hemicycle-head">
+          <span class="meta-label tracked">${tr("HEMICYCLE · NATIONAL ASSEMBLY", "HÉMICYCLE · ASSEMBLÉE NATIONALE")}</span>
+          <span class="hemicycle-source-note">${tr("Conseil d’État grid", "Classification Conseil d’État")}</span>
+        </div>
+        <div class="hemicycle-svg-wrap">
+          <svg viewBox="0 0 360 166" class="hemicycle-svg" aria-label="Hémicycle Assemblée nationale">
+            ${sectorsSVG}
+            <rect x="${cx - 22}" y="${cy - 10}" width="44" height="14" rx="4" fill="none" stroke="var(--tertiary)" stroke-opacity="0.45" stroke-width="1.1" />
+          </svg>
+          <div class="hemicycle-axis">
+            <span>EXG · GAUCHE</span>
+            <span>CENTRE</span>
+            <span>DROITE · EXD</span>
+          </div>
+        </div>
+        ${previewHTML}
+      </div>
+    `;
+  }
+
+  function renderPolitics() {
     renderPoliticsThemeChips();
+    updatePoliticsSavedPill();
     const toggleWrap = document.getElementById("politics-mode-toggle");
     if (toggleWrap) {
       toggleWrap.querySelectorAll(".politics-mode-btn").forEach((btn) => {
@@ -3195,62 +3297,110 @@
     if (!parties.length) {
       container.innerHTML = `
         <div class="empty-state">
-          <div class="empty-state-title">Loading French political programs…</div>
-          <p class="empty-state-sub">Neutral comparison across parties, concrete feasibility, and scientific evidence.</p>
+          <div class="empty-state-title">${tr("Loading French political programs…", "Chargement des programmes politiques…")}</div>
+          <p class="empty-state-sub">${tr("Neutral comparison across parties, concrete feasibility, and scientific evidence.", "Comparaison neutre entre partis, faisabilité concrète et études scientifiques.")}</p>
         </div>
       `;
       return;
     }
 
-    const thinkers = state.politicsData?.thinkers || [];
+    const q = (state.politicsSearch || "").trim().toLowerCase();
+    const selectedTheme = state.politicsTheme;
+    const savedOnly = state.politicsSavedOnly;
+
+    const proposalMatches = (party, pr) => {
+      if (selectedTheme !== "All" && pr.theme !== selectedTheme) return false;
+      if (savedOnly && !isProposalSaved(pr.id)) return false;
+      if (!q) return true;
+      return (
+        String(party.name || "").toLowerCase().includes(q) ||
+        String(party.shortName || "").toLowerCase().includes(q) ||
+        String(party.leader || "").toLowerCase().includes(q) ||
+        String(pr.title || "").toLowerCase().includes(q) ||
+        String(pr.summary || "").toLowerCase().includes(q) ||
+        String(pr.theme || "").toLowerCase().includes(q)
+      );
+    };
+
+    const thinkers = (state.politicsData?.thinkers || []).filter((t) => {
+      if (savedOnly) {
+        return (t.coreIdeas || []).some((idea) => isProposalSaved(idea.id));
+      }
+      if (!q) return true;
+      return (
+        String(t.name || "").toLowerCase().includes(q) ||
+        String(t.role || "").toLowerCase().includes(q) ||
+        String(t.bio || "").toLowerCase().includes(q) ||
+        (t.coreIdeas || []).some((idea) => String(idea.title || "").toLowerCase().includes(q))
+      );
+    });
+
     const thinkersHTML = thinkers.length ? `
-      <div class="politics-thinkers-block" style="margin-bottom:14px;">
-        <div class="section-header" style="margin:6px 0 8px;">
-          <span class="section-title">THINKERS &amp; ECONOMIC RESEARCH</span>
+      <div class="politics-thinkers-block">
+        <div class="section-header" style="margin:2px 0 8px;">
+          <span class="section-title">${tr("THINKERS & ECONOMIC RESEARCH", "PENSEURS & RECHERCHE ÉCONOMIQUE")}</span>
+          <span style="font-size:11px;color:var(--tertiary);font-weight:600;">${thinkers.length} ${tr("dossiers", "dossiers")}</span>
         </div>
-        ${thinkers.map((t) => {
-          const vid = (t.videos || [])[0];
-          return `
-            <button class="politics-party-card politics-thinker-card" data-thinker-id="${escapeHTML(t.id)}" type="button" style="width:100%;text-align:left;cursor:pointer;">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-                <div>
-                  <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);">${escapeHTML(t.name)}</div>
-                  <div style="font-size:12px;color:var(--secondary);margin-top:2px;">${escapeHTML(t.role)}</div>
+        <div class="politics-thinkers-carousel">
+          ${thinkers.map((t) => {
+            const vid = (t.videos || [])[0];
+            return `
+              <button class="politics-party-card politics-thinker-card" data-thinker-id="${escapeHTML(t.id)}" type="button">
+                <div class="thinker-card-top">
+                  <div class="thinker-card-name">${escapeHTML(t.name)}</div>
+                  ${vid ? `<span class="politics-spectrum-pill">▶ Video</span>` : `<span class="politics-spectrum-pill">${escapeHTML(t.focusLabel || "Research")}</span>`}
                 </div>
-                ${vid ? `<span class="politics-spectrum-pill" style="color:var(--bias-right);border-color:rgba(181,105,91,0.35);">▶ Full Video</span>` : ""}
-              </div>
-              <p style="font-size:13.5px;line-height:1.45;color:var(--ink);opacity:0.88;margin:8px 0;">${escapeHTML(t.bio)}</p>
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;color:var(--secondary);">
-                <span>${(t.coreIdeas || []).length} proposals · ${(t.studies || []).length} peer-reviewed studies</span>
-                <span>Open dossier ›</span>
-              </div>
-            </button>
-          `;
-        }).join("")}
+                <div class="thinker-card-role">${escapeHTML(t.role)}</div>
+                <p class="thinker-card-bio">${escapeHTML(t.bio)}</p>
+                <div class="thinker-card-foot">
+                  <span>${(t.coreIdeas || []).length} ${tr("ideas", "idées")} · ${(t.studies || []).length} ${tr("studies", "études")}</span>
+                  <span>${tr("Open ›", "Ouvrir ›")}</span>
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>
       </div>
     ` : "";
 
-    const selectedTheme = state.politicsTheme;
-    const neutralityNote = `
-      <div class="politics-neutrality-note">
-        <span>Neutral editorial index · Parties are listed without ranking or scores. Tap any proposal for concrete feasibility and peer-reviewed evidence.</span>
+    const feedbackFooter = `
+      <div class="politics-mini-feedback">
+        <span>${tr("Missing a feature or topic in Politics?", "Une idée pour améliorer cet onglet ?")}</span>
+        <div class="politics-mini-feedback-links">
+          <a href="mailto:orlan.loison@gmail.com?subject=${encodeURIComponent("Sift Politics Feedback")}">${tr("Email", "Mail")}</a>
+          <span>·</span>
+          <a href="https://github.com/xeroxprv/Sift/issues/new?title=Politics%20Tab%20Suggestion" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
       </div>
-    ` + thinkersHTML;
+    `;
 
+    // MODE 1: BY PARTY
     if (state.politicsMode === "party") {
+      const showHemicycle = selectedTheme === "All" && !q && !savedOnly;
+      const hemicycleHTML = showHemicycle ? buildHemicycleHTML(parties) : "";
+
       const cardsHTML = parties.map((party) => {
-        const proposals = (party.proposals || []).filter(
-          (pr) => selectedTheme === "All" || pr.theme === selectedTheme
+        const partyMatch = q && (
+          String(party.name || "").toLowerCase().includes(q) ||
+          String(party.shortName || "").toLowerCase().includes(q) ||
+          String(party.leader || "").toLowerCase().includes(q)
         );
-        if (selectedTheme !== "All" && !proposals.length) return "";
+        const proposals = (party.proposals || []).filter((pr) => {
+          if (selectedTheme !== "All" && pr.theme !== selectedTheme) return false;
+          if (savedOnly && !isProposalSaved(pr.id)) return false;
+          if (!q || partyMatch) return true;
+          return proposalMatches(party, pr);
+        });
+        if (!proposals.length) return "";
 
         return `
-          <button class="politics-party-card politics-party-compact-card" data-party-id="${escapeHTML(party.id)}" type="button" style="width:100%;text-align:left;cursor:pointer;">
+          <button class="politics-party-card politics-party-compact-card" data-party-id="${escapeHTML(party.id)}" type="button">
             <div class="politics-party-head" style="margin-bottom:6px;">
               <div class="politics-party-identity">
                 <div class="politics-party-title-row">
+                  <span class="bias-dot" style="background:${hemicyclePartyColor(party)};width:8px;height:8px;"></span>
                   <h2 class="politics-party-name">${escapeHTML(party.name || "")}</h2>
-                  ${party.shortName ? `<span class="politics-short-badge">${escapeHTML(party.shortName)}</span>` : ""}
+                  ${party.shortName && party.shortName !== party.name ? `<span class="politics-short-badge">${escapeHTML(party.shortName)}</span>` : ""}
                 </div>
                 <div class="politics-party-meta">
                   ${party.leader ? `<span>${escapeHTML(party.leader)}</span>` : ""}
@@ -3259,23 +3409,106 @@
               </div>
               <span class="politics-row-chevron" aria-hidden="true">›</span>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--secondary);">
-              <span>${proposals.length} ${proposals.length === 1 ? "proposal" : "proposals"}</span>
-              <span>Open program →</span>
+            <div class="politics-party-card-foot">
+              <span>${proposals.length} ${proposals.length === 1 ? tr("proposal", "mesure") : tr("proposals", "mesures")}</span>
+              <span>${tr("Open program →", "Voir le programme →")}</span>
             </div>
           </button>
         `;
       }).join("");
 
-      container.innerHTML = neutralityNote + (cardsHTML || `
+      container.innerHTML = thinkersHTML + hemicycleHTML + (cardsHTML || `
         <div class="empty-state">
-          <div class="empty-state-title">No proposals in this theme</div>
+          <div class="empty-state-title">${savedOnly ? tr("No saved proposals yet", "Aucune mesure enregistrée") : tr("No matching proposals", "Aucune mesure correspondante")}</div>
+          <p class="empty-state-sub">${savedOnly ? tr("Tap the bookmark icon on any proposal to save it here.", "Touchez le marque-page sur une mesure pour la retrouver ici.") : tr("Try another keyword or theme filter.", "Essayez un autre mot-clé ou thème.")}</p>
         </div>
-      `);
+      `) + feedbackFooter;
       return;
     }
 
-    // By Theme mode
+    // MODE 2: COMPARE 1v1
+    if (state.politicsMode === "compare") {
+      if (!parties.some((p) => p.id === state.politicsCompareA)) {
+        state.politicsCompareA = parties[0].id;
+      }
+      if (!parties.some((p) => p.id === state.politicsCompareB)) {
+        state.politicsCompareB = parties[parties.length - 1].id;
+      }
+      const partyA = parties.find((p) => p.id === state.politicsCompareA) || parties[0];
+      const partyB = parties.find((p) => p.id === state.politicsCompareB) || parties[parties.length - 1];
+
+      const optionsHTML = (selectedId) => parties.map((p) =>
+        `<option value="${escapeHTML(p.id)}" ${p.id === selectedId ? "selected" : ""}>${escapeHTML(p.shortName)} · ${escapeHTML(p.leader || "")}</option>`
+      ).join("");
+
+      const themesToRender = selectedTheme === "All" ? POLITICS_THEMES.slice(1) : [selectedTheme];
+      const renderSideCard = (party, pr) => {
+        const signals = evaluateFeasibilitySignals(pr.feasibility);
+        return `
+          <div class="compare-proposal-card">
+            <div class="compare-card-top">
+              <div class="compare-card-party">
+                <span class="bias-dot" style="background:${hemicyclePartyColor(party)};width:7px;height:7px;"></span>
+                <span>${escapeHTML(party.shortName)}</span>
+              </div>
+              ${renderBookmarkIconBtn(pr.id)}
+            </div>
+            <button type="button" class="politics-proposal-row compare-card-link" data-party-id="${escapeHTML(party.id)}" data-proposal-id="${escapeHTML(pr.id)}">
+              <div class="politics-proposal-main">
+                <div class="politics-proposal-title">${escapeHTML(pr.title || "")}</div>
+                <div class="politics-proposal-summary">${escapeHTML(pr.summary || "")}</div>
+                <div class="compare-badges-row">
+                  <span class="compare-signal-pill"><span class="bias-dot" style="background:${signals[0].color}"></span>${escapeHTML(signals[0].status)}</span>
+                  <span class="compare-signal-pill"><span class="bias-dot" style="background:${signals[1].color}"></span>${escapeHTML(signals[1].status)}</span>
+                </div>
+              </div>
+            </button>
+          </div>
+        `;
+      };
+
+      const sectionsHTML = themesToRender.map((theme) => {
+        const aProps = (partyA.proposals || []).filter((pr) => pr.theme === theme && proposalMatches(partyA, pr));
+        const bProps = (partyB.proposals || []).filter((pr) => pr.theme === theme && proposalMatches(partyB, pr));
+        if (!aProps.length && !bProps.length) return "";
+        return `
+          <section class="politics-theme-section">
+            <h2 class="politics-theme-heading">${escapeHTML(theme)}</h2>
+            <div class="politics-compare-grid">
+              <div class="politics-compare-col">
+                ${aProps.length ? aProps.map((pr) => renderSideCard(partyA, pr)).join("") : `<div class="compare-empty-slot">${escapeHTML(partyA.shortName)} · ${tr("No measure in filter", "Aucune mesure")}</div>`}
+              </div>
+              <div class="politics-compare-col">
+                ${bProps.length ? bProps.map((pr) => renderSideCard(partyB, pr)).join("") : `<div class="compare-empty-slot">${escapeHTML(partyB.shortName)} · ${tr("No measure in filter", "Aucune mesure")}</div>`}
+              </div>
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="politics-compare-bar">
+          <div class="compare-select-wrap">
+            <span class="bias-dot" style="background:${hemicyclePartyColor(partyA)};width:8px;height:8px;"></span>
+            <select id="politics-compare-a" aria-label="Party A">${optionsHTML(partyA.id)}</select>
+          </div>
+          <button id="politics-compare-swap" class="compare-swap-btn" type="button" aria-label="Swap parties">⇄</button>
+          <div class="compare-select-wrap">
+            <span class="bias-dot" style="background:${hemicyclePartyColor(partyB)};width:8px;height:8px;"></span>
+            <select id="politics-compare-b" aria-label="Party B">${optionsHTML(partyB.id)}</select>
+          </div>
+        </div>
+        ${sectionsHTML || `
+          <div class="empty-state">
+            <div class="empty-state-title">${tr("No proposals to compare for this filter", "Aucune mesure à comparer pour ce filtre")}</div>
+          </div>
+        `}
+        ${feedbackFooter}
+      `;
+      return;
+    }
+
+    // MODE 3: BY THEME
     const themesToRender = selectedTheme === "All"
       ? POLITICS_THEMES.slice(1)
       : [selectedTheme];
@@ -3284,24 +3517,28 @@
       const rows = [];
       parties.forEach((party) => {
         (party.proposals || []).forEach((pr) => {
-          if (pr.theme === theme) {
+          if (pr.theme === theme && proposalMatches(party, pr)) {
             rows.push({ party, pr });
           }
         });
       });
       if (!rows.length) return "";
       const rowsHTML = rows.map(({ party, pr }) => `
-        <button class="politics-proposal-row" data-party-id="${escapeHTML(party.id)}" data-proposal-id="${escapeHTML(pr.id)}" type="button">
-          <div class="politics-proposal-main">
-            <div class="politics-theme-party-row">
-              <span class="politics-short-badge">${escapeHTML(party.shortName || party.name || "")}</span>
-              ${party.spectrumLabel ? `<span class="politics-spectrum-pill">${escapeHTML(party.spectrumLabel)}</span>` : ""}
+        <div class="politics-proposal-row-wrap">
+          <button class="politics-proposal-row" data-party-id="${escapeHTML(party.id)}" data-proposal-id="${escapeHTML(pr.id)}" type="button">
+            <div class="politics-proposal-main">
+              <div class="politics-theme-party-row">
+                <span class="bias-dot" style="background:${hemicyclePartyColor(party)};width:7px;height:7px;"></span>
+                <span class="politics-short-badge">${escapeHTML(party.shortName || party.name || "")}</span>
+                ${party.spectrumLabel ? `<span class="politics-spectrum-pill">${escapeHTML(party.spectrumLabel)}</span>` : ""}
+              </div>
+              <div class="politics-proposal-title">${escapeHTML(pr.title || "")}</div>
+              <div class="politics-proposal-summary">${escapeHTML(pr.summary || "")}</div>
             </div>
-            <div class="politics-proposal-title">${escapeHTML(pr.title || "")}</div>
-            <div class="politics-proposal-summary">${escapeHTML(pr.summary || "")}</div>
-          </div>
-          <span class="politics-row-chevron" aria-hidden="true">›</span>
-        </button>
+            <span class="politics-row-chevron" aria-hidden="true">›</span>
+          </button>
+          ${renderBookmarkIconBtn(pr.id)}
+        </div>
       `).join("");
 
       return `
@@ -3316,11 +3553,11 @@
       `;
     }).join("");
 
-    container.innerHTML = neutralityNote + (sectionsHTML || `
+    container.innerHTML = thinkersHTML + (sectionsHTML || `
       <div class="empty-state">
-        <div class="empty-state-title">No proposals in this theme</div>
+        <div class="empty-state-title">${savedOnly ? tr("No saved proposals yet", "Aucune mesure enregistrée") : tr("No proposals in this theme", "Aucune mesure dans ce thème")}</div>
       </div>
-    `);
+    `) + feedbackFooter;
   }
 
   function openParty(partyId) {
@@ -3412,8 +3649,7 @@
       <div style="margin-bottom:12px;"><span class="politics-spectrum-pill">${escapeHTML(thinker.focusLabel)}</span></div>
       <p style="font-size:15px;line-height:1.5;margin:0 0 18px;">${escapeHTML(thinker.bio)}</p>
 
-      <div class="section-header"><span class="section-title">FEATURED VIDEO SUMMARY</span></div>
-      ${videosHTML}
+      ${videosHTML ? `<div class="section-header"><span class="section-title">FEATURED VIDEO SUMMARY</span></div>${videosHTML}` : ""}
 
       <div class="section-header"><span class="section-title">KEY PROPOSALS &amp; FEASIBILITY</span></div>
       <div class="politics-party-card" style="margin-bottom:16px;">
@@ -3527,13 +3763,29 @@
       }
     }
 
+    const signals = evaluateFeasibilitySignals(f);
+    const scorecardHTML = `
+      <div class="politics-scorecard-row">
+        ${signals.map((sig) => `
+          <div class="politics-scorecard-pill">
+            <span class="politics-scorecard-label">${escapeHTML(sig.label)}</span>
+            <span class="politics-scorecard-val"><span class="bias-dot" style="background:${sig.color}"></span>${escapeHTML(sig.status)}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
     container.innerHTML = `
       <div class="detail-body">
-        <div class="politics-detail-party-bar">
-          <span class="politics-short-badge">${escapeHTML(party.shortName || party.name || "")}</span>
-          <span class="politics-detail-party-name">${escapeHTML(party.name || "")}</span>
-          ${party.leader ? `<span class="politics-detail-leader">· ${escapeHTML(party.leader)}</span>` : ""}
-          ${party.spectrumLabel ? `<span class="politics-spectrum-pill">${escapeHTML(party.spectrumLabel)}</span>` : ""}
+        <div class="politics-detail-party-bar" style="justify-content:space-between;">
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span class="bias-dot" style="background:${hemicyclePartyColor(party)};width:8px;height:8px;"></span>
+            <span class="politics-short-badge">${escapeHTML(party.shortName || party.name || "")}</span>
+            <span class="politics-detail-party-name">${escapeHTML(party.name || "")}</span>
+            ${party.leader ? `<span class="politics-detail-leader">· ${escapeHTML(party.leader)}</span>` : ""}
+            ${party.spectrumLabel ? `<span class="politics-spectrum-pill">${escapeHTML(party.spectrumLabel)}</span>` : ""}
+          </div>
+          ${renderBookmarkIconBtn(proposal.id)}
         </div>
 
         <div class="meta-label tracked" style="margin-top:10px;">${escapeHTML(proposal.theme || "")}</div>
@@ -3549,6 +3801,7 @@
 
         <section class="detail-section">
           <h2 class="section-kicker">CONCRETE FEASIBILITY</h2>
+          ${scorecardHTML}
           <div class="politics-feasibility-grid">
             <div class="politics-feasibility-item">
               <div class="politics-feasibility-label">Budget</div>
@@ -4133,9 +4386,71 @@
       });
     }
 
+    const politicsSearchInput = document.getElementById("politics-search-input");
+    if (politicsSearchInput) {
+      politicsSearchInput.addEventListener("input", () => {
+        state.politicsSearch = politicsSearchInput.value || "";
+        renderPolitics();
+      });
+    }
+
+    const politicsSavedPill = document.getElementById("politics-saved-pill");
+    if (politicsSavedPill) {
+      politicsSavedPill.addEventListener("click", () => {
+        state.politicsSavedOnly = !state.politicsSavedOnly;
+        renderPolitics();
+      });
+    }
+
     const politicsList = document.getElementById("politics-list");
     if (politicsList) {
+      politicsList.addEventListener("change", (e) => {
+        if (e.target.id === "politics-compare-a") {
+          state.politicsCompareA = e.target.value;
+          renderPolitics();
+        } else if (e.target.id === "politics-compare-b") {
+          state.politicsCompareB = e.target.value;
+          renderPolitics();
+        }
+      });
       politicsList.addEventListener("click", (e) => {
+        const saveBtn = e.target.closest("[data-toggle-proposal-save]");
+        if (saveBtn) {
+          e.stopPropagation();
+          toggleProposalSaved(saveBtn.dataset.toggleProposalSave);
+          return;
+        }
+        if (e.target.closest("#politics-compare-swap")) {
+          const tmp = state.politicsCompareA;
+          state.politicsCompareA = state.politicsCompareB;
+          state.politicsCompareB = tmp;
+          renderPolitics();
+          return;
+        }
+        const hemiSector = e.target.closest("[data-hemicycle-id]");
+        if (hemiSector) {
+          const id = hemiSector.dataset.hemicycleId;
+          state.politicsHemicyclePartyId = state.politicsHemicyclePartyId === id ? null : id;
+          renderPolitics();
+          return;
+        }
+        const hemiCompare = e.target.closest("[data-hemicycle-compare]");
+        if (hemiCompare) {
+          const id = hemiCompare.dataset.hemicycleCompare;
+          state.politicsCompareA = id;
+          if (state.politicsCompareB === id) {
+            const alt = (state.politicsData?.parties || []).find((p) => p.id !== id);
+            if (alt) state.politicsCompareB = alt.id;
+          }
+          state.politicsMode = "compare";
+          renderPolitics();
+          return;
+        }
+        const hemiOpen = e.target.closest(".hemicycle-open-btn");
+        if (hemiOpen) {
+          openParty(hemiOpen.dataset.partyId);
+          return;
+        }
         const thinkerCard = e.target.closest(".politics-thinker-card");
         if (thinkerCard) {
           openThinker(thinkerCard.dataset.thinkerId);
@@ -4160,6 +4475,12 @@
     const proposalScroll = document.getElementById("proposal-detail-scroll");
     if (proposalScroll) {
       proposalScroll.addEventListener("click", (e) => {
+        const saveBtn = e.target.closest("[data-toggle-proposal-save]");
+        if (saveBtn) {
+          e.stopPropagation();
+          toggleProposalSaved(saveBtn.dataset.toggleProposalSave);
+          return;
+        }
         const row = e.target.closest(".politics-proposal-row");
         if (row) {
           openProposal(row.dataset.partyId, row.dataset.proposalId);

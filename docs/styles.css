@@ -3377,6 +3377,478 @@ html, body {
   margin: 10px 0 0;
 }
 
+/* Politics Search, Saved Pill, Carousel, Hemicycle, Compare & Scorecard */
+.politics-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 10px;
+}
+
+.politics-search-wrap {
+  flex: 1;
+  margin-top: 0;
+}
+
+.politics-saved-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline);
+  background: var(--elevated);
+  color: var(--secondary);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.politics-saved-pill.active {
+  background: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+
+.politics-thinkers-block {
+  margin-bottom: 14px;
+}
+
+.politics-thinkers-carousel {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.politics-thinkers-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.politics-thinker-card {
+  flex: 0 0 264px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.thinker-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.thinker-card-name {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.thinker-card-role {
+  font-size: 11.5px;
+  color: var(--secondary);
+  margin-top: 3px;
+}
+
+.thinker-card-bio {
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--ink);
+  opacity: 0.85;
+  margin: 8px 0 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.thinker-card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.politics-party-compact-card {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.politics-party-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+/* Interactive Assemblée nationale Hemicycle */
+.politics-hemicycle-card {
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.hemicycle-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hemicycle-source-note {
+  font-size: 10.5px;
+  color: var(--tertiary);
+  font-weight: 500;
+}
+
+.hemicycle-svg-wrap {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.hemicycle-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hemicycle-sector {
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.hemicycle-sector:hover path {
+  filter: brightness(1.08);
+}
+
+.hemicycle-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--tertiary);
+  margin-top: 2px;
+}
+
+.hemicycle-hint {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--tertiary);
+  margin-top: 10px;
+}
+
+.hemicycle-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--canvas);
+  border: 0.5px solid var(--hairline);
+  border-radius: 10px;
+}
+
+.hemicycle-preview-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hemicycle-preview-title {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.hemicycle-preview-title strong {
+  font-family: var(--serif);
+}
+
+.hemicycle-preview-title span {
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.hemicycle-preview-sub {
+  font-size: 11.5px;
+  color: var(--tertiary);
+  margin-top: 1px;
+}
+
+.hemicycle-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hemicycle-compare-btn {
+  border: 0.5px solid var(--hairline);
+  background: var(--elevated);
+  color: var(--ink);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hemicycle-open-btn {
+  border: none;
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Proposal Row + Bookmark Button */
+.politics-proposal-row-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  border-top: 0.5px solid var(--hairline);
+}
+
+.politics-proposal-row-wrap:first-child {
+  border-top: none;
+}
+
+.politics-proposal-row-wrap .politics-proposal-row {
+  flex: 1;
+  border-top: none;
+}
+
+.politics-bookmark-btn {
+  border: none;
+  background: transparent;
+  color: var(--tertiary);
+  padding: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.politics-bookmark-btn.is-saved {
+  color: var(--ink);
+}
+
+/* Compare 1v1 */
+.politics-compare-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.compare-select-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+
+.compare-select-wrap select {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+}
+
+.compare-swap-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 0.5px solid var(--hairline);
+  background: var(--elevated);
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.politics-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .politics-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.politics-compare-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compare-proposal-card {
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.compare-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.compare-card-party {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--secondary);
+  text-transform: uppercase;
+}
+
+.compare-card-link {
+  border-top: none !important;
+  padding: 0 !important;
+}
+
+.compare-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.compare-signal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--secondary);
+  background: var(--canvas);
+  border: 0.5px solid var(--hairline);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.compare-empty-slot {
+  padding: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--tertiary);
+  background: var(--elevated);
+  border: 0.5px dashed var(--hairline);
+  border-radius: 10px;
+}
+
+/* Feasibility 3-Pill Scorecard */
+.politics-scorecard-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 480px) {
+  .politics-scorecard-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.politics-scorecard-pill {
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.politics-scorecard-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+
+.politics-scorecard-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Subtle Politics Feedback Footer */
+.politics-mini-feedback {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-top: 0.5px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--tertiary);
+}
+
+.politics-mini-feedback-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.politics-mini-feedback-links a {
+  color: var(--secondary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

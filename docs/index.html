@@ -79,10 +79,31 @@
     <main id="view-politics" class="tab-view">
       <header class="page-header politics-header">
         <div>
-          <div class="meta-label tracked" data-i18n-en="COMING SOON · BETA" data-i18n-fr="BIENTÔT · BÊTA">COMING SOON · BETA</div>
+          <div class="meta-label tracked" data-i18n-en="FRANCE · 2027 PROGRAMS" data-i18n-fr="FRANCE · PROGRAMMES 2027">FRANCE · 2027 PROGRAMS</div>
           <h1 class="masthead-title" data-i18n-en="Politics" data-i18n-fr="Politique">Politics</h1>
         </div>
+        <div id="politics-mode-toggle" class="politics-mode-toggle" role="tablist">
+          <button class="politics-mode-btn active" data-mode="party" type="button" data-i18n-en="By Party" data-i18n-fr="Par Parti">By Party</button>
+          <button class="politics-mode-btn" data-mode="theme" type="button" data-i18n-en="By Theme" data-i18n-fr="Par Thème">By Theme</button>
+          <button class="politics-mode-btn" data-mode="compare" type="button" data-i18n-en="Compare" data-i18n-fr="Comparer">Compare</button>
+        </div>
       </header>
+      <div class="politics-search-row">
+        <div class="search-input-wrap politics-search-wrap">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.5" y1="16.5" x2="21" y2="21" />
+          </svg>
+          <input id="politics-search-input" type="search" placeholder="Search parties, candidates, or proposals…" autocomplete="off" />
+        </div>
+        <button id="politics-saved-pill" class="politics-saved-pill" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <span id="politics-saved-label">Saved</span>
+        </button>
+      </div>
+      <div id="politics-theme-chips" class="filter-strip politics-theme-chips" role="tablist"></div>
       <div class="hairline-divider"></div>
       <section id="politics-list" class="politics-list"></section>
     </main>
