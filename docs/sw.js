@@ -1,4 +1,4 @@
-const CACHE_NAME = "sift-shell-v27";
+const CACHE_NAME = "sift-shell-v28";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

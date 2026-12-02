@@ -3071,25 +3071,111 @@
     const container = document.getElementById("politics-list");
     if (!container) return;
 
+    const quickIdeas = state.language === "fr"
+      ? [
+          "Comparateur de programmes",
+          "Fact-checking en direct",
+          "Impact économique & études",
+          "Suivi des promesses"
+        ]
+      : [
+          "Program comparison",
+          "Live fact-checking",
+          "Economic & academic impact",
+          "Promise tracker"
+        ];
+
     container.innerHTML = `
-      <div class="surface-card" style="padding:20px;margin-top:8px;">
+      <div class="surface-card politics-feedback-card">
         <div class="meta-label tracked" style="color:var(--tertiary);margin-bottom:6px;">
           ${tr("POLITICS TAB · IN BETA", "ONGLET POLITIQUE · EN BÊTA")}
         </div>
-        <h2 style="font-family:var(--serif);font-size:21px;line-height:1.25;margin:0 0 10px;color:var(--ink);">
+        <h2 style="font-family:var(--serif);font-size:21px;line-height:1.25;margin:0 0 8px;color:var(--ink);">
           ${tr("What would you like to see here?", "Qu’aimeriez-vous voir dans cet onglet ?")}
         </h2>
-        <p style="font-size:14px;line-height:1.5;color:var(--secondary);margin:0 0 16px;">
+        <p style="font-size:14px;line-height:1.5;color:var(--secondary);margin:0 0 14px;">
           ${tr(
-            "We’re building a dedicated Politics & policy fact-checking space (party programs, concrete feasibility, and academic studies). Tell us in a few words what features or topics matter most to you.",
-            "Nous préparons un espace Politique & fact-checking (programmes, faisabilité concrète et études scientifiques). Dites-nous en quelques mots ce que vous aimeriez y trouver."
+            "Tap a topic or write a few words — send in one tap with no account needed.",
+            "Touchez une idée ou écrivez quelques mots — envoyez en un geste, sans compte requis."
           )}
         </p>
-        <a class="primary-cta-btn" href="https://github.com/xeroxprv/Sift/issues/new?title=Politics%20Tab%20Suggestion" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;">
-          ${tr("Share an idea in a few words ↗", "Partager une idée en quelques mots ↗")}
-        </a>
+        <div class="politics-idea-chips" id="politics-idea-chips">
+          ${quickIdeas.map((idea) => `
+            <button type="button" class="politics-idea-chip" data-idea="${escapeHTML(idea)}">${escapeHTML(idea)}</button>
+          `).join("")}
+        </div>
+        <textarea
+          id="politics-feedback-input"
+          class="politics-feedback-input"
+          rows="2"
+          placeholder="${escapeHTML(tr("Or write your idea in a few words…", "Ou écrivez votre idée en quelques mots…"))}"
+        ></textarea>
+        <div class="politics-feedback-actions">
+          <button type="button" id="politics-send-mail" class="pill-cta">
+            ${tr("Send by Email", "Envoyer par mail")}
+          </button>
+          <button type="button" id="politics-send-github" class="politics-secondary-btn">
+            ${tr("Post on GitHub ↗", "Poster sur GitHub ↗")}
+          </button>
+        </div>
+        <div id="politics-feedback-status" class="politics-feedback-status" aria-live="polite"></div>
       </div>
     `;
+
+    const inputEl = document.getElementById("politics-feedback-input");
+    const statusEl = document.getElementById("politics-feedback-status");
+    const selectedIdeas = new Set();
+
+    container.querySelectorAll(".politics-idea-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const idea = chip.dataset.idea || "";
+        if (selectedIdeas.has(idea)) {
+          selectedIdeas.delete(idea);
+          chip.classList.remove("active");
+        } else {
+          selectedIdeas.add(idea);
+          chip.classList.add("active");
+        }
+      });
+    });
+
+    function buildFeedbackPayload() {
+      const customText = (inputEl?.value || "").trim();
+      const chipsText = Array.from(selectedIdeas);
+      const lines = [];
+      if (chipsText.length) {
+        lines.push(`${tr("Interests", "Thèmes souhaités")}: ${chipsText.join(", ")}`);
+      }
+      if (customText) {
+        lines.push(`${tr("Details", "Précisions")}: ${customText}`);
+      }
+      if (!lines.length) {
+        lines.push(tr("I’d love to see:", "J’aimerais voir dans l’onglet Politique : "));
+      }
+      const titleBase = chipsText[0] || (customText ? customText.slice(0, 48) : "Politics Tab Suggestion");
+      return {
+        title: `Sift Politics Feedback: ${titleBase}`,
+        body: lines.join("\n\n")
+      };
+    }
+
+    document.getElementById("politics-send-mail")?.addEventListener("click", () => {
+      const { title, body } = buildFeedbackPayload();
+      const mailto = `mailto:orlan.loison@gmail.com?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      if (statusEl) {
+        statusEl.textContent = tr("Ready in your Mail app ✓", "Prêt dans votre app Mail ✓");
+      }
+    });
+
+    document.getElementById("politics-send-github")?.addEventListener("click", () => {
+      const { title, body } = buildFeedbackPayload();
+      const ghUrl = `https://github.com/xeroxprv/Sift/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      window.open(ghUrl, "_blank", "noopener,noreferrer");
+      if (statusEl) {
+        statusEl.textContent = tr("Opened pre-filled GitHub issue ✓", "Issue GitHub pré-remplie ouverte ✓");
+      }
+    });
   }
 
   function _legacyRenderPoliticsDisabled() {
