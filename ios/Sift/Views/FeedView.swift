@@ -10,7 +10,8 @@ struct FeedView: View {
 
     private var formattedToday: String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "EEEE, MMM d"
+        formatter.locale = Locale(identifier: store.appLanguage == .fr ? "fr_FR" : "en_US_POSIX")
+        formatter.dateFormat = store.appLanguage == .fr ? "EEEE d MMM" : "EEEE, MMM d"
         return formatter.string(from: Date()).uppercased()
     }
 
@@ -21,21 +22,37 @@ struct FeedView: View {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         mastheadHeader
                             .padding(.horizontal, 20)
-                            .padding(.top, 10)
-                            .padding(.bottom, 12)
+                            .padding(.top, 12)
+                            .padding(.bottom, 14)
 
                         filterStrip
-                            .padding(.bottom, 6)
+                            .padding(.bottom, 10)
 
                         Divider()
                             .overlay(EditorialTheme.hairline)
 
                         if let error = store.lastError {
-                            Text(error)
-                                .font(EditorialTheme.caption())
-                                .foregroundStyle(EditorialTheme.secondaryInk)
-                                .padding(.horizontal, 20)
-                                .padding(.vertical, 10)
+                            HStack(alignment: .top, spacing: 8) {
+                                Image(systemName: "exclamationmark.circle")
+                                    .font(.system(size: 12.5, weight: .medium))
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
+                                    .padding(.top, 1)
+                                Text(error)
+                                    .font(EditorialTheme.caption())
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 9)
+                            .background(EditorialTheme.elevatedSurface)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                            )
+                            .padding(.horizontal, 20)
+                            .padding(.top, 12)
                         }
 
                         let stories = store.visibleStories
@@ -45,8 +62,8 @@ struct FeedView: View {
                             if store.selectedFilter == .all && !store.briefStories.isEmpty {
                                 morningBriefBanner
                                     .padding(.horizontal, 20)
-                                    .padding(.top, 14)
-                                    .padding(.bottom, 4)
+                                    .padding(.top, 16)
+                                    .padding(.bottom, 6)
                             }
 
                             ForEach(Array(stories.enumerated()), id: \.element.id) { index, story in
@@ -135,10 +152,10 @@ struct FeedView: View {
 
     private var mastheadHeader: some View {
         HStack(alignment: .bottom) {
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(formattedToday)
                     .font(EditorialTheme.metaLabel())
-                    .tracking(1.4)
+                    .tracking(1.5)
                     .foregroundStyle(EditorialTheme.tertiaryInk)
 
                 Text("Sift")
@@ -148,7 +165,7 @@ struct FeedView: View {
 
             Spacer()
 
-            HStack(spacing: 14) {
+            HStack(spacing: 12) {
                 if store.isRefreshing {
                     ProgressView()
                         .controlSize(.small)
@@ -159,12 +176,17 @@ struct FeedView: View {
                     showingSettings = true
                 } label: {
                     Image(systemName: "slider.horizontal.3")
-                        .font(.system(size: 16, weight: .medium))
+                        .font(.system(size: 15, weight: .medium))
                         .foregroundStyle(EditorialTheme.ink)
-                        .frame(width: 34, height: 34)
+                        .frame(width: 36, height: 36)
                         .background(EditorialTheme.elevatedSurface)
                         .clipShape(Circle())
+                        .overlay(
+                            Circle()
+                                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                        )
                 }
+                .buttonStyle(EditorialPressButtonStyle())
                 .accessibilityLabel("Feed settings")
             }
         }
@@ -172,7 +194,7 @@ struct FeedView: View {
 
     private var filterStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(alignment: .center, spacing: 6) {
                 Button {
                     if reduceMotion {
                         store.forYouOnly.toggle()
@@ -182,20 +204,22 @@ struct FeedView: View {
                         }
                     }
                 } label: {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 4.5) {
                         Image(systemName: "sparkles")
-                            .font(.system(size: 11, weight: .semibold))
-                        Text("For You")
-                            .font(.system(size: 13.5, weight: store.forYouOnly ? .semibold : .medium))
+                            .font(.system(size: 10.5, weight: .semibold))
+                        Text(store.t("For You", "Pour vous"))
+                            .font(.system(size: 13, weight: store.forYouOnly ? .semibold : .medium))
                     }
                     .foregroundStyle(store.forYouOnly ? EditorialTheme.canvas : EditorialTheme.ink)
                     .padding(.horizontal, 12)
-                    .padding(.vertical, 6.5)
+                    .frame(height: 31)
                     .background(store.forYouOnly ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
                     .clipShape(Capsule())
                     .overlay(
-                        Capsule().stroke(EditorialTheme.hairline, lineWidth: store.forYouOnly ? 0 : 0.6)
+                        Capsule()
+                            .stroke(EditorialTheme.hairline, lineWidth: store.forYouOnly ? 0 : 0.6)
                     )
+                    .contentShape(Capsule())
                 }
                 .buttonStyle(EditorialPressButtonStyle())
                 .accessibilityLabel("For You personalized filter")
@@ -203,7 +227,7 @@ struct FeedView: View {
 
                 Rectangle()
                     .fill(EditorialTheme.hairline)
-                    .frame(width: 1, height: 16)
+                    .frame(width: 1, height: 15)
                     .padding(.horizontal, 2)
 
                 ForEach(store.availableFilters) { filter in
@@ -218,10 +242,10 @@ struct FeedView: View {
                         }
                     } label: {
                         Text(filter.rawValue)
-                            .font(.system(size: 13.5, weight: isSelected ? .semibold : .medium))
+                            .font(.system(size: 13, weight: isSelected ? .semibold : .medium))
                             .foregroundStyle(isSelected ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
-                            .padding(.horizontal, 13)
-                            .padding(.vertical, 6.5)
+                            .padding(.horizontal, 12.5)
+                            .frame(height: 31)
                             .background {
                                 if isSelected {
                                     Capsule()
@@ -229,12 +253,14 @@ struct FeedView: View {
                                         .matchedGeometryEffect(id: "activeFilter", in: filterNamespace)
                                 }
                             }
+                            .contentShape(Capsule())
                     }
                     .buttonStyle(EditorialPressButtonStyle())
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 2)
+            .padding(.vertical, 3)
         }
     }
 
@@ -247,58 +273,71 @@ struct FeedView: View {
         return Button {
             showingMorningBrief = true
         } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
+            VStack(alignment: .leading, spacing: 11) {
+                HStack(alignment: .center, spacing: 8) {
                     HStack(spacing: 6) {
                         Image(systemName: isCaughtUp ? "checkmark.circle.fill" : "sun.horizon")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(EditorialTheme.secondaryInk)
+                            .font(.system(size: 11.5, weight: .semibold))
+                            .foregroundStyle(isCaughtUp ? EditorialTheme.ink : EditorialTheme.secondaryInk)
                         Text(store.briefEditionTitle.uppercased())
                             .font(EditorialTheme.metaLabel())
-                            .tracking(1.1)
+                            .tracking(1.3)
                             .foregroundStyle(EditorialTheme.secondaryInk)
                     }
 
-                    Spacer()
+                    Spacer(minLength: 8)
 
                     Text(isCaughtUp ? store.t("Caught up", "À jour") : store.t("\(done)/\(total) read", "\(done)/\(total) lus"))
                         .font(.system(size: 11.5, weight: .medium))
-                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .monospacedDigit()
+                        .foregroundStyle(isCaughtUp ? EditorialTheme.secondaryInk : EditorialTheme.tertiaryInk)
                 }
 
-                HStack {
+                HStack(alignment: .center, spacing: 12) {
                     Text(
                         isCaughtUp
                             ? store.t("You’ve read today’s \(total) essential stories.", "Vous avez lu les \(total) sujets essentiels du jour.")
                             : store.t("Today’s \(total) essential stories, summarized.", "Les \(total) sujets essentiels du jour, résumés.")
                     )
-                        .font(.system(size: 15.5, weight: .medium, design: .serif))
-                        .foregroundStyle(EditorialTheme.ink)
-                        .lineLimit(1)
+                    .font(.system(size: 16, weight: .medium, design: .serif))
+                    .foregroundStyle(EditorialTheme.ink)
+                    .lineSpacing(2)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
 
-                    Spacer()
+                    Spacer(minLength: 4)
 
                     Image(systemName: "arrow.right")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.ink)
+                        .frame(width: 26, height: 26)
+                        .background(EditorialTheme.canvas)
+                        .clipShape(Circle())
+                        .overlay(
+                            Circle()
+                                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                        )
                 }
 
                 HStack(spacing: 4) {
                     ForEach(Array(briefItems.enumerated()), id: \.element.id) { _, item in
                         let read = store.completedBriefIDs.contains(item.id)
-                        RoundedRectangle(cornerRadius: 1.5)
+                        Capsule()
                             .fill(read ? EditorialTheme.ink : EditorialTheme.hairline)
-                            .frame(height: 2.5)
+                            .frame(height: 3)
                             .frame(maxWidth: .infinity)
                     }
                 }
+                .animation(reduceMotion ? .none : EditorialMotion.snappy, value: done)
             }
-            .padding(14)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
             .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
             )
         }
         .buttonStyle(EditorialPressButtonStyle())
@@ -306,14 +345,23 @@ struct FeedView: View {
 
     private var emptyState: some View {
         VStack(spacing: 10) {
+            Image(systemName: "newspaper")
+                .font(.system(size: 24, weight: .light))
+                .foregroundStyle(EditorialTheme.tertiaryInk)
+                .padding(.bottom, 2)
+
             Text("No stories in this section yet")
                 .font(EditorialTheme.cardHeadline())
                 .foregroundStyle(EditorialTheme.ink)
+                .multilineTextAlignment(.center)
+
             Text("Pull down to refresh live sources.")
                 .font(EditorialTheme.summaryCopy())
                 .foregroundStyle(EditorialTheme.secondaryInk)
+                .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 60)
+        .padding(.horizontal, 32)
+        .padding(.vertical, 72)
     }
 }

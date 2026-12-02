@@ -91,7 +91,7 @@ struct StoryDetailView: View {
     var body: some View {
         GeometryReader { proxy in
             ScrollView(.vertical, showsIndicators: true) {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 22) {
                     headerSection
 
                     if let url = effectiveImageURL {
@@ -105,45 +105,27 @@ struct StoryDetailView: View {
                     }
 
                     if let timeline = story.timeline, timeline.count >= 2 {
-                        Divider()
-                            .overlay(EditorialTheme.hairline)
-                            .padding(.vertical, 2)
-
+                        sectionDivider
                         storySoFarSection(timeline: timeline)
                     }
 
-                    Divider()
-                        .overlay(EditorialTheme.hairline)
-                        .padding(.vertical, 2)
-
+                    sectionDivider
                     visionComparisonSection
 
                     if let framing = effectiveFraming, !framing.items.isEmpty {
-                        Divider()
-                            .overlay(EditorialTheme.hairline)
-                            .padding(.vertical, 2)
-
+                        sectionDivider
                         framingComparisonSection(framing: framing)
                     }
 
                     if let countries = effectiveCountries, countries.count >= 2 {
-                        Divider()
-                            .overlay(EditorialTheme.hairline)
-                            .padding(.vertical, 2)
-
+                        sectionDivider
                         internationalLensSection(countries: countries)
                     }
 
-                    Divider()
-                        .overlay(EditorialTheme.hairline)
-                        .padding(.vertical, 2)
-
+                    sectionDivider
                     researchConfrontationSection
 
-                    Divider()
-                        .overlay(EditorialTheme.hairline)
-                        .padding(.vertical, 2)
-
+                    sectionDivider
                     coverageSection
 
                     if story.articles.count > 1 {
@@ -152,7 +134,7 @@ struct StoryDetailView: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
-                .padding(.bottom, 36)
+                .padding(.bottom, 40)
                 .frame(width: proxy.size.width, alignment: .leading)
             }
         }
@@ -249,6 +231,12 @@ struct StoryDetailView: View {
         }
     }
 
+    private var sectionDivider: some View {
+        Divider()
+            .overlay(EditorialTheme.hairline)
+            .padding(.vertical, 2)
+    }
+
     private var headerSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
@@ -298,11 +286,12 @@ struct StoryDetailView: View {
 
     private var storyResumeSection: some View {
         let freeAccent = Color(red: 0.24, green: 0.52, blue: 0.38)
+        let statusTint = effectiveBriefIsFullText ? freeAccent : EditorialTheme.biasRight
         let leadArticle = story.articles.first
         let leadIsPaywalled = (leadArticle?.effectivelyPaywalled ?? (story.leadSource.access == "paywall")) || !effectiveBriefIsFullText
 
-        return VStack(alignment: .leading, spacing: 14) {
-            VStack(alignment: .leading, spacing: 6) {
+        return VStack(alignment: .leading, spacing: 15) {
+            VStack(alignment: .leading, spacing: 7) {
                 HStack(spacing: 8) {
                     Text("STORY BRIEF")
                         .font(EditorialTheme.metaLabel())
@@ -318,10 +307,10 @@ struct StoryDetailView: View {
                     }
                 }
 
-                HStack(spacing: 5) {
+                HStack(spacing: 5.5) {
                     Image(systemName: effectiveBriefIsFullText ? "checkmark.circle.fill" : "lock.fill")
                         .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(effectiveBriefIsFullText ? freeAccent : EditorialTheme.biasRight)
+                        .foregroundStyle(statusTint)
 
                     Text(
                         effectiveBriefIsFullText
@@ -333,53 +322,105 @@ struct StoryDetailView: View {
                     .lineLimit(1)
                     .truncationMode(.tail)
                 }
+                .padding(.horizontal, 9)
+                .padding(.vertical, 4.5)
+                .background(statusTint.opacity(0.08))
+                .clipShape(Capsule())
+                .overlay(
+                    Capsule()
+                        .stroke(statusTint.opacity(0.18), lineWidth: 0.5)
+                )
             }
 
             if !displayedParagraphs.isEmpty {
                 let previewLimit = 4
-                let hasMore = displayedParagraphs.count > previewLimit
+                let remainingCount = max(0, displayedParagraphs.count - previewLimit)
+                let hasMore = remainingCount > 0
                 let visibleParagraphs = (hasMore && !isBriefExpanded)
                     ? Array(displayedParagraphs.prefix(previewLimit))
                     : displayedParagraphs
 
                 VStack(alignment: .leading, spacing: 14) {
-                    ForEach(Array(visibleParagraphs.enumerated()), id: \.offset) { _, paragraph in
-                        Text(paragraph)
-                            .font(.system(size: 16.5, weight: .regular))
-                            .foregroundStyle(EditorialTheme.ink.opacity(0.92))
-                            .lineSpacing(5)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 15) {
+                        ForEach(Array(visibleParagraphs.enumerated()), id: \.offset) { _, paragraph in
+                            Text(paragraph)
+                                .font(.system(size: 16.5, weight: .regular))
+                                .foregroundStyle(EditorialTheme.ink.opacity(0.92))
+                                .lineSpacing(5.5)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .transition(.opacity)
+                        }
+                    }
+                    .overlay(alignment: .bottom) {
+                        if hasMore && !isBriefExpanded {
+                            LinearGradient(
+                                colors: [EditorialTheme.canvas.opacity(0), EditorialTheme.canvas.opacity(0.92)],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                            .frame(height: 28)
+                            .allowsHitTesting(false)
+                        }
                     }
 
                     if hasMore {
                         Button {
-                            withAnimation(EditorialMotion.spring) {
+                            if reduceMotion {
                                 isBriefExpanded.toggle()
+                            } else {
+                                withAnimation(EditorialMotion.spring) {
+                                    isBriefExpanded.toggle()
+                                }
                             }
                         } label: {
-                            HStack(spacing: 6) {
-                                Text(
-                                    isBriefExpanded
-                                        ? "Show less"
-                                        : "Read full article (\(displayedParagraphs.count - previewLimit) more paragraphs)"
-                                )
-                                .font(.system(size: 13.5, weight: .semibold))
+                            HStack(spacing: 8) {
+                                Circle()
+                                    .fill(freeAccent)
+                                    .frame(width: 6, height: 6)
+
+                                Text(isBriefExpanded ? "Show less" : "Read full article")
+                                    .font(.system(size: 13.5, weight: .semibold))
+                                    .foregroundStyle(EditorialTheme.ink)
+
+                                if !isBriefExpanded {
+                                    Text("+\(remainingCount) \(remainingCount == 1 ? "paragraph" : "paragraphs")")
+                                        .font(.system(size: 11.5, weight: .medium))
+                                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                                        .monospacedDigit()
+                                }
+
+                                Spacer(minLength: 6)
+
                                 Image(systemName: "chevron.down")
-                                    .font(.system(size: 11.5, weight: .bold))
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
                                     .rotationEffect(.degrees(isBriefExpanded ? 180 : 0))
+                                    .frame(width: 24, height: 24)
+                                    .background(EditorialTheme.canvas)
+                                    .clipShape(Circle())
+                                    .overlay(
+                                        Circle()
+                                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                                    )
                             }
-                            .foregroundStyle(freeAccent)
-                            .padding(.vertical, 6)
+                            .padding(.horizontal, 13)
+                            .padding(.vertical, 9.5)
+                            .background(EditorialTheme.elevatedSurface)
+                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                            )
                             .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(EditorialPressButtonStyle())
                     }
                 }
             }
 
-            if leadIsPaywalled, let freeAlt = freeAlternative {
-                VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 8) {
+                if leadIsPaywalled, let freeAlt = freeAlternative {
                     Button {
                         if let matched = freeAlt.article {
                             store.recordArticleRead(matched)
@@ -398,9 +439,9 @@ struct StoryDetailView: View {
                                 .foregroundStyle(EditorialTheme.canvas.opacity(0.85))
                         }
                         .padding(.horizontal, 14)
-                        .padding(.vertical, 12)
+                        .padding(.vertical, 12.5)
                         .background(EditorialTheme.ink)
-                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .buttonStyle(EditorialPressButtonStyle())
 
@@ -420,49 +461,48 @@ struct StoryDetailView: View {
                                     .foregroundStyle(EditorialTheme.tertiaryInk)
                             }
                             .padding(.horizontal, 14)
-                            .padding(.vertical, 9.5)
+                            .padding(.vertical, 10.5)
                             .background(EditorialTheme.elevatedSurface)
-                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                             .overlay(
-                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
                                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                             )
                         }
                         .buttonStyle(EditorialPressButtonStyle())
                     }
-                }
-                .padding(.top, 2)
-            } else if let leadArticle {
-                Button {
-                    open(article: leadArticle)
-                } label: {
-                    HStack {
-                        Text(
-                            leadArticle.effectivelyPaywalled
-                                ? "Read original at \(leadArticle.source.name) (Paywall)"
-                                : "Read full original at \(leadArticle.source.name)"
+                } else if let leadArticle {
+                    Button {
+                        open(article: leadArticle)
+                    } label: {
+                        HStack {
+                            Text(
+                                leadArticle.effectivelyPaywalled
+                                    ? "Read original at \(leadArticle.source.name) (Paywall)"
+                                    : "Read full original at \(leadArticle.source.name)"
+                            )
+                            .font(.system(size: 13.5, weight: .medium))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                            Spacer(minLength: 6)
+                            Image(systemName: "arrow.up.right")
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 11.5)
+                        .background(EditorialTheme.elevatedSurface)
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                         )
-                        .font(.system(size: 13.5, weight: .medium))
-                        .foregroundStyle(EditorialTheme.secondaryInk)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                        Spacer(minLength: 6)
-                        Image(systemName: "arrow.up.right")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(EditorialTheme.tertiaryInk)
                     }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 11)
-                    .background(EditorialTheme.elevatedSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-                    )
+                    .buttonStyle(EditorialPressButtonStyle())
                 }
-                .buttonStyle(EditorialPressButtonStyle())
-                .padding(.top, 2)
             }
+            .padding(.top, 2)
         }
     }
 
@@ -472,7 +512,7 @@ struct StoryDetailView: View {
         let centerOutlets = uniqueOutletNames(for: .center)
         let rightOutlets = uniqueOutletNames(for: .right)
 
-        return VStack(alignment: .leading, spacing: 14) {
+        return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Text("ARTICLE STAND & PERSPECTIVES")
                     .font(EditorialTheme.metaLabel())
@@ -497,8 +537,16 @@ struct StoryDetailView: View {
                             .font(EditorialTheme.caption())
                     }
                     .foregroundStyle(EditorialTheme.secondaryInk)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3.5)
+                    .background(EditorialTheme.elevatedSurface)
+                    .clipShape(Capsule())
+                    .overlay(
+                        Capsule()
+                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                    )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(EditorialPressButtonStyle())
             }
 
             VStack(alignment: .leading, spacing: 14) {
@@ -510,7 +558,7 @@ struct StoryDetailView: View {
                 Text(vision.keyDifference)
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(EditorialTheme.ink.opacity(0.92))
-                    .lineSpacing(3)
+                    .lineSpacing(3.5)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -526,6 +574,9 @@ struct StoryDetailView: View {
                     isPlacedHere: vision.placedBias.bucket == .left
                 )
 
+                Divider()
+                    .overlay(EditorialTheme.hairline.opacity(0.7))
+
                 visionBlock(
                     label: "CENTER",
                     outlets: centerOutlets,
@@ -534,6 +585,9 @@ struct StoryDetailView: View {
                     emptyNote: "No Center source in this cluster yet.",
                     isPlacedHere: vision.placedBias.bucket == .center
                 )
+
+                Divider()
+                    .overlay(EditorialTheme.hairline.opacity(0.7))
 
                 visionBlock(
                     label: "RIGHT",
@@ -546,9 +600,9 @@ struct StoryDetailView: View {
             }
             .padding(16)
             .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
         }
@@ -624,7 +678,7 @@ struct StoryDetailView: View {
     }
 
     private var coverageSection: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("COVERAGE")
                     .font(EditorialTheme.metaLabel())
@@ -637,6 +691,7 @@ struct StoryDetailView: View {
                     Text("\(story.biasBreakdown.totalSources) outlets")
                         .font(EditorialTheme.caption())
                         .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .monospacedDigit()
                 }
             }
 
@@ -676,21 +731,21 @@ struct StoryDetailView: View {
             }
             .padding(16)
             .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
         }
     }
 
     private var allSourcesSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Text("ALL SOURCES (\(story.articles.count))")
                 .font(EditorialTheme.metaLabel())
                 .tracking(1.2)
                 .foregroundStyle(EditorialTheme.secondaryInk)
-                .padding(.top, 4)
+                .padding(.top, 2)
 
             VStack(spacing: 0) {
                 ForEach(Array(story.articles.enumerated()), id: \.element.id) { idx, article in
@@ -742,7 +797,8 @@ struct StoryDetailView: View {
 
                                 Text(article.title)
                                     .font(.system(size: 14, weight: .regular))
-                                    .foregroundStyle(EditorialTheme.secondaryInk)
+                                    .foregroundStyle(EditorialTheme.ink.opacity(0.84))
+                                    .lineSpacing(2)
                                     .multilineTextAlignment(.leading)
                                     .lineLimit(2)
                                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -754,17 +810,25 @@ struct StoryDetailView: View {
                                 .foregroundStyle(EditorialTheme.tertiaryInk)
                                 .padding(.top, 4)
                         }
+                        .padding(.horizontal, 14)
                         .padding(.vertical, 12)
                         .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(EditorialPressButtonStyle())
 
                     if idx < story.articles.count - 1 {
                         Divider()
                             .overlay(EditorialTheme.hairline)
+                            .padding(.horizontal, 14)
                     }
                 }
             }
+            .background(EditorialTheme.elevatedSurface)
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
         }
     }
 
@@ -784,7 +848,7 @@ struct StoryDetailView: View {
     }
 
     private func storySoFarSection(timeline: [TimelineMilestone]) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             Text("STORY SO FAR")
                 .font(EditorialTheme.metaLabel())
                 .tracking(1.2)
@@ -845,9 +909,9 @@ struct StoryDetailView: View {
             }
             .padding(16)
             .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
             .onAppear {
@@ -864,7 +928,7 @@ struct StoryDetailView: View {
     }
 
     private func primarySourcesSection(items: [PrimarySourceItem]) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Text("PRIMARY SOURCES & DOCUMENTS")
                 .font(EditorialTheme.metaLabel())
                 .tracking(1.2)
@@ -877,13 +941,19 @@ struct StoryDetailView: View {
                             activePrimaryURL = IdentifiableURL(url: url)
                         }
                     } label: {
-                        HStack(alignment: .center, spacing: 10) {
+                        HStack(alignment: .center, spacing: 11) {
                             Image(systemName: item.isDirectLink ? "doc.text" : "building.columns")
-                                .font(.system(size: 12.5, weight: .medium))
+                                .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(EditorialTheme.secondaryInk)
-                                .frame(width: 20)
+                                .frame(width: 26, height: 26)
+                                .background(EditorialTheme.canvas)
+                                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                        .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                                )
 
-                            VStack(alignment: .leading, spacing: 2) {
+                            VStack(alignment: .leading, spacing: 2.5) {
                                 Text(item.title)
                                     .font(.system(size: 13.5, weight: .medium))
                                     .foregroundStyle(EditorialTheme.ink)
@@ -898,6 +968,7 @@ struct StoryDetailView: View {
                                     Text("· \(item.domain)")
                                         .font(.system(size: 11))
                                         .foregroundStyle(EditorialTheme.tertiaryInk)
+                                        .lineLimit(1)
                                 }
                             }
 
@@ -908,21 +979,22 @@ struct StoryDetailView: View {
                                 .foregroundStyle(EditorialTheme.tertiaryInk)
                         }
                         .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
+                        .padding(.vertical, 11.5)
                         .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(EditorialPressButtonStyle())
 
                     if idx < items.count - 1 {
                         Divider()
                             .overlay(EditorialTheme.hairline)
+                            .padding(.horizontal, 14)
                     }
                 }
             }
             .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
         }
@@ -930,7 +1002,7 @@ struct StoryDetailView: View {
     }
 
     private func framingComparisonSection(framing: FramingComparison) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             Text("HOW WORDS SHIFT")
                 .font(EditorialTheme.metaLabel())
                 .tracking(1.2)
@@ -940,7 +1012,7 @@ struct StoryDetailView: View {
                 Text(framing.overview)
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(EditorialTheme.ink.opacity(0.92))
-                    .lineSpacing(3)
+                    .lineSpacing(3.5)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -979,18 +1051,20 @@ struct StoryDetailView: View {
                             .fixedSize(horizontal: false, vertical: true)
 
                         if !item.highlightedTerms.isEmpty {
-                            HStack(spacing: 6) {
-                                Text("Framing words:")
-                                    .font(.system(size: 11))
-                                    .foregroundStyle(EditorialTheme.tertiaryInk)
-                                ForEach(item.highlightedTerms, id: \.self) { term in
-                                    Text(term)
-                                        .font(.system(size: 10.5, weight: .medium))
-                                        .foregroundStyle(item.bias.color)
-                                        .padding(.horizontal, 6)
-                                        .padding(.vertical, 2)
-                                        .background(item.bias.color.opacity(0.11))
-                                        .clipShape(Capsule())
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 6) {
+                                    Text("Framing words:")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                                    ForEach(item.highlightedTerms, id: \.self) { term in
+                                        Text(term)
+                                            .font(.system(size: 10.5, weight: .medium))
+                                            .foregroundStyle(item.bias.color)
+                                            .padding(.horizontal, 6.5)
+                                            .padding(.vertical, 2)
+                                            .background(item.bias.color.opacity(0.11))
+                                            .clipShape(Capsule())
+                                    }
                                 }
                             }
                         }
@@ -1004,16 +1078,16 @@ struct StoryDetailView: View {
             }
             .padding(16)
             .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
         }
     }
 
     private func internationalLensSection(countries: [CountryPerspectiveItem]) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("INTERNATIONAL LENS")
                     .font(EditorialTheme.metaLabel())
@@ -1023,6 +1097,7 @@ struct StoryDetailView: View {
                 Text("\(countries.count) countries")
                     .font(EditorialTheme.caption())
                     .foregroundStyle(EditorialTheme.tertiaryInk)
+                    .monospacedDigit()
             }
 
             VStack(alignment: .leading, spacing: 12) {
@@ -1055,16 +1130,16 @@ struct StoryDetailView: View {
             }
             .padding(16)
             .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
         }
     }
 
     private var researchConfrontationSection: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("ACADEMIC & EXPERT CONFRONTATION")
                     .font(EditorialTheme.metaLabel())
@@ -1093,7 +1168,7 @@ struct StoryDetailView: View {
                     Text("Searches peer-reviewed studies, meta-analyses, working papers & books from economists, sociologists, and scientists—then compares their findings against this media coverage.")
                         .font(.system(size: 13.5, weight: .regular))
                         .foregroundStyle(EditorialTheme.secondaryInk)
-                        .lineSpacing(3)
+                        .lineSpacing(3.5)
                         .fixedSize(horizontal: false, vertical: true)
 
                     queryEditorBar
@@ -1116,7 +1191,7 @@ struct StoryDetailView: View {
                         }
                         .foregroundStyle(EditorialTheme.canvas)
                         .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
+                        .padding(.vertical, 11)
                         .background(EditorialTheme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }
@@ -1125,9 +1200,9 @@ struct StoryDetailView: View {
                 }
                 .padding(16)
                 .background(EditorialTheme.elevatedSurface)
-                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
                         .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                 )
                 .transition(.opacity)
@@ -1145,26 +1220,29 @@ struct StoryDetailView: View {
                         .foregroundStyle(EditorialTheme.ink)
                         .textFieldStyle(.plain)
                         .padding(.horizontal, 10)
-                        .padding(.vertical, 7)
+                        .padding(.vertical, 7.5)
                         .background(EditorialTheme.canvas)
-                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(EditorialTheme.hairline, lineWidth: 0.5))
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(EditorialTheme.hairline, lineWidth: 0.5))
                         .submitLabel(.search)
                         .onSubmit {
                             isEditingResearchQuery = false
                             runResearchConfrontation()
                         }
 
-                    Button(isLoadingResearch ? "…" : "Run") {
+                    Button {
                         isEditingResearchQuery = false
                         runResearchConfrontation()
+                    } label: {
+                        Text(isLoadingResearch ? "…" : "Run")
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.canvas)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7.5)
+                            .background(EditorialTheme.ink)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }
-                    .font(.system(size: 12.5, weight: .semibold))
-                    .foregroundStyle(EditorialTheme.canvas)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(EditorialTheme.ink)
-                    .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    .buttonStyle(EditorialPressButtonStyle())
                     .disabled(isLoadingResearch)
                 }
             } else {
@@ -1321,9 +1399,9 @@ struct StoryDetailView: View {
             }
             .padding(16)
             .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.5)
             )
 
@@ -1362,7 +1440,7 @@ struct StoryDetailView: View {
                 }
             }
 
-            VStack(spacing: 10) {
+            VStack(spacing: 12) {
                 ForEach(displayedWorks) { work in
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(spacing: 6) {
@@ -1388,6 +1466,7 @@ struct StoryDetailView: View {
                                 Text("Cited by \(work.citationCount)")
                                     .font(.system(size: 10.5))
                                     .foregroundStyle(EditorialTheme.tertiaryInk)
+                                    .monospacedDigit()
                             }
                         }
 
@@ -1407,52 +1486,54 @@ struct StoryDetailView: View {
                             .lineSpacing(3)
                             .fixedSize(horizontal: false, vertical: true)
 
-                        HStack(spacing: 8) {
-                            Button {
-                                if let url = URL(string: work.url) {
-                                    activePrimaryURL = IdentifiableURL(url: url)
-                                }
-                            } label: {
-                                HStack(spacing: 4) {
-                                    Text(work.tier == .scholarlyBook ? "Book Page" : "Original Study")
-                                        .font(.system(size: 12, weight: .medium))
-                                    Image(systemName: "arrow.up.right")
-                                        .font(.system(size: 10, weight: .medium))
-                                }
-                                .foregroundStyle(EditorialTheme.ink)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(EditorialTheme.canvas)
-                                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                                .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(EditorialTheme.hairline, lineWidth: 0.5))
-                            }
-                            .buttonStyle(EditorialPressButtonStyle())
-
-                            if let pdf = work.pdfURL, let pdfURL = URL(string: pdf) {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
                                 Button {
-                                    activePrimaryURL = IdentifiableURL(url: pdfURL)
+                                    if let url = URL(string: work.url) {
+                                        activePrimaryURL = IdentifiableURL(url: url)
+                                    }
                                 } label: {
                                     HStack(spacing: 4) {
-                                        Text("Open PDF")
+                                        Text(work.tier == .scholarlyBook ? "Book Page" : "Original Study")
                                             .font(.system(size: 12, weight: .medium))
-                                        Image(systemName: "doc.text")
+                                        Image(systemName: "arrow.up.right")
                                             .font(.system(size: 10, weight: .medium))
                                     }
-                                    .foregroundStyle(EditorialTheme.biasLeft)
+                                    .foregroundStyle(EditorialTheme.ink)
                                     .padding(.horizontal, 10)
                                     .padding(.vertical, 6)
-                                    .background(EditorialTheme.biasLeft.opacity(0.1))
+                                    .background(EditorialTheme.canvas)
                                     .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                    .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).stroke(EditorialTheme.hairline, lineWidth: 0.5))
                                 }
                                 .buttonStyle(EditorialPressButtonStyle())
+
+                                if let pdf = work.pdfURL, let pdfURL = URL(string: pdf) {
+                                    Button {
+                                        activePrimaryURL = IdentifiableURL(url: pdfURL)
+                                    } label: {
+                                        HStack(spacing: 4) {
+                                            Text("Open PDF")
+                                                .font(.system(size: 12, weight: .medium))
+                                            Image(systemName: "doc.text")
+                                                .font(.system(size: 10, weight: .medium))
+                                        }
+                                        .foregroundStyle(EditorialTheme.biasLeft)
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 6)
+                                        .background(EditorialTheme.biasLeft.opacity(0.1))
+                                        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                    }
+                                    .buttonStyle(EditorialPressButtonStyle())
+                                }
                             }
                         }
                     }
                     .padding(14)
                     .background(EditorialTheme.elevatedSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
                             .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                     )
                     .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))

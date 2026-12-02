@@ -3,7 +3,7 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject private var store: NewsStore
     @AppStorage("sift.hasCompletedOnboarding.v1") private var hasCompletedOnboarding = false
-    @AppStorage("sift.seenUpdate.1.3") private var hasSeenV13 = false
+    @AppStorage("sift.seenUpdate.1.4") private var hasSeenV14 = false
     @State private var selectedTab: Tab = .today
     @State private var showingOnboarding = false
     @State private var showingWhatsNew = false
@@ -46,7 +46,7 @@ struct RootView: View {
             guard !store.showMorningBriefFromLink && store.deepLinkedStory == nil else { return }
             if !hasCompletedOnboarding {
                 showingOnboarding = true
-            } else if !hasSeenV13 {
+            } else if !hasSeenV14 {
                 showingWhatsNew = true
             }
         }
@@ -67,15 +67,15 @@ struct RootView: View {
         .fullScreenCover(isPresented: $showingOnboarding) {
             OnboardingTourView {
                 hasCompletedOnboarding = true
-                hasSeenV13 = true
+                hasSeenV14 = true
                 showingOnboarding = false
             }
         }
         .sheet(isPresented: $showingWhatsNew, onDismiss: {
-            hasSeenV13 = true
+            hasSeenV14 = true
         }) {
             WhatsNewSheet {
-                hasSeenV13 = true
+                hasSeenV14 = true
                 showingWhatsNew = false
             }
             .presentationDetents([.large])
@@ -96,24 +96,24 @@ private struct WhatsNewSheet: View {
 
     private let items: [WhatsNewItem] = [
         WhatsNewItem(
+            icon: "hand.tap",
+            title: "Instagram-Style Morning Brief",
+            detail: "Tap the left or right edge—or swipe horizontally—to move between Morning Brief stories."
+        ),
+        WhatsNewItem(
             icon: "building.columns",
-            title: "French Politics & Fact-Check Tab",
-            detail: "Explore 9 French political forces, leaders, and proposals with direct, empirical analysis backed by INSEE, CEPII, and academic studies."
-        ),
-        WhatsNewItem(
-            icon: "leaf.circle",
-            title: "Jason Hickel Research Dossier",
-            detail: "Full interview breakdown (Why Capitalism Can’t Save Us), post-growth & MMT proposals, and peer-reviewed DOI papers."
-        ),
-        WhatsNewItem(
-            icon: "chart.bar.doc.horizontal",
-            title: "Eco-Socialist & Empirical Lens",
-            detail: "Sharp evaluation of immigration, fiscal, and climate policies grounded in CEPII, INSEE, and ecological economics research."
+            title: "Votons 2027 & Compact Party Cards",
+            detail: "Browse 12 French candidates with dedicated party pages, theme filters, and topic-matched academic studies."
         ),
         WhatsNewItem(
             icon: "books.vertical.fill",
-            title: "Live Study Lookup",
-            detail: "Tap “Check Live Studies” on any proposal to query OpenAlex and Crossref directly on-device for free."
+            title: "3-Block Fact-Checking & Varied Research",
+            detail: "Separate Empirical Data, Supporting Studies, and Counter-Evidence across Piketty, CEPII, OFCE, ADEME & Jason Hickel."
+        ),
+        WhatsNewItem(
+            icon: "globe",
+            title: "Editorial UI Polish & EN/FR Toggle",
+            detail: "Refined spacing, cleaner reading typography, and an instant English / Français switch in Settings."
         )
     ]
 
@@ -123,7 +123,7 @@ private struct WhatsNewSheet: View {
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 22) {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("SIFT · V1.3 UPDATE")
+                            Text("SIFT · V1.4 UPDATE")
                                 .font(EditorialTheme.metaLabel())
                                 .tracking(1.4)
                                 .foregroundStyle(EditorialTheme.secondaryInk)

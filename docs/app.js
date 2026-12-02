@@ -3068,6 +3068,31 @@
   }
 
   function renderPolitics() {
+    const container = document.getElementById("politics-list");
+    if (!container) return;
+
+    container.innerHTML = `
+      <div class="surface-card" style="padding:20px;margin-top:8px;">
+        <div class="meta-label tracked" style="color:var(--tertiary);margin-bottom:6px;">
+          ${tr("POLITICS TAB · IN BETA", "ONGLET POLITIQUE · EN BÊTA")}
+        </div>
+        <h2 style="font-family:var(--serif);font-size:21px;line-height:1.25;margin:0 0 10px;color:var(--ink);">
+          ${tr("What would you like to see here?", "Qu’aimeriez-vous voir dans cet onglet ?")}
+        </h2>
+        <p style="font-size:14px;line-height:1.5;color:var(--secondary);margin:0 0 16px;">
+          ${tr(
+            "We’re building a dedicated Politics & policy fact-checking space (party programs, concrete feasibility, and academic studies). Tell us in a few words what features or topics matter most to you.",
+            "Nous préparons un espace Politique & fact-checking (programmes, faisabilité concrète et études scientifiques). Dites-nous en quelques mots ce que vous aimeriez y trouver."
+          )}
+        </p>
+        <a class="primary-cta-btn" href="https://github.com/xeroxprv/Sift/issues/new?title=Politics%20Tab%20Suggestion" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;">
+          ${tr("Share an idea in a few words ↗", "Partager une idée en quelques mots ↗")}
+        </a>
+      </div>
+    `;
+  }
+
+  function _legacyRenderPoliticsDisabled() {
     renderPoliticsThemeChips();
     const toggleWrap = document.getElementById("politics-mode-toggle");
     if (toggleWrap) {
@@ -3666,6 +3691,43 @@
       state.briefIndex += 1;
       renderBriefPage(1);
     });
+
+    const briefScroll = document.getElementById("brief-scroll");
+    if (briefScroll) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      briefScroll.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      briefScroll.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) {
+            state.briefIndex += 1;
+            renderBriefPage(1);
+          } else {
+            state.briefIndex = Math.max(0, state.briefIndex - 1);
+            renderBriefPage(-1);
+          }
+        }
+      }, { passive: true });
+      briefScroll.addEventListener("click", (e) => {
+        if (e.target.closest("button, a, input, select")) return;
+        const rect = briefScroll.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        if (x < rect.width * 0.22) {
+          state.briefIndex = Math.max(0, state.briefIndex - 1);
+          renderBriefPage(-1);
+        } else if (x > rect.width * 0.78) {
+          state.briefIndex += 1;
+          renderBriefPage(1);
+        }
+      });
+    }
 
     document.getElementById("detail-back").addEventListener("click", () => closeStory(false));
     document.getElementById("detail-bookmark").addEventListener("click", () => {

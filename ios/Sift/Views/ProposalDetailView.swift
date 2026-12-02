@@ -5,6 +5,36 @@ private struct ProposalIdentifiableURL: Identifiable {
     var id: String { url.absoluteString }
 }
 
+private enum EvidenceBlockKind {
+    case empirical
+    case supporting
+    case contradicting
+
+    var icon: String {
+        switch self {
+        case .empirical: return "doc.text.magnifyingglass"
+        case .supporting: return "checkmark.circle"
+        case .contradicting: return "exclamationmark.circle"
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .empirical: return "Recherche & Données Empiriques"
+        case .supporting: return "Études & Arguments Pour"
+        case .contradicting: return "Études & Arguments Contre / Limites"
+        }
+    }
+
+    var accentColor: Color {
+        switch self {
+        case .empirical: return EditorialTheme.biasLeft
+        case .supporting: return Color(red: 0.24, green: 0.52, blue: 0.38)
+        case .contradicting: return EditorialTheme.biasRight
+        }
+    }
+}
+
 struct ProposalDetailView: View {
     @EnvironmentObject private var politicsStore: PoliticsStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -20,22 +50,25 @@ struct ProposalDetailView: View {
     var body: some View {
         GeometryReader { proxy in
             ScrollView(.vertical, showsIndicators: true) {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 22) {
                     headerSection
 
-                    Divider()
-                        .overlay(EditorialTheme.hairline)
+                    sectionDivider
 
-                    feasibilityCard
+                    feasibilitySection
 
-                    evidenceCard
+                    sectionDivider
+
+                    evidenceSection
+
+                    sectionDivider
 
                     liveStudiesSection
                 }
-                .frame(width: proxy.size.width - 40, alignment: .leading)
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
-                .padding(.bottom, 32)
+                .padding(.bottom, 36)
+                .frame(width: proxy.size.width, alignment: .leading)
             }
         }
         .background(EditorialTheme.canvas.ignoresSafeArea())
@@ -46,16 +79,22 @@ struct ProposalDetailView: View {
         }
     }
 
+    private var sectionDivider: some View {
+        Divider()
+            .overlay(EditorialTheme.hairline)
+            .padding(.vertical, 2)
+    }
+
     // MARK: - Header & Official Source
 
     private var headerSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
                 Text(party.shortName)
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.0)
                     .foregroundStyle(EditorialTheme.canvas)
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, 8.5)
                     .padding(.vertical, 3.5)
                     .background(EditorialTheme.ink)
                     .clipShape(Capsule())
@@ -63,7 +102,7 @@ struct ProposalDetailView: View {
                 Text(party.spectrumLabel)
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(EditorialTheme.secondaryInk)
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, 8.5)
                     .padding(.vertical, 3.5)
                     .background(EditorialTheme.elevatedSurface)
                     .clipShape(Capsule())
@@ -72,39 +111,42 @@ struct ProposalDetailView: View {
                             .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                     )
 
-                Spacer()
+                Spacer(minLength: 4)
             }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(party.name)
                     .font(.system(size: 15, weight: .semibold, design: .serif))
                     .foregroundStyle(EditorialTheme.ink)
-                Text("Leader: \(party.leader)")
+                Text("Leader · \(party.leader)")
                     .font(EditorialTheme.caption())
                     .foregroundStyle(EditorialTheme.secondaryInk)
             }
 
-            if let theme = proposal.politicsTheme {
-                HStack(spacing: 5) {
-                    Image(systemName: theme.systemImage)
-                        .font(.system(size: 11, weight: .semibold))
-                    Text(theme.displayName.uppercased())
-                        .font(EditorialTheme.metaLabel())
-                        .tracking(1.0)
+            VStack(alignment: .leading, spacing: 8) {
+                if let theme = proposal.politicsTheme {
+                    HStack(spacing: 5) {
+                        Image(systemName: theme.systemImage)
+                            .font(.system(size: 10.5, weight: .semibold))
+                        Text(theme.displayName.uppercased())
+                            .font(EditorialTheme.metaLabel())
+                            .tracking(1.1)
+                    }
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
                 }
-                .foregroundStyle(EditorialTheme.tertiaryInk)
-                .padding(.top, 2)
-            }
 
-            Text(proposal.title)
-                .font(EditorialTheme.detailHeadline())
-                .foregroundStyle(EditorialTheme.ink)
-                .fixedSize(horizontal: false, vertical: true)
+                Text(proposal.title)
+                    .font(EditorialTheme.detailHeadline())
+                    .foregroundStyle(EditorialTheme.ink)
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
 
             Text(proposal.summary)
                 .font(EditorialTheme.bodyCopy())
-                .foregroundStyle(EditorialTheme.secondaryInk)
-                .lineSpacing(4)
+                .foregroundStyle(EditorialTheme.ink.opacity(0.84))
+                .lineSpacing(4.5)
                 .fixedSize(horizontal: false, vertical: true)
 
             let sourceURLString = proposal.officialSourceUrl.isEmpty ? party.officialProgramUrl : proposal.officialSourceUrl
@@ -112,38 +154,65 @@ struct ProposalDetailView: View {
                 Button {
                     activeURL = ProposalIdentifiableURL(url: url)
                 } label: {
-                    HStack(spacing: 8) {
+                    HStack(spacing: 10) {
                         Image(systemName: "doc.text")
                             .font(.system(size: 13, weight: .semibold))
-                        Text("Official Program Source")
-                            .font(.system(size: 13.5, weight: .semibold))
-                        Spacer()
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                            .frame(width: 26, height: 26)
+                            .background(EditorialTheme.canvas)
+                            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                            )
+
+                        VStack(alignment: .leading, spacing: 1.5) {
+                            Text("Official Program Source")
+                                .font(.system(size: 13.5, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.ink)
+                            if let host = cleanHost(for: url) {
+                                Text(host)
+                                    .font(.system(size: 11, weight: .regular))
+                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                                    .lineLimit(1)
+                            }
+                        }
+
+                        Spacer(minLength: 6)
+
                         Image(systemName: "arrow.up.right")
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.system(size: 11.5, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
                     }
-                    .foregroundStyle(EditorialTheme.ink)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 11)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
                     .background(EditorialTheme.elevatedSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                     )
                 }
                 .buttonStyle(EditorialPressButtonStyle())
-                .padding(.top, 4)
+                .padding(.top, 2)
             }
         }
     }
 
     // MARK: - Concrete Feasibility
 
-    private var feasibilityCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
+    private var feasibilitySection: some View {
+        let rows: [(icon: String, label: String, value: String)] = [
+            ("eurosign.circle", "Budget", proposal.feasibility.budget),
+            ("scale.3d", "Legal & EU Framework", proposal.feasibility.legalAndEU),
+            ("calendar", "Timeline", proposal.feasibility.timeline),
+            ("wrench.and.screwdriver", "Concrete Reality", proposal.feasibility.concreteReality)
+        ].filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+        return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 6) {
                 Image(systemName: "checklist")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 11.5, weight: .semibold))
                     .foregroundStyle(EditorialTheme.secondaryInk)
                 Text("CONCRETE FEASIBILITY")
                     .font(EditorialTheme.metaLabel())
@@ -151,58 +220,56 @@ struct ProposalDetailView: View {
                     .foregroundStyle(EditorialTheme.secondaryInk)
             }
 
-            VStack(alignment: .leading, spacing: 14) {
-                feasibilityRow(
-                    icon: "eurosign.circle",
-                    label: "Budget",
-                    value: proposal.feasibility.budget
-                )
-                Divider().overlay(EditorialTheme.hairline)
-                feasibilityRow(
-                    icon: "scale.3d",
-                    label: "Legal & EU Framework",
-                    value: proposal.feasibility.legalAndEU
-                )
-                Divider().overlay(EditorialTheme.hairline)
-                feasibilityRow(
-                    icon: "calendar",
-                    label: "Timeline",
-                    value: proposal.feasibility.timeline
-                )
-                Divider().overlay(EditorialTheme.hairline)
-                feasibilityRow(
-                    icon: "wrench.and.screwdriver",
-                    label: "Concrete Reality",
-                    value: proposal.feasibility.concreteReality
-                )
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                    feasibilityRow(
+                        icon: row.icon,
+                        label: row.label,
+                        value: row.value
+                    )
+                    .padding(.horizontal, 15)
+                    .padding(.vertical, 13)
+
+                    if index < rows.count - 1 {
+                        Divider()
+                            .overlay(EditorialTheme.hairline)
+                            .padding(.leading, 52)
+                    }
+                }
             }
+            .background(EditorialTheme.elevatedSurface)
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
         }
-        .padding(16)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-        )
     }
 
     private func feasibilityRow(icon: String, label: String, value: String) -> some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: 11) {
             Image(systemName: icon)
-                .font(.system(size: 14, weight: .medium))
+                .font(.system(size: 12.5, weight: .medium))
                 .foregroundStyle(EditorialTheme.secondaryInk)
-                .frame(width: 20, alignment: .center)
-                .padding(.top, 2)
+                .frame(width: 26, height: 26)
+                .background(EditorialTheme.canvas)
+                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                )
+                .padding(.top, 1)
 
-            VStack(alignment: .leading, spacing: 3) {
-                Text(label)
-                    .font(.system(size: 12.5, weight: .semibold))
-                    .foregroundStyle(EditorialTheme.ink)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(label.uppercased())
+                    .font(.system(size: 10.5, weight: .semibold))
+                    .tracking(0.8)
+                    .foregroundStyle(EditorialTheme.secondaryInk)
 
                 Text(value)
                     .font(EditorialTheme.summaryCopy())
-                    .foregroundStyle(EditorialTheme.secondaryInk)
-                    .lineSpacing(3)
+                    .foregroundStyle(EditorialTheme.ink.opacity(0.88))
+                    .lineSpacing(3.5)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -211,74 +278,93 @@ struct ProposalDetailView: View {
 
     // MARK: - Scientific & Institutional Evidence
 
-    private var evidenceCard: some View {
+    private var evidenceSection: some View {
         let trimmedSummary = proposal.evidenceSummary.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedSupporting = proposal.supportingEvidence?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let trimmedContradicting = proposal.contradictingEvidence?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 
-        let blocks: [(icon: String, label: String, text: String)] = [
-            ("doc.text.magnifyingglass", "Recherche & Données Empiriques", trimmedSummary),
-            ("checkmark.circle", "Études & Arguments Pour", trimmedSupporting),
-            ("exclamationmark.circle", "Études & Arguments Contre / Limites", trimmedContradicting)
+        let blocks: [(kind: EvidenceBlockKind, text: String)] = [
+            (.empirical, trimmedSummary),
+            (.supporting, trimmedSupporting),
+            (.contradicting, trimmedContradicting)
         ].filter { !$0.text.isEmpty }
 
-        return VStack(alignment: .leading, spacing: 14) {
+        return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 6) {
                 Image(systemName: "books.vertical")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: 11.5, weight: .semibold))
                     .foregroundStyle(EditorialTheme.secondaryInk)
                 Text("SCIENTIFIC & INSTITUTIONAL EVIDENCE")
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.2)
                     .foregroundStyle(EditorialTheme.secondaryInk)
+                Spacer(minLength: 6)
+                if !proposal.sources.isEmpty {
+                    Text("\(proposal.sources.count) \(proposal.sources.count == 1 ? "source" : "sources")")
+                        .font(EditorialTheme.caption())
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .monospacedDigit()
+                }
             }
 
-            ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
-                if index > 0 {
-                    Divider()
-                        .overlay(EditorialTheme.hairline)
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
+                    evidenceBlockCard(kind: block.kind, text: block.text)
                 }
-                evidenceBlock(icon: block.icon, label: block.label, text: block.text)
             }
 
             if !proposal.sources.isEmpty {
-                Divider()
-                    .overlay(EditorialTheme.hairline)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("CITED STUDIES & INSTITUTIONS")
+                        .font(.system(size: 10, weight: .semibold))
+                        .tracking(1.0)
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .padding(.top, 4)
 
-                VStack(alignment: .leading, spacing: 10) {
-                    ForEach(proposal.sources) { source in
-                        sourceRow(source)
-                    }
+                    sourcesListCard(proposal.sources)
                 }
             }
         }
-        .padding(16)
+    }
+
+    private func evidenceBlockCard(kind: EvidenceBlockKind, text: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+                .fill(kind.accentColor)
+                .frame(width: 3)
+                .padding(.vertical, 2)
+
+            VStack(alignment: .leading, spacing: 7) {
+                HStack(spacing: 7) {
+                    Image(systemName: kind.icon)
+                        .font(.system(size: 11.5, weight: .semibold))
+                        .foregroundStyle(kind.accentColor)
+                        .frame(width: 22, height: 22)
+                        .background(kind.accentColor.opacity(0.11))
+                        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+
+                    Text(kind.label)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Text(text)
+                    .font(.system(size: 14.5, weight: .regular))
+                    .foregroundStyle(EditorialTheme.ink.opacity(0.88))
+                    .lineSpacing(4)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 14)
         .background(EditorialTheme.elevatedSurface)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .stroke(EditorialTheme.hairline, lineWidth: 0.5)
         )
-    }
-
-    private func evidenceBlock(icon: String, label: String, text: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 6) {
-                Image(systemName: icon)
-                    .font(.system(size: 12.5, weight: .semibold))
-                    .foregroundStyle(EditorialTheme.secondaryInk)
-                Text(label)
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(EditorialTheme.ink)
-            }
-
-            Text(text)
-                .font(EditorialTheme.bodyCopy())
-                .foregroundStyle(EditorialTheme.secondaryInk)
-                .lineSpacing(4)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: - Live Studies (OpenAlex & Crossref)
@@ -314,83 +400,172 @@ struct ProposalDetailView: View {
 
             if hasCheckedLiveStudies {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("LIVE ACADEMIC RESULTS")
-                        .font(EditorialTheme.metaLabel())
-                        .tracking(1.2)
-                        .foregroundStyle(EditorialTheme.secondaryInk)
+                    HStack {
+                        Text("LIVE ACADEMIC RESULTS")
+                            .font(EditorialTheme.metaLabel())
+                            .tracking(1.2)
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                        Spacer()
+                        if !liveStudies.isEmpty {
+                            Text("\(liveStudies.count) \(liveStudies.count == 1 ? "study" : "studies")")
+                                .font(EditorialTheme.caption())
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                                .monospacedDigit()
+                        }
+                    }
 
                     if liveStudies.isEmpty {
                         Text("No additional studies returned for this query right now.")
                             .font(EditorialTheme.caption())
                             .foregroundStyle(EditorialTheme.secondaryInk)
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(EditorialTheme.elevatedSurface)
+                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                            )
                     } else {
-                        ForEach(liveStudies) { study in
-                            sourceRow(study)
-                        }
+                        sourcesListCard(liveStudies)
                     }
                 }
-                .padding(16)
-                .background(EditorialTheme.elevatedSurface)
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-                )
+                .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .bottom)))
             }
         }
     }
 
+    // MARK: - Source Link Rows
+
+    private func sourcesListCard(_ sources: [PolicySource]) -> some View {
+        VStack(spacing: 0) {
+            ForEach(Array(sources.enumerated()), id: \.element.id) { index, source in
+                sourceRow(source)
+
+                if index < sources.count - 1 {
+                    Divider()
+                        .overlay(EditorialTheme.hairline)
+                        .padding(.horizontal, 14)
+                }
+            }
+        }
+        .background(EditorialTheme.elevatedSurface)
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+        )
+    }
+
+    private func sourceKindTint(_ kind: String) -> Color {
+        switch kind.lowercased() {
+        case "study", "paper", "academic":
+            return EditorialTheme.biasLeft
+        case "official":
+            return EditorialTheme.ink
+        default:
+            return EditorialTheme.secondaryInk
+        }
+    }
+
+    private func isAcademicStudy(_ source: PolicySource) -> Bool {
+        let lowerKind = source.kind.lowercased()
+        if lowerKind == "study" || lowerKind == "paper" || lowerKind == "academic" {
+            return true
+        }
+        let lowerURL = source.url.lowercased()
+        let academicTokens = [
+            "doi.org", "cairn.info", "jstor.org", "sciencedirect.com",
+            "wiley.com", "sagepub.com", "tandfonline.com", "openedition.org",
+            "erudit.org", "springer.com", "nature.com", "science.org",
+            "oup.com", "cambridge.org", "nber.org", "aeaweb.org",
+            "ssrn.com", "arxiv.org", "hal.science", "plos.org",
+            "pnas.org", "thelancet.com", "bmj.com", "nejm.org",
+            "openalex.org", "crossref.org"
+        ]
+        return lowerURL.hasPrefix("10.") || academicTokens.contains { lowerURL.contains($0) }
+    }
+
     private func sourceRow(_ source: PolicySource) -> some View {
         let validURL = URL(string: source.url)
-        return Button {
-            if let url = validURL {
-                activeURL = ProposalIdentifiableURL(url: url)
-            }
-        } label: {
-            HStack(alignment: .top, spacing: 10) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(source.title)
-                        .font(.system(size: 13.5, weight: .medium))
-                        .foregroundStyle(EditorialTheme.ink)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
+        let kindTint = sourceKindTint(source.kind)
 
-                    HStack(spacing: 6) {
-                        Text(source.publisherOrJournal)
-                            .font(EditorialTheme.caption())
-                            .foregroundStyle(EditorialTheme.secondaryInk)
+        return VStack(alignment: .leading, spacing: 8) {
+            Button {
+                if let url = validURL {
+                    activeURL = ProposalIdentifiableURL(url: url)
+                }
+            } label: {
+                HStack(alignment: .top, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        HStack(spacing: 6) {
+                            Text(source.kind.uppercased())
+                                .font(.system(size: 9.5, weight: .semibold))
+                                .tracking(0.6)
+                                .foregroundStyle(kindTint)
+                                .padding(.horizontal, 6.5)
+                                .padding(.vertical, 2)
+                                .background(kindTint.opacity(0.10))
+                                .clipShape(Capsule())
 
-                        if let year = source.year {
-                            Text("· \(String(year))")
-                                .font(EditorialTheme.caption())
-                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                            if let year = source.year {
+                                Text(String(year))
+                                    .font(.system(size: 11, weight: .medium))
+                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                                    .monospacedDigit()
+                            }
+
+                            if !source.publisherOrJournal.isEmpty {
+                                Text("· \(source.publisherOrJournal)")
+                                    .font(.system(size: 11.5, weight: .medium))
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
+                                    .lineLimit(1)
+                                    .truncationMode(.tail)
+                            }
                         }
 
-                        Text("· \(source.kind.uppercased())")
-                            .font(.system(size: 10, weight: .semibold))
-                            .tracking(0.6)
-                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                        Text(source.title)
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundStyle(EditorialTheme.ink)
+                            .lineSpacing(2)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+
+                        if let url = validURL, let host = cleanHost(for: url) {
+                            Text(host)
+                                .font(.system(size: 11, weight: .regular))
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                                .lineLimit(1)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                    if validURL != nil {
+                        Image(systemName: "arrow.up.right")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                            .frame(width: 26, height: 26)
+                            .background(EditorialTheme.canvas)
+                            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                            )
+                            .padding(.top, 1)
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-                if validURL != nil {
-                    Image(systemName: "arrow.up.right")
-                        .font(.system(size: 11.5, weight: .semibold))
-                        .foregroundStyle(EditorialTheme.secondaryInk)
-                        .padding(.top, 2)
-                }
+                .contentShape(Rectangle())
             }
-            .padding(10)
-            .background(EditorialTheme.canvas)
-            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-            )
+            .buttonStyle(EditorialPressButtonStyle())
+            .disabled(validURL == nil)
         }
-        .buttonStyle(EditorialPressButtonStyle())
-        .disabled(validURL == nil)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+    }
+
+    private func cleanHost(for url: URL) -> String? {
+        guard let host = url.host, !host.isEmpty else { return nil }
+        return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
     }
 
     private func loadLiveStudies() async {

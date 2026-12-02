@@ -21,71 +21,31 @@ struct PartyDetailView: View {
 
     private var filteredProposals: [PolicyProposal] {
         guard selectedTheme != .all else { return party.proposals }
-        return party.proposals.filter { $0.politicsTheme == selectedTheme }
+        return party.proposals.filter { resolvePoliticsTheme(for: $0) == selectedTheme }
     }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 0) {
                 headerCard
+                    .padding(.horizontal, 20)
+                    .padding(.top, 12)
+                    .padding(.bottom, 16)
+
+                Divider()
+                    .overlay(EditorialTheme.hairline)
 
                 themeStrip
+                    .padding(.top, 14)
+                    .padding(.bottom, 12)
 
                 if filteredProposals.isEmpty {
-                    Text("No flagship proposals in this theme for \(party.shortName).")
-                        .font(EditorialTheme.caption())
-                        .foregroundStyle(EditorialTheme.secondaryInk)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 20)
+                    emptyThemeState
                 } else {
-                    VStack(spacing: 10) {
-                        ForEach(filteredProposals) { proposal in
-                            NavigationLink {
-                                ProposalDetailView(party: party, proposal: proposal)
-                                    .environmentObject(politicsStore)
-                            } label: {
-                                HStack(alignment: .top, spacing: 12) {
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text(proposal.theme.uppercased())
-                                            .font(.system(size: 10, weight: .semibold))
-                                            .tracking(0.8)
-                                            .foregroundStyle(EditorialTheme.tertiaryInk)
-
-                                        Text(proposal.title)
-                                            .font(.system(size: 15.5, weight: .semibold, design: .serif))
-                                            .foregroundStyle(EditorialTheme.ink)
-                                            .multilineTextAlignment(.leading)
-
-                                        Text(proposal.summary)
-                                            .font(.system(size: 13))
-                                            .foregroundStyle(EditorialTheme.secondaryInk)
-                                            .lineLimit(2)
-                                            .multilineTextAlignment(.leading)
-                                    }
-
-                                    Spacer(minLength: 6)
-
-                                    Image(systemName: "chevron.right")
-                                        .font(.system(size: 12, weight: .semibold))
-                                        .foregroundStyle(EditorialTheme.tertiaryInk)
-                                        .padding(.top, 4)
-                                }
-                                .padding(14)
-                                .background(EditorialTheme.elevatedSurface)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                        .stroke(EditorialTheme.hairline, lineWidth: 0.75)
-                                )
-                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            }
-                            .buttonStyle(EditorialPressButtonStyle())
-                        }
-                    }
-                    .padding(.horizontal, 20)
+                    proposalsListSection
                 }
             }
-            .padding(.top, 12)
-            .padding(.bottom, 28)
+            .padding(.bottom, 32)
         }
         .background(EditorialTheme.canvas.ignoresSafeArea())
         .navigationTitle(party.shortName)
@@ -96,56 +56,108 @@ struct PartyDetailView: View {
         }
     }
 
+    // MARK: - Header
+
     private var headerCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(party.name)
-                        .font(EditorialTheme.detailHeadline())
-                        .foregroundStyle(EditorialTheme.ink)
-                    Text(party.leader)
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(EditorialTheme.secondaryInk)
+        let showsDistinctShortName = party.shortName.caseInsensitiveCompare(party.name) != .orderedSame
+
+        return VStack(alignment: .leading, spacing: 10) {
+            // Editorial eyebrow bar: spectrum dot + label + count
+            HStack(spacing: 6) {
+                Circle()
+                    .fill(spectrumColor(for: party.spectrumLabel))
+                    .frame(width: 6.5, height: 6.5)
+
+                Text(party.spectrumLabel.uppercased())
+                    .font(.system(size: 10.5, weight: .semibold))
+                    .tracking(0.9)
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                    .lineLimit(1)
+
+                if showsDistinctShortName {
+                    Text("·")
+                        .font(.system(size: 10.5, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                    Text(party.shortName.uppercased())
+                        .font(.system(size: 10.5, weight: .semibold))
+                        .tracking(0.8)
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
                 }
-                Spacer()
-                Text(party.spectrumLabel)
-                    .font(.system(size: 11, weight: .semibold))
+
+                Spacer(minLength: 6)
+
+                Text("\(party.proposals.count) proposals")
+                    .font(.system(size: 11, weight: .medium))
+                    .monospacedDigit()
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                    .fixedSize()
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(party.name)
+                    .font(EditorialTheme.detailHeadline())
                     .foregroundStyle(EditorialTheme.ink)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(EditorialTheme.elevatedSurface)
-                    .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.75))
-                    .clipShape(Capsule())
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(party.leader)
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(EditorialTheme.secondaryInk)
             }
 
             if let url = URL(string: party.officialProgramUrl) {
                 Button {
                     activeSafariURL = PartyIdentifiableURL(url: url)
                 } label: {
-                    HStack(spacing: 6) {
+                    HStack(spacing: 8) {
                         Image(systemName: "doc.text")
-                        Text("Full Program on Votons 2027")
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("Official Program Source")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.ink)
+
+                            if let host = cleanHost(for: url) {
+                                Text(host)
+                                    .font(.system(size: 11, weight: .regular))
+                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                                    .lineLimit(1)
+                            }
+                        }
+
+                        Spacer(minLength: 8)
+
                         Image(systemName: "arrow.up.right")
+                            .font(.system(size: 11.5, weight: .semibold))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
                     }
-                    .font(.system(size: 12.5, weight: .semibold))
-                    .foregroundStyle(EditorialTheme.ink)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
+                    .padding(.horizontal, 13)
+                    .padding(.vertical, 10)
                     .background(EditorialTheme.elevatedSurface)
-                    .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.75))
-                    .clipShape(Capsule())
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                    )
                 }
                 .buttonStyle(EditorialPressButtonStyle())
+                .padding(.top, 4)
             }
         }
-        .padding(.horizontal, 20)
     }
+
+    // MARK: - Theme Filter Strip
 
     private var themeStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(PoliticsTheme.allCases) { theme in
                     let isSelected = selectedTheme == theme
+                    let count = proposalCount(for: theme)
+                    let isEmpty = theme != .all && count == 0
+
                     Button {
                         if reduceMotion {
                             selectedTheme = theme
@@ -155,29 +167,237 @@ struct PartyDetailView: View {
                             }
                         }
                     } label: {
-                        Text(theme.displayName)
-                            .font(.system(size: 12.5, weight: isSelected ? .semibold : .medium))
-                            .foregroundStyle(isSelected ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 7)
-                            .background {
-                                if isSelected {
-                                    Capsule()
-                                        .fill(EditorialTheme.ink)
-                                        .matchedGeometryEffect(id: "partyThemePill", in: themeNamespace)
-                                } else {
-                                    Capsule()
-                                        .fill(EditorialTheme.elevatedSurface)
-                                }
+                        HStack(spacing: 5) {
+                            Image(systemName: theme.systemImage)
+                                .font(.system(size: 11, weight: .semibold))
+
+                            Text(theme.displayName)
+                                .font(.system(size: 12.5, weight: isSelected ? .semibold : .medium))
+                                .lineLimit(1)
+
+                            if theme != .all {
+                                Text("\(count)")
+                                    .font(.system(size: 11, weight: .semibold))
+                                    .monospacedDigit()
+                                    .foregroundStyle(
+                                        isSelected
+                                            ? EditorialTheme.canvas.opacity(0.75)
+                                            : EditorialTheme.tertiaryInk
+                                    )
                             }
-                            .overlay(
-                                Capsule().stroke(EditorialTheme.hairline, lineWidth: isSelected ? 0 : 0.6)
-                            )
+                        }
+                        .fixedSize(horizontal: true, vertical: false)
+                        .foregroundStyle(
+                            isSelected
+                                ? EditorialTheme.canvas
+                                : (isEmpty ? EditorialTheme.tertiaryInk : EditorialTheme.secondaryInk)
+                        )
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .background {
+                            if isSelected {
+                                Capsule()
+                                    .fill(EditorialTheme.ink)
+                                    .matchedGeometryEffect(id: "partyThemePill", in: themeNamespace)
+                            } else {
+                                Capsule()
+                                    .fill(EditorialTheme.elevatedSurface)
+                            }
+                        }
+                        .overlay(
+                            Capsule()
+                                .stroke(EditorialTheme.hairline, lineWidth: isSelected ? 0 : 0.6)
+                        )
                     }
                     .buttonStyle(EditorialPressButtonStyle())
                 }
             }
             .padding(.horizontal, 20)
+            .padding(.vertical, 3)
         }
+    }
+
+    // MARK: - Proposal List
+
+    private var proposalsListSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(selectedTheme == .all ? "FLAGSHIP PROPOSALS" : selectedTheme.displayName.uppercased())
+                    .font(EditorialTheme.metaLabel())
+                    .tracking(1.2)
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+
+                Spacer()
+
+                Text(
+                    selectedTheme == .all
+                        ? "\(filteredProposals.count) measures"
+                        : "\(filteredProposals.count) of \(party.proposals.count)"
+                )
+                .font(.system(size: 11, weight: .medium))
+                .monospacedDigit()
+                .foregroundStyle(EditorialTheme.tertiaryInk)
+            }
+            .padding(.bottom, 2)
+
+            ForEach(Array(filteredProposals.enumerated()), id: \.element.id) { index, proposal in
+                NavigationLink {
+                    ProposalDetailView(party: party, proposal: proposal)
+                        .environmentObject(politicsStore)
+                } label: {
+                    proposalCard(proposal: proposal, index: index + 1)
+                }
+                .buttonStyle(EditorialPressButtonStyle())
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 4)
+    }
+
+    private func proposalCard(proposal: PolicyProposal, index: Int) -> some View {
+        let resolvedTheme = resolvePoliticsTheme(for: proposal)
+
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 6) {
+                if let theme = resolvedTheme {
+                    Image(systemName: theme.systemImage)
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                }
+
+                Text((resolvedTheme?.displayName ?? proposal.theme).uppercased())
+                    .font(.system(size: 10, weight: .semibold))
+                    .tracking(0.85)
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                    .lineLimit(1)
+
+                Spacer(minLength: 8)
+
+                Text(String(format: "%02d", index))
+                    .font(.system(size: 10.5, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(EditorialTheme.tertiaryInk.opacity(0.85))
+            }
+
+            Text(proposal.title)
+                .font(.system(size: 16.5, weight: .semibold, design: .serif))
+                .foregroundStyle(EditorialTheme.ink)
+                .lineSpacing(2)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text(proposal.summary)
+                .font(EditorialTheme.summaryCopy())
+                .foregroundStyle(EditorialTheme.secondaryInk)
+                .lineSpacing(2.5)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+
+            HStack(spacing: 6) {
+                Text("\(proposal.sources.count) \(proposal.sources.count == 1 ? "source" : "sources")")
+                    .monospacedDigit()
+                Text("·")
+                Text("Feasibility & Evidence")
+
+                Spacer(minLength: 6)
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+            }
+            .font(.system(size: 11.5, weight: .medium))
+            .foregroundStyle(EditorialTheme.tertiaryInk)
+            .padding(.top, 2)
+        }
+        .padding(15)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(EditorialTheme.elevatedSurface)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(EditorialTheme.hairline, lineWidth: 0.65)
+        )
+        .contentShape(Rectangle())
+    }
+
+    private var emptyThemeState: some View {
+        VStack(spacing: 12) {
+            Text("No flagship proposals in \(selectedTheme.displayName)")
+                .font(.system(size: 16, weight: .semibold, design: .serif))
+                .foregroundStyle(EditorialTheme.ink)
+                .multilineTextAlignment(.center)
+
+            Text("\(party.name) has \(party.proposals.count) proposals across other themes.")
+                .font(EditorialTheme.summaryCopy())
+                .foregroundStyle(EditorialTheme.secondaryInk)
+                .multilineTextAlignment(.center)
+
+            Button {
+                if reduceMotion {
+                    selectedTheme = .all
+                } else {
+                    withAnimation(EditorialMotion.spring) {
+                        selectedTheme = .all
+                    }
+                }
+            } label: {
+                Text("Show All Proposals")
+                    .font(.system(size: 12.5, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.canvas)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(EditorialTheme.ink)
+                    .clipShape(Capsule())
+            }
+            .buttonStyle(EditorialPressButtonStyle())
+            .padding(.top, 2)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 44)
+        .padding(.horizontal, 24)
+    }
+
+    // MARK: - Helpers
+
+    private func proposalCount(for theme: PoliticsTheme) -> Int {
+        guard theme != .all else { return party.proposals.count }
+        return party.proposals.filter { resolvePoliticsTheme(for: $0) == theme }.count
+    }
+
+    private func resolvePoliticsTheme(for proposal: PolicyProposal) -> PoliticsTheme? {
+        if let direct = proposal.politicsTheme {
+            return direct
+        }
+        let normalized = proposal.theme
+            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+        for theme in PoliticsTheme.allCases where theme != .all {
+            let normalizedDisplay = theme.displayName
+                .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+            if normalized == theme.rawValue || normalized == normalizedDisplay {
+                return theme
+            }
+        }
+
+        if normalized.contains("econom") || normalized.contains("fisc") { return .economie }
+        if normalized.contains("energ") || normalized.contains("climat") || normalized.contains("ecolog") { return .energie }
+        if normalized.contains("social") || normalized.contains("retrait") { return .social }
+        if normalized.contains("securit") || normalized.contains("immigr") { return .securite }
+        if normalized.contains("europ") || normalized.contains("internation") { return .europe }
+        if normalized.contains("sant") || normalized.contains("educat") { return .sante }
+        return nil
+    }
+
+    private func spectrumColor(for label: String) -> Color {
+        let normalized = label.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+        if normalized.contains("gauche") { return EditorialTheme.biasLeft }
+        if normalized.contains("centre") { return EditorialTheme.biasCenter }
+        if normalized.contains("droite") { return EditorialTheme.biasRight }
+        return EditorialTheme.secondaryInk
+    }
+
+    private func cleanHost(for url: URL) -> String? {
+        guard let host = url.host else { return nil }
+        return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
     }
 }

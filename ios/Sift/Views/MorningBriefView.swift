@@ -9,32 +9,22 @@ struct MorningBriefView: View {
     @State private var stepDirection: Int = 1
     @State private var detailStory: StoryItem?
     @State private var showingSettings = false
+    @State private var cachedStories: [StoryItem] = []
 
     private var stories: [StoryItem] {
-        store.morningBriefStories()
+        cachedStories.isEmpty ? store.morningBriefStories() : cachedStories
     }
 
     private func navigate(to newIndex: Int) {
         let clamped = max(0, min(stories.count, newIndex))
         guard clamped != currentIndex else { return }
-        stepDirection = clamped > currentIndex ? 1 : -1
         if reduceMotion {
             currentIndex = clamped
         } else {
-            withAnimation(EditorialMotion.spring) {
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.88)) {
                 currentIndex = clamped
             }
         }
-    }
-
-    private var pageTransition: AnyTransition {
-        if reduceMotion {
-            return .opacity
-        }
-        return .asymmetric(
-            insertion: .move(edge: stepDirection >= 0 ? .trailing : .leading).combined(with: .opacity),
-            removal: .move(edge: stepDirection >= 0 ? .leading : .trailing).combined(with: .opacity)
-        )
     }
 
     var body: some View {
@@ -42,8 +32,8 @@ struct MorningBriefView: View {
             VStack(spacing: 0) {
                 topProgressHeader
                     .padding(.horizontal, 20)
-                    .padding(.top, 10)
-                    .padding(.bottom, 12)
+                    .padding(.top, 12)
+                    .padding(.bottom, 9)
 
                 Divider()
                     .overlay(EditorialTheme.hairline)
@@ -55,40 +45,35 @@ struct MorningBriefView: View {
                         .foregroundStyle(EditorialTheme.secondaryInk)
                     Spacer()
                 } else {
-                    ZStack {
-                        if currentIndex < stories.count {
-                            BriefStoryPage(story: stories[currentIndex]) {
-                                detailStory = stories[currentIndex]
-                            }
-                            .id(stories[currentIndex].id)
-                            .transition(pageTransition)
-                        } else {
-                            caughtUpPage
-                                .id("caught-up")
-                                .transition(pageTransition)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .clipped()
-                    .simultaneousGesture(
-                        DragGesture(minimumDistance: 36)
-                            .onEnded { value in
-                                let dx = value.translation.width
-                                let dy = value.translation.height
-                                guard abs(dx) > 60, abs(dx) > abs(dy) * 1.6 else { return }
-                                if dx < 0 {
-                                    navigate(to: currentIndex + 1)
-                                } else {
-                                    navigate(to: currentIndex - 1)
+                    TabView(selection: $currentIndex) {
+                        ForEach(Array(stories.enumerated()), id: \.element.id) { idx, story in
+                            BriefStoryPage(
+                                story: story,
+                                onOpenFullStory: {
+                                    detailStory = story
+                                },
+                                onTapPrevious: {
+                                    navigate(to: idx - 1)
+                                },
+                                onTapNext: {
+                                    navigate(to: idx + 1)
                                 }
-                            }
-                    )
-                    .onChange(of: currentIndex) { _, newValue in
-                        if newValue < stories.count {
-                            let story = stories[newValue]
-                            store.markBriefStoryRead(story.id)
-                            store.markAsRead(story)
+                            )
+                            .tag(idx)
                         }
+
+                        caughtUpPage
+                            .tag(stories.count)
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .task(id: currentIndex) {
+                        guard currentIndex < stories.count else { return }
+                        let story = stories[currentIndex]
+                        try? await Task.sleep(nanoseconds: 320_000_000)
+                        guard !Task.isCancelled else { return }
+                        store.markBriefStoryRead(story.id)
+                        store.markAsRead(story)
                     }
                     .onChange(of: stories.count) { _, newCount in
                         if currentIndex > newCount {
@@ -101,12 +86,20 @@ struct MorningBriefView: View {
             }
             .background(EditorialTheme.canvas.ignoresSafeArea())
             .onAppear {
+                if cachedStories.isEmpty {
+                    cachedStories = store.morningBriefStories()
+                }
                 if let first = stories.first {
                     store.markBriefStoryRead(first.id)
                     store.markAsRead(first)
                 }
             }
-            .sheet(isPresented: $showingSettings) {
+            .sheet(isPresented: $showingSettings, onDismiss: {
+                cachedStories = store.morningBriefStories()
+                if currentIndex > cachedStories.count {
+                    currentIndex = max(0, cachedStories.count)
+                }
+            }) {
                 SettingsSheet()
                     .environmentObject(store)
             }
@@ -126,19 +119,20 @@ struct MorningBriefView: View {
     }
 
     private var topProgressHeader: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 7) {
+            HStack(alignment: .center) {
+                VStack(alignment: .leading, spacing: 3) {
                     Text(store.briefEditionTitle.uppercased())
                         .font(EditorialTheme.metaLabel())
-                        .tracking(1.2)
+                        .tracking(1.3)
                         .foregroundStyle(EditorialTheme.secondaryInk)
 
                     Text(currentIndex < stories.count
                          ? "Story \(currentIndex + 1) of \(stories.count)"
                          : "Edition Complete")
                         .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .monospacedDigit()
+                        .foregroundStyle(EditorialTheme.secondaryInk)
                         .contentTransition(.numericText())
                         .animation(reduceMotion ? .none : EditorialMotion.snappy, value: currentIndex)
                 }
@@ -150,11 +144,15 @@ struct MorningBriefView: View {
                         showingSettings = true
                     } label: {
                         Image(systemName: "slider.horizontal.3")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.system(size: 13.5, weight: .medium))
                             .foregroundStyle(EditorialTheme.ink)
-                            .frame(width: 30, height: 30)
+                            .frame(width: 34, height: 34)
                             .background(EditorialTheme.elevatedSurface)
                             .clipShape(Circle())
+                            .overlay(
+                                Circle()
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                            )
                     }
                     .buttonStyle(EditorialPressButtonStyle())
                     .accessibilityLabel("Customize Morning Brief")
@@ -165,9 +163,13 @@ struct MorningBriefView: View {
                         Image(systemName: "xmark")
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(EditorialTheme.ink)
-                            .frame(width: 30, height: 30)
+                            .frame(width: 34, height: 34)
                             .background(EditorialTheme.elevatedSurface)
                             .clipShape(Circle())
+                            .overlay(
+                                Circle()
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                            )
                     }
                     .buttonStyle(EditorialPressButtonStyle())
                     .accessibilityLabel("Close brief")
@@ -177,70 +179,102 @@ struct MorningBriefView: View {
             HStack(spacing: 5) {
                 ForEach(0..<max(1, stories.count), id: \.self) { idx in
                     let isRead = idx <= currentIndex
-                    GeometryReader { barGeo in
-                        ZStack(alignment: .leading) {
-                            RoundedRectangle(cornerRadius: 2)
-                                .fill(EditorialTheme.hairline)
-                            RoundedRectangle(cornerRadius: 2)
-                                .fill(EditorialTheme.ink)
-                                .frame(width: isRead ? barGeo.size.width : 0)
-                                .animation(reduceMotion ? .none : EditorialMotion.spring, value: currentIndex)
-                        }
+                    ZStack(alignment: .leading) {
+                        Capsule()
+                            .fill(EditorialTheme.hairline)
+                        Capsule()
+                            .fill(EditorialTheme.ink)
+                            .scaleEffect(x: isRead ? 1 : 0, y: 1, anchor: .leading)
+                            .animation(reduceMotion ? .none : EditorialMotion.snappy, value: currentIndex)
                     }
                     .frame(height: 3)
+                    .padding(.vertical, 5)
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        if idx < stories.count {
+                            navigate(to: idx)
+                        }
+                    }
                 }
             }
         }
     }
 
     private var caughtUpPage: some View {
-        VStack(spacing: 16) {
-            Spacer()
+        GeometryReader { proxy in
+            VStack(spacing: 14) {
+                Spacer()
 
-            Image(systemName: "checkmark.circle")
-                .font(.system(size: 40, weight: .light))
-                .foregroundStyle(EditorialTheme.ink)
+                Image(systemName: "checkmark")
+                    .font(.system(size: 22, weight: .regular))
+                    .foregroundStyle(EditorialTheme.ink)
+                    .frame(width: 56, height: 56)
+                    .background(EditorialTheme.elevatedSurface)
+                    .clipShape(Circle())
+                    .overlay(
+                        Circle()
+                            .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                    )
+                    .padding(.bottom, 4)
 
-            Text("You’re all caught up")
-                .font(EditorialTheme.heroHeadline())
-                .foregroundStyle(EditorialTheme.ink)
+                Text(store.briefEditionTitle.uppercased())
+                    .font(EditorialTheme.metaLabel())
+                    .tracking(1.4)
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
 
-            Text("You’ve read today’s \(stories.count) essential stories—with full context across perspectives.")
-                .font(EditorialTheme.bodyCopy())
-                .foregroundStyle(EditorialTheme.secondaryInk)
-                .multilineTextAlignment(.center)
-                .lineSpacing(3)
-                .padding(.horizontal, 36)
+                Text("You’re all caught up")
+                    .font(EditorialTheme.heroHeadline())
+                    .foregroundStyle(EditorialTheme.ink)
 
-            Button {
-                dismiss()
-            } label: {
-                Text("Back to Today")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(EditorialTheme.canvas)
-                    .padding(.horizontal, 28)
-                    .padding(.vertical, 13)
-                    .background(EditorialTheme.ink)
-                    .clipShape(Capsule())
+                Text("You’ve read today’s \(stories.count) essential stories—with full context across perspectives.")
+                    .font(EditorialTheme.bodyCopy())
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(4)
+                    .padding(.horizontal, 36)
+
+                Button {
+                    dismiss()
+                } label: {
+                    Text("Back to Today")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.canvas)
+                        .padding(.horizontal, 28)
+                        .padding(.vertical, 13)
+                        .background(EditorialTheme.ink)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(EditorialPressButtonStyle())
+                .padding(.top, 10)
+
+                Spacer()
             }
-            .buttonStyle(EditorialPressButtonStyle())
-            .padding(.top, 8)
-
-            Spacer()
+            .frame(width: proxy.size.width, height: proxy.size.height)
+            .background {
+                StoryEdgeTapZones(
+                    totalWidth: proxy.size.width,
+                    onTapPrevious: { navigate(to: currentIndex - 1) },
+                    onTapNext: { navigate(to: currentIndex + 1) }
+                )
+            }
         }
     }
 
     private var bottomNavBar: some View {
-        HStack {
+        HStack(alignment: .center) {
             Button {
                 navigate(to: currentIndex - 1)
             } label: {
-                HStack(spacing: 4) {
+                HStack(spacing: 5) {
                     Image(systemName: "chevron.left")
+                        .font(.system(size: 12, weight: .semibold))
                     Text("Previous")
+                        .font(.system(size: 14, weight: .medium))
                 }
-                .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(currentIndex > 0 ? EditorialTheme.ink : EditorialTheme.tertiaryInk)
+                .padding(.vertical, 9)
+                .padding(.trailing, 12)
+                .contentShape(Rectangle())
             }
             .buttonStyle(EditorialPressButtonStyle())
             .disabled(currentIndex == 0)
@@ -251,14 +285,15 @@ struct MorningBriefView: View {
                 Button {
                     navigate(to: currentIndex + 1)
                 } label: {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 5) {
                         Text("Next Story")
+                            .font(.system(size: 14, weight: .semibold))
                         Image(systemName: "chevron.right")
+                            .font(.system(size: 12, weight: .semibold))
                     }
-                    .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(EditorialTheme.canvas)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 9)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
                     .background(EditorialTheme.ink)
                     .clipShape(Capsule())
                 }
@@ -267,14 +302,15 @@ struct MorningBriefView: View {
                 Button {
                     navigate(to: stories.count)
                 } label: {
-                    HStack(spacing: 4) {
+                    HStack(spacing: 5) {
                         Text("Finish Brief")
+                            .font(.system(size: 14, weight: .semibold))
                         Image(systemName: "checkmark")
+                            .font(.system(size: 12, weight: .semibold))
                     }
-                    .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(EditorialTheme.canvas)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 9)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
                     .background(EditorialTheme.ink)
                     .clipShape(Capsule())
                 }
@@ -282,7 +318,8 @@ struct MorningBriefView: View {
             }
         }
         .padding(.horizontal, 20)
-        .padding(.vertical, 12)
+        .padding(.top, 12)
+        .padding(.bottom, 14)
         .background(EditorialTheme.canvas)
         .overlay(alignment: .top) {
             Divider().overlay(EditorialTheme.hairline)
@@ -290,10 +327,38 @@ struct MorningBriefView: View {
     }
 }
 
+private struct StoryEdgeTapZones: View {
+    let totalWidth: CGFloat
+    let onTapPrevious: () -> Void
+    let onTapNext: () -> Void
+
+    var body: some View {
+        let edgeWidth = max(0, totalWidth * 0.22)
+        HStack(spacing: 0) {
+            Color.clear
+                .frame(width: edgeWidth)
+                .frame(maxHeight: .infinity)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: onTapPrevious)
+
+            Spacer(minLength: 0)
+
+            Color.clear
+                .frame(width: edgeWidth)
+                .frame(maxHeight: .infinity)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: onTapNext)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
 private struct BriefStoryPage: View {
     @EnvironmentObject private var store: NewsStore
     let story: StoryItem
     let onOpenFullStory: () -> Void
+    let onTapPrevious: () -> Void
+    let onTapNext: () -> Void
 
     @State private var paragraphs: [String] = []
     @State private var hdImageURL: String?
@@ -304,83 +369,139 @@ private struct BriefStoryPage: View {
         return story.summary.isEmpty ? [] : [story.summary]
     }
 
+    private var resolvedHeroURL: URL? {
+        guard let imgStr = hdImageURL ?? story.imageUrl,
+              let upgraded = ImageURLUpgrader.upgrade(imgStr) else {
+            return nil
+        }
+        return URL(string: upgraded)
+    }
+
     var body: some View {
         GeometryReader { proxy in
             ScrollView(.vertical, showsIndicators: true) {
-                VStack(alignment: .leading, spacing: 16) {
-                    HStack(spacing: 6) {
-                        Text(story.categoryDisplay)
-                            .font(EditorialTheme.metaLabel())
-                            .tracking(1.1)
-                            .foregroundStyle(EditorialTheme.secondaryInk)
-                        Text("·")
-                            .foregroundStyle(EditorialTheme.tertiaryInk)
-                        Text(story.publishedDisplay)
-                            .font(EditorialTheme.metaLabel())
-                            .foregroundStyle(EditorialTheme.tertiaryInk)
-                    }
-                    .lineLimit(1)
-
-                    Text(story.title)
-                        .font(EditorialTheme.detailHeadline())
-                        .foregroundStyle(EditorialTheme.ink)
-                        .lineSpacing(3)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-
-                    HStack(spacing: 8) {
-                        Text(story.leadSource.name)
-                            .font(.system(size: 12.5, weight: .semibold))
-                            .foregroundStyle(EditorialTheme.secondaryInk)
-                        if let ownership = story.leadSource.ownership {
-                            OwnershipMicroLabel(ownership: ownership)
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack(spacing: 6) {
+                            Text(story.categoryDisplay)
+                                .font(EditorialTheme.metaLabel())
+                                .tracking(1.2)
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+                            Text("·")
+                                .font(EditorialTheme.metaLabel())
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                            Text(story.publishedDisplay)
+                                .font(EditorialTheme.metaLabel())
+                                .monospacedDigit()
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
                         }
+                        .lineLimit(1)
+
+                        Text(story.title)
+                            .font(EditorialTheme.detailHeadline())
+                            .tracking(-0.25)
+                            .foregroundStyle(EditorialTheme.ink)
+                            .lineSpacing(3.5)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+
+                        HStack(alignment: .center, spacing: 6) {
+                            Text(story.leadSource.name)
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+                                .lineLimit(1)
+                            if let ownership = story.leadSource.ownership {
+                                Text("·")
+                                    .font(.system(size: 12, weight: .medium))
+                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                                OwnershipMicroLabel(ownership: ownership)
+                            }
+                        }
+                        .padding(.top, 2)
                     }
 
-                    if let imgStr = hdImageURL ?? story.imageUrl,
-                       let upgraded = ImageURLUpgrader.upgrade(imgStr),
-                       let url = URL(string: upgraded) {
-                        StoryHeroImage(url: url)
+                    if let url = resolvedHeroURL {
+                        StoryHeroImage(url: url, height: 210)
+                    } else {
+                        Divider()
+                            .overlay(EditorialTheme.hairline)
                     }
 
-                    VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 16) {
                         ForEach(Array(displayedParagraphs.enumerated()), id: \.offset) { _, para in
                             Text(para)
                                 .font(.system(size: 16.5, weight: .regular))
-                                .foregroundStyle(EditorialTheme.ink.opacity(0.92))
-                                .lineSpacing(5)
+                                .foregroundStyle(EditorialTheme.ink.opacity(0.90))
+                                .lineSpacing(6)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
 
-                    HStack(spacing: 10) {
-                        SubtleBiasTag(bias: story.visionComparison?.placedBias ?? story.leadSource.bias)
-                        if story.biasBreakdown.totalSources >= 2 {
-                            Text("\(story.biasBreakdown.totalSources) sources")
-                                .font(EditorialTheme.caption())
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(alignment: .center, spacing: 8) {
+                            Text("PERSPECTIVE")
+                                .font(EditorialTheme.metaLabel())
+                                .tracking(1.2)
                                 .foregroundStyle(EditorialTheme.tertiaryInk)
-                            MicroSpectrumBar(breakdown: story.biasBreakdown)
+
+                            Spacer(minLength: 6)
+
+                            if story.biasBreakdown.totalSources >= 2 {
+                                Text("\(story.biasBreakdown.totalSources) sources")
+                                    .font(EditorialTheme.caption())
+                                    .monospacedDigit()
+                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                                MicroSpectrumBar(breakdown: story.biasBreakdown, width: 42, height: 3.5)
+                            }
                         }
-                        Spacer()
-                        Button("Full Analysis →") {
-                            onOpenFullStory()
+
+                        Divider()
+                            .overlay(EditorialTheme.hairline)
+
+                        HStack(alignment: .center, spacing: 10) {
+                            SubtleBiasTag(bias: story.visionComparison?.placedBias ?? story.leadSource.bias)
+
+                            Spacer(minLength: 8)
+
+                            Button {
+                                onOpenFullStory()
+                            } label: {
+                                HStack(spacing: 5) {
+                                    Text("Full Analysis")
+                                        .font(.system(size: 13.5, weight: .semibold))
+                                    Image(systemName: "arrow.right")
+                                        .font(.system(size: 11.5, weight: .semibold))
+                                }
+                                .foregroundStyle(EditorialTheme.ink)
+                                .padding(.vertical, 4)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(EditorialPressButtonStyle())
                         }
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(EditorialTheme.ink)
-                        .buttonStyle(EditorialPressButtonStyle())
                     }
-                    .padding(14)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 14)
                     .background(EditorialTheme.elevatedSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .stroke(EditorialTheme.hairline, lineWidth: 0.6)
                     )
+                    .padding(.top, 4)
                 }
                 .padding(.horizontal, 20)
-                .padding(.vertical, 16)
-                .frame(width: proxy.size.width, alignment: .leading)
+                .padding(.top, 20)
+                .padding(.bottom, 32)
+                .frame(width: proxy.size.width, alignment: .topLeading)
+                .frame(minHeight: proxy.size.height, alignment: .topLeading)
+                .background {
+                    StoryEdgeTapZones(
+                        totalWidth: proxy.size.width,
+                        onTapPrevious: onTapPrevious,
+                        onTapNext: onTapNext
+                    )
+                }
             }
         }
         .task(id: story.id) {

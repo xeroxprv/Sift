@@ -7,18 +7,20 @@ struct StoryRow: View {
     var isRead: Bool = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: isHero ? 12 : 8) {
+        VStack(alignment: .leading, spacing: isHero ? 10 : 8) {
             if isHero, let imageString = story.imageUrl, let url = URL(string: imageString) {
-                StoryHeroImage(url: url)
-                    .opacity(isRead ? 0.85 : 1.0)
-                    .padding(.bottom, 2)
+                StoryHeroImage(url: url, height: 204)
+                    .opacity(isRead ? 0.82 : 1.0)
+                    .padding(.bottom, 4)
             }
 
-            HStack(spacing: 6) {
+            HStack(alignment: .center, spacing: 6) {
                 Text(story.categoryDisplay)
                     .font(EditorialTheme.metaLabel())
-                    .tracking(1.1)
+                    .tracking(1.15)
                     .foregroundStyle(EditorialTheme.secondaryInk)
+                    .lineLimit(1)
+                    .layoutPriority(2)
 
                 Text("·")
                     .font(EditorialTheme.metaLabel())
@@ -26,8 +28,10 @@ struct StoryRow: View {
 
                 Text(story.publishedDisplay)
                     .font(EditorialTheme.metaLabel())
+                    .monospacedDigit()
                     .foregroundStyle(EditorialTheme.tertiaryInk)
                     .lineLimit(1)
+                    .truncationMode(.tail)
 
                 if showBias && story.biasBreakdown.isBlindspot {
                     Text("·")
@@ -35,31 +39,41 @@ struct StoryRow: View {
                         .foregroundStyle(EditorialTheme.tertiaryInk)
                     Text("BLINDSPOT")
                         .font(.system(size: 10, weight: .semibold))
-                        .tracking(0.8)
-                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .tracking(0.85)
+                        .foregroundStyle(EditorialTheme.ink.opacity(0.76))
+                        .fixedSize()
+                        .layoutPriority(1)
                 }
 
-                Spacer(minLength: 4)
+                Spacer(minLength: 6)
 
                 if isRead {
-                    Text("READ")
-                        .font(.system(size: 9, weight: .semibold))
-                        .tracking(0.7)
-                        .foregroundStyle(EditorialTheme.tertiaryInk)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(EditorialTheme.elevatedSurface)
-                        .clipShape(Capsule())
-                        .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.5))
-                        .fixedSize()
+                    HStack(spacing: 3) {
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 8, weight: .bold))
+                        Text("READ")
+                            .font(.system(size: 9.5, weight: .semibold))
+                            .tracking(0.75)
+                    }
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 2.5)
+                    .background(EditorialTheme.elevatedSurface)
+                    .clipShape(Capsule())
+                    .overlay(
+                        Capsule()
+                            .stroke(EditorialTheme.secondaryInk.opacity(0.28), lineWidth: 0.6)
+                    )
+                    .fixedSize()
+                    .layoutPriority(3)
                 }
             }
-            .lineLimit(1)
 
             Text(story.title)
                 .font(isHero ? EditorialTheme.heroHeadline() : EditorialTheme.cardHeadline())
-                .foregroundStyle(EditorialTheme.ink.opacity(isRead ? 0.56 : 1.0))
-                .lineSpacing(2)
+                .tracking(isHero ? -0.2 : -0.1)
+                .foregroundStyle(EditorialTheme.ink.opacity(isRead ? 0.62 : 1.0))
+                .lineSpacing(isHero ? 2.5 : 2)
                 .lineLimit(isHero ? 4 : 3)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -68,8 +82,8 @@ struct StoryRow: View {
             if !story.summary.isEmpty {
                 Text(story.summary)
                     .font(EditorialTheme.summaryCopy())
-                    .foregroundStyle(EditorialTheme.secondaryInk.opacity(isRead ? 0.72 : 1.0))
-                    .lineSpacing(2.5)
+                    .foregroundStyle(EditorialTheme.secondaryInk.opacity(isRead ? 0.68 : 1.0))
+                    .lineSpacing(2.8)
                     .lineLimit(isHero ? 3 : 2)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -77,18 +91,20 @@ struct StoryRow: View {
             }
 
             footerLine
-                .padding(.top, 2)
+                .padding(.top, 3)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, isHero ? 16 : 14)
+        .padding(.vertical, isHero ? 18 : 15)
         .contentShape(Rectangle())
     }
 
     private var footerLine: some View {
-        HStack(spacing: 8) {
+        HStack(alignment: .center, spacing: 7) {
             Text(story.leadSource.name)
                 .font(EditorialTheme.caption())
                 .foregroundStyle(EditorialTheme.secondaryInk)
+                .lineLimit(1)
+                .truncationMode(.tail)
 
             if showBias {
                 if story.biasBreakdown.totalSources >= 2 {
@@ -98,13 +114,15 @@ struct StoryRow: View {
 
                     Text("\(story.biasBreakdown.totalSources) sources")
                         .font(EditorialTheme.caption())
+                        .monospacedDigit()
                         .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .fixedSize()
 
-                    MicroSpectrumBar(breakdown: story.biasBreakdown)
+                    MicroSpectrumBar(breakdown: story.biasBreakdown, width: 38, height: 3.5)
                 } else {
                     Circle()
                         .fill(story.leadSource.bias.color)
-                        .frame(width: 5, height: 5)
+                        .frame(width: 5.5, height: 5.5)
                         .accessibilityLabel("\(story.leadSource.bias.label) leaning outlet")
                 }
             }
@@ -113,10 +131,16 @@ struct StoryRow: View {
 
             if story.briefIsFullText == true {
                 Text("FREE TEXT")
-                    .font(.system(size: 9.5, weight: .medium))
-                    .tracking(0.6)
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
-                    .lineLimit(1)
+                    .font(.system(size: 9.5, weight: .semibold))
+                    .tracking(0.65)
+                    .foregroundStyle(EditorialTheme.secondaryInk.opacity(0.85))
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .overlay(
+                        Capsule()
+                            .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                    )
+                    .fixedSize()
             }
         }
     }
@@ -125,6 +149,8 @@ struct StoryRow: View {
 struct StoryHeroImage: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let url: URL
+    var height: CGFloat = 204
+    var cornerRadius: CGFloat = 8
 
     @State private var loadedImage: UIImage?
     @State private var isLoading = true
@@ -133,15 +159,19 @@ struct StoryHeroImage: View {
         Group {
             if isLoading || loadedImage != nil {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                         .fill(EditorialTheme.elevatedSurface)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 196)
+                        .frame(height: height)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                        )
 
                     if let image = loadedImage {
                         Color.clear
                             .frame(maxWidth: .infinity)
-                            .frame(height: 196)
+                            .frame(height: height)
                             .overlay {
                                 Image(uiImage: image)
                                     .resizable()
@@ -150,10 +180,10 @@ struct StoryHeroImage: View {
                                     .scaledToFill()
                             }
                             .clipped()
-                            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                            .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
                             .overlay(
-                                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
                             )
                             .transition(.opacity)
                     }
