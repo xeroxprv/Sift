@@ -412,24 +412,23 @@
     </div>
 
     <!-- WHAT'S NEW V1.1 MODAL -->
-    <div id="whats-new-modal" class="sheet-backdrop hidden" aria-hidden="true">
-      <div class="sheet-panel">
-        <header class="sheet-header">
-          <h2 id="whats-new-modal-heading" data-i18n-en="Update History · V1.5" data-i18n-fr="Historique · V1.5">Update History · V1.5</h2>
-          <button id="whats-new-close" class="done-btn" data-i18n-en="Done" data-i18n-fr="OK">Done</button>
-        </header>
-        <div class="sheet-body">
-          <div id="whats-new-version-tabs" class="history-version-tabs" role="tablist">
-            <button type="button" class="history-ver-pill active" data-history-ver="0">V1.5</button>
-            <button type="button" class="history-ver-pill" data-history-ver="1">V1.4</button>
-            <button type="button" class="history-ver-pill" data-history-ver="2">V1.2</button>
-          </div>
-          <div id="whats-new-slides-host"></div>
-          <div class="history-dots" id="whats-new-dots"></div>
-          <button id="whats-new-continue" class="whats-new-cta" data-i18n-en="Continue Reading" data-i18n-fr="Continuer la lecture">Continue Reading</button>
-        </div>
+    <!-- WHAT'S NEW / UPDATE HISTORY OVERLAY (Welcome Tour Layout) -->
+    <section id="whats-new-modal" class="onboarding-overlay hidden" aria-hidden="true" aria-label="Historique des mises à jour">
+      <header class="onboarding-topbar">
+        <span class="onboarding-brand" data-i18n-en="SIFT · UPDATES" data-i18n-fr="SIFT · MISES À JOUR">SIFT · UPDATES</span>
+        <button id="whats-new-close" class="onboarding-skip" type="button" data-i18n-en="Close" data-i18n-fr="Fermer">Close</button>
+      </header>
+      <div class="onboarding-viewport">
+        <div id="whats-new-track" class="onboarding-track"></div>
       </div>
-    </div>
+      <footer class="onboarding-footer">
+        <div id="whats-new-dots" class="onboarding-dots"></div>
+        <div class="onboarding-actions">
+          <button id="whats-new-prev" class="nav-text-btn" type="button" style="visibility:hidden;" data-i18n-en="‹ Previous" data-i18n-fr="‹ Précédent">‹ Previous</button>
+          <button id="whats-new-continue" class="pill-cta onboarding-next" type="button" data-i18n-en="Next" data-i18n-fr="Suivant">Next</button>
+        </div>
+      </footer>
+    </section>
 
     <!-- WELCOME ONBOARDING TOUR OVERLAY -->
     <section id="onboarding-overlay" class="onboarding-overlay hidden" aria-hidden="true" aria-label="Welcome to Sift">
