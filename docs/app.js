@@ -14,7 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV15: "sift.pwa.seenUpdate.1.5.1",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v10",
+    politicsFr: "sift.pwa.politicsFr.v11",
     savedProposals: "sift.pwa.savedProposals.v1"
   };
 
@@ -3894,36 +3894,62 @@
     else if (normVerdict.includes("nuance")) verdictColor = "#C2872E";
     else if (normVerdict.includes("critique") || normVerdict.includes("defavorable")) verdictColor = "var(--bias-right)";
 
+    const normalizeForDedupe = (txt) =>
+      String(txt || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const isRedundantEvidence = (candidate, againstList) => {
+      const normCand = normalizeForDedupe(candidate);
+      if (!normCand) return true;
+      const combined = normalizeForDedupe(againstList.filter(Boolean).join(" "));
+      if (!combined) return false;
+      if (combined.includes(normCand)) return true;
+      const candWords = normCand.split(" ").filter((w) => w.length >= 5);
+      if (candWords.length === 0) return false;
+      const combinedSet = new Set(combined.split(" "));
+      const hits = candWords.filter((w) => combinedSet.has(w)).length;
+      return hits / candWords.length >= 0.6;
+    };
+
+    const academicBaseTexts = [
+      academic?.authorsAndThinkers,
+      academic?.empiricalStudies,
+      academic?.normativeAssessment
+    ];
+
     const academicBlocks = academic
       ? [
           { label: "Auteurs & Penseurs", text: academic.authorsAndThinkers, accent: "var(--bias-center)" },
           { label: "Études & Données Empiriques", text: academic.empiricalStudies, accent: "var(--bias-left)" },
+          !isRedundantEvidence(proposal.supportingEvidence, academicBaseTexts)
+            ? { label: "Études & Arguments Pour", text: proposal.supportingEvidence, accent: "#3D8561" }
+            : null,
+          !isRedundantEvidence(proposal.contradictingEvidence, academicBaseTexts)
+            ? { label: "Études & Arguments Contre / Limites", text: proposal.contradictingEvidence, accent: "var(--bias-right)" }
+            : null,
           { label: "Évaluation Normative (Effets & Moralité)", text: academic.normativeAssessment, accent: verdictColor }
-        ].filter((b) => Boolean(b.text && String(b.text).trim()))
+        ].filter((b) => Boolean(b && b.text && String(b.text).trim()))
       : [];
 
-    const academicHTML = academicBlocks.length
-      ? `
-        <div class="hairline-divider" style="margin:20px 0;"></div>
-        <section class="detail-section" style="margin-top:0;">
-          <div class="ios-academic-head">
-            <h2 class="section-kicker" style="margin:0;">ANALYSE ACADÉMIQUE &amp; NORMATIVE</h2>
-            ${rawVerdict ? `<span class="ios-verdict-pill" style="color:${verdictColor};border-color:${verdictColor};"><span class="bias-dot" style="background:${verdictColor};width:6.5px;height:6.5px;"></span>${escapeHTML(rawVerdict)}</span>` : ""}
-          </div>
-          <div class="ios-evidence-stack">
-            ${academicBlocks.map((b) => `
-              <div class="ios-evidence-card">
-                <div class="ios-evidence-bar" style="background:${b.accent};"></div>
-                <div class="ios-evidence-body">
-                  <div class="ios-evidence-label" style="color:${b.accent};">${escapeHTML(b.label)}</div>
-                  <div class="ios-evidence-text">${escapeHTML(b.text)}</div>
-                </div>
+    const hasAcademic = academicBlocks.length > 0;
+    const analysisCardsHTML = hasAcademic
+      ? `<div class="ios-evidence-stack">
+          ${academicBlocks.map((b) => `
+            <div class="ios-evidence-card">
+              <div class="ios-evidence-bar" style="background:${b.accent};"></div>
+              <div class="ios-evidence-body">
+                <div class="ios-evidence-label" style="color:${b.accent};">${escapeHTML(b.label)}</div>
+                <div class="ios-evidence-text">${escapeHTML(b.text)}</div>
               </div>
-            `).join("")}
-          </div>
-        </section>
-      `
-      : "";
+            </div>
+          `).join("")}
+        </div>`
+      : evidenceHTML;
 
     const liveKey = `${partyId}:${proposalId}`;
     const liveState = state.liveProposalStudies[liveKey] || { loading: false, error: "", items: null };
@@ -4042,8 +4068,15 @@
         <div class="hairline-divider" style="margin:20px 0;"></div>
 
         <section class="detail-section" style="margin-top:0;">
-          <h2 class="section-kicker" style="margin-bottom:12px;">${tr("SCIENTIFIC & INSTITUTIONAL EVIDENCE", "RECHERCHE & PREUVES SCIENTIFIQUES")}</h2>
-          ${evidenceHTML}
+          ${hasAcademic ? `
+            <div class="ios-academic-head">
+              <h2 class="section-kicker" style="margin:0;">ANALYSE ACADÉMIQUE &amp; NORMATIVE</h2>
+              ${rawVerdict ? `<span class="ios-verdict-pill" style="color:${verdictColor};border-color:${verdictColor};"><span class="bias-dot" style="background:${verdictColor};width:6.5px;height:6.5px;"></span>${escapeHTML(rawVerdict)}</span>` : ""}
+            </div>
+          ` : `
+            <h2 class="section-kicker" style="margin-bottom:12px;">${tr("SCIENTIFIC & INSTITUTIONAL EVIDENCE", "RECHERCHE & PREUVES SCIENTIFIQUES")}</h2>
+          `}
+          ${analysisCardsHTML}
           <div class="politics-sources-list">
             ${sourcesHTML}
           </div>
@@ -4053,7 +4086,6 @@
           </button>
           ${liveHTML}
         </section>
-        ${academicHTML}
       </div>
     `;
   }

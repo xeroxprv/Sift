@@ -79,12 +79,10 @@ struct ProposalDetailView: View {
 
                     sectionDivider
 
-                    evidenceSection
-
                     if let analysis = proposal.academicAnalysis {
-                        sectionDivider
-
                         academicAnalysisSection(analysis)
+                    } else {
+                        evidenceSection
                     }
 
                     sectionDivider
@@ -482,7 +480,12 @@ struct ProposalDetailView: View {
 
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
-                    evidenceBlockCard(kind: block.kind, text: block.text)
+                    academicBlockCard(
+                        title: block.kind.label,
+                        icon: block.kind.icon,
+                        accentColor: block.kind.accentColor,
+                        text: block.text
+                    )
                 }
             }
 
@@ -503,28 +506,60 @@ struct ProposalDetailView: View {
     // MARK: - Academic & Normative Analysis
 
     private func academicAnalysisSection(_ analysis: AcademicAnalysis) -> some View {
-        let blocks: [(title: String, icon: String, accentColor: Color, text: String)] = [
-            (
+        let authorsText = analysis.authorsAndThinkers.trimmingCharacters(in: .whitespacesAndNewlines)
+        let empiricalText = analysis.empiricalStudies.trimmingCharacters(in: .whitespacesAndNewlines)
+        let normativeText = analysis.normativeAssessment.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedVerdict = analysis.normativeVerdict.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        let rawSupporting = proposal.supportingEvidence?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let rawContradicting = proposal.contradictingEvidence?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+
+        let extraSupporting = isTextCovered(rawSupporting, by: empiricalText) ? "" : rawSupporting
+        let extraContradicting = (isTextCovered(rawContradicting, by: empiricalText) || isTextCovered(rawContradicting, by: extraSupporting))
+            ? ""
+            : rawContradicting
+
+        var blocks: [(title: String, icon: String, accentColor: Color, text: String)] = []
+        if !authorsText.isEmpty {
+            blocks.append((
                 "Auteurs & Penseurs",
                 "quote.bubble",
                 EditorialTheme.biasCenter,
-                analysis.authorsAndThinkers.trimmingCharacters(in: .whitespacesAndNewlines)
-            ),
-            (
+                authorsText
+            ))
+        }
+        if !empiricalText.isEmpty {
+            blocks.append((
                 "Études & Données Empiriques",
                 "chart.bar.doc.horizontal",
                 EditorialTheme.biasLeft,
-                analysis.empiricalStudies.trimmingCharacters(in: .whitespacesAndNewlines)
-            ),
-            (
+                empiricalText
+            ))
+        }
+        if !extraSupporting.isEmpty {
+            blocks.append((
+                EvidenceBlockKind.supporting.label,
+                EvidenceBlockKind.supporting.icon,
+                EvidenceBlockKind.supporting.accentColor,
+                extraSupporting
+            ))
+        }
+        if !extraContradicting.isEmpty {
+            blocks.append((
+                EvidenceBlockKind.contradicting.label,
+                EvidenceBlockKind.contradicting.icon,
+                EvidenceBlockKind.contradicting.accentColor,
+                extraContradicting
+            ))
+        }
+        if !normativeText.isEmpty {
+            blocks.append((
                 "Évaluation Normative (Effets & Moralité)",
                 "scale.3d",
                 verdictAccentColor(for: analysis.normativeVerdict),
-                analysis.normativeAssessment.trimmingCharacters(in: .whitespacesAndNewlines)
-            )
-        ].filter { !$0.text.isEmpty }
-
-        let trimmedVerdict = analysis.normativeVerdict.trimmingCharacters(in: .whitespacesAndNewlines)
+                normativeText
+            ))
+        }
 
         return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 6) {
@@ -554,7 +589,57 @@ struct ProposalDetailView: View {
                     )
                 }
             }
+
+            if !proposal.sources.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text("ÉTUDES & SOURCES CITÉES")
+                            .font(.system(size: 10, weight: .semibold))
+                            .tracking(1.0)
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                        Spacer(minLength: 6)
+
+                        Text("\(proposal.sources.count) \(proposal.sources.count == 1 ? "source" : "sources")")
+                            .font(EditorialTheme.caption())
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                            .monospacedDigit()
+                    }
+                    .padding(.top, 4)
+
+                    sourcesListCard(proposal.sources)
+                }
+            }
         }
+    }
+
+    private func isTextCovered(_ candidate: String, by reference: String) -> Bool {
+        let trimmedCandidate = candidate.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedCandidate.isEmpty else { return true }
+        let trimmedReference = reference.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedReference.isEmpty else { return false }
+
+        let normCandidate = normalizeForComparison(trimmedCandidate)
+        let normReference = normalizeForComparison(trimmedReference)
+        if normReference.contains(normCandidate) {
+            return true
+        }
+
+        let candidateTokens = Set(normCandidate.split(separator: " ").filter { $0.count >= 4 })
+        guard !candidateTokens.isEmpty else { return false }
+        let referenceTokens = Set(normReference.split(separator: " ").filter { $0.count >= 4 })
+        let overlap = candidateTokens.intersection(referenceTokens).count
+        return Double(overlap) / Double(candidateTokens.count) >= 0.55
+    }
+
+    private func normalizeForComparison(_ text: String) -> String {
+        let folded = text
+            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+            .lowercased()
+        let cleaned = folded.unicodeScalars.map { CharacterSet.alphanumerics.contains($0) ? Character($0) : " " }
+        return String(cleaned)
+            .split(whereSeparator: { $0.isWhitespace })
+            .joined(separator: " ")
     }
 
     private func academicBlockCard(
@@ -638,46 +723,6 @@ struct ProposalDetailView: View {
             return EditorialTheme.biasRight
         }
         return EditorialTheme.secondaryInk
-    }
-
-    private func evidenceBlockCard(kind: EvidenceBlockKind, text: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-                .fill(kind.accentColor)
-                .frame(width: 3)
-                .padding(.vertical, 2)
-
-            VStack(alignment: .leading, spacing: 7) {
-                HStack(spacing: 7) {
-                    Image(systemName: kind.icon)
-                        .font(.system(size: 11.5, weight: .semibold))
-                        .foregroundStyle(kind.accentColor)
-                        .frame(width: 22, height: 22)
-                        .background(kind.accentColor.opacity(0.11))
-                        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-
-                    Text(kind.label)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(EditorialTheme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Text(text)
-                    .font(.system(size: 14.5, weight: .regular))
-                    .foregroundStyle(EditorialTheme.ink.opacity(0.88))
-                    .lineSpacing(4)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 14)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-        )
     }
 
     // MARK: - Live Studies (OpenAlex & Crossref)

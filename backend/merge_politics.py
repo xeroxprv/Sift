@@ -18,16 +18,34 @@ PARTY_ORDER = [
     "tondelier",
     "glucksmann",
     "cazeneuve",
-    "attal",
     "villepin",
+    "attal",
+    "bertrand",
     "philippe",
     "retailleau",
-    "bertrand",
     "lisnard",
     "dupont-aignan",
     "le-pen",
     "zemmour",
 ]
+
+EXPECTED_SPECTRUM_LABELS = {
+    "arthaud": "Extrême gauche",
+    "melenchon": "Gauche radicale",
+    "roussel": "Gauche",
+    "tondelier": "Gauche",
+    "glucksmann": "Centre gauche",
+    "cazeneuve": "Centre gauche",
+    "villepin": "Centre",
+    "attal": "Centre droit",
+    "bertrand": "Droite",
+    "philippe": "Extrême droite",
+    "retailleau": "Extrême droite",
+    "lisnard": "Extrême droite",
+    "dupont-aignan": "Extrême droite",
+    "le-pen": "Extrême droite",
+    "zemmour": "Extrême droite",
+}
 
 ALLOWED_THEMES = {
     "Économie",
@@ -84,6 +102,17 @@ def validate(data: dict) -> list[str]:
     parties = data.get("parties", [])
     if len(parties) != 15:
         errors.append(f"Expected 15 parties, got {len(parties)}")
+
+    actual_order = [p.get("id") for p in parties]
+    if actual_order != PARTY_ORDER:
+        errors.append(f"Expected party order {PARTY_ORDER}, got {actual_order}")
+
+    for party in parties:
+        pid = party.get("id", "<unknown>")
+        expected_label = EXPECTED_SPECTRUM_LABELS.get(pid)
+        actual_label = party.get("spectrumLabel")
+        if expected_label is not None and actual_label != expected_label:
+            errors.append(f"Party {pid!r}: expected spectrumLabel {expected_label!r}, got {actual_label!r}")
 
     thinkers = data.get("thinkers", [])
     if len(thinkers) != 6:
