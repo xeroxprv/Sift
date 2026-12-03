@@ -12,7 +12,7 @@
     briefDate: "sift.pwa.briefDate.v1",
     briefReadIds: "sift.pwa.briefReadIds.v1",
     readIds: "sift.pwa.readStoryIds.v1",
-    whatsNewV15: "sift.pwa.seenUpdate.1.5",
+    whatsNewV15: "sift.pwa.seenUpdate.1.5.1",
     onboardingDone: "sift.pwa.onboardingDone.v1",
     politicsFr: "sift.pwa.politicsFr.v10",
     savedProposals: "sift.pwa.savedProposals.v1"
@@ -4340,6 +4340,25 @@
         goToHistorySlide(Number(dot.dataset.historyDot) || 0);
       });
     }
+    const historyOverlay = document.getElementById("whats-new-modal");
+    if (historyOverlay) {
+      let hx = 0;
+      let hy = 0;
+      historyOverlay.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        hx = e.touches[0].clientX;
+        hy = e.touches[0].clientY;
+      }, { passive: true });
+      historyOverlay.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - hx;
+        const dy = e.changedTouches[0].clientY - hy;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) goToHistorySlide(historyIndex + 1);
+          else goToHistorySlide(historyIndex - 1);
+        }
+      }, { passive: true });
+    }
     document.getElementById("open-guide-from-settings").addEventListener("click", () => {
       closeModal("settings-modal");
       openBiasGuide(null);
@@ -5163,7 +5182,8 @@
       localStorage.setItem(STORAGE_KEYS.whatsNewV15, "1");
       openOnboarding(0);
     } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV15) !== "1") {
-      openUpdateHistory(0, false);
+      localStorage.setItem(STORAGE_KEYS.whatsNewV15, "1");
+      openUpdateHistory(0);
     }
   } catch {}
   loadOutletDirectory();
