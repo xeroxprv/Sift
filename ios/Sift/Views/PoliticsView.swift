@@ -1078,10 +1078,12 @@ struct PoliticsView: View {
         let normalized = label.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
         if normalized.contains("extreme gauche") { return Color(red: 0.66, green: 0.13, blue: 0.18) }
         if normalized.contains("gauche radicale") { return Color(red: 0.78, green: 0.16, blue: 0.25) }
+        if normalized.contains("ecologiste") { return Color(red: 0.21, green: 0.56, blue: 0.38) }
         if normalized.contains("centre gauche") { return Color(red: 0.85, green: 0.42, blue: 0.54) }
         if normalized.contains("gauche") { return EditorialTheme.biasLeft }
         if normalized.contains("centre droit") { return Color(red: 0.30, green: 0.51, blue: 0.72) }
         if normalized.contains("centre") { return EditorialTheme.biasCenter }
+        if normalized.contains("droite souverainiste") { return Color(red: 0.14, green: 0.27, blue: 0.49) }
         if normalized.contains("droite radicale") { return Color(red: 0.12, green: 0.23, blue: 0.43) }
         if normalized.contains("extreme droite") { return Color(red: 0.09, green: 0.19, blue: 0.33) }
         if normalized.contains("droite") { return EditorialTheme.biasRight }
@@ -1111,10 +1113,12 @@ struct PoliticsView: View {
         let normalized = label.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
         if normalized.contains("extreme gauche") { return "Ext. gauche" }
         if normalized.contains("gauche radicale") { return "G. radicale" }
+        if normalized.contains("ecologiste") { return "Écologiste" }
         if normalized.contains("centre gauche") { return "C. gauche" }
         if normalized.contains("gauche") { return "Gauche" }
         if normalized.contains("centre droit") { return "C. droit" }
         if normalized.contains("centre") { return "Centre" }
+        if normalized.contains("droite souverainiste") { return "D. souverain." }
         if normalized.contains("droite radicale") { return "D. radicale" }
         if normalized.contains("extreme droite") { return "Ext. droite" }
         if normalized.contains("droite") { return "Droite" }
@@ -1341,15 +1345,15 @@ private struct PartyPlacementMethodologySheet: View {
                     }
 
                     methodologyBlock(
-                        kicker: "1. SOCLE OFFICIEL · MINISTÈRE DE L’INTÉRIEUR",
-                        title: "Grille des nuances (Conseil d’État)",
-                        body: "Le point de départ suit les nuances officielles du Ministère de l’Intérieur et du Conseil d’État (EXG, FI, COM, VEC, SOC/DVG, Centre, HOR/RE, LR/DVD, DLF/RN/REC) ainsi que l’ordre de placement à l’Assemblée nationale."
+                        kicker: "1. NOMENCLATURE EXACTE · VOTONS 2027",
+                        title: "Classification officielle des candidats",
+                        body: "Chaque candidat reprend la classification exacte publiée sur votons-2027.fr/candidats : Extrême gauche (LO, LFI), Gauche radicale (PCF), Écologiste (EELV), Centre gauche (Place publique, La Convention), Centre (La France humaniste, Renaissance), Centre droit (Horizons), Droite (Nous France, LR, Nouvelle Énergie), Droite souverainiste (DLF) et Extrême droite (RN, Reconquête)."
                     )
 
                     methodologyBlock(
-                        kicker: "2. AJUSTEMENT PAR LES MESURES RÉELLES",
-                        title: "Critères de science politique (Mudde · CHES)",
-                        body: "Chaque parti est ensuite repositionné selon le contenu concret de ses propositions sur l’immigration, le régalien, l’économie et les institutions : Renaissance (G. Attal) au Centre droit ; Horizons (É. Philippe), LR (B. Retailleau) et Nouvelle Énergie (D. Lisnard) en Droite radicale (critères nativistes/autoritaires sur les titres de séjour, le droit du sol ou les régimes d’exception) ; DLF, RN et Reconquête en Extrême droite."
+                        kicker: "2. ORDRE DANS L’HÉMICYCLE",
+                        title: "Placement gauche → droite",
+                        body: "Les 15 groupes sont disposés de gauche à droite sur l’hémicycle de l’Assemblée nationale selon cette nomenclature, avec l’allée centrale entre les blocs de gauche/écologistes et le bloc central/droite."
                     )
 
                     VStack(alignment: .leading, spacing: 10) {

@@ -14,7 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV15: "sift.pwa.seenUpdate.1.5.1",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v13",
+    politicsFr: "sift.pwa.politicsFr.v14",
     savedProposals: "sift.pwa.savedProposals.v1"
   };
 
@@ -3103,10 +3103,12 @@
     const n = String(label || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     if (n.includes("extreme gauche")) return "Ext. gauche";
     if (n.includes("gauche radicale")) return "G. radicale";
+    if (n.includes("ecologiste")) return "Écologiste";
     if (n.includes("centre gauche")) return "C. gauche";
     if (n.includes("gauche")) return "Gauche";
     if (n.includes("centre droit")) return "C. droit";
     if (n.includes("centre")) return "Centre";
+    if (n.includes("droite souverainiste")) return "D. souverain.";
     if (n.includes("droite radicale")) return "D. radicale";
     if (n.includes("extreme droite")) return "Ext. droite";
     if (n.includes("droite")) return "Droite";
@@ -3166,10 +3168,12 @@
     const n = String(label || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     if (n.includes("extreme gauche")) return "#A8202D";
     if (n.includes("gauche radicale")) return "#C72940";
+    if (n.includes("ecologiste")) return "#368F61";
     if (n.includes("centre gauche")) return "#D96B8A";
     if (n.includes("gauche")) return "var(--bias-left)";
     if (n.includes("centre droit")) return "#4D82B8";
     if (n.includes("centre")) return "var(--bias-center)";
+    if (n.includes("droite souverainiste")) return "#24467C";
     if (n.includes("droite radicale")) return "#1E3A6E";
     if (n.includes("extreme droite")) return "#183153";
     if (n.includes("droite")) return "var(--bias-right)";
@@ -5100,15 +5104,15 @@
     if (contextEl) {
       contextEl.innerHTML = `
         <div class="guide-context-block">
-          <div class="micro-head">1. SOCLE OFFICIEL · MINISTÈRE DE L’INTÉRIEUR</div>
+          <div class="micro-head">1. NOMENCLATURE EXACTE · VOTONS 2027</div>
           <p class="guide-context-text" style="margin-top:4px;">
-            Le classement de référence s’appuie sur les nuances officielles du Ministère de l’Intérieur et du Conseil d’État (EXG, FI, COM, VEC, SOC/DVG, Centre, HOR/RE, LR/DVD, DLF/RN/REC) ainsi que l’ordre de placement à l’Assemblée nationale.
+            Chaque candidat reprend la classification exacte publiée sur votons-2027.fr/candidats : Extrême gauche (LO, LFI), Gauche radicale (PCF), Écologiste (EELV), Centre gauche (Place publique, La Convention), Centre (La France humaniste, Renaissance), Centre droit (Horizons), Droite (Nous France, LR, Nouvelle Énergie), Droite souverainiste (DLF) et Extrême droite (RN, Reconquête).
           </p>
         </div>
         <div class="guide-context-block" style="margin-top:10px;padding-top:10px;border-top:0.5px solid var(--hairline);">
-          <div class="micro-head">2. AJUSTEMENT PAR LES MESURES RÉELLES (MUDDE · CHES)</div>
+          <div class="micro-head">2. ORDRE DANS L’HÉMICYCLE</div>
           <p class="guide-context-text" style="margin-top:4px;">
-            Chaque parti est ensuite positionné selon ses mesures concrètes sur l’immigration, le régalien, l’économie et les institutions : Renaissance (G. Attal) au Centre droit ; Horizons (É. Philippe), LR (B. Retailleau) et Nouvelle Énergie (D. Lisnard) en Droite radicale ; DLF, RN et Reconquête en Extrême droite.
+            Les 15 groupes sont disposés de gauche à droite sur l’hémicycle de l’Assemblée nationale selon cette nomenclature.
           </p>
         </div>
       `;
