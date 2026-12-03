@@ -5,9 +5,8 @@ struct SavedView: View {
 
     var body: some View {
         NavigationStack {
-            GeometryReader { proxy in
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
                         Text(store.t("Saved", "Enregistrés"))
                             .font(EditorialTheme.mastheadTitle())
                             .foregroundStyle(EditorialTheme.ink)
@@ -62,13 +61,12 @@ struct SavedView: View {
                                 }
                             }
                         }
-                    }
-                    .frame(width: proxy.size.width, alignment: .leading)
-                    .padding(.bottom, 24)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, 24)
             }
             .background(EditorialTheme.canvas.ignoresSafeArea())
-            .navigationBarHidden(true)
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: StoryItem.self) { story in
                 StoryDetailView(story: story)
             }

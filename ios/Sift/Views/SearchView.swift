@@ -124,9 +124,8 @@ struct SearchView: View {
                 Divider()
                     .overlay(EditorialTheme.hairline)
 
-                GeometryReader { proxy in
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 0) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
                             if trimmedQuery.count >= 2 {
                                 liveSearchCTACard
                                     .padding(.horizontal, 20)
@@ -171,7 +170,7 @@ struct SearchView: View {
                                         .foregroundStyle(EditorialTheme.secondaryInk)
                                         .multilineTextAlignment(.center)
                                 }
-                                .frame(width: proxy.size.width)
+                                .frame(maxWidth: .infinity)
                                 .padding(.horizontal, 28)
                                 .padding(.vertical, 60)
                             } else if results.isEmpty && trimmedQuery.count >= 2 {
@@ -184,7 +183,7 @@ struct SearchView: View {
                                         .foregroundStyle(EditorialTheme.secondaryInk)
                                         .multilineTextAlignment(.center)
                                 }
-                                .frame(width: proxy.size.width)
+                                .frame(maxWidth: .infinity)
                                 .padding(.horizontal, 28)
                                 .padding(.vertical, 36)
                             } else {
@@ -207,14 +206,13 @@ struct SearchView: View {
                                     }
                                 }
                             }
-                        }
-                        .frame(width: proxy.size.width, alignment: .leading)
-                        .padding(.bottom, 24)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.bottom, 24)
                 }
             }
             .background(EditorialTheme.canvas.ignoresSafeArea())
-            .navigationBarHidden(true)
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: StoryItem.self) { story in
                 StoryDetailView(story: story)
             }

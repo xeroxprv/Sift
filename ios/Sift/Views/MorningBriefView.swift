@@ -85,6 +85,7 @@ struct MorningBriefView: View {
                 }
             }
             .background(EditorialTheme.canvas.ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
             .onAppear {
                 if cachedStories.isEmpty {
                     cachedStories = store.morningBriefStories()

@@ -35,9 +35,8 @@ struct PoliticsView: View {
 
     var body: some View {
         NavigationStack {
-            GeometryReader { proxy in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
                         mastheadHeader
                             .padding(.horizontal, 20)
                             .padding(.top, 10)
@@ -89,16 +88,15 @@ struct PoliticsView: View {
                                 compareContent
                             }
                         }
-                    }
-                    .frame(width: proxy.size.width, alignment: .leading)
-                    .padding(.bottom, 32)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, 32)
             }
             .background(EditorialTheme.canvas.ignoresSafeArea())
             .refreshable {
                 await politicsStore.refresh()
             }
-            .navigationBarHidden(true)
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: ProposalRoute.self) { route in
                 ProposalDetailView(party: route.party, proposal: route.proposal)
                     .environmentObject(politicsStore)

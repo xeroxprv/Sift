@@ -17,9 +17,8 @@ struct FeedView: View {
 
     var body: some View {
         NavigationStack {
-            GeometryReader { proxy in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
                         mastheadHeader
                             .padding(.horizontal, 20)
                             .padding(.top, 12)
@@ -104,16 +103,15 @@ struct FeedView: View {
                                 }
                             }
                         }
-                    }
-                    .frame(width: proxy.size.width, alignment: .leading)
-                    .padding(.bottom, 24)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, 24)
             }
             .background(EditorialTheme.canvas.ignoresSafeArea())
             .refreshable {
                 await store.refresh()
             }
-            .navigationBarHidden(true)
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: StoryItem.self) { story in
                 StoryDetailView(story: story)
             }

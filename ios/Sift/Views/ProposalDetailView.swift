@@ -68,9 +68,8 @@ struct ProposalDetailView: View {
     @State private var hasCheckedLiveStudies = false
 
     var body: some View {
-        GeometryReader { proxy in
-            ScrollView(.vertical, showsIndicators: true) {
-                VStack(alignment: .leading, spacing: 22) {
+        ScrollView(.vertical, showsIndicators: true) {
+            VStack(alignment: .leading, spacing: 22) {
                     headerSection
 
                     sectionDivider
@@ -88,12 +87,11 @@ struct ProposalDetailView: View {
                     sectionDivider
 
                     liveStudiesSection
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .padding(.bottom, 36)
-                .frame(width: proxy.size.width, alignment: .leading)
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            .padding(.bottom, 36)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(EditorialTheme.canvas.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)

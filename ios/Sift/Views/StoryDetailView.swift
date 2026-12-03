@@ -89,9 +89,8 @@ struct StoryDetailView: View {
     }
 
     var body: some View {
-        GeometryReader { proxy in
-            ScrollView(.vertical, showsIndicators: true) {
-                VStack(alignment: .leading, spacing: 22) {
+        ScrollView(.vertical, showsIndicators: true) {
+            VStack(alignment: .leading, spacing: 22) {
                     headerSection
 
                     if let url = effectiveImageURL {
@@ -131,12 +130,11 @@ struct StoryDetailView: View {
                     if story.articles.count > 1 {
                         allSourcesSection
                     }
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .padding(.bottom, 40)
-                .frame(width: proxy.size.width, alignment: .leading)
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            .padding(.bottom, 40)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(EditorialTheme.canvas.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
