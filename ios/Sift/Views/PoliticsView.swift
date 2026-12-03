@@ -1082,6 +1082,7 @@ struct PoliticsView: View {
         if normalized.contains("gauche") { return EditorialTheme.biasLeft }
         if normalized.contains("centre droit") { return Color(red: 0.30, green: 0.51, blue: 0.72) }
         if normalized.contains("centre") { return EditorialTheme.biasCenter }
+        if normalized.contains("droite radicale") { return Color(red: 0.12, green: 0.23, blue: 0.43) }
         if normalized.contains("extreme droite") { return Color(red: 0.09, green: 0.19, blue: 0.33) }
         if normalized.contains("droite") { return EditorialTheme.biasRight }
         return EditorialTheme.secondaryInk
@@ -1114,6 +1115,7 @@ struct PoliticsView: View {
         if normalized.contains("gauche") { return "Gauche" }
         if normalized.contains("centre droit") { return "C. droit" }
         if normalized.contains("centre") { return "Centre" }
+        if normalized.contains("droite radicale") { return "D. radicale" }
         if normalized.contains("extreme droite") { return "Ext. droite" }
         if normalized.contains("droite") { return "Droite" }
         return label
@@ -1124,6 +1126,7 @@ private struct AssembleeHemicycleCard: View {
     let parties: [PoliticalParty]
     @Binding var selectedPartyId: String?
     let colorProvider: (PoliticalParty) -> Color
+    @State private var showingPlacementMethodology = false
 
     private var selectedParty: PoliticalParty? {
         guard let selectedPartyId else { return nil }
@@ -1132,7 +1135,7 @@ private struct AssembleeHemicycleCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
+            HStack(alignment: .center, spacing: 6) {
                 Text("HÉMICYCLE · ASSEMBLÉE NATIONALE")
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.1)
@@ -1140,9 +1143,20 @@ private struct AssembleeHemicycleCard: View {
 
                 Spacer()
 
-                Text("Classification Conseil d’État")
-                    .font(.system(size: 10.5, weight: .medium))
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                Button {
+                    showingPlacementMethodology = true
+                } label: {
+                    HStack(spacing: 4) {
+                        Text("Ministère · Mesures")
+                            .font(.system(size: 10.5, weight: .medium))
+                        Image(systemName: "info.circle")
+                            .font(.system(size: 12, weight: .semibold))
+                    }
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(EditorialPressButtonStyle())
+                .accessibilityLabel("Méthodologie de placement des partis")
             }
 
             GeometryReader { geo in
@@ -1294,6 +1308,125 @@ private struct AssembleeHemicycleCard: View {
             }
         }
         .padding(14)
+        .background(EditorialTheme.elevatedSurface)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+        )
+        .sheet(isPresented: $showingPlacementMethodology) {
+            PartyPlacementMethodologySheet(parties: parties, colorProvider: colorProvider)
+        }
+    }
+}
+
+private struct PartyPlacementMethodologySheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let parties: [PoliticalParty]
+    let colorProvider: (PoliticalParty) -> Color
+
+    var body: some View {
+        NavigationStack {
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("MÉTHODOLOGIE · HÉMICYCLE")
+                            .font(EditorialTheme.metaLabel())
+                            .tracking(1.3)
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+
+                        Text("Comment les partis sont classés")
+                            .font(.system(size: 24, weight: .bold, design: .serif))
+                            .foregroundStyle(EditorialTheme.ink)
+                    }
+
+                    methodologyBlock(
+                        kicker: "1. SOCLE OFFICIEL · MINISTÈRE DE L’INTÉRIEUR",
+                        title: "Grille des nuances (Conseil d’État)",
+                        body: "Le point de départ suit les nuances officielles du Ministère de l’Intérieur et du Conseil d’État (EXG, FI, COM, VEC, SOC/DVG, Centre, HOR/RE, LR/DVD, DLF/RN/REC) ainsi que l’ordre de placement à l’Assemblée nationale."
+                    )
+
+                    methodologyBlock(
+                        kicker: "2. AJUSTEMENT PAR LES MESURES RÉELLES",
+                        title: "Critères de science politique (Mudde · CHES)",
+                        body: "Chaque parti est ensuite repositionné selon le contenu concret de ses propositions sur l’immigration, le régalien, l’économie et les institutions : Renaissance (G. Attal) au Centre droit ; Horizons (É. Philippe), LR (B. Retailleau) et Nouvelle Énergie (D. Lisnard) en Droite radicale (critères nativistes/autoritaires sur les titres de séjour, le droit du sol ou les régimes d’exception) ; DLF, RN et Reconquête en Extrême droite."
+                    )
+
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("GRILLE COMPLÈTE DES 15 GROUPES")
+                            .font(.system(size: 10.5, weight: .bold))
+                            .tracking(0.9)
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                        VStack(spacing: 0) {
+                            ForEach(Array(parties.enumerated()), id: \.element.id) { idx, party in
+                                HStack(spacing: 10) {
+                                    Circle()
+                                        .fill(colorProvider(party))
+                                        .frame(width: 8, height: 8)
+                                    Text(party.shortName)
+                                        .font(.system(size: 13.5, weight: .semibold, design: .serif))
+                                        .foregroundStyle(EditorialTheme.ink)
+                                    Text(party.leader)
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(EditorialTheme.secondaryInk)
+                                        .lineLimit(1)
+                                    Spacer()
+                                    Text(party.spectrumLabel)
+                                        .font(.system(size: 11.5, weight: .semibold))
+                                        .foregroundStyle(EditorialTheme.ink)
+                                }
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 9)
+
+                                if idx < parties.count - 1 {
+                                    Divider()
+                                        .overlay(EditorialTheme.hairline)
+                                }
+                            }
+                        }
+                        .background(EditorialTheme.elevatedSurface)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                        )
+                    }
+                }
+                .padding(20)
+            }
+            .background(EditorialTheme.canvas.ignoresSafeArea())
+            .navigationTitle("Placement des partis")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Fermer") {
+                        dismiss()
+                    }
+                    .font(.system(size: 14.5, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.ink)
+                }
+            }
+        }
+    }
+
+    private func methodologyBlock(kicker: String, title: String, body: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(kicker)
+                .font(.system(size: 10, weight: .bold))
+                .tracking(0.8)
+                .foregroundStyle(EditorialTheme.tertiaryInk)
+            Text(title)
+                .font(.system(size: 16, weight: .semibold, design: .serif))
+                .foregroundStyle(EditorialTheme.ink)
+            Text(body)
+                .font(.system(size: 13.5))
+                .foregroundStyle(EditorialTheme.secondaryInk)
+                .lineSpacing(3)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(EditorialTheme.elevatedSurface)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(

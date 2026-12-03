@@ -476,6 +476,7 @@ struct PartyDetailView: View {
         if normalized.contains("gauche") { return EditorialTheme.biasLeft }
         if normalized.contains("centre droit") { return Color(red: 0.30, green: 0.51, blue: 0.72) }
         if normalized.contains("centre") { return EditorialTheme.biasCenter }
+        if normalized.contains("droite radicale") { return Color(red: 0.12, green: 0.23, blue: 0.43) }
         if normalized.contains("extreme droite") { return Color(red: 0.09, green: 0.19, blue: 0.33) }
         if normalized.contains("droite") { return EditorialTheme.biasRight }
         return EditorialTheme.secondaryInk

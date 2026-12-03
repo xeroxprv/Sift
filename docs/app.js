@@ -14,7 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV15: "sift.pwa.seenUpdate.1.5.1",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v11",
+    politicsFr: "sift.pwa.politicsFr.v12",
     savedProposals: "sift.pwa.savedProposals.v1"
   };
 
@@ -3107,6 +3107,7 @@
     if (n.includes("gauche")) return "Gauche";
     if (n.includes("centre droit")) return "C. droit";
     if (n.includes("centre")) return "Centre";
+    if (n.includes("droite radicale")) return "D. radicale";
     if (n.includes("extreme droite")) return "Ext. droite";
     if (n.includes("droite")) return "Droite";
     return label || "";
@@ -3169,6 +3170,7 @@
     if (n.includes("gauche")) return "var(--bias-left)";
     if (n.includes("centre droit")) return "#4D82B8";
     if (n.includes("centre")) return "var(--bias-center)";
+    if (n.includes("droite radicale")) return "#1E3A6E";
     if (n.includes("extreme droite")) return "#183153";
     if (n.includes("droite")) return "var(--bias-right)";
     return "var(--secondary)";
@@ -3320,7 +3322,10 @@
       <div class="politics-hemicycle-card">
         <div class="hemicycle-head">
           <span class="meta-label tracked">${tr("HEMICYCLE · NATIONAL ASSEMBLY", "HÉMICYCLE · ASSEMBLÉE NATIONALE")}</span>
-          <span class="hemicycle-source-note">${tr("Conseil d’État grid", "Classification Conseil d’État")}</span>
+          <button type="button" class="text-link-btn" data-hemicycle-methodology="1" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--secondary);" aria-label="Méthodologie de placement des partis">
+            <span>${tr("Ministry · Measures", "Ministère · Mesures")}</span>
+            <span class="brief-guide-btn" style="width:18px;height:18px;font-size:11px;">i</span>
+          </button>
         </div>
         <div class="hemicycle-svg-wrap">
           <svg viewBox="0 0 360 166" class="hemicycle-svg" aria-label="Hémicycle Assemblée nationale">
@@ -4722,6 +4727,11 @@
           renderPolitics();
           return;
         }
+        const hemiMethod = e.target.closest("[data-hemicycle-methodology]");
+        if (hemiMethod) {
+          openHemicycleMethodology();
+          return;
+        }
         const hemiSector = e.target.closest("[data-hemicycle-id]");
         if (hemiSector) {
           const id = hemiSector.dataset.hemicycleId;
@@ -5080,6 +5090,53 @@
     try {
       localStorage.setItem(STORAGE_KEYS.whatsNewV15, "1");
     } catch {}
+  }
+
+  function openHemicycleMethodology() {
+    const contextEl = document.getElementById("guide-story-context");
+    const methodEl = document.getElementById("guide-methodology");
+    const parties = state.politicsData?.parties || [];
+
+    if (contextEl) {
+      contextEl.innerHTML = `
+        <div class="guide-context-block">
+          <div class="micro-head">1. SOCLE OFFICIEL · MINISTÈRE DE L’INTÉRIEUR</div>
+          <p class="guide-context-text" style="margin-top:4px;">
+            Le classement de référence s’appuie sur les nuances officielles du Ministère de l’Intérieur et du Conseil d’État (EXG, FI, COM, VEC, SOC/DVG, Centre, HOR/RE, LR/DVD, DLF/RN/REC) ainsi que l’ordre de placement à l’Assemblée nationale.
+          </p>
+        </div>
+        <div class="guide-context-block" style="margin-top:10px;padding-top:10px;border-top:0.5px solid var(--hairline);">
+          <div class="micro-head">2. AJUSTEMENT PAR LES MESURES RÉELLES (MUDDE · CHES)</div>
+          <p class="guide-context-text" style="margin-top:4px;">
+            Chaque parti est ensuite positionné selon ses mesures concrètes sur l’immigration, le régalien, l’économie et les institutions : Renaissance (G. Attal) au Centre droit ; Horizons (É. Philippe), LR (B. Retailleau) et Nouvelle Énergie (D. Lisnard) en Droite radicale ; DLF, RN et Reconquête en Extrême droite.
+          </p>
+        </div>
+      `;
+      contextEl.classList.remove("hidden");
+    }
+
+    if (methodEl) {
+      methodEl.innerHTML = `
+        <div class="lens-bar center"></div>
+        <div style="width:100%;">
+          <h4>Grille complète des ${parties.length} partis</h4>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+            ${parties.map((p) => `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;padding:4px 0;border-bottom:0.5px solid var(--hairline);">
+                <span style="display:inline-flex;align-items:center;gap:7px;">
+                  <span class="bias-dot" style="background:${hemicyclePartyColor(p)};width:7px;height:7px;"></span>
+                  <strong>${escapeHTML(p.shortName)}</strong>
+                  <span style="color:var(--secondary);">${escapeHTML(p.leader || "")}</span>
+                </span>
+                <span style="font-weight:600;font-size:11.5px;color:var(--ink);white-space:nowrap;">${escapeHTML(p.spectrumLabel || "")}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    openModal("guide-modal");
   }
 
   function openBiasGuide(story = null) {
