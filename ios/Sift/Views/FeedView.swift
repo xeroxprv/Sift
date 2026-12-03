@@ -26,7 +26,7 @@ struct FeedView: View {
                             .padding(.bottom, 14)
 
                         filterStrip
-                            .padding(.bottom, 10)
+                            .padding(.bottom, 12)
 
                         Divider()
                             .overlay(EditorialTheme.hairline)
@@ -260,7 +260,7 @@ struct FeedView: View {
                 }
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 3)
+            .padding(.vertical, 4)
         }
     }
 
@@ -334,9 +334,9 @@ struct FeedView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
             .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .stroke(EditorialTheme.hairline, lineWidth: 0.6)
             )
         }

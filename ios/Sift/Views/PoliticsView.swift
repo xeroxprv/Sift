@@ -1147,7 +1147,7 @@ private struct AssembleeHemicycleCard: View {
                     showingPlacementMethodology = true
                 } label: {
                     HStack(spacing: 4) {
-                        Text("Ministère · Mesures")
+                        Text("Votons 2027 · Hémicycle")
                             .font(.system(size: 10.5, weight: .medium))
                         Image(systemName: "info.circle")
                             .font(.system(size: 12, weight: .semibold))

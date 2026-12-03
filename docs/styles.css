@@ -5,6 +5,7 @@
   --secondary: #5C5B57;
   --tertiary: #8E8D88;
   --hairline: #E4E1DA;
+  --tabbar-bg: rgba(250, 249, 246, 0.84);
   --bias-left: #56739C;
   --bias-center: #8C8B85;
   --bias-right: #B5695B;
@@ -23,6 +24,7 @@
     --secondary: #9E9D99;
     --tertiary: #686763;
     --hairline: #242429;
+    --tabbar-bg: rgba(12, 12, 14, 0.84);
     --access-free: #6BAF8D;
   }
 }
@@ -34,6 +36,7 @@
   --secondary: #9E9D99;
   --tertiary: #686763;
   --hairline: #242429;
+  --tabbar-bg: rgba(12, 12, 14, 0.84);
   --access-free: #6BAF8D;
 }
 
@@ -258,9 +261,8 @@ html, body {
 .hero-img-wrap {
   width: 100%;
   height: 196px;
-  border-radius: 6px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 0.5px solid var(--hairline);
   background: var(--elevated);
   margin-bottom: 12px;
 }
@@ -270,6 +272,8 @@ html, body {
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 10px;
+  border: 0.5px solid var(--hairline);
   opacity: 0;
   transition: opacity 280ms ease-out;
 }
@@ -379,7 +383,9 @@ html, body {
   margin: 0 auto;
   height: calc(56px + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--canvas);
+  background: var(--tabbar-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-top: 0.5px solid var(--hairline);
   display: flex;
   z-index: 20;
@@ -398,10 +404,16 @@ html, body {
   font-size: 10.5px;
   font-weight: 500;
   cursor: pointer;
+  transition: color 150ms ease, transform 120ms var(--ease-editorial);
+}
+
+.tab-btn:active {
+  transform: scale(0.94);
 }
 
 .tab-btn.active {
   color: var(--ink);
+  font-weight: 600;
 }
 
 /* Search & Saved */
@@ -475,9 +487,10 @@ html, body {
   padding: 0 20px 18px;
 }
 
-.surface-card {
+.surface-card,
+.balance-card {
   background: var(--elevated);
-  border: 0.5px solid var(--hairline);
+  border: 0.6px solid var(--hairline);
   border-radius: 12px;
   padding: 15px 16px;
 }
@@ -1147,7 +1160,7 @@ html, body {
   width: 100%;
   text-align: left;
   background: var(--elevated);
-  border: 0.5px solid var(--hairline);
+  border: 0.6px solid var(--hairline);
   border-radius: 12px;
   padding: 14px 16px;
   cursor: pointer;

@@ -8,7 +8,7 @@ struct SavedView: View {
             GeometryReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("Saved")
+                        Text(store.t("Saved", "Enregistrés"))
                             .font(EditorialTheme.mastheadTitle())
                             .foregroundStyle(EditorialTheme.ink)
                             .padding(.horizontal, 20)
@@ -24,10 +24,10 @@ struct SavedView: View {
 
                         if store.savedStories.isEmpty {
                             VStack(spacing: 8) {
-                                Text("No saved stories")
+                                Text(store.t("No saved stories", "Aucun article enregistré"))
                                     .font(EditorialTheme.cardHeadline())
                                     .foregroundStyle(EditorialTheme.ink)
-                                Text("Bookmark articles from Today or Search to read them later.")
+                                Text(store.t("Bookmark articles from Today or Search to read them later.", "Enregistrez des articles depuis Aujourd’hui ou Recherche pour les lire plus tard."))
                                     .font(EditorialTheme.summaryCopy())
                                     .foregroundStyle(EditorialTheme.secondaryInk)
                                     .multilineTextAlignment(.center)
@@ -79,7 +79,7 @@ struct SavedView: View {
         let balance = store.readingBalance
         return VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("YOUR READING BALANCE")
+                Text(store.t("YOUR READING BALANCE", "VOTRE ÉQUILIBRE DE LECTURE"))
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.1)
                     .foregroundStyle(EditorialTheme.secondaryInk)
@@ -87,7 +87,7 @@ struct SavedView: View {
                 Spacer()
 
                 if balance.totalReads > 0 {
-                    Button("Reset") {
+                    Button(store.t("Reset", "Réinitialiser")) {
                         store.resetReadingBalance()
                     }
                     .font(EditorialTheme.caption())
@@ -114,9 +114,9 @@ struct SavedView: View {
         }
         .padding(14)
         .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .stroke(EditorialTheme.hairline, lineWidth: 0.5)
         )
     }

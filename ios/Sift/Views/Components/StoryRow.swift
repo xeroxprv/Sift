@@ -150,7 +150,7 @@ struct StoryHeroImage: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let url: URL
     var height: CGFloat = 204
-    var cornerRadius: CGFloat = 8
+    var cornerRadius: CGFloat = 10
 
     @State private var loadedImage: UIImage?
     @State private var isLoading = true
@@ -183,7 +183,7 @@ struct StoryHeroImage: View {
                             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
                             .overlay(
                                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
                             )
                             .transition(.opacity)
                     }

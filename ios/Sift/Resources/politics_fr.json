@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T18:32:53Z",
+  "generatedAt": "2026-12-03T18:52:58Z",
   "country": "FR",
   "parties": [
     {
@@ -7,7 +7,7 @@
       "name": "Lutte Ouvrière",
       "shortName": "LO",
       "leader": "Nathalie Arthaud",
-      "spectrumLabel": "Extrême gauche",
+      "spectrumLabel": "Gauche de l’hémicycle",
       "officialProgramUrl": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
       "proposals": [
         {
@@ -1269,7 +1269,7 @@
       "name": "La France Insoumise",
       "shortName": "LFI",
       "leader": "Jean-Luc Mélenchon",
-      "spectrumLabel": "Gauche radicale",
+      "spectrumLabel": "Gauche de l’hémicycle",
       "officialProgramUrl": "https://melenchon2027.fr/programme/livre/",
       "proposals": [
         {
@@ -3591,7 +3591,7 @@
       "name": "Parti communiste français",
       "shortName": "PCF",
       "leader": "Fabien Roussel",
-      "spectrumLabel": "Gauche",
+      "spectrumLabel": "Gauche de l’hémicycle",
       "officialProgramUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
       "proposals": [
         {
@@ -5867,7 +5867,7 @@
       "name": "Les Écologistes",
       "shortName": "EELV",
       "leader": "Marine Tondelier",
-      "spectrumLabel": "Gauche",
+      "spectrumLabel": "Gauche de l’hémicycle",
       "officialProgramUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
       "proposals": [
         {
@@ -8249,7 +8249,7 @@
       "name": "Place publique",
       "shortName": "Place publique",
       "leader": "Raphaël Glucksmann",
-      "spectrumLabel": "Centre gauche",
+      "spectrumLabel": "Gauche de l’hémicycle",
       "officialProgramUrl": "https://place-publique.eu/pages/6mRSwq5tuSrSi68Cw1IADX/l-acte-i",
       "proposals": [
         {
@@ -10571,7 +10571,7 @@
       "name": "La Convention",
       "shortName": "La Convention",
       "leader": "Bernard Cazeneuve",
-      "spectrumLabel": "Centre gauche",
+      "spectrumLabel": "Gauche de l’hémicycle",
       "officialProgramUrl": "https://bc2027.fr/",
       "proposals": [
         {
@@ -12122,7 +12122,7 @@
       "name": "La France humaniste",
       "shortName": "La France humaniste",
       "leader": "Dominique de Villepin",
-      "spectrumLabel": "Centre",
+      "spectrumLabel": "Centre de l’hémicycle",
       "officialProgramUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
       "proposals": [
         {
@@ -13669,7 +13669,7 @@
       "name": "Renaissance",
       "shortName": "Renaissance",
       "leader": "Gabriel Attal",
-      "spectrumLabel": "Centre droit",
+      "spectrumLabel": "Centre de l’hémicycle",
       "officialProgramUrl": "https://attalpresident.fr/programme",
       "proposals": [
         {
@@ -15680,7 +15680,7 @@
       "name": "Nous France (ex-LR)",
       "shortName": "Nous France",
       "leader": "Xavier Bertrand",
-      "spectrumLabel": "Droite",
+      "spectrumLabel": "Droite de l’hémicycle",
       "officialProgramUrl": "https://www.nousfrance.fr/vision/",
       "proposals": [
         {
@@ -17836,7 +17836,7 @@
       "name": "Horizons",
       "shortName": "Horizons",
       "leader": "Édouard Philippe",
-      "spectrumLabel": "Droite radicale",
+      "spectrumLabel": "Droite de l’hémicycle",
       "officialProgramUrl": "https://www.edouardphilippe.fr/",
       "proposals": [
         {
@@ -19754,7 +19754,7 @@
       "name": "Les Républicains",
       "shortName": "LR",
       "leader": "Bruno Retailleau",
-      "spectrumLabel": "Droite radicale",
+      "spectrumLabel": "Droite de l’hémicycle",
       "officialProgramUrl": "https://www.avecretailleau.fr/projet",
       "proposals": [
         {
@@ -21113,7 +21113,7 @@
       "name": "Nouvelle Énergie",
       "shortName": "Nouvelle Énergie",
       "leader": "David Lisnard",
-      "spectrumLabel": "Droite radicale",
+      "spectrumLabel": "Droite de l’hémicycle",
       "officialProgramUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
       "proposals": [
         {
@@ -23084,7 +23084,7 @@
       "name": "Debout la France",
       "shortName": "DLF",
       "leader": "Nicolas Dupont-Aignan",
-      "spectrumLabel": "Extrême droite",
+      "spectrumLabel": "Droite de l’hémicycle",
       "officialProgramUrl": "https://www.debout-la-france.fr/notre-projet/",
       "proposals": [
         {
@@ -25214,7 +25214,7 @@
       "name": "Rassemblement National",
       "shortName": "RN",
       "leader": "Marine Le Pen",
-      "spectrumLabel": "Extrême droite",
+      "spectrumLabel": "Droite de l’hémicycle",
       "officialProgramUrl": "https://rassemblementnational.fr/22-mesures",
       "proposals": [
         {
@@ -27483,7 +27483,7 @@
       "name": "Reconquête",
       "shortName": "Reconquête",
       "leader": "Éric Zemmour",
-      "spectrumLabel": "Extrême droite",
+      "spectrumLabel": "Droite de l’hémicycle",
       "officialProgramUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
       "proposals": [
         {

@@ -14,7 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV15: "sift.pwa.seenUpdate.1.5.1",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v12",
+    politicsFr: "sift.pwa.politicsFr.v13",
     savedProposals: "sift.pwa.savedProposals.v1"
   };
 
@@ -3323,7 +3323,7 @@
         <div class="hemicycle-head">
           <span class="meta-label tracked">${tr("HEMICYCLE · NATIONAL ASSEMBLY", "HÉMICYCLE · ASSEMBLÉE NATIONALE")}</span>
           <button type="button" class="text-link-btn" data-hemicycle-methodology="1" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--secondary);" aria-label="Méthodologie de placement des partis">
-            <span>${tr("Ministry · Measures", "Ministère · Mesures")}</span>
+            <span>${tr("Votons 2027 · Hemicycle", "Votons 2027 · Hémicycle")}</span>
             <span class="brief-guide-btn" style="width:18px;height:18px;font-size:11px;">i</span>
           </button>
         </div>

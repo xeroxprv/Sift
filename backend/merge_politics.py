@@ -30,21 +30,21 @@ PARTY_ORDER = [
 ]
 
 EXPECTED_SPECTRUM_LABELS = {
-    "arthaud": "Extrême gauche",
-    "melenchon": "Gauche radicale",
-    "roussel": "Gauche",
-    "tondelier": "Gauche",
-    "glucksmann": "Centre gauche",
-    "cazeneuve": "Centre gauche",
-    "villepin": "Centre",
-    "attal": "Centre droit",
-    "bertrand": "Droite",
-    "philippe": "Droite radicale",
-    "retailleau": "Droite radicale",
-    "lisnard": "Droite radicale",
-    "dupont-aignan": "Extrême droite",
-    "le-pen": "Extrême droite",
-    "zemmour": "Extrême droite",
+    "arthaud": "Gauche de l’hémicycle",
+    "melenchon": "Gauche de l’hémicycle",
+    "roussel": "Gauche de l’hémicycle",
+    "tondelier": "Gauche de l’hémicycle",
+    "glucksmann": "Gauche de l’hémicycle",
+    "cazeneuve": "Gauche de l’hémicycle",
+    "attal": "Centre de l’hémicycle",
+    "villepin": "Centre de l’hémicycle",
+    "philippe": "Droite de l’hémicycle",
+    "retailleau": "Droite de l’hémicycle",
+    "bertrand": "Droite de l’hémicycle",
+    "lisnard": "Droite de l’hémicycle",
+    "dupont-aignan": "Droite de l’hémicycle",
+    "le-pen": "Droite de l’hémicycle",
+    "zemmour": "Droite de l’hémicycle",
 }
 
 ALLOWED_THEMES = {
