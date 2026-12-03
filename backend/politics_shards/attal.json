@@ -1,0 +1,2011 @@
+{
+  "id": "attal",
+  "name": "Renaissance",
+  "shortName": "Renaissance",
+  "leader": "Gabriel Attal",
+  "spectrumLabel": "Centre",
+  "officialProgramUrl": "https://attalpresident.fr/programme",
+  "proposals": [
+    {
+      "id": "attal-01",
+      "theme": "Économie",
+      "title": "Se protéger, c'est accepter de mettre en place des barrières commerciales claires : des taxes à l'importation ciblées sur les produits chinois vendus à perte (acier, voitures électriques, panneaux solaires), un contrôle strict des investissements chinois dans nos infrastructures les plus sensibles (ports, réseaux de télécommunications, centres de données) et une plus grande imperméabilité européenne (lorsqu’une entreprise chinoise est interdite de marchés publics dans un pays car elle bénéficie trop fortement de subvention d’État, elle doit être automatiquement interdite dans tous les autres).",
+      "summary": "Dans le programme de Gabriel Attal, il est proposé d'instaurer des barrières commerciales ciblées, incluant des taxes à l'importation sur les produits subventionnés chinois et un contrôle strict des investissements étrangers dans les infrastructures sensibles.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "La mesure génère des recettes fiscales potentielles via les taxes douanières, mais engendre des coûts administratifs de contrôle et des risques de rétorsion commerciale affectant les exportations européennes.",
+        "legalAndEU": "La politique commerciale étant une compétence exclusive de l'Union européenne, la mise en place de barrières tarifaires nécessite l'adoption de régulations ou de sanctions au niveau communautaire (accords de l'OMC et règles du marché unique).",
+        "timeline": "Un horizon de 1 à 3 ans est envisageable si les propositions trouvent un consensus auprès des institutions européennes et des États membres.",
+        "concreteReality": "La mesure protège les industries européennes face à la concurrence déloyale, tout en risquant d'augmenter les prix pour les consommateurs et de provoquer des tensions géopolitiques."
+      },
+      "evidenceSummary": "Les données de la World Inequality Database (Thomas Piketty, Gabriel Zucman) et les analyses économiques montrent que la mondialisation non régulée accentue les inégalités de revenus et fragilise la base industrielle des pays développés.",
+      "supportingEvidence": "Les partisans soutiennent que le protectionnisme ciblé est indispensable pour préserver la souveraineté industrielle européenne et contrer les distorsions de concurrence liées aux subventions d'État massives de pays tiers.",
+      "contradictingEvidence": "Les critiques économiques soulignent le risque de guerres commerciales, l'augmentation des coûts pour les intrants industriels et la hausse des prix à la consommation pour les ménages les plus modestes.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Debate: Taxing Wealth or Taxing the Wealthy? Some Remarks on the Zucman Billionaire Tax",
+          "publisherOrJournal": "Intertax",
+          "year": 2026,
+          "url": "https://doi.org/10.54648/taxi2026006",
+          "kind": "study"
+        },
+        {
+          "title": "Piketty's Book and Macro Models of Wealth Inequality",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 2015,
+          "url": "https://doi.org/10.3386/w21730",
+          "kind": "study"
+        },
+        {
+          "title": "Rethinking capital and wealth taxation",
+          "publisherOrJournal": "Oxford Review of Economic Policy",
+          "year": 2023,
+          "url": "https://doi.org/10.1093/oxrep/grad026",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Dani Rodrik (trilemme de la mondialisation et défense d'un protectionnisme ciblé), Mariana Mazzucato (État stratège et politique industrielle verte), Thomas Piketty et Gabriel Zucman (effets redistributifs de l'ouverture commerciale non régulée), Paul Krugman (théorie du commerce stratégique).",
+        "empiricalStudies": "Le CEPII (Centre d'études prospectives et d'informations internationales) et la Commission européenne montrent que les subventions publiques chinoises dans les véhicules électriques et le photovoltaïque créent des distorsions de prix de 20 % à 40 %. Les travaux de David Autor, David Dorn et Gordon Hanson (NBER) documentent le « choc chinois » sur la désindustrialisation et le déclassement salarial des bassins d'emploi manufacturiers.",
+        "normativeAssessment": "Au prisme de la justice sociale et de l'écologie, réguler les importations produites à bas coûts sociaux et environnementaux protège les travailleurs industriels locaux et évite le dumping carbone. Toutefois, une hausse unilatérale des tarifs douaniers sans accompagnement social risque de renchérir les biens de transition écologique (véhicules électriques, panneaux solaires) pour les ménages modestes, exigeant des compensations ciblées pour concilier souveraineté et équité.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-02",
+      "theme": "Économie",
+      "title": "Gabriel Attal s'engage à n'augmenter aucun impôt pendant le quinquennat, alors qu'il propose 150 milliards d'euros d'économies. Il veut au contraire revenir sur plusieurs taxes décidées depuis la dissolution et poursuivre la baisse des impôts de production.",
+      "summary": "Dans le programme de Gabriel Attal, il est promis de n'augmenter aucun impôt sur la période tout en réalisant 150 milliards d'euros d'économies et en poursuivant la baisse des impôts de production.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "La réalisation de 150 milliards d'euros d'économies sans hausse d'impôts représente un effort inédit de rationalisation des dépenses publiques, nécessitant des réformes structurelles profondes de l'État et des dépenses sociales.",
+        "legalAndEU": "La trajectoire de réduction des dépenses doit respecter les règles de gouvernance budgétaire de l'Union européenne et les procédures de déficit excessif.",
+        "timeline": "La mise en œuvre s'étale sur l'ensemble du quinquennat à travers des lois de finances successives.",
+        "concreteReality": "Une baisse drastique des dépenses publiques de cette ampleur risque d'affecter la qualité des services publics (santé, éducation, sécurité) si les gains d'efficience escomptés ne se matérialisent pas."
+      },
+      "evidenceSummary": "Les travaux économiques de référence (Thomas Piketty, Emmanuel Saez, Gabriel Zucman sur la fiscalité) montrent que les politiques de baisse d'impôts non financées par des réductions de dépenses ciblées ou des compensations sur les hauts patrimoines tendent à accroître les inégalités et à creuser la dette publique.",
+      "supportingEvidence": "Les partisans soutiennent que la baisse des prélèvements obligatoires et la modération des dépenses stimulent la compétitivité des entreprises, l'investissement et le retour à l'emploi.",
+      "contradictingEvidence": "De nombreux économistes et institutions estiment qu'un objectif d'économies de 150 milliards d'euros couplé à une interdiction totale de hausse d'impôts est irréaliste sur un seul quinquennat sans porter atteinte aux prestations sociales et aux investissements d'avenir.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Debate: Taxing Wealth or Taxing the Wealthy? Some Remarks on the Zucman Billionaire Tax",
+          "publisherOrJournal": "Intertax",
+          "year": 2026,
+          "url": "https://doi.org/10.54648/taxi2026006",
+          "kind": "study"
+        },
+        {
+          "title": "Piketty's Book and Macro Models of Wealth Inequality",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 2015,
+          "url": "https://doi.org/10.3386/w21730",
+          "kind": "study"
+        },
+        {
+          "title": "Rethinking capital and wealth taxation",
+          "publisherOrJournal": "Oxford Review of Economic Policy",
+          "year": 2023,
+          "url": "https://doi.org/10.1093/oxrep/grad026",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Gabriel Zucman (justice fiscale et progressivité de l'impôt), Jean Tirole (efficacité microéconomique des prélèvements obligatoires), Philippe Aghion (fiscalité de la production et innovation), Amartya Sen (financement des capabilités par l'impôt).",
+        "empiricalStudies": "L'OFCE (Observatoire français des conjonctures économiques) et la Cour des comptes soulignent qu'une contraction de 150 milliards d'euros de dépenses publiques sans hausse de recettes implique des coupes massives dans les transferts sociaux, la santé ou les services publics locaux. L'IPP (Institut des politiques publiques) montre que la baisse des impôts de production (CVAE) profite d'abord aux grandes entreprises sans garantie proportionnelle sur l'emploi ou les salaires.",
+        "normativeAssessment": "L'engagement de ne relever aucun impôt tout en réduisant massivement la dépense publique soulève un enjeu majeur d'équité distributive : l'austérité budgétaire pèse mécaniquement davantage sur les ménages modestes et moyens dépendants des services publics et des prestations sociales, tandis que l'allègement des impôts de production accentue la concentration du capital au détriment de la cohésion sociale.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-03",
+      "theme": "Économie",
+      "title": "Gabriel Attal veut introduire un véritable pilier de capitalisation dans le système de retraite, à côté de la répartition. Les dispositifs existants seront élargis pour que chacun en bénéficie, quel que soit son métier ou son niveau de salaire.",
+      "summary": "Gabriel Attal propose d'introduire un pilier de capitalisation individuel ou collectif en complément du système de retraite par répartition, en élargissant les dispositifs d'épargne retraite à l'ensemble des actifs, quel que soit leur statut ou niveau de rémunération.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "L'instauration d'incitations fiscales ou d'abondements publics pour généraliser la capitalisation représente un coût budgétaire estimé à plusieurs milliards d'euros par an, tout en posant un problème de double cotisation pendant la phase de transition.",
+        "legalAndEU": "Compatible avec le droit de l'Union européenne (règlement PEPP sur le produit paneuropéen d'épargne-retraite), mais nécessite une loi de financement et une négociation avec les partenaires sociaux sur l'articulation avec les régimes complémentaires (Agirc-Arrco).",
+        "timeline": "Mise en place législative envisageable sous 12 à 18 mois, mais montée en charge patrimoniale sur 20 à 40 ans pour produire des pensions significatives.",
+        "concreteReality": "Les travailleurs aux carrières hachées ou à bas salaires ont une capacité d'épargne quasi nulle ; sans abondement public massif, la capitalisation risque de profiter surtout aux cadres et aux hauts revenus."
+      },
+      "evidenceSummary": "Les rapports du Conseil d'orientation des retraites (COR) et les travaux de l'IPP montrent que la capitalisation offre un rendement financier moyen supérieur sur longue période mais expose les assurés au risque de marché et amplifie les inégalités de patrimoine.",
+      "supportingEvidence": "Les partisans soulignent que la diversification entre répartition et capitalisation réduit la sensibilité démographique du système et permet de financer l'investissement productif européen à long terme.",
+      "contradictingEvidence": "Les critiques rappellent que les rendements financiers sont volatils, que les frais de gestion amputent l'épargne des petits porteurs et que les incitations fiscales à l'épargne retraite (PER) bénéficient majoritairement aux déciles les plus aisés.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évolution et perspectives des retraites en France — Rapport annuel du COR",
+          "publisherOrJournal": "Conseil d'orientation des retraites (COR)",
+          "year": 2024,
+          "url": "https://www.cor-retraites.fr/node/609",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effets redistributifs du système de retraite français",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/publication/les-effets-redistributifs-du-systeme-de-retraite-francais/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty (inégalités de rendement du capital et critique de la capitalisation), Robert Castel (propriété sociale versus propriété privée), John Rawls (principe de différence et protection des plus vulnérables), Olivier Blanchard (équilibre intergénérationnel des retraites).",
+        "empiricalStudies": "Le Conseil d'orientation des retraites (COR) et la DREES montrent que l'espérance de vie à la retraite présente déjà un écart de 13 ans entre les 5 % les plus riches et les 5 % les plus pauvres. Les données de l'INSEE sur l'épargne retraite (PER) révèlent une forte concentration des versements dans les deux derniers déciles de revenus.",
+        "normativeAssessment": "Introduire un pilier de capitalisation fragilise le principe de solidarité intergénérationnelle de la propriété sociale théorisée par Robert Castel. En subordonnant une part croissante de la pension future à la capacité d'épargne individuelle et aux aléas des marchés financiers, cette réforme accroît les inégalités de retraite au détriment des travailleurs précaires et des métiers pénibles.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-04",
+      "theme": "Institutions & société",
+      "title": "Je propose de ramener le nombre de députés à 350 et celui des sénateurs à 200.",
+      "summary": "Dans le programme de Gabriel Attal, il est proposé de réduire le nombre de parlementaires en fixant l'Assemblée nationale à 350 députés et le Sénat à 200 sénateurs.",
+      "searchQuery": "propose ramener nombre députés celui",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "La réduction du nombre de parlementaires génère des économies budgétaires directes sur les indemnités et les frais de mandat, bien que leur impact global sur les dépenses publiques reste minime.",
+        "legalAndEU": "La réforme nécessite une révision constitutionnelle adoptée par le Congrès ou par référendum.",
+        "timeline": "La mesure peut être mise en œuvre pour la législature suivant le vote de la révision constitutionnelle, soit dans un délai de 2 à 3 ans.",
+        "concreteReality": "L'effet pratique est une diminution de la représentation de proximité et une augmentation de la charge de travail par parlementaire, sans garantie d'une meilleure efficacité législative."
+      },
+      "evidenceSummary": "Les travaux en sciences politiques et économiques (tels que ceux de l'OFCE ou les analyses institutionnelles) rappellent que les économies générées par la baisse du nombre d'élus sont marginales au regard du budget de l'État et modifient l'équilibre de la représentation territoriale.",
+      "supportingEvidence": "Les partisans soutiennent que cette baisse symbolique et budgétaire renforce l'efficacité du travail parlementaire et répond à une demande de diminution du train de vie de l'État.",
+      "contradictingEvidence": "Les opposants estiment que cela affaiblit le contrôle du gouvernement par le Parlement et éloigne les citoyens de leurs élus en élargissant les circonscriptions.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Un partisan de la Gironde ? Charles Louis Antiboul, député de la Convention (1792-1793)",
+          "publisherOrJournal": "Annales historiques de la Révolution française",
+          "year": 2023,
+          "url": "https://doi.org/10.3917/ahrf.412.0051",
+          "kind": "study"
+        },
+        {
+          "title": "Twitter et les relations de séduction entre députés et journalistes: La salle des Quatre Colonnes à l'ère des sociabilités numériques",
+          "publisherOrJournal": "Réseaux",
+          "year": 2015,
+          "url": "https://doi.org/10.3917/res.188.0201",
+          "kind": "study"
+        },
+        {
+          "title": "Classement des députés par le nombre de voix obtenues",
+          "publisherOrJournal": "Jordanie : les élections législatives du 8 novembre 1989",
+          "year": 1991,
+          "url": "https://doi.org/10.4000/books.ifpo.10469",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon (légitimité démocratique et représentation), Julia Cagé (démocratie représentative et financement politique), Montesquieu et Bernard Manin (principes du gouvernement représentatif).",
+        "empiricalStudies": "Les comparaisons de l'OCDE et du Sénat montrent que la France compte environ 1,36 parlementaire pour 100 000 habitants, un ratio intermédiaire en Europe (proche du Royaume-Uni ou de l'Italie après sa réforme de 2020, inférieur à certains pays nordiques). La Cour des comptes chiffre l'économie budgétaire d'une réduction d'un tiers des effectifs à environ 100 à 150 millions d'euros par an, soit moins de 0,03 % du budget de l'État.",
+        "normativeAssessment": "Si la rationalisation des institutions peut répondre à une demande de sobriété, réduire fortement le nombre de parlementaires diminue la proximité territoriale des élus, accentue le poids des exécutifs sur le contrôle parlementaire et réduit la diversité sociologique des représentants, au risque d'éloigner encore davantage les classes populaires de la délibération démocratique.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-05",
+      "theme": "Institutions & société",
+      "title": "Gabriel Attal veut engager un véritable big bang territorial : supprimer un échelon de collectivité territoriale et faire disparaître définitivement les doublons administratifs.",
+      "summary": "Gabriel Attal propose un « big bang territorial » visant à supprimer un échelon de collectivité territoriale (généralement le département ou l'intercommunalité selon les configurations) afin de clarifier les compétences et d'éliminer les doublons administratifs.",
+      "searchQuery": "gabriel attal veut engager véritable",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Les fusions territoriales antérieures (loi NOTRe sur les grandes régions) n'ont pas généré d'économies immédiates selon la Cour des comptes, les coûts de transition informatique et d'harmonisation statutaire compensant les gains à court terme.",
+        "legalAndEU": "La suppression d'une catégorie de collectivité territoriale inscrite à l'article 72 de la Constitution (comme les départements ou les régions) exige une révision constitutionnelle (Congrès ou référendum).",
+        "timeline": "Horizon de 3 à 5 ans minimum compte tenu de la révision constitutionnelle, de la réaffectation des personnels (fonction publique territoriale) et des transferts de compétences.",
+        "concreteReality": "Forte résistance attendue des élus locaux et du Sénat ; le département gère des politiques sociales essentielles (APA, RSA, MDPH, ASE) dont le transfert exige une continuité opérationnelle sans faille."
+      },
+      "evidenceSummary": "La Cour des comptes et le Sénat ont documenté après la réforme territoriale de 2015 que les fusions d'échelons entraînent souvent un alignement des régimes indemnitaires par le haut et peu d'économies nettes sans transfert clair de fiscalité.",
+      "supportingEvidence": "La clarification des compétences (fin des financements croisés) améliore la lisibilité démocratique pour les citoyens et réduit les délais d'instruction des projets locaux.",
+      "contradictingEvidence": "L'éloignement des centres de décision (à l'échelle régionale ou intercommunale élargie) fragilise le maillage territorial des solidarités humaines gérées par les départements.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les finances publiques locales — Rapport annuel sur la situation des collectivités",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications/les-finances-publiques-locales-2024",
+          "kind": "institution"
+        },
+        {
+          "title": "Les collectivités territoriales en chiffres",
+          "publisherOrJournal": "DGCL / Ministère de la Cohésion des territoires",
+          "year": 2024,
+          "url": "https://www.collectivites-locales.gouv.fr/etudes-et-statistiques",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom (gouvernance polycentrique et efficacité des échelles de proximité), Pierre Rosanvallon (démocratie de proximité), Romain Pasquier (sociologie politique de la décentralisation en France).",
+        "empiricalStudies": "Les rapports de la Cour des comptes sur la réforme des régions (2019, 2023) montrent que les économies d'échelle promises ne se sont pas matérialisées, tandis que les coûts d'harmonisation salariale ont augmenté les dépenses de personnel. L'INSEE souligne le rôle central des départements dans la péréquation territoriale.",
+        "normativeAssessment": "D'un point de vue d'équité territoriale et de justice sociale, supprimer un échelon comme le département comporte un risque élevé de recentralisation métropolitaine et d'affaiblissement des solidarités de proximité (protection de l'enfance, handicap, dépendance, RSA). L'efficacité administrative ne doit pas se faire au détriment de l'accès égal aux services publics dans les zones rurales et périurbaines.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-06",
+      "theme": "Institutions & société",
+      "title": "Gabriel Attal propose de supprimer 100 000 postes dans l'État et les collectivités, sans aucun licenciement : la baisse passe par un plan de départs volontaires accompagné d'une prime de départ, combiné au non-remplacement d'une partie des fonctionnaires qui partent à la retraite.",
+      "summary": "Gabriel Attal propose de réduire de 100 000 le nombre de postes dans la fonction publique d'État et territoriale via un plan de départs volontaires avec prime et le non-remplacement partiel des départs à la retraite, sans licenciement.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Les primes de départ volontaire engendrent un surcoût immédiat (souvent 1 à 2 ans de salaire par agent), rendant l'économie budgétaire nette négative la première année et modérée à moyen terme (3 à 4 milliards d'euros par an à terme).",
+        "legalAndEU": "Faisable par décret et lois de finances pour la fonction publique d'État ; en revanche, l'État ne peut pas imposer directement des suppressions d'emplois aux collectivités territoriales en raison du principe de libre administration (art. 72 de la Constitution).",
+        "timeline": "Déploiement sur l'ensemble d'un quinquennat (5 ans), au rythme des départs en retraite naturels.",
+        "concreteReality": "Les précédents (RGPP 2007-2012, Cap 2022) montrent que les départs volontaires ciblent difficilement les fonctions administratives sans toucher les métiers en tension (soignants, enseignants, policiers)."
+      },
+      "evidenceSummary": "Les évaluations de la Cour des comptes et de France Stratégie sur la RGPP montrent que les baisses uniformes d'effectifs dégradent la qualité du service public lorsqu'elles ne s'accompagnent pas d'une réorganisation réelle des missions.",
+      "supportingEvidence": "La maîtrise de la masse salariale publique contribue au redressement des comptes publics et peut inciter à la numérisation et à la simplification des procédures.",
+      "contradictingEvidence": "La France connaît déjà des pénuries critiques dans les services publics essentiels (hôpital, école, justice, inspection du travail) ; réduire les effectifs accentue la surcharge de travail et les déserts administratifs.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport annuel sur l'état de la fonction publique",
+          "publisherOrJournal": "DGAFP / INSEE",
+          "year": 2024,
+          "url": "https://www.fonction-publique.gouv.fr/toutes-les-publications/rapport-annuel-sur-letat-de-la-fonction-publique",
+          "kind": "institution"
+        },
+        {
+          "title": "La masse salariale de l'État : enjeux et perspectives",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications/la-masse-salariale-de-letat",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu (les fonctions sociales et protectrices de l'État et les services publics comme amortisseurs sociaux), Robert Castel (sécurité sociale et statut protecteur), Mariana Mazzucato (capacités administratives de l'État).",
+        "empiricalStudies": "Les bilans de la RGPP par la Cour des comptes et l'INSEE montrent que la réduction mécanique des effectifs publics entre 2007 et 2012 a généré des coûts de sous-traitance privée croissants (cabinets de conseil, intérim) et une dégradation mesurée de l'accueil dans les territoires ruraux et populaires.",
+        "normativeAssessment": "Réduire de 100 000 postes la fonction publique affaiblit le « salaire socialisé » que constituent l'école, l'hôpital, la justice et les services de proximité. Pour les ménages modestes, l'accès universel à des agents publics qualifiés est un vecteur fondamental d'égalité et d'émancipation ; une baisse quantitative indifférenciée aggrave les fractures territoriales et sociales.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-07",
+      "theme": "Institutions & société",
+      "title": "Gabriel Attal veut inscrire dans la Constitution un principe de rapidité, avec un délai maximal de deux mois pour répondre aux porteurs de projets. En l'absence de réponse, le silence vaudra accord.",
+      "summary": "Gabriel Attal propose d'inscrire dans la Constitution un « principe de rapidité » imposant à l'administration un délai maximal de deux mois pour répondre aux porteurs de projets, au-delà duquel le silence vaudrait acceptation.",
+      "searchQuery": "gabriel attal veut inscrire constitution",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Coût administratif modéré pour numériser l'instruction, mais risque de contentieux coûteux ou de dommages environnementaux/sanitaires si des autorisations tacites sont délivrées sans contrôle suffisant.",
+        "legalAndEU": "Nécessite une révision constitutionnelle (art. 89). De plus, le droit de l'Union européenne (directives sur l'évaluation environnementale, Natura 2000, Seveso) interdit le silence vaut acceptation dans de nombreux domaines sensibles.",
+        "timeline": "2 à 3 ans pour la révision constitutionnelle et l'adaptation du Code des relations entre le public et l'administration.",
+        "concreteReality": "Le principe « silence vaut accord » existe déjà depuis 2014 (loi du 12 novembre 2013) mais comporte des centaines d'exceptions précisément pour protéger l'environnement, la sécurité et le patrimoine."
+      },
+      "evidenceSummary": "Le Conseil d'État a souligné dans plusieurs études que la généralisation du « silence vaut accord » se heurte aux exigences constitutionnelles de protection de l'environnement (Charte de l'environnement) et aux directives européennes.",
+      "supportingEvidence": "Réduire les délais administratifs favorise l'investissement productif, la construction de logements et le déploiement des énergies renouvelables ou industrielles.",
+      "contradictingEvidence": "En cas de manque d'effectifs instructeurs, le délai de 2 mois conduit soit à des refus systématiques de précaution avant échéance, soit à des autorisations tacites contournant l'intérêt général et l'écologie.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Simplifier les normes, accélérer les projets — Étude annuelle",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2023,
+          "url": "https://www.conseil-etat.fr/publications-colloques/etudes",
+          "kind": "institution"
+        },
+        {
+          "title": "Le principe « silence vaut accord » : bilan et limites juridiques",
+          "publisherOrJournal": "Revue française de droit administratif (RFDA) / Vie-publique.fr",
+          "year": 2022,
+          "url": "https://www.vie-publique.fr/fiches/20263-quest-ce-que-le-principe-silence-vaut-accord",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi (désencastrement économique et nécessité de régulation protectrice), Elinor Ostrom (gestion délibérative des communs), Jürgen Habermas (légitimité procédurale et enquête publique).",
+        "empiricalStudies": "Les études du Conseil d'État et du ministère de la Transition écologique montrent que lorsque les services instructeurs sont en sous-effectif, les délais contraints provoquent soit des décisions de rejet « conservatoires » multipliant les recours, soit une baisse de la qualité des études d'impact environnemental.",
+        "normativeAssessment": "Si l'efficacité administrative est souhaitable pour les citoyens et les projets utiles, constitutionnaliser le « silence vaut accord » sous deux mois risque de court-circuiter la concertation citoyenne, le droit à l'information et les garde-fous écologiques (Charte de l'environnement), privilégiant la vitesse des porteurs de capitaux sur la protection des communs et de la santé publique.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-08",
+      "theme": "Institutions & société",
+      "title": "Gabriel Attal propose d'instaurer chaque année, à date fixe, une journée référendaire sur les grands choix du pays. Les Français y répondront à plusieurs questions à choix multiples, sur des sujets préalablement discutés avec les forces politiques et les partenaires sociaux.",
+      "summary": "Gabriel Attal propose d'instaurer une journée référendaire annuelle à date fixe permettant aux citoyens de se prononcer sur plusieurs questions à choix multiples élaborées après concertation avec les forces politiques et les partenaires sociaux.",
+      "searchQuery": "gabriel attal propose instaurer chaque",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "L'organisation d'un scrutin national annuel coûte environ 100 à 150 millions d'euros par an (impression, bureaux de vote, logistique), sauf à développer le vote électronique ou postal.",
+        "legalAndEU": "L'extension du champ du référendum (au-delà de l'article 11 de la Constitution) et l'organisation de questions à choix multiples nécessitent une révision constitutionnelle.",
+        "timeline": "2 à 3 ans pour adopter la révision constitutionnelle et la loi organique encadrant la formulation des questions.",
+        "concreteReality": "Le format QCM évite le blocage binaire oui/non, mais le risque d'abstention élevée et de capture médiatique par les thèmes les plus clivants demeure fort."
+      },
+      "evidenceSummary": "Les recherches en science politique sur la démocratie directe (Suisse, États américains) montrent que des consultations régulières renforcent l'implication civique si elles s'accompagnent d'un débat public pluraliste et d'un contrôle indépendant de l'information.",
+      "supportingEvidence": "La démocratie directe régulière réduit le sentiment de dépossession politique et oblige les gouvernants à rendre compte sur des choix concrets.",
+      "contradictingEvidence": "Sans assemblées citoyennes délibératives en amont, les référendums à choix multiples peuvent simplifier à l'excès des arbitrages budgétaires ou sociaux complexes et favoriser les groupes les mieux financés médiatiquement.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les référendums en Europe et dans le monde : analyse comparée",
+          "publisherOrJournal": "Fondation Jean-Jaurès / CEVIPOF",
+          "year": 2023,
+          "url": "https://www.sciencespo.fr/cevipof/fr.html",
+          "kind": "study"
+        },
+        {
+          "title": "Le référendum en France : cadre constitutionnel et perspectives",
+          "publisherOrJournal": "Vie-publique.fr / Direction de l'information légale et administrative",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/fiches/19428-quest-ce-que-le-referendum",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon (démocratie interactive et contre-démocratie), Jürgen Habermas (éthique de la discussion et espace public), Hélène Landemore (démocratie ouverte et tirage au sort délibératif), John Rawls (raison publique).",
+        "empiricalStudies": "Les travaux du CEVIPOF (Sciences Po) et les études comparées sur les votations suisses (Hanspeter Kriesi) montrent que la participation aux scrutins fréquents est socialement biaisée en faveur des catégories diplômées et aisées lorsque le processus n'est pas couplé à des dispositifs délibératifs inclusifs.",
+        "normativeAssessment": "Ouvrir des espaces réguliers de décision citoyenne va dans le sens d'une émancipation démocratique. Néanmoins, pour ne pas reproduire les inégalités de prise de parole et de capital culturel (Bourdieu), une journée référendaire annuelle devrait intégrer des conventions citoyennes tirées au sort et un financement égalitaire des campagnes d'information plutôt que de se limiter à des QCM préparés par l'exécutif.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-09",
+      "theme": "Écologie",
+      "title": "Pour respecter nos engagements climatiques, nous devons tripler notre rythme annuel de réduction des émissions entre maintenant et 2030 : passer de 1,8 % à 5 % par an.",
+      "summary": "Dans le programme de Gabriel Attal, il est fixé l'objectif de tripler le rythme annuel de réduction des émissions de gaz à effet de serre en France, pour le porter de 1,8 % à 5 % par an d'ici 2030.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "La mesure nécessite des investissements publics et privés colossaux dans la rénovation thermique, les transports propres et la transition industrielle, chiffrés à plusieurs dizaines de milliards d'euros par an.",
+        "legalAndEU": "La trajectoire est conforme aux objectifs du Pacte vert pour l'Europe (Green Deal) et aux engagements de la France pris dans le cadre de l'Accord de Paris.",
+        "timeline": "Une accélération drastique et immédiate est requise dès le début du quinquennat pour atteindre l'échéance de 2030.",
+        "concreteReality": "Atteindre 5 % de réduction par an implique des changements profonds dans la vie quotidienne des citoyens (mobilité, chauffage, consommation) et un accompagnement financier massif des ménages modestes pour éviter des tensions sociales."
+      },
+      "evidenceSummary": "Les rapports de l'ADEME (Transitions 2050) et de RTE (Futurs énergétiques 2050) démontrent que la neutralité carbone à l'horizon 2050 impose une rupture nette et une accélération immédiate des efforts de décarbonation dans tous les secteurs clés.",
+      "supportingEvidence": "Les experts du GIEC et les institutions climatiques soulignent qu'une action rapide est indispensable pour éviter les coûts économiques et humains catastrophiques du réchauffement climatique à long terme.",
+      "contradictingEvidence": "Les analyses économiques soulignent la difficulté d'atteindre un tel rythme sans provoquer de récession ou de contestation sociale majeure (similaire aux crises des gilets jaunes), en l'absence de financements publics garantis et de technologies matures à court terme.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Policies to Decarbonize the Transport Sector",
+          "publisherOrJournal": "SpringerBriefs in energy",
+          "year": 2020,
+          "url": "https://doi.org/10.1007/978-3-030-37966-7_4",
+          "kind": "study"
+        },
+        {
+          "title": "Review of Financing Mechanisms to Promote Decarbonization Alternatives in Rail and Inland Waterway Transport",
+          "publisherOrJournal": "Sustainability",
+          "year": 2023,
+          "url": "https://doi.org/10.3390/su15020966",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Kate Raworth (économie du donut et limites planétaires), Nicholas Stern (économie du changement climatique), Jean Pisani-Ferry (coûts macroéconomiques de la transition), Elinor Ostrom (action collective face au climat).",
+        "empiricalStudies": "Le Haut Conseil pour le climat (HCC) confirme que la France doit effectivement atteindre près de 4,7 % à 5 % de baisse annuelle de ses émissions de gaz à effet de serre jusqu'en 2030 pour respecter le paquet européen « Fit for 55 » (-55 % vs 1990), contre environ 1,8 % à 2,7 % observés récemment hors années exceptionnelles. Le rapport Pisani-Ferry–Mahfouz (France Stratégie, 2023) chiffre le besoin d'investissement supplémentaire à 66 milliards d'euros par an.",
+        "normativeAssessment": "Aligner la trajectoire nationale sur l'impératif climatique (-5 % par an) est une exigence vitale de justice intergénérationnelle et écologique. Cependant, l'objectif chiffré reste purement déclaratoire s'il n'est pas accompagné d'une planification écologique juste, finançant l'isolation des logements des ménages modestes, les transports collectifs et la reconversion professionnelle sans faire peser le coût de la transition sur les plus précaires.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "attal-10",
+      "theme": "Écologie",
+      "title": "Gabriel Attal veut également agir sur le coût de l’énergie avec un prix de l’électricité autour de 75 €/MWh et des contrats inférieurs à 50 €/MWh pour les industriels les plus exposés à la concurrence internationale.",
+      "summary": "Gabriel Attal propose de garantir un prix de l'électricité autour de 75 €/MWh pour les ménages et les entreprises, et de proposer des contrats inférieurs à 50 €/MWh aux industriels électro-intensifs exposés à la concurrence internationale.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Si les prix de marché dépassent ces plafonds, l'État ou EDF doit compenser l'écart ; la Cour des comptes estime que la régulation post-ARENH (2026) doit préserver la capacité d'investissement d'EDF (environ 25 Md€/an pour le nouveau nucléaire et le réseau).",
+        "legalAndEU": "Toute aide tarifaire ciblée à certains industriels doit respecter le cadre européen des aides d'État et la réforme du marché européen de l'électricité adoptée en 2024 (contrats pour différence, PPA).",
+        "timeline": "Application progressive à partir de 2026-2027 à l'expiration du mécanisme de l'ARENH.",
+        "concreteReality": "Le coût complet de production du parc nucléaire existant (évalué autour de 60 €/MWh par la CRE) permet d'envisager un tarif proche de 70-75 €/MWh, mais les contrats à moins de 50 €/MWh pour les industriels risquent d'être déficitaires pour EDF."
+      },
+      "evidenceSummary": "La Commission de régulation de l'énergie (CRE) et la Cour des comptes soulignent l'arbitrage délicat entre compétitivité industrielle immédiate par des prix bas et financement de long terme du parc de production décarboné.",
+      "supportingEvidence": "Un prix stable et modéré de l'électricité décarbonée favorise l'électrification des usages (véhicules, pompes à chaleur, industrie) et protège le pouvoir d'achat.",
+      "contradictingEvidence": "Subventionner des tarifs inférieurs au coût complet de production réduit les marges d'EDF, accroît la dette publique ou transfère la facture sur les autres catégories de consommateurs.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Coûts de production du parc nucléaire existant et perspectives post-ARENH",
+          "publisherOrJournal": "Commission de régulation de l'énergie (CRE)",
+          "year": 2023,
+          "url": "https://www.cre.fr/actualites/toutes-les-actualites/la-cre-publie-son-rapport-sur-les-couts-de-production-du-nucleaire-existant",
+          "kind": "institution"
+        },
+        {
+          "title": "Les aides aux entreprises face à la hausse des prix de l'énergie",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean Tirole et Dominique Finon (régulation des marchés de l'électricité), Mariana Mazzucato (tarification publique et politique industrielle), Karl Polanyi (l'énergie comme bien essentiel soustrait à la pure spéculation).",
+        "empiricalStudies": "Les analyses de la CRE et de l'INSEE montrent que les factures d'énergie pèsent deux fois plus lourd en part de budget chez les 20 % des ménages les plus modestes que chez les 20 % les plus aisés. Par ailleurs, la Cour des comptes alerte sur la fragilisation financière d'EDF lorsque les tarifs régulés sont fixés sous les coûts complets de renouvellement.",
+        "normativeAssessment": "Sortir de la volatilité spéculative du marché européen pour garantir un prix abordable de l'électricité va dans le sens de la protection du pouvoir d'achat et de l'électrification écologique. Toutefois, réserver les tarifs les plus bas (< 50 €/MWh) aux grands groupes industriels sans contreparties sociales et écologiques contraignantes, tout en risquant d'asphyxier le service public EDF, pose un problème d'équité ; une tarification progressive selon les premiers kWh vitaux serait plus juste.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-11",
+      "theme": "Écologie",
+      "title": "Gabriel Attal veut créer un ministère de l'Eau, chargé de coordonner tous les acteurs et d'apaiser la gestion de la ressource en eau. Il pilotera le plan eau, de la réparation des 500 réseaux les plus vétustes - qui perdent parfois jusqu’à 70 % de l’eau avant d’arriver au robinet - à la qualité de l’eau et jusqu’au dépistage des PFAS dans les captages.",
+      "summary": "Gabriel Attal propose la création d'un ministère de plein exercice dédié à l'Eau pour coordonner la gestion de la ressource, rénover les 500 réseaux d'eau potable les plus vétustes (dont les fuites atteignent jusqu'à 70 %) et généraliser le dépistage des PFAS.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "La rénovation des réseaux vétustes nécessite plusieurs milliards d'euros d'investissement (la Fédération nationale des collectivités concédantes chiffre le besoin national à environ 3 à 4 Md€/an supplémentaires), finançables via les Agences de l'eau et des dotations d'État.",
+        "legalAndEU": "Compatible avec la directive-cadre européenne sur l'eau et la directive eau potable révisée (qui impose la surveillance des PFAS d'ici 2026).",
+        "timeline": "Création ministérielle immédiate dès 2027 ; travaux de rénovation des 500 réseaux étalés sur 5 à 10 ans.",
+        "concreteReality": "La compétence eau et assainissement relève des communes et intercommunalités (loi NOTRe) ; un ministère doit donc coopérer avec les collectivités et les Agences de l'eau plutôt que se substituer à elles."
+      },
+      "evidenceSummary": "L'Office français de la biodiversité (OFB) et l'Observatoire des services publics d'eau et d'assainissement (SISPEA) montrent qu'en moyenne 20 % de l'eau potable est perdue en fuites en France, avec des pointes dépassant 50-70 % dans certains réseaux ruraux sous-investis.",
+      "supportingEvidence": "La rénovation des réseaux et le dépistage systématique des PFAS protègent directement la santé publique et préservent une ressource vitale menacée par les sécheresses.",
+      "contradictingEvidence": "La création d'un ministère supplémentaire ne résout pas à elle seule les conflits d'usage (agriculture intensive vs eau potable) ni le manque de financement des petites communes rurales.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Observatoire des services publics d'eau et d'assainissement — Rapport annuel",
+          "publisherOrJournal": "Office français de la biodiversité (OFB / SISPEA)",
+          "year": 2024,
+          "url": "https://www.services.eaufrance.fr/observatoire/rapports",
+          "kind": "institution"
+        },
+        {
+          "title": "La gestion quantitative de l'eau en France — Évaluation",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications/la-gestion-quantitative-de-leau",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom (gouvernance des biens communs hydriques), Vandana Shiva (droit humain à l'eau face à la marchandisation), Kate Raworth (cycle de l'eau douce comme limite planétaire).",
+        "empiricalStudies": "Les données de l'OFB (SISPEA) confirment qu'environ un milliard de mètres cubes d'eau potable sont perdus chaque année dans les fuites des réseaux français, frappant prioritairement les territoires ruraux à faible capacité fiscale. L'ANSES documente la contamination croissante des captages aux PFAS et pesticides.",
+        "normativeAssessment": "Faire de l'eau une priorité gouvernementale, réparer les réseaux vétustes des territoires délaissés et dépister les polluants éternels (PFAS) répond directement aux exigences de justice environnementale et de santé publique. Pour être pleinement émancipatrice, cette politique doit s'appuyer sur le principe pollueur-payeur et garantir la gestion publique et démocratique de l'eau comme bien commun.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "attal-12",
+      "theme": "Écologie",
+      "title": "Le plan Messmer II proposé par Gabriel Attal fixe des étapes : d'ici 2028, la consommation d'électricité doit augmenter de 10 % en remplaçant le pétrole et le gaz. La part des énergies fossiles doit ensuite descendre à 40 % en 2030, puis à 30 % en 2035, avant la neutralité carbone en 2050.",
+      "summary": "Le plan « Messmer II » de Gabriel Attal fixe une trajectoire énergétique visant +10 % de consommation électrique d'ici 2028 par substitution au pétrole et au gaz, puis la baisse de la part des énergies fossiles à 40 % en 2030, 30 % en 2035 et la neutralité carbone en 2050.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "L'électrification des transports, du bâtiment et de l'industrie exige des dizaines de milliards d'euros d'investissements publics et privés par an (réseaux RTE/Enedis, aides à la conversion).",
+        "legalAndEU": "Cohérent avec les objectifs européens de neutralité carbone (Pacte vert / Fit for 55) et la Stratégie française énergie-climat.",
+        "timeline": "L'objectif de +10 % d'électricité dès 2028 est extrêmement ambitieux compte tenu des délais de raccordement industriel et de renouvellement du parc automobile.",
+        "concreteReality": "RTE souligne que la consommation électrique française a stagné ces dernières années ; atteindre +10 % en 2028 suppose une accélération massive de l'électrification et des capacités de réseau."
+      },
+      "evidenceSummary": "Les scénarios « Futurs énergétiques 2050 » de RTE confirment que l'électrification massive est le levier principal de sortie des énergies fossiles, mais soulignent l'importance simultanée de la sobriété énergétique.",
+      "supportingEvidence": "Substituer l'électricité décarbonée aux hydrocarbures importés réduit la facture commerciale extérieure et les émissions de CO2.",
+      "contradictingEvidence": "Miser uniquement sur l'offre électrique sans plan ambitieux de sobriété et de rénovation thermique risque de créer des tensions sur le réseau et d'exclure les ménages qui ne peuvent financer pompe à chaleur ou véhicule électrique.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Futurs énergétiques 2050 — Principaux résultats",
+          "publisherOrJournal": "RTE (Réseau de transport d'électricité)",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Transition(s) 2050 : choisir maintenant, agir pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean Pisani-Ferry (macroéconomie de la décarbonation), Vaclav Smil (rythmes réalistes des transitions énergétiques), Tim Jackson et Jason Hickel (place de la sobriété face au tout-technologique).",
+        "empiricalStudies": "Les travaux de RTE et de l'ADEME montrent que la France importe encore près de 60 % de son énergie finale sous forme de pétrole et de gaz. Toutefois, le Haut Conseil pour le climat rappelle que la baisse de la demande (sobriété, isolation) est indispensable pour tenir les jalons 2030.",
+        "normativeAssessment": "Planifier la sortie accélérée des énergies fossiles (40 % en 2030, 30 % en 2035) par l'électrification est écologiquement pertinent. Cependant, une approche exclusivement centrée sur la croissance électrique sans priorité donnée à la sobriété et au soutien social (chèques énergie, rénovation thermique des passoires, transports en commun) risque de laisser les ménages modestes captifs des énergies fossiles de plus en plus coûteuses.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-13",
+      "theme": "Écologie",
+      "title": "Gabriel Attal veut sécuriser le programme de 14 EPR, avec une vraie capacité de construction en série et l'objectif d'atteindre un réacteur construit par an. Il s'engage à lever chaque obstacle réglementaire ou organisationnel, sans affaiblir la sûreté.",
+      "summary": "Gabriel Attal propose de sécuriser un programme de 14 réacteurs nucléaires EPR2 avec une construction en série visant un rythme d'un réacteur par an, en simplifiant les procédures réglementaires et organisationnelles sans réduire les exigences de sûreté.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Le coût estimé des 6 premiers EPR2 dépasse déjà 67 milliards d'euros selon les réévaluations de 2024 (et dépasserait 130 à 150 Md€ pour 14 réacteurs), nécessitant un financement public massif (prêt à taux bonifié de l'État, CfD).",
+        "legalAndEU": "Tout mécanisme de soutien public à EDF pour les EPR2 doit être notifié et validé par la Commission européenne au titre des aides d'État.",
+        "timeline": "Les premiers EPR2 (Penly) ne devraient pas être raccordés avant 2035-2038 ; atteindre un réacteur par an relève d'un horizon de 15 à 20 ans.",
+        "concreteReality": "La filière nucléaire fait face à des goulots d'étranglement industriels majeurs (soudeurs, ingénieurs, génie civil) documentés par la Cour des comptes après les retards de Flamanville 3."
+      },
+      "evidenceSummary": "La Cour des comptes (2020, 2025) et le rapport Folz ont mis en évidence les dérives de coûts et de délais de l'EPR de Flamanville ainsi que le défi colossal de reconstruction des compétences industrielles pour un programme en série.",
+      "supportingEvidence": "La construction en série permet théoriquement des effets d'apprentissage réduisant les coûts unitaires et garantit un socle électrique pilotable bas-carbone pour 60 ans.",
+      "contradictingEvidence": "Les délais de construction (10-15 ans) rendent le nouveau nucléaire inopérant pour atteindre les objectifs climatiques de 2030, tandis que l'ampleur des capitaux mobilisés peut évincer les investissements dans les renouvelables et la sobriété.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La filière EPR — Rapport public thématique",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2020,
+          "url": "https://www.ccomptes.fr/fr/publications/la-filiere-epr",
+          "kind": "institution"
+        },
+        {
+          "title": "L'industrie nucléaire et la relance du programme EPR2",
+          "publisherOrJournal": "Sénat / Office parlementaire d'évaluation des choix scientifiques et technologiques (OPECST)",
+          "year": 2024,
+          "url": "https://www.senat.fr/opecst/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato (grands programmes technologiques portés par l'État), Bent Flyvbjerg (loi d'airain des mégaprojets : dépassements systématiques de coûts et délais), Dominique Finon (économie du nucléaire).",
+        "empiricalStudies": "La Cour des comptes a établi que le coût de Flamanville 3 a été multiplié par quatre (environ 13,2 Md€ hors frais financiers) avec 12 ans de retard. RTE estime qu'un mix avec nouveau nucléaire et énergies renouvelables réduit les coûts de réseau à long terme par rapport à un scénario 100 % renouvelable, mais exige une maîtrise industrielle encore non démontrée.",
+        "normativeAssessment": "Garantir une électricité pilotable et bas-carbone sous maîtrise publique sert l'intérêt général et la souveraineté énergétique. Néanmoins, miser sur un rythme irréaliste d'un EPR par an en allégeant les contrôles réglementaires comporte des risques démocratiques (acceptabilité locale, gestion des déchets) et financiers (dérive des coûts pesant sur le contribuable et les usagers), tout en ne répondant pas à l'urgence climatique de la décennie 2030.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-14",
+      "theme": "Europe",
+      "title": "Je propose de créer ces Etats-Unis d’Europe en faisant le premier référendum européen, c’est-à-dire une consultation simultanée dans tous les pays qui auront vocation à les intégrer.",
+      "summary": "Dans le programme de Gabriel Attal, il est proposé de créer des « États-Unis d’Europe » en organisant le premier référendum européen simultané dans les pays volontaires.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Le coût financier direct concerne l'organisation de scrutins nationaux coordonnés, mais l'impact macroéconomique dépend d'une intégration budgétaire et fiscale plus poussée.",
+        "legalAndEU": "La mise en place d'un tel projet nécessite une révision profonde des traités européens actuels ainsi que des modifications constitutionnelles dans de nombreux États membres.",
+        "timeline": "Il s'agit d'un objectif de long terme (5 à 10 ans ou plus) en raison de la complexité des négociations diplomatiques et des ratifications nationales.",
+        "concreteReality": "La consultation citoyenne directe peut renforcer la légitimité démocratique européenne, mais se heurte à des résistances politiques nationales fortes et à des divergences profondes entre États membres sur la souveraineté."
+      },
+      "evidenceSummary": "Les analyses de l'Institut Jacques Delors soulignent les difficultés institutionnelles et politiques inhérentes à toute avancée vers un fédéralisme européen en l'absence de consensus sur les transferts de souveraineté.",
+      "supportingEvidence": "Les partisans du fédéralisme européen avancent qu'une union politique renforcée est indispensable pour faire face aux défis géopolitiques mondiaux et doter l'UE d'une véritable puissance d'action.",
+      "contradictingEvidence": "Les opposants et de nombreux constitutionnalistes pointent le risque d'un rejet massif par voie référendaire dans plusieurs pays, ainsi que l'incompatibilité de telles structures avec le principe de souveraineté nationale.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+          "publisherOrJournal": "Institut Jacques Delors",
+          "year": 2024,
+          "url": "https://www.institutdelors.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "Democracy and Proportionality",
+          "publisherOrJournal": "Journal of Political Philosophy",
+          "year": 2010,
+          "url": "https://doi.org/10.1111/j.1467-9760.2008.00316.x",
+          "kind": "study"
+        },
+        {
+          "title": "Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy?",
+          "publisherOrJournal": "Frontiers in Political Science",
+          "year": 2021,
+          "url": "https://doi.org/10.3389/fpos.2020.591983",
+          "kind": "study"
+        },
+        {
+          "title": "Descriptive representation in the British Columbia Citizens' Assembly",
+          "publisherOrJournal": "Designing Deliberative Democracy",
+          "year": 2008,
+          "url": "https://doi.org/10.1017/cbo9780511491177.007",
+          "kind": "study"
+        },
+        {
+          "title": "How Can Direct Democracy Be Improved?",
+          "publisherOrJournal": "Citizenship and Contemporary Direct Democracy",
+          "year": 2018,
+          "url": "https://doi.org/10.1017/9781108634397.008",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas (démocratie post-nationale et patriotisme constitutionnel européen), Thomas Piketty (démocratisation de la zone euro et Assemblée européenne), Dani Rodrik (limites démocratiques de l'intégration fédérale sans solidarité fiscale).",
+        "empiricalStudies": "Les enquêtes Eurobaromètre montrent un soutien majoritaire à l'appartenance à l'UE mais de profondes divergences nationales sur un saut fédéral (« États-Unis d'Europe »). Les travaux de l'OFCE rappellent que l'intégration monétaire sans budget fédéral redistributif ni harmonisation fiscale sociale a alimenté les divergences économiques entre le Nord et le Sud de l'Europe.",
+        "normativeAssessment": "Consulter directement les peuples européens par un référendum simultané répond à un besoin légitime de démocratisation de l'Union. Toutefois, promouvoir des « États-Unis d'Europe » sans garantir au préalable l'harmonisation sociale par le haut, la fin du dumping fiscal interne et un budget fédéral solidaire risque de constitutionnaliser les déséquilibres actuels et de nourrir le rejet populaire de l'intégration européenne.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-15",
+      "theme": "Europe",
+      "title": "Diviser au moins par deux la dépendance des équipements militaires aux fournisseurs hors d'Europe.",
+      "summary": "Dans le programme de Gabriel Attal, il est fixé l'objectif de diviser au moins par deux la dépendance des équipements militaires aux fournisseurs situés hors d'Europe.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "La relocalisation et le développement d'une base industrielle et technologique de défense (BITD) européenne nécessitent des investissements publics massifs et mutualisés entre les États membres.",
+        "legalAndEU": "La mesure s'inscrit pleinement dans les objectifs de l'autonomie stratégique de l'Union européenne et de la Politique de Sécurité et de Défense Commune (PSDC).",
+        "timeline": "Il s'agit d'un objectif à moyen et long terme (5 à 10 ans) en raison des cycles longs de développement et de production des armements majeurs.",
+        "concreteReality": "Cette ambition renforce la souveraineté européenne et sécurise les approvisionnements en cas de conflit, mais se heurte aux préférences nationales en matière d'achats militaires et à la concurrence des équipements américains."
+      },
+      "evidenceSummary": "Les analyses de l'Institut Jacques Delors et de la recherche en relations internationales (Luca Ratti) soulignent que l'autonomie stratégique de l'UE en matière de défense est freinée par les divergences industrielles nationales et la forte dépendance historique à l'OTAN.",
+      "supportingEvidence": "Les partisans de la souveraineté européenne affirment qu'une industrie de défense intégrée réduit la vulnérabilité géopolitique de l'Europe face aux basculements des alliances internationales.",
+      "contradictingEvidence": "Les critiques rappellent que certains équipements technologiques de pointe exigent des coopérations transatlantiques incontournables à court terme et que les coûts de R&D pour recréer toutes les capacités en Europe sont considérables.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+          "publisherOrJournal": "Institut Jacques Delors",
+          "year": 2024,
+          "url": "https://www.institutdelors.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "NATO and the CSDP after the Ukraine War: The End of European Strategic Autonomy?",
+          "publisherOrJournal": "The Canadian Journal of European and Russian Studies",
+          "year": 2023,
+          "url": "https://doi.org/10.22215/cjers.v16i2.4150",
+          "kind": "study"
+        },
+        {
+          "title": "Strategic autonomy of the European Union: on the way to «European Sovereignty» in defense?",
+          "publisherOrJournal": "Problems of Legality",
+          "year": 2020,
+          "url": "https://doi.org/10.21564/2414-990x.149.199902",
+          "kind": "study"
+        },
+        {
+          "title": "Nato Defense through European Eyes",
+          "publisherOrJournal": "The Defense of the West",
+          "year": 2019,
+          "url": "https://doi.org/10.4324/9780429309953-14",
+          "kind": "study"
+        },
+        {
+          "title": "European Strategic Autonomy",
+          "publisherOrJournal": "European Strategic Autonomy and Small States' Security",
+          "year": 2022,
+          "url": "https://doi.org/10.4324/9781003324867-2",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato (politique industrielle stratégique et souveraineté technologique), Seymour Melman (économie de la défense et coûts d'opportunité), Dani Rodrik (autonomie stratégique).",
+        "empiricalStudies": "Les données du SIPRI (Stockholm International Peace Research Institute) et de l'Agence européenne de défense (AED) montrent que plus de 60 % à 78 % des acquisitions d'armement des États membres de l'UE depuis 2022 ont été passées auprès de fournisseurs non européens (principalement américains). La France dispose déjà de la base industrielle la plus autonome d'Europe.",
+        "normativeAssessment": "Réduire la dépendance aux fournisseurs extra-européens (notamment américains) renforce l'autonomie stratégique et les emplois industriels qualifiés en Europe. Toutefois, une politique d'armement doit rester subordonnée au contrôle parlementaire démocratique, à la transparence des exportations (respect des droits humains) et à un équilibre budgétaire qui ne sacrifie pas les dépenses sociales et écologiques.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-16",
+      "theme": "Europe",
+      "title": "Un bouclier européen capable d'intercepter les missiles et les drones russes, construit avec une coalition de pays volontaires.",
+      "summary": "Gabriel Attal propose de bâtir un bouclier de défense aérienne et antimissile européen capable d'intercepter les missiles et drones russes, développé par une coalition d'États européens volontaires.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Coût très élevé, chiffré à plusieurs dizaines de milliards d'euros à l'échelle européenne (systèmes SAMP/T NG, radars, intercepteurs), nécessitant des cofinancements européens ou des prêts conjoints.",
+        "legalAndEU": "Réalisable via la Coopération structurée permanente (CSP / PESCO) ou des coopérations intergouvernementales hors traités, en articulant ce projet avec l'initiative allemande ESSI (European Sky Shield Initiative) qui privilégie actuellement des systèmes non européens.",
+        "timeline": "Déploiement progressif sur 5 à 10 ans compte tenu des capacités de production industrielle.",
+        "concreteReality": "Forte divergence industrielle actuelle entre la France/Italie (système franco-italien SAMP/T) et l'Allemagne (qui a choisi des systèmes américains Patriot et israéliens Arrow-3 via ESSI)."
+      },
+      "evidenceSummary": "Les analyses de l'IFRI et du SIPRI soulignent que la défense aérienne multicouche est devenue critique depuis la guerre en Ukraine, mais que la fragmentation industrielle européenne freine l'émergence d'un bouclier souverain.",
+      "supportingEvidence": "La mutualisation des capacités antiaériennes réduit les coûts unitaires et renforce la dissuasion conventionnelle et la protection des populations civiles européennes.",
+      "contradictingEvidence": "Le risque de doublon avec l'OTAN et les rivalités industrielles franco-allemandes peuvent aboutir à financer des équipements américains ou israéliens plutôt qu'une filière européenne.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La défense aérienne et antimissile en Europe : enjeux stratégiques et industriels",
+          "publisherOrJournal": "Institut français des relations internationales (IFRI)",
+          "year": 2024,
+          "url": "https://www.ifri.org/fr/etudes",
+          "kind": "study"
+        },
+        {
+          "title": "European Defence Agency — Defence Data",
+          "publisherOrJournal": "Agence européenne de défense (AED)",
+          "year": 2024,
+          "url": "https://eda.europa.eu/publications-and-data/defence-data",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mary Kaldor (sécurité humaine et défense européenne), Jean Pisani-Ferry (biens publics européens et financement conjoint), Johan Galtung (paix positive et sécurité collective).",
+        "empiricalStudies": "Les rapports de l'IFRI et de l'Agence européenne de défense montrent l'extrême vulnérabilité des infrastructures civiles européennes face aux frappes de drones et missiles à longue portée, ainsi que la sous-dotation chronique des stocks d'intercepteurs en Europe.",
+        "normativeAssessment": "Protéger les populations civiles européennes par une défense aérienne commune est une fonction légitime de sécurité collective. Néanmoins, cette priorité militaire ne doit pas s'opérer au détriment des biens publics sociaux et climatiques ni évincer la diplomatie de désescalade ; elle exige un contrôle démocratique strict et une préférence industrielle européenne transparente.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-17",
+      "theme": "Europe",
+      "title": "Gabriel Attal propose une politique IA commune, la PIAC, bâtie sur le modèle de la politique agricole commune et financée par le budget européen et un endettement commun. L'objectif : porter la part de l'Europe dans la puissance de calcul mondiale de 3 % à 20 %.",
+      "summary": "Gabriel Attal propose de créer une Politique de l'Intelligence Artificielle Commune (PIAC) à l'échelle de l'Union européenne, inspirée de la PAC et financée par le budget européen et un emprunt commun, afin de porter la part de l'Europe dans la puissance de calcul mondiale de 3 % à 20 %.",
+      "searchQuery": "pesticides agroecology sustainable agriculture food policy",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Passer de 3 % à 20 % de la capacité de calcul mondiale représente des centaines de milliards d'euros d'investissements en centres de données, semi-conducteurs et énergie sur 5 à 10 ans, nécessitant un nouvel emprunt commun européen de l'ampleur de NextGenerationEU.",
+        "legalAndEU": "Requiert l'unanimité des 27 États membres au Conseil européen pour créer une nouvelle ressource propre ou un emprunt conjoint, ainsi qu'une compatibilité avec l'AI Act européen.",
+        "timeline": "Horizon 5 à 10 ans pour la négociation budgétaire européenne (prochain cadre financier pluriannuel 2028-2034) et la construction des infrastructures.",
+        "concreteReality": "L'Europe dispose d'atouts (électricité décarbonée en France et dans les pays nordiques, talents scientifiques), mais reste très dépendante des concepteurs de puces américains (Nvidia) et taïwanais (TSMC)."
+      },
+      "evidenceSummary": "Le rapport Draghi sur la compétitivité européenne (2024) et les études de Bruegel confirment le décrochage européen dans la puissance de calcul et le besoin d'investissements publics coordonnés.",
+      "supportingEvidence": "Un financement commun évite la fragmentation entre États membres et réduit la dépendance technologique vis-à-vis des géants numériques américains et chinois.",
+      "contradictingEvidence": "Les centres de données IA consomment massivement de l'électricité et de l'eau ; sans conditionnalité écologique et souveraine, les subventions publiques risquent de profiter surtout aux GAFAM implantés en Europe.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "The future of European competitiveness (Rapport Draghi)",
+          "publisherOrJournal": "Commission européenne",
+          "year": 2024,
+          "url": "https://commission.europa.eu/topics/strengthening-european-competitiveness/eu-competitiveness-looking-ahead_en",
+          "kind": "institution"
+        },
+        {
+          "title": "L'intelligence artificielle : enjeux économiques, souveraineté et emploi",
+          "publisherOrJournal": "France Stratégie / Conseil national du numérique",
+          "year": 2024,
+          "url": "https://www.strategie.gouv.fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato (investissements publics orientés par mission), Kate Crawford (coûts matériels, extractifs et écologiques de l'IA), Shoshana Zuboff (capitalisme de surveillance), Philippe Aghion (innovation et croissance).",
+        "empiricalStudies": "Le rapport Draghi (2024) documente que seulement 3 % à 5 % de la capacité de calcul mondiale pour l'IA est localisée dans l'UE, contre plus de 70 % aux États-Unis et en Chine. L'Agence internationale de l'énergie (AIE) estime que la consommation électrique des centres de données pourrait doubler d'ici 2026-2030.",
+        "normativeAssessment": "Mutualiser l'investissement européen dans l'IA via un emprunt commun est préférable à une dépendance totale aux monopoles privés américains. Cependant, pour servir l'émancipation humaine et la justice écologique, une PIAC doit financer des communs numériques ouverts, protéger les droits des travailleurs face à l'automatisation et imposer des plafonds stricts d'empreinte énergétique et hydrique.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-18",
+      "theme": "Europe",
+      "title": "Gabriel Attal veut augmenter la part européenne des achats de défense français dès le premier budget, puis défendre la même règle au Conseil européen comme condition des financements communs.",
+      "summary": "Gabriel Attal propose d'augmenter dès le premier budget la part des achats d'armement français effectués auprès de fournisseurs européens, puis d'imposer une règle de préférence européenne comme condition d'accès aux financements communs de défense de l'UE.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Les équipements européens peuvent être légèrement plus coûteux à court terme faute d'effets de série par rapport au matériel américain « sur étagère », mais génèrent des retours fiscaux et industriels en Europe.",
+        "legalAndEU": "La France achète déjà majoritairement français/européen ; l'extension de la règle au niveau européen correspond aux débats actuels sur le programme EDIP (European Defence Industry Programme) au Conseil européen.",
+        "timeline": "Applicable dès le prochain projet de loi de finances en France (2027) ; négociation européenne sur 2 à 4 ans face aux réticences des pays très liés aux États-Unis (Pologne, Pays-Bas, Allemagne).",
+        "concreteReality": "De nombreux États membres de l'Est de l'Europe refusent la préférence européenne stricte par crainte de délais de livraison trop longs."
+      },
+      "evidenceSummary": "Les travaux de Bruegel et de l'IRIS montrent que la commande publique coordonnée est le levier le plus efficace pour consolider l'industrie européenne de défense et baisser les coûts unitaires.",
+      "supportingEvidence": "Conditionner les fonds européens à des achats européens évite que les contribuables de l'UE ne subventionnent l'industrie de défense américaine.",
+      "contradictingEvidence": "Des blocages politiques au Conseil peuvent retarder les livraisons urgentes ou créer des tensions entre alliés européens.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "European Defence Industrial Strategy (EDIS) — Commission européenne",
+          "publisherOrJournal": "Commission européenne",
+          "year": 2024,
+          "url": "https://defence-industry-space.ec.europa.eu/eu-defence-industry/edis-our-common-defence-industrial-strategy_en",
+          "kind": "institution"
+        },
+        {
+          "title": "Rebuilding European defence capabilities: industrial and budgetary challenges",
+          "publisherOrJournal": "Bruegel",
+          "year": 2024,
+          "url": "https://www.bruegel.org/analysis",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato (commande publique comme levier d'autonomie industrielle), Dani Rodrik (politique industrielle stratégique), Jean Pisani-Ferry (conditionnalité des financements européens).",
+        "empiricalStudies": "Les données de l'IRIS et de Bruegel montrent que la fragmentation des systèmes d'armes européens (17 types de chars de combat en Europe contre 1 aux États-Unis) engendre des surcoûts massifs de maintenance et de logistique.",
+        "normativeAssessment": "Conditionner les fonds publics européens à une production européenne permet de rationaliser les coûts, de maintenir des emplois industriels qualifiés et de réduire la dépendance géopolitique. Cette orientation reste toutefois tributaire d'un contrôle démocratique rigoureux sur les budgets militaires afin de préserver les financements de la protection sociale et de la transition écologique.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-19",
+      "theme": "Santé & social",
+      "title": "Gabriel Attal veut que l'intelligence artificielle change concrètement la vie quotidienne. Il propose que chaque Français dispose d'un assistant médical IA. Cet outil viendra en appui des médecins, sans les remplacer : il aidera chacun à obtenir un premier conseil et à être mieux orienté dans son parcours de soins.",
+      "summary": "Dans le programme de Gabriel Attal, il est proposé de déployer un assistant médical basé sur l'intelligence artificielle pour chaque Français afin d'améliorer l'orientation dans le parcours de soins.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Le coût englobe le développement ou l'achat de technologies sécurisées, la formation des professionnels de santé et la mise en conformité avec les règles de protection des données de santé.",
+        "legalAndEU": "Le projet doit respecter strictement le Règlement général sur la protection des données (RGPD) et l'AI Act européen régissant les intelligences artificiales à haut risque.",
+        "timeline": "Un déploiement pilote est envisageable à moyen terme (2 à 4 ans), sous réserve de validations éthiques et techniques rigoureuses.",
+        "concreteReality": "Cet outil peut désengorger les urgences et aider dans les déserts médicaux identifiés par la DREES, mais ne remplace pas la nécessité physique de recruter des professionnels de santé."
+      },
+      "evidenceSummary": "Les données de la DREES sur l'offre de soins et les déserts médicaux mettent en évidence une saturation des services d'urgence et une inégalité territoriale d'accès aux médecins, rendant l'innovation technologique attractive sur le papier.",
+      "supportingEvidence": "Les partisans affirment que l'IA peut optimiser l'orientation des patients, réduire les délais d'attente pour un premier avis médical et assister les médecins généralistes.",
+      "contradictingEvidence": "Les critiques et les professionnels de santé alertent sur les risques d'erreurs de diagnostic, la fracture numérique pour certaines populations et la responsabilité juridique en cas de mauvais aiguillage.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Abortion in France’s ‘Medical Deserts’: How Healthcare Professionals Are Contributing to the Production of Territorial Inequalities",
+          "publisherOrJournal": "Population (English Edition)",
+          "year": 2026,
+          "url": "https://doi.org/10.3917/e.popu.pr1.0183",
+          "kind": "study"
+        },
+        {
+          "title": "A French classification to describe medical deserts: a multi-professional approach based on the first contact with the healthcare system",
+          "publisherOrJournal": "International Journal of Health Geographics",
+          "year": 2024,
+          "url": "https://doi.org/10.1186/s12942-024-00366-7",
+          "kind": "study"
+        },
+        {
+          "title": "Access to healthcare for undocumented migrants in France: a critical examination of State Medical Assistance",
+          "publisherOrJournal": "Public Health Reviews",
+          "year": 2016,
+          "url": "https://doi.org/10.1186/s40985-016-0017-4",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen (la santé comme capabilité fondamentale), Ivan Illich (critique de la surmédicalisation et autonomie des patients), Shoshana Zuboff (protection des données intimes et de santé), Esther Duflo (évaluation rigoureuse des outils numériques d'aide à la décision).",
+        "empiricalStudies": "Les études de la DREES et de l'IRDES montrent que plus de 6 millions de Français n'ont pas de médecin traitant et que les déserts médicaux frappent d'abord les zones rurales et les quartiers populaires. Les essais cliniques publiés dans The Lancet Digital Health montrent que les assistants IA peuvent améliorer le triage s'ils sont supervisés, mais présentent des biais algorithmiques selon le genre ou l'origine.",
+        "normativeAssessment": "Déployer un assistant médical IA gratuit peut faciliter l'orientation des patients en l'absence de médecin disponible, mais ne saurait pallier le manque structurel de soignants ni la fermeture de lits hospitaliers. Sur le plan éthique, la confidentialité absolue des données de santé (sous gouvernance publique, hors logique commerciale) et le risque d'accentuer la fracture numérique pour les personnes âgées ou précaires exigent des garanties strictes.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-20",
+      "theme": "Éducation",
+      "title": "nous devons viser moins de 20 élèves par classe comme dans les meilleurs systèmes éducatifs européens.",
+      "summary": "Dans le programme de Gabriel Attal, il est proposé de fixer un objectif de moins de 20 élèves par classe afin d'améliorer la réussite scolaire, en s'inspirant des standards des meilleurs systèmes éducatifs européens.",
+      "searchQuery": "nous devons viser moins élèves",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Le financement nécessite un investissement massif dans le recrutement d'enseignants et la construction d'infrastructures, représentant un coût budgétaire très élevé et une réallocation importante des ressources publiques.",
+        "legalAndEU": "La mesure relève de la compétence exclusive de l'État (Ministère de l'Éducation nationale) et respecte le cadre constitutionnel et les directives de l'Union européenne.",
+        "timeline": "Un déploiement progressif sur une durée de 5 à 10 ans est nécessaire pour former et recruter les effectifs enseignants requis.",
+        "concreteReality": "L'effet pratique attendu est une amélioration de l'attention des élèves et des résultats scolaires, conditionnée toutefois par la disponibilité géographique des enseignants et des locaux."
+      },
+      "evidenceSummary": "Selon les travaux de l'Institut des Politiques Publiques (Antoine Bozio, Julien Grenet), la réduction de la taille des classes a un impact positif mesurable sur la réussite des élèves, en particulier dans les zones défavorisées et en début de scolarité.",
+      "supportingEvidence": "Les partisans de cette mesure s'appuient sur les comparaisons internationales (OCDE) montrant que des effectifs réduits favorisent un meilleur encadrement pédagogique et réduisent l'échec scolaire précoce.",
+      "contradictingEvidence": "Certaines analyses soulignent que le coût marginal d'une baisse uniforme de la taille des classes est élevé par rapport à d'autres politiques éducatives (comme la revalorisation ciblée des enseignants ou le tutorat), avec un effet limité si les enseignants ne sont pas spécifiquement formés aux pédagogies différenciées.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Devons-nous enseigner la grammaire française traditionnelle ou moderne en français langue étrangère à l'Université ?",
+          "publisherOrJournal": "Zenodo (CERN European Organization for Nuclear Research)",
+          "year": 2020,
+          "url": "https://doi.org/10.5281/zenodo.5338565",
+          "kind": "study"
+        },
+        {
+          "title": "Devons-nous légitimer la parité équitable dans les conseils d'administration des entreprises ? L'apport des pratiques camerounaises",
+          "publisherOrJournal": "Journal of Academic Finance",
+          "year": 2017,
+          "url": "https://doi.org/10.59051/joaf.v8i2.101",
+          "kind": "study"
+        },
+        {
+          "title": "Devons-nous consommer moins de sel ?",
+          "publisherOrJournal": "La Presse Médicale",
+          "year": 2012,
+          "url": "https://doi.org/10.1016/j.lpm.2012.02.035",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron (reproduction des inégalités scolaires), Thomas Piketty (investissement éducatif et justice sociale), Esther Duflo (expérimentations sur la taille des classes), François Dubet (égalité des chances et école juste).",
+        "empiricalStudies": "Les évaluations de la DEPP (ministère de l'Éducation nationale) et de l'IPP sur le dédoublement des classes de CP-CE1 en REP/REP+ montrent un gain significatif de 0,15 à 0,25 écart-type en lecture et mathématiques pour les élèves des milieux défavorisés. L'OCDE (PISA) confirme que la France a l'une des moyennes d'élèves par classe les plus élevées d'Europe dans le primaire et le collège.",
+        "normativeAssessment": "Réduire la taille des classes à moins de 20 élèves est une mesure de justice sociale majeure qui améliore directement l'apprentissage des enfants issus des classes populaires et les conditions de travail des enseignants. Sa crédibilité suppose toutefois de revaloriser massivement les salaires et le recrutement des enseignants, en contradiction avec une politique de réduction des effectifs de la fonction publique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "attal-21",
+      "theme": "Éducation",
+      "title": "Après avoir porté une interdiction des réseaux sociaux pour les moins de 15 ans, il souhaite désormais soumettre directement cette question aux Français par référendum afin de permettre l’entrée en vigueur de cette mesure et construire au plus vite une bulle de protection autour de notre jeunesse.",
+      "summary": "Dans le programme de Gabriel Attal, il est proposé de soumettre par référendum l'interdiction des réseaux sociaux pour les mineurs de moins de 15 ans.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Le coût budgétaire se limite à l'organisation de la consultation référendaire, mais son application technique nécessiterait des contrôles d'âge robustes dont le coût incombe aux plateformes.",
+        "legalAndEU": "L'interdiction des plateformes pour les mineurs doit être articulée avec le droit européen (Digital Services Act - DSA) qui encadre la protection des mineurs en ligne sans interdiction générale absolue.",
+        "timeline": "Un référendum pourrait être organisé dans l'année suivant l'élection, suivi d'une mise en œuvre réglementaire sous 12 à 18 mois.",
+        "concreteReality": "L'effet pratique attendu est une protection de la santé mentale des jeunes, mais son efficacité concrète dépend de la capacité technique à imposer une vérification d'âge infaillible (contournable par les VPN)."
+      },
+      "evidenceSummary": "Les études en sciences de l'éducation et en santé publique (dont les travaux de synthèse de la DREES et de la recherche universitaire) alertent sur les impacts négatifs de l'exposition excessive aux écrans sur le développement cognitif et psychologique des adolescents.",
+      "supportingEvidence": "Les partisans de la mesure estiment qu'une législation ferme est nécessaire pour endiguer les phénomènes de cyberharcèlement, d'addiction numérique et de dépression chez les jeunes.",
+      "contradictingEvidence": "Les critiques, appuyées par des experts du numérique, pointent la difficulté technique de mettre en place une vérification d'âge efficace sans compromettre la vie privée des utilisateurs adultes via des mesures intrusives.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Low-Income Students, Human Development and Higher Education in South Africa: Opportunities, Obstacles and Outcomes",
+          "publisherOrJournal": "African Minds eBooks",
+          "year": 2022,
+          "url": "https://doi.org/10.47622/9781928502395",
+          "kind": "study"
+        },
+        {
+          "title": "‘Fitting in’ or ‘standing out’: Working‐class students in UK higher education",
+          "publisherOrJournal": "British Educational Research Journal",
+          "year": 2010,
+          "url": "https://doi.org/10.1080/01411920902878925",
+          "kind": "study"
+        },
+        {
+          "title": "Have Efforts to Improve Higher Education Opportunities for Low-Income Youth Succeeded?",
+          "publisherOrJournal": "Journal of Student Financial Aid",
+          "year": 1996,
+          "url": "https://doi.org/10.55504/0884-9153.1147",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Shoshana Zuboff (économie de l'attention et captation des mineurs par les plateformes), Bernard Stiegler (prolétarisation de l'attention juvénile), Amartya Sen (protection du développement des capabilités de l'enfant).",
+        "empiricalStudies": "Les travaux de l'INSERM, de Santé publique France et de Jonathan Haidt (synthèses sur la santé mentale des adolescents) documentent une corrélation entre l'usage intensif des réseaux sociaux avant 15 ans, les troubles du sommeil, l'anxiété et le cyberharcèlement. En France, les enquêtes ARCOM/Caisse d'Épargne montrent que plus de 60 % des 11-14 ans possèdent un compte malgré la majorité numérique théorique à 15 ans.",
+        "normativeAssessment": "Protéger les mineurs contre les algorithmes addictifs des grandes plateformes numériques est un impératif d'émancipation et de santé publique. Toutefois, l'efficacité passe moins par un référendum symbolique ou une interdiction culpabilisant les familles que par la régulation contraignante des plateformes (interdiction des dark patterns, vérification d'âge respectueuse de la vie privée) et l'éducation critique au numérique à l'école.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-22",
+      "theme": "Éducation",
+      "title": "Gabriel Attal veut rétablir un certificat d'études à la fin du CM2, nécessaire pour pouvoir rentrer au collège. Les élèves qui n'atteignent pas le niveau ne sont ni sanctionnés ni écartés du collège : ils suivent une année passerelle consacrée à la lecture, à l'écriture et au calcul, puis rejoignent la sixième.",
+      "summary": "Gabriel Attal propose de rétablir un certificat d'études à la fin du CM2 conditionnant l'entrée au collège : les élèves n'atteignant pas le niveau requis suivraient une année passerelle centrée sur la lecture, l'écriture et le calcul avant d'entrer en sixième.",
+      "searchQuery": "gabriel attal veut rétablir certificat",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "La création d'une année passerelle mobilise des salles de classe et des enseignants supplémentaires, pour un coût estimé à plusieurs centaines de millions d'euros par an selon le taux d'élèves concernés.",
+        "legalAndEU": "Relève du niveau législatif et réglementaire national (Code de l'éducation), sans contrainte européenne.",
+        "timeline": "Mise en œuvre envisageable sous 1 à 2 ans par décret et loi scolaire.",
+        "concreteReality": "Équivaut de fait à un rétablissement du redoublement en fin de CM2 sous une autre appellation, avec un risque de stigmatisation précoce des élèves concernés."
+      },
+      "evidenceSummary": "La quasi-totalité des recherches internationales en sciences de l'éducation (OCDE, DEPP, Hattie, Cnesco) concluent que le redoublement est inefficace pédagogiquement, coûteux et socialement discriminant.",
+      "supportingEvidence": "Garantir la maîtrise des savoirs fondamentaux avant le collège vise à éviter que des élèves en grande difficulté ne décrochent définitivement en sixième.",
+      "contradictingEvidence": "Les méta-analyses du Cnesco et de l'OCDE montrent que les élèves maintenus ou orientés en classe passerelle progressent moins que ceux promus avec un accompagnement personnalisé et développent un sentiment d'échec scolaire.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Lutter contre les difficultés scolaires : le redoublement et ses alternatives",
+          "publisherOrJournal": "Cnesco (Centre national d'étude des systèmes scolaires)",
+          "year": 2015,
+          "url": "https://www.cnesco.fr/fr/redoublement/",
+          "kind": "study"
+        },
+        {
+          "title": "PISA — L'équité dans l'éducation et les politiques de redoublement",
+          "publisherOrJournal": "OCDE",
+          "year": 2023,
+          "url": "https://www.oecd.org/fr/topics/education.html",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu (l'école comme instance de classement social), Marie Duru-Bellat (effets ségrégatifs des filières et du redoublement), François Dubet (justice scolaire et égalité des chances).",
+        "empiricalStudies": "Les travaux de la DEPP et du Cnesco démontrent qu'à niveau scolaire égal, les enfants d'ouvriers et d'employés ont une probabilité nettement plus élevée de redoubler que les enfants de cadres, et que le redoublement n'apporte aucun gain durable tout en augmentant le risque de décrochage.",
+        "normativeAssessment": "Rétablir un examen couperet en fin de CM2 doublé d'une année passerelle revient à réintroduire une forme de redoublement socialement sélectif. Au lieu de trier et de retarder les élèves en difficulté dès 10 ans, la justice éducative commande de renforcer l'accompagnement précoce dès le CP-CE1 (dédoublements, RASED, pédagogies coopératives).",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-23",
+      "theme": "Éducation",
+      "title": "Gabriel Attal propose d'établir un barème national des sanctions scolaires. La sanction ne repose plus sur une décision individuelle : elle applique un cadre national clair, le même d'un établissement à l'autre, le même pour tous, connu des équipes pédagogiques comme des familles.",
+      "summary": "Gabriel Attal propose d'instaurer un barème national uniforme des sanctions scolaires dans les établissements publics afin que chaque infraction entraîne automatiquement la même sanction partout en France.",
+      "searchQuery": "gabriel attal propose établir barème",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Coût budgétaire quasi nul (circulaire ministérielle ou décret), mais surcharge potentielle des conseils de discipline et des dispositifs d'accueil des élèves exclus.",
+        "legalAndEU": "Modification du Code de l'éducation (partie réglementaire) encadrant la marge d'appréciation des chefs d'établissement et des conseils de discipline.",
+        "timeline": "Applicable dès la rentrée scolaire suivant l'élection (quelques mois).",
+        "concreteReality": "Les équipes éducatives soulignent que l'automaticité prive les enseignants d'une prise en compte du contexte psychologique, familial ou éducatif de chaque élève."
+      },
+      "evidenceSummary": "Les recherches en sociologie de l'éducation et criminologie scolaire (Éric Debarbieux) montrent que les politiques de « tolérance zéro » et de sanctions automatiques augmentent les exclusions sans réduire les violences scolaires.",
+      "supportingEvidence": "Un barème national clarifie les règles pour les familles, soutient l'autorité des enseignants face aux pressions locales et limite les inégalités de traitement entre établissements.",
+      "contradictingEvidence": "L'automaticité des sanctions (notamment les exclusions temporaires ou définitives) désocialise les élèves fragiles et aggrave le décrochage scolaire sans traiter les causes des comportements.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Climat scolaire et prévention des violences à l'école",
+          "publisherOrJournal": "Observatoire international de la violence à l'école / DEPP",
+          "year": 2022,
+          "url": "https://www.education.gouv.fr/climat-scolaire-et-prevention-des-violences-9954",
+          "kind": "institution"
+        },
+        {
+          "title": "Les sanctions et exclusions scolaires : bilan statistique",
+          "publisherOrJournal": "Direction de l'évaluation, de la prospective et de la performance (DEPP)",
+          "year": 2023,
+          "url": "https://www.education.gouv.fr/etudes-et-statistiques-1145",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Éric Debarbieux (climat scolaire et critique de la tolérance zéro), Michel Foucault (logiques disciplinaires), Bernard Charlot (rapport au savoir et sens de la sanction éducative).",
+        "empiricalStudies": "Les évaluations internationales (notamment aux États-Unis sur les politiques de « zero tolerance », American Psychological Association) et les travaux de la DEPP montrent que les sanctions automatiques frappent de manière disproportionnée les élèves des quartiers populaires et les garçons en difficulté scolaire, tout en augmentant le taux d'absentéisme et de déscolarisation.",
+        "normativeAssessment": "Si la clarté des règles et le soutien aux équipes éducatives sont nécessaires, un barème automatique supprime l'individualisation éducative qui est au cœur de la pédagogie. Une école émancipatrice privilégie l'amélioration du climat scolaire, la présence d'adultes formés (AED, CPE, psychologues scolaires) et la justice restaurative plutôt que l'exclusion mécanique.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-24",
+      "theme": "Éducation",
+      "title": "Gabriel Attal veut rétablir les groupes de niveau dès 2027 et les généraliser pour les mathématiques et le français au collège.",
+      "summary": "Gabriel Attal propose de rétablir et généraliser dès 2027 les groupes de niveau en mathématiques et en français pour l'ensemble des classes de collège.",
+      "searchQuery": "gabriel attal veut rétablir groupes",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Généraliser les groupes de niveau à tout le collège nécessite des milliers d'heures d'enseignement supplémentaires (estimées entre 1 et 2 milliards d'euros par an si tous les niveaux de la 6e à la 3e sont couverts sans réduire d'autres matières).",
+        "legalAndEU": "Relève d'arrêtés et de décrets du ministère de l'Éducation nationale.",
+        "timeline": "Déploiement possible dès la rentrée 2027, sous réserve de disposer du vivier d'enseignants de mathématiques et de français (actuellement en déficit de recrutement).",
+        "concreteReality": "Forte opposition des syndicats enseignants et de la recherche pédagogique ; dans les petits collèges ruraux, les moyens manquent pour constituer des groupes réduits."
+      },
+      "evidenceSummary": "Les rapports de l'OCDE (PISA) et du Cnesco montrent de façon convergente que le tri précoce par niveau (ability grouping) creuse les inégalités sociales de réussite sans améliorer le niveau moyen global.",
+      "supportingEvidence": "Les partisans estiment que les groupes homogènes permettent aux enseignants d'adapter le rythme pédagogique aux besoins spécifiques des élèves très faibles ou très avancés.",
+      "contradictingEvidence": "Les groupes faibles concentrent les difficultés sociales et comportementales, entraînent une baisse des attentes pédagogiques et privent les élèves en difficulté de l'effet d'entraînement par les pairs.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Différenciation pédagogique : comment adapter l'enseignement à la réussite de tous les élèves ?",
+          "publisherOrJournal": "Cnesco",
+          "year": 2017,
+          "url": "https://www.cnesco.fr/fr/differenciation-pedagogique/",
+          "kind": "study"
+        },
+        {
+          "title": "Les groupes de niveau au collège : que dit la recherche ?",
+          "publisherOrJournal": "Institut des politiques publiques (IPP) / PSE",
+          "year": 2024,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Marie Duru-Bellat (ségrégation scolaire et effets de composition de classe), Pierre Bourdieu (reproduction des hiérarchies culturelles), François Dubet (critique du tri précoce), John Hattie (méta-analyses sur le tracking).",
+        "empiricalStudies": "Les données PISA de l'OCDE montrent que les systèmes éducatifs les plus performants et les plus équitables (Finlande, Estonie, Canada) retardent le plus possible la séparation des élèves par niveau. Les recherches françaises (Cnesco, DEPP) confirment que la composition sociale et scolaire des groupes de faible niveau génère un « effet Pygmalion négatif ».",
+        "normativeAssessment": "Généraliser les groupes de niveau au collège institue une ségrégation interne qui pénalise les élèves issus des milieux populaires au profit d'un entre-soi des élèves déjà favorisés. L'égalité réelle exige au contraire le maintien de l'hétérogénéité des classes associé à une baisse générale des effectifs par classe et à des moyens de remédiation ciblés.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-25",
+      "theme": "Sécurité",
+      "title": "Gabriel Attal veut instaurer la comparution immédiate pour les mineurs récidivistes, en menant à son terme la loi sur la justice des mineurs interrompue par la dissolution de 2024.",
+      "summary": "Dans le programme de Gabriel Attal, il est prévu d'instaurer la comparution immédiate pour les mineurs récidivistes dans le cadre de la réforme de la justice des mineurs.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Le coût budgétaire implique un renforcement des moyens alloués à la justice, aux services de protection judiciaire de la jeunesse (PJJ) et aux structures de détention pour mineurs.",
+        "legalAndEU": "La mesure doit respecter les principes constitutionnels relatifs à la justice des mineurs (notamment l'atténuation de la responsabilité pénale) ainsi que la Convention internationale des droits de l'enfant (CIDE).",
+        "timeline": "Une mise en œuvre est possible dans un délai de 1 à 2 ans via un projet de loi voté au Parlement.",
+        "concreteReality": "L'effet recherché est une réponse pénale plus rapide pour dissuader la récidive, bien que les professionnels de la justice avertissent sur la saturation des tribunaux et le manque de structures d'accompagnement éducatif."
+      },
+      "evidenceSummary": "Les études statistiques et sociologiques (notamment l'INSEE et les travaux du CEPII par Arnaud Philippe et Jérôme Valette) nuancent les amalgames entre délinquance et immigration, et soulignent que la sévérité des peines a un effet dissuasif limité sur les mineurs si elle ne s'accompagne pas d'un suivi éducatif renforcé.",
+      "supportingEvidence": "Les partisans estiment qu'une réponse judiciaire rapide et ferme est nécessaire pour lutter contre le sentiment d'impunité et endiguer la criminalité juvénile récidiviste.",
+      "contradictingEvidence": "Les critiques, appuyées par de nombreux magistrats et éducateurs, rappellent que la comparution immédiate est inadaptée aux mineurs car elle ne permet pas la réalisation d'évaluations psychologiques et éducatives approfondies, augmentant le risque de récidive par l'incarcération précoce.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Democracy and Proportionality",
+          "publisherOrJournal": "Journal of Political Philosophy",
+          "year": 2010,
+          "url": "https://doi.org/10.1111/j.1467-9760.2008.00316.x",
+          "kind": "study"
+        },
+        {
+          "title": "Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy?",
+          "publisherOrJournal": "Frontiers in Political Science",
+          "year": 2021,
+          "url": "https://doi.org/10.3389/fpos.2020.591983",
+          "kind": "study"
+        },
+        {
+          "title": "Descriptive representation in the British Columbia Citizens' Assembly",
+          "publisherOrJournal": "Designing Deliberative Democracy",
+          "year": 2008,
+          "url": "https://doi.org/10.1017/cbo9780511491177.007",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Laurent Mucchielli (sociologie de la délinquance juvénile et critique du tout-répressif), Loïc Wacquant (pénalisation de la précarité), Robert Castel (désaffiliation et jeunesse populaire), Michel Foucault (justice et discipline).",
+        "empiricalStudies": "Les statistiques du ministère de la Justice (SDSE) et les travaux du CESDIP montrent que l'incarcération rapide et les peines courtes de prison (comparution immédiate) entraînent des taux de récidive supérieurs à ceux des mesures éducatives et de probation structurées. La France a déjà connu une hausse de 30 % de la sévérité pénale envers les mineurs depuis 20 ans sans baisse corrélative de la récidive.",
+        "normativeAssessment": "Étendre la comparution immédiate aux mineurs rompt avec le principe fondamental de l'ordonnance de 1945 faisant primer l'éducatif sur le répressif. Juger des adolescents dans l'urgence sans expertise sociale ni temps de défense nuit aux droits fondamentaux de l'enfant et accélère leur basculement dans des trajectoires de délinquance durable.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-26",
+      "theme": "Sécurité",
+      "title": "Gabriel Attal veut créer un délit de maintien illicite. Les préfets recevront des compétences directes pour ordonner l'expulsion, sans dépendre des lenteurs judiciaires habituelles. Le délit va de pair avec une procédure d'urgence qui impose au juge de statuer sous 48 heures.",
+      "summary": "Dans le programme de Gabriel Attal, il est prévu de créer un délit de maintien illicite permettant aux préfets d'ordonner des expulsions rapides, avec une obligation pour le juge de statuer en urgence sous 48 heures.",
+      "searchQuery": "gabriel attal veut créer délit",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Le coût budgétaire comprend le renforcement des capacités des tribunaux administratifs et des préfectures pour absorber ces procédures d'urgence, ainsi que l'augmentation des mesures d'éloignement.",
+        "legalAndEU": "La création de cette procédure doit se conformer aux exigences constitutionnelles relatives aux droits de la défense et aux garanties fondamentales accordées aux justiciables, ainsi qu'aux directives européennes sur le retour des ressortissants de pays tiers.",
+        "timeline": "Un projet de loi voté au Parlement permettrait une mise en œuvre dans un délai de 1 à 2 ans.",
+        "concreteReality": "L'accélération des procédures vise à rendre les expulsions plus effectives, mais se heurte souvent à des difficultés pratiques (refus des pays d'origine de délivrer les laissez-passer consulaires)."
+      },
+      "evidenceSummary": "Les analyses empiriques sur l'application du droit des étrangers (INSEE, François Héran) indiquent que l'efficacité des mesures d'éloignement dépend moins de l'arsenal répressif national que des accords bilatéraux de réadmission avec les pays tiers.",
+      "supportingEvidence": "Les partisans considèrent que cette mesure est indispensable pour lutter contre les situations de blocage juridique et accélérer le départ des personnes sous obligation de quitter le territoire français (OQTF).",
+      "contradictingEvidence": "Les juristes et associations de défense des droits de l'homme soulignent le risque d'atteintes graves aux droits fondamentaux et l'impossibilité matérielle pour les tribunaux de statuer rigoureusement en 48 heures.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "La responsabilité civile et Internet",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2022,
+          "url": "https://doi.org/10.70675/472a5bfdz1141z4612zb18cze2d7569bf8c9",
+          "kind": "study"
+        },
+        {
+          "title": "L'immobilier, une source de revenus captifs soumise à une fiscalité punitive, confirmant l'inconsistance du droit de propriété",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2023,
+          "url": "https://doi.org/10.70675/11e2c711z7f65z4a1fzb5bezdbfb0380b721",
+          "kind": "study"
+        },
+        {
+          "title": "3. Ce que « créer la vie » veut dire",
+          "publisherOrJournal": "Peut-on créer la vie en laboratoire ?",
+          "year": 2026,
+          "url": "https://doi.org/10.1051/978-2-7598-4012-0.c005",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Danièle Lochak (droit des étrangers et État de droit), Gérard Noiriel (histoire de la mise à l'écart des étrangers), Loïc Wacquant (gestion policière des populations marginalisées), Hannah Arendt (le droit d'avoir des droits).",
+        "empiricalStudies": "Les rapports de la Cimade, du Contrôleur général des lieux de privation de liberté (CGLPL) et de la Cour des comptes (2024) montrent que le taux d'exécution des OQTF (environ 7 % à 10 %) tient principalement aux refus de délivrance de laissez-passer consulaires par les pays d'origine et non à un défaut de sanction pénale. En outre, l'ancien délit de séjour irrégulier avait été censuré par la CJUE (arrêt El Dridi, 2011) avant d'être rétabli partiellement en 2024.",
+        "normativeAssessment": "Créer un délit de maintien illicite confié aux préfets avec un délai judiciaire réduit à 48 heures affaiblit gravement la séparation des pouvoirs et les droits de la défense. En criminalisant la simple présence administrative sur le territoire, cette mesure produit de la précarité et de l'enfermement massif sans résoudre les impasses diplomatiques réelles.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-27",
+      "theme": "Sécurité",
+      "title": "Gabriel Attal veut interconnecter complètement les fichiers de la police, de la gendarmerie, de la justice et de l'Éducation nationale. Une information détenue par l'un doit être disponible pour les autres.",
+      "summary": "Gabriel Attal propose d'interconnecter totalement les fichiers de la police, de la gendarmerie, de la justice et de l'Éducation nationale afin que toute information détenue par l'un de ces services soit immédiatement accessible aux autres.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Coût technique important de mise en compatibilité des systèmes d'information (logiciels de la police, de la justice et de l'Éducation nationale), estimé à plusieurs centaines de millions d'euros.",
+        "legalAndEU": "Se heurte frontalement à la jurisprudence du Conseil constitutionnel sur le droit au respect de la vie privée (art. 2 DDHC), au RGPD européen et aux avis constants de la CNIL exigeant le cloisonnement des données scolaires et policières.",
+        "timeline": "Probable censure constitutionnelle ou européenne en l'état ; tout partage ciblé nécessite une loi organique ou ordinaire très encadrée (2 à 3 ans).",
+        "concreteReality": "Les personnels de l'Éducation nationale (enseignants, CPE, assistantes sociales) refusent massivement de devenir des auxiliaires de police, ce qui détruirait la relation de confiance avec les élèves et les familles."
+      },
+      "evidenceSummary": "La CNIL et le Défenseur des droits rappellent de manière constante que le principe de finalité des traitements de données interdit la fusion indifférenciée de fichiers scolaires, sociaux, policiers et judiciaires.",
+      "supportingEvidence": "Les partisans soutiennent qu'un meilleur partage d'information sur les signaux faibles (radicalisation, harcèlement, violences intrafamiliales) permettrait d'agir plus vite pour protéger les victimes.",
+      "contradictingEvidence": "La confusion entre mission éducative et surveillance policière stigmatise les enfants dès le plus jeune âge, viole le secret professionnel et expose à des fuites ou erreurs de fichage irréversibles.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les fichiers de police et le respect de la vie privée — Délibérations et bilans",
+          "publisherOrJournal": "CNIL (Commission nationale de l'informatique et des libertés)",
+          "year": 2024,
+          "url": "https://www.cnil.fr/fr/police-justice-securite",
+          "kind": "institution"
+        },
+        {
+          "title": "Droits de l'enfant et protection des données personnelles à l'école",
+          "publisherOrJournal": "Défenseur des droits",
+          "year": 2023,
+          "url": "https://www.defenseurdesdroits.fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault (société disciplinaire et surveillance panoptique), Shoshana Zuboff (accumulation et croisement des données personnelles), Antoinette Rouvroy (gouvernementalité algorithmique et présomption de culpabilité).",
+        "empiricalStudies": "Les rapports de la CNIL et de la Cour des comptes sur les grands fichiers policiers (TAJ, FPR) révèlent des taux d'erreurs et de données obsolètes importants. Les travaux sociologiques sur le travail social montrent que la rupture du secret professionnel éloigne les familles vulnérables des services d'aide et de soin.",
+        "normativeAssessment": "Interconnecter sans cloisonnement les fichiers scolaires avec ceux de la police et de la justice constitue une atteinte grave aux libertés publiques, à la protection de l'enfance et au secret professionnel. L'école doit rester un sanctuaire émancipateur fondé sur la confiance éducative et non un avant-poste de fichage policier.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-28",
+      "theme": "Sécurité",
+      "title": "Gabriel Attal veut faire rédiger dès 2027 un nouveau Livre blanc de la défense nationale. Il posera les fondements de la future loi de programmation militaire, autour de trois priorités : innover, accélérer, coopérer.",
+      "summary": "Gabriel Attal propose la rédaction dès 2027 d'un nouveau Livre blanc de la défense nationale servant de socle à la future Loi de programmation militaire (LPM), structuré autour de trois axes : innover, accélérer et coopérer.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "La rédaction du Livre blanc a un coût administratif marginal, mais ses conclusions orienteront une nouvelle LPM dépassant probablement les 413 Md€ de la LPM 2024-2030 (cible souvent évoquée à 2,5 % - 3 % du PIB).",
+        "legalAndEU": "Prérogative classique de l'exécutif et du Parlement (vote de la LPM), en articulation avec la Boussole stratégique de l'Union européenne et les engagements OTAN.",
+        "timeline": "6 à 12 mois dès 2027 pour la commission du Livre blanc, suivi du vote d'une nouvelle LPM en 2028.",
+        "concreteReality": "Le dernier Livre blanc date de 2013 (remplacé par des Revues stratégiques en 2017 et 2022) ; une mise à jour doctrinale complète répond aux évolutions géopolitiques (guerre en Ukraine, drones, espace, cyber)."
+      },
+      "evidenceSummary": "Les auditions parlementaires et les analyses de la FRS (Fondation pour la recherche stratégique) soulignent la nécessité d'actualiser la doctrine de défense face aux conflits de haute intensité et aux menaces hybrides.",
+      "supportingEvidence": "Un Livre blanc associe parlementaires, experts et alliés pour donner une visibilité pluriannuelle à l'outil de défense et à la base industrielle.",
+      "contradictingEvidence": "Le risque récurrent des Livres blancs est d'empiler les ambitions capacitaires sans arbitrer les financements réels, entraînant des « bosses budgétaires » ou des coupes sur d'autres ministères.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Revue nationale stratégique — Actualisation de la doctrine de défense",
+          "publisherOrJournal": "Secrétariat général de la défense et de la sécurité nationale (SGDSN)",
+          "year": 2022,
+          "url": "https://www.sgdsn.gouv.fr/publications/revue-nationale-strategique-2022",
+          "kind": "institution"
+        },
+        {
+          "title": "Les budgets de défense en France et en Europe : soutenabilité et priorités",
+          "publisherOrJournal": "Cour des comptes / IFRI",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Raymond Aron (relations internationales et réalisme stratégique), Mary Kaldor (sécurité humaine), Jean Pisani-Ferry (arbitrages budgétaires entre défense, climat et protection sociale).",
+        "empiricalStudies": "Les rapports de la Cour des comptes sur l'exécution des Lois de programmation militaire montrent que les hausses rapides de crédits militaires se heurtent souvent à des goulots d'étranglement industriels (inflation des prix d'armement) et posent un défi majeur de financement dans un contexte de déficit public supérieur à 5 % du PIB.",
+        "normativeAssessment": "Réviser la doctrine stratégique nationale dans un cadre parlementaire transparent est légitime face à la dégradation du contexte international. Toutefois, cet exercice doit intégrer pleinement la sécurité climatique et humaine, soumettre les exportations d'armes à un contrôle démocratique strict et éviter que la hausse des dépenses militaires ne serve de prétexte à l'austérité sociale.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-29",
+      "theme": "Sécurité",
+      "title": "Gabriel Attal veut instaurer la perpétuité réelle pour les auteurs de viols en série et les prédateurs sexuels les plus dangereux. Les peines encourues pour les viols en série doivent être alourdies et une circulaire pénale doit demander aux procureurs de toujours requérir la prison ferme pour les actes de pédocriminalité en série, partout en France.",
+      "summary": "Gabriel Attal propose d'instaurer la perpétuité réelle (incompressible) pour les auteurs de viols en série et les prédateurs sexuels les plus dangereux, d'alourdir les peines encourues et d'imposer par circulaire pénale aux procureurs de requérir systématiquement de la prison ferme pour les actes de pédocriminalité en série.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "L'allongement des détentions aggrave la surpopulation carcérale (déjà supérieure à 125 % en maisons d'arrêt) et nécessite des places supplémentaires ou des unités spécialisées de suivi socio-judiciaire.",
+        "legalAndEU": "La perpétuité incompressible existe déjà en France pour certains crimes (assassinats de mineurs précédés de viols, terrorisme). La Cour européenne des droits de l'homme (CEDH, arrêt Vinter) interdit toutefois la perpétuité sans aucune possibilité de réexamen après 25-30 ans (art. 3 CEDH).",
+        "timeline": "Circulaire pénale applicable immédiatement ; réforme du Code pénal votable en 6 à 12 mois.",
+        "concreteReality": "Les magistrats soulignent qu'une circulaire imposant des réquisitions systématiques heurte le principe d'individualisation des peines et que la prévention de la récidive repose aussi sur les soins psychiatriques en détention."
+      },
+      "evidenceSummary": "Les données du ministère de la Justice et de l'ONDRP montrent que l'immense majorité des violences sexuelles ne font pas l'objet de plaintes ou sont classées sans suite faute de moyens d'enquête, bien plus que par clémence des juges.",
+      "supportingEvidence": "La société attend une protection absolue face aux prédateurs sexuels récidivistes et une reconnaissance forte de la gravité des violences pédocriminelles.",
+      "contradictingEvidence": "La perpétuité sans espoir de réexamen contrevient à la jurisprudence de la CEDH ; par ailleurs, la lutte contre les violences sexuelles exige surtout des moyens pour les brigades de protection des mineurs, la justice et la prévention.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les violences sexuelles : traitement judiciaire et récidive",
+          "publisherOrJournal": "Ministère de la Justice (SDSE)",
+          "year": 2024,
+          "url": "https://www.justice.gouv.fr/documentation/etudes-et-statistiques",
+          "kind": "institution"
+        },
+        {
+          "title": "Arrêt Vinter et autres c. Royaume-Uni — Perpétuité incompressible et article 3",
+          "publisherOrJournal": "Cour européenne des droits de l'homme (CEDH)",
+          "year": 2013,
+          "url": "https://hudoc.echr.coe.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Badinter (humanisme pénal et fonction de réinsertion de la peine), Michel Foucault (critique de la perpétuité carcérale), Dorothée Dussy et Luc Boltanski (sociologie des violences sexuelles et de l'inceste).",
+        "empiricalStudies": "Les enquêtes de victimation (GENESE / INSEE) et les bilans du ministère de la Justice montrent que moins de 1 % des viols aboutissent à une condamnation en France, principalement par manque de moyens d'investigation, de formation des services enquêteurs et de délais judiciaires excessifs (plusieurs années d'instruction). Par ailleurs, les études criminologiques montrent que le suivi médico-psychologique réduit davantage la récidive sexuelle que la seule durée carcérale.",
+        "normativeAssessment": "La protection des enfants et des femmes contre les violences sexuelles est un impératif moral absolu. Toutefois, la réponse par une « perpétuité réelle » heurte le principe d'humanité et le droit européen (droit au réexamen), tandis que l'inflation pénale détourne l'attention des besoins urgents : moyens massifs pour la justice, formation des policiers à l'accueil des victimes, prévention à l'école et soins psychiatriques.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "attal-30",
+      "theme": "Immigration",
+      "title": "Je veux aussi réformer les règles de Schengen : les pays doivent pouvoir refouler des personnes en situation irrégulière à leurs frontières et un pays ne devrait pas décider unilatéralement de régularisations massives impactant ses voisins.",
+      "summary": "Dans le programme de Gabriel Attal, il est souhaité de réformer les règles de l'espace Schengen pour permettre le refoulement aux frontières nationales en situation irrégulière et interdire les régularisations massives unilatérales.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Le coût inclut le renforcement des contrôles aux frontières intérieures et la mobilisation accrue des forces de sécurité.",
+        "legalAndEU": "La mesure entre en contradiction directe avec les traités de l'UE et le code frontières Schengen, nécessitant une refonte profonde du droit européen de la libre circulation.",
+        "timeline": "Un délai de 3 à 5 ans est nécessaire pour négocier une telle révision avec les partenaires européens.",
+        "concreteReality": "Le rétablissement durable de contrôles aux frontières intérieures risque de perturber la fluidité des échanges économiques et la circulation des travailleurs transfrontaliers au sein du marché unique."
+      },
+      "evidenceSummary": "Les études du CEPII (Arnaud Philippe & Jérôme Valette) et de l'INSEE (François Héran) montrent que les flux migratoires et les politiques d'asile doivent être analysés à l'échelle macroéconomique et globale, l'autonomie unilatérale aux frontières intérieures se heurtant à l'interdépendance européenne.",
+      "supportingEvidence": "Les partisans estiment qu'un contrôle renforcé des frontières extérieures et la possibilité de mesures nationales d'urgence sont indispensables pour restaurer la sécurité et la maîtrise des flux.",
+      "contradictingEvidence": "Les critiques soulignent que remettre en cause Schengen fragilise l'un des piliers majeurs de la construction européenne et engendre des coûts logistiques et économiques considérables.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Shift-Share Instruments and the Impact of Immigration",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 2018,
+          "url": "https://doi.org/10.3386/w24285",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt (droit d'asile et statut des personnes sans État), Seyla Benhabib (droits des migrants et hospitalité cosmopolitique), François Héran (démographie et politiques migratoires européennes), Danièle Lochak (droit d'asile européen).",
+        "empiricalStudies": "Les données d'Eurostat et de l'OCDE montrent que la majorité des flux migratoires vers la France sont réguliers (études, travail, famille) et que les refoulements systématiques aux frontières intérieures de Schengen augmentent la mortalité aux passages dangereux (Alpes, Manche) sans réduire durablement les arrivées. La CJUE a rappelé à plusieurs reprises que le rétablissement permanent des contrôles aux frontières intérieures viole le Code frontières Schengen.",
+        "normativeAssessment": "Autoriser le refoulement unilatéral aux frontières intérieures et entraver les régularisations de travailleurs déjà intégrés dans l'économie porte atteinte au droit d'asile (principe de non-refoulement) et à la dignité humaine. Plutôt que de durcir les frontières intérieures, une approche solidaire et rationnelle repose sur la solidarité européenne d'accueil, des voies légales sûres et l'accès au droit au travail.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-31",
+      "theme": "Immigration",
+      "title": "Gabriel Attal veut durcir les exigences de revenus, de logement et de durée de résidence pour demander le regroupement familial. L'immigration familiale doit être réduite au profit de l'immigration professionnelle, avec une « préférence travail » inscrite dans la Constitution et des quotas votés tous les deux ans par le Parlement.",
+      "summary": "Gabriel Attal propose de durcir les conditions de ressources, de logement et de durée de résidence pour le regroupement familial, tout en inscrivant une « préférence travail » dans la Constitution et en instaurant des quotas migratoires votés tous les deux ans par le Parlement.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Coût administratif d'instruction accru dans les préfectures et risques de contentieux devant le Conseil d'État et la CJUE.",
+        "legalAndEU": "Le droit de mener une vie familiale normale est protégé par la Constitution (Préambule de 1946), l'article 8 de la CEDH et la directive européenne 2003/86/CE sur le regroupement familial. Même une révision constitutionnelle française ne lèverait pas les engagements européens (CEDH, UE).",
+        "timeline": "Révision constitutionnelle longue et incertaine (2 à 3 ans) ; forte probabilité d'invalidation ou de blocage au titre des traités européens.",
+        "concreteReality": "En France, le regroupement familial stricto sensu ne représente qu'environ 10 000 à 12 000 titres de séjour par an sur plus de 320 000 ; son durcissement isole les travailleurs étrangers déjà présents."
+      },
+      "evidenceSummary": "Les travaux de l'INED (François Héran) et de l'OCDE montrent que le regroupement familial favorise l'intégration linguistique, scolaire et professionnelle des travailleurs immigrés à moyen terme.",
+      "supportingEvidence": "Les partisans mettent en avant l'objectif de limiter les arrivées de personnes inactives et d'orienter l'immigration vers les besoins du marché du travail.",
+      "contradictingEvidence": "Restreindre la vie familiale des travailleurs étrangers précarise leur intégration, crée des discriminations juridiques et se heurte aux droits fondamentaux protégés par la CEDH.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'immigration familiale en France : réalités statistiques et enjeux d'intégration",
+          "publisherOrJournal": "INED (Institut national d'études démographiques)",
+          "year": 2023,
+          "url": "https://www.ined.fr/fr/tout-savoir-population/memos-demo/focus/immigration-en-france/",
+          "kind": "study"
+        },
+        {
+          "title": "Perspectives des migrations internationales — France",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/fr/migrations/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser (justice comme reconnaissance et parité de participation), François Héran (sociologie démographique de l'immigration familiale), Danièle Lochak (droits fondamentaux et vie familiale), Abdelmalek Sayad (la réduction utilitariste du migrant à sa seule force de travail).",
+        "empiricalStudies": "Les statistiques du ministère de l'Intérieur et de l'INED montrent que le regroupement familial est déjà très minoritaire et soumis à des seuils stricts (SMIC, surface de logement, 18 mois de séjour). Les études de l'OCDE et de l'IPP montrent que la présence de la famille stabilise l'emploi et réduit les transferts de fonds hors du pays d'accueil.",
+        "normativeAssessment": "Réduire l'immigration à une pure « préférence travail » en restreignant le droit à la vie familiale reproduit ce qu'Abdelmalek Sayad analysait comme une vision strictement utilitariste des travailleurs étrangers. Priver des personnes qui cotisent et travaillent en France du droit de vivre avec leur conjoint et leurs enfants est contraire à l'égale dignité humaine et fragilise la cohésion sociale.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-32",
+      "theme": "Immigration",
+      "title": "Gabriel Attal veut mettre en place une immigration choisie par système à points, inspirée du système canadien. Les critères sont simples : une offre d'emploi stable, un logement, parler français, connaître et respecter nos valeurs.",
+      "summary": "Gabriel Attal propose d'instaurer une immigration choisie par système à points inspiré du modèle canadien, reposant sur une offre d'emploi stable, un logement, la maîtrise du français et l'adhésion aux valeurs de la République.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Déploiement d'une plateforme administrative d'évaluation des dossiers et de tests linguistiques à l'étranger, impliquant des moyens consulaires et préfectoraux supplémentaires.",
+        "legalAndEU": "L'immigration de travail relève largement de la compétence nationale, mais la France ne peut appliquer un système à points ni aux citoyens européens (libre circulation) ni aux demandeurs d'asile ou au regroupement familial protégé par le droit européen.",
+        "timeline": "2 ans pour légiférer et réorganiser les procédures consulaires et l'OFII.",
+        "concreteReality": "Le système canadien fonctionne dans un pays sans libre circulation continentale et avec des salaires d'entrée élevés ; en France, de nombreux métiers en tension (aide à domicile, BTP, hôtellerie, agriculture) peinent déjà à recruter aux salaires actuels."
+      },
+      "evidenceSummary": "Les analyses du CEPII et de l'OCDE montrent que la transposition du modèle canadien à l'Europe est limitée par le poids des droits fondamentaux (asile, famille) et la libre circulation Schengen.",
+      "supportingEvidence": "Un système à points transparent offre une lisibilité aux employeurs et aux candidats à l'immigration professionnelle tout en valorisant la maîtrise de la langue.",
+      "contradictingEvidence": "Exiger dès l'origine un logement et un emploi stable avant l'arrivée crée un cercle vicieux bureaucratique et exclut les secteurs essentiels à bas salaires où les employeurs recrutent peu à distance.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les politiques d'immigration choisie : enseignements du modèle canadien",
+          "publisherOrJournal": "CEPII (Centre d'études prospectives et d'informations internationales)",
+          "year": 2023,
+          "url": "https://www.cepii.fr/CEPII/fr/publications/lettre.asp",
+          "kind": "study"
+        },
+        {
+          "title": "Recruiting Immigrant Workers: Canada & European Comparisons",
+          "publisherOrJournal": "OCDE",
+          "year": 2023,
+          "url": "https://www.oecd.org/fr/migrations/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Christian Dustmann et David Card (économie du travail et intégration des migrants), François Héran (comparaison Europe–Canada), Amartya Sen (accès aux capabilités linguistiques et professionnelles), Gérard Noiriel (histoire de la sélection migratoire).",
+        "empiricalStudies": "Les recherches du CEPII et de l'OCDE montrent que même au Canada, les travailleurs sélectionnés par points connaissent fréquemment un déclassement professionnel faute de reconnaissance des diplômes, et que la pénurie de main-d'œuvre dans les services essentiels (soin, construction) n'est pas résolue par des critères élitistes.",
+        "normativeAssessment": "Si l'apprentissage du français et la transparence des critères d'accueil sont positifs pour l'émancipation des nouveaux arrivants, un système à points calqué sur la seule rentabilité économique immédiate (logement + emploi stable préalables) trie les êtres humains selon leur capital financier et scolaire, tout en ignorant les besoins réels des métiers essentiels et en entretenant le travail sans statut pour les autres.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "attal-33",
+      "theme": "Immigration",
+      "title": "Gabriel Attal propose que, tous les deux ans, les partenaires sociaux identifient les besoins de l'économie. Le Parlement votera ensuite des quotas limitatifs, fixés par métier, par origine géographique et par nationalité.",
+      "summary": "Gabriel Attal propose que les partenaires sociaux identifient tous les deux ans les besoins économiques de main-d'œuvre, sur la base desquels le Parlement voterait des quotas migratoires limitatifs fixés par métier, par origine géographique et par nationalité.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://attalpresident.fr/programme",
+      "feasibility": {
+        "budget": "Coût administratif de concertation biennale et de suivi statistique des quotas par préfecture.",
+        "legalAndEU": "Des quotas fixés « par origine géographique et par nationalité » se heurtent frontalement au principe constitutionnel d'égalité et de non-discrimination (art. 1er de la Constitution, jurisprudence du Conseil constitutionnel qui a déjà censuré les quotas annuels en 2024 en tant que cavaliers et souligné les limites constitutionnelles) ainsi qu'aux accords bilatéraux existants.",
+        "timeline": "Probable censure constitutionnelle et contentieux européen sur les critères de nationalité et d'origine géographique.",
+        "concreteReality": "Les tentatives de quotas par métier (listes de métiers en tension) ont déjà montré leur lourdeur administrative et leur décalage avec la réactivité des entreprises."
+      },
+      "evidenceSummary": "Les économistes du travail (CEPII, DARES) soulignent que des quotas rigides votés tous les deux ans s'adaptent mal aux fluctuations conjoncturelles et favorisent le recours au travail informel.",
+      "supportingEvidence": "Associer les partenaires sociaux à l'identification des besoins sectoriels permet d'ancrer la politique migratoire dans les réalités de l'emploi.",
+      "contradictingEvidence": "Introduire des plafonds par « origine géographique et nationalité » institue une discrimination institutionnelle contraire aux principes républicains et aux engagements internationaux de la France.",
+      "sources": [
+        {
+          "title": "Source officielle — Gabriel Attal (Renaissance)",
+          "publisherOrJournal": "Renaissance",
+          "year": null,
+          "url": "https://attalpresident.fr/programme",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Gabriel Attal (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/attal/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les métiers en tension et le recours à la main-d'œuvre étrangère",
+          "publisherOrJournal": "DARES (Ministère du Travail)",
+          "year": 2024,
+          "url": "https://dares.travail-emploi.gouv.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Immigration et marché du travail : les effets économiques des quotas",
+          "publisherOrJournal": "CEPII / France Stratégie",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/publications",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Gérard Noiriel (histoire des discriminations par nationalité), Danièle Lochak (principe d'égalité et droit des étrangers), Christian Dustmann et Giovanni Peri (effets économiques de l'immigration sur les salaires et l'emploi), John Rawls (égalité des libertés de base).",
+        "empiricalStudies": "Les études empiriques de David Card, Christian Dustmann et du CEPII montrent que l'immigration de travail n'entraîne pas de baisse globale des salaires des natifs et comble des pénuries structurelles documentées par la DARES. Par ailleurs, la décision du Conseil constitutionnel n° 2023-863 DC rappelle les exigences strictes encadrant les politiques migratoires.",
+        "normativeAssessment": "Fixer des quotas discriminatoires par origine géographique et par nationalité rompt avec le principe universaliste d'égalité devant la loi et expose à des dérives xénophobes. Sur le plan social, les travailleurs étrangers présents sur le territoire doivent bénéficier de l'égalité des droits sociaux et salariaux avec les autres travailleurs afin d'empêcher tout dumping social.",
+        "normativeVerdict": "Critique"
+      }
+    }
+  ]
+}

@@ -1071,28 +1071,7 @@ struct PoliticsView: View {
     }
 
     private func resolvePoliticsTheme(for proposal: PolicyProposal) -> PoliticsTheme? {
-        if let direct = proposal.politicsTheme {
-            return direct
-        }
-        let normalized = proposal.theme
-            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-
-        for theme in PoliticsTheme.allCases where theme != .all {
-            let normalizedDisplay = theme.displayName
-                .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
-            if normalized == theme.rawValue || normalized == normalizedDisplay {
-                return theme
-            }
-        }
-
-        if normalized.contains("econom") || normalized.contains("fisc") { return .economie }
-        if normalized.contains("energ") || normalized.contains("climat") || normalized.contains("ecolog") { return .energie }
-        if normalized.contains("social") || normalized.contains("retrait") { return .social }
-        if normalized.contains("securit") || normalized.contains("immigr") { return .securite }
-        if normalized.contains("europ") || normalized.contains("internation") { return .europe }
-        if normalized.contains("sant") || normalized.contains("educat") { return .sante }
-        return nil
+        proposal.politicsTheme
     }
 
     private func spectrumColor(for label: String) -> Color {
@@ -1116,8 +1095,11 @@ struct PoliticsView: View {
         case "tondelier": return Color(red: 0.21, green: 0.56, blue: 0.38)
         case "glucksmann", "cazeneuve": return Color(red: 0.85, green: 0.42, blue: 0.54)
         case "attal": return Color(red: 0.42, green: 0.36, blue: 0.65)
+        case "villepin": return Color(red: 94.0 / 255.0, green: 106.0 / 255.0, blue: 158.0 / 255.0)
         case "philippe": return Color(red: 0.30, green: 0.51, blue: 0.72)
         case "retailleau", "bertrand": return Color(red: 0.16, green: 0.35, blue: 0.60)
+        case "lisnard": return Color(red: 34.0 / 255.0, green: 74.0 / 255.0, blue: 130.0 / 255.0)
+        case "dupont-aignan": return Color(red: 24.0 / 255.0, green: 49.0 / 255.0, blue: 83.0 / 255.0)
         case "le-pen": return Color(red: 0.11, green: 0.22, blue: 0.39)
         case "zemmour": return Color(red: 0.07, green: 0.14, blue: 0.26)
         default: return spectrumColor(for: party.spectrumLabel)

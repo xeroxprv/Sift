@@ -1,0 +1,1551 @@
+{
+  "id": "cazeneuve",
+  "name": "La Convention",
+  "shortName": "La Convention",
+  "leader": "Bernard Cazeneuve",
+  "spectrumLabel": "Centre gauche",
+  "officialProgramUrl": "https://bc2027.fr/",
+  "proposals": [
+    {
+      "id": "cazeneuve-01",
+      "theme": "Économie",
+      "title": "La dignité garantie — le logement : pour faire baisser les prix, grand plan de constructions et de rénovations, à la fois social et écologique, soutenu par des mécanismes innovants d'accession à la propriété.",
+      "summary": "Dans le programme de Bernard Cazeneuve, un grand plan de construction et de rénovation thermique et sociale des logements est engagé pour faire baisser les prix immobiliers et répondre à l'urgence climatique.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le financement nécessite des investissements publics massifs et ciblés, combinant subventions de l'État, prêts bonifiés et fléchage de l'épargne réglementée, avec un effet redistributif favorable aux ménages modestes locataires ou accédants.",
+        "legalAndEU": "Le cadre juridique implique des modifications des règles d'urbanisme (ZAN, lois SRU) et le respect des directives européennes sur la performance énergétique des bâtiments (DPE).",
+        "timeline": "Un horizon de 5 à 10 ans est nécessaire pour monter en charge et observer des impacts tangibles sur le parc immobilier et les prix.",
+        "concreteReality": "Sur le terrain, la réussite dépend de la capacité de la filière BTP à absorber la charge de travail et de la coopération étroite avec les collectivités locales pour la délivrance des permis."
+      },
+      "evidenceSummary": "Les travaux de l'ADEME dans son scénario Transitions 2050 montrent qu'une rénovation globale et ambitieuse du parc immobilier est indispensable pour atteindre la neutralité carbone tout en réduisant la précarité énergétique.",
+      "supportingEvidence": "Les analyses de l'ADEME et les rapports du GIEC soulignent que l'investissement public dans l'efficacité énergétique du bâtiment génère des co-bénéfices sanitaires, économiques et écologiques majeurs.",
+      "contradictingEvidence": "Des études économiques soulignent les risques de tensions inflationnistes sur les matériaux de construction et les coûts élevés pour les finances publiques si le levier de l'investissement privé n'est pas pleinement activé.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Gabriel Zucman (analyse des inégalités patrimoniales liées à l'immobilier), Amartya Sen (le logement décent comme capabilité fondamentale), David Harvey (critique de la financiarisation urbaine) et Pierre Bourdieu (les structures sociales de l'économie et du marché de la maison individuelle).",
+        "empiricalStudies": "Les données de l'INSEE montrent que le logement représente le premier poste de dépense contrainte des ménages (environ 28 % du revenu des locataires du parc privé). Les travaux de l'OFCE et de l'ADEME (Transitions 2050) établissent que la construction de logements sociaux et la rénovation thermique globale réduisent simultanément les émissions de CO2 et la précarité énergétique, qui touche plus de 12 millions de personnes en France.",
+        "normativeAssessment": "Cette proposition répond directement à un impératif de justice sociale et écologique : garantir un toit digne et sobre en énergie soustrait un besoin vital à la spéculation foncière et protège les ménages modestes contre la hausse des coûts de l'énergie. L'efficacité émancipatrice du plan dépend toutefois d'une maîtrise publique du foncier (organismes de foncier solidaire, encadrement des loyers) afin que les aides publiques ne soient pas captées par la rente immobilière.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-02",
+      "theme": "Économie",
+      "title": "La dignité garantie — la précarité : simplifier, unifier, automatiser les aides fondamentales.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la lutte contre la précarité passe par la simplification, l'unification et l'automatisation des aides sociales fondamentales.",
+      "searchQuery": "dignité garantie précarité simplifier unifier",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "La mesure est neutre ou génératrice d'économies de gestion à terme, bien qu'elle puisse accroître le taux de recours effectif aux prestations (effet de clamour) et donc augmenter les décaissements totaux de l'État.",
+        "legalAndEU": "La réforme demande d'importants travaux d'interopérabilité des systèmes d'information administratifs dans le respect du RGPD et du droit national.",
+        "timeline": "Un chantier technique et réglementaire lourd de 2 à 4 ans est requis pour interconnecter les bases de données (Caf, Pôle Emploi, impôts).",
+        "concreteReality": "L'automatisation réduit le non-recours aux droits mais exige une fiabilisation rigoureuse des données pour éviter les indus ou les ruptures de versement."
+      },
+      "evidenceSummary": "Les études sur la pauvreté et l'accès aux droits (Kerleau & Outin, 2013) montrent que la complexité administrative et le non-recours constituent des freins majeurs à l'efficacité des politiques de lutte contre la précarité.",
+      "supportingEvidence": "Les travaux empiriques sur le versement automatique des prestations soulignent son efficacité immédiate pour réduire le taux de pauvreté monétaire des ménages les plus fragiles.",
+      "contradictingEvidence": "Les experts en politiques publiques pointent le défi technique de la mise en œuvre et le risque d'un coût budgétaire supérieur aux prévisions en raison de la levée du non-recours.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pauvreté en emploi en France : comment la mesurer, comment la réduire ?",
+          "publisherOrJournal": "OpenAlex",
+          "year": 2013,
+          "url": "https://doi.org/10.4000/books.cirac.324",
+          "kind": "study"
+        },
+        {
+          "title": "Réflexion éthique et institutionnalisation de l’éthique",
+          "publisherOrJournal": "Éthique & Santé",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.etiqe.2010.10.004",
+          "kind": "study"
+        },
+        {
+          "title": "Reconnaissance sociale et dignité des parents d'enfants placés",
+          "publisherOrJournal": "L'Harmattan",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/har.thier.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Précarité, dignité, accès aux soins",
+          "publisherOrJournal": "Soins Gérontologie",
+          "year": 2020,
+          "url": "https://doi.org/10.1016/j.sger.2019.12.005",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et Martha Nussbaum (approche par les capabilités et effectivité des droits), Robert Castel (désaffiliation sociale et protection rapprochée), Philippe Warin (théoricien du non-recours aux droits sociaux) et John Rawls (priorité aux plus défavorisés selon le principe de différence).",
+        "empiricalStudies": "Selon la DREES et l'ODENORE, le taux de non-recours dépasse 30 % pour le RSA et atteint des niveaux similaires pour la prime d'activité ou le minimum vieillesse. Les expérimentations de « solidarité à la source » évaluées par la CNAF et l'IPP montrent que le pré-remplissage et l'automatisation réduisent fortement l'exclusion administrative et les indus.",
+        "normativeAssessment": "Automatiser et unifier les aides fondamentales constitue un progrès majeur d'émancipation et de dignité : cela met fin à la stigmatisation bureaucratique des personnes précaires et rétablit l'universalité effective des droits inscrits dans la loi. L'enjeu normatif central reste d'éviter que l'automatisation ne s'accompagne d'une conditionnalité punitive ou d'une déshumanisation de l'accompagnement social pour les personnes éloignées du numérique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-03",
+      "theme": "Économie",
+      "title": "Sauver le modèle social — les retraites, quatre principes : durée de cotisation plutôt que recul de l'âge légal, en reprenant sur des bases nouvelles et négociées la trajectoire d'allongement de 2014 ; pénibilité rétablie (postures contraignantes, port de charges, vibrations, risques chimiques), ouvrant droit au départ anticipé ; cohérence rendue au dispositif des carrières longues ; emploi des seniors : aménagement des postes, retraites progressives, sanctions contre les discriminations à l'embauche, accompagnement des transitions, et liberté de travailler plus longtemps pour qui le souhaite.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la réforme des retraites privilégie la durée de cotisation plutôt que le recul de l'âge légal, rétablit les critères de pénibilité supprimés, restaure la cohérence des carrières longues et renforce l'emploi des seniors.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le maintien d'un âge légal plus bas et le rétablissement de quatre critères de pénibilité accroissent les dépenses de pension à court terme (plusieurs milliards d'euros par an selon les scénarios du COR), nécessitant un financement par l'allongement négocié de la durée de cotisation, la hausse de l'emploi des seniors et d'éventuelles recettes dédiées.",
+        "legalAndEU": "La mesure relève d'une loi de financement de la Sécurité sociale (LFSS) et d'une concertation avec les partenaires sociaux ; elle s'inscrit dans les recommandations européennes du Semestre européen sur la soutenabilité des systèmes de retraite sans contrainte juridique directe sur les paramètres nationaux.",
+        "timeline": "Une phase de négociation sociale de 6 à 12 mois est nécessaire avant l'adoption législative, suivie d'une montée en charge progressive des critères de pénibilité et des plans d'emploi des seniors sur 3 à 5 ans.",
+        "concreteReality": "L'efficacité du dispositif dépend de la capacité des entreprises à aménager réellement les fins de carrière et de la traçabilité effective des expositions professionnelles (postures, charges, vibrations, risques chimiques) via un compte professionnel de prévention rénové."
+      },
+      "evidenceSummary": "Les rapports du Conseil d'orientation des retraites (COR) et les travaux de l'Institut des politiques publiques (IPP) montrent que le recul uniforme de l'âge légal pèse davantage sur les travailleurs modestes et exposés à la pénibilité, dont l'espérance de vie en bonne santé est plus faible.",
+      "supportingEvidence": "Les données de l'INSEE et de la DREES confirment un écart d'espérance de vie de 13 ans entre les 5 % d'hommes les plus aisés et les 5 % les plus modestes, justifiant une prise en compte renforcée de la pénibilité et des carrières longues pour préserver l'équité du système par répartition.",
+      "contradictingEvidence": "Les projections financières du COR soulignent que privilégier la durée de cotisation sans recul de l'âge légal réduit le rendement budgétaire à court terme et expose le régime à un déficit si le taux d'emploi des 60-64 ans ne progresse pas rapidement.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évolutions et perspectives des retraites en France — Rapport annuel du COR",
+          "publisherOrJournal": "Conseil d'orientation des retraites (COR)",
+          "year": 2024,
+          "url": "https://www.cor-retraites.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Espérance de vie par niveau de vie en France",
+          "publisherOrJournal": "INSEE",
+          "year": 2024,
+          "url": "https://www.insee.fr/fr/statistiques/3319895",
+          "kind": "study"
+        },
+        {
+          "title": "Réforme des retraites : quels effets redistributifs selon les générations et les niveaux de vie ?",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Bruno Palier (réformes des systèmes bismarckiens de protection sociale), Anne-Marie Guillemard (sociologie du vieillissement et de l'emploi des seniors), Gøsta Esping-Andersen (démarchandisation du travail en fin de vie) et Bernard Friot (droit au salaire continué et reconnaissance de la pénibilité).",
+        "empiricalStudies": "Les données de l'INSEE sur la mortalité différentielle montrent que 25 % des ouvriers les plus exposés sont déjà décédés ou en incapacité avant 65 ans, et les rapports du COR rappellent que le recul uniforme de l'âge légal réduit proportionnellement davantage la durée de retraite des carrières ouvrières. La DARES souligne parallèlement que le taux d'emploi des 60-64 ans reste inférieur à 40 % en France, faute d'adaptation des postes.",
+        "normativeAssessment": "Substituer la durée de cotisation et la reconnaissance de la pénibilité au recul uniforme de l'âge légal corrige une injustice sociale majeure, car l'espérance de vie en bonne santé est fortement stratifiée par la classe sociale. La crédibilité de cette orientation exige néanmoins d'imposer aux employeurs des obligations contraignantes d'aménagement du travail et de maintien en emploi des seniors plutôt que de simples incitations.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-04",
+      "theme": "Économie",
+      "title": "Sauver le modèle social — la règle d'or sociale, quatre principes : rétablissement plein et entier de la loi Veil (toute exonération compensée à l'euro près, indexée sur les salaires, part salariale comme patronale, heures supplémentaires comme primes, à titre rétroactif depuis 2019) ; équilibre apprécié sur un cycle de cinq ans, avec retour sous dix ans au plus en cas de crise majeure ; périmètre limité aux branches assurantielles (maladie, vieillesse, autonomie), la politique familiale et les minima sociaux restant au budget de l'État ; garanties de respect : rapport du Gouvernement au Parlement dès dégradation des comptes, avis indépendant du Haut Conseil des finances publiques (HCFP), loi annuelle d'approbation des comptes sociaux, distincte du budget de l'État.",
+      "summary": "Dans le programme de Bernard Cazeneuve, une règle d'or sociale rétablit intégralement la loi Veil (compensation à l'euro près des exonérations de cotisations, rétroactive depuis 2019), distingue les branches assurantielles du budget de l'État et impose un contrôle parlementaire strict via le HCFP.",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "La compensation intégrale et rétroactive depuis 2019 des exonérations non compensées (heures supplémentaires, primes, allègements généraux) représente un transfert annuel de plusieurs milliards d'euros du budget de l'État vers la Sécurité sociale, obligeant l'État à assumer le coût réel de ses politiques d'emploi.",
+        "legalAndEU": "La création d'une loi annuelle d'approbation des comptes sociaux distincte et l'encadrement pluriannuel des branches assurantielles nécessitent une révision de la loi organique relative aux lois de financement de la Sécurité sociale (LOLFSS) et s'accordent avec le cadre budgétaire européen.",
+        "timeline": "La réforme organique et la remise à plat des flux financiers entre l'État et l'ACOSS peuvent être engagées dès la première année du quinquennat, avec un cycle d'équilibre apprécié sur cinq ans.",
+        "concreteReality": "La séparation claire entre solidarité nationale (budget de l'État) et assurance sociale (cotisations) clarifie la responsabilité politique mais peut aviver les tensions budgétaires sur les crédits ministériels de l'État."
+      },
+      "evidenceSummary": "Les rapports de la Cour des comptes sur l'application des lois de financement de la Sécurité sociale documentent depuis plusieurs années l'érosion de la loi Veil de 1994 et l'ampleur des exonérations non compensées affectant l'équilibre des caisses sociales.",
+      "supportingEvidence": "Les travaux de l'OFCE et de l'IPP montrent que la budgétisation non compensée de la protection sociale fragilise la soutenabilité des branches maladie et vieillesse et brouille la lisibilité démocratique des prélèvements sociaux.",
+      "contradictingEvidence": "Plusieurs économistes et la Cour des comptes soulignent que la rétroactivité depuis 2019 alourdirait immédiatement le déficit du budget général de l'État, sans créer de ressource macroéconomique nouvelle à court terme.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La Sécurité sociale — Rapport sur l'application des lois de financement",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications/la-securite-sociale",
+          "kind": "institution"
+        },
+        {
+          "title": "Protection sociale : financement et compensation des exonérations",
+          "publisherOrJournal": "OFCE — Sciences Po",
+          "year": 2024,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Avis relatifs aux projets de lois de finances et de financement de la sécurité sociale",
+          "publisherOrJournal": "Haut Conseil des finances publiques (HCFP)",
+          "year": 2024,
+          "url": "https://www.hcfp.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michaël Zemmour (économie politique des exonérations de cotisations sociales), Bruno Palier (dualisation de la protection sociale), Richard Musgrave (distinction entre fonctions d'allocation, de redistribution et de stabilisation) et Karl Polanyi (protection de la société face aux logiques purement budgétaires).",
+        "empiricalStudies": "La Cour des comptes et le Haut Conseil du financement de la protection sociale chiffrent à plus de 75 milliards d'euros par an les allègements et exonérations de cotisations sociales en France, dont une fraction croissante n'est plus compensée à l'euro près depuis 2019. Les travaux de l'OFCE montrent que ces exonérations pèsent sur les comptes sociaux tout en ayant un effet marginal sur l'emploi au-dessus de 1,6 SMIC.",
+        "normativeAssessment": "Rétablir intégralement la loi Veil protège le modèle social solidaire contre l'asphyxie financière organisée par les politiques d'allègements fiscaux et sociaux, tout en restaurant la transparence démocratique. Il convient toutefois de veiller à ce que la « règle d'or » d'équilibre sur cinq ans ne serve pas de prétexte à des coupes dans les remboursements de santé ou les prestations en période de ralentissement économique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-05",
+      "theme": "Institutions & société",
+      "title": "Protéger la démocratie : rétablissement du septennat ; Premier ministre engageant systématiquement sa responsabilité devant le Parlement lorsque les circonstances l’exigent, d'abord à son entrée en fonction ; discipline sur le 49.3, les ordonnances et les procédures accélérées ; dose de proportionnelle aux législatives ; fabrique de la loi simplifiée, à commencer par les textes budgétaires, et enrichie par la participation des citoyens.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la démocratie est réformée par le rétablissement du septennat, l'introduction d'une dose de proportionnelle aux législatives et l'encadrement strict du recours au 49.3.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le coût budgétaire direct de ces réformes institutionnelles est négligeable.",
+        "legalAndEU": "Ces modifications exigent une révision constitutionnelle (article 89 de la Constitution), nécessitant un vote conforme du Parlement ou un référendum.",
+        "timeline": "Un calendrier de 1 à 3 ans est nécessaire pour mener à bien les débats constitutionnels et organiser les scrutins afférents.",
+        "concreteReality": "La réussite dépend des équilibres politiques au Parlement et de la majorité qualifiée requise pour réviser la Constitution."
+      },
+      "evidenceSummary": "La littérature en science politique et en philosophie institutionnelle (Brighouse & Fleurbaey, 2010 ; Courant, 2021) analyse les mérites comparés des modes de scrutin proportionnel et de la participation citoyenne délibérative pour renforcer la légitimité démocratique.",
+      "supportingEvidence": "Les partisans de la proportionnelle soutiennent qu'elle favorise une meilleure représentativité politique et réduit le sentiment de distance entre les citoyens et leurs représentants.",
+      "contradictingEvidence": "Certains constitutionnalistes mettent en garde contre le risque d'instabilité gouvernementale accrue en cas de fragmentation parlementaire consécutive à l'introduction d'une dose de proportionnelle.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+          "publisherOrJournal": "Institut Jacques Delors",
+          "year": 2024,
+          "url": "https://www.institutdelors.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "Democracy and Proportionality",
+          "publisherOrJournal": "Journal of Political Philosophy",
+          "year": 2010,
+          "url": "https://doi.org/10.1111/j.1467-9760.2008.00316.x",
+          "kind": "study"
+        },
+        {
+          "title": "Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy?",
+          "publisherOrJournal": "Frontiers in Political Science",
+          "year": 2021,
+          "url": "https://doi.org/10.3389/fpos.2020.591983",
+          "kind": "study"
+        },
+        {
+          "title": "Descriptive representation in the British Columbia Citizens' Assembly",
+          "publisherOrJournal": "Designing Deliberative Democracy",
+          "year": 2008,
+          "url": "https://doi.org/10.1017/cbo9780511491177.007",
+          "kind": "study"
+        },
+        {
+          "title": "How Can Direct Democracy Be Improved?",
+          "publisherOrJournal": "Citizenship and Contemporary Direct Democracy",
+          "year": 2018,
+          "url": "https://doi.org/10.1017/9781108634397.008",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon (la légitimité démocratique d'impartialité, de réflexivité et de proximité), Jürgen Habermas (démocratie délibérative), Arend Lijphart (comparaison des démocraties majoritaires et consensuelles) et Bastien François (critique de l'hyper-présidentialisme de la Ve République).",
+        "empiricalStudies": "Les travaux de science politique (CEVIPOF, Brighouse & Fleurbaey) montrent que les scrutins proportionnels augmentent la représentation des courants minoritaires et réduisent l'abstention différentielle, tandis que les conventions citoyennes (Courant, 2021) produisent des avis plus informés et plus attentifs au long terme écologique. À l'inverse, l'usage répété de l'article 49.3 accroît la défiance institutionnelle mesurée par le baromètre du CEVIPOF.",
+        "normativeAssessment": "Encadrer le 49.3, introduire une dose de proportionnelle et associer les citoyens à la fabrique de la loi vont dans le sens d'un approfondissement démocratique et d'une réappropriation populaire du pouvoir législatif. En revanche, le rétablissement du septennat demeure ambivalent : s'il découple le présidentiel des législatives, il risque aussi d'allonger la durée d'un pouvoir exécutif personnel peu révocable.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "cazeneuve-06",
+      "theme": "Institutions & société",
+      "title": "Médias : limites fixées par la loi à la concentration capitalistique.",
+      "summary": "Dans le programme de Bernard Cazeneuve, des plafonds légaux sont instaurés pour limiter la concentration capitalistique dans les médias afin de garantir le pluralisme de l'information et l'indépendance des rédactions.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "La mesure n'entraîne aucun coût budgétaire direct pour les finances publiques, hormis un éventuel renforcement des moyens d'instruction de l'ARCOM et de l'Autorité de la concurrence.",
+        "legalAndEU": "La réforme implique de modifier la loi Léotard de 1986 sur la liberté de communication en abaissant les seuils de concentration et en intégrant la notion d'actionnariat de contrôle transversal, en cohérence avec le règlement européen sur la liberté des médias (EMFA).",
+        "timeline": "Un projet de loi peut être déposé et adopté dans les 12 à 18 premiers mois du mandat, avec une période transitoire de mise en conformité pour les groupes dépassant les nouveaux plafonds.",
+        "concreteReality": "L'efficacité dépend de la capacité du législateur à saisir les montages capitalistiques indirects (holdings, dettes, contrôle éditorial) et à sécuriser juridiquement d'éventuelles cessions forcées au regard du droit de propriété."
+      },
+      "evidenceSummary": "Les travaux de Julia Cagé et de la commission d'enquête sénatoriale sur la concentration des médias montrent que la détention d'une majorité des médias privés par un nombre restreint de grands groupes industriels menace la diversité éditoriale.",
+      "supportingEvidence": "Les recherches en économie des médias démontrent qu'un actionnariat diversifié et des droits renforcés pour les rédactions améliorent la qualité de l'information, la confiance du public et la vitalité du débat démocratique.",
+      "contradictingEvidence": "Les représentants des grands groupes audiovisuels et de presse font valoir que la taille critique est nécessaire pour amortir les coûts de production et rivaliser avec les plateformes numériques mondiales.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Règlement européen sur la liberté des médias (European Media Freedom Act)",
+          "publisherOrJournal": "Union européenne",
+          "year": 2024,
+          "url": "https://eur-lex.europa.eu/",
+          "kind": "institution"
+        },
+        {
+          "title": "Sauver les médias : capitalisme, financement participatif et démocratie",
+          "publisherOrJournal": "Seuil / Sciences Po (Julia Cagé)",
+          "year": 2015,
+          "url": "https://www.sciencespo.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Rapport sur le pluralisme et l'indépendance des médias",
+          "publisherOrJournal": "ARCOM",
+          "year": 2024,
+          "url": "https://www.arcom.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Julia Cagé (économie des médias et gouvernance démocratique de l'information), Jürgen Habermas (transformation de l'espace public), Noam Chomsky et Edward Herman (critique de la concentration et des filtres médiatiques) et Amartya Sen (rôle d'une presse libre et plurielle dans la justice sociale).",
+        "empiricalStudies": "Les données du ministère de la Culture et les travaux du Médialab de Sciences Po montrent qu'une dizaine de milliardaires et grands groupes contrôlent l'essentiel de la presse nationale et de l'audiovisuel privé en France. Les études empiriques de Cagé (2015, 2020) établissent une corrélation entre concentration capitalistique, baisse des effectifs de journalistes et polarisation du débat public.",
+        "normativeAssessment": "Limiter par la loi la concentration capitalistique dans les médias est une condition essentielle de l'égalité civique et de l'émancipation démocratique : l'information est un bien public qui ne peut être subordonné aux intérêts industriels ou politiques de quelques grands détenteurs de capitaux. La réforme gagnerait à être complétée par des droits d'agrément et de veto pour les sociétés de journalistes.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-07",
+      "theme": "Institutions & société",
+      "title": "Haute fonction publique : restaurer la vocation de service ; moderniser par des passerelles régulées avec le secteur privé, les collectivités, le monde associatif et la recherche.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la haute fonction publique est réformée pour restaurer le sens du service public tout en ouvrant des passerelles encadrées avec les collectivités territoriales, la recherche, le monde associatif et le secteur privé.",
+      "searchQuery": "haute fonction publique restaurer vocation",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "La réforme est globalement neutre sur le plan budgétaire, les coûts de formation continue et de mobilité étant compensés par une meilleure allocation des compétences et une réduction du recours aux cabinets de conseil privés.",
+        "legalAndEU": "Elle requiert des ajustements statutaires du Code général de la fonction publique et un renforcement des prérogatives de la Haute Autorité pour la transparence de la vie publique (HATVP) pour prévenir les conflits d'intérêts lors des allers-retours public-privé.",
+        "timeline": "Les décrets d'application statutaires et les conventions de mobilité peuvent être déployés en 12 à 24 mois.",
+        "concreteReality": "L'ouverture vers le monde associatif, la recherche et les collectivités répond à un déficit de diversité sociale et territoriale, mais le passage vers le privé reste exposé au risque de capture réglementaire sans contrôle déontologique rigoureux."
+      },
+      "evidenceSummary": "Les évaluations de l'OCDE et les rapports de la Cour des comptes sur l'encadrement supérieur de l'État soulignent le besoin de diversifier les profils et de valoriser l'expérience de terrain face aux défis complexes de l'action publique.",
+      "supportingEvidence": "Les études de sociologie administrative montrent que l'ancrage territorial et la confrontation aux réalités associatives et scientifiques renforcent la pertinence des politiques publiques et limitent l'entre-soi technocratique.",
+      "contradictingEvidence": "Des travaux en science politique avertissent que les passerelles avec le secteur privé peuvent accentuer le phénomène de pantouflage et aligner la culture administrative sur des logiques managériales marchandes.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La haute fonction publique : recrutement, mobilité et diversité",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Public Employment and Management : Leadership for a Capable State",
+          "publisherOrJournal": "OCDE",
+          "year": 2023,
+          "url": "https://www.oecd.org/en/topics/public-employment-and-management.html",
+          "kind": "study"
+        },
+        {
+          "title": "Contrôle déontologique des mobilités public-privé",
+          "publisherOrJournal": "Haute Autorité pour la transparence de la vie publique (HATVP)",
+          "year": 2024,
+          "url": "https://www.hatvp.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu (La Noblesse d'État et la reproduction sociale des grands corps), Max Weber (éthique de la fonction publique et bureaucratie rationnelle), Mariana Mazzucato (capacités stratégiques de l'État) et Luc Rouban (sociologie des élites administratives françaises).",
+        "empiricalStudies": "Les enquêtes de la DGAFP et les travaux de Luc Rouban (CEVIPOF) montrent que la haute fonction publique reste socialement très homogène et concentrée en Île-de-France, malgré la réforme de l'INSP. Les rapports du Sénat sur les cabinets de conseil ont également mis en lumière la perte d'expertise interne de l'administration au profit de prestataires privés coûteux.",
+        "normativeAssessment": "Restaurer la vocation de service public et ouvrir la haute administration vers les collectivités territoriales, la recherche et le monde associatif permet de reconnecter la décision publique aux réalités sociales et territoriales. En revanche, les passerelles avec le secteur privé appellent une vigilance stricte : sans contrôle déontologique rigoureux, elles favorisent la capture de l'intérêt général par des intérêts privés.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "cazeneuve-08",
+      "theme": "Institutions & société",
+      "title": "Décentralisation : refonder la territorialité de la République, clarifier qui fait quoi, faire confiance aux territoires et aux citoyens et associations qui font la vie locale.",
+      "summary": "Dans le programme de Bernard Cazeneuve, une nouvelle étape de décentralisation refonde l'organisation territoriale de la République en clarifiant les compétences de chaque échelon et en associant davantage les citoyens et le tissu associatif.",
+      "searchQuery": "décentralisation refonder territorialité république clarifier",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "La clarification des compétences doit s'accompagner d'un financement garanti et lisible (ressources propres ou dotations indexées) conformément à l'article 72-2 de la Constitution, afin d'éviter des transferts de charges non compensés.",
+        "legalAndEU": "Une loi organique ou ordinaire de décentralisation (acte IV) est nécessaire pour redéfinir les chefs de file (régions, départements, intercommunalités, communes), avec d'éventuelles expérimentations locales.",
+        "timeline": "Le processus législatif et la négociation avec les associations d'élus s'étendent sur 18 à 36 mois avant l'entrée en vigueur des nouveaux transferts.",
+        "concreteReality": "Sans mécanisme robuste de péréquation financière entre territoires riches et territoires défavorisés, une décentralisation accrue risque d'accentuer les inégalités territoriales d'accès aux services publics."
+      },
+      "evidenceSummary": "Les rapports de la Cour des comptes sur les finances locales et les travaux de l'OFCE montrent que l'enchevêtrement des compétences (« millefeuille territorial ») génère des coûts de coordination et dilue la responsabilité démocratique.",
+      "supportingEvidence": "Les études comparatives de l'OCDE sur la gouvernance multi-niveaux indiquent qu'une attribution claire des compétences améliore l'efficacité de l'investissement public local, à condition d'être assortie d'une autonomie fiscale réelle.",
+      "contradictingEvidence": "Les analyses de géographie sociale rappellent que la suppression de la clause de compétence générale et l'autonomie accrue peuvent fragiliser les départements ruraux ou populaires si la péréquation nationale n'est pas renforcée.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les finances publiques locales — Rapport annuel",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications/les-finances-publiques-locales",
+          "kind": "institution"
+        },
+        {
+          "title": "Making Decentralisation Work : A Handbook for Policy-Makers",
+          "publisherOrJournal": "OCDE",
+          "year": 2019,
+          "url": "https://www.oecd.org/en/publications/making-decentralisation-work_g2g9dd7a-en.html",
+          "kind": "study"
+        },
+        {
+          "title": "La décentralisation en France : état des lieux et enjeux financiers",
+          "publisherOrJournal": "Vie-publique.fr (DILA)",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom (gouvernance polycentrique des communs), Alexis de Tocqueville (vitalité des libertés locales), Patrick Le Galès (gouvernance urbaine et territoriale) et Nancy Fraser (articulation entre reconnaissance locale et redistribution nationale).",
+        "empiricalStudies": "Les rapports de la Cour des comptes sur les finances locales et les données de l'INSEE mettent en évidence de fortes disparités de potentiel fiscal entre territoires, ainsi que la fragilisation des budgets communaux suite à la suppression de la taxe d'habitation. Les enquêtes du CGET/ANCT confirment que les territoires ruraux et les quartiers populaires souffrent d'un accès inégal aux services publics essentiels.",
+        "normativeAssessment": "Clarifier les compétences locales et reconnaître le rôle des citoyens et des associations renforce la démocratie de proximité et la capacité d'auto-organisation des territoires. Toutefois, au regard de l'égalité républicaine, toute nouvelle vague de décentralisation n'est juste que si elle s'accompagne d'une péréquation nationale ambitieuse et d'une garantie de financement intégral des compétences transférées.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "cazeneuve-09",
+      "theme": "Institutions & société",
+      "title": "Simplification : revue systématique des normes, avec obligation de compensation : deux normes supprimées pour une norme créée.",
+      "summary": "Dans le programme de Bernard Cazeneuve, une revue systématique des normes instaure une règle de compensation quantitative (« deux normes supprimées pour une norme créée ») afin d'alléger la charge réglementaire pesant sur les acteurs publics et privés.",
+      "searchQuery": "simplification revue systématique normes obligation",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le coût administratif du recensement et de l'évaluation d'impact est marginal et peut être absorbé par le Secrétariat général du Gouvernement (SGG) et les inspections générales, avec des économies de gestion attendues pour les PME et les collectivités.",
+        "legalAndEU": "Une règle « two-for-one » relève d'une circulaire ou d'une loi organique de méthode, mais elle ne peut s'appliquer mécaniquement aux transpositions obligatoires des directives et règlements de l'Union européenne ni aux exigences constitutionnelles de protection.",
+        "timeline": "Le mécanisme peut être activé dès les premiers mois par circulaire du Premier ministre, mais la revue systématique du stock normatif existant s'étend sur tout le quinquennat.",
+        "concreteReality": "Les expériences étrangères (Royaume-Uni, Canada, Allemagne) montrent que les règles purement quantitatives risquent de conduire au découpage artificiel des textes ou à la suppression de normes protectrices (environnementales, sociales) plutôt qu'à une réelle simplification qualitative."
+      },
+      "evidenceSummary": "Les études de l'OCDE sur la politique réglementaire (« Better Regulation ») soulignent que la qualité des études d'impact ex ante et des évaluations ex post est plus déterminante pour l'efficacité économique qu'un ratio numérique rigide.",
+      "supportingEvidence": "Les enquêtes de l'INSEE et des organisations patronales et d'élus locaux confirment que l'instabilité normative et la superposition des procédures pèsent sur l'investissement et l'action des petites collectivités.",
+      "contradictingEvidence": "Les travaux juridiques et environnementaux alertent sur le risque que le « deux pour un » serve de vecteur de déréglementation en affaiblissant le droit du travail, la sécurité sanitaire ou les normes écologiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "OECD Regulatory Policy Outlook",
+          "publisherOrJournal": "OCDE",
+          "year": 2021,
+          "url": "https://www.oecd.org/en/publications/oecd-regulatory-policy-outlook-2021_38b0fdb1-en.html",
+          "kind": "study"
+        },
+        {
+          "title": "Simplification et qualité de la norme — Études annuelles",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2023,
+          "url": "https://www.conseil-etat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport sur la simplification des normes applicables aux collectivités locales",
+          "publisherOrJournal": "Sénat",
+          "year": 2024,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Cass Sunstein (simplification administrative et « sludge »), Karl Polanyi (rôle protecteur des régulations sociales et environnementales contre l'autorégulation du marché), Alain Supiot (critique de la gouvernance par les nombres) et Dani Rodrik (équilibre entre efficacité économique et normes sociales).",
+        "empiricalStudies": "Les évaluations de l'OCDE sur la règle « one-in, two-out » expérimentée au Royaume-Uni ou au Canada montrent des résultats mitigés : la baisse du nombre de textes ne reflète pas toujours une baisse réelle de la charge administrative, tandis que le Conseil d'État français souligne que la complexité provient surtout de l'instabilité législative et des surtranspositions.",
+        "normativeAssessment": "Si la simplification des démarches administratives est utile pour les citoyens modestes, les associations et les petites communes, l'instauration d'une règle comptable de « deux normes supprimées pour une créée » comporte un biais dérégulateur manifeste. Elle risque d'assimiler les normes sociales, sanitaires et écologiques protectrices à de simples coûts administratifs, au détriment de l'intérêt général.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "cazeneuve-10",
+      "theme": "Écologie",
+      "title": "Agriculture : souveraineté alimentaire ; prix dignes pour les producteurs ; préservation du foncier nourricier et accès garanti à ceux qui veulent en vivre ; accompagnement des mutations vers des exploitations plus sobres et plus sûres.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la souveraineté alimentaire et la transition agricole reposent sur la garantie de prix justes pour les producteurs, la protection du foncier et l'accompagnement vers des pratiques sobres.",
+      "searchQuery": "pesticides agroecology sustainable agriculture food policy",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le budget implique des mécanismes de régulation des marges et des aides directes à la reconversion agroécologique, financées en partie par la réorientation des subventions de la Politique Agricole Commune (PAC).",
+        "legalAndEU": "La compatibilité avec le droit européen de la concurrence et les règles du marché unique de l'Union européenne constitue une contrainte centrale pour l'encadrement des prix.",
+        "timeline": "La mise en œuvre des réformes de la PAC et des lois sur les prix nécessite un calendrier pluriannuel de négociations européennes et nationales (3 à 5 ans).",
+        "concreteReality": "L'application pratique dépend de l'adhésion des syndicats agricoles et de la structuration des filières pour éviter les distorsions de concurrence au sein du marché européen."
+      },
+      "evidenceSummary": "Les recherches sur l'agroécologie (Mottet et al., 2020 ; Menia et al., 2025) démontrent que la transition vers des systèmes agricoles sobres renforce la résilience face aux chocs climatiques et économiques.",
+      "supportingEvidence": "Les travaux compilés dans le rapport du GIEC (AR6 WGIII) soutiennent que les politiques de soutien aux pratiques agroécologiques permettent de sécuriser la production alimentaire à long terme.",
+      "contradictingEvidence": "Certaines analyses économiques pointent le risque d'une hausse des prix à la consommation si les marges garanties aux producteurs ne sont pas couplées à des gains de productivité ou à des subventions ciblées.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Assessing Transitions to Sustainable Agricultural and Food Systems: A Tool for Agroecology Performance Evaluation (TAPE)",
+          "publisherOrJournal": "Frontiers in Sustainable Food Systems",
+          "year": 2020,
+          "url": "https://doi.org/10.3389/fsufs.2020.579154",
+          "kind": "study"
+        },
+        {
+          "title": "Agroecology: A pathway to sustainable agriculture and food system resilience",
+          "publisherOrJournal": "Elsevier eBooks",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/b978-0-443-38325-0.00001-0",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi (la terre comme marchandise fictive à soustraire au marché pur), Elinor Ostrom (gestion collective du foncier agricole), Vandana Shiva (souveraineté alimentaire et biodiversité) et Olivier De Schutter (droit à l'alimentation et transition agroécologique).",
+        "empiricalStudies": "Les données d'Agreste et de la MSA montrent qu'un agriculteur sur deux partira à la retraite d'ici dix ans, tandis que la concentration des exploitations s'accélère et que le revenu agricole reste très inégalitaire. Les études de l'INRAE et de l'IDDRI (scénario TYFA) démontrent qu'une agriculture agroécologique sans pesticides de synthèse peut nourrir l'Europe tout en restaurant la biodiversité.",
+        "normativeAssessment": "Garantir des prix rémunérateurs aux producteurs, protéger le foncier nourricier et accompagner la sobriété des exploitations réconcilient justice sociale pour les paysans et préservation des écosystèmes. L'ambition émancipatrice de la mesure dépendra de sa capacité à rompre avec le modèle productiviste intensif et à orienter les aides de la PAC vers l'emploi agricole et la transition agroécologique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-11",
+      "theme": "Écologie",
+      "title": "Écologie populaire et planifiée : rénovation massive des logements, geste à la fois social et climatique ; transports collectifs dans les territoires qui en manquent ; agriculture qui protège ses sols ; commande publique réellement durable.",
+      "summary": "Dans le programme de Bernard Cazeneuve, une écologie populaire et planifiée est mise en œuvre à travers la rénovation massive des logements, le développement des transports collectifs et une commande publique durable.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le plan requiert des investissements pluriannuels majeurs financés par l'emprunt public vert et une réorientation des dépenses fiscales défavorables à l'environnement.",
+        "legalAndEU": "La compatibilité avec le droit européen des aides d'État et les objectifs du pacte vert pour l'Europe (Green Deal) est assurée.",
+        "timeline": "La planification écologique s'inscrit dans une trajectoire de long terme à l'horizon 2030-2050.",
+        "concreteReality": "L'efficacité opérationnelle repose sur la coordination entre l'État, les collectivités territoriales et les entreprises locales pour mailler les territoires en infrastructures."
+      },
+      "evidenceSummary": "Les scénarios de l'ADEME (Transitions 2050) et les rapports du GIEC démontrent que la planification des investissements dans l'habitat et les mobilités bas-carbone est la condition sine qua non de la transition énergétique.",
+      "supportingEvidence": "Les analyses économiques montrent que l'écologie populaire réduit durablement le budget contraint des ménages tout en créant des emplois non délocalisables dans la rénovation et les transports.",
+      "contradictingEvidence": "Des analyses macroéconomiques soulignent la difficulté de planifier des investissements d'une telle envergure sans générer de goulets d'étranglement sur la main-d'œuvre qualifiée.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jason Hickel et Tim Jackson (sobriété planifiée et prospérité sans croissance destructrice), Éloi Laurent (justice sociale-écologique), Mariana Mazzucato (État missionnaire et planification verte) et André Gorz (écologie politique et transformation du travail).",
+        "empiricalStudies": "Les travaux de France Stratégie (rapport Pisani-Ferry & Mahfouz, 2023) et de l'ADEME (Transitions 2050) évaluent à environ 60 à 70 milliards d'euros par an les investissements supplémentaires nécessaires pour la transition bas-carbone, tout en soulignant que les ménages les plus modestes sont proportionnellement les plus exposés aux coûts de l'énergie et aux déserts de transports collectifs (INSEE).",
+        "normativeAssessment": "Articuler planification écologique, rénovation des logements, transports collectifs et commande publique durable répond directement à l'exigence d'une transition juste qui protège les classes populaires au lieu de leur faire supporter le coût du changement climatique. La cohérence normative de cette approche suppose toutefois des financements progressifs ciblant les hauts patrimoines et les activités polluantes.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-12",
+      "theme": "Écologie",
+      "title": "Plan École-Climat-Solidarité : un engagement sur dix ans pour des établissements scolaires rénovés, écologiques et modernes, aux cours désimperméabilisées et plantées en îlots de fraîcheur ouverts au quartier ; une filière française et européenne du bâtiment écologique et les centaines de milliers d'emplois qui l'accompagnent : les grands travaux de la prochaine majorité, composante centrale d'un vaste plan de réaménagement écologique des territoires et de relance ; une DATAR du climat rattachée au Premier ministre, chargée de cartographier les vulnérabilités de chaque région et d'ordonner dans la durée l'effort public, coordonné avec l'investissement privé.",
+      "summary": "Dans le programme de Bernard Cazeneuve, un Plan École-Climat-Solidarité sur dix ans finance la rénovation écologique et la végétalisation des établissements scolaires, structure une filière industrielle du bâtiment durable et crée une « DATAR du climat » rattachée au Premier ministre.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le programme représente un effort d'investissement pluriannuel majeur (estimé entre 3 et 5 milliards d'euros par an sur dix ans pour le bâti scolaire, selon les besoins recensés), cofinancé par l'État, les collectivités territoriales, la Banque des Territoires et des fonds européens.",
+        "legalAndEU": "Il s'appuie sur le décret tertiaire et la directive européenne sur la performance énergétique des bâtiments, tout en nécessitant une loi de programmation pluriannuelle pour sécuriser les engagements financiers au-delà des lois de finances annuelles.",
+        "timeline": "La création de la DATAR du climat et la cartographie des vulnérabilités peuvent intervenir dès la première année, tandis que le chantier de rénovation des écoles et collèges s'étale sur une décennie.",
+        "concreteReality": "La réussite suppose de lever les goulots d'étranglement dans les capacités d'ingénierie des petites communes et de former massivement les artisans et ouvriers du BTP aux techniques d'écoconstruction et de désimperméabilisation."
+      },
+      "evidenceSummary": "Les travaux de l'ADEME et le rapport Pisani-Ferry / Mahfouz (France Stratégie, 2023) montrent que l'investissement public planifié dans la rénovation des bâtiments publics est l'un des leviers les plus efficaces pour décarboner, adapter les villes aux canicules et créer des emplois locaux non délocalisables.",
+      "supportingEvidence": "Les études de l'Institut Rousseau et de l'OFCE confirment que les dépenses d'infrastructure écologique dans le bâti scolaire génèrent un fort multiplicateur économique et réduisent les inégalités d'exposition aux vagues de chaleur.",
+      "contradictingEvidence": "Les critiques budgétaires soulignent le poids de la dette publique et le risque que les collectivités locales peinent à réunir leur part d'autofinancement sans dotations dédiées.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les incidences économiques de l'action pour le climat (Rapport Pisani-Ferry & Mahfouz)",
+          "publisherOrJournal": "France Stratégie",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Rénovation énergétique des bâtiments scolaires : enjeux et accompagnement",
+          "publisherOrJournal": "ADEME",
+          "year": 2024,
+          "url": "https://www.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Investir dans la transition écologique : analyse macroéconomique",
+          "publisherOrJournal": "OFCE — Sciences Po",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato (investissements publics structurants et missions écologiques), Éloi Laurent (inégalités environnementales dans les lieux de vie), John Dewey (l'école comme lieu de démocratie et de vie commune) et Pierre Veltz (réindustrialisation et planification territoriale).",
+        "empiricalStudies": "Selon le Haut Conseil pour le climat et l'ADEME, une majorité des bâtiments scolaires français sont mal isolés et vulnérables aux canicules, pénalisant les apprentissages (études NBER sur la chaleur et les résultats scolaires). Les modélisations de l'OFCE et de l'Institut Rousseau estiment que la rénovation énergétique du bâti public génère plusieurs centaines de milliers d'emplois locaux durables.",
+        "normativeAssessment": "Faire des écoles rénovées et végétalisées la matrice d'une planification écologique pilotée par une « DATAR du climat » incarne une politique d'égalité territoriale et intergénérationnelle exemplaire. Ce chantier offre des îlots de fraîcheur ouverts aux quartiers populaires tout en créant une filière industrielle utile, à condition de sécuriser son financement pluriannuel.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-13",
+      "theme": "Europe",
+      "title": "Notre sécurité extérieure : réarmement à proportion de la menace, moyens rendus aux forces ; industrie de défense consolidée, coopérations européennes planifiées, préférence aux productions nationales et continentales ; dans l'OTAN sans rien y abdiquer, pour l'Europe de la défense sans prétendre s'y substituer ; architecture européenne de sécurité : réflexion sur l'apport de la dissuasion, y compris avec le Royaume-Uni, protection antimissile coordonnée du continent ; réserve citoyenne plus ambitieuse, ouverte à davantage de Français.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la sécurité extérieure est renforcée par un réarmement proportionné à la menace, une industrie de défense consolidée et une préférence européenne affirmée.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le financement s'appuie sur la programmation militaire (LPM) et mobilise des investissements publics accrus dans la base industrielle et technologique de défense (BITD).",
+        "legalAndEU": "Les mesures s'inscrivent dans le cadre des traités de l'UE (politique de sécurité et de défense commune) et des engagements pris au sein de l'OTAN.",
+        "timeline": "L'augmentation des capacités de défense et la mise en œuvre de coopérations industrielles s'échelonnent sur le moyen et long terme (5 à 15 ans).",
+        "concreteReality": "La réussite dépend des capacités de production de la filière industrielle de défense et de la coordination effective entre les partenaires européens."
+      },
+      "evidenceSummary": "Les analyses stratégiques (Ratti, 2023 ; Gole, 2019) indiquent que le renforcement des capacités militaires nationales et européennes répond à l'accroissement des risques géopolitiques.",
+      "supportingEvidence": "Les travaux sur l'autonomie stratégique européenne soulignent que la préférence continentale et les synergies bilatérales (notamment avec le Royaume-Uni) renforcent la résilience collective.",
+      "contradictingEvidence": "Des critiques budgétaires soulignent que l'augmentation des dépenses de défense peut peser sur les marges de manoeuvre budgétaires globales de l'État dans un contexte de forte contrainte sur les finances publiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "NATO and the CSDP after the Ukraine War: The End of European Strategic Autonomy?",
+          "publisherOrJournal": "The Canadian Journal of European and Russian Studies",
+          "year": 2023,
+          "url": "https://doi.org/10.22215/cjers.v16i2.4150",
+          "kind": "study"
+        },
+        {
+          "title": "Strategic autonomy of the European Union: on the way to «European Sovereignty» in defense?",
+          "publisherOrJournal": "Problems of Legality",
+          "year": 2020,
+          "url": "https://doi.org/10.21564/2414-990x.149.199902",
+          "kind": "study"
+        },
+        {
+          "title": "Nato Defense through European Eyes",
+          "publisherOrJournal": "The Defense of the West",
+          "year": 2019,
+          "url": "https://doi.org/10.4324/9780429309953-14",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Raymond Aron (réalisme stratégique et autonomie nationale), Mary Kaldor (sécurité humaine et architecture européenne de paix), Mariana Mazzucato (politique industrielle de défense et retombées technologiques) et Jürgen Habermas (construction d'une politique de sécurité européenne).",
+        "empiricalStudies": "Les rapports du SIPRI et de l'IISS documentent la hausse rapide des budgets militaires mondiaux et européens depuis 2022, tandis que la Cour des comptes européenne souligne la fragmentation coûteuse des programmes d'armement nationaux au sein de l'UE (plus de systèmes d'armes différents qu'aux États-Unis).",
+        "normativeAssessment": "Dans un contexte géopolitique dégradé, consolider une base industrielle de défense européenne et réduire la dépendance stratégique est compréhensible pour protéger la souveraineté démocratique. D'un point de vue de justice sociale et de paix, un réarmement massif soulève néanmoins un arbitrage budgétaire critique face aux besoins sociaux et écologiques, ainsi que la nécessité d'un contrôle parlementaire strict des exportations d'armes.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "cazeneuve-14",
+      "theme": "Europe",
+      "title": "Multilatéralisme : défense de l'ordre international fondé sur le droit ; réforme du Conseil de sécurité des Nations unies ; nouveau partenariat, débarrassé du paternalisme, avec les pays du Sud global.",
+      "summary": "Dans le programme de Bernard Cazeneuve, le multilatéralisme et le droit international sont défendus par la réforme du Conseil de sécurité de l'ONU et un partenariat renouvelé avec les pays du Sud global.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le coût budgétaire est principalement diplomatique et lié à l'aide publique au développement et aux contributions internationales.",
+        "legalAndEU": "La mise en œuvre dépend de négociations diplomatiques multilatérales complexes au sein de l'Organisation des Nations unies.",
+        "timeline": "La réforme de la gouvernance mondiale s'inscrit dans un horizon temporel très long, hautement incertain.",
+        "concreteReality": "L'influence de la France dépend de sa capacité à bâtir des coalitions diplomatiques stables avec les pays émergents et en développement."
+      },
+      "evidenceSummary": "Les analyses géopolitiques (Ratti, 2023) soulignent que la crise du multilatéralisme et la montée des tensions internationales exigent une refonte des institutions de régulation mondiale pour préserver l'ordre fondé sur le droit.",
+      "supportingEvidence": "Les travaux sur les relations internationales montrent qu'un partenariat rénové et affranchi du paternalisme avec le Sud global est indispensable pour légitimer l'action diplomatique occidentale.",
+      "contradictingEvidence": "Les observateurs notent que les blocages institutionnels au Conseil de sécurité de l'ONU rendent toute réforme structurelle extrêmement difficile à finaliser en pratique.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "NATO and the CSDP after the Ukraine War: The End of European Strategic Autonomy?",
+          "publisherOrJournal": "The Canadian Journal of European and Russian Studies",
+          "year": 2023,
+          "url": "https://doi.org/10.22215/cjers.v16i2.4150",
+          "kind": "study"
+        },
+        {
+          "title": "Strategic autonomy of the European Union: on the way to «European Sovereignty» in defense?",
+          "publisherOrJournal": "Problems of Legality",
+          "year": 2020,
+          "url": "https://doi.org/10.21564/2414-990x.149.199902",
+          "kind": "study"
+        },
+        {
+          "title": "Nato Defense through European Eyes",
+          "publisherOrJournal": "The Defense of the West",
+          "year": 2019,
+          "url": "https://doi.org/10.4324/9780429309953-14",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser (justice globale au-delà du cadre westphalien), Achille Mbembe et Frantz Fanon (critique du paternalisme et décolonisation des rapports Nord-Sud), Amartya Sen (justice mondiale et biens publics globaux) et Mireille Delmas-Marty (construction d'un droit mondialisé).",
+        "empiricalStudies": "Les rapports de la CNUCED, du PNUD et du CEPII montrent que les pays du Sud global subissent de plein fouet le changement climatique et le surendettement tout en restant sous-représentés dans la gouvernance de l'ONU, du FMI et de la Banque mondiale. Les données de l'OCDE confirment que l'aide publique au développement reste inférieure à l'objectif de 0,7 % du RNB dans la plupart des pays donateurs.",
+        "normativeAssessment": "Défendre le droit international, réformer le Conseil de sécurité et refonder les partenariats avec le Sud global hors de tout paternalisme répond à une exigence d'égalité entre les peuples et de solidarité climatique. La portée réelle de cet engagement dépendra toutefois de sa traduction concrète en annulation de dettes, transferts technologiques et respect effectif du droit international sans géométrie variable.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-15",
+      "theme": "Europe",
+      "title": "Europe : réforme budgétaire et politique industrielle commune ; doctrine de la concurrence moins dogmatique et approche commerciale moins naïve ; défense crédible ; politique migratoire pensée à l'échelle du continent ; fin de la règle de l'unanimité au profit des décisions à la majorité.",
+      "summary": "Dans le programme de Bernard Cazeneuve, l'Union européenne doit être réformée autour d'un budget renforcé et d'une politique industrielle commune, d'une doctrine de concurrence assouplie, d'une défense crédible, d'une gestion continentale des migrations et du passage au vote à la majorité qualifiée.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "L'extension de la capacité budgétaire commune (sur le modèle de NextGenerationEU) et le financement d'une politique industrielle et de défense nécessitent de nouvelles ressources propres européennes ou un emprunt commun.",
+        "legalAndEU": "Le passage de l'unanimité à la majorité qualifiée en politique étrangère et fiscale peut utiliser les « clauses passerelles » des traités (article 48 §7 TUE), mais exige l'accord unanime des 27 États membres, tout comme une réforme des traités.",
+        "timeline": "La négociation du prochain Cadre financier pluriannuel (post-2027) offre une fenêtre immédiate, tandis que les réformes institutionnelles profondes s'inscrivent dans un horizon de 3 à 7 ans.",
+        "concreteReality": "Les divergences persistantes entre États « frugaux » et partisans d'une intégration budgétaire, ainsi que les réticences sur la souveraineté fiscale et militaire, rendent l'obtention de l'unanimité initiale particulièrement ardue."
+      },
+      "evidenceSummary": "Les rapports Letta et Draghi (2024) remis aux institutions européennes concluent que le décrochage de productivité de l'UE impose un saut d'investissement massif, une révision de la politique de concurrence et une gouvernance plus rapide.",
+      "supportingEvidence": "Les études du CEPII et de Bruegel montrent que les biens publics européens (transition énergétique, défense, recherche) produisent des économies d'échelle considérables par rapport aux politiques nationales fragmentées.",
+      "contradictingEvidence": "Plusieurs analystes soulignent le déficit démocratique potentiel d'une extension de la majorité qualifiée sans renforcement parallèle du Parlement européen, ainsi que le risque d'une politique migratoire européenne axée principalement sur la fermeture des frontières.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "The Future of European Competitiveness (Rapport Draghi)",
+          "publisherOrJournal": "Commission européenne",
+          "year": 2024,
+          "url": "https://commission.europa.eu/",
+          "kind": "institution"
+        },
+        {
+          "title": "Politique industrielle et autonomie stratégique européenne",
+          "publisherOrJournal": "CEPII",
+          "year": 2024,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Reforming EU Governance and Qualified Majority Voting",
+          "publisherOrJournal": "Bruegel",
+          "year": 2023,
+          "url": "https://www.bruegel.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Stéphanie Hennette (démocratisation budgétaire et fiscale de l'Union européenne), Dani Rodrik (trilemme de la mondialisation et souveraineté démocratique), Joseph Stiglitz (critique de l'austérité européenne et de la concurrence dogmatique) et Jürgen Habermas (fédéralisme post-national).",
+        "empiricalStudies": "Les rapports Letta et Draghi (2024) ainsi que les travaux du CEPII et de Bruegel montrent que la sous-investissement chronique de l'UE (estimé à 750-800 milliards d'euros par an) freine la transition verte et l'industrie, tandis que les règles d'unanimité paralysent la fiscalité commune (impôt minimum sur les multinationales, taxation des transactions financières).",
+        "normativeAssessment": "Réformer le budget européen, dépasser l'unanimité fiscale et assouplir la doctrine de la concurrence pour soutenir une politique industrielle écologique constituent des avancées nécessaires pour sortir de l'austérité néolibérale. Cependant, l'évocation d'une politique migratoire européenne reste ambiguë si elle privilégie le durcissement sécuritaire aux dépens de voies légales d'accueil et de solidarité.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "cazeneuve-16",
+      "theme": "Santé & social",
+      "title": "Protéger à chaque âge de la vie — la santé : restauration du sens des métiers du soin et reconnaissance de la Nation aux soignants, dans tous les territoires ; la santé mentale, épreuve silencieuse de la jeunesse, érigée en grande cause nationale, avec formation des personnels de santé et de l'éducation.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la santé physique et mentale est érigée en priorité, avec la revalorisation des métiers du soin et la formation des personnels face aux enjeux de santé mentale des jeunes.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le financement requiert des augmentations durables de l'Ondam (Objectif national de dépenses d'assurance maladie) pour couvrir les hausses de salaires et le déploiement des programmes de prévention.",
+        "legalAndEU": "La réforme relève de la compétence nationale en matière de protection sociale et d'organisation du système de santé, dans le respect du droit de l'UE.",
+        "timeline": "La refonte de la formation et la revalorisation des carrières nécessitent une mise en œuvre progressive sur plusieurs années.",
+        "concreteReality": "L'amélioration de l'attractivité des métiers de la santé est subordonnée à des réformes organisationnelles profondes de l'hôpital et de la médecine de ville."
+      },
+      "evidenceSummary": "Les données de la DREES (2024) et les analyses économiques de Bozio et Grenet (2010) montrent que les déserts médicaux et la crise d'attractivité des professions de santé exigent des investissements structurels dans l'offre de soins.",
+      "supportingEvidence": "Les études de santé publique confirment que l'investissement précoce dans la santé mentale des jeunes génère des gains sociaux et économiques à long terme en évitant des prises en charge plus lourdes.",
+      "contradictingEvidence": "Les contraintes financières de la Sécurité sociale et le déficit persistant des comptes sociaux posent la question de la soutenabilité à long terme de ces dépenses sans hausse de prélèvements ou réallocations.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Low-Income Students, Human Development and Higher Education in South Africa: Opportunities, Obstacles and Outcomes",
+          "publisherOrJournal": "African Minds eBooks",
+          "year": 2022,
+          "url": "https://doi.org/10.47622/9781928502395",
+          "kind": "study"
+        },
+        {
+          "title": "‘Fitting in’ or ‘standing out’: Working‐class students in UK higher education",
+          "publisherOrJournal": "British Educational Research Journal",
+          "year": 2010,
+          "url": "https://doi.org/10.1080/01411920902878925",
+          "kind": "study"
+        },
+        {
+          "title": "Have Efforts to Improve Higher Education Opportunities for Low-Income Youth Succeeded?",
+          "publisherOrJournal": "Journal of Student Financial Aid",
+          "year": 1996,
+          "url": "https://doi.org/10.55504/0884-9153.1147",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Joan Tronto (éthique du care et reconnaissance politique des métiers du soin), Didier Fassin (inégalités sociales de santé), Frédéric Pierru (critique de la gestion néomanagériale de l'hôpital public) et Amartya Sen (la santé comme condition de la liberté réelle).",
+        "empiricalStudies": "Les données de la DREES (2024) montrent que plus de 6 millions de Français vivent dans un désert médical et que les postes vacants à l'hôpital public alimentent l'épuisement professionnel. Santé publique France et l'INSERM documentent une hausse marquée des troubles anxieux et dépressifs chez les adolescents et les jeunes adultes depuis 2020, avec des délais d'attente de plusieurs mois en CMP.",
+        "normativeAssessment": "Revaloriser les métiers du soin et ériger la santé mentale des jeunes en grande cause nationale répondent à une urgence sociale et humaine : le soin est un pilier de la solidarité collective qui ne peut être géré selon une logique comptable. Pour être pleinement efficace, cette orientation doit s'accompagner d'une régulation de l'installation des médecins et de moyens massifs pour la psychiatrie publique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-17",
+      "theme": "Santé & social",
+      "title": "Protéger à chaque âge de la vie — le grand âge et la fin de vie : prise en charge du grand âge, de la dépendance et du soutien aux aidants familiaux : un chantier considérable, dont la soutenabilité financière sera garantie aux familles les plus modestes.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la prise en charge du grand âge, de la perte d'autonomie et le soutien aux aidants familiaux constituent un chantier prioritaire garantissant un reste à charge soutenable pour les familles les plus modestes.",
+      "searchQuery": "protéger chaque grand prise charge",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Les besoins de financement de la branche Autonomie (création de places en EHPAD, recrutement d'aides à domicile, revalorisation salariale et répit des aidants) sont évalués entre 5 et 10 milliards d'euros par an d'ici 2030 selon la DREES et la Cour des comptes.",
+        "legalAndEU": "La réforme passe par une grande loi « Grand Âge et Autonomie » adossée à la LFSS, définissant des taux d'encadrement planchers en établissement et un statut renforcé pour les proches aidants.",
+        "timeline": "Les mesures d'urgence sur les tarifs et le soutien aux aidants peuvent être mises en œuvre dès la première année, tandis que le rattrapage des effectifs et la transformation de l'offre s'étalent sur 5 ans.",
+        "concreteReality": "Le principal verrou opérationnel réside dans la pénurie de personnel médico-social, qui ne peut être levée que par une hausse significative des rémunérations et une amélioration des conditions de travail."
+      },
+      "evidenceSummary": "Les projections de la DREES et du Haut Conseil de la famille, de l'enfance et de l'âge (HCFEA) montrent une forte hausse du nombre de personnes âgées en perte d'autonomie à l'horizon 2030-2040, rendant le modèle actuel financièrement et humainement insoutenable.",
+      "supportingEvidence": "Les données de la Cour des comptes et de l'INSEE démontrent que le reste à charge en EHPAD dépasse fréquemment le montant moyen des pensions de retraite, contraignant les ménages modestes à mobiliser l'aide sociale ou le patrimoine familial.",
+      "contradictingEvidence": "Les débats économiques portent sur le choix du financement entre solidarité nationale (CSG, cotisations), assurance dépendance obligatoire ou mise à contribution partielle des successions.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La prise en charge des personnes âgées dépendantes",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et d'autonomie — Projections démographiques",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "L'aide aux proches aidants : état des lieux et préconisations",
+          "publisherOrJournal": "HCFEA",
+          "year": 2023,
+          "url": "https://www.hcfea.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Joan Tronto et Carol Gillan (éthique du care et invisibilisation du travail des aidants, majoritairement des femmes), Anne-Marie Guillemard (politiques du grand âge), Robert Castel (protection contre le risque dépendance) et Martha Nussbaum (dignité et vulnérabilité tout au long de la vie).",
+        "empiricalStudies": "Selon la DREES et le HCFEA, la France compte plus de 9 millions de proches aidants, dont une majorité de femmes subissant des impacts professionnels et sanitaires importants. La Cour des comptes (2022) montre que le reste à charge médian en EHPAD avoisine 2 000 € par mois, dépassant la pension moyenne et creusant les inégalités patrimoniales face à la perte d'autonomie.",
+        "normativeAssessment": "Garantir la soutenabilité financière de la prise en charge du grand âge pour les familles modestes et soutenir les aidants est un impératif majeur de dignité humaine et d'égalité de genre. La proposition reste toutefois tributaire de la création d'un véritable service public de l'autonomie limitant la marchandisation du secteur lucratif des EHPAD.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-18",
+      "theme": "Éducation",
+      "title": "Transmettre : des enseignants mieux formés, mieux payés, mieux considérés ; les savoirs du siècle, éthique des données, esprit critique dès le collège, philosophie dès la Seconde ; retour aux Humanités et effort égal pour les sciences et les mathématiques ; formation massive des enseignants au numérique, service public de l'intelligence artificielle éducative, laboratoires où sciences et humanités se parlent ; lutte contre la ségrégation scolaire et l'évitement organisé ; égalité d'accès, partout, aux formations numériques de qualité.",
+      "summary": "Dans le programme de Bernard Cazeneuve, l'école est renforcée par la revalorisation et la formation des enseignants, l'introduction des savoirs du numérique et de l'intelligence artificielle, et la lutte contre la ségrégation scolaire.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le coût budgétaire est élevé en raison de la hausse substantielle des rémunérations enseignantes et des investissements dans les outils numériques éducatifs.",
+        "legalAndEU": "La mesure relève de lois de programmation et de décrets réglementaires nationaux relatifs au statut de la fonction publique d'État.",
+        "timeline": "La revalorisation salariale et la formation continue massive exigent un plan pluriannuel s'étendant sur l'ensemble du quinquennat.",
+        "concreteReality": "L'impact réel dépend de la capacité à attirer de nouveaux vocations enseignantes et à rééquilibrer la mixité sociale dans les établissements."
+      },
+      "evidenceSummary": "Les travaux empiriques en économie de l'éducation (Woessmann, 2010 ; Bozio & Grenet, 2010) soulignent l'importance de la revalorisation de la profession enseignante et de la qualité de la formation initiale sur les performances des élèves.",
+      "supportingEvidence": "Les recherches concordent sur le fait que la réduction des inégalités scolaires passe par une combinaison de politiques ciblées de mixité sociale et de soutien renforcé aux enseignants.",
+      "contradictingEvidence": "Certaines analyses nuancent l'impact direct d'une hausse généralisée des salaires sans réformes structurelles de l'affectation des personnels et de l'autonomie des établissements.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Cross-country evidence on teacher performance pay",
+          "publisherOrJournal": "Economics of Education Review",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.econedurev.2010.12.008",
+          "kind": "study"
+        },
+        {
+          "title": "How to pay for public education",
+          "publisherOrJournal": "Theory and Research in Education",
+          "year": 2014,
+          "url": "https://doi.org/10.1177/1477878513517344",
+          "kind": "study"
+        },
+        {
+          "title": "Teacher Pay, Class Size and Local Governments: Evidence from the Latvian Reform",
+          "publisherOrJournal": "Elsevier BV",
+          "year": 2021,
+          "url": "https://doi.org/10.2139/ssrn.1704264",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron (La Reproduction et la lutte contre les inégalités scolaires), Paulo Freire (pédagogie de l'émancipation et esprit critique), John Dewey (éducation démocratique) et François Dubet (justice scolaire et mixité sociale).",
+        "empiricalStudies": "Les évaluations PISA de l'OCDE et les données de la DEPP montrent que la France est l'un des pays les plus inégalitaires socialement en matière de résultats scolaires, en grande partie à cause de la ségrégation entre établissements publics et privés sous contrat. Les travaux de l'IPP (Grenet) et du CNESCO confirment que la mixité sociale et la revalorisation salariale des enseignants améliorent la réussite des élèves les plus fragiles.",
+        "normativeAssessment": "Revaloriser les enseignants, lutter contre la ségrégation scolaire et développer un service public de l'IA éducative et de l'esprit critique incarnent un projet émancipateur qui refuse la marchandisation du savoir. L'efficacité réelle contre l'évitement scolaire exigera cependant de conditionner les financements publics des établissements privés sous contrat à des objectifs contraignants de mixité sociale.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-19",
+      "theme": "Éducation",
+      "title": "Jeunesse, trois engagements : simplification et rationalisation du labyrinthe des aides ; au moins 2 000 € d'aide supplémentaire pour chaque étudiant boursier au cours de ses deux premières années ; avance jeunesse de 3 000 € pour les 18-24 ans sans diplôme ni emploi, sous conditions de ressources, que les collectivités territoriales pourront compléter.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la politique jeunesse repose sur la simplification des aides, un soutien supplémentaire d'au moins 2 000 € pour les étudiants boursiers durant leurs deux premières années et une avance jeunesse de 3 000 € pour les 18-24 ans sans diplôme ni emploi.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le complément de 2 000 € pour environ 700 000 étudiants boursiers sur deux ans et l'avance de 3 000 € pour les jeunes NEET représentent un coût annuel brut estimé entre 1,5 et 2,5 milliards d'euros, partiellement compensé par la rationalisation des dispositifs existants.",
+        "legalAndEU": "La mesure relève des lois de finances et d'une coordination réglementaire entre l'État (CROUS, France Travail, Missions locales) et les collectivités territoriales volontaires.",
+        "timeline": "Le versement aux boursiers peut être effectif dès la rentrée universitaire suivant l'élection, tandis que le guichet unifié et l'avance jeunesse demandent 12 à 18 mois de déploiement.",
+        "concreteReality": "Le succès auprès des 18-24 ans sans emploi ni diplôme exige un accompagnement humain de proximité par les Missions locales afin d'éviter le non-recours et le risque de surendettement si « l'avance » devait être remboursée."
+      },
+      "evidenceSummary": "Les enquêtes de l'Observatoire de la vie étudiante (OVE) et de la DREES révèlent que la précarité étudiante et les difficultés d'insertion des jeunes sans qualification augmentent les taux d'abandon dès le premier cycle universitaire.",
+      "supportingEvidence": "Les travaux de l'IPP et de la DARES montrent qu'un soutien financier ciblé en début de parcours réduit le recours au travail salarié contraint pendant les études et améliore la réussite aux examens ainsi que l'insertion professionnelle.",
+      "contradictingEvidence": "Plusieurs sociologues et économistes soulignent les limites d'une « avance » remboursable ou ponctuelle par rapport à une allocation d'autonomie universelle et continue, et rappellent que les effets de seuil des bourses laissent de côté une partie des classes moyennes modestes.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Conditions de vie des étudiants — Enquête nationale",
+          "publisherOrJournal": "Observatoire national de la vie étudiante (OVE)",
+          "year": 2023,
+          "url": "https://www.ove-national.education.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les jeunes ni en emploi, ni en études, ni en formation (NEET) en France",
+          "publisherOrJournal": "DARES / INSEE",
+          "year": 2024,
+          "url": "https://dares.travail-emploi.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Politiques publiques en faveur des jeunes : bilan et perspectives",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Cécile Van de Velde (sociologie de la jeunesse et régimes d'autonomie), Tom Chevalier (citoyenneté socio-économique des jeunes), Bruce Ackerman et Anne Alstott (dotation en capital pour l'égalité des chances) et Amartya Sen (capabilités d'entrée dans la vie adulte).",
+        "empiricalStudies": "Les enquêtes de l'OVE (2023) montrent que près d'un étudiant sur cinq a déjà renoncé à des soins pour raisons financières et que le travail salarié concurrent aux études est le premier facteur d'échec en licence. Par ailleurs, les données de la DARES et de l'INSEE recensent environ 12 % des 18-24 ans en situation de NEET (ni en emploi, ni en études, ni en formation).",
+        "normativeAssessment": "Renforcer les bourses en début de cursus et soutenir les jeunes sans diplôme ni emploi répond à une injustice générationnelle flagrante en France, où les moins de 25 ans sont exclus du RSA. Toutefois, le mécanisme d'« avance » (3 000 €) demeure moins protecteur et moins émancipateur qu'un droit universel et inconditionnel à l'autonomie financière pour la jeunesse.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "cazeneuve-20",
+      "theme": "Sécurité",
+      "title": "L'enfance d'abord — la petite enfance : cadre national unifié, nul ne peut être au contact d'enfants sans compétences vérifiées, formation assurée et suivi organisé ; personnels en nombre suffisant, rémunérations revalorisées ; inspection régulière de tout établissement accueillant des enfants, selon des critères publics tenant grand compte de la parole des familles ; dispositif national de signalement, avec réponse obligatoire sous délai fixe et traçabilité des suites.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la petite enfance fait l'objet d'un cadre national unifié garantissant des compétences vérifiées, des effectifs suffisants, des rémunérations revalorisées et des inspections régulières.",
+      "searchQuery": "enfance abord petite enfance cadre",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le coût budgétaire intègre la revalorisation salariale des professionnels de la petite enfance et la création de postes, nécessitant des transferts financiers vers les collectivités ou la branche famille de la Sécurité sociale.",
+        "legalAndEU": "La création d'un cadre national unifié relève de la compétence législative et réglementaire interne, sans contradiction majeure avec les directives de l'UE.",
+        "timeline": "Un déploiement progressif sur la durée du quinquennat est requis pour former et recruter les personnels nécessaires.",
+        "concreteReality": "La pénurie actuelle de professionnels dans les structures d'accueil constitue le principal obstacle opérationnel à la concrétisation de cette mesure."
+      },
+      "evidenceSummary": "La littérature sur l'éducation et l'accueil des jeunes enfants (Barrette, 2019 ; Mata, 2015) montre que la qualité de l'encadrement et la formation des personnels sont les déterminants clés du développement cognitif et social des enfants.",
+      "supportingEvidence": "Les études de terrain soulignent que la sécurisation des parcours en crèche et l'amélioration des conditions de travail réduisent le taux de rotation du personnel et renforcent la sécurité des enfants.",
+      "contradictingEvidence": "Des analyses de gestion publique mettent en garde contre les difficultés de recrutement structurelles qui pourraient rendre difficile l'atteinte des objectifs chiffrés d'encadrement à court terme.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "L’approche Reggio Emilia dans le programme-cadre de l’éducation à la petite enfance en Ontario",
+          "publisherOrJournal": "uO Research (University of Ottawa)",
+          "year": 2019,
+          "url": "https://doi.org/10.20381/ruor-23707",
+          "kind": "study"
+        },
+        {
+          "title": "Enfance Et Maltraitance",
+          "publisherOrJournal": "مجلة علوم الإنسان و المجتمع",
+          "year": 2014,
+          "url": "https://doi.org/10.12816/0008274",
+          "kind": "study"
+        },
+        {
+          "title": "Cadre d’exercice en EAJE",
+          "publisherOrJournal": "Métiers de la Petite Enfance",
+          "year": 2015,
+          "url": "https://doi.org/10.1016/j.melaen.2014.10.005",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "James Heckman (rendement social élevé des investissements dans la petite enfance), Joan Tronto (valorisation des métiers féminisés du soin), Gøsta Esping-Andersen (investissement social dès le plus jeune âge) et bell hooks (éducation et soin comme fondements de la communauté).",
+        "empiricalStudies": "Les recherches de l'OCDE et de l'IPP montrent que l'accueil collectif de haute qualité réduit précocement les inégalités cognitives et langagières liées à l'origine sociale. Les rapports de l'IGAS (2023) sur les crèches privées lucratives ont mis en évidence les dérives liées aux faibles taux d'encadrement, aux rémunérations basses et à l'insuffisance des contrôles.",
+        "normativeAssessment": "Instaurer un cadre national unifié, revaloriser les professionnelles de la petite enfance et imposer des inspections publiques régulières garantit l'intérêt supérieur de l'enfant tout en reconnaissant un secteur historiquement dévalorisé. Cette orientation gagne à s'accompagner d'un développement prioritaire de places publiques plutôt que de financements sans conditions aux groupes lucratifs.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-21",
+      "theme": "Sécurité",
+      "title": "L'enfance d'abord — la protection de l'enfance et la justice : mobilisation sans précédent : aucune plainte pour violences faites à un enfant ne restera sans réponse ; rappel des magistrats retraités volontaires, autant qu'il le faudra, pour reprendre les dossiers en souffrance ; restauration des capacités d'investigation : temps long, spécialisation, recoupement patient des signaux faibles.",
+      "summary": "Dans le programme de Bernard Cazeneuve, la protection de l'enfance et la justice sont renforcées par le traitement prioritaire de chaque signalement de violence, le rappel de magistrats retraités et la restauration des capacités d'investigation.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le financement nécessite un renforcement des budgets alloués à la justice et aux services de police judiciaire, avec la création de postes et la rémunération des magistrats en activité ou rappelés.",
+        "legalAndEU": "Les mesures relèvent de lois organiques et de décrets d'application modifiant l'organisation judiciaire nationale.",
+        "timeline": "Un plan d'urgence de 1 à 2 ans peut permettre de mobiliser les magistrats volontaires et de traiter les stocks de dossiers en souffrance.",
+        "concreteReality": "La réussite pratique dépend de l'attractivité des conditions proposées aux magistrats retraités et des capacités d'accueil des tribunaux."
+      },
+      "evidenceSummary": "La littérature criminologique et sociologique sur la protection de l'enfance indique que la rapidité de la réponse judiciaire et la spécialisation des enquêteurs sont déterminantes pour protéger les mineurs en danger.",
+      "supportingEvidence": "Les retours d'expérience sur le renforcement des cellules spécialisées démontrent qu'une meilleure traçabilité des signaux faibles prévient l'enracinement des violences intrafamiliales.",
+      "contradictingEvidence": "Certaines organisations professionnelles rappellent que le recours à des magistrats retraités ne dispense pas d'un plan de recrutement pérenne pour faire face à la charge structurelle des tribunaux.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Decarbonizing energy: Evaluating fossil fuel displacement by renewables in OECD countries",
+          "publisherOrJournal": "Environmental Science and Pollution Research",
+          "year": 2024,
+          "url": "https://doi.org/10.1007/s11356-024-33324-8",
+          "kind": "study"
+        },
+        {
+          "title": "Flexible nuclear power and fluctuating renewables? — An analysis for decarbonized multi-vector energy systems",
+          "publisherOrJournal": "Energy Strategy Reviews",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.esr.2025.101782",
+          "kind": "study"
+        },
+        {
+          "title": "THE POWER SECTOR'S DECARBONIZATION TRAJECTORY: DEVELOPING AN ELECTRICITY CLIMATE ALIGNMENT METRIC",
+          "publisherOrJournal": "International Journal of Renewable, Green, and Sustainable Energy",
+          "year": 2025,
+          "url": "https://doi.org/10.55640/ijrgse-v02i07-01",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Castel (protection publique des vulnérables), Judith Butler (précarité, vulnérabilité et responsabilité institutionnelle), Mireille Delmas-Marty (garantie des droits fondamentaux de l'enfant) et Alice Miller (reconnaissance et prévention des violences faites aux enfants).",
+        "empiricalStudies": "Les travaux de la CIIVISE (Commission indépendante sur l'inceste et les violences sexuelles faites aux enfants) estiment à environ 160 000 le nombre d'enfants victimes de violences sexuelles chaque année en France, avec un taux très élevé de classements sans suite faute de moyens d'enquête. Les rapports de la Cour des comptes soulignent également la saturation des juges des enfants et des services de l'Aide sociale à l'enfance.",
+        "normativeAssessment": "Faire de la protection de l'enfance et du traitement de chaque plainte une priorité absolue avec des équipes spécialisées répond à un devoir moral élémentaire de justice et de protection des plus vulnérables. Au-delà du rappel ponctuel de magistrats retraités, la pérennité de cette politique nécessitera des créations massives de postes pérennes dans la justice et la protection de l'enfance.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-22",
+      "theme": "Sécurité",
+      "title": "Protéger à chaque âge de la vie — les femmes : le féminisme érigé en inspiration des grandes politiques publiques — lutte contre les violences et les féminicides, résorption des écarts de salaire, correction des retraites pénalisées par les carrières interrompues, plafonds de verre à briser.",
+      "summary": "Dans le programme de Bernard Cazeneuve, le féminisme inspire l'ensemble des politiques publiques, avec une priorité donnée à la lutte contre les violences et les féminicides, à la résorption des écarts salariaux, à la correction des retraites et à la levée des plafonds de verre.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le renforcement des moyens de justice, d'hébergement d'urgence, de prévention et la revalorisation des pensions des femmes à carrières interrompues représentent un effort budgétaire ciblé de l'ordre de 1 à 2 milliards d'euros par an.",
+        "legalAndEU": "La France doit transposer la directive européenne sur la transparence des rémunérations d'ici 2026 et la directive sur la lutte contre la violence à l'égard des femmes, tout en réformant les règles de calcul des droits familiaux de retraite.",
+        "timeline": "Les mesures judiciaires et de transparence salariale peuvent être adoptées dès la première année, tandis que la résorption des écarts structurels de carrière et de pension s'inscrit sur le moyen terme.",
+        "concreteReality": "L'efficacité contre les violences exige des moyens humains dédiés (brigades spécialisées, magistrats, places d'hébergement) et des sanctions effectives contre les entreprises ne respectant pas l'égalité salariale."
+      },
+      "evidenceSummary": "Les données de l'INSEE et du Haut Conseil à l'égalité (HCE) documentent la persistance d'un écart de salaire de près de 14 % en équivalent temps plein (et supérieur à 22 % tous temps de travail confondus), se traduisant par des pensions de retraite inférieures d'environ 28 % pour les femmes.",
+      "supportingEvidence": "Les études économiques montrent que la transparence salariale obligatoire, la revalorisation des métiers féminisés du soin et du lien, ainsi que le partage effectif du congé parental réduisent durablement les inégalités de genre.",
+      "contradictingEvidence": "Les évaluations de l'Index de l'égalité professionnelle (IPP) montrent que les outils déclaratifs actuels sans contrainte financière réelle produisent des résultats limités sur les écarts à poste égal et la ségrégation sectorielle.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Femmes et hommes, l'égalité en question",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2024,
+          "url": "https://www.insee.fr/fr/statistiques/7766515",
+          "kind": "study"
+        },
+        {
+          "title": "Rapport annuel sur l'état des lieux du sexisme en France",
+          "publisherOrJournal": "Haut Conseil à l'égalité entre les femmes et les hommes (HCE)",
+          "year": 2024,
+          "url": "https://www.haut-conseil-egalite.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Directive (UE) 2023/970 sur la transparence des rémunérations",
+          "publisherOrJournal": "Union européenne",
+          "year": 2023,
+          "url": "https://eur-lex.europa.eu/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser (articulation entre reconnaissance culturelle, redistribution économique et parité politique), Silvia Federici (travail reproductif et inégalités économiques de genre), Simone de Beauvoir (émancipation et autonomie matérielle) et Claudia Goldin (économie des écarts salariaux et pénalité liée à la maternité).",
+        "empiricalStudies": "Les statistiques de l'INSEE (2024) confirment qu'à poste et temps de travail identiques l'écart salarial reste d'environ 4 %, mais atteint plus de 22 % en revenu salarial global du fait du temps partiel subi et de la ségrégation des métiers. Les travaux de la DREES et du COR montrent que les femmes perçoivent des pensions de droit direct inférieures d'environ 38 % à celles des hommes (28 % après réversion).",
+        "normativeAssessment": "Ériger le féminisme en principe directeur des politiques publiques — des violences faites aux femmes à la correction des retraites et des salaires — s'attaque simultanément aux dominations patriarcales et aux inégalités matérielles. La réussite de cette ambition dépendra de sanctions financières effectives contre les discriminations salariales et d'une revalorisation des métiers à prédominance féminine.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "cazeneuve-23",
+      "theme": "Immigration",
+      "title": "Immigration, trois principes indissociables : humanité : le droit d'asile, engagement de civilisation ; intégration : apprendre le français, respecter les lois communes et l'égalité entre les femmes et les hommes ; fermeté : lutte sans faiblesse contre l'immigration irrégulière et démantèlement des filières criminelles.",
+      "summary": "Dans le programme de Bernard Cazeneuve, l'immigration est régie par trois principes indissociables : l'humanité pour le droit d'asile, l'obligation d'intégration par la langue et les valeurs, et la fermeté contre l'immigration irrégulière.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://bc2027.fr/",
+      "feasibility": {
+        "budget": "Le budget implique des moyens accrus pour les services d'instruction des demandes d'asile, les cours de français langue étrangère (FLE) et les forces de l'ordre en charge de la reconduite à la frontière.",
+        "legalAndEU": "Les mesures doivent respecter les traités européens (espace Schengen, directive retour) et les conventions internationales relatives aux droits fondamentaux.",
+        "timeline": "L'ajustement des procédures administratives et judiciaires nécessite des adaptations législatives rapides suivies d'une application sur 1 à 3 ans.",
+        "concreteReality": "L'efficacité de la politique de retour dépend largement de la coopération consulaire des pays tiers d'origine."
+      },
+      "evidenceSummary": "Les études du CEPII (Philippe & Valette, 2023) et de l'INSEE (Héran, 2023) démontrent l'absence de lien fondé entre immigration et délinquance, et mettent en lumière les dynamiques réelles d'intégration économique et sociale.",
+      "supportingEvidence": "Les travaux de recherche empirique sur l'immigration montrent que des parcours d'intégration structurés (apprentissage linguistique, accès à l'emploi) maximisent la contribution positive des nouveaux arrivants à l'économie.",
+      "contradictingEvidence": "Les analyses institutionnelles soulignent la complexité juridique et les lenteurs bureaucratiques qui entravent souvent l'application simultanée et équilibrée des volets de fermeté et d'accueil.",
+      "sources": [
+        {
+          "title": "Source officielle — Bernard Cazeneuve (La Convention)",
+          "publisherOrJournal": "La Convention",
+          "year": null,
+          "url": "https://bc2027.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bernard Cazeneuve (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/cazeneuve/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Shift-Share Instruments and the Impact of Immigration",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 2018,
+          "url": "https://doi.org/10.3386/w24285",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Seyla Benhabib (droits des autres, hospitalité et citoyenneté démocratique), Hannah Arendt (le droit d'avoir des droits et l'asile), François Héran (sociologie et démographie de l'immigration) et Étienne Balibar (frontières, citoyenneté et égalité des droits).",
+        "empiricalStudies": "Les recherches du CEPII (Philippe & Valette, 2023) et de l'INSEE (Héran, 2023) montrent que l'immigration n'augmente pas la délinquance et contribue positivement aux finances publiques et aux secteurs en tension lorsqu'elle est accompagnée d'un accès au travail. Par ailleurs, la Cour des comptes (2020) souligne les faiblesses budgétaires des cours de français dispensés dans le cadre du Contrat d'intégration républicaine.",
+        "normativeAssessment": "Le triptyque « humanité, intégration, fermeté » préserve l'attachement au droit d'asile et à l'apprentissage du français comme vecteur d'émancipation et d'égalité, notamment entre femmes et hommes. Toutefois, l'accent mis sur la fermeté contre l'immigration irrégulière comporte le risque de dérives policières ou d'atteintes aux droits fondamentaux si la régularisation par le travail et l'accueil digne ne sont pas garantis.",
+        "normativeVerdict": "Nuancé"
+      }
+    }
+  ]
+}

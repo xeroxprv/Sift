@@ -81,6 +81,12 @@ struct ProposalDetailView: View {
 
                     evidenceSection
 
+                    if let analysis = proposal.academicAnalysis {
+                        sectionDivider
+
+                        academicAnalysisSection(analysis)
+                    }
+
                     sectionDivider
 
                     liveStudiesSection
@@ -492,6 +498,146 @@ struct ProposalDetailView: View {
                 }
             }
         }
+    }
+
+    // MARK: - Academic & Normative Analysis
+
+    private func academicAnalysisSection(_ analysis: AcademicAnalysis) -> some View {
+        let blocks: [(title: String, icon: String, accentColor: Color, text: String)] = [
+            (
+                "Auteurs & Penseurs",
+                "quote.bubble",
+                EditorialTheme.biasCenter,
+                analysis.authorsAndThinkers.trimmingCharacters(in: .whitespacesAndNewlines)
+            ),
+            (
+                "Études & Données Empiriques",
+                "chart.bar.doc.horizontal",
+                EditorialTheme.biasLeft,
+                analysis.empiricalStudies.trimmingCharacters(in: .whitespacesAndNewlines)
+            ),
+            (
+                "Évaluation Normative (Effets & Moralité)",
+                "scale.3d",
+                verdictAccentColor(for: analysis.normativeVerdict),
+                analysis.normativeAssessment.trimmingCharacters(in: .whitespacesAndNewlines)
+            )
+        ].filter { !$0.text.isEmpty }
+
+        let trimmedVerdict = analysis.normativeVerdict.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 6) {
+                Image(systemName: "graduationcap")
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+
+                Text("ANALYSE ACADÉMIQUE & NORMATIVE")
+                    .font(EditorialTheme.metaLabel())
+                    .tracking(1.2)
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+
+                Spacer(minLength: 6)
+
+                if !trimmedVerdict.isEmpty {
+                    normativeVerdictPill(trimmedVerdict)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
+                    academicBlockCard(
+                        title: block.title,
+                        icon: block.icon,
+                        accentColor: block.accentColor,
+                        text: block.text
+                    )
+                }
+            }
+        }
+    }
+
+    private func academicBlockCard(
+        title: String,
+        icon: String,
+        accentColor: Color,
+        text: String
+    ) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+                .fill(accentColor)
+                .frame(width: 3)
+                .padding(.vertical, 2)
+
+            VStack(alignment: .leading, spacing: 7) {
+                HStack(spacing: 7) {
+                    Image(systemName: icon)
+                        .font(.system(size: 11.5, weight: .semibold))
+                        .foregroundStyle(accentColor)
+                        .frame(width: 22, height: 22)
+                        .background(accentColor.opacity(0.11))
+                        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+
+                    Text(title)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Text(text)
+                    .font(.system(size: 14.5, weight: .regular))
+                    .foregroundStyle(EditorialTheme.ink.opacity(0.88))
+                    .lineSpacing(4)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 14)
+        .background(EditorialTheme.elevatedSurface)
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+        )
+    }
+
+    private func normativeVerdictPill(_ verdict: String) -> some View {
+        let color = verdictAccentColor(for: verdict)
+        return HStack(spacing: 5) {
+            Circle()
+                .fill(color)
+                .frame(width: 6.5, height: 6.5)
+
+            Text(verdict)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(color)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 9)
+        .padding(.vertical, 4)
+        .background(color.opacity(0.10))
+        .clipShape(Capsule())
+        .overlay(
+            Capsule()
+                .stroke(color.opacity(0.28), lineWidth: 0.6)
+        )
+    }
+
+    private func verdictAccentColor(for verdict: String) -> Color {
+        let normalized = verdict
+            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        if normalized.contains("favorable") {
+            return Color(red: 0.24, green: 0.52, blue: 0.38)
+        }
+        if normalized.contains("nuance") {
+            return Color(red: 0.76, green: 0.53, blue: 0.18)
+        }
+        if normalized.contains("critique") || normalized.contains("defavorable") {
+            return EditorialTheme.biasRight
+        }
+        return EditorialTheme.secondaryInk
     }
 
     private func evidenceBlockCard(kind: EvidenceBlockKind, text: String) -> some View {

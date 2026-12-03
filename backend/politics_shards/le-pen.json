@@ -1,0 +1,2269 @@
+{
+  "id": "le-pen",
+  "name": "Rassemblement National",
+  "shortName": "RN",
+  "leader": "Marine Le Pen",
+  "spectrumLabel": "Extrême droite",
+  "officialProgramUrl": "https://rassemblementnational.fr/22-mesures",
+  "proposals": [
+    {
+      "id": "le-pen-01",
+      "theme": "Économie",
+      "title": "Baisser la TVA de 20% à 5.5% sur les produits énergétiques (carburants, fioul, gaz et électricité) en tant que biens de première nécessité.",
+      "summary": "Dans le programme de Marine Le Pen, il est proposé de baisser la TVA de 20% à 5,5% sur les produits énergétiques (carburants, fioul, gaz et électricité) afin de préserver le pouvoir d'achat.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Cette mesure représente un coût budgétaire massif pour l'État (plusieurs milliards d'euros de perte de recettes fiscales), avec un profil redistributif non ciblé profitant proportionnellement davantage aux ménages les plus consommatrices d'énergie.",
+        "legalAndEU": "Cette baisse contrevient à la directive européenne sur la TVA, qui fixe un taux minimal général et limite l'application de taux réduits aux énergies.",
+        "timeline": "Mise en œuvre rapide sur le plan législatif en cas de rapport de force favorable avec Bruxelles, mais bloquée par les procédures d'infraction de l'Union européenne.",
+        "concreteReality": "L'effet immédiat serait un soulagement de la facture énergétique des ménages, mais cela va à l'encontre des incitations à la transition écologique en réduisant le prix relatif des énergies fossiles."
+      },
+      "evidenceSummary": "Les analyses économiques sur la fiscalité énergétique montrent que baisser la fiscalité des énergies fossiles entre en contradiction directe avec les trajectoires de décarbonation et les objectifs climatiques (comme le soulignent les travaux de l'ADEME ou de RTE).",
+      "supportingEvidence": "Les partisans mettent en avant l'urgence sociale de lutter contre la précarité énergétique et de rendre du pouvoir d'achat direct aux classes populaires et moyennes frappées par l'inflation.",
+      "contradictingEvidence": "Les économistes de l'environnement rappellent que subventionner ou alléger la fiscalité des énergies fossiles décourage les investissements dans l'efficacité énergétique et aggrave le déficit public, sans cibler spécifiquement les ménages les plus précaires.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Decarbonizing energy: Evaluating fossil fuel displacement by renewables in OECD countries",
+          "publisherOrJournal": "Environmental Science and Pollution Research",
+          "year": 2024,
+          "url": "https://doi.org/10.1007/s11356-024-33324-8",
+          "kind": "study"
+        },
+        {
+          "title": "Flexible nuclear power and fluctuating renewables? — An analysis for decarbonized multi-vector energy systems",
+          "publisherOrJournal": "Energy Strategy Reviews",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.esr.2025.101782",
+          "kind": "study"
+        },
+        {
+          "title": "THE POWER SECTOR'S DECARBONIZATION TRAJECTORY: DEVELOPING AN ELECTRICITY CLIMATE ALIGNMENT METRIC",
+          "publisherOrJournal": "International Journal of Renewable, Green, and Sustainable Energy",
+          "year": 2025,
+          "url": "https://doi.org/10.55640/ijrgse-v02i07-01",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Lucas Chancel (inégalités carbone et fiscalité écologique redistributive), Jean Pisani-Ferry (coûts de la transition climatique et compensation ciblée), Karl Polanyi (protection sociale face aux chocs de prix sans subventionner la crise écologique).",
+        "empiricalStudies": "Selon l'IPP et l'OFCE, les baisses générales de fiscalité sur les carburants et l'énergie fossile profitent deux fois plus en valeur absolue aux 20 % des ménages les plus aisés qu'aux 20 % les plus modestes, pour un coût supérieur à 10 milliards d'euros par an.",
+        "normativeAssessment": "Alléger la facture énergétique des ménages populaires répond à une urgence sociale réelle, mais baisser uniformément la TVA sur les énergies fossiles est à la fois régressif sur le plan fiscal et contre-productif pour le climat. Des chèques énergie ciblés sous conditions de ressources et un investissement massif dans les transports collectifs et l'isolation concilient bien mieux justice sociale et transition écologique.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-02",
+      "theme": "Économie",
+      "title": "Renationaliser les autoroutes pour baisser de 15% les péages et privatiser l'audiovisuel public pour supprimer les 138€ de redevance.",
+      "summary": "Dans le programme de Marine Le Pen, il est prévu de renationaliser les autoroutes pour réduire les péages de 15% et de privatiser l'audiovisuel public pour supprimer la redevance.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "La renationalisation des autoroutes nécessite un rachat massif des concessions (plusieurs dizaines de milliards d'euros), partiellement compensé par les futurs revenus des péages, tandis que la privatisation de l'audiovisuel supprime une recette publique tout en éliminant la redevance.",
+        "legalAndEU": "La rupture unilatérale des contrats de concession autoroutière présente des risques juridiques et contentieux majeurs avec les règles européennes de la concurrence et du droit des contrats.",
+        "timeline": "Mise en œuvre à long terme en raison de la complexité financière et juridique du rachat des concessions autoroutières.",
+        "concreteReality": "Permet une baisse directe des coûts pour les automobilistes sur le long terme, mais nécessite une mobilisation financière initiale gigantesque de la part de l'État."
+      },
+      "evidenceSummary": "Les analyses économiques sur les infrastructures de transport (telles que celles de Michel Noussan ou Clara Paola Camargo-Díaz) montrent que la gestion publique des autoroutes modifie l'allocation des flux financiers mais exige une capacité d'investissement étatique considérable.",
+      "supportingEvidence": "Les partisans affirment que les concessions autoroutières actuelles constituent une rente excessive pour des acteurs privés au détriment des usagers.",
+      "contradictingEvidence": "Les critiques soulignent le coût prohibitif du rachat des concessions pour les finances publiques, qui risquerait d'aggraver la dette souveraine de la France.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Policies to Decarbonize the Transport Sector",
+          "publisherOrJournal": "SpringerBriefs in energy",
+          "year": 2020,
+          "url": "https://doi.org/10.1007/978-3-030-37966-7_4",
+          "kind": "study"
+        },
+        {
+          "title": "Review of Financing Mechanisms to Promote Decarbonization Alternatives in Rail and Inland Waterway Transport",
+          "publisherOrJournal": "Sustainability",
+          "year": 2023,
+          "url": "https://doi.org/10.3390/su15020966",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato (reprise en main publique des rentes de monopole naturel), Elinor Ostrom (gestion publique des infrastructures en biens communs), Julia Cagé (indépendance et financement public garanti des médias face à la concentration privée).",
+        "empiricalStudies": "Les rapports de l'Autorité de régulation des transports (ART) et du Sénat montrent une rentabilité très élevée des sociétés concessionnaires d'autoroutes privatisées en 2006 ; à l'inverse, les études sur l'audiovisuel public (Cagé, 2023) soulignent que la suppression de la redevance fragilise le pluralisme et l'information indépendante.",
+        "normativeAssessment": "Cette proposition combine deux orientations opposées : la renationalisation des autoroutes pour mettre fin à une rente privée sur un monopole naturel est pertinente pour l'intérêt général, tandis que la privatisation de l'audiovisuel public constitue une menace grave pour le pluralisme démocratique, la culture accessible à tous et l'indépendance de l'information face aux intérêts financiers.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-03",
+      "theme": "Économie",
+      "title": "Exonérer d'impôt sur le revenu tous les jeunes actifs jusqu'à 30 ans pour qu'ils restent en France et fondent leur famille chez nous.",
+      "summary": "Marine Le Pen propose d'exonérer totalement d'impôt sur le revenu tous les jeunes actifs âgés de moins de 30 ans afin d'encourager leur maintien en France et leur installation familiale.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Le coût pour les finances publiques est estimé entre 4 et 6 milliards d'euros par an selon les simulations fiscales (IPP / ministère des Finances), alors que la majorité des jeunes de moins de 30 ans aux revenus modestes sont déjà non imposables.",
+        "legalAndEU": "Une exonération fiscale fondée uniquement sur l'âge (un critère indépendant des facultés contributives) risque très fortement d'être censurée par le Conseil constitutionnel au titre du principe d'égalité devant l'impôt et devant les charges publiques (article 13 de la DDHC).",
+        "timeline": "Applicable en loi de finances mais exposée à une censure constitutionnelle immédiate.",
+        "concreteReality": "Environ 55 à 60 % des foyers fiscaux de moins de 30 ans ne paient pas d'impôt sur le revenu ; l'exonération profiterait donc massivement aux jeunes cadres, héritiers et professions libérales très bien rémunérés."
+      },
+      "evidenceSummary": "Les données de la DGFiP et de l'IPP montrent que l'impôt sur le revenu est déjà très progressif et que les jeunes actifs modestes n'y sont pas assujettis ; une exonération par âge crée un effet d'aubaine majeur pour les hauts revenus.",
+      "supportingEvidence": "Les partisans souhaitent freiner l'émigration des jeunes diplômés et faciliter l'accès au logement et à la parentalité en début de carrière.",
+      "contradictingEvidence": "Les économistes soulignent que les jeunes précaires (intérimaires, apprentis, étudiants salariés, jeunes au SMIC) ne gagneraient rien à cette mesure, contrairement aux jeunes traders ou cadres supérieurs.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'impôt sur le revenu en France : répartition par âge et décile",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/publications/",
+          "kind": "study"
+        },
+        {
+          "title": "Les niveaux de vie et la pauvreté des jeunes adultes en France",
+          "publisherOrJournal": "INSEE / DREES",
+          "year": 2024,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Camille Landais (progressivité fiscale et égalité devant l'impôt), John Rawls (justice fiscale au bénéfice des plus défavorisés), Camille Peugny (inégalités de destin et précarité des jeunes issus des classes populaires).",
+        "empiricalStudies": "Selon la DREES et l'INSEE, le taux de pauvreté des 18-29 ans dépasse 19 %, mais ces jeunes précaires sont déjà non imposables à l'impôt sur le revenu ; l'exonération bénéficierait quasi exclusivement aux 20 % des moins de 30 ans les mieux rémunérés.",
+        "normativeAssessment": "Exonérer d'impôt sur le revenu les moins de 30 ans sans plafond de ressources est profondément anti-redistributif : cette mesure n'apporte pas un euro aux jeunes travailleurs au SMIC, aux chômeurs ou aux étudiants précaires, tout en offrant un cadeau fiscal massif aux jeunes hauts revenus. Soutenir l'émancipation de la jeunesse exige plutôt une garantie d'autonomie, des logements abordables et la revalorisation des bas salaires.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-04",
+      "theme": "Économie",
+      "title": "Revaloriser le minimum vieillesse à 1 000 € par mois et augmenter les petites retraites.",
+      "summary": "Le programme prévoit de revaloriser le minimum vieillesse (Allocation de solidarité aux personnes âgées - ASPA) à 1 000 euros par mois et d'augmenter les petites pensions de retraite.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "L'ASPA atteignant déjà environ 1 012 euros par mois pour une personne seule en 2024 (et 1 034 € en 2025) après les revalorisations liées à l'inflation, la mesure est déjà dépassée sur le montant nominal, mais la hausse des petites pensions contributives coûte entre 2 et 5 milliards d'euros par an selon les seuils retenus.",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen.",
+        "timeline": "Applicable dès la première loi de financement de la Sécurité sociale.",
+        "concreteReality": "Le principal problème de l'ASPA reste le non-recours (environ 50 % des personnes éligibles n'y recourent pas, notamment par crainte de la récupération sur succession au-delà de 100 000 €) et la situation des femmes aux carrières hachées."
+      },
+      "evidenceSummary": "La DREES et le Conseil d'orientation des retraites (COR) soulignent que la pauvreté des personnes âgées touche particulièrement les femmes seules ayant eu des carrières incomplètes et que le non-recours à l'ASPA reste massif.",
+      "supportingEvidence": "Revaloriser les petites pensions améliore directement les conditions d'existence des retraités modestes face à la hausse des prix alimentaires et énergétiques.",
+      "contradictingEvidence": "Les analystes notent que le seuil de 1 000 euros est désormais inférieur au seuil de pauvreté monétaire (~1 216 € à 1 300 €) et déjà atteint par l'ASPA actuelle.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les retraités et les retraites : édition 2024",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/panoramas-de-la-drees/les-retraites-et-les-retraites",
+          "kind": "institution"
+        },
+        {
+          "title": "Le non-recours à l'Allocation de solidarité aux personnes âgées (ASPA)",
+          "publisherOrJournal": "DREES",
+          "year": 2023,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Bernard Friot (le salaire à vie et le droit à la pension), Gøsta Esping-Andersen (démarchandisation de la vieillesse dans l'État-providence), Robert Castel (protection sociale contre la désaffiliation des aînés).",
+        "empiricalStudies": "D'après la DREES (2024), près d'un million de retraités vivent sous le seuil de pauvreté, en majorité des femmes, et près de la moitié des ménages éligibles à l'ASPA n'en font pas la demande.",
+        "normativeAssessment": "Revaloriser les petites pensions est une exigence élémentaire de solidarité intergénérationnelle et de dignité, particulièrement pour les femmes ayant subi des carrières discontinues. Toutefois, fixer le minimum vieillesse à 1 000 euros reste en deçà du seuil de pauvreté (et déjà rattrapé par l'inflation) ; une véritable justice sociale suppose d'aligner le minimum retraite sur le SMIC ou le seuil de pauvreté et de supprimer la récupération sur succession pour lever le non-recours.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-05",
+      "theme": "Économie",
+      "title": "Permettre à ceux qui ont commencé à travailler avant 20 ans pendant 40 annuités de prendre leur retraite à 60 ans.",
+      "summary": "Marine Le Pen propose de permettre aux actifs ayant commencé à travailler avant 20 ans et totalisant 40 annuités de cotisation de partir à la retraite à taux plein dès 60 ans.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Le coût budgétaire de l'abaissement de l'âge légal pour ces carrières longues est estimé entre 5 et 10 milliards d'euros par an selon le périmètre exact, nécessitant de nouvelles recettes (cotisations, fiscalité sur le capital).",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen.",
+        "timeline": "Applicable dès la première loi de financement de la Sécurité sociale, en abrogeant le recul à 64 ans issu de la réforme de 2023 pour ces assurés.",
+        "concreteReality": "Cible prioritairement les travailleurs manuels, ouvriers et employés entrés tôt sur le marché du travail, dont l'espérance de vie en bonne santé est nettement plus courte."
+      },
+      "evidenceSummary": "L'INSEE et la DREES documentent un écart d'espérance de vie de 6 à 13 ans entre les ouvriers et les cadres supérieurs, rendant le recul uniforme de l'âge de la retraite profondément inégalitaire.",
+      "supportingEvidence": "Les syndicats et économistes du travail soulignent que permettre le départ à 60 ans avec 40 annuités aux carrières précoces corrige une injustice flagrante liée à la pénibilité.",
+      "contradictingEvidence": "Les défenseurs de la réforme des retraites de 2023 mettent en avant le déficit du système par répartition et notent que cette mesure laisse de côté ceux qui sont entrés à 21 ou 22 ans après des études courtes.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'espérance de vie selon le niveau de vie et la catégorie sociale",
+          "publisherOrJournal": "INSEE",
+          "year": 2024,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Évolutions et perspectives des retraites en France (Rapport annuel)",
+          "publisherOrJournal": "Conseil d'orientation des retraites (COR)",
+          "year": 2024,
+          "url": "https://www.cor-retraites.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Antoine Bozio (équité des systèmes de retraite et prise en compte des écarts d'espérance de vie), Michaël Zemmour (soutien au financement solidaire de la retraite à 60 ans), Serge Volkoff (pénibilité du travail et usure professionnelle).",
+        "empiricalStudies": "Selon l'INSEE, les 5 % d'hommes les plus pauvres ont une espérance de vie à la naissance de 13 ans inférieure à celle des 5 % les plus riches ; les travaux du COR montrent que les ouvriers passent nettement moins d'années à la retraite que les cadres.",
+        "normativeAssessment": "Rétablir le départ à la retraite à 60 ans pour les carrières longues et précoces constitue une mesure de justice sociale fondamentale, qui reconnaît l'inégalité devant l'usure professionnelle et la mort. Pour être pleinement équitable, ce droit devrait toutefois être étendu à l'ensemble des travailleurs (avec prise en compte des années d'études, du chômage et des congés maternité) et financé par une contribution accrue des hauts revenus et des revenus financiers.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "le-pen-06",
+      "theme": "Institutions & société",
+      "title": "Instaurer le Référendum d'Initiative Citoyenne et mettre en place la proportionnelle.",
+      "summary": "Dans le programme de Marine Le Pen, il est proposé d'instaurer le Référendum d'Initiative Citoyenne (RIC) et d'introduire la proportionnelle aux élections législatives.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Le coût budgétaire direct est faible, se limitant à l'organisation logistique des scrutins référendaires et à l'ajustement de l'ingénierie électorale.",
+        "legalAndEU": "Nécessite une révision constitutionnelle majeure (article 11 ou 89 de la Constitution), ce qui implique un vote du Parlement réuni en Congrès ou un référendum constituant.",
+        "timeline": "Mise en œuvre à moyen terme (2 à 3 ans), nécessitant une séquence institutionnelle lourde et potentiellement conflictuelle.",
+        "concreteReality": "Modifie profondément l'équilibre des institutions de la Ve République en renforçant le rôle du peuple et en diversifiant la représentation parlementaire."
+      },
+      "evidenceSummary": "Les études sur la démocratie participative et les systèmes électoraux (comme les travaux de Harry Brighouse ou Dimitri Courant) indiquent que la proportionnelle favorise une représentation plus fidèle des minorités politiques mais peut accroître l'instabilité gouvernementale.",
+      "supportingEvidence": "Les défenseurs de la mesure soulignent qu'elle redonne le pouvoir aux citoyens, renforce la légitimité démocratique et met fin à la surreprésentation des partis majoritaires.",
+      "contradictingEvidence": "Les contradicteurs redoutent une instabilité politique chronique, la difficulté de construire des majorités stables et les risques liés à l'utilisation du référendum sur des sujets complexes et polarisants.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Democracy and Proportionality",
+          "publisherOrJournal": "Journal of Political Philosophy",
+          "year": 2010,
+          "url": "https://doi.org/10.1111/j.1467-9760.2008.00316.x",
+          "kind": "study"
+        },
+        {
+          "title": "Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy?",
+          "publisherOrJournal": "Frontiers in Political Science",
+          "year": 2021,
+          "url": "https://doi.org/10.3389/fpos.2020.591983",
+          "kind": "study"
+        },
+        {
+          "title": "Descriptive representation in the British Columbia Citizens' Assembly",
+          "publisherOrJournal": "Designing Deliberative Democracy",
+          "year": 2008,
+          "url": "https://doi.org/10.1017/cbo9780511491177.007",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon (contre-démocratie et démocratie d'exercice), Maurice Duverger (effets du scrutin proportionnel sur le pluralisme), Loïc Blondiaux (participation citoyenne et légitimité des assemblées).",
+        "empiricalStudies": "Les comparaisons européennes (Lijphart, Patterns of Democracy) montrent que les scrutins proportionnels assurent une représentation plus fidèle des sensibilités politiques et favorisent une culture du compromis parlementaire, contrairement au scrutin majoritaire à deux tours.",
+        "normativeAssessment": "L'instauration du Référendum d'Initiative Citoyenne et du scrutin proportionnel sont deux leviers majeurs de démocratisation permettant de corriger la verticalité de la Ve République et de garantir l'égalité du poids de chaque vote. Cependant, le RIC doit être encadré par le respect inaliénable des droits fondamentaux, et la prime majoritaire parfois envisagée par le RN risquerait de dénaturer l'esprit même de la proportionnelle.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-07",
+      "theme": "Institutions & société",
+      "title": "Créer un ministère d'État de la Mer et de l'Outre-mer.",
+      "summary": "Marine Le Pen propose de créer un ministère d'État de plein exercice dédié à la Mer et aux Outre-mer afin de valoriser la deuxième zone économique exclusive mondiale et de répondre aux besoins spécifiques des territoires ultramarins.",
+      "searchQuery": "créer ministère état outre",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Coût administratif modéré pour la structuration du ministère, mais les politiques attendues en outre-mer (lutte contre la vie chère, eau potable, désenclavement, transition maritime) exigent plusieurs milliards d'euros d'investissements.",
+        "legalAndEU": "Entièrement conforme à la Constitution (organisation gouvernementale relevant du décret présidentiel et du Premier ministre).",
+        "timeline": "Création immédiate dès la nomination du gouvernement.",
+        "concreteReality": "Un ministère d'État symbolise une priorité politique, mais l'efficacité dépend des moyens budgétaires réels et de la capacité à lutter contre les monopoles d'import-export et la pollution (chlordécone) en outre-mer."
+      },
+      "evidenceSummary": "La Cour des comptes et l'INSEE soulignent les écarts persistants de niveau de vie, de chômage, d'accès à l'eau et de prix alimentaires (+30 à +40 % en moyenne) dans les départements et régions d'outre-mer par rapport à l'Hexagone.",
+      "supportingEvidence": "Élever la Mer et les Outre-mer au rang de ministère d'État peut améliorer la coordination interministérielle sur la souveraineté maritime et le développement ultramarin.",
+      "contradictingEvidence": "Les analystes notent que la création d'un portefeuille ministériel reste purement cosmétique si elle s'accompagne d'une restriction des aides sociales ou de politiques d'austérité dans les territoires ultramarins.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les niveaux de vie et la vie chère dans les DOM",
+          "publisherOrJournal": "INSEE",
+          "year": 2023,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La gestion de la politique maritime et des Outre-mer",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Aimé Césaire et Édouard Glissant (héritage post-colonial et autonomie des peuples ultramarins), Françoise Vergès (justice environnementale et réparations dans les Outre-mer), Elinor Ostrom (gouvernance des communs maritimes).",
+        "empiricalStudies": "Selon l'INSEE, les prix alimentaires sont supérieurs de 30 à 42 % dans les DROM par rapport à la métropole, tandis que le taux de pauvreté y atteint 30 à 50 % (jusqu'à 77 % à Mayotte) ; l'OFB documente l'importance stratégique des 10,2 millions de km² de ZEE française.",
+        "normativeAssessment": "Accorder un rang ministériel élevé aux enjeux maritimes et ultramarins peut favoriser la coordination des politiques publiques, mais l'intérêt réel pour l'égalité territoriale dépend des actes : fin de la vie chère par l'encadrement des marges oligopolistiques, accès universel à l'eau potable, réparation des scandales sanitaires et respect des droits humains — en rupture avec les politiques répressives et discriminatoires prônées ailleurs dans le même programme (notamment la suppression du droit du sol à Mayotte ou en Guyane).",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-08",
+      "theme": "Institutions & société",
+      "title": "Suppression des CESER",
+      "summary": "Le programme prévoit la suppression des Conseils économiques, sociaux et environnementaux régionaux (CESER), instances consultatives placées auprès des conseils régionaux.",
+      "searchQuery": "suppression ceser",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "L'économie budgétaire est très faible à l'échelle nationale : les 13 CESER métropolitains et les CESER ultramarins coûtent au total environ 30 à 40 millions d'euros par an (soit moins de 0,1 % des budgets régionaux).",
+        "legalAndEU": "Nécessite une modification du Code général des collectivités territoriales (CGCT) par loi ordinaire.",
+        "timeline": "Applicable dès la première année du mandat par voie législative.",
+        "concreteReality": "Supprimer les CESER prive les régions d'une enceinte institutionnelle réunissant syndicats, patronat, associations environnementales et acteurs de l'économie sociale et solidaire."
+      },
+      "evidenceSummary": "La Cour des comptes et les chambres régionales des comptes ont parfois critiqué le coût de fonctionnement de certains CESER tout en reconnaissant la qualité de leurs rapports d'expertise sur les politiques territoriales.",
+      "supportingEvidence": "Les partisans dénoncent des assemblées consultatives coûteuses, peu connues du grand public et perçues comme des lieux de recasage.",
+      "contradictingEvidence": "Les organisations syndicales et associatives soulignent que les CESER garantissent le dialogue social et écologique territorial en amont des décisions régionales.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les CESER : rôle, fonctionnement et coûts",
+          "publisherOrJournal": "Vie-publique.fr",
+          "year": 2023,
+          "url": "https://www.vie-publique.fr/fiches/20172-que-sont-les-ceser",
+          "kind": "institution"
+        },
+        {
+          "title": "La démocratie sociale et territoriale en région",
+          "publisherOrJournal": "CESE",
+          "year": 2022,
+          "url": "https://www.lecese.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon (les corps intermédiaires et la démocratie délibérative), Jürgen Habermas (espaces publics intermédiaires de délibération), Robert Castel (rôle des syndicats et associations dans la démocratie sociale).",
+        "empiricalStudies": "D'après les bilans des chambres régionales des comptes, le coût global des CESER reste inférieur à 0,1 % des budgets régionaux, tandis que leurs avis nourrissent les schémas régionaux d'aménagement et de transition écologique (SRADDET).",
+        "normativeAssessment": "Supprimer les CESER au nom d'économies symboliques s'inscrit dans une logique de défiance envers les corps intermédiaires (syndicats, associations écologiques et sociales). Au lieu d'abolir ces instances de dialogue social territorial, une démocratisation véritable consisterait à y intégrer des citoyens tirés au sort et à renforcer la portée de leurs avis.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-09",
+      "theme": "Écologie",
+      "title": "Rendre aux ménages les 5 milliards de subventions versées notamment aux éoliennes.",
+      "summary": "Dans le programme de Marine Le Pen, il est proposé de supprimer les subventions versées aux énergies renouvelables intermittentes (éolien) pour reverser les sommes (évaluées à 5 milliards) aux ménages.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Cette mesure modifie l'allocation des dépenses publiques liées au soutien public de l'électricité (CSPE/TICFE), transférant des subventions à la production vers un soutien direct au pouvoir d'achat.",
+        "legalAndEU": "Se heurte aux contrats d'achat garantis signés par l'État avec les producteurs d'énergies renouvelables, dont la remise en cause unilatérale comporte des risques juridiques et contentieux majeurs.",
+        "timeline": "Mise en œuvre à moyen terme, freinée par les contentieux juridiques relatifs à la rétroactivité des contrats et aux engagements européens.",
+        "concreteReality": "Freine le développement de l'éolien terrestre mais libère des marges financières à court terme pour les consommateurs d'énergie."
+      },
+      "evidenceSummary": "Les scénarios prospectifs de l'ADEME et de RTE démontrent que le système électrique français de transition nécessite un équilibre complexe entre nucléaire et énergies renouvelables pour garantir la sécurité d'approvisionnement.",
+      "supportingEvidence": "Les partisans estiment que l'éolien est une source d'énergie intermittente coûteuse et inesthétique, et qu'il est préférable de soutenir directement les ménages face à la vie chère.",
+      "contradictingEvidence": "Les institutions énergétiques (RTE, ADEME) et les experts du GIEC avertissent que le ralentissement des investissements renouvelables compromet l'atteinte des objectifs de neutralité carbone et de sécurité du mix électrique.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Decarbonizing energy: Evaluating fossil fuel displacement by renewables in OECD countries",
+          "publisherOrJournal": "Environmental Science and Pollution Research",
+          "year": 2024,
+          "url": "https://doi.org/10.1007/s11356-024-33324-8",
+          "kind": "study"
+        },
+        {
+          "title": "Flexible nuclear power and fluctuating renewables? — An analysis for decarbonized multi-vector energy systems",
+          "publisherOrJournal": "Energy Strategy Reviews",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.esr.2025.101782",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean-Marc Jancovici et Dominique Finon (complémentarité des énergies bas-carbone), Tim Jackson (investissement dans la transition énergétique), Andreas Malm (sortie urgente des énergies fossiles).",
+        "empiricalStudies": "Selon la Commission de régulation de l'énergie (CRE), les contrats d'énergies renouvelables ont rapporté plus de 10 milliards d'euros nets au budget de l'État en 2022-2023 lors de la flambée des prix de marché, réfutant l'idée d'une charge nette permanente ; RTE montre que sans renouvelables, la décarbonation d'ici 2035 est impossible.",
+        "normativeAssessment": "Rendre aux ménages des fonds en sabordant le soutien aux énergies renouvelables repose sur une présentation trompeuse du coût réel de la filière et compromet gravement la trajectoire climatique de la France. La justice sociale et écologique commande au contraire d'accélérer le déploiement des renouvelables sous maîtrise publique tout en ciblant les aides sur la rénovation thermique des ménages modestes.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-10",
+      "theme": "Écologie",
+      "title": "Arrêter les projets éoliens et démanteler progressivement les parcs existants.",
+      "summary": "Marine Le Pen propose d'arrêter tout nouveau projet d'éolienne terrestre ou en mer et de démanteler progressivement les parcs éoliens existants.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "La résiliation unilatérale des contrats et le démantèlement des quelque 9 000 mâts existants exposeraient l'État à des dizaines de milliards d'euros d'indemnités contractuelles et de pertes d'actifs industriels.",
+        "legalAndEU": "Viole directement les directives européennes sur les énergies renouvelables (RED III) et les engagements climatiques internationaux (Accord de Paris), exposant la France à des sanctions financières massives de la CJUE.",
+        "timeline": "Le moratoire administratif peut être décidé par décret, mais le démantèlement physique et juridique s'enliserait dans des contentieux pendant plus d'une décennie.",
+        "concreteReality": "L'éolien fournit aujourd'hui environ 10 % de la production électrique française (~45 à 50 TWh/an) ; le supprimer créerait un trou de production majeur qui obligerait à importer de l'électricité fossile allemande ou à brûler davantage de gaz."
+      },
+      "evidenceSummary": "RTE (« Futurs énergétiques 2050 ») et le Haut Conseil pour le climat démontrent que la suppression de l'éolien rend impossible l'atteinte de la neutralité carbone et menace la sécurité d'approvisionnement électrique dès les années 2030.",
+      "supportingEvidence": "Les opposants locaux critiquent l'impact visuel sur les paysages ruraux et l'intermittence de la production éolienne.",
+      "contradictingEvidence": "Les ingénieurs énergéticiens, l'ADEME et RTE soulignent que démanteler des parcs déjà amortis et décarbonés est une aberration économique et climatique.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Futurs énergétiques 2050 : pourquoi la France a besoin des renouvelables et du nucléaire",
+          "publisherOrJournal": "RTE",
+          "year": 2021,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport annuel 2024 : Tenir le cap de la décarbonation",
+          "publisherOrJournal": "Haut Conseil pour le climat",
+          "year": 2024,
+          "url": "https://www.hautconseilclimat.fr/publications/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Andreas Malm (l'urgence de sortir des fossiles par les renouvelables), Éloi Laurent (transition juste et planification écologique), Dominique Finon (économie des systèmes électriques décarbonés).",
+        "empiricalStudies": "Selon le bilan électrique 2024 de RTE, l'éolien a produit près de 47 TWh en France ; l'ADEME chiffre à plus de 1 200 € la tonne de CO2 évitée le coût absurde d'un démantèlement prématuré remplacé par des centrales à gaz.",
+        "normativeAssessment": "Démanteler des capacités de production d'électricité décarbonée déjà installées constitue une grave régression écologique et économique. Cette mesure sacrifierait la sécurité énergétique du pays, détruirait des milliers d'emplois industriels et alourdirait les émissions de gaz à effet de serre au nom d'une posture anti-écologique.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-11",
+      "theme": "Écologie",
+      "title": "Relancer la filière nucléaire, hydroélectrique et investir dans la filière hydrogène.",
+      "summary": "Le programme prévoit de relancer massivement la filière nucléaire, de développer l'hydroélectricité et d'investir dans la filière hydrogène.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Le programme de nouveaux réacteurs EPR2 (60 à 80 milliards d'euros), le grand carénage du parc existant et les investissements dans l'hydrogène bas-carbone mobilisent plus de 100 milliards d'euros sur 15 ans.",
+        "legalAndEU": "Compatible avec le droit européen depuis l'inclusion du nucléaire et de l'hydrogène bas-carbone dans les règlements européens (NZIA, taxonomie), bien que la mise en concurrence des barrages hydroélectriques reste un point de contentieux avec Bruxelles.",
+        "timeline": "Les premiers nouveaux réacteurs EPR2 ne pourront produire d'électricité qu'à partir de 2037-2040 au plus tôt ; l'hydrogène vert reste coûteux à grande échelle avant 2030-2035.",
+        "concreteReality": "L'hydroélectricité française étant déjà proche de son potentiel maximal sur les grands fleuves, les marges de croissance résident surtout dans les stations de transfert d'énergie par pompage (STEP) et le renouvellement des concessions sous maîtrise publique."
+      },
+      "evidenceSummary": "La Cour des comptes et RTE confirment l'intérêt d'un socle nucléaire et hydroélectrique décarboné, tout en rappelant que les délais de construction nucléaire imposent de ne pas négliger l'efficacité énergétique et les renouvelables d'ici 2035.",
+      "supportingEvidence": "Investir dans le nucléaire, l'hydraulique et l'hydrogène permet de décarboner l'industrie lourde et de garantir une électricité pilotable.",
+      "contradictingEvidence": "Les experts alertent sur les dérives budgétaires historiques des chantiers EPR et sur les pertes de rendement énergétique de l'hydrogène s'il n'est pas réservé aux usages industriels non électrifiables.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La filière EPR et les perspectives du nouveau nucléaire",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2020,
+          "url": "https://www.ccomptes.fr/fr/publications/la-filiere-epr",
+          "kind": "institution"
+        },
+        {
+          "title": "Stratégie nationale hydrogène : bilan et recommandations",
+          "publisherOrJournal": "France Stratégie / ADEME",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato (investissement public de long terme dans les infrastructures bas-carbone), François Lévêque (risques financiers et industriels du nucléaire), Jacques Percebois (souveraineté électrique et hydroélectricité publique).",
+        "empiricalStudies": "D'après RTE, l'hydroélectricité assure environ 12 à 14 % de la production électrique française avec une flexibilité irremplaçable ; la Cour des comptes estime que la filière hydrogène nécessite une priorisation stricte vers la sidérurgie et la chimie.",
+        "normativeAssessment": "Maintenir l'hydroélectricité sous maîtrise publique et investir dans la décarbonation industrielle via le nucléaire et l'hydrogène bas-carbone répond à des objectifs légitimes de souveraineté et de lutte contre le réchauffement climatique. Néanmoins, cette stratégie perd sa cohérence écologique lorsqu'elle s'accompagne dans le même programme du démantèlement des énergies renouvelables (le-pen-10).",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-12",
+      "theme": "Écologie",
+      "title": "Sortir du marché européen de l'électricité pour retrouver des prix décents.",
+      "summary": "Marine Le Pen propose de sortir du marché européen de l'électricité afin de rétablir des tarifs nationaux régulés fondés sur les coûts de production français.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Réduit la dépendance aux boucliers tarifaires budgétaires en indexant les prix intérieurs sur le coût du parc nucléaire et hydraulique d'EDF.",
+        "legalAndEU": "Se heurte aux directives européennes sur le marché intérieur de l'électricité (2019/944) et au principe de libre concurrence, sauf à renégocier les règles européennes ou à utiliser pleinement les marges des contrats pour différence (CfD) adoptées en 2024.",
+        "timeline": "Applicable progressivement par la suppression de l'ARENH (prévue fin 2025) et la mise en place de contrats publics de long terme, ou en cas de bras de fer juridique avec la Commission européenne.",
+        "concreteReality": "La sortie totale des interconnexions serait dangereuse pour la sécurité d'approvisionnement en hiver ; l'enjeu réel est de réformer la formation des prix (fin du prix marginal indexé sur le gaz) plutôt que de couper les câbles transfrontaliers."
+      },
+      "evidenceSummary": "Le Conseil d'analyse économique et la CRE montrent que la fin de l'ARENH et le découplage entre prix de détail et prix de gros gazier sont techniquement possibles sans sacrifier la solidarité du réseau européen.",
+      "supportingEvidence": "La mesure protège les ménages et les artisans contre la volatilité spéculative des marchés de gros européens.",
+      "contradictingEvidence": "Les économistes de l'énergie rappellent que les échanges transfrontaliers ont permis à la France d'importer de l'électricité en 2022 lors de la crise de corrosion sous contrainte.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Quelle régulation pour le nucléaire français après l'ARENH ?",
+          "publisherOrJournal": "Conseil d'analyse économique (CAE)",
+          "year": 2023,
+          "url": "https://www.cae-eco.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Analyse des prix de l'électricité en Europe",
+          "publisherOrJournal": "Commission de régulation de l'énergie (CRE)",
+          "year": 2024,
+          "url": "https://www.cre.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi (démarchandisation d'un bien de première nécessité), Jacques Percebois (monopole naturel électrique et tarification au coût moyen), Michel Aglietta (régulation publique des infrastructures critiques).",
+        "empiricalStudies": "Selon la CRE et le CAE, le mécanisme de l'ARENH a contraint EDF à vendre un quart de sa production nucléaire à 42 €/MWh à des fournisseurs alternatifs sans investissement productif, favorisant la rente spéculative au détriment du service public.",
+        "normativeAssessment": "Soustraire l'électricité aux mécanismes spéculatifs du marché européen et rétablir un tarif public régulé fondé sur les coûts réels constitue une avancée majeure pour le pouvoir d'achat populaire et la planification écologique. Il convient toutefois de réformer les règles de tarification sans rompre la coopération technique des interconnexions européennes.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "le-pen-13",
+      "theme": "Écologie",
+      "title": "Suppression des tarifs préférentiels de rachat d'électricité (énergies intermittentes)",
+      "summary": "Le programme prévoit de supprimer les tarifs préférentiels de rachat d'électricité garantis par l'État pour les énergies renouvelables intermittentes (éolien et solaire).",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Les contrats en cours étant protégés par le droit des contrats et la sécurité juridique constitutionnelle, leur rupture rétroactive coûterait des milliards d'euros en contentieux ; la suppression pour les nouveaux projets stopperait net leur financement bancaire.",
+        "legalAndEU": "Le refus de tout mécanisme de soutien rendrait impossible l'atteinte des objectifs européens d'énergies renouvelables (RED III), exposant la France à des amendes européennes.",
+        "timeline": "Applicable aux futurs appels d'offres dès le début du mandat, avec un effondrement immédiat de la filière.",
+        "concreteReality": "Les nouveaux parcs solaires et éoliens terrestres ont aujourd'hui des coûts de production très compétitifs (50 à 70 €/MWh), souvent inférieurs aux coûts des futurs réacteurs EPR2 ; les mécanismes récents (complément de rémunération) fonctionnent déjà dans les deux sens et rapportent à l'État quand les prix montent."
+      },
+      "evidenceSummary": "La CRE et l'ADEME montrent que les contrats récents de complément de rémunération protègent à la fois les consommateurs contre les hausses de prix et les producteurs contre l'effondrement des prix de gros.",
+      "supportingEvidence": "Les opposants dénoncent les rentes garanties accordées aux anciens contrats solaires et éoliens des années 2000-2015.",
+      "contradictingEvidence": "Les économistes soulignent que supprimer les contrats de long terme pour les renouvelables tout en garantissant des contrats publics pour le nucléaire crée une distorsion purement idéologique au détriment de la transition rapide.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les charges de service public de l'énergie et les contrats renouvelables",
+          "publisherOrJournal": "Commission de régulation de l'énergie (CRE)",
+          "year": 2024,
+          "url": "https://www.cre.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Coûts des énergies renouvelables et de stockage en France",
+          "publisherOrJournal": "ADEME",
+          "year": 2023,
+          "url": "https://librairie.ademe.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nicholas Stern (coût de l'inaction climatique face aux investissements bas-carbone), Dominique Finon (contrats de long terme pour les technologies à coûts fixes), Éloi Laurent (planification écologique).",
+        "empiricalStudies": "D'après la CRE, les énergies renouvelables électriques ont généré plusieurs milliards d'euros de recettes nettes pour l'État en 2022-2023 grâce au plafonnement des revenus infra-marginaux et aux compléments de rémunération inversés.",
+        "normativeAssessment": "Supprimer les mécanismes de soutien public aux énergies renouvelables bloque le déploiement des seules capacités électriques décarbonées mobilisables rapidement d'ici 2035. Si les anciens contrats trop généreux devaient être encadrés, priver la transition écologique de financements stables de long terme aggrave le retard climatique de la France.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-14",
+      "theme": "Europe",
+      "title": "Porter le budget de la défense à 55 milliards d'euros à l'horizon 2027.",
+      "summary": "Dans le programme de Marine Le Pen, il est prévu de porter le budget de la défense à 55 milliards d'euros à l'horizon 2027.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Cet effort budgétaire nécessite de dégager des marges de manœuvre financières significatives ou d'accroître le déficit public, dans un contexte de contraintes budgétaires strictes.",
+        "legalAndEU": "Parfaitement constitutionnel et compatible avec les traités européens, la défense nationale relevant de la souveraineté des États membres.",
+        "timeline": "Mise en œuvre progressive sur la période 2024-2027 via une loi de programmation militaire révisée.",
+        "concreteReality": "Permet d'accélérer le renouvellement des équipements, de renforcer les stocks de munitions et d'améliorer les conditions de vie des militaires, sous réserve des capacités industrielles de production."
+      },
+      "evidenceSummary": "Les analyses de la gouvernance de défense européenne (telles que celles de l'Institut Jacques Delors ou de Luca Ratti) soulignent la nécessité pour les États de renforcer leurs investissements face au retour des conflits de haute intensité.",
+      "supportingEvidence": "Les partisans de la mesure affirment qu'elle est indispensable pour garantir l'indépendance stratégique de la France et faire face aux nouvelles menaces géopolitiques.",
+      "contradictingEvidence": "Les critiques pointent les difficultés de financement de cette hausse dans un contexte de consolidation budgétaire, ainsi que les goulets d'étranglement de la base industrielle et technologique de défense (BITD).",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+          "publisherOrJournal": "Institut Jacques Delors",
+          "year": 2024,
+          "url": "https://www.institutdelors.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "NATO and the CSDP after the Ukraine War: The End of European Strategic Autonomy?",
+          "publisherOrJournal": "The Canadian Journal of European and Russian Studies",
+          "year": 2023,
+          "url": "https://doi.org/10.22215/cjers.v16i2.4150",
+          "kind": "study"
+        },
+        {
+          "title": "Strategic autonomy of the European Union: on the way to «European Sovereignty» in defense?",
+          "publisherOrJournal": "Problems of Legality",
+          "year": 2020,
+          "url": "https://doi.org/10.21564/2414-990x.149.199902",
+          "kind": "study"
+        },
+        {
+          "title": "Nato Defense through European Eyes",
+          "publisherOrJournal": "The Defense of the West",
+          "year": 2019,
+          "url": "https://doi.org/10.4324/9780429309953-14",
+          "kind": "study"
+        },
+        {
+          "title": "European Strategic Autonomy",
+          "publisherOrJournal": "European Strategic Autonomy and Small States' Security",
+          "year": 2022,
+          "url": "https://doi.org/10.4324/9781003324867-2",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Bertrand Badie (sécurité humaine versus militarisation des relations internationales), Thomas Piketty (arbitrages budgétaires entre dépenses militaires et investissements sociaux/écologiques), Seymour Melman (coût d'opportunité de l'économie de défense).",
+        "empiricalStudies": "Les lois de programmation militaire (LPM 2024-2030) portent déjà le budget des armées vers 50 à 60 milliards d'euros annuels ; les études du SIPRI montrent une hausse généralisée des dépenses militaires mondiales au détriment des budgets d'aide au développement et de transition climatique.",
+        "normativeAssessment": "Si la protection de la souveraineté et des citoyens face aux menaces géopolitiques exige des moyens de défense crédibles, la priorité accordée à l'augmentation continue des budgets militaires pose un dilemme normatif aigu lorsqu'elle s'accompagne de coupes dans les politiques sociales, écologiques et de coopération internationale. La sécurité véritable repose autant sur la cohésion sociale, la diplomatie et la résilience climatique que sur l'armement.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-15",
+      "theme": "Europe",
+      "title": "Baisse de la contribution de la France à l'UE",
+      "summary": "Dans le programme de Marine Le Pen, il est préconisé de réduire unilatéralement la contribution financière de la France au budget de l'Union européenne.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Génère une économie apparente pour le budget national de l'État, mais risque d'entraîner des mécanismes de rétorsion ou une baisse des subventions européennes perçues par la France (notamment agricoles).",
+        "legalAndEU": "Incompatible avec les traités européens et la législation sur les ressources propres de l'UE, ce qui déclencherait des procédures d'infraction de la part de la Commission européenne.",
+        "timeline": "Mise en œuvre à long terme, nécessitant un rapport de force diplomatique permanent et une renégociation globale des traités.",
+        "concreteReality": "Risque d'isoler la France au sein des instances européennes et de bloquer le fonctionnement institutionnel de l'Union."
+      },
+      "evidenceSummary": "Les études sur la gouvernance financière de l'UE (telles que celles de Vítor Castro ou Alberto Saravalle) montrent que le budget européen repose sur des contributions obligatoires calculées selon le PIB des États membres.",
+      "supportingEvidence": "Les partisans estiment que la France contribue trop au budget de l'UE par rapport à ce qu'elle y récupère net, et que cette mesure rétablit la souveraineté budgétaire nationale.",
+      "contradictingEvidence": "Les économistes et juristes rappellent que les retombées du marché unique et les fonds européens (PAC, fonds structurels) compensent largement la contribution nette de la France, et qu'une diminution unilatérale violerait les règles communautaires.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "The impact of the European Union fiscal rules on economic growth",
+          "publisherOrJournal": "Journal of Macroeconomics",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.jmacro.2010.09.003",
+          "kind": "study"
+        },
+        {
+          "title": "Steps towards a European Fiscal Union: Has the revised Stability and Growth Pact delivered so far?",
+          "publisherOrJournal": "Journal of Contemporary European Research",
+          "year": 2021,
+          "url": "https://doi.org/10.30950/jcer.v17i3.1123",
+          "kind": "study"
+        },
+        {
+          "title": "The Stability and Growth Pact and the other rules of fiscal surveillance",
+          "publisherOrJournal": "An Introduction to the Law of Economic and Monetary Union",
+          "year": 2021,
+          "url": "https://doi.org/10.4337/9781800883000.00008",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty (réforme démocratique du budget européen financé par l'impôt sur les multinationales et le patrimoine), Michel Aglietta (solidarité budgétaire européenne), Jacques Delors (cohésion territoriale européenne).",
+        "empiricalStudies": "Selon le Jaune budgétaire « Relations financières avec l'Union européenne » (PLF 2025), la France perçoit environ 16 à 17 milliards d'euros de retours (dont ~9 milliards pour la PAC) face à une contribution brute d'environ 26 milliards, soit un solde net proche de 0,3 % du PIB.",
+        "normativeAssessment": "Réduire unilatéralement la contribution de la France au budget européen affaiblit les mécanismes de solidarité continentale et met en péril les financements agricoles et régionaux (notamment en outre-mer). La justice fiscale à l'échelle européenne appelle non pas à réduire le budget commun, mais à le financer par une taxation juste des grandes fortunes et des multinationales plutôt que par des contributions nationales.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-16",
+      "theme": "Europe",
+      "title": "La délégation française du groupe Patriotes pour l'Europe demande une baisse durable de la fiscalité sur les carburants, la suppression des contraintes européennes qui l'interdisent et l'abandon de l'ETS2.",
+      "summary": "La délégation du RN au Parlement européen (« Patriotes pour l'Europe ») demande une baisse durable de la fiscalité sur les carburants, la suppression des règles européennes qui la limitent et l'abandon du marché carbone ETS2 (bâtiments et transports routiers).",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Une baisse durable des taxes sur les carburants (TICPE + TVA) coûterait 10 à 15 milliards d'euros par an au budget de l'État ; l'abandon de l'ETS2 priverait le Fonds social pour le climat de milliards d'euros destinés aux ménages vulnérables.",
+        "legalAndEU": "L'abandon de l'ETS2 (prévu pour 2027-2028) nécessite une majorité qualifiée au Conseil et au Parlement européen ; la suppression des taux minimaux de taxation énergétique requiert l'unanimité fiscale au Conseil.",
+        "timeline": "Peu probable au niveau européen compte tenu de l'équilibre politique au Parlement européen et au Conseil, mais l'ETS2 fait l'objet de débats sur son report ou son encadrement des prix.",
+        "concreteReality": "Si l'ETS2 fait effectivement peser un risque social majeur de hausse des prix du chauffage et du carburant sur les ménages modestes s'il n'est pas compensé, la baisse durable de la fiscalité fossile fige la dépendance au pétrole."
+      },
+      "evidenceSummary": "L'OFCE et Bruegel soulignent que l'ETS2 risque d'être socialement régressif sans redistribution intégrale des recettes via le Fonds social pour le climat, mais rappellent que subventionner durablement les carburants bloque la décarbonation.",
+      "supportingEvidence": "Les partisans dénoncent une « écologie punitive » qui renchérit les déplacements contraints des travailleurs périurbains et ruraux.",
+      "contradictingEvidence": "Les économistes du climat soulignent que l'abandon de toute tarification carbone sans alternative réglementaire ou d'investissement public rend inatteignables les objectifs climatiques européens (-55 % en 2030).",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le système d'échange de quotas d'émission ETS2 et le Fonds social pour le climat",
+          "publisherOrJournal": "Commission européenne / Bruegel",
+          "year": 2024,
+          "url": "https://www.bruegel.org/",
+          "kind": "study"
+        },
+        {
+          "title": "Justice sociale et tarification du carbone",
+          "publisherOrJournal": "OFCE",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/publications/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Lucas Chancel (justice climatique et rejet de la taxe carbone régressive sans compensation), Éloi Laurent (transition juste et redistribution des recettes carbone), Thomas Sterner (fiscalité environnementale).",
+        "empiricalStudies": "Les simulations de l'OFCE et de Bruegel montrent que l'ETS2 pourrait coûter plusieurs centaines d'euros par an aux ménages ruraux dépendants de la voiture thermique si le Fonds social pour le climat est insuffisant ; parallèlement, le Haut Conseil pour le climat rappelle que les transports représentent 32 % des émissions françaises.",
+        "normativeAssessment": "La critique d'une taxe carbone européenne (ETS2) qui frapperait aveuglément les ménages modestes dépendants de la voiture ou du chauffage au fioul est socialement légitime. En revanche, y répondre par une baisse durable des taxes sur les carburants fossiles sans plan massif d'alternative (transports collectifs, véhicules électriques abordables, isolation) sacrifie l'avenir climatique et enferme les classes populaires dans la dépendance pétrolière.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-17",
+      "theme": "Europe",
+      "title": "Renforcer notre souveraineté et notre indépendance.",
+      "summary": "Marine Le Pen propose de renforcer la souveraineté et l'indépendance nationale en affirmant la primauté du droit national sur le droit européen et en rapatriant des compétences clés.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Pas de coût budgétaire direct, mais les conflits juridiques et politiques avec l'UE peuvent entraîner des astreintes financières européennes ou une suspension de fonds européens (comme pour la Pologne et la Hongrie par le passé).",
+        "legalAndEU": "La primauté du droit de l'UE est un principe cardinal consacré par la CJUE depuis 1964 (arrêt Costa c/ ENEL) et reconnu par l'article 88-1 de la Constitution ; une révision constitutionnelle unilatérale placerait la France en violation directe des traités européens.",
+        "timeline": "Nécessiterait une révision constitutionnelle par référendum (article 11 ou 89) et déclencherait une crise institutionnelle majeure avec Bruxelles.",
+        "concreteReality": "Affirmer la souveraineté nationale de manière unilatérale dans un marché unique intégré fragiliserait la sécurité juridique des entreprises, des travailleurs transfrontaliers et des financements européens."
+      },
+      "evidenceSummary": "Les juristes constitutionnalistes et européanistes (Conseil d'État, Conseil constitutionnel) rappellent que la souveraineté nationale s'exerce déjà dans le cadre de traités librement ratifiés et que seul le retrait de l'UE permettrait de s'affranchir totalement du droit de l'Union.",
+      "supportingEvidence": "Les partisans invoquent la légitimité démocratique du peuple français contre des normes technocratiques européennes jugées contraires aux intérêts nationaux.",
+      "contradictingEvidence": "Les défenseurs de l'État de droit européen soulignent que la primauté du droit de l'UE garantit l'égalité de traitement entre États membres et protège les droits fondamentaux contenus dans la Charte de l'UE.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Souveraineté nationale et primauté du droit de l'Union européenne",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2021,
+          "url": "https://www.conseil-etat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'article 88-1 de la Constitution et le droit de l'UE",
+          "publisherOrJournal": "Conseil constitutionnel",
+          "year": 2022,
+          "url": "https://www.conseil-constitutionnel.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas (souveraineté démocratique partagée et constitutionnalisme européen), Mireille Delmas-Marty (pluralisme ordonné des ordres juridiques), Dieter Grimm (souveraineté et légitimité démocratique en Europe).",
+        "empiricalStudies": "Les décisions récentes du Conseil constitutionnel et du Conseil d'État (arrêt French Data Network, 2021) confirment que la France reconnaît la primauté du droit européen sous réserve du seul respect de son « identité constitutionnelle ».",
+        "normativeAssessment": "Si le besoin de réapproprier démocratiquement les choix économiques et sociaux face aux traités européens néolibéraux est réel, l'exaltation d'une souveraineté nationale exclusive et supérieure au droit international et européen menace les mécanismes de protection des droits humains et la coopération solidaire face aux défis globaux (climat, évasion fiscale, régulation numérique).",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-18",
+      "theme": "Europe",
+      "title": "Garantir à nos soldats l'équipement et les moyens nécessaires pour garantir et protéger les intérêts nationaux.",
+      "summary": "Le programme prévoit de garantir aux militaires français les équipements, munitions et moyens logistiques nécessaires à la protection des intérêts nationaux en métropole et outre-mer.",
+      "searchQuery": "garantir soldats équipement moyens nécessaires",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Le maintien en condition opérationnelle, la reconstitution des stocks de munitions et la modernisation des équipements exigent une hausse continue des crédits de la LPM (plusieurs milliards d'euros annuels supplémentaires).",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen.",
+        "timeline": "Déploiement progressif sur 5 à 10 ans en raison des délais industriels de l'industrie de défense (BITD).",
+        "concreteReality": "Les rapports parlementaires ont souligné ces dernières années la faiblesse des stocks de munitions de haute intensité et l'usure de certains matériels déployés."
+      },
+      "evidenceSummary": "Les rapports de la Cour des comptes et des commissions de la Défense du Parlement confirment des lacunes capacitaires sur les stocks de munitions, la défense sol-air et le maintien en condition opérationnelle.",
+      "supportingEvidence": "Assurer la sécurité matérielle des soldats et l'autonomie de défense nationale répond à la dégradation du contexte géopolitique international.",
+      "contradictingEvidence": "Les économistes soulignent le risque d'éviction budgétaire au détriment des services publics civils (santé, éducation, transition écologique) si ces dépenses militaires ne sont pas financées par une fiscalité progressive.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'exécution de la Loi de programmation militaire et les équipements des forces",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport d'information sur les stocks de munitions",
+          "publisherOrJournal": "Assemblée nationale",
+          "year": 2023,
+          "url": "https://www.assemblee-nationale.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Raymond Aron (moyens matériels de la défense et sécurité nationale), Bertrand Badie (limites du tout-militaire face aux insécurités sociales et climatiques), Thomas Piketty (financement juste des fonctions régaliennes).",
+        "empiricalStudies": "Les bilans du ministère des Armées et de la Cour des comptes montrent une remontée des crédits de maintien en condition opérationnelle (MCO) depuis 2018 mais une inflation importante des coûts d'équipements.",
+        "normativeAssessment": "Doter les personnels militaires d'équipements sûrs et adaptés est une obligation élémentaire de l'employeur public pour protéger leur vie et assurer la défense territoriale. Cependant, cette priorité régalienne doit rester strictement proportionnée, contrôlée démocratiquement par le Parlement et ne jamais servir à justifier l'austérité sur la protection sociale ou la transition écologique.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-19",
+      "theme": "Santé & social",
+      "title": "Déconjugaliser et revaloriser l'Allocation Adulte Handicapée.",
+      "summary": "Dans le programme de Marine Le Pen, il est prévu de déconjugaliser et de revaloriser l'Allocation Adulte Handicapé (AAH).",
+      "searchQuery": "déconjugaliser revaloriser allocation adulte handicapée",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Cette mesure représente un coût financier pour les finances publiques, assumé par la solidarité nationale, et supprime l'effet de seuil lié aux revenus du conjoint.",
+        "legalAndEU": "Mesure relevant de la compétence législative nationale, totalement compatible avec le droit constitutionnel et les directives européennes.",
+        "timeline": "Mise en œuvre rapide à court terme (dans la première année du mandat) par voie réglementaire ou par amendement budgétaire.",
+        "concreteReality": "Améliore immédiatement l'autonomie financière des personnes en situation de handicap en évitant la dépendance financière vis-à-vis du conjoint."
+      },
+      "evidenceSummary": "Les données de la DREES et les analyses d'économistes des politiques publiques (tels qu'Antoine Bozio et Julien Grenet) montrent que la prise en compte des revenus du couple pour l'AAH pénalisait fortement l'émancipation des bénéficiaires.",
+      "supportingEvidence": "Les partisans de la mesure invoquent un impératif de justice sociale et de reconnaissance de l'autonomie individuelle des personnes handicapées.",
+      "contradictingEvidence": "Les discussions se portent principalement sur le niveau de revalorisation nécessaire pour couvrir l'inflation et compenser la hausse des coûts de la vie et des soins.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Une dénutrition tardive chez une handicapée adulte",
+          "publisherOrJournal": "Nutrition Clinique et Métabolisme",
+          "year": 2002,
+          "url": "https://doi.org/10.1016/s0985-0562(02)00093-6",
+          "kind": "study"
+        },
+        {
+          "title": "Accompagner la personne gravement handicapée",
+          "publisherOrJournal": "Accompagner la personne gravement handicapée",
+          "year": 2008,
+          "url": "https://doi.org/10.3917/eres.amist.2008.01.0195",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen (capabilités et autonomie des personnes en situation de handicap), Martha Nussbaum (justice sociale et reconnaissance du handicap), Nancy Fraser (émancipation individuelle contre la dépendance conjugale).",
+        "empiricalStudies": "Selon la DREES, la déconjugalisation de l'AAH (entrée en vigueur en octobre 2023) a permis à environ 120 000 personnes en couple de voir leur allocation augmenter de 300 € en moyenne par mois ; néanmoins, le montant maximal (~1 016 € en 2024) reste inférieur au seuil de pauvreté.",
+        "normativeAssessment": "Déconjugaliser et revaloriser l'AAH constitue une mesure pleinement juste et émancipatrice : elle met fin à la dépendance financière des personnes handicapées vis-à-vis de leur conjoint et tend à leur garantir une vie digne au-dessus du seuil de pauvreté. On notera toutefois que la déconjugalisation a déjà été adoptée en 2023 et que la revalorisation doit s'appliquer sans condition de nationalité discriminatoire.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "le-pen-20",
+      "theme": "Santé & social",
+      "title": "Lancer un plan de soutien d'urgence pour la santé de 20 milliards d'euros.",
+      "summary": "Marine Le Pen propose de lancer un plan de soutien d'urgence de 20 milliards d'euros pour le système de santé et l'hôpital public.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "20 milliards d'euros représentent un effort massif (environ 8 % du budget annuel de l'Assurance maladie / ONDAM), nécessitant un financement pérenne s'il s'agit de dépenses annuelles de fonctionnement (salaires, lits) plutôt que d'un plan d'investissement pluriannuel.",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen (les États membres restent souverains dans l'organisation et le financement de leur système de santé).",
+        "timeline": "Les crédits peuvent être votés dès la première loi de financement de la Sécurité sociale (PLFSS), mais la résorption de la pénurie de soignants prendra plusieurs années.",
+        "concreteReality": "L'hôpital public souffre d'un déficit cumulé important, d'un sous-investissement chronique et d'une fuite des personnels soignants due à l'épuisement et aux bas salaires ; un plan d'urgence répond à un besoin réel."
+      },
+      "evidenceSummary": "La DREES, la Cour des comptes et les collectifs hospitaliers documentent la crise structurelle de l'hôpital public (fermetures de lits, saturation des urgences, taux élevé de postes vacants d'infirmiers et de médecins).",
+      "supportingEvidence": "Un réinvestissement massif permet de revaloriser les métiers du soin, de rouvrir des lits et de moderniser les équipements hospitaliers.",
+      "contradictingEvidence": "Les économistes de la santé soulignent que l'injection budgétaire doit s'accompagner d'une réforme de la tarification à l'activité (T2A) et de l'ONDAM pour produire des effets durables.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé en France : comptes nationaux de la santé",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "La situation financière des hôpitaux publics",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Frédéric Pierru (crise de l'hôpital public et réforme du financement hospitalier), André Grimaldi (défense du service public hospitalier contre la logique marchande), Amartya Sen (la santé publique comme capabilité fondamentale).",
+        "empiricalStudies": "Selon la DREES et la Fédération hospitalière de France (FHF), le déficit des hôpitaux publics a dépassé 2 milliards d'euros en 2023 et plus de 15 % des postes d'infirmiers et de praticiens hospitaliers restent vacants dans certains établissements.",
+        "normativeAssessment": "Investir 20 milliards d'euros dans le système de santé public constitue une orientation positive et nécessaire pour restaurer l'accès universel aux soins et améliorer les conditions de travail des soignants. Cependant, la portée sociale de cet effort est contredite par d'autres mesures du programme qui restreignent l'accès aux soins des étrangers (le-pen-38) et affaiblissent les recettes sociales par des exonérations fiscales.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-21",
+      "theme": "Santé & social",
+      "title": "Arrêter les fermetures des lits à l'hôpital public et des maternités.",
+      "summary": "Le programme prévoit l'arrêt immédiat des fermetures de lits à l'hôpital public et des fermetures de maternités sur l'ensemble du territoire.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Le maintien de lits ouverts et de maternités à faible activité nécessite plusieurs milliards d'euros par an en rémunérations de gardes, astreintes et personnels paramédicaux.",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen.",
+        "timeline": "Moratoire applicable immédiatement par instruction ministérielle aux ARS ou aux établissements, mais le maintien effectif des lits dépend de la capacité à recruter des soignants.",
+        "concreteReality": "Environ 20 à 25 % des lits théoriquement existants sont aujourd'hui fermés « faute de personnel » plutôt que par décision administrative ; stopper les fermetures exige donc d'abord de rendre les carrières hospitalières attractives."
+      },
+      "evidenceSummary": "La DREES confirme la baisse continue du nombre de lits d'hospitalisation complète (-69 000 lits en vingt ans) et le recul du maillage des maternités, accentuant la surcharge des urgences.",
+      "supportingEvidence": "Préserver les lits et les maternités garantit la sécurité des patientes en milieu rural et évite les hospitalisations brancards aux urgences.",
+      "contradictingEvidence": "L'Académie nationale de médecine rappelle que la sécurité obstétricale exige des équipes complètes disponibles 24h/24, difficiles à maintenir dans les très petites maternités.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Capacités d'accueil des établissements de santé en France",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "L'offre de soins périnatals et les maternités",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Frédéric Pierru (sociologie de l'hôpital et critique de la réduction capacitaire), Robert Castel (le service public territorial comme protection), Amartya Sen (égalité territoriale devant la santé).",
+        "empiricalStudies": "D'après la DREES (2024), la France a perdu près de 5 000 lits d'hospitalisation complète par an en moyenne depuis 2013 ; les études de l'IRDES montrent que la fermeture des maternités de proximité augmente le temps de trajet et l'anxiété des parturientes rurales.",
+        "normativeAssessment": "Mettre fin aux fermetures comptables de lits et de maternités répond à une exigence forte d'égalité territoriale et de solidarité. Ce moratoire doit s'accompagner d'un plan ambitieux de recrutement et de revalorisation des soignants ainsi que d'une organisation sécurisée en réseaux périnataux.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "le-pen-22",
+      "theme": "Santé & social",
+      "title": "Supprimer les ARS et réduire à 10% les postes administratifs dans les hôpitaux pour libérer des moyens pour les soignants.",
+      "summary": "Marine Le Pen propose de supprimer les Agences régionales de santé (ARS) et de plafonner à 10 % la part des postes administratifs dans les hôpitaux afin de réaffecter les moyens vers les soignants.",
+      "searchQuery": "supprimer réduire postes administratifs hôpitaux",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Plafonner à 10 % les postes administratifs (qui incluent souvent secrétaires médicales, agents de facturation, informaticiens et techniciens) obligerait soit à externaliser ces tâches à des prestataires privés plus coûteux, soit à reporter la charge administrative sur les médecins et infirmiers.",
+        "legalAndEU": "Nécessite une modification du Code de la santé publique pour supprimer les ARS et retransférer la planification sanitaire aux préfets, au ministère ou aux collectivités.",
+        "timeline": "Applicable législativement dès la première année, au prix d'une lourde réorganisation administrative de la santé publique.",
+        "concreteReality": "Selon la DREES et la FHF, la part des personnels strictement administratifs dans les hôpitaux publics français se situe déjà autour de 9 à 11 % (soit dans la moyenne de l'OCDE), et inclut les secrétariats médicaux indispensables au soin."
+      },
+      "evidenceSummary": "La Cour des comptes et la DREES montrent que les personnels administratifs hospitaliers représentent environ 10 % des effectifs (et non 30 % comme parfois affirmé), incluant les secrétaires médicales et les services logistiques.",
+      "supportingEvidence": "La mesure répond à la colère réelle des soignants contre la bureaucratisation et le pilotage technocratique des ARS.",
+      "contradictingEvidence": "Les chercheurs en santé publique rappellent que supprimer les personnels administratifs sans simplifier les procédures (comme la T2A) alourdirait le travail administratif des infirmiers et médecins.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effectifs hospitaliers par catégorie professionnelle",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Les Agences régionales de santé : bilan de 10 ans d'exercice",
+          "publisherOrJournal": "Cour des comptes / Sénat",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Frédéric Pierru (critique du New Public Management hospitalier et de la T2A), Nicolas Belorgey (réformes gestionnaires à l'hôpital), Max Weber (rôle nécessaire de l'administration rationnelle).",
+        "empiricalStudies": "Selon la DREES (Statistique annuelle des établissements), les personnels administratifs représentent environ 10 % des effectifs des hôpitaux publics français (contre 25 % de personnels médicaux et 60 % de soignants/éducatifs) ; la bureaucratie ressentie provient avant tout des règles de codage de la T2A.",
+        "normativeAssessment": "Si la critique de la gouvernance verticale des ARS et de la bureaucratie managériale à l'hôpital est fondée, la solution ne réside ni dans la suppression pure et simple d'une régulation territoriale de santé publique, ni dans un quota arbitraire sur les personnels administratifs (qui pénaliserait les secrétaires médicales). Il faut plutôt démocratiser la gouvernance hospitalière en y associant soignants, élus locaux et usagers, et sortir de la tarification à l'activité.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-23",
+      "theme": "Santé & social",
+      "title": "Agir contre les déserts médicaux grâce à des incitations financières fortes pour les soignants et augmenter le nombre de maisons de santé.",
+      "summary": "Le programme prévoit de lutter contre les déserts médicaux par des incitations financières fortes à l'installation des soignants et le développement des maisons de santé pluridisciplinaires.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Les incitations financières (exonérations fiscales, primes d'installation, financement des maisons de santé) coûtent plusieurs centaines de millions d'euros par an.",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen.",
+        "timeline": "Déploiement rapide sur le quinquennat, bien que l'augmentation du nombre de médecins formés prenne 8 à 10 ans.",
+        "concreteReality": "Les rapports de la Cour des comptes et du Sénat montrent que les incitations financières purement volontaires ont un effet d'aubaine élevé et n'ont pas empêché l'aggravation des déserts médicaux depuis 15 ans, faute de régulation de l'installation ou de centres de santé salariés."
+      },
+      "evidenceSummary": "La Cour des comptes (2024) conclut que les aides financières à l'installation en zone sous-dense sont coûteuses et peu efficaces si elles ne s'accompagnent pas d'une régulation du conventionnement ou du déploiement de médecins salariés.",
+      "supportingEvidence": "Les maisons de santé pluridisciplinaires attirent les jeunes médecins en rompant l'isolement professionnel et en facilitant le travail en équipe.",
+      "contradictingEvidence": "Les associations d'usagers et de nombreux élus soulignent que l'opposition du RN à toute régulation de l'installation des médecins libéraux laisse les territoires ruraux et populaires démunis.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'organisation des soins de premier recours : l'échec des incitations seules",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "La démographie médicale et l'accès aux soins en France",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen (égalité réelle d'accès aux soins sur tout le territoire), Pierre-Yves Geoffard (économie de la santé et régulation de l'offre de soins), Robert Castel (inégalités territoriales de protection sociale).",
+        "empiricalStudies": "D'après la DREES, plus de 8 millions de Français vivent dans un désert médical ; la Cour des comptes (2024) a évalué à plus de 100 millions d'euros par an les aides à l'installation libérale, jugeant leur impact marginal sans régulation géographique.",
+        "normativeAssessment": "Développer des maisons de santé pluridisciplinaires est une bonne orientation pour rompre l'isolement des soignants. En revanche, miser quasi exclusivement sur des incitations financières aux médecins libéraux — tout en refusant la régulation de l'installation et le développement massif de centres de santé publics à médecins salariés — prolonge une approche inégalitaire qui a déjà démontré son insuffisance.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-24",
+      "theme": "Éducation",
+      "title": "Construire en cinq ans 100 000 nouveaux logements étudiants.",
+      "summary": "Dans le programme de Marine Le Pen, il est promis de construire 100 000 nouveaux logements étudiants en cinq ans.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Implique un plan d'investissement public et partenarial important, nécessitant des subventions aux CROUS et des incitations financières pour la construction.",
+        "legalAndEU": "Relève des politiques publiques nationales et locales de logement, sans contrariété majeure avec le droit européen.",
+        "timeline": "Mise en œuvre étalée sur l'ensemble du quinquennat en raison des délais incompressibles de planification, d'obtention des permis et de construction.",
+        "concreteReality": "Permet de lutter contre la crise du logement étudiant dans les grandes métropoles, sous réserve d'une coordination efficace avec les collectivités territoriales."
+      },
+      "evidenceSummary": "Les études sur le marché du logement (notamment les travaux de Gavin McCrone et Mark Stephens) soulignent que la pénurie de logements abordables constitue un facteur majeur de précarité pour la jeunesse étudiante.",
+      "supportingEvidence": "Les soutiens de la mesure rappellent qu'elle répond à une urgence sociale aiguë face à l'explosion des loyers dans les zones tendues.",
+      "contradictingEvidence": "Les critiques soulignent souvent le risque de décalage entre les objectifs affichés et la réalité des réalisations, en raison des lenteurs administratives et de la hausse des coûts des matériaux.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Housing policy in France 1",
+          "publisherOrJournal": "Routledge eBooks",
+          "year": 2017,
+          "url": "https://doi.org/10.4324/9781315103174-3",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Camille Peugny (précarité matérielle et logement des jeunes), Pierre Bourdieu (inégalités sociales d'accès aux études supérieures), Amartya Sen (conditions matérielles de l'émancipation étudiante).",
+        "empiricalStudies": "Selon l'Observatoire national de la vie étudiante (OVE) et la Cour des comptes, le logement représente plus de 50 % du budget des étudiants décohabitants, et le parc CROUS ne couvre qu'environ 7 % des étudiants (175 000 places pour près de 3 millions d'étudiants).",
+        "normativeAssessment": "Construire 100 000 nouveaux logements étudiants publics en cinq ans est une mesure socialement juste et nécessaire pour démocratiser l'accès à l'enseignement supérieur et lutter contre la précarité étudiante. Sa crédibilité écologique et sociale exige toutefois que ces logements soient accessibles à tous les étudiants sans discrimination de nationalité et construits selon des normes environnementales exigeantes.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "le-pen-25",
+      "theme": "Éducation",
+      "title": "Remettre au cœur des programmes l'enseignement du français, des mathématiques et de l'histoire.",
+      "summary": "Marine Le Pen propose de recentrer les programmes scolaires sur l'enseignement du français, des mathématiques et de l'histoire.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Coût faible en tant que réorientation des programmes, sauf si cela s'accompagne d'une hausse globale des heures d'enseignement nécessitant des recrutements.",
+        "legalAndEU": "Relève entièrement de la compétence nationale du ministère de l'Éducation nationale et du Conseil supérieur des programmes.",
+        "timeline": "Applicable sur un cycle de 1 à 2 ans par modification des programmes officiels.",
+        "concreteReality": "Le français, les mathématiques et l'histoire occupent déjà la place centrale dans les horaires obligatoires ; le risque d'un recentrage exclusif est de réduire l'enseignement scientifique, les arts, l'éducation civique et les langues."
+      },
+      "evidenceSummary": "Les évaluations PISA et TIMSS de l'OCDE et de l'IEA montrent une baisse du niveau en mathématiques et en compréhension de l'écrit en France, fortement corrélée à l'origine sociale et au manque d'attractivité du métier enseignant.",
+      "supportingEvidence": "Consolider la maîtrise de la langue, du calcul et des repères historiques est essentiel pour l'autonomie intellectuelle des élèves.",
+      "contradictingEvidence": "Les historiens et pédagogues mettent en garde contre une conception figée ou « roman national » de l'histoire et rappellent que la réussite en français et maths dépend des effectifs par classe et de la pédagogie.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Résultats de la France à l'enquête PISA 2022",
+          "publisherOrJournal": "OCDE / DEPP",
+          "year": 2023,
+          "url": "https://www.education.gouv.fr/etudes-et-statistiques",
+          "kind": "institution"
+        },
+        {
+          "title": "Les programmes scolaires et la maîtrise des savoirs fondamentaux",
+          "publisherOrJournal": "Conseil supérieur des programmes",
+          "year": 2023,
+          "url": "https://www.education.gouv.fr/le-conseil-superieur-des-programmes-41570",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Antoine Prost (histoire de l'enseignement et savoirs fondamentaux), Suzanne Citron (Le Mythe national : critique du roman national en histoire), Bernard Lahire (inégalités sociales face à la culture écrite).",
+        "empiricalStudies": "D'après la DEPP (enquêtes CEDRE et PISA 2022), l'écart de performance en mathématiques et lecture entre les élèves favorisés et défavorisés en France est parmi les plus élevés de l'OCDE.",
+        "normativeAssessment": "Renforcer les savoirs fondamentaux en français et en mathématiques est indispensable à l'égalité des chances et à l'esprit critique. Néanmoins, cette priorité doit éviter l'écueil d'une histoire nationaliste glorifiant un « roman national » excluant et ne doit pas sacrifier l'éducation artistique, scientifique et citoyenne qui participe pleinement à l'émancipation des élèves.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-26",
+      "theme": "Éducation",
+      "title": "Revaloriser les salaires des enseignants et refonder leur formation.",
+      "summary": "Le programme prévoit de revaloriser les salaires des enseignants et de refonder leur formation initiale et continue.",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Une revalorisation significative alignée sur la moyenne de l'OCDE représente 5 à 10 milliards d'euros par an en masse salariale selon l'ampleur de la hausse.",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen.",
+        "timeline": "La revalorisation salariale peut débuter dès le premier budget ; la réforme de la formation (INSPE, concours) prend 3 à 5 ans pour produire ses effets.",
+        "concreteReality": "La crise de recrutement est aiguë dans le premier et le second degré ; les enseignants français travaillent plus d'heures devant élèves que la moyenne de l'OCDE pour un salaire nettement inférieur."
+      },
+      "evidenceSummary": "L'OCDE et l'IPP confirment que la perte de pouvoir d'achat de près de 20 % des enseignants français sur trente ans est la cause première de la désaffection pour les concours.",
+      "supportingEvidence": "Revaloriser les enseignants et améliorer leur formation pédagogique renforce directement la qualité de l'école publique.",
+      "contradictingEvidence": "Les syndicats craignent que la « refondation » de la formation ne serve à imposer un contrôle hiérarchique accru ou des primes au mérite plutôt qu'une hausse indiciaire universelle.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Salaires des enseignants et attractivité du métier en France",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/publications/",
+          "kind": "study"
+        },
+        {
+          "title": "Regards sur l'éducation 2024",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/fr/publications/regards-sur-l-education.html",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Julien Grenet et Thomas Breda (IPP, décrochage salarial des professeurs), Émile Durkheim (formation intellectuelle et morale des maîtres), John Dewey (professionnalité pédagogique et démocratie scolaire).",
+        "empiricalStudies": "Selon l'OCDE (2024), les professeurs français débutants et en milieu de carrière gagnent 15 à 25 % de moins que la moyenne des pays comparables de l'UE ; les concours du CAPES et du CRPE ont enregistré plusieurs milliers de postes vacants ces dernières années.",
+        "normativeAssessment": "Revaloriser substantiellement la rémunération des enseignants et renforcer leur formation pédagogique sont des conditions indispensables à la survie et à l'excellence de l'école publique. Pour servir l'émancipation, cette revalorisation doit être inconditionnelle (portant sur le point d'indice) et respectueuse de la liberté pédagogique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "le-pen-27",
+      "theme": "Éducation",
+      "title": "Rétablir l'autorité de l'institution scolaire par l'instauration d'un uniforme au primaire et au collège tout en sanctionnant les absences et les incivilités.",
+      "summary": "Marine Le Pen propose de rétablir l'autorité à l'école par l'instauration d'un uniforme obligatoire au primaire et au collège ainsi que par des sanctions contre les absences et incivilités.",
+      "searchQuery": "rétablir autorité institution scolaire instauration",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Fournir des uniformes à environ 7 millions d'écoliers et collégiens coûterait près de 1,4 milliard d'euros par an si l'État les finance, ou pèserait lourdement sur le budget des familles modestes.",
+        "legalAndEU": "Compatible avec le droit national et européen ; les sanctions pour absentéisme (suspension des allocations familiales déjà tentée en 2010 puis abrogée en 2013) posent des questions d'efficacité et de protection sociale des enfants.",
+        "timeline": "Applicable dès la première année scolaire par décret et loi.",
+        "concreteReality": "Les travaux scientifiques montrent que l'uniforme n'améliore ni les résultats scolaires ni la discipline, et que sanctionner financièrement les familles d'élèves absentéistes aggrave la précarité sans résoudre les causes du décrochage."
+      },
+      "evidenceSummary": "Les évaluations du CNESCO et des études internationales montrent que l'uniforme n'a pas d'impact positif démontré sur le climat scolaire, tandis que la suppression des allocations familiales pour absentéisme (loi Ciotti de 2010) a été jugée inefficace par le rapport parlementaire de 2013.",
+      "supportingEvidence": "Les partisans y voient un symbole d'égalité républicaine et de restauration de l'ordre dans les établissements.",
+      "contradictingEvidence": "Les sociologues de l'éducation soulignent qu'une approche punitive de l'école stigmatise les familles populaires et néglige le rôle des CPE, assistants d'éducation, psychologues scolaires et infirmières scolaires.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'absentéisme scolaire : bilan des sanctions financières et mesures éducatives",
+          "publisherOrJournal": "Assemblée nationale / DEPP",
+          "year": 2022,
+          "url": "https://www.education.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Uniformes scolaires et climat scolaire : revue de littérature",
+          "publisherOrJournal": "Early Childhood Research Quarterly",
+          "year": 2022,
+          "url": "https://www.sciencedirect.com/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu (inégalités culturelles masquées par l'égalitarisme de façade), François Dubet (climat scolaire, justice perçue par les élèves et autorité éducative), Loïc Wacquant (pénalisation de la pauvreté via les sanctions familiales).",
+        "empiricalStudies": "Le bilan officiel de la loi de 2010 suspendant les allocations familiales en cas d'absentéisme avait montré une absence d'impact statistique sur l'assiduité et une aggravation des difficultés sociales des ménages monoparentaux ; les méta-analyses sur l'uniforme ne relèvent aucun effet significatif sur la violence scolaire.",
+        "normativeAssessment": "Réduire la question du climat scolaire à l'uniforme et aux sanctions contre les familles relève d'une vision autoritaire qui ignore les causes sociales et pédagogiques du malaise scolaire. L'autorité véritable à l'école naît de la confiance, de classes à effectifs réduits et de la présence d'équipes médico-sociales et éducatives suffisantes, non de la punition des plus pauvres.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-28",
+      "theme": "Éducation",
+      "title": "Hausse des frais de scolarité des étudiants étrangers sauf conventions interétatiques",
+      "summary": "Le programme prévoit d'augmenter les frais de scolarité universitaires pour les étudiants étrangers extra-européens, sauf conventions interétatiques de réciprocité.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Rapporte quelques dizaines de millions d'euros bruts aux universités, mais réduit à moyen terme l'attractivité scientifique, les recettes fiscales futures et le rayonnement francophone.",
+        "legalAndEU": "Les droits différenciés pour les étudiants extra-européens ont déjà été validés par le Conseil constitutionnel en 2019 (bien que sous conditions de gratuité relative pour les boursiers) ; la mesure ne peut s'appliquer aux étudiants de l'UE/EEE en raison du principe européen de non-discrimination.",
+        "timeline": "Applicable par arrêté ministériel dès la rentrée universitaire suivante (généralisant les droits différenciés de la réforme « Bienvenue en France » que de nombreuses universités exonèrent aujourd'hui).",
+        "concreteReality": "Environ 400 000 étudiants internationaux étudient en France (dont une majorité d'étudiants africains et francophones) ; selon Campus France, ils rapportent nettement plus à l'économie française (loyers, consommation, recherche) que le coût net de leur formation."
+      },
+      "evidenceSummary": "L'étude de Campus France et les travaux de l'IPP sur les frais différenciés montrent que la hausse des frais de scolarité décourage particulièrement les étudiants issus de milieux modestes des pays francophones du Sud, au profit de concurrents anglophones.",
+      "supportingEvidence": "Les partisans estiment que les contribuables français n'ont pas à financer la formation d'étudiants étrangers ne restant pas en France.",
+      "contradictingEvidence": "Les présidents d'universités et chercheurs rappellent que l'accueil d'étudiants étrangers enrichit les laboratoires français, soutient la francophonie et génère un solde économique net positif estimé à plus de 1 milliard d'euros par an.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'impact économique des étudiants internationaux en France",
+          "publisherOrJournal": "Campus France / OFCE",
+          "year": 2022,
+          "url": "https://www.campusfrance.org/fr",
+          "kind": "study"
+        },
+        {
+          "title": "Les étudiants étrangers dans l'enseignement supérieur français",
+          "publisherOrJournal": "MESR / SIES",
+          "year": 2024,
+          "url": "https://www.enseignementsup-recherche.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen (accès universel au savoir et coopération internationale), Pierre Bourdieu (démocratisation de l'université contre la sélection par l'argent), Achille Mbembe (circulation des savoirs entre l'Europe et l'Afrique).",
+        "empiricalStudies": "Selon Campus France, les étudiants internationaux génèrent environ 5 milliards d'euros de retombées économiques annuelles en France pour un coût net d'enseignement inférieur ; après l'introduction des frais différenciés en 2019, plusieurs pays d'Afrique francophone ont connu une baisse des inscriptions en France.",
+        "normativeAssessment": "Instaurer des barrières financières élevées contre les étudiants étrangers remet en cause le principe d'égalité d'accès au savoir et d'hospitalité universitaire, tout en introduisant une sélection par la fortune qui pénalise d'abord les étudiants des pays du Sud et affaiblit le rayonnement scientifique et francophone.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-29",
+      "theme": "Sécurité",
+      "title": "Rétablir les peines planchers pour que tout criminel et délinquant aient une sanction.",
+      "summary": "Dans le programme de Marine Le Pen, il est prévu de rétablir des peines planchers pour garantir une sanction minimale systématique pour les auteurs de crimes et délits.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Le financement nécessite des investissements massifs dans l'infrastructure pénitentiaire (construction de nouvelles places de prison) et une augmentation des effectifs de l'administration pénitentiaire.",
+        "legalAndEU": "Mesure relevant de la compétence souveraine de l'État en matière pénale, mais qui devra respecter les principes constitutionnels de proportionnalité et d'individualisation des peines.",
+        "timeline": "Mise en œuvre à moyen terme (2 à 3 ans), conditionnée par le vote d'une loi de programmation de la justice et les délais de construction des infrastructures carcérales.",
+        "concreteReality": "L'engorgement des tribunaux et la surpopulation carcérale chronique constituent des obstacles majeurs à l'application rigoureuse et automatique de telles peines."
+      },
+      "evidenceSummary": "La littérature en criminologie et économie du crime (notamment les synthèses d'Aaron Chalfin et Justin McCrary) montre que l'augmentation de la certitude de la sanction a un effet dissuasif supérieur à la seule aggravation de la sévérité des peines.",
+      "supportingEvidence": "Les partisans de la mesure estiment qu'elle rétablit l'autorité de l'État, garantit une réponse pénale lisible pour les victimes et lutte contre le sentiment d'impunité.",
+      "contradictingEvidence": "De nombreuses études empiriques soulignent que les peines planchers n'ont pas d'impact significatif avéré sur la baisse de la récidive et risquent d'aggraver la surpopulation carcérale sans effet dissuasif marginal mesurable.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Criminal Deterrence: A Review of the Literature",
+          "publisherOrJournal": "Journal of Economic Literature",
+          "year": 2017,
+          "url": "https://doi.org/10.1257/jel.20141147",
+          "kind": "study"
+        },
+        {
+          "title": "Retributive Criminal Justice and Recidivism",
+          "publisherOrJournal": "Interdisciplinary Studies in Society, Law, and Politics",
+          "year": 2025,
+          "url": "https://doi.org/10.61838/kman.isslp.4.4.1",
+          "kind": "study"
+        },
+        {
+          "title": "Policing",
+          "publisherOrJournal": "Rehabilitating Criminal Justice",
+          "year": 2025,
+          "url": "https://doi.org/10.1017/9781009586931.002",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Cesare Beccaria (proportionnalité et individualisation des peines), Michel Foucault (échec de l'automatisme carcéral), Laurent Mucchielli (bilan empirique des peines planchers en France entre 2007 et 2014).",
+        "empiricalStudies": "Les évaluations du ministère de la Justice et du CESDIP sur les peines planchers de la loi Dati (2007-2014) ont démontré que ces peines automatiques n'ont pas fait baisser la récidive, tout en provoquant une hausse mécanique de la population carcérale.",
+        "normativeAssessment": "Rétablir les peines planchers supprime le pouvoir d'individualisation de la peine par le juge, pourtant essentiel à une justice équitable et adaptée à chaque situation. L'expérience française de 2007-2014 confirme que l'automatisme pénal aggrave la surpopulation carcérale sans améliorer la sécurité publique.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-30",
+      "theme": "Sécurité",
+      "title": "Supprimer toute possibilité de réduction et d'aménagements de peine, en particulier pour les violences contre les personnes.",
+      "summary": "Dans le programme de Marine Le Pen, il est demandé de supprimer toute possibilité de réduction et d'aménagement de peine, en particulier pour les infractions de violences contre les personnes.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Engendre un coût budgétaire très important pour la construction et la gestion de nouvelles structures pénitentiaires afin d'accueillir un nombre accru de détenus sur de plus longues durées.",
+        "legalAndEU": "Se heurte au principe constitutionnel d'individualisation des peines et aux conventions européennes relatives aux droits humains (CEDH) concernant les conditions de détention.",
+        "timeline": "Mise en œuvre à moyen terme, conditionnée par le vote de modifications législatives majeures et par l'augmentation des capacités carcérales.",
+        "concreteReality": "Entraîne mécaniquement une surpopulation carcérale extrême, réduisant à néant les marges de réinsertion et posant de graves problèmes de sécurité au sein des établissements."
+      },
+      "evidenceSummary": "La littérature en sciences criminologiques (synthèses de Chalfin & McCrary ou travaux sur la récidive) indique que l'élimination des aménagements de peine n'améliore pas la sécurité publique à long terme et détériore les conditions de réhabilitation.",
+      "supportingEvidence": "Les partisans de la mesure estiment qu'elle met fin au sentiment de laxisme judiciaire et garantit que toute condamnation prononcée est intégralement purgée.",
+      "contradictingEvidence": "Les professionnels de la justice et de l'administration pénitentiaire rappellent que les aménagements de peine sont indispensables pour préparer la sortie et éviter la récidive, et que leur suppression saturerait définitivement le système.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Criminal Deterrence: A Review of the Literature",
+          "publisherOrJournal": "Journal of Economic Literature",
+          "year": 2017,
+          "url": "https://doi.org/10.1257/jel.20141147",
+          "kind": "study"
+        },
+        {
+          "title": "Retributive Criminal Justice and Recidivism",
+          "publisherOrJournal": "Interdisciplinary Studies in Society, Law, and Politics",
+          "year": 2025,
+          "url": "https://doi.org/10.61838/kman.isslp.4.4.1",
+          "kind": "study"
+        },
+        {
+          "title": "Policing",
+          "publisherOrJournal": "Rehabilitating Criminal Justice",
+          "year": 2025,
+          "url": "https://doi.org/10.1017/9781009586931.002",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Badinter (la réinsertion comme finalité essentielle de la peine), Michel Foucault (effets désocialisants de la détention sèche), Loïc Wacquant (inflation pénale et gestion carcérale de la marginalité).",
+        "empiricalStudies": "Selon l'IPP et le ministère de la Justice, les sorties sèches de prison (sans aménagement ni suivi progressif) entraînent un taux de récidive supérieur de 10 à 15 points à celui des sorties accompagnées (semi-liberté, libération conditionnelle).",
+        "normativeAssessment": "Supprimer toute réduction et tout aménagement de peine détruit l'incitation à la réinsertion, transforme les prisons en poudrières ingérables et augmente statistiquement la récidive à la sortie. Une politique de sécurité efficace et humaine repose au contraire sur l'accompagnement progressif vers la réinsertion et le soin.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-31",
+      "theme": "Sécurité",
+      "title": "Instituer une présomption de légitime défense pour les forces de l'ordre.",
+      "summary": "Marine Le Pen propose d'instituer une présomption de légitime défense pour les policiers et gendarmes dans l'exercice de leurs fonctions.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Aucun coût budgétaire direct, mais exposition à de nombreuses condamnations de la France par la CEDH.",
+        "legalAndEU": "Contraire à l'article 2 de la CEDH (droit à la vie) et à la jurisprudence du Conseil constitutionnel exigeant que l'usage de la force létale reste strictement nécessaire, proportionné et soumis au contrôle effectif d'un juge indépendant.",
+        "timeline": "Serait très probablement censurée par le Conseil constitutionnel ou écartée par les juridictions ordinaires au titre du contrôle de conventionnalité.",
+        "concreteReality": "L'article L. 435-1 du Code de la sécurité intérieure et l'article 122-5 du Code pénal protègent déjà les forces de l'ordre en cas de menace réelle ; une présomption légale inverserait la charge de la preuve en faveur de l'auteur du tir."
+      },
+      "evidenceSummary": "La CNCDH, le Défenseur des droits et la jurisprudence de la CEDH rappellent de manière constante qu'une présomption de légitime défense pour les agents de l'État est incompatible avec l'État de droit.",
+      "supportingEvidence": "Les syndicats de police réclament une sécurisation juridique face aux situations d'intervention périlleuses.",
+      "contradictingEvidence": "Les criminologues et sociologues montrent que l'élargissement des cas de tir en 2017 a entraîné une hausse des tirs mortels lors de refus d'obtempérer, aggravant la fracture entre police et citoyens.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Usage des armes par les forces de l'ordre : avis sur la légitime défense",
+          "publisherOrJournal": "CNCDH",
+          "year": 2023,
+          "url": "https://www.cncdh.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Refus d'obtempérer et usage des armes : données et analyses",
+          "publisherOrJournal": "CESDIP / CNRS",
+          "year": 2023,
+          "url": "https://www.cesdip.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Max Weber (encadrement légal strict de la force publique), Didier Fassin (violences policières et inégalités devant la loi), Mireille Delmas-Marty (garanties fondamentales de la procédure pénale).",
+        "empiricalStudies": "Les recherches de Sebastian Roché et du CESDIP montrent une multiplication par quatre des tirs mortels sur véhicules en mouvement après l'adoption de l'article L. 435-1 en 2017, sans baisse des refus d'obtempérer.",
+        "normativeAssessment": "Accorder une présomption de légitime défense aux forces de l'ordre affaiblit gravement le contrôle judiciaire sur l'usage de la violence d'État et menace le droit à la vie. Dans une démocratie égalitaire, la force publique doit rester comptable de chacun de ses actes devant une justice indépendante.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-32",
+      "theme": "Sécurité",
+      "title": "Inscrire au fichier des délinquants sexuels les harceleurs de rue.",
+      "summary": "Le programme prévoit d'inscrire au Fichier judiciaire automatisé des auteurs d'infractions sexuelles ou violentes (FIJAIS) les personnes condamnées pour harcèlement de rue (outrage sexiste).",
+      "searchQuery": "inscrire fichier délinquants sexuels harceleurs",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Coût administratif modéré d'enregistrement et de suivi dans le fichier FIJAISV existant.",
+        "legalAndEU": "Une inscription automatique au FIJAIS pour une simple contravention ou un délit mineur d'outrage sexiste poserait un sérieux problème de proportionnalité au regard de l'article 8 de la CEDH (vie privée) et de la jurisprudence du Conseil constitutionnel.",
+        "timeline": "Applicable par modification du Code de procédure pénale, sous réserve de validation constitutionnelle.",
+        "concreteReality": "Le FIJAIS impose des obligations lourdes (pointage régulier au commissariat, justification d'adresse pendant 20 à 30 ans) conçues pour prévenir la récidive de crimes et délits sexuels graves ; y inclure l'outrage sexiste saturerait les services de police chargés du suivi."
+      },
+      "evidenceSummary": "Le Haut Conseil à l'égalité (HCE) et les associations féministes soulignent que la lutte contre le harcèlement de rue passe avant tout par l'éducation à l'égalité, la formation des policiers à l'accueil des plaintes et des moyens dans les transports, plutôt que par le fichage massif.",
+      "supportingEvidence": "La mesure affiche une fermeté symbolique contre les violences sexistes dans l'espace public.",
+      "contradictingEvidence": "Les juristes pénalistes soulignent la disproportion entre un outrage verbal contraventionnel et une inscription de 20 ans au fichier des délinquants sexuels, qui banaliserait la gravité de ce fichier.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport sur le sexisme et le harcèlement dans l'espace public",
+          "publisherOrJournal": "Haut Conseil à l'égalité (HCE)",
+          "year": 2024,
+          "url": "https://www.haut-conseil-egalite.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Le FIJAIS et le principe de proportionnalité des fichiers judiciaires",
+          "publisherOrJournal": "CNIL / Conseil constitutionnel",
+          "year": 2022,
+          "url": "https://www.conseil-constitutionnel.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser (justice de genre et transformation culturelle contre le patriarcat), Michel Foucault (extension des dispositifs de fichage et de contrôle), Mireille Delmas-Marty (proportionnalité des peines et des fichiers).",
+        "empiricalStudies": "D'après le Service statistique ministériel de la sécurité intérieure (SSMSI) et le HCE, seules quelques milliers de verbalisations pour outrage sexiste sont dressées chaque année, alors que près de 80 % des femmes déclarent avoir subi du harcèlement dans l'espace public sans porter plainte.",
+        "normativeAssessment": "Si la lutte résolue contre le harcèlement de rue et les violences sexistes est une priorité féministe et égalitaire absolue, l'inscription automatique au fichier des délinquants sexuels répond par une surenchère pénale disproportionnée et inefficace. L'émancipation des femmes dans l'espace public exige l'éducation dès le plus jeune âge, la formation des forces de l'ordre et la présence humaine dans les transports.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "le-pen-33",
+      "theme": "Sécurité",
+      "title": "Atteindre 85 000 places de prison en 2027.",
+      "summary": "Marine Le Pen propose de porter la capacité du parc carcéral français à 85 000 places de prison d'ici 2027 (soit environ 23 000 places nettes supplémentaires par rapport aux ~62 000 places actuelles).",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "La construction de 23 000 places supplémentaires coûte entre 6 et 9 milliards d'euros d'investissement (à environ 300 000-400 000 € par place), plus environ 1 milliard d'euros par an de fonctionnement et de recrutement de surveillants.",
+        "legalAndEU": "Compatible avec le droit national et européen ; répond formellement aux condamnations de la CEDH (arrêt J.M.B. c/ France de 2020) sur l'indignité des conditions de détention liées à la surpopulation.",
+        "timeline": "Totalement irréalisable pour 2027 : la construction d'un seul établissement pénitentiaire prend en moyenne 7 à 10 ans (acquisition foncière, recours locaux, études, travaux), comme le montre le retard du plan « 15 000 places » lancé en 2018.",
+        "concreteReality": "L'expérience internationale (États-Unis, Royaume-Uni) démontre que la construction de nouvelles places de prison s'accompagne mécaniquement d'une hausse des condamnations fermes qui recrée la surpopulation quelques années plus tard."
+      },
+      "evidenceSummary": "La Cour des comptes et le Contrôleur général des lieux de privation de liberté (CGLPL) rappellent que la construction de prisons ne suffit jamais à résorber la surpopulation carcérale si les peines alternatives ne sont pas développées parallèlement.",
+      "supportingEvidence": "Augmenter le nombre de places permettrait théoriquement d'offrir l'encellulement individuel et de mettre fin aux matelas au sol.",
+      "contradictingEvidence": "Les criminologues et le CGLPL soulignent qu'une politique d'expansion carcérale combinée aux peines planchers et à la fin des aménagements de peine (le-pen-29 et le-pen-30) garantit une surpopulation permanente à 100 000+ détenus.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La politique immobilière pénitentiaire et le plan 15 000 places",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport annuel sur la surpopulation carcérale",
+          "publisherOrJournal": "Contrôleur général des lieux de privation de liberté (CGLPL)",
+          "year": 2024,
+          "url": "https://www.cglpl.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Loïc Wacquant (Les Prisons de la misère : l'expansion carcérale comme gestion de la pauvreté), Michel Foucault (reproduction de la délinquance par l'institution carcérale), Laurent Mucchielli (alternatives à l'enfermement).",
+        "empiricalStudies": "Selon la Cour des comptes (2023), le plan 15 000 places lancé en 2018 n'avait livré qu'environ 2 500 places nettes fin 2023 pour un coût en forte dérive ; les données de la DAP montrent que le nombre de détenus a doublé en 40 ans malgré l'augmentation des capacités.",
+        "normativeAssessment": "Si la garantie de conditions de détention dignes (encellulement individuel) est un impératif de droits humains, le projet d'atteindre 85 000 places tout en supprimant les aménagements de peine et en rétablissant les peines planchers s'inscrit dans une fuite en avant carcérale. Consacrer des milliards d'euros au tout-prison au lieu de la prévention sociale, de la justice de proximité et des peines alternatives en milieu ouvert est à la fois coûteux et criminogène.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-34",
+      "theme": "Immigration",
+      "title": "Traiter les demandes de droit d'asile uniquement à l'étranger.",
+      "summary": "Dans le programme de Marine Le Pen, il est proposé de traiter l'intégralité des demandes de droit d'asile en dehors du territoire français, dans des centres situés dans les pays d'origine ou de transit.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Le coût budgétaire implique l'externalisation de la gestion consulaire et la création de structures d'accueil à l'étranger, potentiellement compensées par la baisse des coûts d'hébergement sur le territoire national.",
+        "legalAndEU": "Cette mesure se heurte frontalement au droit international (Convention de Genève de 1951) et au droit européen de l'asile, qui garantissent le droit de déposer une demande sur le territoire national.",
+        "timeline": "Mise en œuvre à long terme, nécessitant de lourdes négociations diplomatiques bilatérales et une révision profonde des traités européens et conventions internationales.",
+        "concreteReality": "En pratique, cela pourrait réduire drastiquement le nombre de demandes examinées en France mais risque de créer des zones de non-droit aux frontières extérieures et d'accroître les tensions diplomatiques."
+      },
+      "evidenceSummary": "Les travaux démographiques et économiques (comme ceux de François Héran ou du CEPII avec Arnaud Philippe et Jérôme Valette) soulignent que les flux migratoires obéissent à des dynamiques géopolitiques et économiques mondiales complexes, difficilement contenues par de seuls durcissements administratifs.",
+      "supportingEvidence": "Les partisans de cette mesure soutiennent qu'elle permettrait de décourager l'immigration clandestine, de lutter contre les filières de passeurs et de désengorger les services administratifs et sociaux français.",
+      "contradictingEvidence": "Les analyses juridiques et institutionnelles rappellent que l'externalisation de l'asile pose d'immenses défis quant au respect des droits fondamentaux et au principe de non-refoulement garanti par les traités ratifiés par la France.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Shift-Share Instruments and the Impact of Immigration",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 2018,
+          "url": "https://doi.org/10.3386/w24285",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt (les droits des réfugiés et l'apatridie), Seyla Benhabib (hospitalité et droit international), Gérard Noiriel (histoire du droit d'asile en France).",
+        "empiricalStudies": "Selon l'OFPRA et le HCR, moins de 5 % des demandeurs d'asile arrivent en France avec un visa préalable ; les mécanismes d'asile en ambassade n'existent nulle part à grande échelle en Europe faute de moyens consulaires et de sécurité pour les persécutés dans leur propre pays.",
+        "normativeAssessment": "Exiger que toute demande d'asile soit déposée à l'étranger revient à abolir de fait le droit d'asile pour les personnes fuyant un régime persécuteur (où se rendre à une ambassade est souvent impossible ou dangereux) et viole directement la Convention de Genève de 1951 ainsi que le Préambule de la Constitution de 1946.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-35",
+      "theme": "Immigration",
+      "title": "Réserver les aides sociales aux Français, et conditionner à 5 années de travail en France l'accès aux prestations de solidarité.",
+      "summary": "Dans le programme de Marine Le Pen, il est prévu de réserver les prestations sociales de solidarité aux citoyens français et de conditionner leur accès pour les étrangers à cinq années de travail en France.",
+      "searchQuery": "réserver aides sociales français conditionner",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Générerait des économies budgétaires théoriques pour les finances publiques, tout en risquant de reporter les coûts sur d'autres dispositifs d'urgence ou sanitaires.",
+        "legalAndEU": "Se heurte aux principes constitutionnels d'égalité devant la loi, aux exigences de l'État-providence universaliste ainsi qu'aux directives européennes sur la libre circulation et l'égalité de traitement des travailleurs.",
+        "timeline": "Mise en œuvre à long terme, soumise à de profonds obstacles juridiques, constitutionnels et européens.",
+        "concreteReality": "Pourrait précariser davantage les populations étrangères résidant en France, avec des risques d'augmentation de la pauvreté non couverte et de travail non déclaré."
+      },
+      "evidenceSummary": "Les études de l'INSEE et de chercheurs comme François Héran montrent que les étrangers contribuent aux cotisations sociales et que la protection sociale française est historiquement fondée sur la résidence et la contribution, et non sur la nationalité.",
+      "supportingEvidence": "Les partisans soutiennent la « préférence nationale » comme principe de justice pour les contribuables français et comme moyen de réduire le déficit social.",
+      "contradictingEvidence": "Les juristes et économistes soulignent l'inconstitutionnalité manifeste de cette mesure au regard du principe d'égalité, ainsi que son incompatibilité avec les engagements internationaux de la France.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "La Sauvegarde de l'Art français, aide aux églises rurales, Cahier 27, Paris, Sauvegarde de l'art français, 2019, 411 p.",
+          "publisherOrJournal": "Histoire & Sociétés Rurales",
+          "year": 2020,
+          "url": "https://doi.org/10.3917/hsr.053.0169z",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty (universalisme social et contribution fiscale réelle des travailleurs étrangers), Robert Castel (solidarité fondée sur le travail et la résidence plutôt que l'exclusion ethnique/nationale), T. H. Marshall (droits sociaux).",
+        "empiricalStudies": "Selon l'OFCE, le CEPII et la DREES, les immigrés actifs cotisent pleinement dès leur premier jour de travail et présentent un solde fiscal net positif ou neutre pour les finances publiques ; la condition de 5 ans de travail romprait le principe contributif et plongerait des familles régulières cotisantes dans la grande pauvreté.",
+        "normativeAssessment": "Instaurer une « préférence nationale » dans l'accès aux prestations sociales et familiales pour des personnes résidant légalement et cotisant en France constitue une rupture grave avec les principes républicains d'égalité et de non-discrimination. Cette mesure crée deux catégories de travailleurs et frappe durement des familles et des enfants déjà vulnérables.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-36",
+      "theme": "Immigration",
+      "title": "Expulser systématiquement les clandestins, délinquants et criminels étrangers.",
+      "summary": "Marine Le Pen propose d'expulser systématiquement tous les étrangers en situation irrégulière ainsi que les étrangers condamnés pour crimes ou délits.",
+      "searchQuery": "expulser systématiquement clandestins délinquants criminels",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "L'exécution matérielle de centaines de milliers d'expulsions (centres de rétention, escortes policières, vols dédiés) coûterait plusieurs milliards d'euros par an et mobiliserait des dizaines de milliers de policiers.",
+        "legalAndEU": "Une expulsion automatique et systématique sans examen individuel de la situation personnelle et familiale viole l'article 8 de la CEDH (droit à la vie privée et familiale), l'article 3 (interdiction de renvoi vers un pays où la personne risque la torture) et le principe constitutionnel d'individualisation.",
+        "timeline": "Applicable partiellement sur le plan législatif, mais se heurte dans la pratique au refus des pays d'origine de délivrer les laissez-passer consulaires (moins de 10 à 15 % des OQTF sont exécutées).",
+        "concreteReality": "Expulser systématiquement toute personne sans titre de séjour — y compris des travailleurs intégrés dans des secteurs en tension (bâtiment, nettoyage, restauration, aide à la personne) — désorganiserait gravement l'économie française."
+      },
+      "evidenceSummary": "La Cour des comptes (2024) montre que le faible taux d'exécution des OQTF tient avant tout aux obstacles diplomatiques (laissez-passer consulaires) et juridiques, et non à un simple manque de volonté législative.",
+      "supportingEvidence": "Les partisans mettent en avant le respect de la loi sur le séjour et le sentiment d'impunité lié aux OQTF non exécutées.",
+      "contradictingEvidence": "Les juristes et économistes rappellent qu'une expulsion systématique sans nuance prive des milliers de travailleurs essentiels et leurs employeurs de stabilité, et viole les protections fondamentales contre la torture et la séparation familiale.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La politique de lutte contre l'immigration irrégulière (OQTF et rétention)",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Le travail des personnes sans titre de séjour dans les secteurs en tension",
+          "publisherOrJournal": "DARES / Terra Nova",
+          "year": 2023,
+          "url": "https://dares.travail-emploi.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Gérard Noiriel (l'assignation identitaire et les sans-papiers), Abdelmalek Sayad (contradiction entre utilité économique et illégitimité politique du travailleur immigré), Mireille Delmas-Marty (garanties contre les expulsions collectives).",
+        "empiricalStudies": "D'après la Cour des comptes (2024), plus de 130 000 OQTF sont prononcées chaque année mais environ 10 % seulement sont suivies d'un éloignement effectif, principalement faute de laissez-passer consulaires ; par ailleurs, des centaines de milliers de travailleurs sans-papiers occupent des emplois essentiels dans le BTP, la restauration et le nettoyage.",
+        "normativeAssessment": "Prôner l'expulsion systématique sans examen individuel ni respect de la vie familiale et de la dignité humaine conduit à une politique de rafles et de rétention de masse incompatible avec l'État de droit. La justice sociale commande au contraire de régulariser les travailleurs contribuant à la société française et de traiter les situations individuelles dans le respect strict des droits humains.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-37",
+      "theme": "Immigration",
+      "title": "Supprimer le droit du sol et limiter l'accès à la nationalité à la seule naturalisation sur des critères de mérite et d'assimilation.",
+      "summary": "Le programme prévoit de supprimer le droit du sol automatique pour les enfants nés en France de parents étrangers et de limiter l'acquisition de la nationalité française à la seule naturalisation sur des critères de mérite et d'assimilation.",
+      "searchQuery": "supprimer droit limiter accès nationalité",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Coût administratif de traitement accru des dossiers de naturalisation par les préfectures.",
+        "legalAndEU": "La suppression du droit du sol automatique (code civil) est juridiquement possible par une loi ordinaire si l'on considère que le droit du sol n'est pas un PFRLR (bien que le Conseil constitutionnel n'ait pas tranché définitivement pour la France entière), mais créerait des milliers d'enfants « étrangers dans leur propre pays de naissance ».",
+        "timeline": "Applicable par modification du Code civil dès le début du mandat.",
+        "concreteReality": "Le droit du sol est un pilier de l'intégration républicaine en France depuis 1889 ; le supprimer fabriquerait des générations d'enfants nés et scolarisés en France mais privés de citoyenneté, accentuant les fractures sociales."
+      },
+      "evidenceSummary": "Les historiens (Patrick Weil) et démographes (INED) montrent que le droit du sol en France a été un moteur puissant d'intégration civique et d'égalité républicaine depuis le XIXe siècle.",
+      "supportingEvidence": "Les partisans souhaitent réserver la nationalité à une démarche volontaire et sélective d'assimilation.",
+      "contradictingEvidence": "Les sociologues rappellent que créer une sous-catégorie de résidents nés en France sans droits politiques ni sécurité de séjour (sur le modèle allemand d'avant 2000) nourrit le sentiment de relégation et l'exclusion sociale.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Qu'est-ce qu'un Français ? Histoire de la nationalité française",
+          "publisherOrJournal": "Patrick Weil / Vie-publique.fr",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/fiches/23849-comment-devient-on-citoyen-francais",
+          "kind": "institution"
+        },
+        {
+          "title": "Les acquisitions de nationalité française : données statistiques",
+          "publisherOrJournal": "INSEE / Ministère de l'Intérieur",
+          "year": 2024,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Patrick Weil (histoire de la nationalité française et rôle intégrateur du droit du sol depuis 1889), Ernest Renan (la nation comme adhésion civique et non héritage ethnoculturel), Gérard Noiriel (le creuset français).",
+        "empiricalStudies": "Selon l'INSEE et le ministère de l'Intérieur, environ 25 000 à 30 000 jeunes deviennent français chaque année par le droit du sol différé (à 18 ans ou sur déclaration dès 13/16 ans) ; les comparaisons européennes montrent que l'Allemagne a abandonné le droit du sang exclusif en 2000 précisément pour corriger l'exclusion de générations nées sur son sol.",
+        "normativeAssessment": "Abolir le droit du sol rompt avec la tradition républicaine universelle et crée une citoyenneté de sang excluante. Priver des enfants nés, grandis et scolarisés en France de l'égalité civique avec leurs camarades institue une hiérarchie ethnique et sociale contraire aux principes fondamentaux d'égalité et d'émancipation.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "le-pen-38",
+      "theme": "Immigration",
+      "title": "Suppression visa pour soins",
+      "summary": "Marine Le Pen propose de supprimer le visa pour soins médicaux permettant à des ressortissants étrangers de venir se faire soigner en France.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://rassemblementnational.fr/22-mesures",
+      "feasibility": {
+        "budget": "Économie budgétaire quasi nulle, voire négative : les visas pour soins sont en principe délivrés sous réserve de prise en charge financière préalable (devis hospitalier payé à l'avance par le patient ou son État) et génèrent des recettes pour les hôpitaux français.",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen (la délivrance des visas de court séjour relève du pouvoir discrétionnaire des consulats, sous réserve des accords européens).",
+        "timeline": "Applicable immédiatement par simple instruction consulaire.",
+        "concreteReality": "Le nombre de visas pour soins délivrés chaque année est très faible (quelques milliers) et concerne souvent des pathologies graves non traitables dans les pays d'origine, y compris dans le cadre de coopérations médicales humanitaires."
+      },
+      "evidenceSummary": "Les rapports parlementaires et de l'IGAS rappellent que les visas médicaux exigent déjà un justificatif de financement préalable des soins (sauf rares accords bilatéraux) et ne pèsent donc pas sur l'Assurance maladie.",
+      "supportingEvidence": "Les partisans craignent un détournement du visa médical vers un maintien durable sur le territoire.",
+      "contradictingEvidence": "Les médecins hospitaliers et ONG médicales rappellent que cette suppression frapperait des enfants et patients gravement malades (notamment d'Afrique francophone ou d'outre-mer voisin) sans générer aucune économie publique.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Le Pen (RN)",
+          "publisherOrJournal": "RN",
+          "year": null,
+          "url": "https://rassemblementnational.fr/22-mesures",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Le Pen (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/le-pen/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les visas pour soins médicaux et les créances hospitalières étrangères",
+          "publisherOrJournal": "Sénat / IGAS",
+          "year": 2022,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accès aux soins des étrangers malades en France",
+          "publisherOrJournal": "Comede / Défenseur des droits",
+          "year": 2023,
+          "url": "https://www.defenseurdesdroits.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Paul Farmer (droit humain universel aux soins par-delà les frontières), Didier Fassin (humanitaire et frontières de la solidarité médicale), Amartya Sen (la santé comme bien fondamental).",
+        "empiricalStudies": "D'après les données du ministère de l'Intérieur et de l'AP-HP, les visas pour soins représentent moins de 0,2 % des visas délivrés et sont conditionnés à un devis prépayé.",
+        "normativeAssessment": "Supprimer les visas pour soins médicaux est une mesure symboliquement dure, dépourvue de justification budgétaire sérieuse, qui prive des patients gravement malades (souvent issus de pays francophones partenaires aux infrastructures limitées) d'un accès à des traitements vitaux. Elle traduit une fermeture nationaliste indifférente à la solidarité médicale internationale.",
+        "normativeVerdict": "Critique"
+      }
+    }
+  ]
+}

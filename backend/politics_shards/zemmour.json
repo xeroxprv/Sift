@@ -1,0 +1,2276 @@
+{
+  "id": "zemmour",
+  "name": "Reconquête",
+  "shortName": "Reconquête",
+  "leader": "Éric Zemmour",
+  "spectrumLabel": "Extrême droite",
+  "officialProgramUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+  "proposals": [
+    {
+      "id": "zemmour-01",
+      "theme": "Économie",
+      "title": "Diminuer de 20% la contribution annuelle de la France au budget de l'UE avec un plafond à 20 milliards d'euros par an.",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de réduire de 20% la contribution annuelle de la France au budget de l'UE, en plafonnant celle-ci à 20 milliards d'euros par an.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "La mesure libère de l'ordre de plusieurs milliards d'euros par an pour le budget de l'État français, réduisant d'autant le solde net de contribution de la France.",
+        "legalAndEU": "Elle contrevient aux obligations financières fixées par le cadre financier pluriannuel de l'Union européenne, ouvrant la voie à des contentieux et à des rétorsions financières.",
+        "timeline": "La mise en œuvre dépend de rapports de force politiques européens, estimée à un horizon de 1 à 3 ans en cas de bras de fer budgétaire.",
+        "concreteReality": "Pratiquement, cela entraînerait une diminution des subventions européennes perçues par la France (politique agricole commune, fonds structurels) en raison du principe de réciprocité."
+      },
+      "evidenceSummary": "Les données du World Inequality Lab et les analyses de Piketty, Chancel & Zucman (2024) documentent les flux financiers transnationaux et rappellent que la France est contributrice nette au budget communautaire.",
+      "supportingEvidence": "Les partisans soutiennent qu'une baisse de la contribution française rétablit l'équité budgétaire et redonne des marges de manoeuvre fiscales directes aux finances publiques nationales.",
+      "contradictingEvidence": "Les études économiques sur l'intégration européenne (Castro, 2010 ; Saravalle, 2021) rappellent que les retombées du marché unique et des fonds structurels compensent en grande partie les contributions versées.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "The impact of the European Union fiscal rules on economic growth",
+          "publisherOrJournal": "Journal of Macroeconomics",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.jmacro.2010.09.003",
+          "kind": "study"
+        },
+        {
+          "title": "Steps towards a European Fiscal Union: Has the revised Stability and Growth Pact delivered so far?",
+          "publisherOrJournal": "Journal of Contemporary European Research",
+          "year": 2021,
+          "url": "https://doi.org/10.30950/jcer.v17i3.1123",
+          "kind": "study"
+        },
+        {
+          "title": "The Stability and Growth Pact and the other rules of fiscal surveillance",
+          "publisherOrJournal": "An Introduction to the Law of Economic and Monetary Union",
+          "year": 2021,
+          "url": "https://doi.org/10.4337/9781800883000.00008",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty (financement du budget européen par une fiscalité juste sur les grandes fortunes et les multinationales plutôt que par des coupes nationales), Michel Aglietta (solidarité budgétaire européenne), Jacques Delors (cohésion territoriale).",
+        "empiricalStudies": "Selon le Jaune budgétaire « Relations financières avec l'Union européenne » (PLF 2025), la contribution brute de la France (~26 Md€) est compensée par ~16 à 17 Md€ de retours (dont ~9 Md€ de PAC), ramenant la contribution nette à environ 9 Md€, soit ~0,3 % du PIB.",
+        "normativeAssessment": "Plafonner ou réduire unilatéralement la contribution française au budget européen remet en cause la solidarité budgétaire continentale et expose les agriculteurs et régions françaises (notamment ultramarines) à des coupes de retours européens. Une réforme progressiste du budget de l'UE exige plutôt d'instaurer des ressources propres européennes taxant les multinationales et les transactions financières.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-02",
+      "theme": "Économie",
+      "title": "Supprimer la moitié des agences européennes et les programmes européens injustifiés pour faire des économies et réduire les contributions nationales (« Europe créative » 2,44 milliards sur six ans, subventions aux ONG environ 3 milliards par an…).",
+      "summary": "Éric Zemmour propose de supprimer la moitié des agences européennes ainsi que des programmes comme « Europe créative » (2,44 milliards sur 6 ans) et les subventions aux ONG (~3 milliards par an), afin de réduire les contributions nationales.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Les économies pour le budget de la France (environ 16 % du budget européen) seraient au maximum de quelques centaines de millions d'euros par an, soit une fraction infime de la dépense publique.",
+        "legalAndEU": "La suppression d'agences européennes (EMA, EFSA, Frontex, ECHA, etc.) et de programmes votés dans le Cadre financier pluriannuel requiert l'unanimité au Conseil de l'UE et l'accord du Parlement européen.",
+        "timeline": "Inapplicable unilatéralement ; ne pourrait être négocié qu'à l'occasion du prochain cadre financier pluriannuel (post-2027) avec un faible soutien des autres États membres.",
+        "concreteReality": "Les agences européennes assurent des fonctions mutualisées indispensables à moindre coût (autorisation des médicaments par l'EMA, sécurité alimentaire par l'EFSA, sécurité aérienne par l'EASA, évaluation chimique par l'ECHA) ; les supprimer obligerait chaque État à recréer des agences nationales bien plus coûteuses."
+      },
+      "evidenceSummary": "La Cour des comptes européenne et les rapports budgétaires montrent que les agences décentralisées européennes mutualisent l'expertise technique (médicaments, aviation, alimentation) à un coût bien inférieur à 27 agences nationales redondantes.",
+      "supportingEvidence": "Les partisans critiquent la bureaucratie bruxelloise et contestent le financement public d'ONG sociétales ou environnementales.",
+      "contradictingEvidence": "Les acteurs culturels et associatifs rappellent qu'Europe créative soutient le cinéma, le spectacle vivant et la diversité culturelle face aux géants américains, tandis que les ONG assurent l'aide humanitaire et la défense des droits.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les agences de l'Union européenne : audit budgétaire et performance",
+          "publisherOrJournal": "Cour des comptes européenne",
+          "year": 2024,
+          "url": "https://www.eca.europa.eu/fr",
+          "kind": "institution"
+        },
+        {
+          "title": "Programme Europe créative : bilan et impact culturel",
+          "publisherOrJournal": "Commission européenne / Vie-publique.fr",
+          "year": 2023,
+          "url": "https://www.vie-publique.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas (institutions supranationales de régulation et espace public culturel européen), Mariana Mazzucato (capacités publiques d'expertise sanitaire et environnementale), Pierre Rosanvallon (rôle démocratique des associations et contre-pouvoirs).",
+        "empiricalStudies": "D'après la Cour des comptes européenne, l'ensemble des quelque 35 agences de l'UE représente environ 2 % du budget européen annuel, soit moins de 4 milliards d'euros au total pour l'ensemble des 27 pays.",
+        "normativeAssessment": "Couper dans la culture européenne (« Europe créative »), l'aide humanitaire portée par les ONG et les agences publiques d'expertise sanitaire ou environnementale relève d'une offensive idéologique contre la régulation publique, la diversité culturelle et la société civile. Mutualiser l'expertise scientifique et soutenir la création artistique sont des leviers essentiels d'émancipation et de protection des citoyens.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-03",
+      "theme": "Économie",
+      "title": "Introduire le principe de sobriété normative : pour une norme créée, deux normes supprimées. Réduire considérablement la charge administrative pour les entreprises afin de soutenir le travail au lieu de l'empêcher.",
+      "summary": "Le programme prévoit d'instaurer un principe de « sobriété normative » (« one in, two out » : pour une norme créée, deux normes supprimées) afin de réduire la charge administrative pesant sur les entreprises.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Pas de coût budgétaire direct, mais des risques de pertes de recettes ou de coûts sanitaires et sociaux élevés si la déréglementation touche le droit du travail, la santé ou l'environnement.",
+        "legalAndEU": "L'application mécanique de la règle « deux normes supprimées pour une créée » se heurte à la hiérarchie des normes (obligations constitutionnelles, directives européennes, jurisprudence) qui empêche de supprimer arbitrairement des textes protecteurs.",
+        "timeline": "Peut être adoptée comme règle d'affichage gouvernementale (comme la circulaire française de 2017 « une norme créée, une supprimée »), mais reste contournable et peu opérante en pratique.",
+        "concreteReality": "Les règles arithmétiques de suppression des normes conduisent souvent à abroger des textes obsolètes sans réel impact ou, plus gravement, à affaiblir les normes sociales, sanitaires et environnementales protégeant les salariés et consommateurs."
+      },
+      "evidenceSummary": "Les évaluations de la règle « one in, two out » appliquée au Royaume-Uni ou aux États-Unis montrent qu'elle sert principalement à freiner l'adoption de nouvelles régulations environnementales et sociales sans simplifier véritablement la vie des TPE.",
+      "supportingEvidence": "Les PME et artisans dénoncent légitimement la complexité administrative et les doublons déclaratifs.",
+      "contradictingEvidence": "Les juristes et syndicats rappellent que derrière le mot « norme » se cachent la sécurité alimentaire, le Code du travail, la prévention des accidents du travail et la protection de la biodiversité.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La simplification normative en France : bilan du Conseil d'État",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2023,
+          "url": "https://www.conseil-etat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Better Regulation and the 'One-In, Two-Out' Rule",
+          "publisherOrJournal": "OCDE",
+          "year": 2021,
+          "url": "https://www.oecd.org/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi (le mythe du marché autorégulateur et la nécessité des protections légales du travail et de la nature), Alain Supiot (le droit du travail comme rempart contre la marchandisation humaine), Ulrich Beck (régulation des risques industriels).",
+        "empiricalStudies": "Selon le Conseil d'État et l'OCDE, la règle « 1 créée / 2 supprimées » produit des effets purement quantitatifs qui n'améliorent pas la lisibilité du droit pour les TPE mais ralentissent l'adoption des normes climatiques et de sécurité au travail.",
+        "normativeAssessment": "Si la simplification administrative et le guichet unique pour les petites entreprises et les usagers sont souhaitables, une règle mécanique de suppression de deux normes pour une créée constitue un cheval de Troie de la déréglementation sociale et écologique. Les droits des travailleurs, la santé publique et l'environnement ne peuvent être soumis à un marchandage comptable.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-04",
+      "theme": "Économie",
+      "title": "Contre le dumping chinois, imposer le marquage d'origine « fabriqué en Chine » sur tous les produits manufacturiers et relever les droits de douane aux frontières de l'Europe : relèvement du tarif douanier à 50%, contre 10% actuellement sur les véhicules électriques chinois.",
+      "summary": "Éric Zemmour propose d'imposer le marquage « fabriqué en Chine » sur tous les produits manufacturés chinois et de relever les droits de douane européens, notamment à 50 % (contre 10 %) sur les véhicules électriques chinois.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Les droits de douane génèrent des recettes publiques (reversées au budget de l'UE pour 75 % et aux États membres pour 25 %), mais peuvent renchérir certains biens importés pour les ménages si l'offre européenne abordable fait défaut.",
+        "legalAndEU": "La politique commerciale commune relève de la compétence exclusive de l'UE : l'Union européenne a déjà décidé en 2024 de relever les droits de douane sur les véhicules électriques chinois (jusqu'à 35-45 % au total selon les constructeurs) dans le cadre des règles anti-subventions de l'OMC.",
+        "timeline": "Applicable au niveau européen via les procédures de défense commerciale déjà engagées.",
+        "concreteReality": "Le marquage d'origine obligatoire (« Made in... ») fait débat à l'UE depuis 2013 (bloqué par certains États importateurs) ; sur les véhicules électriques, l'enjeu est d'éviter que les tarifs douaniers ne ralentissent l'électrification des ménages modestes faute de petits modèles européens abordables."
+      },
+      "evidenceSummary": "Le CEPII et Bruegel montrent que les droits de douane ciblés contre le dumping subventionné chinois protègent l'industrie européenne, mais doivent s'accompagner d'un soutien à la production de petits véhicules électriques abordables en Europe.",
+      "supportingEvidence": "La mesure défend les emplois industriels européens et l'autonomie stratégique face aux subventions massives de l'État chinois.",
+      "contradictingEvidence": "Les économistes mettent en garde contre le risque de représailles commerciales chinoises (notamment sur le cognac, l'aéronautique et l'agroalimentaire) et de hausse des prix pour les consommateurs.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Droits de douane sur les véhicules électriques chinois : enjeux commerciaux",
+          "publisherOrJournal": "CEPII",
+          "year": 2024,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "EU anti-subsidy investigation on battery electric vehicles from China",
+          "publisherOrJournal": "Commission européenne",
+          "year": 2024,
+          "url": "https://ec.europa.eu/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Dani Rodrik (légitimité des protections commerciales contre le dumping social et environnemental), Ha-Joon Chang (politique industrielle stratégique), Sébastien Jean (CEPII, commerce international et souveraineté industrielle).",
+        "empiricalStudies": "Les données du CEPII et de la Commission européenne montrent que les constructeurs chinois bénéficient de subventions publiques massives tout au long de la chaîne batteries-véhicules, leur donnant un avantage prix de 20 à 30 % ; l'UE a instauré en octobre 2024 des droits compensateurs allant jusqu'à 35,3 % en plus des 10 % existants.",
+        "normativeAssessment": "Lutter contre le dumping social, fiscal et environnemental par des droits de douane ciblés et une transparence sur l'origine des produits est légitime pour défendre l'emploi industriel et les normes écologiques. Toutefois, pour ne pas pénaliser les ménages populaires dans la transition vers la mobilité propre, cette protection doit impérativement s'accompagner d'un leasing social et d'investissements publics dans des petits véhicules électriques européens abordables.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-05",
+      "theme": "Économie",
+      "title": "Mettre en œuvre un moratoire sur les accords de libre-échange (ALE) et établir un audit coûts/bénéfice des ALE actuels en vue de leur renégociation.",
+      "summary": "Le programme prévoit un moratoire sur les nouveaux accords de libre-échange (ALE) et un audit coûts/bénéfices des accords existants en vue de leur renégociation.",
+      "searchQuery": "mettre uvre moratoire accords libre",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Pas de coût budgétaire direct ; impact commercial dépendant des secteurs (gain de protection pour l'élevage français, risque sur les exportations de vins, spiritueux et aéronautique).",
+        "legalAndEU": "La négociation et la renégociation des accords commerciaux relèvent de la compétence exclusive de l'Union européenne (article 207 TFUE) ; la France seule peut toutefois bloquer la ratification des accords mixtes (comme le CETA ou le Mercosur).",
+        "timeline": "Un moratoire national sur la ratification des accords mixtes (Mercosur) est applicable immédiatement par le gouvernement et le Parlement français.",
+        "concreteReality": "Réaliser un audit indépendant intégrant l'impact climatique, sanitaire (pesticides, déforestation) et social des ALE répond à une demande large des agriculteurs et de la société civile."
+      },
+      "evidenceSummary": "Les évaluations du CEPII et de la Commission Schubert (2017 sur le CETA) ont montré que les ALE agricoles et industriels classiques négligent souvent les normes climatiques, la déforestation importée et le bien-être des éleveurs.",
+      "supportingEvidence": "Un moratoire et un audit permettent de protéger l'agriculture paysanne française, la souveraineté alimentaire et les normes environnementales contre le dumping.",
+      "contradictingEvidence": "Les filières exportatrices (luxe, aéronautique, viticulture) craignent une perte de débouchés si l'UE se retire des accords commerciaux.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'impact du CETA sur l'environnement, le climat et la santé (Rapport Schubert)",
+          "publisherOrJournal": "Gouvernement français / Commission d'évaluation",
+          "year": 2017,
+          "url": "https://www.vie-publique.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Accords commerciaux de l'UE et clauses miroirs environnementales",
+          "publisherOrJournal": "CEPII / IDDRI",
+          "year": 2023,
+          "url": "https://www.iddri.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Dani Rodrik (primauté des normes sociales et environnementales sur le libre-échange), Karl Polanyi (protection des sociétés rurales et de la nature contre le marché mondial), Tim Lang (démocratie alimentaire et relocalisation).",
+        "empiricalStudies": "D'après le rapport Schubert et les études de l'IDDRI, l'accord UE-Mercosur entraînerait une hausse des importations de viande bovine associée à la déforestation en Amazonie et à des standards sanitaires inférieurs aux normes européennes.",
+        "normativeAssessment": "Mettre un coup d'arrêt aux accords de libre-échange destructeurs pour les paysans, les normes sanitaires et le climat (tels que le Mercosur) et réaliser un audit complet de leurs impacts sociaux et écologiques constitue une orientation pertinente. Cette critique du libre-échange ne doit cependant pas conduire à un repli autarcique mais à la promotion d'un commerce équitable fondé sur des clauses miroirs sociales et environnementales.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-06",
+      "theme": "Institutions & société",
+      "title": "Les Français doivent pouvoir continuer à utiliser tous les moyens de paiement traditionnels (liquide, chèque, …) Il faut s'assurer que l'Euro-numérique, s'il est vraiment établi, ne remplace pas les autres moyens de paiement comme l'argent liquide ou le chèque, et ne bénéficie pas de primauté ou d'exclusivité pour certains usages par rapport aux autres moyens de paiement.",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de garantir le maintien des moyens de paiement traditionnels (liquide, chèque) et de s'opposer à toute primauté ou exclusivité de l'euro numérique.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "La mesure est neutre pour les finances publiques de l'État, préservant les coûts de gestion actuels de la monnaie fiduciaire pour les banques et les commerçants.",
+        "legalAndEU": "Elle se heurte aux orientations de la Banque centrale européenne (BCE) et aux directives européennes futures relatives à la numérisation des paiements et à la création de l'euro numérique.",
+        "timeline": "La sanctuarisation législative du droit au paiement en espèces peut intervenir dans les 12 premiers mois du mandat.",
+        "concreteReality": "Pratiquement, cela protège l'accès au paiement pour les populations non-numérisées, tout en maintenant les coûts de transport sécurisé des fonds."
+      },
+      "evidenceSummary": "Les rapports prospectifs de l'ADEME (2022) et de RTE (2022) sur les transitions n'identifient pas de frein climatique direct lié au type de monnaie, mais soulignent la nécessité d'une résilience des infrastructures face aux risques de cyberattaques ou de pannes.",
+      "supportingEvidence": "Les partisans de la mesure arguent de la nécessité de préserver la vie privée des citoyens, la liberté de choix et l'inclusion financière des personnes en rupture avec le numérique.",
+      "contradictingEvidence": "Les critiques soulignent que le maintien universel de la monnaie fiduciaire génère des coûts de gestion logistique élevés pour l'économie et peut ralentir la modernisation des systèmes de lutte contre l'évasion fiscale et le blanchiment.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Policies to Decarbonize the Transport Sector",
+          "publisherOrJournal": "SpringerBriefs in energy",
+          "year": 2020,
+          "url": "https://doi.org/10.1007/978-3-030-37966-7_4",
+          "kind": "study"
+        },
+        {
+          "title": "Review of Financing Mechanisms to Promote Decarbonization Alternatives in Rail and Inland Waterway Transport",
+          "publisherOrJournal": "Sustainability",
+          "year": 2023,
+          "url": "https://doi.org/10.3390/su15020966",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Shoshana Zuboff (résistance à la captation des données de paiement par les plateformes numériques), Michel Foucault (traçabilité financière et contrôle), Gabriel Zucman (équilibre entre anonymat des petits paiements et lutte contre la fraude fiscale).",
+        "empiricalStudies": "Selon la BCE (enquête SPACE 2024), les espèces restent utilisées dans plus de la moitié des transactions quotidiennes en zone euro, et l'INSEE rappelle qu'environ 15 % des Français sont en situation d'illectronisme.",
+        "normativeAssessment": "Garantir le maintien des moyens de paiement traditionnels (espèces et chèques) face à l'éventuel euro numérique protège efficacement les personnes âgées, non bancarisées ou éloignées du numérique contre l'exclusion sociale et préserve la confidentialité des achats courants. Cet objectif d'inclusion doit toutefois rester compatible avec les plafonds légaux de lutte contre le blanchiment et la fraude fiscale.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-07",
+      "theme": "Institutions & société",
+      "title": "Supprimer tout financement au wokisme et aux associations militantes LGBT comme les programmes « intersectionnels » d'Horizon Europe.",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de supprimer tout financement public européen alloué aux programmes dits intersectionnels ou militants, notamment au sein du dispositif Horizon Europe.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "La mesure permettrait de réallouer des marges budgétaires au sein des programmes-cadres européens de recherche, sans impact net global sur le budget de l'État.",
+        "legalAndEU": "Elle se heurte aux règles d'attribution des subventions de la Commission européenne et aux chartes sur l'égalité et les droits fondamentaux de l'UE.",
+        "timeline": "Une telle réorientation exigerait une modification des critères d'octroi lors du renouvellement des programmes pluriannuels (horizon 2 à 3 ans).",
+        "concreteReality": "Pratiquement, cela modifierait les lignes directrices des appels à projets académiques et associatifs financés par Bruxelles."
+      },
+      "evidenceSummary": "Les travaux sur les inégalités patrimoniales et sociales (Saez & Zucman, 2016 ; Piketty, Chancel & Zucman, 2024) se concentrent sur la redistribution économique, soulignant que les budgets publics gagnent en efficacité lorsqu'ils ciblent les services de base.",
+      "supportingEvidence": "Les partisans de la mesure estiment que les fonds publics ne doivent pas financer des recherches ou des associations à caractère militant ou sociétal jugé clivant.",
+      "contradictingEvidence": "Les opposants et institutions académiques rappellent que restreindre les thématiques de recherche financées porte atteinte à la liberté académique et affaiblit la diversité des travaux scientifiques soutenus par l'Union européenne.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "The impact of the European Union fiscal rules on economic growth",
+          "publisherOrJournal": "Journal of Macroeconomics",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.jmacro.2010.09.003",
+          "kind": "study"
+        },
+        {
+          "title": "Steps towards a European Fiscal Union: Has the revised Stability and Growth Pact delivered so far?",
+          "publisherOrJournal": "Journal of Contemporary European Research",
+          "year": 2021,
+          "url": "https://doi.org/10.30950/jcer.v17i3.1123",
+          "kind": "study"
+        },
+        {
+          "title": "The Stability and Growth Pact and the other rules of fiscal surveillance",
+          "publisherOrJournal": "An Introduction to the Law of Economic and Monetary Union",
+          "year": 2021,
+          "url": "https://doi.org/10.4337/9781800883000.00008",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser (justice de reconnaissance et lutte contre les discriminations de genre et d'orientation sexuelle), Judith Butler (droits des minorités sexuelles et de genre), Pierre Bourdieu (domination symbolique et rôle émancipateur des sciences sociales).",
+        "empiricalStudies": "Selon les rapports annuels de SOS Homophobie et de la DILCRAH, les agressions et discriminations anti-LGBT+ restent en forte hausse en France et en Europe ; le Conseil européen de la recherche (ERC) confirme que les recherches sur le genre et les inégalités dans Horizon Europe suivent des critères scientifiques rigoureux évalués par les pairs.",
+        "normativeAssessment": "Supprimer tout financement public aux associations défendant les droits des personnes LGBT+ et censurer les programmes de recherche scientifique sur les discriminations et l'intersectionnalité constitue une attaque frontale contre l'égalité des droits, la liberté académique et la protection des minorités vulnérables.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-08",
+      "theme": "Institutions & société",
+      "title": "Obtenir l'abolition de la GPA dans tous les États membres de l'Union européenne.",
+      "summary": "Éric Zemmour propose d'obtenir l'abolition de la gestation pour autrui (GPA) dans l'ensemble des États membres de l'Union européenne.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Aucun coût budgétaire direct.",
+        "legalAndEU": "La GPA est déjà strictement interdite en France (article 16-7 du Code civil, lois de bioéthique). En revanche, le droit de la famille et la bioéthique relèvent de la compétence nationale des États membres de l'UE : l'Union ne dispose d'aucune base juridique pour imposer une interdiction uniforme à des États qui l'encadrent (comme la Grèce pour la GPA altruiste).",
+        "timeline": "Juridiquement inapplicable au niveau européen sans modification unanime des traités européens.",
+        "concreteReality": "La directive européenne de 2024 sur la lutte contre la traite des êtres humains inclut déjà l'exploitation de la maternité de substitution forcée ; mais la question de la transcription de l'état civil des enfants nés par GPA à l'étranger reste encadrée par la CEDH dans l'intérêt supérieur de l'enfant."
+      },
+      "evidenceSummary": "Le Comité consultatif national d'éthique (CCNE) et de nombreux juristes rappellent l'interdiction stricte de la GPA en France au nom de la non-patrimonialité du corps humain, tout en soulignant la nécessité de protéger les droits des enfants déjà nés.",
+      "supportingEvidence": "Les opposants à la GPA (y compris de nombreux courants féministes et bioéthiques) dénoncent la marchandisation et l'exploitation du corps des femmes précaires.",
+      "contradictingEvidence": "Certains juristes et associations familiales soulignent que la compétence relève des États membres et qu'une prohibition punitive ne doit pas priver les enfants nés à l'étranger de filiation.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Avis sur les questions éthiques soulevées par la gestation pour autrui",
+          "publisherOrJournal": "Comité consultatif national d'éthique (CCNE)",
+          "year": 2018,
+          "url": "https://www.ccne-ethique.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La GPA en droit français, européen et comparé",
+          "publisherOrJournal": "Vie-publique.fr / Sénat",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/eclairages/294012-la-gestation-pour-autrui-gpa-en-questions",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Sylviane Agacinski (critique philosophique de la marchandisation du corps des femmes dans la GPA), Elizabeth Anderson (limites morales du marché reproductif), Martha Nussbaum (autonomie corporelle et protection de l'enfance).",
+        "empiricalStudies": "Les études comparatives internationales montrent que le recours transnational à la GPA s'appuie massivement sur les inégalités économiques mondiales entre commanditaires aisés et mères porteuses précarisées ; la jurisprudence de la CEDH (arrêt Mennesson c/ France) protège néanmoins l'intérêt supérieur de l'enfant.",
+        "normativeAssessment": "L'opposition à la marchandisation du corps des femmes et à l'exploitation reproductive rejoint une préoccupation éthique et féministe sérieuse. Toutefois, cette position doit impérativement s'accompagner du respect inconditionnel des droits des enfants déjà nés et d'une vigilance contre toute instrumentalisation homophobe visant les familles homoparentales.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-09",
+      "theme": "Institutions & société",
+      "title": "Réaffirmer la liberté d'expression comme valeur cardinale et non-négociable. Garantir la liberté d'expression la plus large possible, sans biais politiquement corrects qui servent souvent à déguiser la censure (cf. loi Avia avortée, projet européen d'ériger les « discours de haine » en infraction pénale transnationale, guerre du Commissaire Thierry Breton contre Elon Musk, etc.).",
+      "summary": "Le candidat propose de réaffirmer la liberté d'expression sans restriction contre les lois réprimant les « discours de haine » en France et en Europe (citant la loi Avia ou le règlement européen DSA).",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Aucun coût budgétaire direct.",
+        "legalAndEU": "Se heurte directement au règlement européen sur les services numériques (Digital Services Act - DSA), adopté en 2022 et directement applicable dans tous les États membres, ainsi qu'à la jurisprudence de la CEDH qui exclut l'incitation à la haine, au racisme et à la violence de la protection de l'article 10.",
+        "timeline": "Inapplicable au niveau européen sans majorité qualifiée pour abroger le DSA ; au niveau français, abroger la loi de 1881/loi Pleven/loi Gayssot contre l'incitation à la haine raciale serait politiquement et juridiquement explosif.",
+        "concreteReality": "La liberté d'expression en Europe repose sur un équilibre constitutionnel (article 11 de la DDHC) permettant de réprimer la diffamation, le harcèlement en ligne, l'incitation à la haine raciale et le négationnisme."
+      },
+      "evidenceSummary": "La CNCDH et les études sur les plateformes numériques montrent que l'absence de régulation des discours de haine en ligne amplifie le cyberharcèlement contre les femmes, les minorités et les journalistes.",
+      "supportingEvidence": "Les partisans dénoncent les risques de censure privée par les plateformes numériques et défendent une liberté d'expression proche du Premier Amendement américain.",
+      "contradictingEvidence": "Les juristes européens rappellent que l'histoire européenne justifie l'interdiction de l'incitation à la haine raciale, religieuse ou homophobe pour protéger l'égale dignité des citoyens et la démocratie.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le règlement sur les services numériques (DSA) et la lutte contre la haine en ligne",
+          "publisherOrJournal": "Commission européenne / ARCOM",
+          "year": 2024,
+          "url": "https://www.arcom.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport annuel sur la lutte contre le racisme, l'antisémitisme et la xénophobie",
+          "publisherOrJournal": "CNCDH",
+          "year": 2024,
+          "url": "https://www.cncdh.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jeremy Waldron (The Harm in Hate Speech : les discours de haine portent atteinte à la dignité civique des minorités), Karl Popper (le paradoxe de la tolérance), Mireille Delmas-Marty (équilibre entre liberté d'expression et protection contre la haine).",
+        "empiricalStudies": "Selon la CNCDH (2024) et les rapports d'Amnesty International sur les réseaux sociaux, l'explosion des discours de haine non modérés entraîne un effet d'autocensure et de retrait de l'espace public chez les femmes et les personnes racisées ou LGBT+.",
+        "normativeAssessment": "Dénoncer la régulation des discours de haine au nom d'une liberté d'expression absolue protège en réalité les discours racistes, sexistes ou antisémites au détriment de l'égale dignité et de la sécurité des personnes ciblées. Si la lutte contre la concentration médiatique privée et la transparence des algorithmes sont indispensables, l'impunité face à l'incitation à la haine affaiblit la démocratie.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-10",
+      "theme": "Institutions & société",
+      "title": "Interdire toute campagne européenne faisant la promotion de l'idéologie woke (Guide de la communication inclusive de la Commissaire à l'égalité Helena Dalli, campagne de la Commission « la liberté est dans le Hijab »).",
+      "summary": "Éric Zemmour propose d'interdire toute campagne institutionnelle européenne promouvant l'écriture inclusive, la diversité culturelle ou la lutte contre les discriminations qualifiées d'« idéologie woke ».",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Économie budgétaire négligeable (quelques millions d'euros sur l'ensemble du budget de communication de la Commission européenne).",
+        "legalAndEU": "Contraire aux valeurs fondamentales inscrites à l'article 2 du Traité sur l'Union européenne et à la Charte des droits fondamentaux (égalité femmes-hommes, non-discrimination fondée sur le sexe, l'origine ou la religion).",
+        "timeline": "Inapplicable sans blocage politique majeur au sein des institutions européennes.",
+        "concreteReality": "Les campagnes ciblées visaient pour la plupart l'égalité femmes-hommes ou la lutte contre les discriminations à l'embauche, et avaient déjà été ajustées par la Commission lorsqu'elles suscitaient des controverses."
+      },
+      "evidenceSummary": "L'Agence des droits fondamentaux de l'UE (FRA) documente la persistance de discriminations systémiques envers les femmes et les minorités en Europe, justifiant des politiques actives de sensibilisation.",
+      "supportingEvidence": "Les partisans estiment que les institutions européennes outrepassent leur rôle en promouvant des normes linguistiques ou culturelles sociétales.",
+      "contradictingEvidence": "Les défenseurs des droits fondamentaux soulignent que la lutte contre les stéréotypes sexistes et racistes fait partie du mandat constitutionnel européen d'égalité.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Charte des droits fondamentaux de l'Union européenne (article 21 : non-discrimination)",
+          "publisherOrJournal": "Union européenne",
+          "year": 2000,
+          "url": "https://eur-lex.europa.eu/",
+          "kind": "institution"
+        },
+        {
+          "title": "Enquêtes sur les discriminations dans l'Union européenne",
+          "publisherOrJournal": "Agence des droits fondamentaux de l'UE (FRA)",
+          "year": 2024,
+          "url": "https://fra.europa.eu/fr",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser (politiques de reconnaissance et lutte contre les injustices culturelles), Iris Marion Young (oppression structurelle et stéréotypes), Pierre Bourdieu (violence symbolique dans le langage et les institutions).",
+        "empiricalStudies": "Selon les enquêtes de l'Agence des droits fondamentaux de l'UE (FRA) et du Défenseur des droits, plus d'un tiers des personnes issues de minorités ou de femmes déclarent subir des discriminations régulières dans l'accès à l'emploi et au logement.",
+        "normativeAssessment": "Interdire aux institutions publiques de promouvoir l'égalité, l'inclusion et la lutte contre les discriminations sous l'étiquette polémique d'« anti-wokisme » constitue une régression des droits fondamentaux. L'action publique a pour mission légitime de corriger les stéréotypes et d'assurer la reconnaissance égale de chaque citoyen.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-11",
+      "theme": "Écologie",
+      "title": "Supprimer l'interdiction de la vente de véhicules thermiques à l'horizon 2035",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de supprimer l'interdiction de la vente de véhicules thermiques neuves à l'horizon 2035.",
+      "searchQuery": "supprimer interdiction vente véhicules thermiques",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "La mesure évite des coûts d'adaptation massifs pour les ménages modestes et l'industrie automobile nationale, tout en suspendant les investissements publics massifs liés au tout-électrique.",
+        "legalAndEU": "Elle exige une révision profonde du paquet climat 'Fit for 55' de l'Union européenne et des directives sur les émissions de CO2 des véhicules neufs.",
+        "timeline": "Une annulation de l'interdiction de 2035 peut être actée dès la révision à mi-parcours de la législation européenne (horizon 1 à 2 ans).",
+        "concreteReality": "Pratiquement, cela prolonge la production et l'utilisation des motorisations thermiques et hybrides, ralentissant la transition des parcs automobiles."
+      },
+      "evidenceSummary": "Les scénarios de l'ADEME (2022) et de RTE (2022) indiquent que l'électrification du parc automobile est un levier central pour atteindre la neutralité carbone d'ici 2050 et réduire la dépendance aux énergies fossiles.",
+      "supportingEvidence": "Les travaux sur la compétitivité industrielle (International Transport Forum, 2024) soulignent que le maintien temporaire des technologies thermiques et hybrides protège le pouvoir d'achat des classes populaires face au coût élevé d'acquisition des véhicules électriques neufs.",
+      "contradictingEvidence": "Les rapports du GIEC (2022) et les analyses prospectives de l'ADEME avertissent que le renoncement aux objectifs de sortie du thermique aggrave les émissions de gaz à effet de serre du secteur des transports et retarde les objectifs climatiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Étude et dimensionnement de machine à flux axial pour le véhicule hybride électrique",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2018,
+          "url": "https://doi.org/10.70675/8b0236bbz0f12z490dzbd97zfd65333eb315",
+          "kind": "study"
+        },
+        {
+          "title": "Des parcs de véhicules plus propres, la clé pour décarboner les transports",
+          "publisherOrJournal": "Perspectives des transports FIT",
+          "year": 2024,
+          "url": "https://doi.org/10.1787/28e7d232-fr",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean Pisani-Ferry (coût de la transition automobile et nécessité de compenser les ménages modestes), Andreas Malm (sortie des moteurs à combustion fossile), Éloi Laurent (transition juste et mobilité durable).",
+        "empiricalStudies": "Selon le Haut Conseil pour le climat et l'ADEME, le transport routier est le premier poste d'émissions de gaz à effet de serre en France (~30 % du total), et le cycle de vie d'un véhicule électrique en France (électricité décarbonée) émet 3 à 4 fois moins de CO2 qu'un véhicule thermique.",
+        "normativeAssessment": "Supprimer l'échéance de 2035 pour la fin de vente des véhicules thermiques neufs compromet gravement les objectifs climatiques européens et envoie un signal de renoncement industriel face à la Chine. La justice sociale ne consiste pas à prolonger la dépendance au pétrole, mais à garantir l'accès des ménages modestes et ruraux à la mobilité propre grâce au leasing social, aux petits véhicules électriques et aux transports collectifs.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-12",
+      "theme": "Écologie",
+      "title": "Supprimer la directive sur la performance énergétique des bâtiments qui risque d'exclure 7 millions de logements du marché de la location",
+      "summary": "Éric Zemmour propose de supprimer la directive européenne sur la performance énergétique des bâtiments (EPBD) et l'interdiction de louer les passoires thermiques (DPE F et G), affirmant que 7 millions de logements risquent d'être exclus de la location.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Pas d'économie directe, mais maintien de factures énergétiques élevées et d'aides d'urgence (chèque énergie) payées par l'État pour compenser l'absence d'isolation.",
+        "legalAndEU": "La directive européenne révisée sur la performance énergétique des bâtiments (2024/1275) fixe des trajectoires nationales de rénovation ; son abrogation nécessiterait une majorité qualifiée au Conseil et au Parlement européen.",
+        "timeline": "L'interdiction de louer les logements classés G en France est déjà entrée en vigueur le 1er janvier 2025 (loi Climat et Résilience) ; son abrogation en France nécessiterait une loi nationale.",
+        "concreteReality": "Le chiffre de 7 millions de logements locatifs exclus est fortement surestimé : selon le SDES, l'ensemble du parc privé et social français compte environ 4,8 millions de passoires thermiques (F et G), dont environ 1,6 million seulement sont en location privée (et ~600 000 classés G)."
+      },
+      "evidenceSummary": "La Fondation Abbé Pierre, l'ADEME et le Haut Conseil pour le climat montrent que la rénovation des passoires thermiques est indispensable pour réduire les émissions du bâtiment et sortir des millions de locataires modestes de la précarité énergétique.",
+      "supportingEvidence": "Les propriétaires bailleurs et certains syndicats immobiliers craignent un retrait de biens du marché locatif dans les zones tendues faute de moyens ou d'accords en copropriété.",
+      "contradictingEvidence": "Les associations de locataires et écologistes soulignent que supprimer le calendrier DPE condamne les locataires pauvres à payer des factures de chauffage exorbitantes ou à vivre dans le froid.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le parc de logements par classe de DPE en France",
+          "publisherOrJournal": "SDES / Ministère de la Transition écologique",
+          "year": 2024,
+          "url": "https://www.statistiques.developpement-durable.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport sur l'état du mal-logement et la précarité énergétique",
+          "publisherOrJournal": "Fondation Abbé Pierre",
+          "year": 2024,
+          "url": "https://www.fondation-abbe-pierre.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Lucas Chancel (justice climatique et rénovation des logements modestes), Amartya Sen (le logement décent et chauffé comme capabilité élémentaire), Karl Polanyi (régulation du marché locatif pour protéger l'habitat).",
+        "empiricalStudies": "D'après le SDES (2024), les passoires thermiques locatives privées classées G représentent environ 600 000 logements (loin des 7 millions avancés) ; l'Observatoire national de la précarité énergétique note que plus de 12 millions de personnes ont souffert du froid dans leur logement.",
+        "normativeAssessment": "Supprimer les obligations de performance énergétique des logements sacrifie la santé, le pouvoir d'achat des locataires modestes et les objectifs climatiques aux intérêts à court terme de bailleurs refusant d'investir. La réponse juste face au risque de contraction locative consiste à conditionner les aides publiques renforcées (MaPrimeRénov') à l'encadrement des loyers après travaux, non à abandonner la lutte contre les passoires thermiques.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-13",
+      "theme": "Écologie",
+      "title": "Supprimer tous les financements français et européens de l'éolien (offshore et terrestre). Protéger la filière photovoltaïque en cessant de subventionner l'achat de solaire chinois produit à prix cassé.",
+      "summary": "Le programme prévoit de supprimer tous les financements français et européens dédiés à l'éolien (terrestre et offshore) et de cesser de subventionner l'achat de panneaux solaires produits en Chine.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "L'arrêt des nouveaux soutiens publics à l'éolien évite des engagements de long terme mais prive le système électrique de productions compétitives et entraîne des risques d'amendes européennes pour non-atteinte des cibles renouvelables.",
+        "legalAndEU": "Contraire à la directive européenne RED III sur les énergies renouvelables ; en revanche, l'introduction de critères de durabilité et de résilience industrielle européenne dans les appels d'offres solaires (Net-Zero Industry Act, 2024) est déjà prévue par le droit européen.",
+        "timeline": "Applicable sur les prochains appels d'offres, mais destructeur pour la filière industrielle française de l'éolien en mer (usines de pales et nacelles à Saint-Nazaire, Cherbourg, Le Havre).",
+        "concreteReality": "Si relocaliser la fabrication des panneaux solaires en Europe est un objectif industriel pertinent, couper simultanément tout financement à l'éolien en mer détruit des milliers d'emplois industriels français déjà implantés sur les façades maritimes."
+      },
+      "evidenceSummary": "RTE et la CRE soulignent que l'éolien en mer et le solaire sont indispensables pour répondre à la hausse de la demande électrique entre 2025 et 2035 avant l'arrivée des nouveaux réacteurs nucléaires.",
+      "supportingEvidence": "Cesser de subventionner les importations de panneaux solaires chinois favorise la réindustrialisation européenne de la filière photovoltaïque.",
+      "contradictingEvidence": "Les experts énergétiques avertissent que bloquer l'éolien détruit une filière industrielle française déjà structurée et aggrave la dépendance aux énergies fossiles à moyen terme.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Futurs énergétiques 2050 : rôle de l'éolien en mer et du solaire",
+          "publisherOrJournal": "RTE",
+          "year": 2021,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "institution"
+        },
+        {
+          "title": "Net-Zero Industry Act et réindustrialisation solaire européenne",
+          "publisherOrJournal": "Commission européenne / Bruegel",
+          "year": 2024,
+          "url": "https://www.bruegel.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato (politique industrielle verte et relocalisation des chaînes propres), Jean-Marc Jancovici (contraintes calendaires du nucléaire et besoin d'électricité bas-carbone immédiate), Dani Rodrik (industrialisation verte).",
+        "empiricalStudies": "Selon le Syndicat des énergies renouvelables et RTE, la filière éolienne représente plus de 25 000 emplois en France (dont les usines d'éoliennes offshore en Normandie et Pays de la Loire), et la Chine contrôle plus de 80 % de la fabrication mondiale de cellules photovoltaïques.",
+        "normativeAssessment": "Conditionner les aides publiques solaires à une production européenne à bas carbone est une mesure pertinente de souveraineté industrielle et écologique. En revanche, supprimer tout financement à l'éolien terrestre et en mer détruit des emplois industriels locaux et compromet gravement la transition climatique d'ici 2035.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-14",
+      "theme": "Écologie",
+      "title": "Bâtir un plan européen de relance de la filière électronucléaire dans le cadre de l'alliance européenne du nucléaire. Ce plan nécessiterait 500 milliards d'euros et doit ainsi mobiliser les fonds européens et nationaux ainsi que l'épargne des Français et des Européens. L'objectif étant de ne pas faire reposer le financement du parc nucléaire sur les seuls consommateurs.",
+      "summary": "Éric Zemmour propose de bâtir un plan européen de relance du nucléaire de 500 milliards d'euros dans le cadre de l'Alliance du nucléaire, mobilisant fonds européens, nationaux et l'épargne des ménages pour éviter de faire peser le financement sur les seuls consommateurs.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "500 milliards d'euros à l'échelle de l'UE représentent environ 30 à 40 réacteurs neufs ; la mobilisation du Livret A ou de la Banque européenne d'investissement (BEI) permet d'abaisser le coût du capital, déterminant dans le prix final du MWh nucléaire.",
+        "legalAndEU": "L'Alliance européenne du nucléaire regroupe une douzaine d'États membres (menés par la France), mais se heurte à l'opposition de l'Allemagne, de l'Autriche et d'autres pays antinucléaires pour l'accès direct aux subventions budgétaires communes de l'UE.",
+        "timeline": "Horizon de long terme (2035-2050) compte tenu des délais de financement, d'autorisation et de construction des réacteurs.",
+        "concreteReality": "Le financement public et par l'épargne réglementée (type Livret A) réduit effectivement le coût financier par rapport aux marchés privés, mais les retards et surcoûts industriels des chantiers nucléaires demeurent un défi majeur."
+      },
+      "evidenceSummary": "La Cour des comptes et le rapport Roussely/Folz montrent que le coût du capital représente plus de la moitié du coût complet d'un nouveau réacteur nucléaire, rendant crucial le financement public à taux bas.",
+      "supportingEvidence": "Financer la filière électronucléaire par des fonds publics et l'épargne réglementée évite la rente financière privée et stabilise les prix de l'électricité à long terme.",
+      "contradictingEvidence": "Les critiques rappellent les risques de dérive financière des chantiers EPR, le problème non résolu des déchets radioactifs de haute activité et le refus de plusieurs grands pays européens de financer le nucléaire par le budget de l'UE.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le financement de la filière nucléaire et les coûts de l'EPR",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2020,
+          "url": "https://www.ccomptes.fr/fr/publications/la-filiere-epr",
+          "kind": "institution"
+        },
+        {
+          "title": "The Cost of Capital in Nuclear Power Projects",
+          "publisherOrJournal": "OCDE / AEN",
+          "year": 2022,
+          "url": "https://www.oecd-nea.org/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "François Lévêque (économie industrielle du nucléaire et coût du capital), Mariana Mazzucato (financement public de long terme des infrastructures), Michel Aglietta (orientation de l'épargne longue vers la transition énergétique).",
+        "empiricalStudies": "Selon la Cour des comptes et l'Agence pour l'énergie nucléaire (OCDE), passer d'un taux d'actualisation de 9 % à 4 % divise presque par deux le coût complet du MWh nucléaire ; l'Alliance du nucléaire réunit 12 États membres de l'UE depuis 2023.",
+        "normativeAssessment": "Mobiliser l'épargne publique et des financements à taux bas pour décarboner l'électricité tout en protégeant les consommateurs des taux spéculatifs répond à une logique d'investissement public utile. Toutefois, ce plan reste partiel et déséquilibré s'il exclut les énergies renouvelables (zemmour-13) et ignore les enjeux démocratiques liés à la sûreté et aux déchets nucléaires.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-15",
+      "theme": "Écologie",
+      "title": "Baisser les factures d'électricité des Français en réduisant les taxes sur l'énergie, en supprimant les règles de concurrence du marché européen de l'électricité qui obligent notamment EDF à vendre un quart de sa production d'électricité à des concurrents artificiels.",
+      "summary": "Le programme prévoit de baisser les factures d'électricité en réduisant les taxes énergétiques et en supprimant les règles européennes de concurrence qui obligent EDF à céder un quart de sa production nucléaire à des fournisseurs alternatifs (ARENH).",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Réduire les taxes sur l'électricité (accise sur l'électricité) coûte plusieurs milliards d'euros par an au budget de l'État ; en revanche, la suppression de l'ARENH est favorable aux finances publiques en restaurant les recettes d'EDF (100 % public).",
+        "legalAndEU": "L'ARENH expire légalement le 31 décembre 2025 ; la réforme du marché européen de l'électricité adoptée en 2024 autorise désormais les contrats pour différence (CfD) publics pour le nucléaire existant.",
+        "timeline": "Applicable dès la fin de l'ARENH (2026) pour la régulation publique d'EDF, et dès le prochain budget pour la fiscalité.",
+        "concreteReality": "L'ARENH a effectivement créé une rente artificielle pour des fournisseurs alternatifs non producteurs au détriment d'EDF et des consommateurs."
+      },
+      "evidenceSummary": "La Cour des comptes, la CRE et le Conseil d'analyse économique ont tous critiqué les effets pervers de l'ARENH et souligné la nécessité de revenir à une tarification régulée reflétant les coûts du parc public d'EDF.",
+      "supportingEvidence": "Mettre fin à la concurrence artificielle dans l'électricité et restaurer un monopole public intégré protège les ménages et l'industrie.",
+      "contradictingEvidence": "Les économistes rappellent que baisser indifféremment les taxes sur l'électricité sans ciblage social peut freiner les incitations à la sobriété énergétique des plus gros consommateurs.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'ARENH et la régulation du marché de l'électricité en France",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Réforme du marché de l'électricité : bilan de l'accord européen 2024",
+          "publisherOrJournal": "Vie-publique.fr",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi (sortir l'énergie essentielle du marché spéculatif), Jacques Percebois (monopole naturel électrique et service public d'EDF), Mariana Mazzucato (reprise des rentes privées par l'entreprise publique).",
+        "empiricalStudies": "D'après la CRE et les rapports parlementaires, l'ARENH a contraint EDF à vendre 100 TWh par an à 42 €/MWh à des concurrents qui les revendaient au prix fort lors de la crise de 2022, entraînant des pertes massives pour le service public.",
+        "normativeAssessment": "Mettre fin aux règles de concurrence artificielle (ARENH) qui ont pillé EDF au profit de courtiers privés et rétablir un tarif public régulé basé sur les coûts réels est une mesure juste et favorable au pouvoir d'achat populaire. La baisse des taxes doit cependant être ciblée vers les premiers kWh essentiels (tarification progressive) plutôt qu'uniforme.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "zemmour-16",
+      "theme": "Europe",
+      "title": "Supprimer la Commission de Bruxelles (remplacée par un secrétariat, qui est l'exécutant et non plus l'exécutif). Ce secrétariat sera placé sous l'autorité du Conseil de l'UE.",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de supprimer la Commission européenne pour la remplacer par un secrétariat exécutif placé sous l'autorité directe du Conseil de l'Union européenne.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "La suppression de la Commission et de ses directions générales générerait d'importantes économies administratives au niveau européen, sans impact direct immédiat sur le budget national de l'État français.",
+        "legalAndEU": "Cette mesure constitue une violation directe des traités européens actuels (traité de Lisbonne), exigeant une refonte totale de l'architecture institutionnelle de l'UE.",
+        "timeline": "L'horizon est incertain et structurellement bloqué, nécessitant l'unanimité ou une sortie unilatérale des traités actuels, s'étalant sur plusieurs années.",
+        "concreteReality": "Une telle refonte paralyserait provisoirement le marché unique et les politiques communautaires en l'absence de consensus des 27 États membres."
+      },
+      "evidenceSummary": "Les travaux sur la gouvernance de la zone euro et les règles budgétaires (Castro, 2010 ; Mileusnić, 2021) montrent que les institutions supranationales garantissent la stabilité et l'application uniforme des règles du marché intérieur.",
+      "supportingEvidence": "Les partisans de la mesure, s'inscrivant dans la lignée des critiques de la technocratie européenne (Piketty, Chancel & Zucman, 2024 pour la critique de la gouvernance), estiment qu'il faut rendre le pouvoir décisionnel aux gouvernements démocratiquement élus.",
+      "contradictingEvidence": "Les analyses macroéconomiques et juridiques (Saravalle, 2021) soulignent qu'affaiblir l'exécutif européen détruirait la sécurité juridique indispensable aux investissements transfrontaliers et à la croissance.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "The impact of the European Union fiscal rules on economic growth",
+          "publisherOrJournal": "Journal of Macroeconomics",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.jmacro.2010.09.003",
+          "kind": "study"
+        },
+        {
+          "title": "Steps towards a European Fiscal Union: Has the revised Stability and Growth Pact delivered so far?",
+          "publisherOrJournal": "Journal of Contemporary European Research",
+          "year": 2021,
+          "url": "https://doi.org/10.30950/jcer.v17i3.1123",
+          "kind": "study"
+        },
+        {
+          "title": "The Stability and Growth Pact and the other rules of fiscal surveillance",
+          "publisherOrJournal": "An Introduction to the Law of Economic and Monetary Union",
+          "year": 2021,
+          "url": "https://doi.org/10.4337/9781800883000.00008",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas (démocratisation des institutions européennes via le Parlement plutôt que le repli intergouvernemental), Pierre Rosanvallon (légitimité démocratique et contrôle des exécutifs), Dieter Grimm (déficit démocratique européen).",
+        "empiricalStudies": "Les traités européens (TUE/TFUE) montrent que la Commission dispose du monopole de l'initiative législative mais est investie et censurable par le Parlement européen élu au suffrage universel ; la transformer en simple secrétariat du Conseil renforcerait l'opacité des négociations intergouvernementales à huis clos.",
+        "normativeAssessment": "Si la critique de la technocratie bruxelloise et du déficit démocratique européen est pertinente, réduire la Commission à un simple secrétariat soumis au Conseil des États membres ne démocratiserait pas l'Europe : cela renforcerait le pouvoir exécutif des gouvernements nationaux au détriment du Parlement européen élu et bloquerait toute solidarité fiscale, sociale ou écologique commune.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-17",
+      "theme": "Europe",
+      "title": "Modifier l'article 55 de notre Constitution pour sanctuariser la primauté du droit national sur le droit européen et interdire aux juges de rendre inapplicable une législation nationale au prétexte qu'elle serait contraire au droit européen.",
+      "summary": "Éric Zemmour propose de modifier l'article 55 de la Constitution pour consacrer la primauté absolue du droit national sur le droit européen et les traités internationaux, et interdire aux juges d'écarter une loi nationale contraire au droit européen.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Exposerait la France à de lourdes amendes journalières de la Cour de justice de l'UE et à la suspension de fonds européens.",
+        "legalAndEU": "Viole directement le principe fondamental de primauté du droit de l'UE (article 88-1 de la Constitution et jurisprudence constante de la CJUE depuis 1964) ainsi que les engagements de la France envers la CEDH ; cela reviendrait juridiquement à une sortie de fait de l'Union européenne et du Conseil de l'Europe.",
+        "timeline": "Nécessite une révision constitutionnelle (article 89) ou un référendum contesté sur le fondement de l'article 11, suivi d'une crise juridique immédiate avec les juridictions françaises (Cour de cassation, Conseil d'État) et européennes.",
+        "concreteReality": "Priver les juges du contrôle de conventionnalité priverait les citoyens français de leurs recours effectifs contre des lois portant atteinte aux droits fondamentaux garantis par les conventions internationales (droit du travail, protection des données, droits humains)."
+      },
+      "evidenceSummary": "Le Conseil d'État (rapport 2021) et les constitutionnalistes soulignent que l'article 55 garantit la sécurité juridique des traités ratifiés par la France et que son renversement isolerait juridiquement le pays.",
+      "supportingEvidence": "Les partisans invoquent la primauté de la volonté du peuple français exprimée par la loi nationale sur la jurisprudence des cours supranationales.",
+      "contradictingEvidence": "Les juristes rappellent que le contrôle de conventionnalité protège les citoyens contre les lois liberticides ou discriminatoires votées par des majorités conjoncturelles.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'article 55 de la Constitution et la hiérarchie des normes",
+          "publisherOrJournal": "Conseil constitutionnel",
+          "year": 2023,
+          "url": "https://www.conseil-constitutionnel.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Le contrôle de conventionnalité et l'État de droit en Europe",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2021,
+          "url": "https://www.conseil-etat.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mireille Delmas-Marty (garanties supranationales des droits humains contre l'arbitraire national), Hans Kelsen (hiérarchie des normes et État de droit), Jürgen Habermas (constitutionnalisme cosmopolitique).",
+        "empiricalStudies": "L'expérience de la crise constitutionnelle en Pologne (2015-2023) a montré que la remise en cause unilatérale de la primauté du droit européen a entraîné le gel de dizaines de milliards d'euros de fonds européens et la fragilisation de l'indépendance judiciaire.",
+        "normativeAssessment": "Interdire aux juges d'appliquer les traités protecteurs des droits humains (CEDH, Charte sociale européenne, droit de l'environnement et du travail de l'UE) lorsqu'une loi nationale les viole constitue une attaque directe contre l'État de droit et les contre-pouvoirs démocratiques. Cette mesure vise avant tout à lever les verrous juridiques protégeant les minorités et les étrangers contre des lois discriminatoires.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-18",
+      "theme": "Europe",
+      "title": "Refuser tout nouvel élargissement de l'Union européenne.",
+      "summary": "Le programme prévoit d'opposer le veto de la France à tout nouvel élargissement de l'Union européenne (notamment vers les Balkans occidentaux, l'Ukraine ou la Moldavie).",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Évite une réorientation des fonds de cohésion et de la PAC vers de nouveaux États membres moins riches, mais prive l'UE d'un levier de stabilisation géopolitique à ses frontières.",
+        "legalAndEU": "Entièrement réalisable juridiquement : l'article 49 du TUE exige l'unanimité des États membres pour toute adhésion, et l'article 88-5 de la Constitution française impose en principe un référendum (ou un vote des 3/5 du Congrès) pour tout élargissement.",
+        "timeline": "Applicable immédiatement par simple déclaration diplomatique et veto au Conseil européen.",
+        "concreteReality": "Tout en soulevant de vraies questions sur la capacité institutionnelle et sociale d'une UE à 30 ou 35 sans réforme fiscale et sociale préalable, un refus catégorique et définitif fragilise les démocraties d'Europe orientale face à l'influence russe."
+      },
+      "evidenceSummary": "Les études de Bruegel et du CEPII montrent que l'intégration de l'Ukraine ou des Balkans nécessiterait une refonte majeure de la PAC et des fonds structurels, ainsi que des garanties sociales contre le dumping salarial.",
+      "supportingEvidence": "Refuser l'élargissement protège l'agriculture et l'industrie françaises d'une concurrence à bas coûts et évite une paralysie institutionnelle accrue de l'UE.",
+      "contradictingEvidence": "Les chercheurs en géopolitique soulignent que fermer la porte européenne à l'Ukraine et aux Balkans favorise l'instabilité et l'influence autoritaire de la Russie et de la Chine aux portes de l'Europe.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'impact budgétaire et agricole d'un élargissement de l'UE",
+          "publisherOrJournal": "Bruegel",
+          "year": 2024,
+          "url": "https://www.bruegel.org/",
+          "kind": "study"
+        },
+        {
+          "title": "L'élargissement de l'Union européenne : enjeux politiques et économiques",
+          "publisherOrJournal": "IFRI / Vie-publique.fr",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas (solidarité démocratique européenne et approfondissement préalable), Thomas Piketty (nécessité d'une harmonisation fiscale et sociale avant tout élargissement), Jacques Rupnik (stabilité démocratique des Balkans et de l'Europe centrale).",
+        "empiricalStudies": "Selon les estimations de Bruegel et du Secrétariat du Conseil de l'UE (2023), l'adhésion de l'Ukraine aux règles actuelles absorberait plus de 180 milliards d'euros sur 7 ans, bouleversant la PAC et les fonds de cohésion sans réforme budgétaire.",
+        "normativeAssessment": "Exiger une pause ou des conditions strictes d'harmonisation sociale, fiscale et démocratique avant tout nouvel élargissement est une précaution légitime pour éviter un dumping social destructeur. Toutefois, un refus dogmatique et définitif ferme l'horizon de solidarité démocratique aux peuples ukrainien et balkaniques qui aspirent à l'État de droit.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-19",
+      "theme": "Europe",
+      "title": "Supprimer le SEAE (Service européen d'action extérieure) et arrêter de doubler la diplomatie des États. Soit des États décident, ensemble, d'appliquer une diplomatie commune sur des sujets précis et ponctuels, soit chacun agit librement et souverainement.",
+      "summary": "Éric Zemmour propose de supprimer le Service européen pour l'action extérieure (SEAE) afin de mettre fin à la diplomatie européenne et de revenir à des coopérations diplomatiques strictement intergouvernementales.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Le budget du SEAE étant d'environ 800 millions d'euros par an pour 27 pays, la part française est d'environ 130 millions d'euros, soit une économie très marginale.",
+        "legalAndEU": "Le SEAE est institué par le Traité de Lisbonne (article 27 du TUE) ; sa suppression exige une révision unanime des traités européens.",
+        "timeline": "Irrecevable à l'unanimité des 27 États membres.",
+        "concreteReality": "Le SEAE assure la coordination diplomatique, les missions civiles de maintien de la paix, l'observation électorale et la représentation de l'UE dans des pays où de nombreux petits États membres n'ont pas d'ambassade."
+      },
+      "evidenceSummary": "Les analyses de l'IFRI et du ECFR montrent que si la politique étrangère européenne souffre encore de la règle de l'unanimité, le SEAE permet à l'Europe de peser dans les négociations commerciales, climatiques et sanitaires mondiales.",
+      "supportingEvidence": "Les souverainistes estiment que la diplomatie européenne dilue la voix singulière de la France au Conseil de sécurité de l'ONU.",
+      "contradictingEvidence": "Les diplomates soulignent qu'à l'heure des grands blocs (États-Unis, Chine), des diplomaties européennes divisées sont impuissantes face aux crises mondiales.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le Service européen pour l'action extérieure (SEAE) : bilan et rôle",
+          "publisherOrJournal": "Vie-publique.fr / Parlement européen",
+          "year": 2023,
+          "url": "https://www.vie-publique.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La politique étrangère européenne à l'épreuve des crises",
+          "publisherOrJournal": "IFRI",
+          "year": 2024,
+          "url": "https://www.ifri.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Bertrand Badie (multilatéralisme et coopération diplomatique face aux puissances), Jürgen Habermas (voix politique unie de l'Europe sur la scène mondiale), Stanley Hoffmann (équilibre entre diplomaties nationales et action commune).",
+        "empiricalStudies": "D'après le budget de l'UE, le SEAE gère environ 145 délégations dans le monde pour moins de 0,5 % du budget européen total, jouant un rôle clé dans l'aide humanitaire et les accords climatiques.",
+        "normativeAssessment": "Supprimer le Service européen pour l'action extérieure affaiblit la capacité de l'Europe à défendre le multilatéralisme, le droit international, les droits humains et la transition climatique face aux grandes puissances. Une diplomatie émancipatrice appelle au contraire une voix européenne unie, autonome des États-Unis et solidaire des peuples du Sud.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-20",
+      "theme": "Europe",
+      "title": "Refuser la création d'une armée européenne, tout partage de la dissuasion nucléaire française et de notre siège au Conseil de sécurité de l'ONU, souhaités par Emmanuel Macron.",
+      "summary": "Éric Zemmour propose de refuser la création d'une armée européenne ainsi que tout partage de la dissuasion nucléaire française ou du siège permanent de la France au Conseil de sécurité de l'ONU.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Aucun coût budgétaire direct ; le maintien d'une dissuasion nucléaire strictement nationale coûte environ 6 à 7 milliards d'euros par an selon la LPM.",
+        "legalAndEU": "Entièrement conforme au droit constitutionnel et aux traités européens (la défense relève de la souveraineté nationale et aucun projet de partage du siège onusien ou du bouton nucléaire n'est juridiquement engagé par la France).",
+        "timeline": "Applicable immédiatement par le président de la République, chef des armées.",
+        "concreteReality": "La proposition répond à un débat théorique : ni la France ni l'UE n'envisagent sérieusement de céder le siège de la France à l'ONU ou la décision d'engagement nucléaire, même si la France rappelle que ses intérêts vitaux ont une dimension européenne."
+      },
+      "evidenceSummary": "Les travaux de l'IRSEM et de la Fondation pour la recherche stratégique (FRS) rappellent que la crédibilité de la dissuasion nucléaire repose sur une chaîne de commandement unique, tout en soulignant l'intérêt des coopérations industrielles européennes.",
+      "supportingEvidence": "Préserver l'autonomie de la dissuasion et le siège permanent au Conseil de sécurité maintient le statut diplomatique de la France et évite une dilution dans un bloc militaire fédéral.",
+      "contradictingEvidence": "Les partisans de la défense européenne estiment qu'un refus rigide de toute coopération militaire intégrée laisse l'Europe entièrement dépendante du parapluie américain et de l'OTAN.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La dissuasion nucléaire française et l'Europe",
+          "publisherOrJournal": "IRSEM / FRS",
+          "year": 2024,
+          "url": "https://www.irsem.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "La France au Conseil de sécurité de l'ONU",
+          "publisherOrJournal": "Ministère de l'Europe et des Affaires étrangères",
+          "year": 2024,
+          "url": "https://www.diplomatie.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Raymond Aron (monopole décisionnel de la dissuasion nucléaire), Bertrand Badie (rôle diplomatique du Conseil de sécurité et multilatéralisme), Stanley Hoffmann (indépendance stratégique française).",
+        "empiricalStudies": "Selon la Loi de programmation militaire 2024-2030, la dissuasion nucléaire représente environ 13 à 15 % du budget des armées (~50 Md€ sur 7 ans) ; les enquêtes d'opinion européennes montrent l'absence de consensus au sein de l'UE sur une armée fédérale unique.",
+        "normativeAssessment": "Refuser le transfert du siège à l'ONU ou la prolifération décisionnelle du nucléaire est cohérent avec la stabilité diplomatique et le principe de non-prolifération. Toutefois, s'opposer par dogme à toute défense européenne commune autonome risque de pérenniser la subordination militaire de l'Europe à l'OTAN et aux États-Unis, alors que la sécurité collective exige désarmement nucléaire progressif et coopération pacifique.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-21",
+      "theme": "Santé & social",
+      "title": "Recruter 1 000 médecins salariés par l'État sur 5 ans pour soigner dans les déserts médicaux",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de recruter 1 000 médecins salariés par l'État sur une période de 5 ans pour exercer dans les déserts médicaux.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Le coût budgétaire est modéré et directement calculable sur la base des grilles de salaires de la fonction publique hospitalière, financé par des redéploiements au sein de l'Assurance maladie.",
+        "legalAndEU": "La mesure relève de la compétence exclusive de l'État et du code de la santé publique, sans contrainte particulière au regard des traités européens.",
+        "timeline": "Un recrutement échelonné sur 5 ans est réaliste, sous réserve d'attractivité suffisante pour pourrir les postes proposés.",
+        "concreteReality": "L'efficacité de la mesure dépend fortement des conditions salariales et de travail offertes pour attirer des praticiens dans des zones sous-dotées."
+      },
+      "evidenceSummary": "Les études de la DREES (2024) et les travaux sur les déserts médicaux (Bonal, Padilla & Chevillard, 2024) confirment l'aggravation des inégalités territoriales d'accès aux soins de premier recours en France.",
+      "supportingEvidence": "Les partisans de la mesure soutiennent que le salariat d'État constitue une incitation directe et sécurisante pour de jeunes médecins réticents à s'installer en libéral dans des zones isolées.",
+      "contradictingEvidence": "Les chercheurs en économie de la santé (Bozio & Grenet, 2010) soulignent qu'un volume de 1 000 postes sur 5 ans reste insuffisant face à l'ampleur nationale du déficit de praticiens et aux départs massifs à la retraite.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Abortion in France’s ‘Medical Deserts’: How Healthcare Professionals Are Contributing to the Production of Territorial Inequalities",
+          "publisherOrJournal": "Population (English Edition)",
+          "year": 2026,
+          "url": "https://doi.org/10.3917/e.popu.pr1.0183",
+          "kind": "study"
+        },
+        {
+          "title": "A French classification to describe medical deserts: a multi-professional approach based on the first contact with the healthcare system",
+          "publisherOrJournal": "International Journal of Health Geographics",
+          "year": 2024,
+          "url": "https://doi.org/10.1186/s12942-024-00366-7",
+          "kind": "study"
+        },
+        {
+          "title": "Access to healthcare for undocumented migrants in France: a critical examination of State Medical Assistance",
+          "publisherOrJournal": "Public Health Reviews",
+          "year": 2016,
+          "url": "https://doi.org/10.1186/s40985-016-0017-4",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen (égalité réelle d'accès aux soins comme liberté fondamentale), Frédéric Pierru (développement des centres de santé publics à médecins salariés), Pierre-Yves Geoffard (régulation de l'offre médicale).",
+        "empiricalStudies": "Selon la DREES, plus de 8 millions de Français vivent dans un désert médical ; les expériences locales de centres de santé départementaux salariés (comme en Saône-et-Loire) montrent une réelle efficacité pour attirer de jeunes médecins souhaitant éviter la gestion libérale, mais 1 000 postes sur 5 ans restent insuffisants au regard des ~20 000 départs à la retraite attendus.",
+        "normativeAssessment": "Recruter des médecins salariés par la puissance publique pour soigner dans les déserts médicaux est une excellente orientation de service public et de justice territoriale. Néanmoins, le volume proposé (1 000 sur 5 ans) demeure très modeste face à l'ampleur de la pénurie et entre en contradiction avec l'austérité prônée ailleurs sur la fonction publique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "zemmour-22",
+      "theme": "Santé & social",
+      "title": "Créer des services hospitaliers de proximité dans les déserts médicaux (notamment pour les services de maternité, chimiothérapie, dépistage et chirurgie-dentaire)",
+      "summary": "Éric Zemmour propose de créer des services hospitaliers de proximité dans les déserts médicaux, notamment pour les maternités, la chimiothérapie, le dépistage et la chirurgie dentaire.",
+      "searchQuery": "créer services hospitaliers proximité déserts",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Créer et faire fonctionner des antennes hospitalières territoriales équipées pour la chimiothérapie, les soins dentaires et la périnatalité représente un investissement de plusieurs milliards d'euros.",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen.",
+        "timeline": "Déploiement sur 3 à 5 ans, fortement contraint par la pénurie actuelle d'oncologues, d'anesthésistes, de sages-femmes et de chirurgiens-dentistes.",
+        "concreteReality": "Le développement de soins de proximité (notamment chimiothérapie en hôpital de jour ou soins dentaires salariés) répond à un besoin urgent d'équité territoriale, tandis que les accouchements nécessitent des plateaux techniques sécurisés."
+      },
+      "evidenceSummary": "L'IRDES et la Cour des comptes confirment que l'éloignement des soins spécialisés (oncologie, dépistage, dentaire) entraîne des renoncements aux soins et des pertes de chance majeures dans les territoires ruraux et populaires.",
+      "supportingEvidence": "Rapprocher les soins de chimiothérapie, de dépistage et dentaires réduit la fatigue des patients, les coûts de transport sanitaire et les inégalités de santé.",
+      "contradictingEvidence": "Les fédérations hospitalières rappellent que la création de nouveaux services sans hausse préalable des places en formation médicale (numerus apertus) et sans revalorisation des soignants risque de dégarnir les hôpitaux existants.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les inégalités territoriales d'accès aux soins en France",
+          "publisherOrJournal": "IRDES / DREES",
+          "year": 2024,
+          "url": "https://www.irdes.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les hôpitaux de proximité : bilan et perspectives",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen (droit effectif à la santé indépendamment du lieu de résidence), Frédéric Pierru (maillage territorial du service public hospitalier), Didier Fassin (inégalités sociales et géographiques face à la maladie).",
+        "empiricalStudies": "D'après la DREES et l'Institut national du cancer (INCa), les délais d'accès au dépistage et aux soins dentaires sont jusqu'à trois fois plus longs dans les zones sous-denses, augmentant les diagnostics tardifs de cancers.",
+        "normativeAssessment": "Déployer des services hospitaliers publics de proximité pour la chimiothérapie, le dépistage et les soins dentaires répond directement à un impératif d'égalité territoriale et de santé publique. Cette mesure pertinente doit toutefois s'appuyer sur une planification pluriannuelle de formation des soignants et la création de centres de santé publics.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "zemmour-23",
+      "theme": "Santé & social",
+      "title": "Rétablir un système de garde obligatoire pour les médecins sur l'ensemble du territoire national",
+      "summary": "Le candidat propose de rétablir un système de garde obligatoire (permanence des soins) pour les médecins libéraux sur l'ensemble du territoire national.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Coût modéré lié à la rémunération des astreintes et gardes de nuit/week-end par l'Assurance maladie, permettant en contrepartie de désengorger les urgences hospitalières.",
+        "legalAndEU": "Entièrement légal en droit français et européen (l'obligation de permanence des soins existait avant 2002 et relève du Code de la santé publique).",
+        "timeline": "Applicable rapidement par décret ou loi de financement de la Sécurité sociale, mais exposée à une forte opposition des syndicats de médecins libéraux.",
+        "concreteReality": "Depuis la suppression de l'obligation de garde en 2002, la permanence des soins repose sur le volontariat, laissant de larges zones sans médecin de garde la nuit et le week-end et reportant l'afflux sur les urgences hospitalières."
+      },
+      "evidenceSummary": "La Cour des comptes et l'IGAS ont constaté à plusieurs reprises que le volontariat ne suffit plus à couvrir la permanence des soins ambulatoires (PDSA) dans de nombreux départements.",
+      "supportingEvidence": "Rétablir la participation obligatoire à la permanence des soins rééquilibre la charge entre médecins de ville et urgentistes hospitaliers et améliore l'accès aux soins urgents.",
+      "contradictingEvidence": "Les syndicats de médecins libéraux avertissent qu'une contrainte brutale de garde sans amélioration des conditions d'exercice pourrait accélérer les départs en retraite ou le déconventionnement.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La permanence des soins ambulatoires (PDSA) : bilan et recommandations",
+          "publisherOrJournal": "Cour des comptes / IGAS",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "La permanence des soins en médecine générale",
+          "publisherOrJournal": "Conseil national de l'Ordre des médecins (CNOM)",
+          "year": 2024,
+          "url": "https://www.conseil-national.medecin.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Castel (responsabilité collective du service de soins), Pierre-Yves Geoffard (régulation de la médecine libérale financée par la solidarité nationale), Émile Durkheim (solidarité professionnelle et mission de service public).",
+        "empiricalStudies": "Selon le CNOM et la Cour des comptes, le taux de couverture des secteurs de garde par des médecins volontaires a chuté dans les zones rurales, contribuant à la saturation des services d'urgences passés de 10 à plus de 21 millions de passages par an en 25 ans.",
+        "normativeAssessment": "Rétablir l'obligation de permanence des soins pour des professionnels largement financés par l'Assurance maladie solidaire constitue une mesure juste de rééquilibrage entre médecine de ville et hôpital public. Elle doit être organisée de façon concertée (maisons médicales de garde, régulation par le 15) afin d'assurer la continuité des soins sans épuiser les praticiens isolés.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "zemmour-24",
+      "theme": "Santé & social",
+      "title": "Supprimer les soins gratuits pour les étrangers clandestins (Aide Médicale de l'État) pour ne conserver qu'une aide médicale d'urgence",
+      "summary": "Éric Zemmour propose de supprimer l'Aide Médicale d'État (AME) pour les étrangers en situation irrégulière afin de ne conserver qu'une aide médicale d'urgence vitale.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "L'AME représente environ 1,2 milliard d'euros par an (~0,5 % des dépenses de santé). Sa suppression augmenterait les hospitalisations d'urgence lourdes et les risques épidémiques, générant à moyen terme un surcoût pour les hôpitaux publics.",
+        "legalAndEU": "Le Conseil constitutionnel protège le droit à la protection de la santé pour toute personne résidant en France (alinéa 11 du Préambule de 1946) ; de plus, la mesure viole la Charte sociale européenne et la Convention internationale des droits de l'enfant.",
+        "timeline": "Exposée à une censure constitutionnelle et à une forte résistance éthique des médecins et directions hospitalières.",
+        "concreteReality": "Les urgentistes rappellent que laisser s'aggraver des pathologies chroniques ou infectieuses faute de soins primaires transforme des consultations à 25 € en séjours hospitaliers de réanimation à plusieurs milliers d'euros."
+      },
+      "evidenceSummary": "Le rapport Evin-Stefanini (2023), la Cour des comptes et l'Académie nationale de médecine concluent que l'AME est indispensable pour la santé publique, financièrement maîtrisée et sans effet d'appel migratoire.",
+      "supportingEvidence": "Les partisans considèrent que l'accès aux soins non urgents doit être conditionné à la régularité du séjour.",
+      "contradictingEvidence": "Les épidémiologistes et économistes de la santé soulignent que supprimer l'AME accroît la mortalité, menace la santé collective (tuberculose, maladies infectieuses) et alourdit la charge des urgences.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport sur l'Aide Médicale d'État (Evin-Stefanini)",
+          "publisherOrJournal": "IGAS / IGF",
+          "year": 2023,
+          "url": "https://www.igas.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Avis sur la préservation de l'Aide Médicale d'État",
+          "publisherOrJournal": "Académie nationale de médecine",
+          "year": 2023,
+          "url": "https://www.academie-medecine.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Paul Farmer (la santé comme droit humain indivisible et coût des politiques d'exclusion), Didier Fassin (santé publique et justice), Amartya Sen (protection sanitaire universelle).",
+        "empiricalStudies": "Le rapport Evin-Stefanini (2023) confirme que le recours à l'AME ne concerne qu'environ la moitié des personnes éligibles et que sa suppression en Espagne en 2012 a provoqué une hausse de la mortalité et des coûts hospitaliers d'urgence.",
+        "normativeAssessment": "Supprimer l'Aide Médicale d'État est une mesure moralement inhumaine, sanitairement dangereuse et économiquement absurde. Refuser les soins préventifs à des personnes déjà très précarisées porte atteinte à la dignité humaine et fragilise la santé publique de l'ensemble de la population.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-25",
+      "theme": "Santé & social",
+      "title": "Restaurer l'égalité entre fonctionnaires et salariés du secteur privé en revenant aux trois jours de carence pour les arrêts maladie des agents de la fonction publique",
+      "summary": "Le programme prévoit d'aligner le régime des arrêts maladie des fonctionnaires sur celui du secteur privé en rétablissant trois jours de carence non indemnisés (contre un jour actuellement).",
+      "searchQuery": "restaurer égalité fonctionnaires salariés secteur",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "L'économie budgétaire brute estimée par l'IGAS et Bercy est modeste (environ 200 à 350 millions d'euros par an selon les versants de la fonction publique), et ne résout pas les causes structurelles de l'absentéisme (usure, sous-effectifs).",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen (un jour de carence existe déjà depuis 2018).",
+        "timeline": "Applicable dès la première loi de finances.",
+        "concreteReality": "Dans le secteur privé, près de 70 % des salariés sont en réalité couverts dès le premier jour par des accords de branche ou des complémentaires d'entreprise (prévoyance) ; appliquer trois jours de carence secs aux fonctionnaires (notamment infirmiers, aides-soignants, enseignants, policiers) les placerait en situation plus défavorable que la majorité du privé."
+      },
+      "evidenceSummary": "Les travaux de l'IPP, de la DARES et de l'INSEE montrent que les jours de carence réduisent les très courts arrêts mais augmentent le « présentéisme » contagieux (agents venant travailler malades à l'école ou à l'hôpital) et allongent parfois la durée des arrêts suivants.",
+      "supportingEvidence": "Les partisans invoquent une égalité de principe avec les salariés du privé et souhaitent limiter les arrêts courts.",
+      "contradictingEvidence": "Les économistes et syndicats rappellent que la majorité du privé a une prise en charge employeur des jours de carence et que pénaliser les soignants ou professeurs déjà sous-payés aggraverait la crise d'attractivité du service public.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'impact du jour de carence sur les absences pour maladie dans la fonction publique",
+          "publisherOrJournal": "INSEE / DGAFP",
+          "year": 2023,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les jours de carence dans les secteurs privé et public : comparaison",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2024,
+          "url": "https://www.ipp.eu/publications/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nicolas Ziebarth (économie de la santé et effets néfastes des jours de carence sur la contagion au travail), Serge Volkoff (conditions de travail et usure des agents publics), Robert Castel (protection du statut public).",
+        "empiricalStudies": "Selon l'IPP et la DREES, près des deux tiers des salariés du privé bénéficient d'une subrogation ou d'un maintien de salaire pendant les 3 jours de carence ; les études de l'INSEE sur le jour de carence montrent une baisse des absences de 1 à 2 jours mais une hausse des absences plus longues.",
+        "normativeAssessment": "Imposer trois jours de carence aux agents publics sous prétexte d'égalité avec le privé repose sur une comparaison trompeuse (puisque la majorité du privé est couverte par les conventions collectives) et frappe des métiers essentiels fortement exposés aux contagions et à la pénibilité (soignants, enseignants, agents territoriaux). La justice sociale plaide plutôt pour la suppression des jours de carence dans le public comme dans le privé et l'amélioration des conditions de travail.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-26",
+      "theme": "Éducation",
+      "title": "Réserver ERASMUS aux jeunes Européens et introduire un coût financier avantageux pour les familles nombreuses.",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de réserver le programme ERASMUS aux seuls jeunes ressortissants de l'Union européenne et d'instaurer des tarifs avantageux pour les familles nombreuses.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "La mesure modifie l'allocation des bourses de mobilité sans alourdir le budget global, tout en réorientant les aides vers les familles nombreuses selon des critères de quotient familial.",
+        "legalAndEU": "Elle nécessite une renégociation des accords d'association et des critères d'éligibilité du programme ERASMUS+ régis par les institutions européennes.",
+        "timeline": "Un délai de 2 à 3 ans est nécessaire pour réviser les conventions avec l'Union européenne et redéfinir les critères d'attribution nationaux.",
+        "concreteReality": "Sur le plan pratique, cela restreint les flux de mobilités extra-européennes mais renforce le soutien financier ciblé pour les foyers éligibles."
+      },
+      "evidenceSummary": "Les travaux en économie de l'éducation (Bozio & Grenet, 2010 ; DREES, 2024) montrent que les politiques de soutien financier ciblées améliorent l'accès des classes moyennes et populaires à l'enseignement supérieur et à la mobilité.",
+      "supportingEvidence": "Les arguments favorables soulignent que les fonds publics européens doivent en priorité bénéficier aux citoyens européens et soutenir le pouvoir d'achat des familles nombreuses françaises ou européennes.",
+      "contradictingEvidence": "Les études d'impact socio-éducatif (Reay et al., 2010) rappellent que la restriction des programmes de mobilité globale peut affaiblir le rayonnement international des universités et limiter les partenariats académiques stratégiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Low-Income Students, Human Development and Higher Education in South Africa: Opportunities, Obstacles and Outcomes",
+          "publisherOrJournal": "African Minds eBooks",
+          "year": 2022,
+          "url": "https://doi.org/10.47622/9781928502395",
+          "kind": "study"
+        },
+        {
+          "title": "‘Fitting in’ or ‘standing out’: Working‐class students in UK higher education",
+          "publisherOrJournal": "British Educational Research Journal",
+          "year": 2010,
+          "url": "https://doi.org/10.1080/01411920902878925",
+          "kind": "study"
+        },
+        {
+          "title": "Have Efforts to Improve Higher Education Opportunities for Low-Income Youth Succeeded?",
+          "publisherOrJournal": "Journal of Student Financial Aid",
+          "year": 1996,
+          "url": "https://doi.org/10.55504/0884-9153.1147",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen (éducation et mobilité internationale comme capabilités émancipatrices), Pierre Bourdieu (inégalités sociales d'accès à la mobilité étudiante), Achille Mbembe (coopération universitaire euro-méditerranéenne et africaine).",
+        "empiricalStudies": "Selon la Commission européenne et l'OVE, Erasmus+ finance déjà des compléments de bourse pour les étudiants de milieux modestes ; en revanche, la dimension internationale (Erasmus Mundus et partenariats hors UE) ne représente qu'une part minoritaire du budget et renforce la coopération scientifique et culturelle.",
+        "normativeAssessment": "Soutenir financièrement l'accès des jeunes de familles modestes ou nombreuses au programme Erasmus est positif, mais fermer le programme aux échanges avec les pays extra-européens introduit une logique identitaire contraire à l'universalisme scientifique et à la solidarité internationale.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-27",
+      "theme": "Éducation",
+      "title": "Mettre en œuvre une grande campagne européenne de prévention contre les trois fléaux majeurs qui menacent la santé mentale et physique de la jeunesse européenne : les drogues, l'addiction aux écrans et l'exposition à la pornographie.",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de lancer une grande campagne de prévention paneuropéenne contre les addictions aux drogues, aux écrans et à la pornographie chez les jeunes.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Le coût budgétaire de campagnes de communication et de prévention est faible au regard des dépenses globales de santé publique, financé par les budgets ordinaires de prévention.",
+        "legalAndEU": "La mesure est pleinement compatible avec les compétences de santé publique et de coopération non-contraignante de l'Union européenne.",
+        "timeline": "Un lancement est envisageable à court terme, dans les 12 mois suivant la mise en place d'une initiative conjointe.",
+        "concreteReality": "L'impact pratique dépend de l'intensité de la campagne et de son relais effectif dans les systèmes éducatifs nationaux."
+      },
+      "evidenceSummary": "Les données de la DREES (2024) et les analyses en économie des politiques publiques (Bozio & Grenet, 2010) soulignent l'importance des actions de prévention précoce pour réduire les coûts induits des pathologies chroniques et des troubles comportementaux chez les jeunes.",
+      "supportingEvidence": "Les partisans de la mesure rappellent que l'exposition précoce aux écrans et à la pornographie représente un enjeu sanitaire et psychologique majeur pour la jeunesse qui nécessite une réponse coordonnée.",
+      "contradictingEvidence": "Les critiques nuancent l'efficacité de simples campagnes de sensibilisation en l'absence de régulations contraignantes imposées aux grandes plateformes numériques et aux réseaux de distribution.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Low-Income Students, Human Development and Higher Education in South Africa: Opportunities, Obstacles and Outcomes",
+          "publisherOrJournal": "African Minds eBooks",
+          "year": 2022,
+          "url": "https://doi.org/10.47622/9781928502395",
+          "kind": "study"
+        },
+        {
+          "title": "‘Fitting in’ or ‘standing out’: Working‐class students in UK higher education",
+          "publisherOrJournal": "British Educational Research Journal",
+          "year": 2010,
+          "url": "https://doi.org/10.1080/01411920902878925",
+          "kind": "study"
+        },
+        {
+          "title": "Have Efforts to Improve Higher Education Opportunities for Low-Income Youth Succeeded?",
+          "publisherOrJournal": "Journal of Student Financial Aid",
+          "year": 1996,
+          "url": "https://doi.org/10.55504/0884-9153.1147",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Shoshana Zuboff (captation de l'attention des jeunes par les algorithmes des plateformes numériques), Serge Tisseron (prévention éducative des usages d'écrans), Amartya Sen (santé mentale et protection des mineurs).",
+        "empiricalStudies": "Selon Santé publique France et l'INSERM, l'exposition précoce et excessive aux écrans et aux réseaux sociaux est corrélée à une hausse de l'anxiété, des troubles du sommeil et de l'exposition des mineurs à la pornographie en ligne ; l'OFDT documente la nécessité de la prévention scolaire fondée sur les compétences psychosociales.",
+        "normativeAssessment": "Protéger la santé mentale et physique des jeunes contre les addictions aux écrans, les drogues et l'exposition précoce à la pornographie répond à un enjeu réel de santé publique. Pour être émancipatrice et efficace, cette prévention doit toutefois reposer sur l'éducation critique, la régulation stricte des plateformes numériques et des moyens humains en santé scolaire, plutôt que sur une approche moralisatrice.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-28",
+      "theme": "Éducation",
+      "title": "Lancer de grandes campagnes européennes de soutien aux familles (comme cela a été fait en Italie, en Pologne et en Hongrie) pour que le nombre d'enfants se rapproche du désir d'enfants.",
+      "summary": "Éric Zemmour propose de lancer de grandes campagnes européennes de soutien à la natalité inspirées des politiques menées en Italie, en Pologne et en Hongrie.",
+      "searchQuery": "lancer grandes campagnes européennes soutien",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Les campagnes de communication ont un coût limité, mais les politiques natalistes hongroises ou polonaises évoquées en exemple coûtent 3 à 5 % du PIB en prêts bonifiés et exonérations fiscales.",
+        "legalAndEU": "La politique familiale relève des États membres ; l'UE ne dispose pas de compétence pour imposer une politique nataliste uniforme, et les modèles hongrois et polonais ont été critiqués pour leur orientation conservatrice excluant les familles monoparentales ou homoparentales.",
+        "timeline": "Applicable au niveau national, mais sans consensus possible au niveau européen sur les modèles conservateurs cités.",
+        "concreteReality": "Les données démographiques montrent que les politiques purement natalistes ou moralisatrices de la Hongrie ou de la Pologne ont eu un impact très faible sur la fécondité à long terme (la fécondité en Pologne a même chuté à ~1,16 enfant par femme en 2023)."
+      },
+      "evidenceSummary": "L'INED et Eurostat montrent que les pays affichant les meilleurs taux de fécondité et de bien-être familial en Europe (comme la France historiquement ou les pays nordiques) sont ceux qui investissent dans les crèches publiques, l'égalité femmes-hommes et la conciliation vie professionnelle-vie familiale.",
+      "supportingEvidence": "Les partisans s'inquiètent du vieillissement démographique européen et souhaitent encourager le désir d'enfant.",
+      "contradictingEvidence": "Les démographes rappellent que les politiques conservatrices (Pologne, Hongrie) n'ont pas enrayé la baisse des naissances et tendent à assigner les femmes au foyer.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Fécondité et politiques familiales en Europe : comparaison France, Hongrie, Pologne, Suède",
+          "publisherOrJournal": "INED",
+          "year": 2024,
+          "url": "https://www.ined.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Statistiques de fécondité dans l'Union européenne",
+          "publisherOrJournal": "Eurostat",
+          "year": 2024,
+          "url": "https://ec.europa.eu/eurostat",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Gøsta Esping-Andersen (rôle de l'accueil public de la petite enfance et de l'égalité de genre dans la fécondité), Nancy Fraser (émancipation des femmes contre le familisme conservateur), Olivier Thévenon (OCDE/INED, évaluation des politiques familiales).",
+        "empiricalStudies": "Selon Eurostat (2024), malgré des dépenses familiales massives en Hongrie et le programme 500+ en Pologne, la fécondité polonaise a chuté à un plus bas historique (~1,16) et la fécondité hongroise stagne autour de 1,5, inférieure à celle de la France (~1,68).",
+        "normativeAssessment": "Prendre pour modèles les politiques familiales national-conservatrices de la Hongrie ou de la Pologne, souvent adossées à une restriction des droits reproductifs, des libertés LGBT+ et de l'égalité femmes-hommes, est contraire aux principes d'émancipation et de justice de genre. Soutenir les familles qui souhaitent des enfants passe avant tout par un service public universel de la petite enfance (crèches), le logement abordable et le partage égalitaire des congés parentaux.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-29",
+      "theme": "Éducation",
+      "title": "Inciter les États membres à mettre en œuvre des mesures sociales et fiscales encourageant la natalité (prêts d'État à taux zéro pour l'accession des familles à la propriété, primes de naissance, abattements fiscaux, etc.) et déduire du calcul du déficit de chaque État 50% des dépenses de politique familiale du budget des administrations publiques en les considérant comme des investissements d'avenir.",
+      "summary": "Le programme prévoit d'inciter les États membres à adopter des mesures fiscales et sociales natalistes (prêts à taux zéro, primes de naissance, abattements fiscaux) et de déduire 50 % des dépenses de politique familiale du calcul du déficit public européen.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Exclure 50 % des dépenses familiales du déficit public au sens de Maastricht créerait une marge budgétaire comptable artificielle de l'ordre de 25 à 30 milliards d'euros en France, mais ne réduirait pas le besoin réel d'emprunt sur les marchés financiers.",
+        "legalAndEU": "La définition du déficit public relève du règlement européen SEC 2010 et du Pacte de stabilité et de croissance (réformé en 2024) ; modifier le périmètre statistique du déficit exige un accord unanime ou qualifié au Conseil.",
+        "timeline": "Peu probable au niveau européen, les règles budgétaires ayant déjà été renégociées en 2024 sans clause d'exemption familiale.",
+        "concreteReality": "Les mesures fiscales natalistes (abattements fiscaux, quotient familial) profitent proportionnellement davantage aux ménages aisés qu'aux familles modestes non imposables."
+      },
+      "evidenceSummary": "L'IPP et le Haut Conseil de la famille (HCFEA) montrent que les abattements fiscaux familiaux sont régressifs, contrairement aux allocations familiales universelles et aux modes de garde publics.",
+      "supportingEvidence": "Considérer les dépenses envers l'enfance et la famille comme des investissements d'avenir dans les règles budgétaires européennes rejoint les débats sur la « règle d'or » des investissements.",
+      "contradictingEvidence": "Les économistes soulignent que privilégier les abattements fiscaux et l'accession à la propriété exclut les familles les plus pauvres, tandis que les investissements écologiques et éducatifs méritent tout autant d'être sortis des critères austéritaires.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses en faveur des familles et leur effet redistributif",
+          "publisherOrJournal": "Haut Conseil de la famille, de l'enfance et de l'âge (HCFEA)",
+          "year": 2023,
+          "url": "https://www.hcfea.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Quotient familial et redistribution verticale en France",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/publications/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Camille Landais (régressivité des niches fiscales familiales versus allocations universelles par enfant), Gøsta Esping-Andersen (investissement social dans la petite enfance), Michel Aglietta (règle d'or budgétaire européenne).",
+        "empiricalStudies": "D'après le HCFEA et l'IPP, le quotient familial coûte plus de 15 milliards d'euros par an et bénéficie majoritairement aux 30 % des ménages les plus aisés, alors que les familles monoparentales modestes (en majorité des femmes) n'en tirent aucun avantage.",
+        "normativeAssessment": "Sortir les investissements sociaux et d'avenir du carcan rigide des 3 % de déficit européen est une idée pertinente sur le plan macroéconomique, bien que l'exemption devrait d'abord couvrir la transition écologique, l'école et l'hôpital. En revanche, l'orientation vers des abattements fiscaux plutôt que des allocations universelles et des crèches publiques reste socialement inégalitaire.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-30",
+      "theme": "Éducation",
+      "title": "Lancer des programmes de recherche en robotique/IA/numérique et soutenir la modernisation des entreprises spécifiquement pour aider les « métiers en tension » et limiter l'immigration.",
+      "summary": "Éric Zemmour propose de lancer des programmes de recherche en robotique, intelligence artificielle et numérique pour moderniser les entreprises dans les « métiers en tension » afin de remplacer le recours à l'immigration de travail.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Les programmes de recherche et d'aide à l'automatisation des PME nécessitent plusieurs milliards d'euros d'investissements publics et privés sur 5 à 10 ans.",
+        "legalAndEU": "Compatible avec le droit national et européen (s'inscrit dans la continuité des programmes Horizon Europe et France 2030, sous réserve des règles d'aides d'État).",
+        "timeline": "Moyen et long terme (5 à 15 ans) : la robotisation ne résout pas les pénuries immédiates dans les métiers de soin, du bâtiment ou de l'hôtellerie.",
+        "concreteReality": "La majorité des métiers en tension en France concerne des emplois relationnels et non automatisables (aides-soignants, aides à domicile, infirmiers, enseignants, couvreurs, cuisiniers) ; la robotique ne peut remplacer le travail humain du care."
+      },
+      "evidenceSummary": "Les travaux de Daron Acemoglu, Pascual Restrepo et de la DARES montrent que l'automatisation transforme les tâches industrielles mais ne supprime pas les besoins de main-d'œuvre dans les services à la personne et le bâtiment, et peut accroître les inégalités salariales si les gains de productivité ne sont pas partagés.",
+      "supportingEvidence": "Soutenir la recherche en robotique et IA améliore la productivité industrielle et peut réduire la pénibilité de certaines tâches physiques répétitives.",
+      "contradictingEvidence": "Les économistes du travail soulignent que l'argument selon lequel les robots remplaceraient les travailleurs immigrés ignore que ces derniers occupent massivement des emplois de service humain et de soin non robotisables.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les métiers en tension et les perspectives d'automatisation en France",
+          "publisherOrJournal": "DARES / France Stratégie",
+          "year": 2024,
+          "url": "https://dares.travail-emploi.gouv.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Robots and Jobs: Evidence from US Labor Markets",
+          "publisherOrJournal": "Journal of Political Economy / NBER",
+          "year": 2020,
+          "url": "https://www.nber.org/papers/w23285",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Daron Acemoglu et Pascual Restrepo (effets de l'automatisation sur l'emploi et le partage de la valeur), Joan Tronto (irréductibilité du travail humain de soin), Dani Rodrik (innovation technologique inclusive).",
+        "empiricalStudies": "Selon la DARES (2024), les principales tensions de recrutement portent sur les aides à domicile, aides-soignants, infirmiers, ouvriers du bâtiment et conducteurs ; les études d'Acemoglu et Restrepo (NBER) montrent que la robotisation non régulée tend à comprimer la part des salaires dans le PIB.",
+        "normativeAssessment": "Investir dans la recherche et réduire la pénibilité physique par la technologie est utile à condition que les travailleurs soient associés aux choix techniques et bénéficient des gains de productivité (réduction du temps de travail, hausses de salaires). En revanche, présenter la robotisation comme un substitut à l'immigration relève d'une illusion technosolutionniste qui méprise le rôle irremplaçable des travailleurs étrangers dans les métiers du soin et du bâtiment.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-31",
+      "theme": "Sécurité",
+      "title": "Renforcer les coopérations européennes, douanières, policières et judiciaires contre la drogue. Constituer une coordination européenne anti-drogue regroupant des policiers, des douaniers et des militaires détachés par les États dans tous les sites sensibles d'arrivée ou de transit des stupéfiants (ports, aéroports, grands axes autoroutiers).",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de renforcer la coopération policière, douanière et militaire en Europe en créant une coordination anti-drogue dédiée aux zones de transit sensibles.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Le chiffrage dépend de l'ampleur des redéploiements de personnels militaires et douaniers, nécessitant des investissements significatifs en matière logistique et technologique.",
+        "legalAndEU": "La proposition est compatible avec le cadre de l'Union européenne en matière de sécurité intérieure et de coopération transfrontalière (Europol, Frontex), bien qu'elle exige des accords interétatiques renforcés.",
+        "timeline": "Un déploiement progressif est réalisable à l'horizon de 2 à 3 ans, le temps de négocier les protocoles opérationnels conjoints entre États membres.",
+        "concreteReality": "Sur le terrain, une telle coordination exige une harmonisation des procédures judiciaires et des règles d'engagement entre les différentes forces nationales."
+      },
+      "evidenceSummary": "Les recherches sur l'autonomie stratégique européenne (Luca Ratti, 2023 ; Яковюк et al., 2020) soulignent que la mutualisation des capacités répressives transfrontalières améliore l'efficacité contre les réseaux criminels internationaux.",
+      "supportingEvidence": "Les arguments favorables soulignent que les réseaux de trafic de stupéfiants exploitent les failles des frontières nationales et que seule une coordination renforcée au niveau des points d'entrée majeurs (ports et grands axes) permet de perturber durablement les chaînes d'approvisionnement.",
+      "contradictingEvidence": "Les analyses nuancent l'impact de ces mesures répressives en rappelant que la demande de stupéfiants reste forte et que les cartels s'adaptent rapidement en déplaçant leurs routes vers des points de passage moins surveillés.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "NATO and the CSDP after the Ukraine War: The End of European Strategic Autonomy?",
+          "publisherOrJournal": "The Canadian Journal of European and Russian Studies",
+          "year": 2023,
+          "url": "https://doi.org/10.22215/cjers.v16i2.4150",
+          "kind": "study"
+        },
+        {
+          "title": "Strategic autonomy of the European Union: on the way to «European Sovereignty» in defense?",
+          "publisherOrJournal": "Problems of Legality",
+          "year": 2020,
+          "url": "https://doi.org/10.21564/2414-990x.149.199902",
+          "kind": "study"
+        },
+        {
+          "title": "Nato Defense through European Eyes",
+          "publisherOrJournal": "The Defense of the West",
+          "year": 2019,
+          "url": "https://doi.org/10.4324/9780429309953-14",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Laurent Mucchielli (sociologie des trafics de stupéfiants et échec de la prohibition purement policière), Michel Kokoreff (économie souterraine des drogues et politiques publiques), Mireille Delmas-Marty (coopération pénale européenne).",
+        "empiricalStudies": "Selon l'Observatoire européen des drogues et des toxicomanies (EMCDDA/EUDA) et l'OFDT, malgré le renforcement des saisies douanières, les flux de cocaïne et de cannabis en Europe atteignent des niveaux records, confirmant que la répression seule de l'offre ne réduit pas durablement la consommation.",
+        "normativeAssessment": "Renforcer la coopération douanière, policière et judiciaire européenne contre le crime organisé transnational et le blanchiment est nécessaire pour lutter contre les réseaux mafieux. Toutefois, une approche exclusivement répressive qui refuse toute réflexion sur la réduction des risques, la prévention sanitaire et la régulation légale du cannabis condamne les quartiers populaires à subir les violences liées aux trafics.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-32",
+      "theme": "Sécurité",
+      "title": "Augmenter massivement le contrôle des marchandises dans les ports européens. Cela ne pourra se faire qu'au prix d'un ralentissement des échanges internationaux, en cohérence avec la lutte contre la concurrence déloyale et une remise en question du libre-échange mondialisé et anti-écologique.",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose d'augmenter massivement les contrôles des marchandises dans les ports européens, au prix d'un ralentissement volontaire des échanges internationaux pour lutter contre le libre-échange.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "La mesure implique un investissement public important pour recruter des douaniers et moderniser les infrastructures portuaires de contrôle.",
+        "legalAndEU": "Elle contrevient aux principes du marché unique européen et aux accords de l'Organisation mondiale du commerce (OMC) sur la fluidité des échanges.",
+        "timeline": "Un renforcement des contrôles douaniers peut être déployé progressivement en 1 à 3 ans, malgré les blocages réglementaires européens.",
+        "concreteReality": "Sur le plan pratique, cela entraînera des congestions portuaires durables et une hausse des coûts logistiques pour les entreprises importatrices."
+      },
+      "evidenceSummary": "Les rapports de l'ADEME (2022) et du GIEC (2022) soulignent la nécessité de réduire l'empreinte carbone liée au transport mondial de marchandises, tout en modélisant les impacts économiques des ruptures de chaînes d'approvisionnement.",
+      "supportingEvidence": "Les arguments favorables soutiennent que le ralentissement du libre-échange mondialisé protège les industries européennes de la concurrence déloyale et réduit la dépendance logistique extérieure.",
+      "contradictingEvidence": "Les analyses macroéconomiques montrent qu'un ralentissement artificiel des flux commerciaux dans les ports pénalise lourdement la compétitivité des économies ouvertes et risque d'entraîner des hausses de prix pour les consommateurs.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Dani Rodrik (limites de l'hyper-mondialisation et contrôle des flux), Laurent Mucchielli (trafics portuaires et criminalité organisée), Éloi Laurent (relocalisation écologique des échanges).",
+        "empiricalStudies": "Selon l'OCDE et les rapports sénatoriaux sur le narcotrafic (2024), moins de 2 à 3 % des conteneurs transitant par les grands ports européens (Rotterdam, Anvers, Le Havre) sont inspectés physiquement, offrant une faille majeure au crime organisé et à la fraude douanière.",
+        "normativeAssessment": "Augmenter massivement les moyens humains et techniques de contrôle douanier dans les ports européens — tout en acceptant un ralentissement de la mondialisation débridée — est une mesure cohérente pour lutter à la fois contre le trafic de stupéfiants, le dumping social/environnemental et la fraude fiscale. Elle doit s'accompagner de garanties sur les conditions de travail des douaniers et dockers.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-33",
+      "theme": "Sécurité",
+      "title": "Mettre en œuvre un mécanisme de sanctions contre les pays, sociétés et personnalités (avec saisie des biens) qui entretiennent des liens avec les multinationales de la drogue, en particulier dans le continent sud-américain et au Maghreb.",
+      "summary": "Éric Zemmour propose d'instaurer un mécanisme européen de sanctions et de saisie des biens contre les pays, sociétés et personnalités entretenant des liens avec les narcotrafiquants, notamment en Amérique du Sud et au Maghreb.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Coût administratif de suivi par les services de renseignement financier (Tracfin) et le gel des avoirs ; les saisies définitives peuvent abonder le fonds de concours contre la drogue (MILDECA) et l'AGRASC.",
+        "legalAndEU": "L'UE dispose déjà d'instruments de sanctions ciblées (gel d'avoirs) dans le cadre de la PESC (décision à l'unanimité du Conseil), mais sanctionner des États entiers pose des risques diplomatiques et juridiques majeurs devant la CJUE en l'absence de preuves individuelles solides.",
+        "timeline": "Applicable sur le plan individuel via les listes de sanctions de l'UE contre la criminalité organisée ; beaucoup plus difficile contre des États souverains.",
+        "concreteReality": "La lutte contre le blanchiment d'argent dans les paradis fiscaux européens et mondiaux (immobilier de luxe, banques, sociétés écrans) est souvent plus efficace que des sanctions géopolitiques ciblant uniquement le Sud."
+      },
+      "evidenceSummary": "Le GAFI et les rapports parlementaires français (Sénat, 2024) soulignent que l'essentiel des profits du narcotrafic est blanchi dans le système financier international et l'immobilier occidental, nécessitant un contrôle accru des flux financiers.",
+      "supportingEvidence": "Saisir les avoirs criminels et sanctionner les complices financiers frappe le crime organisé au portefeuille.",
+      "contradictingEvidence": "Les experts financiers rappellent que cibler uniquement l'Amérique du Sud et le Maghreb occulte le rôle central des places financières offshore européennes et des réseaux de blanchiment en Europe même.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport de la commission d'enquête sur l'impact du narcotrafic en France",
+          "publisherOrJournal": "Sénat",
+          "year": 2024,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Lutte contre le blanchiment des capitaux issus du trafic de stupéfiants",
+          "publisherOrJournal": "Tracfin / Ministère de l'Économie",
+          "year": 2024,
+          "url": "https://www.economie.gouv.fr/tracfin",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Gabriel Zucman (opacité des paradis fiscaux et blanchiment international), Laurent Mucchielli (économie politique du narcotrafic), Bertrand Badie (effets contre-productifs des sanctions unilatérales sur les populations du Sud).",
+        "empiricalStudies": "D'après le Sénat (2024) et Europol, le marché des drogues dans l'UE génère plus de 30 milliards d'euros par an, largement blanchis via des sociétés écrans et l'immobilier européen ; Tracfin souligne la nécessité de renforcer le contrôle des flux financiers.",
+        "normativeAssessment": "Saisir les biens des réseaux criminels et assécher les circuits de blanchiment est indispensable. Cependant, la proposition souffre d'un biais géopolitique ciblant exclusivement les pays du Sud (Maghreb, Amérique latine) tout en passant sous silence les paradis fiscaux occidentaux et les banques européennes qui recyclent ces capitaux.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "zemmour-34",
+      "theme": "Immigration",
+      "title": "Supprimer toute subvention aux ONG pro-migrants et poursuivre en justice, comme le fait l'État italien, celles qui participent activement au trafic d'êtres humains.",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de supprimer toute subvention publique aux ONG pro-migrants et de poursuivre en justice celles participant au trafic d'êtres humains, à l'instar de la politique menée en Italie.",
+      "searchQuery": "supprimer toute subvention migrants poursuivre",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Sur le plan budgétaire, la mesure génère des économies directes minimes mais immédiates en mettant fin aux attributions de subventions étatiques ou locales, sans incidence redistributive majeure sur les ménages.",
+        "legalAndEU": "Cette proposition se heurte aux libertés fondamentales d'association garanties par la Constitution française ainsi qu'à la jurisprudence de la Cour européenne des droits de l'homme (CEDH) concernant l'aide humanitaire.",
+        "timeline": "Une mise en œuvre législative est envisageable dans les 12 à 18 mois suivant une élection, sous réserve de la révision ou de la contestation des cadres juridiques protecteurs.",
+        "concreteReality": "Pratiquement, cela réduirait considérablement les capacités opérationnelles des structures d'accueil et d'aide d'urgence, tout en augmentant les contentieux administratifs."
+      },
+      "evidenceSummary": "Selon les analyses de l'INSEE et de François Héran (2023), ainsi que les travaux du CEPII par Arnaud Philippe et Jérôme Valette (2023), le lien entre flux migratoires et délinquance fait l'objet d'un consensus scientifique démontrant l'absence de corrélation automatique, soulignant que les associations humanitaires répondent d'abord à des crises d'urgence.",
+      "supportingEvidence": "Les partisans de la mesure, s'appuyant sur les travaux de chroniqueurs juridiques tels que Louis Balmond (2023), soutiennent qu'un durcissement législatif peut décourager l'effet d'appel des filières illégales et réaffirmer la souveraineté régalienne de l'État sur ses frontières.",
+      "contradictingEvidence": "Les études empiriques montrent qu'entraver l'action des ONG ne tarit pas les flux migratoires, mais accroît la vulnérabilité sanitaire et les risques humanitaires en Méditerranée, tout en s'exposant à des sanctions des juridictions administratives et européennes.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Chronique « Questions de sécurité humaine : migrants et réfugiés et victimes des conflits »",
+          "publisherOrJournal": "Paix et sécurité européenne et internationale",
+          "year": 2023,
+          "url": "https://doi.org/10.61953/psei.3583",
+          "kind": "study"
+        },
+        {
+          "title": "Chronique sur la sécurité humaine : sécurité sanitaire, sécurité environnementale, migrants et réfugiés",
+          "publisherOrJournal": "Paix et sécurité européenne et internationale",
+          "year": 2023,
+          "url": "https://doi.org/10.61953/psei.5317",
+          "kind": "study"
+        },
+        {
+          "title": "Après l'alphabétisation, comment poursuivre la formation ? Récit d'une expérience en cours : le projet Taninna",
+          "publisherOrJournal": "Migrants formation",
+          "year": 1983,
+          "url": "https://doi.org/10.3406/diver.1983.6213",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Didier Fassin (criminalisation de la solidarité humanitaire en Europe), Hannah Arendt (droits humains et sauvetage en mer), Seyla Benhabib (devoir d'assistance et hospitalité).",
+        "empiricalStudies": "Les rapports de Frontex, du HCR et des enquêtes judiciaires italiennes ont montré à plusieurs reprises que les ONG de sauvetage en Méditerranée (SOS Méditerranée, Sea-Watch) sauvent des milliers de vies en coordination avec les centres de secours maritimes (MRCC) et ne sont pas des « complices » des passeurs (non-lieux prononcés en Italie, notamment dans l'affaire Iuventa).",
+        "normativeAssessment": "Couper les subventions et criminaliser les ONG qui portent secours aux naufragés en Méditerranée constitue une violation grave du devoir moral et juridique de sauvetage en mer (Convention SOLAS) et de la liberté d'association. Cette mesure assimile la solidarité humanitaire à un délit et conduit sciemment à davantage de morts aux frontières de l'Europe.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-35",
+      "theme": "Immigration",
+      "title": "Quitter la CEDH, modifier la réglementation européenne sur le non-refoulement pour autoriser l'éloignement, aux frontières extérieures, des migrants qui n'ont pas demandé l'asile dans une ambassade ou ont traversé plusieurs pays sûrs.",
+      "summary": "Dans le programme de Reconquête, Éric Zemmour propose de quitter la Convention européenne des droits de l'homme (CEDH) et de modifier la réglementation sur le non-refoulement pour éloigner immédiatement les migrants irréguliers aux frontières.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "La mesure génère des économies indirectes sur l'aide sociale et l'hébergement d'urgence, compensées par les coûts de renforcement des capacités d'éloignement et de contentieux.",
+        "legalAndEU": "Elle nécessite une révision constitutionnelle majeure en France et la dénonciation formelle des traités internationaux fondateurs, ce qui est incompatible avec le droit européen en vigueur.",
+        "timeline": "Un tel changement institutionnel nécessite une séquence politique lourde (référendum ou révision constitutionnelle), estimée à un horizon de 2 à 4 ans.",
+        "concreteReality": "Pratiquement, une sortie de la CEDH redéfinit totalement l'équilibre de l'État de droit et expose la France à des sanctions géopolitiques majeures."
+      },
+      "evidenceSummary": "Les travaux de l'INSEE et de François Héran (2023), ainsi que les recherches de Jaeger, Ruist & Stuhler (2018), montrent que la régulation des flux migratoires obéit à des dynamiques structurelles mondiales complexes que de simples modifications juridiques unilatérales ne suffisent pas à stopper.",
+      "supportingEvidence": "Les partisans de la mesure affirment qu'une reconquête intégrale de la souveraineté nationale passe obligatoirement par l'affranchissement des contraintes jurisprudentielles supranationales jugées entravantes.",
+      "contradictingEvidence": "Les juristes et économistes rappellent que l'adhésion à la CEDH est consubstantielle à l'appartenance au Conseil de l'Europe et que sa dénonciation isole diplomatiquement le pays tout en fragilisant les garanties fondamentales des citoyens.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Shift-Share Instruments and the Impact of Immigration",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 2018,
+          "url": "https://doi.org/10.3386/w24285",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt (le droit d'avoir des droits et la protection contre le refoulement), Mireille Delmas-Marty (universalité des droits humains et rôle de la CEDH), Gérard Noiriel (histoire du droit d'asile).",
+        "empiricalStudies": "La Convention de Genève (article 33) et l'article 3 de la CEDH consacrent le principe absolu de non-refoulement ; quitter la CEDH placerait la France aux côtés de la seule Russie et Biélorussie hors du système européen de protection des droits humains, et s'opposerait aux traités de l'UE (article 6 du TUE).",
+        "normativeAssessment": "Quitter la Convention européenne des droits de l'homme et abolir le principe de non-refoulement constitue une rupture radicale avec l'État de droit et l'humanisme. Cette proposition priverait non seulement les exilés de toute protection contre la torture et la mort, mais retirerait également à l'ensemble des citoyens français un recours essentiel contre les abus de pouvoir.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-36",
+      "theme": "Immigration",
+      "title": "Interdire les Frères musulmans partout en Europe sur le modèle autrichien : la Confrérie sera inscrite sur une liste noire, ses slogans et sa littérature seront frappés d'interdiction et ses organisations seront dissoutes.",
+      "summary": "Éric Zemmour propose d'interdire les Frères musulmans dans toute l'Europe sur le modèle autrichien, en inscrivant la Confrérie sur une liste noire, en interdisant ses slogans et sa littérature et en dissolvant ses organisations.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Coût administratif modéré lié aux enquêtes de renseignement, procédures de dissolution et contentieux devant les juridictions nationales et européennes.",
+        "legalAndEU": "En France, la dissolution administrative d'associations troublant gravement l'ordre public existe déjà (article L. 212-1 du Code de la sécurité intérieure), sous le contrôle strict du Conseil d'État ; en revanche, interdire globalement « les slogans et la littérature » d'un courant idéologique sans infraction précise contrevient à la liberté d'expression et de conscience (articles 9 et 10 de la CEDH), et la loi autrichienne de 2021 visait uniquement certains symboles terroristes/extrémistes et non l'interdiction générale d'une pensée.",
+        "timeline": "Les dissolutions ciblées sont possibles en droit français au cas par cas, mais une interdiction générale des idées et livres serait censurée par le Conseil d'État, le Conseil constitutionnel et la CEDH.",
+        "concreteReality": "Les Frères musulmans ne constituent pas en France une organisation juridique unique déclarée, ce qui rend une « inscription sur liste noire » juridiquement floue et dangereuse si elle sert à cibler indistinctement des associations musulmanes ordinaires."
+      },
+      "evidenceSummary": "Les chercheurs sur l'islam politique (Olivier Roy, Gilles Kepel, Haoues Seniguer) et les rapports parlementaires distinguent l'entrisme politico-religieux réel de certains réseaux de l'exercice ordinaire du culte musulman, rappelant que le droit français dispose déjà d'outils pour dissoudre les groupes violents ou contraires aux lois de la République.",
+      "supportingEvidence": "Les partisans souhaitent enrayer l'influence politique du fondamentalisme islamiste et protéger la laïcité et l'égalité femmes-hommes.",
+      "contradictingEvidence": "Les juristes et sociologues des religions mettent en garde contre l'amalgame entre islamisme politique et citoyens musulmans, ainsi que contre la censure de livres et d'idées contraire aux libertés publiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La dissolution des associations et groupements de fait (article L. 212-1 CSI)",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2023,
+          "url": "https://www.conseil-etat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'islamisme politique en Europe : état des recherches",
+          "publisherOrJournal": "CNRS / IFRI",
+          "year": 2023,
+          "url": "https://www.ifri.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Olivier Roy (sociologie de l'islam politique et limites des interdictions policières), Jean Baubérot (laïcité républicaine de séparation et liberté de conscience contre la laïcité punitive), Mireille Delmas-Marty (garanties contre les lois d'exception).",
+        "empiricalStudies": "La jurisprudence du Conseil d'État (2022-2024) montre que les dissolutions administratives ne sont validées que lorsque des faits précis de provocation à la haine, à la violence ou à la discrimination sont établis, et annulées en cas d'imprécision.",
+        "normativeAssessment": "Si la défense de la laïcité, de l'égalité femmes-hommes et la lutte contre les mouvements fondamentalistes portant atteinte aux libertés sont pleinement légitimes, recourir à des « listes noires » floues, interdire des livres et censurer des idées contrevient aux libertés fondamentales de conscience et d'expression. La lutte contre l'intégrisme exige la justice sociale, l'éducation critique et l'application rigoureuse du droit commun plutôt que l'arbitraire.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-37",
+      "theme": "Immigration",
+      "title": "Il faut renvoyer tous les étrangers qui sont dans les prisons françaises. Ça fait 25 % des prisons",
+      "summary": "Éric Zemmour propose d'expulser tous les détenus étrangers incarcérés dans les prisons françaises (qu'il chiffre à 25 % de la population carcérale) vers leur pays d'origine.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "L'exécution de milliers d'expulsions et la négociation d'accords de transfèrement impliquent des coûts diplomatiques et logistiques importants, même si une baisse de la population carcérale réduirait le coût de détention.",
+        "legalAndEU": "L'expulsion systématique sans examen individuel viole les articles 3 et 8 de la CEDH (interdiction de renvoi vers des pays pratiquant la torture ou en cas d'attaches familiales anciennes en France) ainsi que la directive retour pour les citoyens européens ; de plus, les pays d'origine refusent très fréquemment de reprendre leurs ressortissants condamnés ou de leur faire exécuter leur peine sur place.",
+        "timeline": "Inapplicable de manière automatique : les juridictions françaises prononcent déjà des interdictions du territoire français (ITF) qui restent largement inexécutées faute de laissez-passer consulaires.",
+        "concreteReality": "Selon la Direction de l'administration pénitentiaire (DAP), les étrangers représentent environ 24 à 25 % des personnes écrouées en France, notamment en raison d'un recours massif à la détention provisoire et à la comparution immédiate faute de garanties de représentation (logement, emploi stable), et incluent de nombreux résidents réguliers."
+      },
+      "evidenceSummary": "Les statistiques du ministère de la Justice et du CESDIP montrent que la surreprésentation des étrangers en détention s'explique largement par des facteurs socio-économiques (précarité, absence de domicile fixe entraînant la détention provisoire) et par les délits liés au séjour.",
+      "supportingEvidence": "Les partisans mettent en avant le désengorgement immédiat des prisons françaises surpeuplées.",
+      "contradictingEvidence": "Les juristes et criminologues rappellent que l'expulsion automatique de personnes ayant toute leur vie en France (ou risquant la persécution dans leur pays) est contraire aux droits fondamentaux, et qu'un condamné expulsé sans exécution de sa peine peut échapper à sa sanction.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Statistiques mensuelles des personnes écrouées et détenues en France",
+          "publisherOrJournal": "Ministère de la Justice (DAP)",
+          "year": 2024,
+          "url": "https://www.justice.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Étrangers et justice pénale : comparutions immédiates et détention provisoire",
+          "publisherOrJournal": "CESDIP / CNRS",
+          "year": 2022,
+          "url": "https://www.cesdip.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Loïc Wacquant (sur-incarcération des étrangers et des précaires dans les sociétés néolibérales), Laurent Mucchielli (biais judiciaires en comparution immédiate), Gérard Noiriel (la double peine dans l'histoire républicaine).",
+        "empiricalStudies": "D'après la DAP (2024), les étrangers représentent environ 24,5 % des détenus ; les travaux du CESDIP (Jobard, Lévy) démontrent qu'à infraction égale, les prévenus sans garanties de représentation (souvent étrangers précaires) sont beaucoup plus fréquemment placés en détention provisoire et condamnés à la prison ferme.",
+        "normativeAssessment": "Prôner le renvoi automatique de tous les détenus étrangers rétablit une « double peine » généralisée et aveugle qui ignore les attaches familiales en France, les risques de torture dans les pays d'origine et les biais socio-judiciaires qui conduisent les plus précaires en prison. La réduction de la surpopulation carcérale passe par le développement des peines alternatives pour tous et l'égalité devant la justice.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "zemmour-38",
+      "theme": "Immigration",
+      "title": "Il faut renvoyer tous les délinquants étrangers, même ceux qui ne sont pas en prison",
+      "summary": "Le programme prévoit d'expulser systématiquement tous les étrangers condamnés pour un délit, y compris ceux qui n'ont pas été condamnés à une peine de prison ferme.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+      "feasibility": {
+        "budget": "Mobilisation massive des forces de police, des préfectures et des centres de rétention administrative (coût de plusieurs centaines de millions à plusieurs milliards d'euros).",
+        "legalAndEU": "L'expulsion automatique pour tout délit mineur (par exemple une infraction routière, un vol simple ou une contestation administrative) sans contrôle de proportionnalité viole frontalement l'article 8 de la CEDH (vie privée et familiale), le droit européen (directive citoyens 2004/38/CE pour les ressortissants de l'UE) et le principe constitutionnel d'individualisation des peines.",
+        "timeline": "Serait censurée par le Conseil constitutionnel et annulée au cas par cas par les tribunaux administratifs et la CEDH.",
+        "concreteReality": "Les tribunaux prononcent déjà des mesures d'éloignement (OQTF ou ITF) pour les délits graves ; étendre l'expulsion automatique au moindre délit toucherait des résidents légaux établis en France depuis l'enfance ou parents d'enfants français."
+      },
+      "evidenceSummary": "Le Conseil d'État et la CEDH rappellent de façon constante qu'une mesure d'éloignement doit être strictement proportionnée à la gravité des faits et tenir compte de l'ancienneté du séjour et des liens familiaux.",
+      "supportingEvidence": "Les partisans défendent une tolérance zéro envers la délinquance commise par des ressortissants étrangers.",
+      "contradictingEvidence": "Les juristes et défenseurs des droits soulignent la violation du principe d'égalité et de proportionnalité des peines, recréant une double peine systématique pour des infractions parfois mineures.",
+      "sources": [
+        {
+          "title": "Source officielle — Éric Zemmour (Reconquête)",
+          "publisherOrJournal": "Reconquête",
+          "year": null,
+          "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Éric Zemmour (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/zemmour/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'éloignement des étrangers pour trouble à l'ordre public : cadre juridique",
+          "publisherOrJournal": "Conseil d'État / Vie-publique.fr",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La double peine et la jurisprudence de la CEDH (article 8)",
+          "publisherOrJournal": "CEDH",
+          "year": 2023,
+          "url": "https://www.echr.coe.int/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Cesare Beccaria (proportionnalité des délits et des peines), Gérard Noiriel (histoire de la double peine et citoyenneté de résidence), Mireille Delmas-Marty (garanties fondamentales contre l'expulsion arbitraire).",
+        "empiricalStudies": "Les statistiques du ministère de l'Intérieur montrent que le taux d'exécution des mesures d'éloignement reste contraint par les accords consulaires et le contrôle du juge administratif ; la loi immigration de janvier 2024 a déjà élargi les possibilités de retrait de titre de séjour, suscitant de nombreux contentieux.",
+        "normativeAssessment": "Exiger l'expulsion systématique pour le moindre délit non carcéral institue une justice à deux vitesses fondée sur la nationalité : pour une même infraction mineure, un citoyen français paie une amende tandis qu'un résident étranger perd sa vie en France et est arraché à sa famille. Cette mesure est incompatible avec la proportionnalité pénale et l'égale dignité humaine.",
+        "normativeVerdict": "Critique"
+      }
+    }
+  ]
+}

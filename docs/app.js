@@ -14,18 +14,20 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV15: "sift.pwa.seenUpdate.1.5",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v9",
+    politicsFr: "sift.pwa.politicsFr.v10",
     savedProposals: "sift.pwa.savedProposals.v1"
   };
 
   const POLITICS_THEMES = [
     "All",
     "Économie",
-    "Énergie & Climat",
-    "Social & Retraites",
-    "Sécurité & Immigration",
-    "Europe & International",
-    "Éducation & Santé"
+    "Institutions & société",
+    "Écologie",
+    "Europe",
+    "Santé & social",
+    "Éducation",
+    "Sécurité",
+    "Immigration"
   ];
 
   const COUNTRY_FLAGS = {
@@ -3066,24 +3068,33 @@
   }
 
   function themeIconSVG(theme) {
-    const t = String(theme || "").toLowerCase();
+    const t = String(theme || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     if (t === "all") {
       return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>`;
     }
-    if (t.includes("conom")) {
+    if (t.includes("econom")) {
       return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`;
     }
-    if (t.includes("nerg") || t.includes("climat")) {
+    if (t.includes("institut") || t.includes("societe")) {
+      return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M2 10l10-7 10 7"/></svg>`;
+    }
+    if (t.includes("ecolog") || t.includes("energ") || t.includes("climat")) {
       return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`;
-    }
-    if (t.includes("social") || t.includes("retrait")) {
-      return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
-    }
-    if (t.includes("curit") || t.includes("immigr")) {
-      return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
     }
     if (t.includes("europe") || t.includes("inter")) {
       return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+    }
+    if (t.includes("sante") || t.includes("social") || t.includes("retrait")) {
+      return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg>`;
+    }
+    if (t.includes("educat")) {
+      return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`;
+    }
+    if (t.includes("securit")) {
+      return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
+    }
+    if (t.includes("immigr")) {
+      return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`;
     }
     return `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/></svg>`;
   }
@@ -3172,9 +3183,12 @@
       case "glucksmann":
       case "cazeneuve": return "#D96B8A";
       case "attal": return "#6B5CA5";
+      case "villepin": return "#5E6A9E";
       case "philippe": return "#4D82B8";
       case "retailleau":
       case "bertrand": return "#295999";
+      case "lisnard": return "#224A82";
+      case "dupont-aignan": return "#183153";
       case "le-pen": return "#1C3863";
       case "zemmour": return "#122442";
       default: return politicsSpectrumColor(party?.spectrumLabel);
@@ -3668,7 +3682,7 @@
       </div>
     `;
 
-    const proposalsHTML = proposals.map((pr) => `
+    const renderProposalCard = (pr) => `
       <div class="ios-theme-proposal-card">
         <div class="ios-theme-card-top" style="margin-bottom:4px;">
           <div class="ios-theme-card-eyebrow" style="margin:0;">
@@ -3687,7 +3701,41 @@
           </div>
         </button>
       </div>
-    `).join("");
+    `;
+
+    let proposalsHTML = "";
+    if (chosenTheme === "All") {
+      const grouped = new Map();
+      POLITICS_THEMES.slice(1).forEach((t) => grouped.set(t, []));
+      allProposals.forEach((pr) => {
+        const key = pr.theme || "Autre";
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(pr);
+      });
+      const sections = [];
+      grouped.forEach((items, theme) => {
+        if (!items.length) return;
+        sections.push(`
+          <div class="ios-party-theme-group">
+            <div class="ios-party-theme-group-head">
+              <span class="ios-party-theme-group-title">
+                ${themeIconSVG(theme)}
+                <span>${escapeHTML(theme.toUpperCase())}</span>
+              </span>
+              <span class="ios-party-theme-group-count">${items.length}</span>
+            </div>
+            <div class="ios-party-stack">
+              ${items.map(renderProposalCard).join("")}
+            </div>
+          </div>
+        `);
+      });
+      proposalsHTML = sections.join("");
+    } else {
+      proposalsHTML = proposals.length
+        ? `<div class="ios-party-stack">${proposals.map(renderProposalCard).join("")}</div>`
+        : "";
+    }
 
     container.innerHTML = `
       <div class="detail-body">
@@ -3703,7 +3751,7 @@
         ${party.leader ? `<div style="font-size:15px;font-weight:500;color:var(--secondary);margin-bottom:14px;">${escapeHTML(party.leader)}</div>` : ""}
         ${programLink}
         ${themeStripHTML}
-        <div class="ios-party-stack" style="margin-top:14px;">
+        <div style="margin-top:14px;">
           ${proposalsHTML || `<div class="empty-state"><div class="empty-state-title">${tr("No proposals in this theme", "Aucune mesure dans ce thème")}</div></div>`}
         </div>
       </div>
@@ -3838,6 +3886,45 @@
           `).join("")}
         </div>`
       : "";
+    const academic = proposal.academicAnalysis || null;
+    const rawVerdict = String(academic?.normativeVerdict || "").trim();
+    const normVerdict = rawVerdict.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    let verdictColor = "var(--secondary)";
+    if (normVerdict.includes("favorable")) verdictColor = "#3D8561";
+    else if (normVerdict.includes("nuance")) verdictColor = "#C2872E";
+    else if (normVerdict.includes("critique") || normVerdict.includes("defavorable")) verdictColor = "var(--bias-right)";
+
+    const academicBlocks = academic
+      ? [
+          { label: "Auteurs & Penseurs", text: academic.authorsAndThinkers, accent: "var(--bias-center)" },
+          { label: "Études & Données Empiriques", text: academic.empiricalStudies, accent: "var(--bias-left)" },
+          { label: "Évaluation Normative (Effets & Moralité)", text: academic.normativeAssessment, accent: verdictColor }
+        ].filter((b) => Boolean(b.text && String(b.text).trim()))
+      : [];
+
+    const academicHTML = academicBlocks.length
+      ? `
+        <div class="hairline-divider" style="margin:20px 0;"></div>
+        <section class="detail-section" style="margin-top:0;">
+          <div class="ios-academic-head">
+            <h2 class="section-kicker" style="margin:0;">ANALYSE ACADÉMIQUE &amp; NORMATIVE</h2>
+            ${rawVerdict ? `<span class="ios-verdict-pill" style="color:${verdictColor};border-color:${verdictColor};"><span class="bias-dot" style="background:${verdictColor};width:6.5px;height:6.5px;"></span>${escapeHTML(rawVerdict)}</span>` : ""}
+          </div>
+          <div class="ios-evidence-stack">
+            ${academicBlocks.map((b) => `
+              <div class="ios-evidence-card">
+                <div class="ios-evidence-bar" style="background:${b.accent};"></div>
+                <div class="ios-evidence-body">
+                  <div class="ios-evidence-label" style="color:${b.accent};">${escapeHTML(b.label)}</div>
+                  <div class="ios-evidence-text">${escapeHTML(b.text)}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `
+      : "";
+
     const liveKey = `${partyId}:${proposalId}`;
     const liveState = state.liveProposalStudies[liveKey] || { loading: false, error: "", items: null };
 
@@ -3966,6 +4053,7 @@
           </button>
           ${liveHTML}
         </section>
+        ${academicHTML}
       </div>
     `;
   }

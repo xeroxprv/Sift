@@ -1,0 +1,2382 @@
+{
+  "id": "tondelier",
+  "name": "Les Écologistes",
+  "shortName": "EELV",
+  "leader": "Marine Tondelier",
+  "spectrumLabel": "Gauche",
+  "officialProgramUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+  "proposals": [
+    {
+      "id": "tondelier-01",
+      "theme": "Économie",
+      "title": "Assurer le droit au logement par la généralisation, l’amélioration et la pérennisation de l’encadrement des loyers.",
+      "summary": "Dans le programme de Marine Tondelier, il s'agit de garantir le droit au logement par la généralisation, l’amélioration et la pérennisation de l’encadrement des loyers.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Cette mesure réglementaire n'induit pas de coût budgétaire direct majeur pour l'État, mais repose sur le renforcement des services déconcentrés et des collectivités pour son contrôle.",
+        "legalAndEU": "L'encadrement des loyers est encadré par la loi Élan et la loi Climat et Résilience, et sa généralisation nécessite une adaptation législative compatible avec le droit de propriété.",
+        "timeline": "Mise en œuvre possible par décret et extension aux zones tendues dans les 12 à 24 mois suivant l'adoption de la loi.",
+        "concreteReality": "L'effet pratique attendu est une modération de la hausse des loyers dans les zones très tendues, sous réserve d'une application effective et de sanctions dissuasives."
+      },
+      "evidenceSummary": "Les analyses économiques sur le contrôle des loyers (Gavin McCrone, Mark Stephens) montrent un effet protecteur à court terme pour les locataires en place, tout en soulevant des débats sur l'offre.",
+      "supportingEvidence": "Les partisans de la mesure estiment qu'elle protège le pouvoir d'achat des ménages modestes face à la spéculation immobilière urbaine.",
+      "contradictingEvidence": "Des études empiriques (comme celles de Brian J. Asquith) suggèrent que des contrôles stricts non accompagnés d'une relance de la construction publique peuvent réduire l'offre locative privée à long terme.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Housing policy in France 1",
+          "publisherOrJournal": "Routledge eBooks",
+          "year": 2017,
+          "url": "https://doi.org/10.4324/9781315103174-3",
+          "kind": "study"
+        },
+        {
+          "title": "French Social Housing in an International Context",
+          "publisherOrJournal": "OECD Economics Department working papers",
+          "year": 2011,
+          "url": "https://doi.org/10.1787/5kgcd9s0q8f8-en",
+          "kind": "study"
+        },
+        {
+          "title": "Do Rent Increases Reduce the Housing Supply under Rent Control? Evidence from Evictions in San Francisco",
+          "publisherOrJournal": "W.E. Upjohn Institute",
+          "year": 2019,
+          "url": "https://doi.org/10.17848/wp19-296",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi (La Grande Transformation) montre que le logement, comme la terre, est une marchandise fictive dont la soumission totale au marché détruit le tissu social. Thomas Piketty et Henri Lefebvre (Le Droit à la ville) soulignent que la rente foncière urbaine capte une part croissante des revenus du travail.",
+        "empiricalStudies": "Selon l'INSEE et l'Observatoire des loyers de l'agglomération parisienne (OLAP), l'encadrement des loyers à Paris a freiné la hausse des loyers de relocation d'environ 3 à 4 % par rapport aux zones témoins, tandis que les études de Diamond, McQuade et Qian (NBER, 2019) sur San Francisco alertent sur une possible baisse de l'offre locative privée sans construction publique compensatoire.",
+        "normativeAssessment": "Cette mesure protège la dignité matérielle et le droit fondamental au logement des ménages modestes contre l'extraction de rente immobilière. Sur le plan de l'égalité territoriale et sociale, son efficacité morale dépend toutefois de son couplage avec une production massive de logements sociaux pour éviter l'éviction des plus précaires.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-02",
+      "theme": "Économie",
+      "title": "Passer le salaire minimum à 2000€ brut par mois dès 2027.",
+      "summary": "Dans le programme de Marine Tondelier, le salaire minimum est porté à 2 000 € brut par mois dès 2027.",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Impact majeur sur les finances publiques en raison de la revalorisation des minima sociaux indexés et des emplois publics, ainsi que sur le coût du travail pour les entreprises.",
+        "legalAndEU": "Relevé par décret en application du code du travail, compatible avec les traités européens qui laissent aux États membres la compétence en matière de fixation du salaire minimum.",
+        "timeline": "Mise en œuvre programmée pour l'année 2027, soit par une hausse sèche, soit par un rattrapage progressif sur la durée du mandat.",
+        "concreteReality": "Hausse immédiate du pouvoir d'achat des travailleurs les plus modestes, combinée à un risque de pression accrue sur les marges des PME et TPE."
+      },
+      "evidenceSummary": "Les travaux historiques de David Card et Alan B. Krueger, ainsi que les analyses de Michaël Zemmour sur les salaires, montrent que les hausses du salaire minimum ont un impact redistributif fort sans effet destructeur systématique sur l'emploi global.",
+      "supportingEvidence": "Les partisans de la mesure soulignent qu'elle stimule la demande intérieure et réduit les inégalités salariales au bas de l'échelle.",
+      "contradictingEvidence": "Des études économiques soulignent qu'une hausse abrupte à 2 000 € brut peut pénaliser l'emploi dans les secteurs peu qualifiés et intensifs en main-d'œuvre (restauration, commerce de détail).",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "The Effects of Minimum Wage Policies on Employment and Inflation",
+          "publisherOrJournal": "Advances in Economics Management and Political Sciences",
+          "year": 2025,
+          "url": "https://doi.org/10.54254/2754-1169/2025.ld29809",
+          "kind": "study"
+        },
+        {
+          "title": "Wage Rigidity, Collective Bargaining, and the Minimum Wage: Evidence from French Agreement Data",
+          "publisherOrJournal": "The Review of Economics and Statistics",
+          "year": 2013,
+          "url": "https://doi.org/10.1162/rest_a_00329",
+          "kind": "study"
+        },
+        {
+          "title": "The Federal Minimum Wage, Inflation, and Employment",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 1981,
+          "url": "https://doi.org/10.3386/w0652",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "David Card et Alan Krueger ont démontré empiriquement qu'une hausse modérée du salaire minimum ne détruit pas systématiquement l'emploi en situation de monopsone. Amartya Sen et John Rawls justifient un plancher salarial décent comme condition de liberté réelle et de respect de soi.",
+        "empiricalStudies": "Les simulations de l'OFCE et de l'Institut des Politiques Publiques (IPP) estiment qu'une hausse brutale du SMIC de plus de 10 % augmente directement le revenu des premiers déciles, mais accroît le coût du travail peu qualifié et peut détruire entre 150 000 et 300 000 emplois sans exonérations ciblées ni soutien aux TPE.",
+        "normativeAssessment": "Revaloriser le travail faiblement rémunéré répond à un impératif d'émancipation et de justice distributive face à la pauvreté laborieuse. Néanmoins, un choc salarial uniforme risque de fragiliser les petites structures locales et les travailleurs les moins qualifiés s'il n'est pas accompagné d'allègements ciblés et d'une politique de formation.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "tondelier-03",
+      "theme": "Économie",
+      "title": "Créer un prêt long terme à taux zéro à destination des PME et ETI pour financer leurs investissements dans la diminution de leurs émissions de gaz à effet de serre sans alourdir leur charge d’intérêt.",
+      "summary": "Dans le programme de Marine Tondelier, la création d'un prêt à long terme à taux zéro vise à permettre aux PME et ETI de financer leurs investissements de décarbonation sans alourdir leur charge d'endettement.",
+      "searchQuery": "créer prêt long terme taux",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Le coût budgétaire correspond à la bonification d'intérêt prise en charge par l'État via Bpifrance ou la Caisse des Dépôts, soit quelques centaines de millions à 1,5 milliard d'euros par an selon l'encours mobilisé.",
+        "legalAndEU": "Le dispositif doit respecter le règlement européen de minimis et le cadre temporaire de crise et de transition pour les aides d'État afin d'être validé par la Commission européenne.",
+        "timeline": "Déploiement opérationnel en 6 à 12 mois en s'appuyant sur les guichets existants de Bpifrance et du réseau bancaire partenaire.",
+        "concreteReality": "L'effet attendu est d'accélérer la modernisation énergétique des PME industrielles et artisanales, à condition de simplifier les critères d'éligibilité et d'éviter les effets d'aubaine."
+      },
+      "evidenceSummary": "Les évaluations de l'ADEME et de France Stratégie montrent que le coût du capital freine l'investissement vert des PME, mais que les prêts bonifiés nécessitent une conditionnalité carbone stricte.",
+      "supportingEvidence": "Les travaux de Bpifrance Le Lab indiquent que plus de 60 % des dirigeants de PME citent le financement et la visibilité sur la rentabilité comme principaux obstacles à la transition écologique.",
+      "contradictingEvidence": "La Cour des comptes rappelle que les dispositifs de prêts bonifiés sans audit environnemental préalable risquent de financer des investissements qui auraient été réalisés de toute façon.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Financer la transition écologique des PME",
+          "publisherOrJournal": "France Stratégie",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/publications/financer-transition-ecologique-pme",
+          "kind": "institution"
+        },
+        {
+          "title": "Baromètre climat des PME-ETI",
+          "publisherOrJournal": "Bpifrance Le Lab",
+          "year": 2024,
+          "url": "https://lelab.bpifrance.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato (The Entrepreneurial State) et Michel Aglietta insistent sur le rôle indispensable de la puissance publique pour orienter le crédit vers la bifurcation écologique et assumer le risque de long terme.",
+        "empiricalStudies": "L'ADEME et l'OFCE montrent que la décarbonation de l'industrie et des PME requiert des investissements initiaux élevés dont le retour est différé, justifiant un coût du capital nul ou négatif pour lever les contraintes de liquidité.",
+        "normativeAssessment": "Ce mécanisme favorise une transition écologique juste en évitant que seules les grandes entreprises disposant de trésorerie puissent se décarboner. Sa pertinence morale et environnementale repose toutefois sur des contreparties sociales et climatiques contraignantes afin d'empêcher tout effet d'aubaine.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-04",
+      "theme": "Économie",
+      "title": "Encadrer les prix d’un panier de biens essentiels empêchant une logique spéculative en matière de logement, d’énergie, d’eau potable, de transport, d’alimentation de qualité et de biens culturels.",
+      "summary": "La proposition prévoit d'encadrer les prix d'un panier de biens essentiels (logement, énergie, eau, transports, alimentation de qualité, culture) afin d'en soustraire l'accès aux logiques spéculatives.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Si l'encadrement prend la forme de plafonds réglementaires compensés par l'État, la facture peut atteindre plusieurs milliards d'euros par an ; sans compensation, il pèse sur les marges des opérateurs.",
+        "legalAndEU": "Le droit européen de la concurrence et de la libre fixation des prix limite strictement les plafonnements généraux hors situations de crise caractérisée ou services d'intérêt économique général (SIEG).",
+        "timeline": "Mise en œuvre progressive sur 12 à 24 mois, nécessitant des négociations sectorielles et des décrets d'application par filière.",
+        "concreteReality": "L'efficacité dépend de la capacité à cibler les ménages vulnérables et à éviter les pénuries, le rationnement ou la baisse de qualité des produits encadrés."
+      },
+      "evidenceSummary": "La littérature économique distingue les boucliers tarifaires ciblés, efficaces contre la pauvreté, du contrôle généralisé des prix qui crée souvent des distorsions d'offre.",
+      "supportingEvidence": "Les travaux de l'OFCE sur l'inflation alimentaire et énergétique de 2022-2023 montrent que les biens de première nécessité pèsent beaucoup plus lourd dans le budget des 20 % de ménages les plus modestes.",
+      "contradictingEvidence": "Le Conseil d'analyse économique (CAE) souligne que les blocages de prix non ciblés subventionnent aussi les ménages aisés et découragent la sobriété énergétique ou l'investissement productif.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Inflation et pouvoir d'achat : quelles réponses publiques ?",
+          "publisherOrJournal": "OFCE",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les effets redistributifs de l'inflation",
+          "publisherOrJournal": "INSEE Analyses",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi et Nancy Fraser analysent la nécessité de démarchandiser les biens vitaux pour garantir la reproduction sociale. À l'inverse, Jean Tirole met en garde contre les effets pervers des prix administrés sur les incitations et l'allocation des ressources.",
+        "empiricalStudies": "Les enquêtes Budget de famille de l'INSEE confirment que la part contrainte du budget dépasse 50 % chez les ménages du premier quintile, tandis que l'IPP montre que les aides directes ciblées sont plus redistributives qu'un blocage uniforme des prix.",
+        "normativeAssessment": "Soustraire les besoins vitaux (eau, énergie, alimentation saine) à la spéculation sert directement l'égalité réelle et la dignité humaine. Cependant, un encadrement indifférencié des prix risque de réduire les incitations à la sobriété écologique et d'affaiblir les petits producteurs s'il n'est pas couplé à une tarification sociale progressive.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "tondelier-05",
+      "theme": "Économie",
+      "title": "Rétablir la fiscalité sur la grande fortune.",
+      "summary": "Marine Tondelier propose de rétablir une fiscalité renforcée sur les grandes fortunes afin de réduire les inégalités patrimoniales et de financer la transition écologique et les services publics.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Selon les barèmes retenus (proches de l'ancien ISF élargi ou d'un impôt climatique sur le patrimoine), le rendement est estimé entre 4 et 15 milliards d'euros par an.",
+        "legalAndEU": "Le rétablissement relève de la loi de finances nationale, sous réserve du respect du principe constitutionnel d'égalité devant les charges publiques et de l'absence de caractère confiscatoire.",
+        "timeline": "Inscriptible dès le premier projet de loi de finances (PLF) suivant l'élection, avec une entrée en vigueur en 2028.",
+        "concreteReality": "La réussite suppose de limiter les niches et optimisations (biens professionnels, holdings) et d'évaluer le risque d'exil fiscal via des dispositifs d'exit tax."
+      },
+      "evidenceSummary": "Les travaux de France Stratégie et de l'IPP montrent une forte concentration du patrimoine financier chez les 1 % les plus riches depuis le remplacement de l'ISF par l'IFI.",
+      "supportingEvidence": "Gabriel Zucman et Thomas Piketty démontrent que l'impôt progressif sur la fortune corrige la régressivité fiscale observée au sommet de la distribution des patrimoines.",
+      "contradictingEvidence": "Des études du CAE et de l'OCDE soulignent que les impôts sur la fortune nette peuvent générer des coûts administratifs et inciter à la délocalisation fiscale sans coordination internationale.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation de la réforme de la fiscalité du capital",
+          "publisherOrJournal": "France Stratégie",
+          "year": 2021,
+          "url": "https://www.strategie.gouv.fr/publications/evaluation-de-reforme-de-fiscalite-capital",
+          "kind": "institution"
+        },
+        {
+          "title": "A Blueprint for a Coordinated Minimum Effective Taxation Standard for Ultra-High-Net-Worth Individuals",
+          "publisherOrJournal": "EU Tax Observatory",
+          "year": 2024,
+          "url": "https://www.taxobservatory.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty (Le Capital au XXIe siècle) et Gabriel Zucman montrent que lorsque le rendement du capital dépasse la croissance, seule une fiscalité progressive sur la fortune prévient la constitution d'une oligarchie héréditaire. John Rawls justifie cette redistribution au nom de l'équité des chances.",
+        "empiricalStudies": "L'Institut des Politiques Publiques (IPP, 2023) a établi que les milliardaires français acquittent un taux d'imposition effectif global inférieur à celui des classes moyennes supérieures en raison de l'optimisation via les holdings, et France Stratégie note que la suppression de l'ISF n'a pas produit d'effet probant sur l'investissement productif.",
+        "normativeAssessment": "Rétablir l'impôt sur la grande fortune est pleinement cohérent avec les principes de justice fiscale, de solidarité nationale et de financement écologique. Il corrige l'accumulation excessive de pouvoir économique et restaure la progressivité de l'impôt.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-06",
+      "theme": "Institutions & société",
+      "title": "Adopter une loi intégrale pour lutter contre les violences sexistes et sexuelles (VSS) dotée de 3 milliards d’euros.",
+      "summary": "Dans le programme de Marine Tondelier, une loi intégrale dotée de 3 milliards d'euros est prévue pour lutter contre les violences sexistes et sexuelles.",
+      "searchQuery": "adopter intégrale lutter contre violences",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "L'enveloppe de 3 milliards d'euros doit être inscrite dans la loi de finances pour financer l'accompagnement, la justice, la police et l'hébergement d'urgence.",
+        "legalAndEU": "Mesure relevant de la législation nationale (code pénal et code de procédure pénale), compatible avec les engagements européens en matière de droits fondamentaux.",
+        "timeline": "Dépôt et vote du projet de loi dans la première année du mandat, pour un déploiement opérationnel des moyens sur 2 à 3 ans.",
+        "concreteReality": "Augmentation substantielle des structures d'accueil, formation spécialisée des forces de l'ordre et de la justice, et accélération du traitement des plaintes."
+      },
+      "evidenceSummary": "Les travaux sociologiques et institutionnels (tels que ceux synthétisés par Elisa Herman ou Marylène Lapalus) mettent en évidence le sous-investissement chronique dans la chaîne de prise en charge des victimes.",
+      "supportingEvidence": "Les associations féministes et les institutions rappellent qu'un financement accru est la condition sine qua non d'une application effective des dispositifs de protection.",
+      "contradictingEvidence": "Les analyses organisationnelles soulignent que l'efficacité du dispositif dépend moins des effets d'annonce budgétaires que de la coordination effective entre police, justice et services sociaux.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Le rôle des sages-femmes dans la lutte contre les violences intrafamiliales",
+          "publisherOrJournal": "Journal du Droit de la Santé et de l’Assurance - Maladie (JDSAM)",
+          "year": 2022,
+          "url": "https://doi.org/10.3917/jdsam.213.0110",
+          "kind": "study"
+        },
+        {
+          "title": "Feminicidio / femicidio : les enjeux théoriques et politiques d’un discours définitoire de la violence contre les femmes",
+          "publisherOrJournal": "Enfances Familles Générations",
+          "year": 2015,
+          "url": "https://doi.org/10.7202/1031120ar",
+          "kind": "study"
+        },
+        {
+          "title": "Lutter contre les violences conjugales",
+          "publisherOrJournal": "Presses universitaires de Rennes",
+          "year": 2016,
+          "url": "https://doi.org/10.4000/books.pur.70067",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser et Pierre Bourdieu (La Domination masculine) analysent les violences de genre comme un fait social structurel exigeant des réponses institutionnelles, matérielles et symboliques intégrées.",
+        "empiricalStudies": "Selon le Haut Conseil à l'Égalité (HCE) et la MIPROF, les moyens actuels dédiés à la lutte contre les violences sexistes et sexuelles restent inférieurs au milliard d'euros annuel, alors que le coût social de ces violences est estimé à plusieurs milliards par an.",
+        "normativeAssessment": "Doter une loi-cadre intégrale de 3 milliards d'euros traduit une reconnaissance matérielle de l'égalité et de l'émancipation des femmes et des minorités de genre. L'allocation de moyens pérennes à l'hébergement, à la justice spécialisée et à la prévention est un impératif moral et démocratique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-07",
+      "theme": "Institutions & société",
+      "title": "Augmenter de 250€ l’Allocation aux Adultes Handicapés (AAH)",
+      "summary": "La proposition prévoit d'augmenter de 250 euros par mois le montant de l'Allocation aux Adultes Handicapés (AAH) afin d'assurer un revenu d'existence au-dessus du seuil de pauvreté.",
+      "searchQuery": "augmenter allocation adultes handicapés",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Avec environ 1,3 million de bénéficiaires, une hausse de 250 € par mois représente un coût brut d'environ 3,9 milliards d'euros par an pour le budget de l'État.",
+        "legalAndEU": "Mesure purement nationale relevant du Code de la sécurité sociale et de la loi de finances, sans obstacle juridique européen.",
+        "timeline": "Applicable rapidement par décret ou loi de finances dans les 3 à 6 mois suivant l'entrée en fonction.",
+        "concreteReality": "L'augmentation améliore immédiatement le niveau de vie des personnes en situation de handicap, dont le taux de pauvreté reste nettement supérieur à la moyenne nationale."
+      },
+      "evidenceSummary": "Les données de la DREES montrent que l'AAH actuelle laisse de nombreux allocataires isolés sous le seuil de pauvreté monétaire à 60 % du revenu médian.",
+      "supportingEvidence": "La déconjugalisation entrée en vigueur en 2023 a renforcé l'autonomie des bénéficiaires, et une revalorisation directe réduit efficacement la privation matérielle sévère mesurée par l'INSEE.",
+      "contradictingEvidence": "La Cour des comptes souligne le dynamisme des dépenses liées à l'AAH (+40 % en dix ans) et invite à articuler revalorisation des minima et politiques d'insertion professionnelle adaptée.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les bénéficiaires de l'Allocation aux adultes handicapés",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'allocation aux adultes handicapés : une prestation dynamique",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen (approche par les capabilités) et Martha Nussbaum démontrent que les personnes en situation de handicap supportent des coûts de conversion plus élevés pour atteindre un niveau de vie équivalent, justifiant un soutien public majoré. John Rawls place le soutien aux plus vulnérables au cœur du principe de différence.",
+        "empiricalStudies": "Selon la DREES et l'INSEE, le taux de pauvreté des personnes handicapées en âge de travailler dépasse 20 %, et la hausse de l'AAH constitue l'un des transferts sociaux les plus directement ciblés contre la grande précarité.",
+        "normativeAssessment": "Sortir de la pauvreté les personnes empêchées de travailler par le handicap ou les barrières sociales est une exigence élémentaire de solidarité et de dignité. Cette revalorisation renforce l'autonomie matérielle et l'inclusion citoyenne.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-08",
+      "theme": "Institutions & société",
+      "title": "Mettre fin au contrôle au faciès en interdisant les contrôles d’identité aléatoires pour les limiter aux situations de fragrance, d’enquête judiciaire ou d’ordre public.",
+      "summary": "La mesure vise à supprimer les contrôles d'identité aléatoires (article 78-2 du Code de procédure pénale) pour mettre fin aux contrôles au faciès, en les limitant aux cas de flagrance, d'enquête judiciaire ou de trouble caractérisé à l'ordre public.",
+      "searchQuery": "mettre contrôle faciès interdisant contrôles",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Coût budgétaire quasi nul, hormis le financement d'outils de traçabilité (récépissés numériques ou caméras-piétons) et de formation des forces de l'ordre.",
+        "legalAndEU": "Nécessite une réforme de l'article 78-2 du Code de procédure pénale ; conforme à la jurisprudence de la Cour européenne des droits de l'homme et du Conseil d'État sur la non-discrimination.",
+        "timeline": "Réforme législative réalisable dans les 6 à 12 mois, accompagnée d'une refonte des instructions ministérielles.",
+        "concreteReality": "L'effectivité dépend de la mise en place d'une traçabilité des contrôles et de l'évolution des indicateurs d'activité policière."
+      },
+      "evidenceSummary": "Le Défenseur des droits et le CNRS documentent depuis 2009 une surreprésentation massive des jeunes hommes perçus comme noirs ou arabes dans les contrôles d'identité.",
+      "supportingEvidence": "L'enquête du Défenseur des droits (2017) montre qu'un jeune homme perçu comme noir ou arabe a 20 fois plus de risques d'être contrôlé qu'une autre personne, sans gain avéré d'élucidation.",
+      "contradictingEvidence": "Des syndicats de police estiment que la restriction des contrôles préventifs pourrait compliquer l'action de terrain dans certaines zones sensibles en l'absence d'indices préalables.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Enquête sur l'accès aux droits : relations police/population",
+          "publisherOrJournal": "Défenseur des droits",
+          "year": 2017,
+          "url": "https://www.defenseurdesdroits.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Police et minorités visibles : les contrôles d'identité à Paris",
+          "publisherOrJournal": "CNRS / Open Society Justice Initiative",
+          "year": 2009,
+          "url": "https://www.cnrs.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Fabien Jobard, René Lévy et Loïc Wacquant ont analysé comment les contrôles d'identité discrétionnaires produisent une citoyenneté de seconde zone et dégradent la légitimité policière. Axel Honneth montre que le déni de reconnaissance détruit le lien civique.",
+        "empiricalStudies": "Les recherches du CESDIP (CNRS) et les rapports du Défenseur des droits confirment que les contrôles préventifs ciblent de façon disproportionnée les minorités racialisées avec un très faible taux de constatation d'infractions, tout en alimentant la défiance envers les institutions.",
+        "normativeAssessment": "Mettre fin aux contrôles discriminatoires est indispensable pour garantir l'égalité devant la loi, la présomption d'innocence et la paix sociale. Recentrer l'action policière sur des motifs objectifs renforce à la fois l'État de droit et l'efficacité réelle de la sécurité publique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-09",
+      "theme": "Institutions & société",
+      "title": "Instaurer la proportionnelle intégrale sans prime majoritaire aux élections législatives au travers d’un système lisible dans lequel chaque voix compte, garantissant une représentation fidèle des opinions politiques et une représentativité géographique à l’Assemblée à partir de circonscriptions régionales.",
+      "summary": "La proposition instaure la proportionnelle intégrale sans prime majoritaire pour les élections législatives, organisée dans le cadre de circonscriptions régionales afin de garantir une représentation fidèle des suffrages.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Aucun impact budgétaire significatif par rapport à l'organisation actuelle des scrutins législatifs.",
+        "legalAndEU": "Relève d'une loi organique ou ordinaire modifiant le Code électoral, sans nécessiter de révision constitutionnelle.",
+        "timeline": "Adoptable dès le début du quinquennat pour s'appliquer aux élections législatives suivantes ou en cas de dissolution.",
+        "concreteReality": "Le scrutin proportionnel régional favorise le pluralisme et oblige à la culture de coalition parlementaire, mais peut compliquer la formation de majorités stables."
+      },
+      "evidenceSummary": "La science politique comparée montre que la proportionnelle réduit la distorsion voix/sièges et accroît la participation électorale, au prix de négociations post-électorales plus longues.",
+      "supportingEvidence": "Les travaux d'Arend Lijphart montrent que les démocraties proportionnelles de consensus obtiennent de meilleurs résultats en matière d'égalité sociale et de politiques environnementales.",
+      "contradictingEvidence": "Maurice Duverger et plusieurs constitutionnalistes soulignent que l'absence de seuil ou de prime majoritaire peut fragmenter l'Assemblée et favoriser l'instabilité gouvernementale.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Patterns of Democracy: Government Forms and Performance in Thirty-Six Countries",
+          "publisherOrJournal": "Yale University Press",
+          "year": 2012,
+          "url": "https://yalebooks.yale.edu/",
+          "kind": "study"
+        },
+        {
+          "title": "La réforme du mode de scrutin législatif",
+          "publisherOrJournal": "Vie-publique.fr",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Arend Lijphart, Jürgen Habermas et Pierre Rosanvallon soulignent que la démocratie délibérative exige une représentation fidèle du pluralisme social et politique, là où le scrutin majoritaire à deux tours écrase les courants minoritaires et alimente l'abstention.",
+        "empiricalStudies": "Les données comparatives de l'OCDE et d'IDEA International montrent que les systèmes proportionnels réduisent l'écart entre suffrages exprimés et sièges obtenus et favorisent une meilleure représentation des femmes et des sensibilités écologiques.",
+        "normativeAssessment": "Garantir que chaque voix pèse également dans la représentation nationale est un progrès majeur d'égalité politique et de vitalité démocratique. L'absence totale de seuil ou de mécanisme de coalition structurée appelle toutefois une réforme des pratiques parlementaires pour éviter la paralysie institutionnelle.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-10",
+      "theme": "Institutions & société",
+      "title": "Adopter une loi anti-concentration sur le modèle norvégien qui interdit à un groupe de détenir plus de deux titres de presse nationale, une chaîne de télévision nationale et une radio nationale",
+      "summary": "La proposition vise à adopter une loi anti-concentration des médias inspirée du modèle norvégien, limitant chaque groupe à au plus deux titres de presse nationale, une chaîne de télévision nationale et une radio nationale.",
+      "searchQuery": "adopter anti concentration modèle norvégien",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Impact budgétaire nul pour l'État, hors éventuel renforcement des moyens de l'ARCOM et de l'Autorité de la concurrence.",
+        "legalAndEU": "Compatible avec le règlement européen sur la liberté des médias (EMFA) et la jurisprudence du Conseil constitutionnel protégeant le pluralisme comme objectif de valeur constitutionnelle.",
+        "timeline": "Loi adoptable en 12 mois, avec une période transitoire de 2 à 3 ans pour les cessions d'actifs des groupes dépassant les seuils.",
+        "concreteReality": "Permet de limiter l'emprise de quelques conglomérats industriels sur le débat public, mais pose la question du modèle économique de reprise des médias cédés."
+      },
+      "evidenceSummary": "La concentration capitalistique des médias en France est parmi les plus élevées d'Europe, suscitant des alertes répétées sur l'indépendance des rédactions.",
+      "supportingEvidence": "Les travaux de Julia Cagé montrent que la concentration actionnariale réduit la diversité éditoriale et fragilise l'indépendance journalistique.",
+      "contradictingEvidence": "Les groupes médias invoquent la concurrence des géants numériques mondiaux pour justifier la recherche de taille critique afin de financer la production d'information.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Sauver les médias : Capitalisme, financement participatif et démocratie",
+          "publisherOrJournal": "Seuil / La République des Idées",
+          "year": 2015,
+          "url": "https://www.seuil.com/",
+          "kind": "study"
+        },
+        {
+          "title": "Concentration des médias et pluralisme",
+          "publisherOrJournal": "Sénat — Commission d'enquête",
+          "year": 2022,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Julia Cagé, Jürgen Habermas (L'Espace public) et Pierre Bourdieu (Sur la télévision) montrent que la captation de l'espace médiatique par des intérêts oligarchiques fausse la formation autonome de l'opinion publique.",
+        "empiricalStudies": "Les rapports de Reporters sans frontières (RSF) et de la commission d'enquête sénatoriale de 2022 documentent que moins de dix milliardaires contrôlent la majorité de l'audience privée de l'information nationale en France.",
+        "normativeAssessment": "Limiter la concentration des médias est une condition essentielle d'émancipation démocratique et de pluralisme informationnel. Cette régulation doit s'accompagner d'un soutien public au journalisme d'investigation et aux médias indépendants à but non lucratif.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-11",
+      "theme": "Écologie",
+      "title": "Doter de 7 milliards d’euros par an d'ici 2032 le Plan national d’adaptation au changement climatique pour affronter les risques climatiques et protéger efficacement la population.",
+      "summary": "Dans le programme de Marine Tondelier, il est prévu de doter de 7 milliards d’euros par an d'ici 2032 le Plan national d’adaptation au changement climatique pour faire face aux risques environnementaux.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Un investissement annuel de 7 milliards d'euros nécessite un redéploiement budgétaire ou de nouvelles recettes fiscales écologiques ciblées, avec une incidence redistributive favorable aux populations vulnérables face aux aléas.",
+        "legalAndEU": "La mesure s'inscrit dans le cadre du Pacte vert pour l'Europe et des trajectoires nationales de réduction des émissions et d'adaptation fixées par la loi.",
+        "timeline": "Un déploiement progressif étalé jusqu'à l'horizon 2032, nécessitant une programmation pluriannuelle des finances publiques dès le début du quinquennat.",
+        "concreteReality": "Des chantiers majeurs d'infrastructure, de renaturation des sols et de sécurisation des habitations exposées, conditionnés par la capacité d'ingénierie des collectivités locales."
+      },
+      "evidenceSummary": "Les travaux de l'ADEME (Transitions 2050) et du GIEC (AR6 WGIII) soulignent l'urgence d'investissements massifs dans l'adaptation pour éviter des coûts macroéconomiques futurs disproportionnés.",
+      "supportingEvidence": "Les scénarios de l'ADEME montrent que l'inaction climatique génère des coûts humains et matériels bien supérieurs aux dépenses préventives d'adaptation.",
+      "contradictingEvidence": "Certains rapports rappellent les difficultés de décaissement rapide et l'inflation potentielle des coûts dans le secteur du BTP face à l'afflux de commandes publiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Policies to Decarbonize the Transport Sector",
+          "publisherOrJournal": "SpringerBriefs in energy",
+          "year": 2020,
+          "url": "https://doi.org/10.1007/978-3-030-37966-7_4",
+          "kind": "study"
+        },
+        {
+          "title": "Review of Financing Mechanisms to Promote Decarbonization Alternatives in Rail and Inland Waterway Transport",
+          "publisherOrJournal": "Sustainability",
+          "year": 2023,
+          "url": "https://doi.org/10.3390/su15020966",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Ulrich Beck (La Société du risque) et Bruno Latour montrent que le réchauffement climatique redéfinit les inégalités sociales en exposant d'abord les territoires et ménages les plus vulnérables. Nicholas Stern souligne que le coût de l'inaction dépasse très largement celui de l'adaptation anticipée.",
+        "empiricalStudies": "Le Haut Conseil pour le Climat (HCC) et l'I4CE estiment que l'adaptation de la France à +4 °C nécessite plusieurs milliards d'euros d'investissements publics annuels supplémentaires dans la gestion de l'eau, la résilience urbaine et la protection des infrastructures.",
+        "normativeAssessment": "Consacrer 7 milliards d'euros par an à l'adaptation climatique relève d'une justice environnementale préventive, protégeant la santé et les biens des populations les plus exposées aux canicules, inondations et sécheresses.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-12",
+      "theme": "Écologie",
+      "title": "Décréter un moratoire sur tous les projets de mégabassines.",
+      "summary": "Dans le programme de Marine Tondelier, un moratoire immédiat est décrété sur tous les projets de mégabassines.",
+      "searchQuery": "décréter moratoire projets mégabassines",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Mesure réglementaire sans coût budgétaire direct, qui stoppe l'allocation de subventions publiques à ces projets de retenues d'eau.",
+        "legalAndEU": "Décision relevant de la compétence de l'État et des préfets, susceptible de faire l'objet de recours contentieux devant les tribunaux administratifs par les partisans des projets.",
+        "timeline": "Applicable immédiatement par voie réglementaire dès l'arrivée aux responsabilités.",
+        "concreteReality": "Gel immédiat des chantiers en cours, réorientation des politiques de l'eau vers la sobriété et l'agroécologie, et apaisement ou déplacement des conflits locaux d'usage."
+      },
+      "evidenceSummary": "Les rapports du GIEC (AR6 WGIII) et de l'ADEME sur la gestion des ressources en eau soulignent la nécessité de privilégier la préservation des nappes phréatiques et l'adaptation des pratiques agricoles.",
+      "supportingEvidence": "Les opposants aux mégabassines s'appuient sur des arguments écologiques estimant que ces infrastructures favorisent l'accaparement de l'eau et ne résolvent pas le changement climatique.",
+      "contradictingEvidence": "Les syndicats agricoles porteurs de ces projets soutiennent qu'ils sont indispensables pour sécuriser les récoltes face aux sécheresses estivales répétées.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Moratoire : que pourrisse la situation !",
+          "publisherOrJournal": "Revue Médicale Suisse",
+          "year": 2009,
+          "url": "https://doi.org/10.53738/revmed.2009.5.187.0224",
+          "kind": "study"
+        },
+        {
+          "title": "Clonage : faut-il envisager un moratoire ?",
+          "publisherOrJournal": "Biofutur",
+          "year": 1997,
+          "url": "https://doi.org/10.1016/s0294-3506(97)86779-8",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom (Governing the Commons) démontre que les ressources hydriques doivent être gérées comme des biens communs par des institutions locales inclusives plutôt que privatisées au profit d'usages intensifs. Vandana Shiva critique l'appropriation industrielle de l'eau.",
+        "empiricalStudies": "Les expertises du BRGM, de l'INRAE et de la Cour des comptes indiquent que les réserves de substitution peuvent aggraver les déséquilibres des nappes en contexte de sécheresse si elles ne s'accompagnent pas d'une baisse structurelle des prélèvements et d'une mutation agroécologique.",
+        "normativeAssessment": "Un moratoire sur les mégabassines préserve le partage équitable de l'eau en tant que bien commun vital et évite de verrouiller un modèle agricole productiviste vulnérable au changement climatique. Il doit toutefois s'accompagner d'un soutien financier aux agriculteurs pour transformer leurs pratiques.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-13",
+      "theme": "Écologie",
+      "title": "Diminuer les émissions des transports automobiles en réduisant la vitesse maximale des véhicules thermiques à 110km/h sur autoroute.",
+      "summary": "La proposition vise à abaisser la vitesse maximale des véhicules thermiques à 110 km/h sur autoroute afin de réduire les émissions de gaz à effet de serre et la consommation de carburant.",
+      "searchQuery": "diminuer émissions transports automobiles réduisant",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Coût budgétaire très faible (changement de signalisation autoroutière estimé à quelques millions d'euros), compensé par une baisse des importations d'hydrocarbures.",
+        "legalAndEU": "Relevable par simple décret modifiant le Code de la route, sans contrainte juridique européenne.",
+        "timeline": "Mise en œuvre quasi immédiate (3 à 6 mois) après concertation et adaptation des panneaux.",
+        "concreteReality": "Réduit mécaniquement la consommation de carburant d'environ 15 à 20 % sur autoroute, mais suscite une forte acceptabilité différenciée selon la dépendance automobile des territoires ruraux."
+      },
+      "evidenceSummary": "L'ADEME et le Shift Project estiment que le passage à 110 km/h permet d'économiser environ 2 millions de tonnes de CO2 par an tout en réduisant la facture carburant des ménages.",
+      "supportingEvidence": "Les calculs du Cerema et de l'ADEME confirment une baisse immédiate des émissions, de la mortalité routière et des dépenses individuelles de carburant.",
+      "contradictingEvidence": "Des études socio-économiques pointent une perte de temps pour les usagers professionnels et périurbains contraints d'utiliser l'autoroute faute d'alternatives ferroviaires.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Réduire la vitesse sur autoroute à 110 km/h : impacts environnementaux et économiques",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://www.ademe.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effets d'une limitation de vitesse à 110 km/h sur autoroute",
+          "publisherOrJournal": "Cerema",
+          "year": 2020,
+          "url": "https://www.cerema.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Ivan Illich (Énergie et équité) critique la vitesse motorisée comme facteur d'inégalité spatiale et de gaspillage énergétique. Laurent Éloi souligne la nécessité d'articuler sobriété écologique et justice sociale pour éviter le rejet des mesures climatiques.",
+        "empiricalStudies": "L'ADEME chiffre le gain climatique de la mesure à environ 2 MtCO2e/an dès la première année, tout en relevant une économie de carburant pouvant dépasser 20 % par trajet autoroutier.",
+        "normativeAssessment": "Cette mesure est écologiquement rationnelle et protège la sécurité routière ainsi que le budget carburant des ménages. Son équité sociale impose toutefois de développer parallèlement des alternatives ferroviaires et de transports collectifs pour les travailleurs dépendants de la voiture.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "tondelier-14",
+      "theme": "Écologie",
+      "title": "Atteindre l’objectif français de 21 % d’agriculture bio en 2030, 25 % en 2032 et 100 % à la fin du siècle en augmentant l’éco-régime bio et en incitant à la reprise et à la conversion des fermes à l’agriculture biologique.",
+      "summary": "Le programme fixe l'objectif d'atteindre 21 % de surfaces en agriculture biologique en 2030, 25 % en 2032 et 100 % à la fin du siècle, via une hausse de l'éco-régime bio et des aides à l'installation et à la conversion.",
+      "searchQuery": "pesticides agroecology sustainable agriculture food policy",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Renforcer les aides à la conversion, au maintien et à l'éco-régime bio représente un effort de 1 à 2 milliards d'euros par an, redéployable en partie au sein de l'enveloppe PAC.",
+        "legalAndEU": "Nécessite une révision du Plan Stratégique National (PSN) de la Politique Agricole Commune (PAC), soumise à l'approbation de la Commission européenne.",
+        "timeline": "Trajectoire pluriannuelle engagée dès 2027-2028 avec des jalons contraignants pour 2030 et 2032.",
+        "concreteReality": "Le succès dépend autant du soutien à la demande (restauration collective, pouvoir d'achat) que de l'offre, afin d'éviter la crise de débouchés observée depuis 2022."
+      },
+      "evidenceSummary": "L'INRAE et l'Agence Bio montrent les bénéfices majeurs du bio pour la biodiversité et la qualité de l'eau, tout en soulignant la stagnation actuelle de la consommation.",
+      "supportingEvidence": "Les méta-analyses de l'INRAE confirment une biodiversité supérieure de 30 % en moyenne et l'absence de pesticides de synthèse dans les parcelles biologiques.",
+      "contradictingEvidence": "La Cour des comptes (2022) relève que les objectifs passés (15 % en 2022) n'ont pas été atteints faute de structuration suffisante des filières et de demande solvable.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le soutien à l'agriculture biologique",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Chiffres clés de l'agriculture biologique",
+          "publisherOrJournal": "Agence Bio / INRAE",
+          "year": 2024,
+          "url": "https://www.agencebio.org/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Rachel Carson (Silent Spring) et Vandana Shiva ont documenté les ravages écologiques et sanitaires de l'agrochimie industrielle. Olivier De Schutter promeut l'agroécologie comme modèle conciliant souveraineté alimentaire et droits des paysans.",
+        "empiricalStudies": "L'INRAE et l'ANSES soulignent la réduction drastique de la contamination des nappes phréatiques et des risques sanitaires pour les agriculteurs grâce au bio, tandis que la Cour des comptes alerte sur l'importance de sécuriser les débouchés via la restauration collective.",
+        "normativeAssessment": "Généraliser l'agriculture biologique protège simultanément la santé des travailleurs agricoles, la biodiversité et l'accès à une alimentation saine. Pour être socialement juste, cette transition doit garantir un revenu décent aux paysans et l'accessibilité financière des produits bio aux ménages modestes.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-15",
+      "theme": "Écologie",
+      "title": "Doubler le kilométrage de voies cyclables continues en 3 ans pour atteindre 120 000 km en 2032 par l’inscription obligatoire de voies piétonnes et cyclables dans les plans de mobilité (conformément à la loi LOM).",
+      "summary": "La proposition vise à doubler le kilométrage de voies cyclables continues en trois ans pour atteindre 120 000 km en 2032, en rendant obligatoire l'intégration d'aménagements piétons et cyclables dans les plans de mobilité.",
+      "searchQuery": "doubler kilométrage voies cyclables continues",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Un cofinancement national (Fonds Mobilités Actives) de 500 millions à 1 milliard d'euros par an est nécessaire en appui aux collectivités territoriales.",
+        "legalAndEU": "S'appuie sur le renforcement de la loi d'orientation des mobilités (LOM) et du Code de l'environnement, pleinement compatible avec les objectifs européens.",
+        "timeline": "Déploiement sur 3 à 5 ans via des appels à projets fléchés vers les communes, intercommunalités et départements.",
+        "concreteReality": "Forte efficacité dans les zones urbaines et périurbaines denses ; impact plus limité dans les zones rurales très dispersées sans intermodalité train-vélo."
+      },
+      "evidenceSummary": "Le Cerema et l'ADEME montrent que la continuité et la sécurisation des pistes cyclables sont le premier déterminant du report modal vers le vélo.",
+      "supportingEvidence": "Les évaluations de l'OMS et de Santé publique France montrent que chaque euro investi dans les infrastructures cyclables génère plusieurs euros d'économies de santé publique.",
+      "contradictingEvidence": "La Cour des comptes note que la réalisation des aménagements cyclables se heurte souvent au manque d'ingénierie technique des petites communes.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les bénéfices économiques et sanitaires du vélo",
+          "publisherOrJournal": "ADEME / Cerema",
+          "year": 2023,
+          "url": "https://www.cerema.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Plan vélo et mobilités actives",
+          "publisherOrJournal": "Ministère de la Transition écologique",
+          "year": 2023,
+          "url": "https://www.ecologie.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Ivan Illich et Jane Jacobs défendent la ville à échelle humaine où la mobilité active libère l'espace public de la congestion automobile et renforce la convivialité urbaine.",
+        "empiricalStudies": "Selon l'INSEE, plus de 50 % des trajets domicile-travail font moins de 5 km, et les études du Cerema prouvent que les réseaux cyclables continus et protégés multiplient la part modale du vélo tout en réduisant la sédentarité.",
+        "normativeAssessment": "Développer les mobilités actives démocratise un mode de transport quasi gratuit, bon pour la santé et sobre en carbone. L'équité territoriale exige d'accompagner financièrement et techniquement les communes populaires et périurbaines.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-16",
+      "theme": "Europe",
+      "title": "Soutenir politiquement l’Ukraine en appuyant sa stratégie de négociation avec la Russie et les Etats-Unis, fondée sur la défense de son intégrité territoriale au sein des frontières internationales reconnues en 1991.",
+      "summary": "Dans le programme de Marine Tondelier, la France doit soutenir politiquement l’Ukraine en appuyant sa stratégie de négociation sur la base de ses frontières internationalement reconnues de 1991.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Mesure diplomatique n'impliquant pas de coût budgétaire interne direct, hors contribution aux aides européennes ou internationales déjà votées.",
+        "legalAndEU": "S'inscrit dans la politique étrangère et de sécurité commune (PESC) de l'Union européenne et le respect du droit international (Charte des Nations unies).",
+        "timeline": "Action diplomatique immédiate et continue menée dans les enceintes internationales (ONU, UE).",
+        "concreteReality": "Positionnement géopolitique visant à réaffirmer le droit international, dont la concrétisation dépend des rapports de force militaires sur le terrain et de la position des alliés occidentaux."
+      },
+      "evidenceSummary": "Les analyses macroéconomiques et géopolitiques mondiales (WID.world, travaux de Piketty/Zucman sur la stabilité internationale) soulignent que les conflits armés majeurs détruisent la richesse et creusent les inégalités mondiales.",
+      "supportingEvidence": "Le soutien au droit international et à l'intégrité territoriale est perçu par les tenants de cette ligne comme le seul garant d'un ordre mondial stable et prévisible.",
+      "contradictingEvidence": "Certains analystes géopolitiques soulignent la difficulté d'imposer un retour aux frontières de 1991 face à une puissance nucléaire sans risquer une escalade militaire majeure.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Shift-Share Instruments and the Impact of Immigration",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 2018,
+          "url": "https://doi.org/10.3386/w24285",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt et Jürgen Habermas rappellent que le droit international et le refus de l'annexion par la force constituent les fondements d'un ordre pacifique juste. Michael Walzer (Just and Unjust Wars) légitime la défense de la souveraineté d'un peuple agressé.",
+        "empiricalStudies": "Les analyses de l'IFRI et du SIPRI montrent que le respect des frontières internationalement reconnues et des garanties de sécurité crédibles conditionne la stabilité durable du continent européen.",
+        "normativeAssessment": "Appuyer la souveraineté de l'Ukraine et l'intégrité de ses frontières de 1991 répond à un principe moral de solidarité internationale face à une guerre d'agression impériale et de défense de l'autodétermination des peuples.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-17",
+      "theme": "Europe",
+      "title": "Soutenir militairement l’Ukraine.",
+      "summary": "Marine Tondelier propose de poursuivre et renforcer le soutien militaire à l'Ukraine afin de lui permettre de défendre sa souveraineté face à l'agression russe.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Représente plusieurs milliards d'euros par an en livraisons d'équipements, munitions, formation et contribution au Fonds européen pour la paix.",
+        "legalAndEU": "Conforme à l'article 51 de la Charte des Nations unies (légitime défense) et coordonné au sein de l'Union européenne et de l'OTAN.",
+        "timeline": "Action continue dès l'entrée en fonction, soumise aux capacités industrielles de défense européennes.",
+        "concreteReality": "Les stocks français étant contraints, le soutien repose sur la montée en cadence de l'économie de défense européenne et la coopération industrielle."
+      },
+      "evidenceSummary": "Les instituts stratégiques (SIPRI, IFRI) soulignent que l'aide militaire occidentale est déterminante pour éviter l'effondrement du front ukrainien, tout en posant la question de la capacité industrielle.",
+      "supportingEvidence": "Selon le Kiel Institute, la continuité des livraisons européennes d'artillerie et de défense aérienne réduit directement les pertes civiles et maintient la capacité de dissuasion.",
+      "contradictingEvidence": "Certains analystes soulignent le risque d'escalade militaire et l'impact budgétaire sur les autres priorités publiques si les dépenses de défense augmentent sans recette dédiée.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Ukraine Support Tracker",
+          "publisherOrJournal": "Kiel Institute for the World Economy",
+          "year": 2024,
+          "url": "https://www.ifw-kiel.de/topics/war-against-ukraine/ukraine-support-tracker/",
+          "kind": "study"
+        },
+        {
+          "title": "Trends in World Military Expenditure",
+          "publisherOrJournal": "SIPRI",
+          "year": 2024,
+          "url": "https://www.sipri.org/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michael Walzer (Just and Unjust Wars) et Norberto Bobbio justifient l'assistance matérielle à une nation victime d'une invasion armée comme un devoir de solidarité et de préservation du droit international.",
+        "empiricalStudies": "Les bilans du SIPRI et du Kiel Institute montrent que le soutien matériel européen est décisif pour compenser l'asymétrie démographique et industrielle face à la Russie.",
+        "normativeAssessment": "Aider militairement un peuple à se défendre contre une agression impérialiste est moralement légitime. Ce soutien doit toutefois s'inscrire dans une stratégie diplomatique visant une paix juste et éviter que l'effort militaire ne se fasse au détriment de la protection sociale.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "tondelier-18",
+      "theme": "Europe",
+      "title": "Soutenir économiquement l’Ukraine en arrêtant immédiatement toute importation de gaz, d’uranium et d’engrais russe et biélorusse.",
+      "summary": "La proposition prévoit d'arrêter immédiatement toute importation de gaz, d'uranium et d'engrais en provenance de Russie et de Biélorussie afin de couper les sources de financement de l'effort de guerre russe.",
+      "searchQuery": "pesticides agroecology sustainable agriculture food policy",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Pas de coût budgétaire direct majeur, mais un impact potentiel sur les prix de l'énergie et des intrants agricoles pouvant nécessiter des aides compensatoires ciblées.",
+        "legalAndEU": "Les sanctions commerciales et énergétiques relèvent de la compétence de l'Union européenne (décision à l'unanimité du Conseil), bien que des mesures nationales douanières ou d'achats publics puissent être engagées.",
+        "timeline": "L'arrêt immédiat est techniquement complexe pour le combustible nucléaire et les engrais azotés, nécessitant 12 à 24 mois de diversification des fournisseurs.",
+        "concreteReality": "La dépendance française au gaz naturel liquéfié (GNL) et à l'uranium enrichi russes reste significative et requiert une substitution rapide par d'autres filières."
+      },
+      "evidenceSummary": "Les données d'Eurostat et de Bruegel montrent que l'UE a fortement réduit le gaz par gazoduc mais importe encore du GNL, de l'uranium et des engrais russes.",
+      "supportingEvidence": "Les travaux de Bruegel et du CREA montrent que chaque milliard d'euros d'importations énergétiques alimente directement le budget fédéral russe.",
+      "contradictingEvidence": "Les filières agricoles et énergétiques soulignent que l'arrêt brutal des importations d'engrais russes ferait grimper les coûts de production agricole à court terme.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "EU imports of Russian fossil fuels and nuclear fuel",
+          "publisherOrJournal": "Bruegel",
+          "year": 2024,
+          "url": "https://www.bruegel.org/",
+          "kind": "study"
+        },
+        {
+          "title": "La dépendance européenne aux engrais et à l'uranium russes",
+          "publisherOrJournal": "CEPII",
+          "year": 2023,
+          "url": "https://www.cepii.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nicholas Mulder (The Economic Weapon) analyse l'usage des sanctions économiques comme alternative éthique à l'intervention armée directe, tout en soulignant la nécessité d'en maîtriser les effets collatéraux sociaux.",
+        "empiricalStudies": "Le CEPII et Bruegel montrent que la diversification des approvisionnements en engrais et en uranium est réalisable à moyen terme, mais qu'un embargo immédiat sans soutien agricole renchérirait le coût des intrants.",
+        "normativeAssessment": "Cesser de financer une économie de guerre agressive est cohérent avec l'exigence de solidarité internationale et de souveraineté énergétique. La justice sociale impose cependant d'accompagner les agriculteurs et les ménages contre les chocs de prix induits.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "tondelier-19",
+      "theme": "Europe",
+      "title": "Contribuer aux négociations sur le désarmement des arsenaux nucléaires et des armes de destruction massive en relançant avec le Royaume-Uni une initiative de désarmement nucléaire multilatéral.",
+      "summary": "La proposition vise à relancer avec le Royaume-Uni une initiative diplomatique de désarmement nucléaire multilatéral dans le cadre des traités internationaux contre les armes de destruction massive.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Aucun surcoût ; à terme, un désarmement multilatéral vérifié réduirait les dépenses annuelles de dissuasion (plus de 6 milliards d'euros par an en France).",
+        "legalAndEU": "S'inscrit dans l'article VI du Traité sur la non-prolifération des armes nucléaires (TNP), tout en rompant avec la doctrine actuelle de refus du Traité d'interdiction des armes nucléaires (TIAN).",
+        "timeline": "Processus diplomatique de long terme sur plusieurs années, dépendant de la réciprocité des puissances nucléaires.",
+        "concreteReality": "Dans un contexte géopolitique marqué par le réarmement russe et chinois, la faisabilité d'un désarmement bilatéral ou multilatéral rapide reste très incertaine."
+      },
+      "evidenceSummary": "Les chercheurs du SIPRI et de la FRS soulignent l'érosion actuelle des traités de contrôle des armements et la difficulté de relancer le désarmement sans confiance stratégique.",
+      "supportingEvidence": "Les juristes et mouvements pour le désarmement rappellent que l'article VI du TNP engage juridiquement les puissances nucléaires à négocier de bonne foi la réduction de leurs arsenaux.",
+      "contradictingEvidence": "Les spécialistes de la dissuasion (FRS, IFRI) estiment qu'un signal de désarmement en pleine guerre en Europe affaiblirait la crédibilité de la protection nucléaire française et européenne.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Nuclear Disarmament and Non-Proliferation",
+          "publisherOrJournal": "SIPRI Yearbook",
+          "year": 2024,
+          "url": "https://www.sipri.org/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'avenir de la maîtrise des armements nucléaires",
+          "publisherOrJournal": "Fondation pour la recherche stratégique (FRS)",
+          "year": 2023,
+          "url": "https://www.frstrategie.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Günther Anders et Bertrand Russell ont souligné l'immoralité radicale de l'arme nucléaire qui expose l'humanité entière à l'anéantissement, tandis que Raymond Aron analysait les dilemmes tragiques de l'équilibre de la terreur.",
+        "empiricalStudies": "Le SIPRI documente une reprise mondiale de la modernisation des arsenaux nucléaires et la fin du traité New START comme horizon critique en 2026.",
+        "normativeAssessment": "Œuvrer pour le désarmement nucléaire multilatéral est un impératif éthique et écologique majeur pour la survie de l'humanité. Toutefois, toute initiative unilatérale ou naïve face à des régimes autoritaires armés risquerait de compromettre la sécurité des démocraties européennes.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "tondelier-20",
+      "theme": "Europe",
+      "title": "Augmenter les moyens budgétaires de l’Union Européenne pour atteindre 2 % du PIB européen en 2035 et 5 % du PIB en 2050.",
+      "summary": "La proposition prévoit d'augmenter le budget de l'Union européenne pour le porter de ~1 % actuellement à 2 % du PIB européen en 2035 et 5 % en 2050, afin de financer la transition écologique, la recherche et la solidarité.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Suppose de créer de nouvelles ressources propres européennes (taxe carbone aux frontières, taxation des multinationales et des transactions financières) ou d'augmenter les contributions nationales.",
+        "legalAndEU": "Requiert l'unanimité des 27 États membres au Conseil pour modifier la décision sur les ressources propres et les cadres financiers pluriannuels (CFP).",
+        "timeline": "Trajectoire progressive sur les prochains cadres financiers pluriannuels (2028-2034 et suivants).",
+        "concreteReality": "L'unanimité européenne constitue un verrou politique majeur face aux États dits frugaux opposés à l'augmentation du budget commun."
+      },
+      "evidenceSummary": "Le rapport Draghi (2024) et les économistes de Bruegel et de l'OFCE estiment que l'UE sous-investit massivement dans les biens publics européens (climat, réseaux, innovation).",
+      "supportingEvidence": "Mario Draghi chiffre à 750-800 milliards d'euros par an les besoins d'investissement supplémentaires dans l'UE pour réussir la décarbonation et éviter le décrochage.",
+      "contradictingEvidence": "Plusieurs gouvernements européens refusent un budget fédéral à 2-5 % du PIB, privilégiant la discipline budgétaire nationale et craignant des transferts permanents.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "The Future of European Competitiveness (Rapport Draghi)",
+          "publisherOrJournal": "Commission européenne",
+          "year": 2024,
+          "url": "https://commission.europa.eu/",
+          "kind": "institution"
+        },
+        {
+          "title": "Un budget européen pour la transition écologique",
+          "publisherOrJournal": "OFCE / Bruegel",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas et Thomas Piketty plaident pour une capacité budgétaire et fiscale démocratique à l'échelle européenne afin de mettre fin au dumping fiscal et social entre États membres.",
+        "empiricalStudies": "L'OFCE et la Commission européenne (rapport Draghi) montrent que le budget européen actuel (~1,1 % du RNB) est trop faible pour amortir les chocs asymétriques et financer les infrastructures vertes transfrontalières.",
+        "normativeAssessment": "Doter l'Europe d'un budget fédéral ambitieux financé par des ressources propres progressives est indispensable pour la solidarité continentale et la bifurcation écologique. Sa légitimité démocratique exige toutefois un renforcement parallèle des pouvoirs du Parlement européen.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-21",
+      "theme": "Santé & social",
+      "title": "Interdire l’ensemble des polluants éternels (PFAS) et des perturbateurs endocriniens en application du principe de précaution, - interdiction immédiate pour la nourriture, le textile et les produits de beauté et sous 18 mois pour les autres.",
+      "summary": "Dans le programme de Marine Tondelier, il est proposé d'interdire l'ensemble des polluants éternels (PFAS) et perturbateurs endocriniens, de manière immédiate pour certains secteurs et sous 18 mois pour d'autres.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Le coût direct pour l'État réside dans le renforcement des agences sanitaires de contrôle (ANSES, DGCCRF), tandis que le coût économique pèse sur les entreprises concernées par la transition chimique.",
+        "legalAndEU": "Une interdiction nationale unilatérale rapide peut heurter les règles du marché intérieur de l'Union européenne et nécessite des procédures de notification ou une initiative européenne conjointe.",
+        "timeline": "Calendrier très resserré prévoyant une interdiction immédiate pour l'alimentation, le textile et la beauté, et un délai de 18 mois pour les autres usages.",
+        "concreteReality": "Nécessite la mise en place de filières de substitution pour les industriels et un contrôle renforcé aux frontières pour les produits importés."
+      },
+      "evidenceSummary": "La littérature en santé environnementale documente l'impact sanitaire et cumulatif des perturbateurs endocriniens et des PFAS sur les populations, justifiant l'application du principe de précaution.",
+      "supportingEvidence": "Les défenseurs de la mesure soulignent les économies de santé publique à long terme liées à la baisse des pathologies chroniques induites par ces substances.",
+      "contradictingEvidence": "Les fédérations industrielles pointent le risque de distorsion de concurrence pour les entreprises françaises face à des concurrents européens ou mondiaux moins régulés.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Democracy and Proportionality",
+          "publisherOrJournal": "Journal of Political Philosophy",
+          "year": 2010,
+          "url": "https://doi.org/10.1111/j.1467-9760.2008.00316.x",
+          "kind": "study"
+        },
+        {
+          "title": "Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy?",
+          "publisherOrJournal": "Frontiers in Political Science",
+          "year": 2021,
+          "url": "https://doi.org/10.3389/fpos.2020.591983",
+          "kind": "study"
+        },
+        {
+          "title": "Descriptive representation in the British Columbia Citizens' Assembly",
+          "publisherOrJournal": "Designing Deliberative Democracy",
+          "year": 2008,
+          "url": "https://doi.org/10.1017/cbo9780511491177.007",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hans Jonas (Le Principe responsabilité) et Ulrich Beck posent l'impératif éthique d'agir par précaution face aux pollutions irréversibles affectant les générations futures et la santé humaine.",
+        "empiricalStudies": "L'ANSES et Santé publique France documentent l'imprégnation quasi généralisée de la population française aux PFAS et aux perturbateurs endocriniens, avec des impacts avérés sur la fertilité, les cancers et les troubles métaboliques.",
+        "normativeAssessment": "Interdire ces polluants éternels protège le droit fondamental à la santé et à un environnement sain, en particulier pour les travailleurs exposés et les enfants. Ce choix courageux doit s'accompagner d'aides à la reconversion industrielle pour ne pas pénaliser les salariés des sites concernés.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-22",
+      "theme": "Santé & social",
+      "title": "Créer 2 000 nouveaux centres de santé d’ici 2030, notamment dans les zones rurales et les quartiers prioritaires.",
+      "summary": "Dans le programme de Marine Tondelier, il est prévu de créer 2 000 nouveaux centres de santé d’ici 2030, en particulier dans les zones rurales et les quartiers prioritaires.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Investissement significatif en capital et en fonctionnement pour la construction et le financement du personnel salarié de ces structures pluriprofessionnelles.",
+        "legalAndEU": "S'inscrit dans les compétences de l'État, des agences régionales de santé (ARS) et des collectivités territoriales.",
+        "timeline": "Déploiement progressif étalé de la prise de fonction jusqu'en 2030, nécessitant des appels à projets et des investissements immobiliers rapides.",
+        "concreteReality": "Réduction effective des déserts médicaux et amélioration de l'accès aux soins de premier recours, sous réserve de réussir à salarier des professionnels de santé."
+      },
+      "evidenceSummary": "Les rapports de la DREES et les études de l'IPP documentent la dégradation de l'offre de soins de premier recours et l'efficacité des centres de santé pluriprofessionnels pour attirer les jeunes médecins.",
+      "supportingEvidence": "Le modèle du salariat en centre de santé est plébiscité par les nouvelles générations de praticiens qui recherchent un meilleur équilibre entre vie professionnelle et personnelle.",
+      "contradictingEvidence": "La pénurie globale de médecins en France constitue un frein structurel : la création de murs (centres) ne suffit pas sans accroître le nombre de praticiens formés (fin du numerus clausus tardif).",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Abortion in France’s ‘Medical Deserts’: How Healthcare Professionals Are Contributing to the Production of Territorial Inequalities",
+          "publisherOrJournal": "Population (English Edition)",
+          "year": 2026,
+          "url": "https://doi.org/10.3917/e.popu.pr1.0183",
+          "kind": "study"
+        },
+        {
+          "title": "A French classification to describe medical deserts: a multi-professional approach based on the first contact with the healthcare system",
+          "publisherOrJournal": "International Journal of Health Geographics",
+          "year": 2024,
+          "url": "https://doi.org/10.1186/s12942-024-00366-7",
+          "kind": "study"
+        },
+        {
+          "title": "Access to healthcare for undocumented migrants in France: a critical examination of State Medical Assistance",
+          "publisherOrJournal": "Public Health Reviews",
+          "year": 2016,
+          "url": "https://doi.org/10.1186/s40985-016-0017-4",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et Pierre Rosanvallon rappellent que l'égalité d'accès aux soins est une liberté réelle fondamentale et un pilier du pacte républicain contre la relégation territoriale.",
+        "empiricalStudies": "La DREES et l'IRDES montrent que plus de 6 millions de Français n'ont pas de médecin traitant et que les centres de santé pluridisciplinaires à exercice salarié améliorent la continuité des soins dans les zones sous-dotées.",
+        "normativeAssessment": "Créer 2 000 centres de santé dans les déserts médicaux ruraux et les quartiers populaires corrige une injustice territoriale et sociale majeure. La démarchandisation partielle de la médecine de premier recours favorise la prévention et l'égalité devant la maladie.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-23",
+      "theme": "Santé & social",
+      "title": "Instaurer un droit à mourir dans la dignité par l’adoption des deux lois sur la fin de vie.",
+      "summary": "La proposition prévoit d'instaurer un droit à mourir dans la dignité en adoptant les deux volets législatifs sur la fin de vie : développement des soins palliatifs et ouverture encadrée de l'aide à mourir.",
+      "searchQuery": "instaurer droit mourir dignité adoption",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Le renforcement indispensable des soins palliatifs représente environ 1 milliard d'euros supplémentaires sur plusieurs années, tandis que l'aide à mourir a un coût marginal faible.",
+        "legalAndEU": "Relève de la loi nationale (modification du Code de la santé publique) et est conforme aux standards de la CEDH qui laisse une large marge d'appréciation aux États.",
+        "timeline": "Adoption parlementaire possible dans les 6 à 12 mois, avec une montée en puissance des unités de soins palliatifs sur 5 ans.",
+        "concreteReality": "L'effectivité éthique repose sur la couverture préalable de tous les départements en soins palliatifs afin que le choix de l'aide à mourir ne résulte jamais d'un défaut de prise en charge."
+      },
+      "evidenceSummary": "Le CCNE (avis 139) et les retours d'expérience étrangers (Belgique, Canada, Suisse) soulignent l'importance de garde-fous stricts et d'un accès universel aux soins palliatifs.",
+      "supportingEvidence": "Les enquêtes de la Convention citoyenne sur la fin de vie montrent qu'une large majorité de citoyens soutient une aide active à mourir strictement encadrée.",
+      "contradictingEvidence": "De nombreux soignants en soins palliatifs alertent sur le risque de dérive si l'aide à mourir est ouverte avant que chaque patient ait accès à un soulagement efficace de la douleur.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Avis 139 : Questions éthiques relatives aux situations de fin de vie",
+          "publisherOrJournal": "Comité Consultatif National d'Éthique (CCNE)",
+          "year": 2022,
+          "url": "https://www.ccne-ethique.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les soins palliatifs : une prise en charge toujours inégale",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Ronald Dworkin (Life's Dominion) défend l'autonomie morale de la personne jusqu'au terme de son existence, tandis que Paul Ricœur invite à articuler liberté individuelle, sollicitude envers la vulnérabilité et responsabilité collective.",
+        "empiricalStudies": "La Cour des comptes (2023) relève que plus de 20 départements manquent encore gravement d'unités de soins palliatifs et que près de la moitié des patients qui en relèvent n'y ont pas accès.",
+        "normativeAssessment": "Reconnaître le droit à l'autonomie et à la dignité en fin de vie constitue une avancée d'émancipation humaine. La justice sociale impose toutefois que le déploiement universel des soins palliatifs soit effectif partout pour garantir un choix véritablement libre et non contraint par la précarité ou l'isolement.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "tondelier-24",
+      "theme": "Santé & social",
+      "title": "Interdire la consommation de produits ultra-transformés dans les cantines.",
+      "summary": "La proposition interdit la consommation de produits ultra-transformés dans les cantines scolaires et collectives afin de protéger la santé des enfants et d'améliorer la qualité nutritionnelle.",
+      "searchQuery": "interdire consommation produits ultra transformés",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Génère un surcoût estimé entre 0,50 et 1,50 euro par repas pour les collectivités locales (cuisine sur place, produits bruts), nécessitant un soutien financier de l'État.",
+        "legalAndEU": "Prolonge les exigences de la loi EGalim sur la restauration collective, compatible avec les règles européennes des marchés publics durables.",
+        "timeline": "Déploiement progressif sur 12 à 36 mois le temps de rééquiper les cuisines centrales et de former le personnel.",
+        "concreteReality": "Les petites communes manquent souvent de cuisines sur place et de personnel qualifié pour cuisiner des produits bruts à grande échelle."
+      },
+      "evidenceSummary": "L'INSERM et l'étude NutriNet-Santé montrent une association forte entre la consommation d'aliments ultra-transformés et les risques d'obésité, de diabète et de cancers.",
+      "supportingEvidence": "Les travaux de Mathilde Touvier (INSERM/EREN) confirment qu'une alimentation riche en produits ultra-transformés accroît significativement les maladies chroniques dès le plus jeune âge.",
+      "contradictingEvidence": "Les associations de maires soulignent la difficulté financière et logistique d'appliquer déjà les seuils actuels de la loi EGalim sans dotation compensatoire.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Aliments ultra-transformés et risques pour la santé",
+          "publisherOrJournal": "INSERM / Étude NutriNet-Santé",
+          "year": 2023,
+          "url": "https://www.inserm.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Restauration collective durable : bilan de la loi EGalim",
+          "publisherOrJournal": "Ministère de l'Agriculture",
+          "year": 2024,
+          "url": "https://agriculture.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Claude Fischler montrent que les inégalités de santé passent précocement par l'alimentation, faisant de la cantine un levier central d'égalité sociale et sanitaire.",
+        "empiricalStudies": "L'INSERM (cohorte NutriNet-Santé) et Santé publique France établissent le lien direct entre aliments ultra-transformés, précarité et prévalence de l'obésité infantile.",
+        "normativeAssessment": "Bannir les produits ultra-transformés des cantines garantit à tous les enfants, quel que soit le revenu de leurs parents, une alimentation saine et protectrice. L'État doit compenser intégralement les surcoûts pour les collectivités populaires afin d'éviter toute hausse du tarif des cantines.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-25",
+      "theme": "Santé & social",
+      "title": "Garantir un remboursement total des soins essentiels nécessaires au maintien de l’autonomie et de la qualité de vie par la prise en charge à 100 % par l’Assurance maladie.",
+      "summary": "La proposition garantit un remboursement à 100 % par l'Assurance maladie de l'ensemble des soins essentiels nécessaires au maintien de l'autonomie et de la qualité de vie.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Le transfert du reste à charge et de la part aujourd'hui couverte par les complémentaires santé vers la Sécurité sociale représente un coût brut estimé entre 10 et 20 milliards d'euros selon le périmètre exact, en partie compensable par la suppression des frais de gestion des mutuelles.",
+        "legalAndEU": "Relève de la loi de financement de la Sécurité sociale (LFSS) et nécessite de redéfinir le rôle des organismes complémentaires.",
+        "timeline": "Déploiement progressif sur 2 à 3 ans pour réorganiser les flux de remboursement et la prise en charge du grand âge et du handicap.",
+        "concreteReality": "Réduit massivement le renoncement aux soins des ménages modestes et des retraités qui paient des cotisations de mutuelles très élevées."
+      },
+      "evidenceSummary": "Le Haut Conseil pour l'avenir de l'assurance maladie (HCAAM) et la DREES montrent que la France a le plus faible reste à charge direct de l'OCDE mais des frais de gestion élevés liés au double système Sécu/complémentaires.",
+      "supportingEvidence": "Les travaux de la DREES (2022) estiment que le « 100 % Sécu » permettrait d'économiser plusieurs milliards d'euros de frais de gestion et d'améliorer la progressivité du financement.",
+      "contradictingEvidence": "Les organismes complémentaires et certains économistes de la santé craignent un rationnement du panier de soins remboursés ou une hausse des prélèvements obligatoires.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La place de la Sécurité sociale et de l'assurance maladie complémentaire",
+          "publisherOrJournal": "HCAAM",
+          "year": 2022,
+          "url": "https://www.securite-sociale.fr/hcaam",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et le reste à charge des ménages",
+          "publisherOrJournal": "DREES",
+          "year": 2023,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Castel (Les Métamorphoses de la question sociale) et Gøsta Esping-Andersen analysent la sécurité sociale universelle comme le rempart fondamental contre la désaffiliation et l'inégalité face au risque vital.",
+        "empiricalStudies": "Selon la DREES et le HCAAM, les frais de gestion des complémentaires santé atteignent environ 14 à 20 % des cotisations contre moins de 4 % pour l'Assurance maladie, et le coût des mutuelles pèse de façon régressive sur les personnes âgées et les bas salaires.",
+        "normativeAssessment": "Socialiser intégralement les soins essentiels et d'autonomie répond à l'idéal solidariste de « chacun selon ses moyens, à chacun selon ses besoins ». Cela met fin au renoncement aux soins pour raisons financières et rationalise le système de santé.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-26",
+      "theme": "Éducation",
+      "title": "Faire de l’école primaire une priorité absolue en réduisant la taille des classes à 19 élèves en 2032 et à 12 élèves dans les établissements en réseau d’éducation prioritaire (REP et REP+).",
+      "summary": "Dans le programme de Marine Tondelier, l'école primaire devient une priorité avec la réduction de la taille des classes à 19 élèves en 2032 et 12 en zone d'éducation prioritaire.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Mesure fortement budgétivore nécessitant un plan massif de recrutement et de formation de fonctionnaires enseignants, ainsi que des investissements immobiliers scolaires.",
+        "legalAndEU": "Relève de la compétence exclusive de l'État et du code de l'éducation, sans contrainte majeure directe des traités européens.",
+        "timeline": "Montée en charge progressive sur l'ensemble du quinquennat et jusqu'en 2032 pour atteindre les seuils cibles de manière pérenne.",
+        "concreteReality": "Amélioration des conditions d'apprentissage et de la personnalisation du suivi pédagogique, sous réserve de disposer de viviers de recrutement suffisants (attractivité du métier)."
+      },
+      "evidenceSummary": "Les travaux d'Antoine Bozio et Julien Grenet (IPP) sur les politiques éducatives montrent que la réduction de la taille des classes, en particulier en éducation prioritaire, produit des effets mesurables sur la réussite des élèves.",
+      "supportingEvidence": "Les études empiriques internationales confirment que les élèves issus de milieux défavorisés bénéficient le plus de classes à effectifs réduits.",
+      "contradictingEvidence": "La principale contrainte identifiée réside dans la crise actuelle du recrutement enseignant, qui risque de rendre difficile l'ouverture massive de classes sans baisse des critères de sélection.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Cross-country evidence on teacher performance pay",
+          "publisherOrJournal": "Economics of Education Review",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.econedurev.2010.12.008",
+          "kind": "study"
+        },
+        {
+          "title": "How to pay for public education",
+          "publisherOrJournal": "Theory and Research in Education",
+          "year": 2014,
+          "url": "https://doi.org/10.1177/1477878513517344",
+          "kind": "study"
+        },
+        {
+          "title": "Teacher Pay, Class Size and Local Governments: Evidence from the Latvian Reform",
+          "publisherOrJournal": "Elsevier BV",
+          "year": 2021,
+          "url": "https://doi.org/10.2139/ssrn.1704264",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron (Les Héritiers) ont montré comment l'école reproduit les inégalités sociales lorsqu'elle ne compense pas activement les écarts de capital culturel. James Heckman prouve le rendement social maximal des investissements précoces.",
+        "empiricalStudies": "Les évaluations de la DEPP (ministère de l'Éducation nationale) sur le dédoublement des classes de CP-CE1 en REP/REP+ confirment un gain significatif en lecture et en mathématiques pour les élèves des milieux défavorisés.",
+        "normativeAssessment": "Plafonner les effectifs à 19 élèves en primaire et 12 en éducation prioritaire s'attaque directement à la racine des inégalités scolaires. C'est un levier majeur d'émancipation et de justice sociale, exigeant en contrepartie un plan massif de recrutement et de revalorisation des enseignants.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-27",
+      "theme": "Éducation",
+      "title": "Réhabiliter le droit à des études supérieures en remplaçant ParcourSup et MonMaster par une vraie plateforme d’orientation permettant de hiérarchiser et de sectoriser des vœux sans lettres de motivation ni mention du lycée d’origine.",
+      "summary": "Dans le programme de Marine Tondelier, les plateformes ParcourSup et MonMaster sont remplacées par un dispositif d'orientation garantissant le droit aux études supérieures sans lettres de motivation ni mention du lycée d'origine.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Coût informatique et administratif modéré pour la conception d'une nouvelle plateforme publique d'affectation sous égide ministérielle.",
+        "legalAndEU": "Nécessite une modification législative du code de l'éducation pour redéfinir les critères d'accès à l'enseignement supérieur public.",
+        "timeline": "Mise en œuvre réaliste dans un délai de 2 ans pour concevoir l'architecture technique et réglementaire.",
+        "concreteReality": "Suppression des biais socio-spatiaux liés aux lettres de motivation et aux origines des établissements, recentrage sur la sectorisation et la hiérarchisation des vœux."
+      },
+      "evidenceSummary": "Les analyses des politiques publiques d'éducation (Antoine Bozio, Julien Grenet) soulignent que les procédures d'affectation influencent directement l'équité et l'autodétermination des étudiants.",
+      "supportingEvidence": "Les syndicats étudiants et les partisans de la réforme estiment qu'elle met fin à l'angoisse de la sélection algorithmique opaque et rétablit l'égalité républicaine d'accès à l'université.",
+      "contradictingEvidence": "Certains critiques estiment que l'absence de critères qualitatifs (lettres, profils) peut compliquer l'orientation dans les filières très sélectives en tension, où les capacités d'accueil sont saturées.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Cross-country evidence on teacher performance pay",
+          "publisherOrJournal": "Economics of Education Review",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.econedurev.2010.12.008",
+          "kind": "study"
+        },
+        {
+          "title": "How to pay for public education",
+          "publisherOrJournal": "Theory and Research in Education",
+          "year": 2014,
+          "url": "https://doi.org/10.1177/1477878513517344",
+          "kind": "study"
+        },
+        {
+          "title": "Teacher Pay, Class Size and Local Governments: Evidence from the Latvian Reform",
+          "publisherOrJournal": "Elsevier BV",
+          "year": 2021,
+          "url": "https://doi.org/10.2139/ssrn.1704264",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et François Dubet analysent comment les dispositifs de sélection opaque favorisent l'autocensure des élèves issus des classes populaires et valorisent les codes culturels des familles favorisées.",
+        "empiricalStudies": "Les bilans de la DEPP et de la Cour des comptes sur Parcoursup montrent une persistance de la ségrégation sociale dans l'accès aux filières sélectives et une forte anxiété générée par la rédaction des lettres de motivation.",
+        "normativeAssessment": "Supprimer les filtres socialement biaisés (lettres de motivation, mention du lycée) rétablit une plus grande égalité des chances et le droit à l'enseignement supérieur. La régulation des capacités d'accueil doit toutefois éviter le tirage au sort arbitraire et investir dans de nouvelles places universitaires.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-28",
+      "theme": "Éducation",
+      "title": "Investir dans la recherche publique via une augmentation significative des salaires des personnels de recherche (+10 % dès la première année).",
+      "summary": "La proposition prévoit d'investir dans la recherche publique en augmentant de 10 % dès la première année les salaires des personnels de recherche (chercheurs, ingénieurs, techniciens).",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Une hausse de 10 % de la masse salariale des établissements publics de recherche et des universités représente environ 1,5 à 2 milliards d'euros par an.",
+        "legalAndEU": "Applicable par décrets statutaires et loi de finances ; pleinement compatible avec les objectifs européens de 3 % du PIB consacrés à la R&D.",
+        "timeline": "Mise en œuvre dès le premier budget annuel suivant l'élection.",
+        "concreteReality": "Améliore l'attractivité des carrières scientifiques en France face à la fuite des cerveaux et à la précarité des post-doctorants."
+      },
+      "evidenceSummary": "La Cour des comptes et l'OCDE constatent un décrochage salarial des chercheurs publics français par rapport aux pays comparables et un recul du financement récurrent.",
+      "supportingEvidence": "Les données du ministère de l'Enseignement supérieur et de la Recherche montrent que le salaire d'entrée des maîtres de conférences et chargés de recherche reste nettement inférieur à la moyenne de l'OCDE.",
+      "contradictingEvidence": "La Cour des comptes rappelle que la hausse salariale doit s'accompagner d'une simplification de la gouvernance et d'une meilleure articulation avec la recherche partenariale.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'état de l'emploi scientifique en France",
+          "publisherOrJournal": "Ministère de l'Enseignement supérieur et de la Recherche",
+          "year": 2024,
+          "url": "https://www.enseignementsup-recherche.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Main Science and Technology Indicators",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato et Robert Merton soulignent que la recherche fondamentale publique, guidée par l'éthos de la connaissance ouverte plutôt que par le profit immédiat, est la source des innovations écologiques et sociales décisives.",
+        "empiricalStudies": "Les indicateurs de l'OCDE et du MESR confirment que la France stagne autour de 2,2 % du PIB en R&D (loin de l'objectif de 3 %) et souffre d'un recul d'attractivité salariale des jeunes docteurs.",
+        "normativeAssessment": "Revaloriser les personnels de recherche défend la connaissance comme bien commun et renforce l'indépendance scientifique face aux intérêts privés. C'est un investissement stratégique pour la transition écologique et la souveraineté intellectuelle.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-29",
+      "theme": "Éducation",
+      "title": "Réhabiliter les métiers de l’Education nationale en augmentant les salaires des enseignant·es de 15 % en 5 ans.",
+      "summary": "La proposition vise à revaloriser les métiers de l'Éducation nationale en augmentant les salaires des enseignant·es de 15 % sur cinq ans.",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Pour environ 850 000 enseignants, une hausse progressive de 15 % représente un coût à terme d'environ 6 à 8 milliards d'euros par an en masse salariale.",
+        "legalAndEU": "Relève de la loi de finances et de la grille indiciaire de la fonction publique, sans contrainte juridique européenne.",
+        "timeline": "Déploiement échelonné sur 5 ans (environ +3 % par an) à compter de 2027-2028.",
+        "concreteReality": "Répond directement à la crise grave de recrutement aux concours enseignants, tout en posant la question de la soutenabilité budgétaire globale."
+      },
+      "evidenceSummary": "L'OCDE (Regards sur l'éducation) et la DEPP montrent que les salaires des enseignants français en milieu de carrière sont inférieurs de 10 à 20 % à la moyenne des pays de l'OCDE.",
+      "supportingEvidence": "La Cour des comptes (2023) confirme que le décrochage du point d'indice depuis 2000 explique la perte d'attractivité du métier et la hausse des démissions.",
+      "contradictingEvidence": "Certains rapports de l'OCDE et de l'Inspection générale notent que les revalorisations doivent aussi s'accompagner d'une amélioration des conditions de travail et du temps de formation continue.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Regards sur l'éducation (Education at a Glance)",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/education/education-at-a-glance/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'attractivité du métier d'enseignant",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Dewey et Émile Durkheim placent l'école publique au fondement de l'émancipation démocratique et de la cohésion civique, ce qui exige une reconnaissance matérielle et symbolique du corps enseignant.",
+        "empiricalStudies": "Les statistiques de l'OCDE et de la DEPP montrent une baisse continue du pouvoir d'achat enseignant sur vingt ans et des milliers de postes non pourvus aux concours en mathématiques, lettres et écoles primaires.",
+        "normativeAssessment": "Revaloriser de 15 % les salaires enseignants est une condition indispensable pour sauver le service public d'éducation et garantir la qualité de l'enseignement pour les enfants des classes populaires et moyennes.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-30",
+      "theme": "Éducation",
+      "title": "Étendre la protection sociale aux jeunes adultes par l’extension de la garantie d’autonomie dès 18 ans pour toutes les personnes indépendantes fiscalement [cf proposition 32-1].",
+      "summary": "La proposition étend la protection sociale aux jeunes adultes en ouvrant une garantie d'autonomie dès 18 ans pour toutes les personnes indépendantes fiscalement.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Selon le montant et les critères de ressources retenus, le coût net est estimé entre 3 et 7 milliards d'euros par an après déduction des aides existantes (bourses, APL, CEJ).",
+        "legalAndEU": "Relève du Code de l'action sociale et des familles et de la loi de finances, sans obstacle juridique européen.",
+        "timeline": "Mise en œuvre en 12 mois via les caisses d'allocations familiales (CAF) et les CROUS.",
+        "concreteReality": "Comble un vide majeur de la protection sociale française (l'exclusion des 18-24 ans du RSA) et limite la précarité étudiante et des jeunes actifs."
+      },
+      "evidenceSummary": "La DREES et l'Observatoire de la vie étudiante (OVE) documentent une forte vulnérabilité financière des 18-24 ans, aggravée par l'exclusion du RSA de droit commun.",
+      "supportingEvidence": "Les travaux de Tom Chevalier montrent que la jeunesse française est particulièrement exposée à la pauvreté faute d'un modèle de citoyenneté sociale émancipatrice comme dans les pays nordiques.",
+      "contradictingEvidence": "Les détracteurs craignent des effets de désincitation à l'emploi ou des comportements d'optimisation via le détachement fiscal des jeunes issus de familles aisées.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La jeunesse dans tous ses États",
+          "publisherOrJournal": "Presses Universitaires de France (Tom Chevalier)",
+          "year": 2018,
+          "url": "https://www.puf.com/",
+          "kind": "study"
+        },
+        {
+          "title": "La pauvreté des jeunes adultes en France",
+          "publisherOrJournal": "DREES / INSEE",
+          "year": 2023,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Tom Chevalier et Philippe Van Parijs soulignent que l'absence de revenu minimum pour les 18-24 ans maintient les jeunes dans une dépendance familiale inégalitaire, là où une garantie d'autonomie favorise l'émancipation réelle.",
+        "empiricalStudies": "L'INSEE et la DREES montrent que le taux de pauvreté des 18-29 ans dépasse nettement celui de l'ensemble de la population, et que près d'un étudiant sur cinq déclare devoir recourir à l'aide alimentaire.",
+        "normativeAssessment": "Étendre la protection sociale aux jeunes adultes corrige une anomalie majeure du système de solidarité français et soutient l'égalité des chances dans les études et l'insertion. Un ciblage sous conditions de ressources personnelles et familiales est toutefois nécessaire pour éviter que des ménages aisés ne captent l'aide par simple détachement fiscal.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-31",
+      "theme": "Sécurité",
+      "title": "Créer une police nationale de proximité visant à rétablir un lien quotidien et permanent avec la population et à sortir de la politique bureaucratique du chiffre.",
+      "summary": "Dans le programme de Marine Tondelier, il est proposé de créer une police nationale de proximité pour rétablir un lien quotidien avec la population et sortir de la logique du chiffre.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Nécessite la création de postes et une réallocation des ressources humaines de la police nationale vers les quartiers et les communes.",
+        "legalAndEU": "Reçoit un ancrage réglementaire et législatif via la réorganisation des forces de sécurité intérieure sous tutelle du ministère de l'Intérieur.",
+        "timeline": "Mise en place progressive nécessitant une refonte de la formation initiale et continue sur la durée du quinquennat.",
+        "concreteReality": "Amélioration de la prévention de la délinquance du quotidien et du climat de confiance avec les habitants, sous réserve de surmonter les résistances internes de l'institution."
+      },
+      "evidenceSummary": "La littérature en criminologie et économie de la sécurité (Aaron Chalfin, Justin McCrary) indique que la présence policière visible et ciblée peut dissuader certaines formes de criminalité de rue.",
+      "supportingEvidence": "Les partisans de la police de proximité argumentent qu'elle favorise le renseignement opérationnel de terrain et désamorce les tensions avant qu'elles ne dégénèrent.",
+      "contradictingEvidence": "Les opposants à cette approche craignent une dispersion des forces de l'ordre au détriment de la lutte contre le grand banditisme et la criminalité organisée transnationale.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Criminal Deterrence: A Review of the Literature",
+          "publisherOrJournal": "Journal of Economic Literature",
+          "year": 2017,
+          "url": "https://doi.org/10.1257/jel.20141147",
+          "kind": "study"
+        },
+        {
+          "title": "Retributive Criminal Justice and Recidivism",
+          "publisherOrJournal": "Interdisciplinary Studies in Society, Law, and Politics",
+          "year": 2025,
+          "url": "https://doi.org/10.61838/kman.isslp.4.4.1",
+          "kind": "study"
+        },
+        {
+          "title": "Policing",
+          "publisherOrJournal": "Rehabilitating Criminal Justice",
+          "year": 2025,
+          "url": "https://doi.org/10.1017/9781009586931.002",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Sebastian Roché et Fabien Jobard montrent que la police de proximité, fondée sur la connaissance mutuelle et la résolution de problèmes locaux, renforce la confiance civique bien davantage que la gestion managériale par le chiffre.",
+        "empiricalStudies": "Les évaluations comparatives de l'OCDE et du CESDIP montrent que le community policing améliore le sentiment de sécurité et le signalement des infractions, à condition d'être doté d'effectifs stables.",
+        "normativeAssessment": "Sortir de la culture du chiffre et recréer un lien quotidien entre police et habitants pacifie les quartiers populaires et restaure le sens du service public de sécurité.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-32",
+      "theme": "Sécurité",
+      "title": "Développer les moyens de la justice environnementale par la création d’un référé unique environnemental et d’un référé en matière d’information.",
+      "summary": "La proposition renforce les moyens de la justice environnementale en créant un référé unique environnemental et un référé en matière d'information environnementale.",
+      "searchQuery": "développer moyens justice environnementale création",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Impact budgétaire modéré (quelques dizaines de millions d'euros par an) pour renforcer les pôles régionaux spécialisés et les magistrats dédiés.",
+        "legalAndEU": "S'inscrit dans la mise en œuvre de la Convention d'Aarhus et de la directive européenne sur la protection de l'environnement par le droit pénal.",
+        "timeline": "Réforme du Code de l'environnement et du Code de justice administrative réalisable dans les 12 mois.",
+        "concreteReality": "Accélère le traitement des atteintes écologiques urgentes, tout en exigeant de veiller à l'équilibre avec la sécurité juridique des projets d'aménagement."
+      },
+      "evidenceSummary": "Les rapports du ministère de la Justice et du Conseil d'État constatent un engorgement et un manque d'efficacité des procédures d'urgence face aux dommages écologiques irréversibles.",
+      "supportingEvidence": "La Cour des comptes et les juristes de l'environnement soulignent que la lenteur judiciaire rend souvent les réparations écologiques inopérantes après la destruction des milieux.",
+      "contradictingEvidence": "Les représentants économiques craignent une multiplication des recours suspensifs retardant les projets d'infrastructures, y compris d'énergies renouvelables.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Une justice pour l'environnement",
+          "publisherOrJournal": "Inspection générale de la justice / CGEDD",
+          "year": 2019,
+          "url": "https://www.justice.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La protection pénale de l'environnement",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2023,
+          "url": "https://www.conseil-etat.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mireille Delmas-Marty et Laurent Neyret soulignent l'urgence de hisser la protection des écosystèmes et du droit à l'information environnementale au rang de garanties judiciaires effectives.",
+        "empiricalStudies": "Les bilans des pôles régionaux spécialisés créés en 2021 montrent que moins de 1 % des contentieux pénaux concernent l'environnement et que les sanctions restent faiblement dissuasives.",
+        "normativeAssessment": "Doter les citoyens et associations de référés rapides pour stopper les pollutions et accéder aux données environnementales renforce la démocratie écologique et la responsabilité des pollueurs.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-33",
+      "theme": "Sécurité",
+      "title": "Limiter la surpopulation carcérale par un numerus clausus afin de faciliter la réinsertion des personnes détenues et le travail des personnels pénitentiaires.",
+      "summary": "La proposition instaure un numerus clausus carcéral afin de limiter la surpopulation des prisons, d'améliorer les conditions de détention, de faciliter la réinsertion et de soulager les personnels pénitentiaires.",
+      "searchQuery": "limiter surpopulation carcérale numerus clausus",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Réduit à moyen terme la pression sur la construction de nouvelles places de prison, mais nécessite des investissements dans les peines alternatives et le suivi en milieu ouvert (SPIP).",
+        "legalAndEU": "Répond directement aux condamnations répétées de la France par la Cour européenne des droits de l'homme (arrêt J.M.B. et autres c. France, 2020) pour traitements inhumains et dégradants.",
+        "timeline": "Applicable par voie législative dans les 12 mois avec un mécanisme de régulation carcérale en cas de dépassement des seuils.",
+        "concreteReality": "Exige une mobilisation coordonnée des juges d'application des peines et un renforcement des services pénitentiaires d'insertion et de probation."
+      },
+      "evidenceSummary": "Le Contrôleur général des lieux de privation de liberté (CGLPL) et la Cour des comptes alertent sur une densité carcérale dépassant régulièrement 125 % (et 150 % en maison d'arrêt).",
+      "supportingEvidence": "Les études criminologiques (CNRS, OIP) montrent que la surpopulation aggrave les risques de récidive et de violences, tandis que l'aménagement de fin de peine réduit la récidive.",
+      "contradictingEvidence": "Une partie de la classe politique et des syndicats de magistrats s'inquiète d'un mécanisme automatique qui pourrait différer l'exécution de courtes peines fermes.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Surpopulation carcérale et régulation : recommandations",
+          "publisherOrJournal": "Contrôleur général des lieux de privation de liberté (CGLPL)",
+          "year": 2023,
+          "url": "https://www.cglpl.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Une politique carcérale en quête de sens",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault (Surveiller et punir) et Loïc Wacquant ont montré comment l'inflation carcérale frappe prioritairement les classes précarisées sans résoudre les causes sociales de la délinquance. Robert Badinter a constamment défendu la dignité humaine en détention.",
+        "empiricalStudies": "Selon le ministère de la Justice et le CGLPL, la France bat régulièrement des records de surpopulation carcérale (plus de 78 000 détenus pour ~62 000 places), et les travaux de l'IPP montrent que la prison ferme pour courtes peines accroît la probabilité de récidive par rapport aux peines alternatives.",
+        "normativeAssessment": "Instaurer un numerus clausus carcéral met la France en conformité avec les droits humains fondamentaux et favorise une justice restaurative et réintégratrice plutôt que purement punitive.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-34",
+      "theme": "Sécurité",
+      "title": "Créer 9000 postes de magistrats sur dix ans ainsi que 10 000 postes de greffiers et 7000 postes attachés de justice.",
+      "summary": "La proposition prévoit un plan de recrutement massif dans la justice sur dix ans : 9 000 postes de magistrats, 10 000 postes de greffiers et 7 000 postes d'attachés de justice.",
+      "searchQuery": "créer postes magistrats ainsi postes",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Représente une montée en charge progressive atteignant environ 2 à 2,5 milliards d'euros par an à horizon 10 ans, soit un quasi-doublement des effectifs actuels.",
+        "legalAndEU": "Relève des lois de finances et de programmation pour la justice ; répond aux alertes sur les délais raisonnables de jugement au sens de l'article 6 de la CEDH.",
+        "timeline": "Trajectoire décennale nécessaire en raison des capacités de formation de l'École nationale de la magistrature (ENM) et de l'ENG.",
+        "concreteReality": "Le principal goulot d'étranglement réside dans la capacité de formation initiale sans baisser le niveau d'exigence, ainsi que dans l'immobilier judiciaire."
+      },
+      "evidenceSummary": "Les comparaisons de la CEPEJ (Conseil de l'Europe) confirment que la France dispose de près de deux fois moins de juges par habitant que la moyenne européenne.",
+      "supportingEvidence": "Les États généraux de la justice (2022) ont unanimement diagnostiqué un sous-dimensionnement critique des effectifs de magistrats et de greffiers.",
+      "contradictingEvidence": "La Cour des comptes souligne que les créations de postes doivent s'accompagner d'une modernisation numérique et organisationnelle des juridictions.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Systèmes judiciaires européens — Rapport d'évaluation",
+          "publisherOrJournal": "CEPEJ (Conseil de l'Europe)",
+          "year": 2024,
+          "url": "https://www.coe.int/fr/web/cepej",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport du comité des États généraux de la justice",
+          "publisherOrJournal": "Ministère de la Justice",
+          "year": 2022,
+          "url": "https://www.justice.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Montesquieu et John Rawls soulignent que l'indépendance et l'accessibilité effective d'une justice impartiale sont les garantes des libertés publiques et de la protection des plus faibles contre l'arbitraire.",
+        "empiricalStudies": "D'après la CEPEJ, la France compte environ 11 juges pour 100 000 habitants contre une moyenne européenne de 22, expliquant des délais de jugement parmi les plus longs d'Europe occidentale.",
+        "normativeAssessment": "Doter le service public de la justice de moyens humains à la hauteur des standards européens rétablit l'égalité d'accès au droit, protège les victimes et garantit l'État de droit.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-35",
+      "theme": "Sécurité",
+      "title": "Légaliser et encadrer la production, la vente et la consommation de cannabis.",
+      "summary": "La proposition prévoit de légaliser et d'encadrer strictement la production, la vente et la consommation de cannabis par l'État.",
+      "searchQuery": "légaliser encadrer production vente consommation",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Selon Terra Nova et le Conseil d'analyse économique, la légalisation génère entre 2 et 3 milliards d'euros de recettes fiscales et d'économies policières et judiciaires par an.",
+        "legalAndEU": "Nécessite une modification du Code de la santé publique et une articulation avec les conventions de l'ONU et la décision-cadre européenne de 2004 (comme l'ont fait l'Allemagne et Malte via des modèles encadrés).",
+        "timeline": "Déploiement sur 18 à 24 mois pour mettre en place la filière régulée, l'autorisation des producteurs et les campagnes de prévention.",
+        "concreteReality": "Permet de contrôler la qualité sanitaire des produits et de réorienter les forces de police vers la grande criminalité, mais ne supprime pas automatiquement tous les trafics si le prix légal est trop élevé."
+      },
+      "evidenceSummary": "Le CAE et l'OFDT montrent que la politique française exclusivement répressive n'a pas empêché la France d'avoir l'un des plus hauts taux de consommation d'Europe.",
+      "supportingEvidence": "Les évaluations au Canada et dans plusieurs États américains montrent un recul du marché noir, une baisse des interpellations discriminatoires et d'importantes recettes pour la prévention.",
+      "contradictingEvidence": "L'Académie nationale de médecine alerte sur les risques psychiatriques et d'addiction chez les adolescents si la banalisation accroît l'usage précoce.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Cannabis : comment reprendre le contrôle ? (Note n° 52)",
+          "publisherOrJournal": "Conseil d'analyse économique (CAE)",
+          "year": 2019,
+          "url": "https://www.cae-eco.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Drogues et conduites addictives : données essentielles",
+          "publisherOrJournal": "OFDT",
+          "year": 2023,
+          "url": "https://www.ofdt.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Howard Becker (Outsiders) et Didier Fassin ont montré comment la criminalisation de l'usage de stupéfiants produit une stigmatisation sélective des quartiers populaires tout en enrichissant les réseaux criminels.",
+        "empiricalStudies": "Le Conseil d'analyse économique (2019) estime que la légalisation encadrée permettrait de réallouer plus de 500 millions d'euros de moyens policiers et judiciaires et de dégager jusqu'à 2,8 milliards d'euros de recettes nettes.",
+        "normativeAssessment": "Sortir d'une prohibition inefficace au profit d'une régulation sanitaire publique réduit les violences liées aux narcotrafics, limite les discriminations policières et finance la prévention des addictions. Un contrôle strict de l'âge et des teneurs en THC demeure indispensable pour protéger la santé des jeunes.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-36",
+      "theme": "Immigration",
+      "title": "Garantir les droits fondamentaux des personnes exilées : scolarisation de tous les enfants, accès à l’AME et PUMA, suppression des délais de carence, interdiction des expulsions des personnes vivant avec une Affection Longue Durée, accès à des hébergements dignes.",
+      "summary": "Dans le programme de Marine Tondelier, il est prévu de garantir les droits fondamentaux des personnes exilées (scolarisation, accès à l'AME, PUMA, hébergement digne et fin des carences).",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "L'élargissement et la sécurisation de l'accès aux soins (AME/PUMA) et aux hébergements engendrent un coût supplémentaire pour les comptes sociaux et le budget de l'État.",
+        "legalAndEU": "Conforme aux principes constitutionnels d'égalité d'accès aux soins d'urgence et aux conventions internationales signées par la France (CEDH, convention de Genève).",
+        "timeline": "Réversibilité rapide par voie réglementaire et législative dans la première année pour l'abrogation des délais de carence et des restrictions d'accès.",
+        "concreteReality": "Réduction du non-recours aux soins pour les populations précaires et désengorgement partiel de la grande précarité urbaine, tout en nécessitant une acceptabilité politique."
+      },
+      "evidenceSummary": "Les données de l'INSEE et les travaux de François Héran rappellent que la régularisation et l'intégration des personnes exilées ont des impacts positifs à long terme sur l'économie et la cohésion sociale.",
+      "supportingEvidence": "Les études en santé publique démontrent que l'accès précoce aux soins prévient les pathologies lourdes et s'avère économiquement plus efficient que la prise en charge tardive aux urgences.",
+      "contradictingEvidence": "Des critiques politiques et des débats publics récurrents pointent le risque d'un appel d'air migratoire et de tensions accrues sur les finances publiques et les structures d'hébergement.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Housing policy in France 1",
+          "publisherOrJournal": "Routledge eBooks",
+          "year": 2017,
+          "url": "https://doi.org/10.4324/9781315103174-3",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt (le « droit d'avoir des droits ») et Seyla Benhabib défendent l'universalité de la dignité humaine et des droits sociaux fondamentaux indépendamment du statut administratif.",
+        "empiricalStudies": "Les études de l'IGAS, de l'Inspection générale des finances et de l'IRDES démontrent que la suppression ou restriction de l'AME engendre des retards de soins et des hospitalisations d'urgence beaucoup plus coûteuses pour l'hôpital public.",
+        "normativeAssessment": "Garantir la scolarisation, les soins (AME, PUMA) et l'hébergement digne aux personnes exilées et malades relève d'une exigence morale élémentaire d'humanité, de santé publique et de protection de l'enfance.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-37",
+      "theme": "Immigration",
+      "title": "Garantir l’application du droit du sol pour les enfants nés en France indépendamment de la situation des parents.",
+      "summary": "La proposition réaffirme et garantit l'application pleine et entière du droit du sol pour tous les enfants nés en France, quelle que soit la situation administrative de leurs parents.",
+      "searchQuery": "garantir application droit enfants france",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Aucun coût budgétaire supplémentaire ; il s'agit du maintien et de la sécurisation d'un principe juridique républicain.",
+        "legalAndEU": "Conforme à la tradition juridique française (Code civil) et aux engagements internationaux relatifs aux droits de l'enfant (CIDE) ; s'oppose aux restrictions territoriales comme à Mayotte.",
+        "timeline": "Applicable immédiatement par abrogation des régimes dérogatoires restrictifs.",
+        "concreteReality": "Évite la création de populations apatrides ou durablement privées de citoyenneté sur le territoire national."
+      },
+      "evidenceSummary": "Les historiens du droit et démographes (INED) montrent que le droit du sol est le principal vecteur d'intégration civique et de cohésion nationale en France depuis le XIXe siècle.",
+      "supportingEvidence": "Selon l'INED et l'INSEE, l'acquisition de la nationalité à la majorité ou par déclaration améliore l'insertion scolaire, professionnelle et civique des jeunes nés en France.",
+      "contradictingEvidence": "Les partisans d'une restriction du droit du sol estiment que celui-ci peut constituer un facteur d'attractivité migratoire dans certains territoires ultramarins comme Mayotte.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Histoire et enjeux du droit de la nationalité en France",
+          "publisherOrJournal": "INED / Patrick Weil",
+          "year": 2022,
+          "url": "https://www.ined.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les acquisitions de la nationalité française",
+          "publisherOrJournal": "INSEE / Ministère de l'Intérieur",
+          "year": 2024,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Patrick Weil et Ernest Renan rappellent que la nation républicaine repose sur un contrat civique d'appartenance ouverte et non sur une conception ethnique ou héréditaire de la citoyenneté.",
+        "empiricalStudies": "Les recherches de l'INED montrent que la restriction du droit du sol crée des générations d'étrangers nés sur place, accentuant la marginalisation sociale et la ségrégation urbaine.",
+        "normativeAssessment": "Garantir le droit du sol sans discrimination assure l'égalité de destinée républicaine de tous les enfants qui grandissent en France et prévient l'exclusion héréditaire.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-38",
+      "theme": "Immigration",
+      "title": "Mettre fin aux violences, à la militarisation et aux refoulements illégaux dans les zones de frontières (en particulier dans le Briançonnais et sur le littoral Nord).",
+      "summary": "La proposition vise à mettre fin aux violences, à la militarisation et aux refoulements illégaux aux frontières intérieures et extérieures, notamment dans le Briançonnais et sur le littoral Nord.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Réduit les dépenses liées au déploiement massif de forces mobiles aux frontières intérieures pour les réaffecter vers l'accueil, l'orientation et la mise à l'abri.",
+        "legalAndEU": "Rétablit la conformité avec le Code frontières Schengen et les décisions du Conseil d'État et de la CJUE condamnant les refoulements sans examen individuel.",
+        "timeline": "Applicable immédiatement par instruction ministérielle et réorganisation des dispositifs préfectoraux.",
+        "concreteReality": "Réduit les prises de risques mortelles des personnes exilées en montagne ou en mer, tout en nécessitant une coordination européenne accrue."
+      },
+      "evidenceSummary": "Le Défenseur des droits et la CNCDH ont documenté à de multiples reprises des atteintes aux droits fondamentaux et des refoulements irréguliers aux frontières franco-italienne et franco-britannique.",
+      "supportingEvidence": "Les rapports de la CNCDH (2023) soulignent que la militarisation des frontières n'arrête pas les flux mais pousse les exilés vers des itinéraires plus dangereux et les réseaux de passeurs.",
+      "contradictingEvidence": "Le ministère de l'Intérieur invoque les impératifs de sécurité nationale et la lutte contre les réseaux de passeurs pour justifier le maintien des contrôles renforcés.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La situation des personnes exilées aux frontières",
+          "publisherOrJournal": "Commission nationale consultative des droits de l'homme (CNCDH)",
+          "year": 2023,
+          "url": "https://www.cncdh.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les droits fondamentaux des personnes étrangères aux frontières",
+          "publisherOrJournal": "Défenseur des droits",
+          "year": 2022,
+          "url": "https://www.defenseurdesdroits.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Didier Fassin et Étienne Balibar analysent comment la militarisation des zones frontalières transforme la gestion administrative en violence d'État et érode l'État de droit.",
+        "empiricalStudies": "Les enquêtes du Défenseur des droits et de la CNCDH constatent des pratiques de refoulement de mineurs isolés sans évaluation préalable, en violation directe du droit international et national.",
+        "normativeAssessment": "Mettre fin aux refoulements illégaux et aux violences frontalières est une obligation morale et juridique absolue pour préserver la vie humaine, la dignité et la primauté du droit.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-39",
+      "theme": "Immigration",
+      "title": "Assurer un respect impartial du droit d’asile.",
+      "summary": "La proposition vise à garantir un examen impartial, rapide et rigoureux des demandes d'asile, dans le plein respect de la Convention de Genève.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Nécessite un renforcement des moyens de l'OFPRA et de la Cour nationale du droit d'asile (CNDA) (quelques dizaines de millions d'euros par an) ainsi que des capacités d'hébergement.",
+        "legalAndEU": "Conforme à l'article 53-1 de la Constitution, à la Convention de Genève de 1951 et à la Charte des droits fondamentaux de l'UE.",
+        "timeline": "Renforcement des effectifs d'officiers de protection et de juges réalisable en 12 mois.",
+        "concreteReality": "Réduit les délais d'instruction tout en préservant l'individualisation de l'examen et les garanties de recours suspensif."
+      },
+      "evidenceSummary": "La Cour des comptes et le HCR soulignent que la qualité et la rapidité de l'instruction de l'asile dépendent avant tout des moyens humains de l'OFPRA et de la CNDA.",
+      "supportingEvidence": "Les données de l'OFPRA montrent qu'un accompagnement juridique et un entretien approfondi réduisent les erreurs d'appréciation et les recours dilatoires.",
+      "contradictingEvidence": "Les réformes récentes visant à accélérer les procédures par juge unique sont critiquées par les magistrats et associations pour atteinte aux droits de la défense.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport d'activité de l'OFPRA",
+          "publisherOrJournal": "OFPRA",
+          "year": 2024,
+          "url": "https://www.ofpra.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La politique d'asile en France",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt et Jacques Derrida (De l'hospitalité) placent l'asile au cœur de la responsabilité éthique des démocraties envers les personnes persécutées.",
+        "empiricalStudies": "Les bilans de l'OFPRA et de la CNDA montrent que près de 20 à 25 % des décisions négatives initiales sont annulées en appel, attestant la nécessité d'une instruction minutieuse et d'un recours effectif.",
+        "normativeAssessment": "Assurer un examen impartial et humain des demandes d'asile protège les victimes de persécutions et garantit l'intégrité morale des institutions républicaines.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "tondelier-40",
+      "theme": "Immigration",
+      "title": "[EUROPE] Créer des voies légales et sécurisées d’immigration par une révision du Pacte européen sur la migration et l’asile.",
+      "summary": "La proposition prévoit de créer des voies légales et sécurisées d'immigration (visas humanitaires, travail, regroupement) en révisant le Pacte européen sur la migration et l'asile.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+      "feasibility": {
+        "budget": "Permet de réduire les coûts de sauvetage en mer, de rétention et de procédures contentieuses tout en intégrant plus rapidement les travailleurs sur le marché du travail.",
+        "legalAndEU": "Une révision du Pacte européen sur la migration et l'asile adopté en 2024 requiert une majorité qualifiée au Conseil de l'UE et l'accord du Parlement européen.",
+        "timeline": "Processus législatif européen complexe s'étalant sur plusieurs années, peu probable à court terme au vu des équilibres politiques actuels du Conseil.",
+        "concreteReality": "Les voies légales réduisent l'emprise des passeurs et répondent aux besoins de main-d'œuvre, mais se heurtent à de fortes résistances politiques nationales dans l'UE."
+      },
+      "evidenceSummary": "Le CEPII et l'OCDE montrent que l'ouverture de voies légales réduit l'immigration irrégulière et soutient la démographie active et les finances publiques des pays d'accueil.",
+      "supportingEvidence": "Les études du CEPII confirment un effet positif ou neutre de l'immigration légale sur la croissance et l'équilibre budgétaire à moyen terme.",
+      "contradictingEvidence": "La faisabilité politique d'une révision du Pacte européen dès 2027-2028 est faible compte tenu des orientations restrictives d'une majorité d'États membres.",
+      "sources": [
+        {
+          "title": "Source officielle — Marine Tondelier (EELV)",
+          "publisherOrJournal": "EELV",
+          "year": null,
+          "url": "https://lesecologistes.fr/pages/6ImK65GKUnvibm33WGkjkj/projet-2027",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Marine Tondelier (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/tondelier/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Perspectives des migrations internationales",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/fr/migrations/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effets économiques de l'immigration",
+          "publisherOrJournal": "CEPII",
+          "year": 2023,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "François Héran et Joseph Carens (The Ethics of Immigration) démontrent que l'absence de voies légales fabrique la clandestinité, expose les migrants à l'exploitation économique et coûte des milliers de vies en Méditerranée.",
+        "empiricalStudies": "L'OCDE et le CEPII montrent que l'ouverture de canaux légaux régulés répond aux tensions de recrutement dans les secteurs essentiels et améliore l'intégration linguistique et fiscale.",
+        "normativeAssessment": "Créer des voies légales et sécurisées est à la fois plus humain et plus rationnel que l'enfermement frontalier, en protégeant la vie des personnes migrantes et en combattant l'exploitation par le travail clandestin. La faisabilité diplomatique d'une révision du Pacte européen reste toutefois incertaine à court terme.",
+        "normativeVerdict": "Nuancé"
+      }
+    }
+  ]
+}

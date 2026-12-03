@@ -1,0 +1,2130 @@
+{
+  "id": "dupont-aignan",
+  "name": "Debout la France",
+  "shortName": "DLF",
+  "leader": "Nicolas Dupont-Aignan",
+  "spectrumLabel": "Extrême droite",
+  "officialProgramUrl": "https://www.debout-la-france.fr/notre-projet/",
+  "proposals": [
+    {
+      "id": "dupont-aignan-01",
+      "theme": "Économie",
+      "title": "Réserver 75% de la commande publique à des produits fabriqués en France, (50% la première année pour atteindre 75% en 5 ans, soit 200 milliards d’euros chaque année), en privilégiant les PME.",
+      "summary": "Nicolas Dupont-Aignan propose de réserver progressivement 75 % de la commande publique à des produits fabriqués en France (50 % la première année, 75 % au bout de cinq ans, soit environ 200 milliards d'euros par an), en accordant une priorité aux PME françaises.",
+      "searchQuery": "réserver commande publique produits fabriqués",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Le surcoût potentiel pour les acheteurs publics (État, collectivités, hôpitaux) dépend du différentiel de prix avec les fournisseurs étrangers, estimé par la Cour des comptes ou le Sénat à plusieurs milliards d'euros annuels si les clauses ne sont pas ciblées, même si les retours fiscaux et sociaux domestiques compensent une partie de la dépense.",
+        "legalAndEU": "Une préférence nationale explicite dans les marchés publics est directement contraire aux directives européennes sur la commande publique (2014/24/UE) et aux règles de l'Accord sur les marchés publics (AMP) de l'OMC, exposant la France à des recours et sanctions.",
+        "timeline": "Inapplicable en l'état dès la première année sans dénonciation préalable des directives européennes ou mise en œuvre d'un « Buy European Act » modifié ; la montée en charge industrielle sur 5 ans suppose en outre une reconstitution préalable des chaînes productives.",
+        "concreteReality": "Dans de nombreux secteurs (informatique, matériel médical, électronique), l'offre fabriquée en France est insuffisante ou inexistante pour couvrir 75 % des besoins publics à court terme, ce qui créerait des goulets d'étranglement."
+      },
+      "evidenceSummary": "Les travaux du CEPII et de France Stratégie montrent que le patriotisme économique via la commande publique peut soutenir l'emploi local dans les secteurs intensifs en main-d'œuvre, mais qu'un quota rigide de 75 % se heurte à la spécialisation internationale des chaînes de valeur.",
+      "supportingEvidence": "Les partisans rappellent que les États-Unis utilisent le « Buy American Act » pour soutenir leur tissu industriel et que la commande publique représente environ 8 à 10 % du PIB, constituant un levier majeur pour les PME locales.",
+      "contradictingEvidence": "Les économistes soulignent que l'exclusion de fournisseurs européens ou extra-européens renchérit le coût des infrastructures publiques et risque de déclencher des mesures de rétorsion commerciale contre les exportations françaises.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La commande publique, un levier pour la souveraineté industrielle ?",
+          "publisherOrJournal": "France Stratégie",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Directives européennes sur les marchés publics et préférence locale",
+          "publisherOrJournal": "Vie-publique.fr",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/fiches/20233-les-marches-publics",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Dani Rodrik (les limites de l'hyper-mondialisation), Mariana Mazzucato (l'État stratège orientant l'innovation par la commande publique), Ha-Joon Chang (protection des industries naissantes et réindustrialisation), et le CEPII sur l'insertion dans les chaînes de valeur.",
+        "empiricalStudies": "Selon l'Observatoire économique de la commande publique (OECP) et l'INSEE, les marchés publics représentent près de 160 à 200 milliards d'euros par an, mais une part importante des biens manufacturés achetés incorpore des composants importés ; l'OFCE note que l'effet multiplicateur budgétaire est plus élevé lorsque la dépense reste domestique.",
+        "normativeAssessment": "Orientée vers la relocalisation et le soutien aux PME, cette mesure répond à un impératif légitime de reconstruction productive et de réduction de l'empreinte carbone liée aux importations lointaines. Toutefois, l'approche strictement nationaliste ignore la coopération industrielle européenne indispensable à la transition écologique et risque de renchérir le coût des services publics au détriment d'autres politiques sociales si elle n'est pas couplée à des critères écologiques et sociaux.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-02",
+      "theme": "Économie",
+      "title": "Baisser de 40 centimes le prix des carburants (suppression des certificats d’économies d’énergie (CEE) : 17 centimes; suppression de la TVA sur la taxe (5 milliards d’euros de coût) : 13 centimes ; plafonnement des marges des raffineurs : 10 centimes).",
+      "summary": "Le programme prévoit une baisse immédiate de 40 centimes par litre de carburant, financée par la suppression des certificats d'économies d'énergie (CEE, -17 centimes), la suppression de la TVA sur les taxes énergétiques (-13 centimes, coût estimé à 5 milliards d'euros) et le plafonnement des marges des raffineurs (-10 centimes).",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "La suppression de la « taxe sur la taxe » coûte au moins 5 milliards d'euros par an au budget de l'État, auxquels s'ajoute la perte des financements CEE destinés à la rénovation énergétique.",
+        "legalAndEU": "La suppression de la TVA sur l'accise énergétique contrevient à la directive TVA (2006/112/CE) qui impose d'inclure les droits d'accise dans la base imposable ; le plafonnement des marges de raffinage pose des questions de compatibilité avec le marché intérieur.",
+        "timeline": "Applicable par loi de finances à court terme pour les composantes fiscales nationales, mais exposée à une censure européenne rapide sur la TVA et à des tensions d'approvisionnement si les raffineurs réduisent leurs livraisons.",
+        "concreteReality": "Supprimer les CEE tarirait brutalement le principal mécanisme de financement privé de l'isolation des logements et du remplacement des chaudières, pénalisant les ménages modestes en rénovation."
+      },
+      "evidenceSummary": "L'IPP et l'OFCE ont montré lors des remises carburants de 2022 que les baisses indifférenciées des prix à la pompe sont coûteuses et bénéficient proportionnellement davantage aux ménages aisés qu'aux ménages modestes.",
+      "supportingEvidence": "La mesure soulage immédiatement les travailleurs contraints d'utiliser leur véhicule personnel en zone rurale ou périurbaine face à l'inflation énergétique.",
+      "contradictingEvidence": "Le Haut Conseil pour le climat et l'ADEME soulignent que subventionner les énergies fossiles décourage la sobriété et la transition vers la mobilité électrique ou les transports collectifs, tout en détruisant le financement des CEE.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation des aides exceptionnelles aux carburants",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/publications/",
+          "kind": "study"
+        },
+        {
+          "title": "Les Certificats d'économies d'énergie (CEE)",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Lucas Chancel (inégalités carbone et fiscalité écologique juste), Jean Pisani-Ferry (coût de la transition climatique), Elinor Ostrom (gouvernance des biens communs environnementaux).",
+        "empiricalStudies": "Selon l'IPP et l'INSEE, les 20 % des ménages les plus aisés captent environ deux fois plus d'euros de remise carburant que les 20 % les plus modestes en raison de volumes de consommation supérieurs ; par ailleurs, la Cour des comptes chiffre à plusieurs milliards d'euros les aides à la rénovation portées par les CEE.",
+        "normativeAssessment": "Bien que présentée comme une réponse à la vulnérabilité des automobilistes modestes, cette mesure est doublement régressive : elle profite massivement aux plus gros consommateurs d'énergie fossile et saborde les certificats d'économies d'énergie qui financent la sortie de la précarité énergétique. Une justice climatique authentique exige des chèques ciblés et le développement des transports collectifs plutôt qu'un subventionnement aveugle du pétrole.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-03",
+      "theme": "Économie",
+      "title": "Diviser par 2 l’ensemble des normes administratives qui entravent la bonne marche des entreprises et exaspèrent les Français (les ZFE seront supprimées, tout comme le seuil minimal de DPE pour louer un logement…) et zéro taxe et zéro norme supplémentaire pour les TPE/PME.",
+      "summary": "Nicolas Dupont-Aignan propose de diviser par deux l'ensemble des normes administratives pesant sur les entreprises, de supprimer les Zones à Faibles Émissions (ZFE) et le seuil minimal de Diagnostic de Performance Énergétique (DPE) interdisant la location des passoires thermiques, tout en garantissant zéro taxe et zéro norme nouvelle pour les TPE/PME.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Coût budgétaire indirect lié à l'absence de recettes ou d'incitations à la rénovation et aux coûts sanitaires de la pollution de l'air (évalués à plusieurs dizaines de milliards d'euros par an par le Sénat et Santé publique France).",
+        "legalAndEU": "La suppression des ZFE et des objectifs de rénovation énergétique entre en conflit avec les directives européennes sur la qualité de l'air (qui ont déjà valu à la France des condamnations du Conseil d'État et de la CJUE) et sur la performance énergétique des bâtiments.",
+        "timeline": "La suppression des ZFE et de l'interdiction de louer les logements classés G peut être votée rapidement par le Parlement, mais déclencherait des astreintes judiciaires nationales et européennes.",
+        "concreteReality": "Diviser par deux toutes les normes de manière mécanique est juridiquement impraticable sans affecter la sécurité au travail, la protection des consommateurs et l'environnement ; maintenir les passoires thermiques à la location expose les locataires modestes à la précarité énergétique."
+      },
+      "evidenceSummary": "Santé publique France attribue environ 40 000 décès prématurés par an aux particules fines en France, tandis que les données de l'Observatoire national de la précarité énergétique montrent que les passoires thermiques concentrent les ménages pauvres.",
+      "supportingEvidence": "Les artisans et propriétaires bailleurs modestes dénoncent la complexité réglementaire et le risque de retrait du marché locatif de logements anciens faute de capacité d'investissement.",
+      "contradictingEvidence": "Les associations de locataires et les médecins de santé publique soulignent que supprimer les normes de qualité de l'air et de décence énergétique fait payer aux plus vulnérables le coût sanitaire et les factures de chauffage.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Impact de la pollution de l'air ambiant sur la mortalité en France",
+          "publisherOrJournal": "Santé publique France",
+          "year": 2021,
+          "url": "https://www.santepubliquefrance.fr/determinants-de-sante/pollution-et-sante/air",
+          "kind": "institution"
+        },
+        {
+          "title": "La rénovation énergétique des bâtiments",
+          "publisherOrJournal": "Haut Conseil pour le climat",
+          "year": 2023,
+          "url": "https://www.hautconseilclimat.fr/publications/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi (la déréglementation destructrice des protections sociales et naturelles), Amartya Sen (la santé et le logement décent comme capabilités fondamentales), Robert Castel (l'érosion des protections collectives).",
+        "empiricalStudies": "Santé publique France évalue à environ 40 000 par an les décès évitables liés aux particules fines PM2,5 ; l'INSEE et la Fondation Abbé Pierre montrent que les ménages du premier quintile de revenu sont surreprésentés dans les logements étiquettes F et G.",
+        "normativeAssessment": "Sous couvert de simplification administrative, cette proposition démantèle des protections sanitaires, environnementales et locatives essentielles. L'abandon du DPE locatif condamne les ménages les plus modestes à vivre dans des logements insalubres aux factures énergétiques écrasantes, tandis que la suppression des ZFE sans alternative sociale sacrifie la santé respiratoire des quartiers populaires urbains.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-04",
+      "theme": "Économie",
+      "title": "Doter chaque nouveau-né français d’un capital de 10 000 euros qui sera bloqué jusqu’à sa retraite et qui sera géré par un fonds public de capitalisation français, inspiré du modèle du fonds souverain norvégien. À 60 ans, le bénéficiaire disposerait ainsi d’un socle de retraite par capitalisation, qui viendrait en complément de la retraite par répartition.",
+      "summary": "Le candidat propose d'attribuer à chaque nouveau-né français un capital de 10 000 euros bloqué jusqu'à 60 ans et géré par un fonds public de capitalisation inspiré du fonds souverain norvégien, afin de constituer un complément par capitalisation à la retraite par répartition.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Avec environ 660 000 à 680 000 naissances par an en France, la dotation annuelle coûterait près de 6,7 milliards d'euros par an dès la première année, nécessitant un financement dédié dans un contexte de déficit public élevé.",
+        "legalAndEU": "L'attribution réservée aux seuls nouveau-nés de nationalité française poserait des questions de conformité avec le principe d'égalité devant la loi (article 1er de la Constitution) et le droit européen de non-discrimination pour les résidents.",
+        "timeline": "Le versement peut débuter rapidement, mais l'effet sur les pensions ne se matérialisera qu'à l'horizon de 60 ans (vers 2087), sans aucune amélioration pour les retraités actuels ou des prochaines décennies.",
+        "concreteReality": "Le fonds souverain norvégien est alimenté par des rentes pétrolières et gazières massives dont la France ne dispose pas ; la gestion d'un tel fonds implique des risques de marché sur 60 ans."
+      },
+      "evidenceSummary": "Les travaux de Thomas Piketty et Anthony Atkinson sur l'héritage universel montrent l'intérêt d'une dotation en capital pour réduire les inégalités patrimoniales, mais soulignent que son versement est plus efficace à l'âge adulte (18-25 ans) et financé par l'impôt sur les successions.",
+      "supportingEvidence": "La capitalisation sur 60 ans permet de bénéficier des intérêts composés et d'offrir un socle patrimonial universel à tous les citoyens, quelle que soit leur origine sociale.",
+      "contradictingEvidence": "Les défenseurs du système par répartition craignent qu'un tel dispositif n'amorce un basculement progressif vers la capitalisation financière et ne détourne près de 7 milliards d'euros par an qui pourraient renforcer les pensions et services publics immédiats.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Bilan démographique 2024 : 663 000 naissances en France",
+          "publisherOrJournal": "INSEE",
+          "year": 2025,
+          "url": "https://www.insee.fr/fr/statistiques/8336580",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effets redistributifs d'une dotation universelle en capital",
+          "publisherOrJournal": "Conseil d'analyse économique (CAE)",
+          "year": 2021,
+          "url": "https://www.cae-eco.fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Anthony Atkinson (proposition d'héritage minimum universel dans Inequality), Thomas Piketty (dotation en capital pour tous dans Capital et Idéologie), Michel Aglietta (risques macroéconomiques de la financiarisation des retraites).",
+        "empiricalStudies": "L'INSEE recense environ 663 000 naissances en 2024, soit un coût brut de 6,6 milliards d'euros par an ; les études du COR (Conseil d'orientation des retraites) montrent que la capitalisation reste exposée à la volatilité financière et à l'inflation sur longue période.",
+        "normativeAssessment": "L'idée d'une dotation publique universelle rejoint en apparence les réflexions sur la réduction des inégalités de patrimoine. Cependant, réserver ce capital aux seuls nationaux rompt avec l'universalisme républicain, le bloquer jusqu'à 60 ans prive les jeunes adultes d'un levier d'émancipation à l'entrée dans la vie active, et l'orientation vers la capitalisation fragilise à terme le pacte solidaire de la retraite par répartition.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-05",
+      "theme": "Économie",
+      "title": "Défiscaliser les heures supplémentaires : au-delà de 1 607 h/an pour un temps plein, chaque heure effectuée sera défiscalisée dans la limite de 300 heures/an. Cette défiscalisation concernera les cotisations salariales (le net sera égal au brut).",
+      "summary": "Nicolas Dupont-Aignan propose de défiscaliser et d'exonérer de cotisations salariales toutes les heures supplémentaires effectuées au-delà de 1 607 heures annuelles pour un temps plein, dans la limite de 300 heures par an, afin que le salaire net soit égal au brut.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Le coût pour les finances publiques (impôt sur le revenu et compensation aux régimes de Sécurité sociale) est estimé à plusieurs milliards d'euros supplémentaires par rapport au dispositif actuel déjà partiellement exonéré.",
+        "legalAndEU": "Mesure de politique fiscale et sociale nationale compatible avec le droit européen, sous réserve du respect de la directive sur le temps de travail (plafond de 48 heures hebdomadaires en moyenne).",
+        "timeline": "Applicable dès le prochain projet de loi de finances et de financement de la Sécurité sociale.",
+        "concreteReality": "Le plafond annuel de 300 heures supplémentaires dépasse le contingent légal de droit commun (220 heures par an dans le Code du travail), ce qui nécessiterait de modifier les conventions collectives et accroîtrait la fatigue au travail."
+      },
+      "evidenceSummary": "Les évaluations de la loi TEPA de 2007 par l'OFCE, l'IPP et la DARES ont montré que la défiscalisation des heures supplémentaires crée peu d'emplois, réduit le temps de travail disponible pour les chômeurs et engendre d'importants effets d'aubaine.",
+      "supportingEvidence": "La mesure augmente directement le revenu disponible des salariés effectuant des heures supplémentaires dans les secteurs en tension (BTP, industrie, hôtellerie-restauration).",
+      "contradictingEvidence": "Les économistes du travail rappellent qu'inciter à travailler plus longtemps des salariés déjà en poste freine les embauches, dégrade la santé au travail et assèche les recettes de la protection sociale.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation de l'exonération des heures supplémentaires",
+          "publisherOrJournal": "OFCE",
+          "year": 2019,
+          "url": "https://www.ofce.sciences-po.fr/publications/",
+          "kind": "study"
+        },
+        {
+          "title": "Les heures supplémentaires en France : recours et effets sur l'emploi",
+          "publisherOrJournal": "DARES",
+          "year": 2023,
+          "url": "https://dares.travail-emploi.gouv.fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Cahuc et Stéphane Carcillo (évaluation empirique de la loi TEPA sur les heures supplémentaires), Dominique Méda (partage du temps de travail et qualité de vie), Robert Castel (protection du salariat et financement de la Sécurité sociale).",
+        "empiricalStudies": "L'étude de Cahuc et Carcillo (2014) sur la défiscalisation de 2007 montre un effet nul sur l'emploi et un fort effet d'optimisation salariale ; la DARES indique que les salariés à temps partiel subi (majoritairement des femmes) et les chômeurs ne bénéficient pas de ces exonérations.",
+        "normativeAssessment": "Cette mesure privilégie l'allongement du temps de travail d'une minorité de salariés (principalement des hommes à temps plein) au détriment du partage du travail et de la réduction du chômage. En exonérant les cotisations sociales, elle affaiblit le financement solidaire de la Sécurité sociale et entérine l'idée que le revenu décent passe par le surtravail plutôt que par la revalorisation des salaires de base.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-06",
+      "theme": "Institutions & société",
+      "title": "Instaurer le référendum d’initiative citoyenne constituant (RIC) pour rendre les citoyens acteurs de l’élaboration des lois et maîtres de leur Constitution.",
+      "summary": "Le programme prévoit d'instaurer le Référendum d'Initiative Citoyenne (RIC) constituant, législatif et abrogatoire, afin de permettre aux citoyens de proposer, modifier ou abroger des lois ainsi que de réviser directement la Constitution.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Coût organisationnel modéré (quelques dizaines de millions d'euros par scrutin national, ou moindre avec une journée de vote annuelle regroupée).",
+        "legalAndEU": "Nécessite une révision de la Constitution (articles 3, 11 et 89) via le Congrès ou un référendum présidentiel ; le Conseil constitutionnel veille par ailleurs au respect des droits fondamentaux.",
+        "timeline": "Réalisable dès la première année du quinquennat si le président dispose d'une majorité ou recourt à l'article 11, bien que la jurisprudence constitutionnelle encadre strictement l'usage de l'article 11 pour réviser la Constitution.",
+        "concreteReality": "L'efficacité et la qualité démocratique du RIC dépendent fortement des seuils de signatures, de l'encadrement du financement des campagnes référendaires et de la mise en place de mécanismes de délibération citoyenne."
+      },
+      "evidenceSummary": "Les études comparatives sur la démocratie directe en Suisse et en Californie montrent que le référendum d'initiative citoyenne renforce le sentiment d'efficacité politique des citoyens, mais nécessite des garde-fous pour protéger les droits des minorités.",
+      "supportingEvidence": "Les politistes soulignent que le RIC réduit le fossé entre gouvernants et gouvernés, responsabilise les élus et favorise l'appropriation des enjeux constitutionnels par le peuple.",
+      "contradictingEvidence": "Des juristes constitutionnalistes avertissent qu'un RIC constituant sans contrôle de constitutionnalité pourrait remettre en cause des libertés fondamentales ou des engagements internationaux protecteurs.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le référendum d'initiative citoyenne : enjeux juridiques et comparés",
+          "publisherOrJournal": "Conseil d'État / Vie-publique.fr",
+          "year": 2023,
+          "url": "https://www.vie-publique.fr/eclairages/19402-le-referendum-dinitiative-citoyenne-ric-en-question",
+          "kind": "institution"
+        },
+        {
+          "title": "Direct Democracy in Switzerland: Lessons for Europe",
+          "publisherOrJournal": "European Journal of Political Research",
+          "year": 2022,
+          "url": "https://ejpr.onlinelibrary.wiley.com/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon (la contre-démocratie et l'exigence de démocratie continue), Jürgen Habermas (éthique de la discussion et légitimité délibérative), Loïc Blondiaux (le nouvel esprit de la démocratie participative), Clara Egger et Raul Magni-Berton (travaux empiriques sur le RIC).",
+        "empiricalStudies": "Les enquêtes du CEVIPOF (Baromètre de la confiance politique) montrent une défiance record envers les représentants élus en France et un soutien majoritaire au principe du RIC ; les études sur le modèle suisse confirment une plus grande légitimité des décisions fiscales et sociales votées directement.",
+        "normativeAssessment": "L'extension de la souveraineté populaire par le référendum d'initiative citoyenne répond à une aspiration profonde d'émancipation démocratique face à la verticalité de la Ve République. Toutefois, pour servir l'égalité et les droits fondamentaux, un RIC constituant doit s'accompagner de garanties délibératives (conventions citoyennes, pluralisme médiatique) et du maintien d'un socle inaliénable de droits humains.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-07",
+      "theme": "Institutions & société",
+      "title": "Revenir au septennat avec la possibilité d’un référendum révocatoire d’initiative citoyenne à mi-mandat.",
+      "summary": "Nicolas Dupont-Aignan propose de revenir au mandat présidentiel de sept ans (septennat), assorti d'un référendum révocatoire d'initiative citoyenne à mi-mandat pour sanctionner l'exécutif en cas de rupture de confiance.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Coût marginal, limité à l'organisation éventuelle d'un scrutin révocatoire à mi-mandat (environ 30 à 50 millions d'euros).",
+        "legalAndEU": "Requiert une révision de l'article 6 de la Constitution (qui fixe le quinquennat depuis 2000) et la création d'une procédure constitutionnelle de révocation inédite sous la Ve République.",
+        "timeline": "Applicable après révision constitutionnelle, mais ne concernerait pleinement que le mandat suivant ou nécessiterait une disposition transitoire.",
+        "concreteReality": "Allonger le mandat à 7 ans tout en maintenant l'élection législative à 5 ans rétablirait le risque de cohabitation fréquente, tandis que le référendum révocatoire à mi-mandat pourrait générer une instabilité institutionnelle permanente."
+      },
+      "evidenceSummary": "L'expérience du recall en Californie et en Amérique latine montre que les procédures de révocation sont souvent instrumentalisées par les oppositions partisanes dès le lendemain de l'élection.",
+      "supportingEvidence": "Le septennat vise à redonner du temps long à l'action publique et à restaurer la fonction d'arbitre du président, tandis que la révocation offre un contre-pouvoir citoyen inédit.",
+      "contradictingEvidence": "De nombreux constitutionnalistes estiment que la France souffre déjà d'une hyper-présidentialisation qu'un retour au septennat aggraverait si le régime n'est pas rééquilibré au profit du Parlement.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Quinquennat ou septennat : quel mandat présidentiel ?",
+          "publisherOrJournal": "Vie-publique.fr",
+          "year": 2022,
+          "url": "https://www.vie-publique.fr/eclairages/284243-quinquennat-ou-septennat-quel-mandat-presidentiel",
+          "kind": "institution"
+        },
+        {
+          "title": "Les mécanismes de révocation des élus (recall) en droit comparé",
+          "publisherOrJournal": "Revue française de droit constitutionnel",
+          "year": 2021,
+          "url": "https://www.cairn.info/revue-francaise-de-droit-constitutionnel.htm",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Maurice Duverger (monarchie républicaine et dyarchie exécutive), Bastien François (critique de la présidentialisation de la Ve République), Bernard Manin (principes du gouvernement représentatif et reddition de comptes).",
+        "empiricalStudies": "Les bilans historiques de la Ve République (1958-2002) documentent trois cohabitations sous le septennat ; les études comparatives sur le recall (Welp, Serdült) montrent une forte polarisation politique lors des campagnes révocatoires.",
+        "normativeAssessment": "Si la possibilité de révoquer un dirigeant ayant trahi ses engagements introduit un principe sain de responsabilité démocratique, le retour au septennat perpétue une conception personnalisée et verticale du pouvoir. Une démocratie plus égalitaire appelle plutôt un renforcement du Parlement, la proportionnelle et la délibération collective plutôt qu'un monarque républicain élu pour sept ans.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-08",
+      "theme": "Institutions & société",
+      "title": "Passer de 577 à 500 députés.",
+      "summary": "Le candidat propose de réduire le nombre de députés à l'Assemblée nationale de 577 à 500 afin de réduire les coûts de fonctionnement du Parlement et de rationaliser le travail législatif.",
+      "searchQuery": "passer députés",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "L'économie budgétaire est très marginale à l'échelle de l'État : environ 15 à 25 millions d'euros par an (soit moins de 0,01 % du budget national), l'essentiel des charges de l'Assemblée étant fixe.",
+        "legalAndEU": "Nécessite une loi organique (l'article 24 de la Constitution fixe un plafond de 577 députés) et un redécoupage complet des circonscriptions électorales sous le contrôle du Conseil constitutionnel.",
+        "timeline": "Ne peut entrer en vigueur qu'au renouvellement général suivant de l'Assemblée nationale, après un travail de redécoupage souvent long et politiquement sensible.",
+        "concreteReality": "Réduire le nombre de députés élargit mécaniquement la taille géographique des circonscriptions rurales et diminue la proximité entre les citoyens et leurs élus."
+      },
+      "evidenceSummary": "Les travaux de sciences politiques montrent que la France compte déjà moins de députés par habitant que la moyenne européenne si l'on rapporte la chambre basse à la population (environ 1 député pour 118 000 habitants, contre 1 pour 80 000 au Royaume-Uni ou en Suède).",
+      "supportingEvidence": "La mesure répond à un souhait populaire de sobriété des institutions et de réduction des dépenses politiques.",
+      "contradictingEvidence": "Les chercheurs soulignent que réduire le nombre de parlementaires affaiblit le contrôle de l'exécutif, surcharge les commissions et accentue le sentiment d'abandon des territoires ruraux.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La réduction du nombre de parlementaires : quels effets ?",
+          "publisherOrJournal": "Sénat / Vie-publique.fr",
+          "year": 2021,
+          "url": "https://www.vie-publique.fr/eclairages/19405-reduire-le-nombre-de-parlementaires-un-serpent-de-mer",
+          "kind": "institution"
+        },
+        {
+          "title": "Représentation parlementaire et taille des assemblées en Europe",
+          "publisherOrJournal": "Pouvoirs / Cairn.info",
+          "year": 2020,
+          "url": "https://www.cairn.info/revue-pouvoirs.htm",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon (la crise de la représentation et le besoin de proximité), Hanna Pitkin (le concept de représentation politique), Olivier Rozenberg (le travail parlementaire et le contrôle de l'exécutif).",
+        "empiricalStudies": "Selon les données comparées de l'Union interparlementaire, la France se situe dans la moyenne basse de l'OCDE en nombre de représentants par million d'habitants ; la Cour des comptes confirme que les économies liées à la baisse du nombre de députés sont négligeables.",
+        "normativeAssessment": "D'un point de vue démocratique, réduire le nombre de députés pour réaliser une économie symbolique affaiblit le contre-pouvoir parlementaire face à l'exécutif et éloigne encore davantage les citoyens des territoires périphériques de la représentation nationale. L'égalité politique exige plutôt une meilleure représentativité sociale et territoriale des élus, notamment via la proportionnelle.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-09",
+      "theme": "Institutions & société",
+      "title": "Constitutionnaliser l’argent liquide pour acter définitivement l’anonymat des dépenses.",
+      "summary": "Nicolas Dupont-Aignan propose d'inscrire dans la Constitution le droit d'utiliser l'argent liquide afin de garantir définitivement l'anonymat des dépenses et d'empêcher la disparition des espèces au profit du tout-numérique.",
+      "searchQuery": "constitutionnaliser argent liquide acter définitivement",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Aucun coût budgétaire direct significatif, hormis le maintien des infrastructures de gestion fiduciaire par la Banque de France.",
+        "legalAndEU": "Le statut de cours légal de l'euro en espèces relève déjà de la compétence exclusive de l'Union européenne (article 128 du TFUE) et de la jurisprudence de la CJUE, ce qui limite la portée juridique d'une inscription constitutionnelle nationale unilatérale.",
+        "timeline": "Une révision constitutionnelle nécessite l'accord des deux chambres et un vote au Congrès ou par référendum.",
+        "concreteReality": "Préserver l'accès aux espèces répond à un besoin réel d'inclusion pour les personnes âgées, non bancarisées ou en situation de précarité numérique, même si l'usage des paiements électroniques progresse."
+      },
+      "evidenceSummary": "La Banque de France et la BCE rappellent que les espèces restent le moyen de paiement le plus utilisé en volume aux points de vente en zone euro et un garant de l'inclusion financière.",
+      "supportingEvidence": "Les associations de consommateurs et de défense des libertés publiques soutiennent la protection des espèces pour éviter la surveillance généralisée des transactions et l'exclusion des publics fragiles.",
+      "contradictingEvidence": "Les autorités fiscales et Tracfin soulignent que l'anonymat complet des paiements en espèces de montant élevé facilite la fraude fiscale, le travail dissimulé et le blanchiment d'argent.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Étude sur les attitudes des consommateurs à l'égard des paiements en zone euro",
+          "publisherOrJournal": "Banque centrale européenne (BCE)",
+          "year": 2024,
+          "url": "https://www.ecb.europa.eu/stats/ecb_surveys/space/html/index.fr.html",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accès aux espèces en France : état des lieux",
+          "publisherOrJournal": "Banque de France",
+          "year": 2024,
+          "url": "https://www.banque-france.fr/fr/publications-et-statistiques/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Shoshana Zuboff (le capitalisme de surveillance et la marchandisation des données comportementales), Michel Foucault (société de contrôle et traçabilité), Gabriel Zucman (lutte contre l'évasion fiscale et l'économie souterraine).",
+        "empiricalStudies": "D'après l'enquête SPACE de la BCE (2024), les espèces représentent encore plus de 50 % des transactions en point de vente dans la zone euro ; parallèlement, l'INSEE note qu'environ 15 % de la population française souffre d'illectronisme.",
+        "normativeAssessment": "Garantir le droit à l'argent liquide protège efficacement les personnes âgées, précaires ou victimes d'illectronisme contre l'exclusion numérique et préserve la vie privée face à la surveillance commerciale des paiements. Néanmoins, cet impératif d'inclusion doit être concilié avec des plafonds raisonnables pour ne pas favoriser la fraude fiscale et l'économie souterraine.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-10",
+      "theme": "Institutions & société",
+      "title": "Supprimer progressivement les agences d’État : ADEME, ARS… qui coûtent 80 milliards d’euros par an avec des frais de structure, alors que leurs missions pourraient être reprises dans le cadre de leurs ministères de tutelle, avec un objectif de 20 milliards d’euros par an au terme des 3 ans.",
+      "summary": "Le candidat propose de supprimer progressivement les agences d'État (ADEME, ARS, etc.), dont il estime le coût à 80 milliards d'euros par an, pour réintégrer leurs missions dans les ministères de tutelle avec un objectif de 20 milliards d'euros d'économies annuelles au bout de trois ans.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Le chiffre de 80 milliards d'euros confond les frais de fonctionnement propres des agences (quelques milliards) avec les budgets d'intervention qu'elles distribuent (aides à la transition écologique, financement hospitalier, recherche) ; une économie de 20 milliards supposerait donc de couper massivement dans ces aides.",
+        "legalAndEU": "La suppression des ARS et de nombreuses agences nécessite de lourdes lois de réorganisation administrative et transférerait des compétences techniques complexes vers des administrations centrales dépourvues d'expertise locale.",
+        "timeline": "Le démantèlement sur trois ans provoquerait une désorganisation majeure des politiques de santé territoriale et de transition écologique.",
+        "concreteReality": "Supprimer l'ADEME ou les ARS sans réduire les subventions qu'elles gèrent ne génère que des économies de structure très modestes, tandis que la recentralisation ministérielle éloignerait la décision des territoires."
+      },
+      "evidenceSummary": "Les rapports de la Cour des comptes et du Sénat sur les opérateurs de l'État montrent que si une rationalisation des doublons est souhaitable, l'essentiel du budget des opérateurs correspond à des transferts vers les ménages, hôpitaux, universités et entreprises.",
+      "supportingEvidence": "Les partisans dénoncent une « agencification » bureaucratique qui dilue la responsabilité politique et alourdit les coûts de gouvernance.",
+      "contradictingEvidence": "Les professionnels de santé et de l'environnement rappellent que l'ADEME et les agences sanitaires apportent une expertise scientifique indépendante et une gestion territoriale indispensable.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les opérateurs de l'État : bilan et perspectives",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Jaune budgétaire : Opérateurs de l'État (PLF)",
+          "publisherOrJournal": "Ministère de l'Économie et des Finances",
+          "year": 2025,
+          "url": "https://www.budget.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Max Weber (rationalité bureaucratique et expertise administrative), Pierre Bourdieu (le champ bureaucratique et les fonctions sociales et protectrices de l'État), Philippe Bezes (réformes de l'État et agencification).",
+        "empiricalStudies": "Les annexes budgétaires (Jaune « Opérateurs de l'État ») et la Cour des comptes montrent que les quelque 430 opérateurs gèrent environ 80 milliards d'euros de crédits d'intervention (universités, CNRS, Pôle emploi/France Travail, ADEME), leurs coûts de siège ne représentant qu'une fraction marginale.",
+        "normativeAssessment": "Si la bureaucratie sanitaire (notamment certaines lourdeurs des ARS) mérite d'être démocratisée et ouverte aux soignants et usagers, la suppression brute d'agences comme l'ADEME sous couvert d'économies chimériques masque en réalité une coupe drastique dans les budgets de la transition écologique, de la recherche et de la santé publique. L'intérêt général requiert une expertise publique indépendante, pas un démantèlement austéritaire.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-11",
+      "theme": "Écologie",
+      "title": "Lancer un vaste plan d’équipement d’isolation thermique et phonique des bâtiments particuliers afin de faire baisser les factures de chauffage, de protéger les occupants du bruit et aider les Français à financer des équipements moins consommateurs d’énergie (en particulier le remplacement des chaudières) et la rénovation de leur isolation via le doublement du budget alloué au plan MaPrimeRenov’ (nous le passerons de 3 à 6 milliards d’€).",
+      "summary": "Nicolas Dupont-Aignan propose de lancer un vaste plan d'isolation thermique et phonique des logements particuliers et de remplacement des chaudières, en doublant le budget de MaPrimeRénov' de 3 à 6 milliards d'euros par an.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Le doublement de MaPrimeRénov' représente un effort budgétaire supplémentaire de 3 milliards d'euros par an, partiellement compensé à moyen terme par la réduction des importations d'énergies fossiles et des aides sociales liées à la précarité énergétique.",
+        "legalAndEU": "Entièrement compatible avec le droit européen, qui encourage et cofinance la rénovation énergétique des bâtiments dans le cadre du Pacte vert.",
+        "timeline": "Déploiement rapide sur le plan budgétaire, mais la montée en charge effective dépend de la formation de dizaines de milliers d'artisans qualifiés RGE.",
+        "concreteReality": "La mesure est cohérente avec les besoins du parc immobilier français, mais entre en contradiction directe avec la proposition dupont-aignan-02 (suppression des CEE) et dupont-aignan-10 (suppression de l'ADEME) qui affaiblissent les outils mêmes de la rénovation."
+      },
+      "evidenceSummary": "L'ADEME, l'OFCE et la Fondation Abbé Pierre soulignent qu'un investissement public massif et ciblé sur la rénovation performante réduit durablement les factures des ménages, les émissions de gaz à effet de serre et le chômage dans le bâtiment.",
+      "supportingEvidence": "La rénovation thermique est le levier le plus efficace pour concilier pouvoir d'achat durable, justice sociale et souveraineté énergétique.",
+      "contradictingEvidence": "La Cour des comptes a pointé par le passé des lourdeurs administratives et des fraudes dans la gestion de MaPrimeRénov', nécessitant un meilleur accompagnement public (Mon Accompagnateur Rénov').",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La rénovation énergétique des logements : bilan de MaPrimeRénov'",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Rénovation performante et lutte contre la précarité énergétique",
+          "publisherOrJournal": "ADEME",
+          "year": 2024,
+          "url": "https://librairie.ademe.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Lucas Chancel (justice climatique et rénovation des passoires thermiques), Éloi Laurent (transition juste et santé environnementale), Mariana Mazzucato (investissement public orienté par mission).",
+        "empiricalStudies": "Selon le SDES (ministère de la Transition écologique), la France compte environ 4,8 millions de passoires thermiques (étiquettes F et G) ; l'OFCE estime qu'un plan massif de rénovation crée plusieurs dizaines de milliers d'emplois non délocalisables dans le BTP.",
+        "normativeAssessment": "Doubler les moyens publics dédiés à l'isolation thermique et au remplacement des chaudières constitue une politique écologiquement indispensable et socialement juste, car elle s'attaque à la racine de la précarité énergétique. Pour être pleinement émancipatrice, cette hausse budgétaire doit toutefois privilégier les rénovations globales performantes des ménages modestes et s'appuyer sur un service public de l'accompagnement plutôt que d'être contredite par la suppression de l'ADEME et des CEE.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "dupont-aignan-12",
+      "theme": "Écologie",
+      "title": "Supprimer les aides de l’État à l’installation des éoliennes et des panneaux solaires en annulant le décret sur la PPE3 (10 milliards d’euros économisés).",
+      "summary": "Le programme prévoit de supprimer toutes les aides de l'État à l'installation des éoliennes et des panneaux solaires en annulant le décret sur la Programmation pluriannuelle de l'énergie (PPE3), pour une économie annoncée de 10 milliards d'euros.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Les contrats de soutien existants étant garantis juridiquement sur 15 à 20 ans, leur remise en cause rétroactive exposerait l'État à des milliards d'euros d'indemnités ; l'arrêt des nouveaux projets évite de futurs engagements mais prive le pays d'électricité bon marché à moyen terme.",
+        "legalAndEU": "L'annulation des objectifs de développement des énergies renouvelables viole les engagements européens de la France (directive RED III) et expose le pays à de lourdes amendes pour non-atteinte des cibles renouvelables.",
+        "timeline": "L'annulation réglementaire de la PPE3 est immédiate, mais ses conséquences industrielles (destruction de la filière solaire et éolienne française) et énergétiques (risque de pénurie électrique entre 2025 et 2035) seraient graves.",
+        "concreteReality": "Les nouveaux réacteurs nucléaires (EPR2) ne produiront pas avant 2035-2040 ; bloquer les énergies renouvelables dès maintenant créerait un déficit de production bas-carbone face à l'électrification des usages."
+      },
+      "evidenceSummary": "Les scénarios « Futurs énergétiques 2050 » de RTE montrent que la France a impérativement besoin à la fois du nucléaire et d'un déploiement rapide du solaire et de l'éolien pour décarboner son économie à moindre coût.",
+      "supportingEvidence": "Les opposants à l'éolien mettent en avant l'intermittence, l'impact paysager et le coût historique des premiers contrats de rachat signés dans les années 2010.",
+      "contradictingEvidence": "RTE, l'ADEME et la Commission de régulation de l'énergie (CRE) rappellent que les parcs éoliens et solaires récents sont compétitifs et rapportent même des recettes à l'État lorsque les prix de marché sont élevés.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Futurs énergétiques 2050 : synthèse des scénarios",
+          "publisherOrJournal": "RTE",
+          "year": 2021,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "institution"
+        },
+        {
+          "title": "Coûts des énergies renouvelables en France",
+          "publisherOrJournal": "ADEME",
+          "year": 2023,
+          "url": "https://librairie.ademe.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean-Marc Jancovici et Dominique Finon (systèmes électriques bas-carbone et complémentarité des filières), Tim Jackson (prospérité sans croissance et transition énergétique), Andreas Malm (sortie rapide des énergies fossiles).",
+        "empiricalStudies": "Selon RTE (Futurs énergétiques 2050), se passer de nouvelles capacités renouvelables d'ici 2035 rend impossible l'atteinte des objectifs climatiques et accroît les risques de tension sur l'approvisionnement électrique ; la CRE a montré qu'en 2022-2023, les contrats renouvelables ont généré un solde positif pour le budget de l'État.",
+        "normativeAssessment": "Sacrifier le développement des énergies renouvelables pour des raisons idéologiques compromet gravement la décarbonation à court et moyen terme, alors que le parc nucléaire ne peut pas être renouvelé avant la fin des années 2030. Cette impasse stratégique maintient la dépendance aux importations d'énergies fossiles et détruit des emplois industriels locaux d'avenir.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-13",
+      "theme": "Écologie",
+      "title": "Abandonner l’objectif de 50% de nucléaire dans la production électrique en 2035, maintenir le nucléaire à 70% de la production d’électricité minimum.",
+      "summary": "Nicolas Dupont-Aignan propose d'abandonner l'objectif de réduire à 50 % la part du nucléaire dans la production électrique en 2035 et de maintenir au contraire un plancher d'au moins 70 % d'électricité nucléaire.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Prolonger le parc existant (grand carénage, environ 50 à 60 milliards d'euros) et construire de nouveaux EPR2 (plus de 60 milliards pour 6 réacteurs selon la Cour des comptes) mobilise des capitaux publics considérables.",
+        "legalAndEU": "L'objectif de 50 % a déjà été supprimé de la loi française en 2023 ; le maintien du nucléaire est désormais reconnu dans la taxonomie verte européenne sous conditions.",
+        "timeline": "Prolonger les réacteurs existants au-delà de 50-60 ans dépend des autorisations de l'Autorité de sûreté nucléaire (ASN) ; maintenir 70 % de part nucléaire alors que la demande électrique augmente exige de nombreux nouveaux réacteurs d'ici 2040-2050.",
+        "concreteReality": "Avec le vieillissement du parc historique et la hausse prévue de la consommation électrique (véhicules électriques, pompes à chaleur, industrie), maintenir 70 % de nucléaire est techniquement et industriellement très difficile à l'horizon 2035."
+      },
+      "evidenceSummary": "RTE et la Cour des comptes soulignent l'intérêt de prolonger les réacteurs sûrs et de relancer un programme nucléaire, tout en constatant les retards et surcoûts de la filière EPR et la nécessité de diversifier le mix.",
+      "supportingEvidence": "Le nucléaire fournit une électricité pilotable, très faiblement carbonée et à coût de production marginal stable pour les ménages et l'industrie.",
+      "contradictingEvidence": "Des experts de la sûreté et économistes soulignent les risques liés au vieillissement des réacteurs, les délais de construction de nouveaux EPR et la dépendance à l'uranium importé.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La filière EPR : bilan et perspectives",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2020,
+          "url": "https://www.ccomptes.fr/fr/publications/la-filiere-epr",
+          "kind": "institution"
+        },
+        {
+          "title": "Bilan électrique 2024",
+          "publisherOrJournal": "RTE",
+          "year": 2025,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-electrique-2024",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "François Lévêque (économie du risque nucléaire), Dominique Finon (régulation électrique), Ulrich Beck (société du risque technologique).",
+        "empiricalStudies": "D'après RTE, le nucléaire représentait environ 67 % de la production électrique française en 2024 ; la Cour des comptes estime le coût de construction de Flamanville 3 à plus de 13 milliards d'euros hors coûts de financement, illustrant les défis industriels d'une relance rapide.",
+        "normativeAssessment": "Si le maintien d'un socle nucléaire public performant contribue à la décarbonation et à la maîtrise des prix de l'électricité pour les ménages, fixer un seuil rigide de 70 % en refusant les énergies renouvelables expose le système électrique à des risques de goulets d'étranglement industriels et minimise les enjeux démocratiques liés à la sûreté et aux déchets radioactifs.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-14",
+      "theme": "Écologie",
+      "title": "Lutter efficacement contre l’obsolescence programmée mettre enfin en place des contrôles et prendre des sanctions allant jusqu’à l’interdiction du produit sur le sol français",
+      "summary": "Le candidat propose de renforcer la lutte contre l'obsolescence programmée en mettant en place des contrôles effectifs et des sanctions pouvant aller jusqu'à l'interdiction de commercialisation du produit sur le territoire français.",
+      "searchQuery": "lutter efficacement contre obsolescence programmée",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Coût administratif modéré, principalement lié au renforcement des effectifs de la DGCCRF pour effectuer des contrôles techniques et des poursuites.",
+        "legalAndEU": "L'obsolescence programmée est déjà un délit en droit français depuis la loi Hamon/transition énergétique de 2015 (article L. 441-2 du Code de la consommation), mais la preuve de l'intentionnalité reste difficile ; une interdiction unilatérale de mise sur le marché doit respecter le principe européen de libre circulation des marchandises.",
+        "timeline": "Renforcement des moyens de contrôle réalisable rapidement par décret et loi de finances, en articulation avec le règlement européen sur l'écoconception (ESPR) adopté en 2024.",
+        "concreteReality": "Prouver l'intention délibérée des fabricants reste complexe ; l'allongement de la garantie légale de conformité, l'indice de durabilité et le droit à la réparation sont des leviers complémentaires indispensables."
+      },
+      "evidenceSummary": "L'ADEME et les associations de consommateurs (UFC-Que Choisir, HOP) montrent que la durée de vie des équipements électroménagers et numériques reste trop courte, générant un gaspillage massif de ressources et des dépenses contraintes pour les ménages.",
+      "supportingEvidence": "Sanctionner l'obsolescence programmée protège le pouvoir d'achat des ménages modestes et réduit l'extraction de minerais critiques et la production de déchets électroniques.",
+      "contradictingEvidence": "Certains industriels craignent des distorsions de concurrence si la France impose des normes techniques isolées sans harmonisation européenne.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Allongement de la durée de vie des produits et lutte contre l'obsolescence",
+          "publisherOrJournal": "ADEME",
+          "year": 2023,
+          "url": "https://librairie.ademe.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'indice de réparabilité et l'économie circulaire",
+          "publisherOrJournal": "Ministère de la Transition écologique",
+          "year": 2024,
+          "url": "https://www.ecologie.gouv.fr/politiques-publiques/indice-reparabilite",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Serge Latouche (critique de l'obsolescence programmée et sobriété), Tim Jackson (économie circulaire et durabilité), Jason Hickel (réduction de l'empreinte matérielle).",
+        "empiricalStudies": "Selon l'ADEME, la production d'un smartphone ou d'un appareil électroménager concentre jusqu'à 75 % de son empreinte carbone totale ; l'association Halte à l'obsolescence programmée (HOP) documente le faible taux de réparation lié au coût des pièces détachées.",
+        "normativeAssessment": "Cette proposition va clairement dans le sens de l'intérêt général, de la sobriété écologique et de la justice sociale : les ménages modestes sont les premières victimes des produits jetables à bas coût qu'il faut remplacer fréquemment. Pour être pleinement efficace, la sanction doit s'accompagner d'un droit effectif à la réparation, d'une garantie légale étendue à 5 ans et d'une coordination européenne.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "dupont-aignan-15",
+      "theme": "Écologie",
+      "title": "Augmenter le réseau d’aires marines protégées avec pour objectif à court terme 30 % des eaux française en AMP dont 15 % en protection forte.",
+      "summary": "Nicolas Dupont-Aignan propose d'étendre le réseau d'aires marines protégées (AMP) pour atteindre à court terme 30 % des eaux françaises classées en AMP, dont 15 % en protection forte.",
+      "searchQuery": "augmenter réseau aires marines protégées",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Coût modéré de gestion, de surveillance maritime (Affaires maritimes, Office français de la biodiversité) et d'accompagnement éventuel de la pêche artisanale.",
+        "legalAndEU": "Pleinement conforme à la Stratégie nationale pour les aires protégées (SNAP 2030) et au Cadre mondial de la biodiversité de Kunming-Montréal (objectif « 30x30 »), tout en allant plus loin sur la protection forte (15 % contre 10 % actuellement visés).",
+        "timeline": "Réalisable par décrets de classement et plans de gestion en concertation avec les territoires ultramarins (qui représentent 97 % de la ZEE française) et les pêcheurs côtiers.",
+        "concreteReality": "La France affiche déjà plus de 30 % d'AMP en surface globale, mais moins de 4 % en protection forte ; le défi réel réside dans l'interdiction effective des pratiques destructrices (chalutage de fond) dans les zones protégées."
+      },
+      "evidenceSummary": "Les études écologiques publiées dans Nature et Science confirment que les aires marines en protection forte reconstituent rapidement la biomasse halieutique et bénéficient aux pêcheries adjacentes.",
+      "supportingEvidence": "Protéger 15 % des eaux en protection forte préserve la biodiversité marine, les puits de carbone océaniques et la ressource à long terme pour la pêche artisanale.",
+      "contradictingEvidence": "Une partie de la filière de pêche industrielle craint des restrictions de zones de capture à court terme en l'absence d'accompagnement économique.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Stratégie nationale pour les aires protégées 2030",
+          "publisherOrJournal": "Office français de la biodiversité (OFB)",
+          "year": 2024,
+          "url": "https://www.ofb.gouv.fr/les-aires-protegees",
+          "kind": "institution"
+        },
+        {
+          "title": "The effectiveness of marine protected areas in France",
+          "publisherOrJournal": "IFREMER / CNRS",
+          "year": 2023,
+          "url": "https://www.ifremer.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom (gestion durable des ressources halieutiques en communs), Daniel Pauly (effondrement des stocks halieutiques et réserves marines), Philippe Descola (repenser les relations sociétés-nature).",
+        "empiricalStudies": "Selon le Muséum national d'Histoire naturelle et l'OFB, si environ 33 % des eaux françaises sont sous statut d'AMP, la part en protection forte reste inférieure à 5 % (et moins de 1 % en métropole), permettant encore le chalutage de fond dans de nombreuses zones.",
+        "normativeAssessment": "Porter la protection forte à 15 % des eaux françaises constitue une avancée écologique majeure, indispensable à la régénération des écosystèmes marins et à la résilience climatique. Pour respecter l'équité sociale, la mise en place de ces réserves doit s'appuyer sur une gouvernance participative associant les pêcheurs artisans et les populations ultramarines.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "dupont-aignan-16",
+      "theme": "Europe",
+      "title": "Sortir de l’Union européenne pour rapatrier nos compétences au niveau national, seul cadre de l’exercice de notre démocratie.",
+      "summary": "Le programme propose de sortir de l'Union européenne (« Frexit ») afin de rapatrier l'ensemble des compétences législatives, budgétaires, commerciales et monétaires au niveau national.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Les économistes (OFCE, CEPII, LSE) estiment qu'une sortie de l'UE et de la zone euro entraînerait un choc macroéconomique majeur (chute des exportations, hausse des taux d'intérêt sur la dette publique, perte de financements PAC/FEDER), réduisant le PIB de plusieurs points.",
+        "legalAndEU": "Prévue juridiquement par l'article 50 du TUE, mais nécessite une révision préalable du titre XV de la Constitution française et un référendum.",
+        "timeline": "Processus de négociation complexe s'étalant sur au moins 2 à 5 ans, similaire au Brexit mais compliqué par l'appartenance de la France à la zone euro.",
+        "concreteReality": "Le rétablissement des frontières douanières perturberait les chaînes d'approvisionnement agroalimentaires, aéronautiques et industrielles françaises fortement intégrées au marché unique."
+      },
+      "evidenceSummary": "Les évaluations empiriques du Brexit par le CEPII et le NBER montrent une baisse durable du commerce britannique, des investissements et du pouvoir d'achat des ménages, notamment sur les produits alimentaires.",
+      "supportingEvidence": "Les souverainistes soutiennent que la sortie de l'UE permettrait de retrouver la maîtrise monétaire, de pratiquer le protectionnisme et de s'affranchir des règles budgétaires européennes.",
+      "contradictingEvidence": "La quasi-totalité des macroéconomistes soulignent qu'un pays endetté à plus de 110 % du PIB subirait une crise de financement immédiate en quittant l'euro et perdrait son poids géopolitique face aux États-Unis et à la Chine.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les conséquences économiques du Brexit : bilan empirique",
+          "publisherOrJournal": "CEPII",
+          "year": 2024,
+          "url": "https://www.cepii.fr/CEPII/fr/publications/lettre/abstract.asp?NoDoc=13950",
+          "kind": "study"
+        },
+        {
+          "title": "L'économie de l'après-Brexit",
+          "publisherOrJournal": "OFCE",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/publications/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Aglietta (architecture monétaire européenne et nécessité de réformer l'euro plutôt que de le casser), Jürgen Habermas (démocratie post-nationale et solidarité européenne), Thomas Piketty (démocratisation de l'UE via une assemblée européenne plutôt que repli national), Dani Rodrik (trilemme de la mondialisation).",
+        "empiricalStudies": "Les études du CEPII et de la London School of Economics (NBER) estiment que le Brexit a réduit le PIB britannique de 4 à 5 % et accru l'inflation alimentaire de 6 à 8 % pour les ménages modestes ; la Banque de France souligne les risques de fuite des capitaux en cas de sortie de l'euro.",
+        "normativeAssessment": "Si la critique du déficit démocratique et des dogmes néolibéraux de l'Union européenne est largement fondée, la sortie unilatérale de l'UE constitue une fuite en avant dangereuse. Elle frapperait en priorité les travailleurs et les ménages populaires par la hausse des prix des biens essentiels et fragiliserait la capacité à relever les défis transnationaux (climat, régulation des multinationales, évasion fiscale) qui exigent plus de coopération européenne, et non moins.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-17",
+      "theme": "Europe",
+      "title": "Sortir du marché européen de l’électricité en rétablissant un prix national comme l’Espagne et le Portugal ont su le faire.",
+      "summary": "Nicolas Dupont-Aignan propose de sortir du marché européen de l'électricité afin de rétablir un tarif national régulé basé sur les coûts de production français, sur le modèle de la dérogation ibérique obtenue par l'Espagne et le Portugal.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Permettrait de stabiliser les factures des ménages et des entreprises à un niveau proche du coût de production du parc nucléaire et hydraulique français, réduisant le besoin de boucliers tarifaires financés par l'État.",
+        "legalAndEU": "L'Espagne et le Portugal ont obtenu une dérogation temporaire (mécanisme ibérique) validée par la Commission européenne en raison de leur faible interconnexion ; une sortie unilatérale permanente de la France nécessiterait de modifier les règlements européens sur le marché intérieur de l'électricité.",
+        "timeline": "Applicable à moyen terme via une négociation européenne ou une réforme du marché de l'électricité (déjà partiellement engagée avec les contrats pour différence en 2024).",
+        "concreteReality": "La France étant fortement interconnectée avec ses voisins (contrairement à la péninsule ibérique) et exportatrice nette, une déconnexion totale poserait des problèmes techniques d'équilibrage du réseau lors des pointes hivernales."
+      },
+      "evidenceSummary": "Les travaux de la CRE, du CAE et de France Stratégie montrent que l'indexation des prix de gros sur la dernière centrale appelée (souvent à gaz) a provoqué une flambée artificielle des factures en 2022 sans lien avec le coût du nucléaire.",
+      "supportingEvidence": "Rétablir un tarif régulé fondé sur les coûts réels protège le pouvoir d'achat des ménages et la compétitivité industrielle face à la spéculation énergétique.",
+      "contradictingEvidence": "Les partisans du marché intégré rappellent que les interconnexions européennes ont sauvé la France de coupures en 2022 lorsque la moitié du parc nucléaire était à l'arrêt.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Réforme du marché européen de l'électricité : enjeux et perspectives",
+          "publisherOrJournal": "Conseil d'analyse économique (CAE)",
+          "year": 2023,
+          "url": "https://www.cae-eco.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Les prix de l'électricité en France et en Europe",
+          "publisherOrJournal": "Commission de régulation de l'énergie (CRE)",
+          "year": 2024,
+          "url": "https://www.cre.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi (l'électricité comme bien essentiel devant être soustrait à la logique purement marchande), Jacques Percebois (économie de l'énergie et régulation des monopoles naturels), Mariana Mazzucato (tarification publique et biens communs).",
+        "empiricalStudies": "D'après le CAE et la CRE, le coût complet de production du nucléaire historique français se situe autour de 60 €/MWh alors que les prix de gros européens ont dépassé 400 €/MWh en 2022 ; le mécanisme ibérique a permis à l'Espagne de contenir son inflation électrique à moindre coût.",
+        "normativeAssessment": "Soustraire un bien de première nécessité comme l'électricité à la spéculation du marché marginaliste est une exigence de justice sociale et de souveraineté industrielle. La sortie des règles néolibérales de tarification (et la fin de l'ARENH) est souhaitable, à condition de préserver les interconnexions solidaires européennes indispensables à la sécurité d'approvisionnement.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "dupont-aignan-18",
+      "theme": "Europe",
+      "title": "Réussir la paix en Ukraine et relancer un partenariat avec la Russie tant nos intérêts sont communs et nos atouts sont complémentaires.",
+      "summary": "Le candidat propose de favoriser une paix négociée en Ukraine et de relancer un partenariat stratégique et économique avec la Russie, estimant que les intérêts et atouts des deux pays sont complémentaires.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Pas de coût budgétaire direct, mais la levée unilatérale des sanctions contre la Russie provoquerait des tensions diplomatiques majeures avec les partenaires européens et américains.",
+        "legalAndEU": "Les sanctions contre la Russie relèvent de décisions unanimes du Conseil de l'UE dans le cadre de la PESC ; la France ne peut s'en affranchir sans rompre avec la politique étrangère européenne.",
+        "timeline": "Illusoire à court terme tant que se poursuit la guerre d'agression russe contre l'Ukraine et que les conditions d'une paix juste (respect de la souveraineté ukrainienne) ne sont pas réunies.",
+        "concreteReality": "Relancer un partenariat énergétique et économique avec le régime de Vladimir Poutine rétablirait une dépendance géopolitique stratégique envers un État autoritaire qui utilise l'énergie comme arme de pression."
+      },
+      "evidenceSummary": "Les analyses de l'IFRI et du SIPRI soulignent que la dépendance européenne au gaz russe avant 2022 a constitué une vulnérabilité stratégique majeure exploitée par Moscou.",
+      "supportingEvidence": "Les tenants du réalisme diplomatique plaident pour une désescalade rapide afin d'éviter un conflit prolongé et de réduire les coûts énergétiques.",
+      "contradictingEvidence": "Les juristes internationaux et chercheurs en relations internationales rappellent qu'une paix imposée aux dépens de l'intégrité territoriale ukrainienne légitimerait la conquête par la force en Europe et menacerait la sécurité des États d'Europe centrale.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'Europe face à la guerre en Ukraine et à la dépendance énergétique",
+          "publisherOrJournal": "IFRI",
+          "year": 2024,
+          "url": "https://www.ifri.org/",
+          "kind": "study"
+        },
+        {
+          "title": "Charte des Nations unies et principe d'intégrité territoriale",
+          "publisherOrJournal": "ONU",
+          "year": 1945,
+          "url": "https://www.un.org/fr/about-us/un-charter",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt (nature des régimes autoritaires et impérialisme), Jürgen Habermas (droit international et solidarité démocratique face à l'agression), Françoise Thom (analyse du pouvoir russe et des stratégies de coercition).",
+        "empiricalStudies": "Selon les données de Eurostat et de l'IFRI, l'UE a réduit sa dépendance au gaz russe de plus de 40 % en 2021 à moins de 15 % en 2024 ; le SIPRI documente l'augmentation massive des dépenses militaires russes tournées vers l'économie de guerre.",
+        "normativeAssessment": "Si la recherche de la paix par la diplomatie est toujours souhaitable, prôner la relance d'un partenariat privilégié avec un régime autocrate menant une guerre d'agression revient à abandonner le peuple ukrainien et à sacrifier le droit international sur l'autel d'intérêts économiques à court terme. L'émancipation des peuples et la sécurité collective exigent une paix juste garantissant la souveraineté de l'Ukraine.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-19",
+      "theme": "Europe",
+      "title": "Supprimer la contribution nette de la France et la réattribuer à des secteurs clés de notre pays : agriculture, santé, pouvoir d’achat.",
+      "summary": "Nicolas Dupont-Aignan propose de supprimer la contribution nette de la France au budget de l'Union européenne (environ 8 à 10 milliards d'euros par an) afin de réaffecter ces sommes à l'agriculture, à la santé et au pouvoir d'achat.",
+      "searchQuery": "pesticides agroecology sustainable agriculture food policy",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "La contribution brute de la France au budget de l'UE avoisine 25 à 27 milliards d'euros, pour environ 16 à 17 milliards de retours (PAC, fonds régionaux, recherche), soit une contribution nette de 8 à 10 milliards d'euros par an.",
+        "legalAndEU": "La contribution au budget européen est une obligation juridique résultant des traités ratifiés et de la décision sur les ressources propres ; une rétention unilatérale entraînerait une procédure de sanction financière et la suspension des versements de la PAC et des fonds de cohésion à la France.",
+        "timeline": "Inapplicable unilatéralement sans sortir de l'UE ou renégocier le cadre financier pluriannuel (CFP 2028-2034) à l'unanimité des 27 États membres.",
+        "concreteReality": "En cas de blocage ou de suspension des retours européens, les agriculteurs français (premiers bénéficiaires de la PAC en Europe avec ~9 milliards €/an) et les régions ultramarines seraient immédiatement privés de subventions."
+      },
+      "evidenceSummary": "La Cour des comptes et les rapports budgétaires du Sénat montrent que la France est le deuxième contributeur net de l'UE après l'Allemagne, mais bénéficie en retour du marché unique et du premier budget agricole européen.",
+      "supportingEvidence": "Réduire le solde net permettrait de dégager plusieurs milliards d'euros pour les services publics nationaux.",
+      "contradictingEvidence": "Les économistes rappellent que la solidarité budgétaire européenne finance la convergence des pays d'Europe centrale et du Sud, principaux débouchés des exportations françaises, et qu'une crise budgétaire bloquerait les financements de la PAC.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les relations financières entre la France et l'Union européenne",
+          "publisherOrJournal": "Ministère de l'Économie (Annexe jaune PLF)",
+          "year": 2025,
+          "url": "https://www.budget.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Budget de l'Union européenne : la contribution française",
+          "publisherOrJournal": "Vie-publique.fr",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/fiches/20312-quelle-est-la-contribution-de-la-france-au-budget-de-lue",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty (pour un budget européen fédéral financé par l'impôt sur les grandes fortunes et multinationales plutôt que par des contributions nationales), Michel Aglietta (solidarité budgétaire européenne), Jacques Delors (cohésion économique et sociale).",
+        "empiricalStudies": "Selon le document budgétaire « Relations financières avec l'Union européenne » (PLF 2025), la France perçoit environ 9 milliards d'euros par an au titre de la PAC et plusieurs milliards pour les fonds structurels, atténuant fortement son solde net qui représente environ 0,3 % du PIB.",
+        "normativeAssessment": "Refuser par principe toute contribution nette à l'Union européenne revient à rejeter le principe même de solidarité redistributive entre territoires riches et moins riches à l'échelle continentale. Plutôt que de couper les transferts européens — ce qui renforcerait la logique du « chacun pour soi » —, la justice sociale commande de remplacer les contributions nationales régressives par des impôts européens sur les profits des multinationales et les transactions financières.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-20",
+      "theme": "Europe",
+      "title": "Sortir du commandement intégré de l’OTAN pour regagner notre indépendance militaire et stratégique en poursuivant qu’un seul objectif : la défense de l’intérêt supérieur du pays, c’est à dire son intégrité territoriale en métropole et outre-mer, ses débouchés et approvisionnements et sa vision du monde.",
+      "summary": "Le programme prévoit de sortir du commandement militaire intégré de l'OTAN afin de restaurer l'indépendance stratégique et militaire de la France en métropole et en outre-mer.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Assurer une autonomie stratégique complète hors du commandement intégré (renseignement satellitaire, transport lourd, défense antimissile) nécessiterait une hausse significative des crédits militaires français ou des coopérations européennes renforcées.",
+        "legalAndEU": "Parfaitement légal et souverain : la France a déjà quitté le commandement intégré entre 1966 et 2009 sous l'impulsion du général de Gaulle tout en restant membre de l'Alliance atlantique (Traité de Washington).",
+        "timeline": "Décision exécutive réalisable rapidement par notification présidentielle aux alliés, suivie d'une période de transition pour le retrait des officiers français des états-majors de l'OTAN.",
+        "concreteReality": "Dans le contexte de la guerre en Ukraine, un retrait du commandement intégré isolerait la France au sein de l'Union européenne, dont la grande majorité des États membres considère l'OTAN comme la garantie ultime de sécurité."
+      },
+      "evidenceSummary": "Les analyses de l'IFRI et de l'IRSEM soulignent que la réintégration de 2009 a accru l'interopérabilité et l'influence française dans les états-majors, mais a limité l'autonomie d'appréciation diplomatique vis-à-vis des États-Unis.",
+      "supportingEvidence": "La sortie du commandement intégré permettrait à la France de retrouver une voix diplomatique singulière et non-alignée, fidèle à la doctrine gaulliste de dissuasion indépendante.",
+      "contradictingEvidence": "Les experts de défense estiment que quitter le commandement intégré aujourd'hui priverait la France de postes clés de planification en Europe de l'Est sans pour autant lui donner les moyens capacitaires d'agir seule.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La France et le commandement intégré de l'OTAN : bilan et débats",
+          "publisherOrJournal": "IRSEM",
+          "year": 2023,
+          "url": "https://www.irsem.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "France's Role in NATO and European Strategic Autonomy",
+          "publisherOrJournal": "IFRI",
+          "year": 2024,
+          "url": "https://www.ifri.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Raymond Aron (autonomie stratégique et alliances), Stanley Hoffmann (diplomatie gaulliste), Bertrand Badie (critique de l'unilatéralisme militaire et sécurité coopérative).",
+        "empiricalStudies": "Les rapports parlementaires sur la Loi de programmation militaire (LPM 2024-2030) montrent la forte dépendance des armées européennes aux capacités américaines (renseignement, ravitaillement, munitions) au sein de l'OTAN.",
+        "normativeAssessment": "L'aspiration à s'émanciper de l'alignement stratégique sur les États-Unis et de la logique des blocs militaires est légitime du point de vue du non-alignement et de la paix. Cependant, un retrait purement national sans construction parallèle d'une sécurité collective européenne démocratique et démilitarisée risque d'accroître l'isolement diplomatique de la France et d'encourager une course nationale au réarmement.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-21",
+      "theme": "Santé & social",
+      "title": "Renforcer la politique de santé publique en faveur des femmes afin que les soins spécifiques (gynécologie, maternité, accès à l’IVG, fréquence des tests de dépistage et de contrôle…) soient correctement prodigués.",
+      "summary": "Nicolas Dupont-Aignan propose de renforcer la politique de santé publique en faveur des femmes afin de garantir l'accès effectif aux soins spécifiques (gynécologie, maternité, IVG, dépistages réguliers).",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Coût modéré à moyen (quelques centaines de millions d'euros par an) pour recruter des gynécologues, sages-femmes, centres de planification et campagnes de dépistage organisé.",
+        "legalAndEU": "Pleinement compatible avec le droit national et européen ; s'inscrit dans la continuité de la constitutionnalisation de la liberté garantie de recourir à l'IVG en 2024.",
+        "timeline": "Déploiement progressif sur le quinquennat, le principal frein étant la pénurie démographique de gynécologues médicaux et de sages-femmes dans certains territoires.",
+        "concreteReality": "La création de postes et le financement des centres de santé sexuelle doivent s'accompagner d'un élargissement des compétences des sages-femmes et d'un maintien des maternités de proximité."
+      },
+      "evidenceSummary": "La DREES et l'INSEE documentent un recul préoccupant de la démographie des gynécologues médicaux et des fermetures de centres IVG ou de maternités créant des inégalités territoriales et sociales d'accès aux soins des femmes.",
+      "supportingEvidence": "Améliorer la prévention (dépistage du cancer du sein, du col de l'utérus, prise en charge de l'endométriose) et garantir l'accès à l'IVG réduit les pertes de chance et les inégalités de santé.",
+      "contradictingEvidence": "Les syndicats médicaux soulignent que sans régulation de l'installation des praticiens et sans moyens hospitaliers supplémentaires, les objectifs d'accès territorial restent difficiles à atteindre.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accès aux soins gynécologiques et à l'IVG en France",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Dépistage des cancers chez les femmes : état des lieux",
+          "publisherOrJournal": "Santé publique France",
+          "year": 2024,
+          "url": "https://www.santepubliquefrance.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser (justice de genre, reconnaissance et redistribution dans les soins), Amartya Sen (la santé reproductive comme capabilité essentielle d'émancipation), Simone de Beauvoir et Michelle Perrot (autonomie corporelle des femmes).",
+        "empiricalStudies": "Selon la DREES, le nombre de gynécologues médicaux libéraux a chuté de plus de 40 % en vingt ans, obligeant de nombreuses femmes en zones rurales ou populaires à renoncer au suivi ; Santé publique France note une baisse du taux de participation au dépistage du cancer du sein sous les 50 %.",
+        "normativeAssessment": "Garantir l'accès effectif aux soins gynécologiques, aux dépistages et à l'IVG constitue une priorité indéniable d'égalité de genre, de justice sociale et d'émancipation corporelle. Pour être pleinement cohérente, cette ambition doit toutefois aller de pair avec un financement solide de l'hôpital public et du planning familial, sans restriction idéologique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "dupont-aignan-22",
+      "theme": "Santé & social",
+      "title": "Arrêt immédiat des fermetures de maternités et réouverture de lits d’hôpitaux dans les départements qui ont été sacrifiés. Faire en sorte que chaque français dispose d’un hôpital à moins de 45 minutes en voiture, doté d’un service d’urgence, d’un scanner et d’un IRM.",
+      "summary": "Le programme prévoit l'arrêt immédiat des fermetures de maternités, la réouverture de lits d'hôpitaux dans les départements sous-dotés et l'objectif qu'aucun Français ne réside à plus de 45 minutes en voiture d'un hôpital équipé d'urgences, d'un scanner et d'un IRM.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Réouvrir des lits, maintenir des maternités de niveau 1 et équiper chaque hôpital de proximité en imagerie lourde et gardes d'urgence 24h/24 représente plusieurs milliards d'euros par an en masse salariale et investissements.",
+        "legalAndEU": "Entièrement compatible avec le droit européen (les services hospitaliers relèvent de la compétence nationale).",
+        "timeline": "L'arrêt des fermetures est possible dès le début du mandat, mais la réouverture de services complets prendra 3 à 5 ans en raison de la pénurie aiguë d'anesthésistes, de pédiatres, d'urgentistes et d'infirmiers.",
+        "concreteReality": "Maintenir des maternités pratiquant moins de 300 accouchements par an pose parfois un défi de sécurité obstétricale si les équipes ne pratiquent pas assez d'actes ; la solution passe par des réseaux périnataux coordonnés et des centres périnataux de proximité."
+      },
+      "evidenceSummary": "La DREES recense la suppression de plus de 80 000 lits d'hospitalisation complète en France depuis vingt ans et une baisse continue du nombre de maternités (passées de plus de 800 à moins de 460), creusant les inégalités territoriales.",
+      "supportingEvidence": "Garantir un accès hospitalier à moins de 45 minutes réduit la mortalité évitable en urgence vitale et lutte contre le sentiment de relégation des territoires ruraux.",
+      "contradictingEvidence": "L'Académie nationale de médecine souligne que la qualité des soins en chirurgie ou en obstétrique nécessite un volume minimum d'activité et une concentration des plateaux techniques les plus lourds.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les établissements de santé : édition 2024 (capacités d'accueil et lits)",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/panoramas-de-la-drees/les-etablissements-de-sante",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accès territorial aux soins d'urgence et aux maternités",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen (égalité d'accès aux soins comme liberté réelle), Frédéric Pierru (sociologie de l'hôpital public et critique de la tarification à l'activité T2A), Robert Castel (services publics territoriaux comme supports de protection sociale).",
+        "empiricalStudies": "D'après la DREES, près de 69 000 lits d'hospitalisation complète ont été fermés entre 2003 et 2022 ; les travaux de l'IRDES montrent que l'éloignement des maternités augmente le risque d'accouchement inopiné hors structure hospitalière pour les femmes rurales.",
+        "normativeAssessment": "Stopper la logique purement comptable de fermeture des lits et des maternités de proximité répond à un impératif majeur d'égalité territoriale et de droit universel à la santé. Toutefois, cette réouverture doit s'articuler avec une formation massive des soignants et une gouvernance hospitalière démocratique — ce qui entre en tension avec la proposition du même programme visant à supprimer les agences sanitaires sans plan clair de pilotage.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "dupont-aignan-23",
+      "theme": "Santé & social",
+      "title": "Rendre enfin attractif le métier d’aide à domicile en revalorisant son statut et ses conditions d’exercice. C’est une condition indispensable pour permettre à nos aînés de vivre chez eux le plus longtemps possible, dans la dignité et la sécurité.",
+      "summary": "Nicolas Dupont-Aignan propose de revaloriser le statut, les salaires et les conditions de travail des aides à domicile afin de rendre le métier attractif et de permettre aux personnes âgées de rester vivre chez elles dans la dignité.",
+      "searchQuery": "rendre enfin attractif métier aide",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Une revalorisation salariale significative et la prise en charge des temps de trajet et de coordination coûteraient environ 1 à 2 milliards d'euros par an pour l'État, la CNSA et les départements.",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen ; nécessite une refonte des conventions collectives de la branche de l'aide à domicile et des financements départementaux de l'APA.",
+        "timeline": "Applicable dès la première année via les lois de financement de la Sécurité sociale et des accords de branche.",
+        "concreteReality": "Le secteur souffre d'un déficit massif de recrutement, d'un temps partiel subi très élevé, d'une forte sinistralité (troubles musculo-squelettiques) et de temps de déplacement non rémunérés."
+      },
+      "evidenceSummary": "La DREES et la DARES montrent que les aides à domicile (à plus de 95 % des femmes) figurent parmi les métiers les plus précaires, avec des salaires souvent proches du SMIC et des amplitudes horaires morcelées.",
+      "supportingEvidence": "Revaloriser ce métier essentiel améliore la qualité de l'accompagnement des personnes âgées, réduit la précarité féminine et crée des emplois locaux non délocalisables.",
+      "contradictingEvidence": "Les conseils départementaux soulignent qu'en l'absence de compensation intégrale par l'État, la hausse des tarifs horaires pèse lourdement sur leurs budgets sociaux.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les métiers du grand âge : conditions de travail et rémunérations",
+          "publisherOrJournal": "DARES / DREES",
+          "year": 2023,
+          "url": "https://dares.travail-emploi.gouv.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport sur les métiers du grand âge et de l'autonomie",
+          "publisherOrJournal": "CNSA",
+          "year": 2022,
+          "url": "https://www.cnsa.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Joan Tronto (éthique du care et invisibilisation du travail de soin), Nancy Fraser (revalorisation du travail reproductif et féminisé), Dominique Méda (reconnaissance sociale des métiers essentiels).",
+        "empiricalStudies": "Selon la DARES, plus de 95 % des aides à domicile sont des femmes et plus de 50 % travaillent à temps partiel, avec un taux d'accidents du travail supérieur à celui du bâtiment ; la DREES estime qu'il faudra recruter plus de 100 000 professionnels du grand âge d'ici 2030.",
+        "normativeAssessment": "Revaloriser pleinement les métiers du care et de l'aide à domicile constitue une mesure exemplaire de justice sociale, d'égalité femmes-hommes et de dignité humaine pour nos aînés. Elle corrige une dévalorisation historique de tâches vitales et permet l'émancipation économique de centaines de milliers de travailleuses.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "dupont-aignan-24",
+      "theme": "Santé & social",
+      "title": "Suppression du délai de carence de 3 mois imposé à tout Français revenant s’installer en France, lui permettant de bénéficier de la protection universelle maladie dès son arrivée.",
+      "summary": "Le candidat propose de supprimer le délai de carence de trois mois imposé aux citoyens français revenant s'installer en France après une expatriation, afin qu'ils bénéficient immédiatement de la Protection universelle maladie (PUMa).",
+      "searchQuery": "suppression délai carence mois imposé",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Impact budgétaire très marginal (quelques millions d'euros par an) au regard du faible volume annuel de Français de retour d'expatriation sans emploi immédiat.",
+        "legalAndEU": "Entièrement compatible avec le droit européen, qui prévoit déjà une continuité de couverture pour les retours depuis l'UE/EEE/Suisse via le formulaire S1 ou les accords de sécurité sociale.",
+        "timeline": "Applicable immédiatement par simple modification réglementaire du Code de la sécurité sociale (article D. 160-2).",
+        "concreteReality": "Corrigera une rupture administrative absurde pour les Français revenant de pays hors UE sans contrat de travail immédiat, tout en posant la question d'une couverture universelle fondée sur la résidence réelle."
+      },
+      "evidenceSummary": "Le Sénat et le Défenseur des droits ont à plusieurs reprises relevé les difficultés rencontrées par les Français de l'étranger de retour au pays face au délai de carence de trois mois de la PUMa.",
+      "supportingEvidence": "La suppression du délai de carence évite des ruptures de soins et des renoncements médicaux coûteux à terme pour des citoyens en transition professionnelle ou personnelle.",
+      "contradictingEvidence": "Certains gestionnaires craignent un léger effet d'aubaine pour des expatriés ne revenant ponctuellement que pour des soins lourds sans avoir cotisé en France.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Protection universelle maladie (PUMa) et délai de carence des Français de retour",
+          "publisherOrJournal": "Sénat",
+          "year": 2023,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accès aux droits sociaux et à l'assurance maladie",
+          "publisherOrJournal": "Défenseur des droits",
+          "year": 2023,
+          "url": "https://www.defenseurdesdroits.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "T. H. Marshall (citoyenneté sociale et droit universel à la santé), Amartya Sen (sécurité sanitaire comme liberté de base), Robert Castel (continuité des protections sociales).",
+        "empiricalStudies": "Les rapports sénatoriaux sur les Français de l'étranger estiment à quelques dizaines de milliers par an les retours en France, dont une minorité seulement (ceux revenant de pays hors convention bilatérale et sans emploi immédiat) est touchée par la carence de 3 mois.",
+        "normativeAssessment": "Supprimer un délai de carence bureaucratique pour garantir l'accès immédiat aux soins est positif du point de vue du droit universel à la santé. Toutefois, ce souci d'accès sans délai aux soins contraste fortement avec la proposition du même programme visant à supprimer l'Aide médicale d'État (dupont-aignan-40), révélant une approche à géométrie variable de la santé publique selon la nationalité.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-25",
+      "theme": "Santé & social",
+      "title": "Revaloriser l’Allocation aux Adultes Handicapés (AAH) d’environ 300 euros pour les personnes en situation de handicap lourd, afin de l’aligner sur le seuil de pauvreté fixé à environ 1 337 €.",
+      "summary": "Nicolas Dupont-Aignan propose de revaloriser l'Allocation aux Adultes Handicapés (AAH) d'environ 300 euros par mois pour les personnes en situation de handicap lourd, afin de la porter au niveau du seuil de pauvreté (environ 1 337 euros mensuels).",
+      "searchQuery": "revaloriser allocation adultes handicapés environ",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Avec environ 1,3 million de bénéficiaires de l'AAH (dont une part majoritaire à taux plein ou en incapacité >= 80 %), une hausse de 300 euros ciblée sur le handicap lourd représente environ 2,5 à 3,5 milliards d'euros par an.",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen ; s'inscrit dans les recommandations du Comité des droits des personnes handicapées de l'ONU.",
+        "timeline": "Applicable dès le premier projet de loi de finances du quinquennat par décret revalorisant le montant maximal de l'AAH.",
+        "concreteReality": "Permettrait enfin aux personnes reconnues dans l'incapacité durable de travailler de vivre au-dessus du seuil de pauvreté, après l'avancée de la déconjugalisation entrée en vigueur en octobre 2023."
+      },
+      "evidenceSummary": "La DREES et le Conseil national consultatif des personnes handicapées (CNCPH) constatent que le montant de l'AAH (environ 1 016 euros en 2024) reste inférieur de plus de 200 à 300 euros au seuil de pauvreté à 60 % du niveau de vie médian.",
+      "supportingEvidence": "Aligner l'AAH sur le seuil de pauvreté assure la dignité matérielle et l'autonomie des personnes en situation de handicap qui ne peuvent accéder à l'emploi.",
+      "contradictingEvidence": "Les critiques budgétaires s'inquiètent du coût récurrent pour le budget de l'État dans un contexte de contrainte des finances publiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les bénéficiaires de l'Allocation aux adultes handicapés (AAH)",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Niveau de vie et pauvreté des personnes handicapées",
+          "publisherOrJournal": "INSEE",
+          "year": 2023,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen (approche par les capabilités et compensation des inégalités de conversion des ressources liées au handicap), John Rawls (principe de différence au bénéfice des plus défavorisés), Martha Nussbaum (justice pour les personnes en situation de handicap).",
+        "empiricalStudies": "Selon la DREES et l'INSEE, le taux de pauvreté des personnes en situation de handicap est près de deux fois supérieur à la moyenne nationale, et le montant de l'AAH à taux plein (1 016 € en 2024) reste nettement en deçà du seuil de pauvreté monétaire (~1 216 € à 1 300 € selon l'année INSEE).",
+        "normativeAssessment": "Revaloriser l'AAH pour la porter au niveau du seuil de pauvreté constitue une mesure forte de justice sociale et de dignité humaine. Conformément au principe rawlsien de différence et à l'éthique des capabilités, une société juste doit garantir aux personnes empêchées de travailler par un handicap lourd des conditions d'existence décentes et autonomes, idéalement étendues à l'ensemble des bénéficiaires de l'AAH.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "dupont-aignan-26",
+      "theme": "Éducation",
+      "title": "Uniforme obligatoire, niveau de langage minimum et vouvoiement.",
+      "summary": "Le candidat propose d'instaurer l'uniforme scolaire obligatoire à l'école, d'imposer un niveau de langage minimum et de généraliser le vouvoiement envers les enseignants.",
+      "searchQuery": "uniforme obligatoire niveau langage minimum",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Si l'État prend en charge la dotation initiale des uniformes (environ 200 euros par élève selon l'expérimentation de 2024), le coût pour 12 millions d'élèves dépasserait 2 milliards d'euros par an.",
+        "legalAndEU": "Compatible avec le droit national et européen ; nécessite une modification du Code de l'éducation.",
+        "timeline": "Applicable à la rentrée scolaire suivante sur le plan réglementaire, sous réserve d'organiser les marchés publics textiles.",
+        "concreteReality": "Le port de l'uniforme ne masque les inégalités sociales qu'en surface (téléphones, chaussures, cartables, loisirs) et n'a pas démontré d'impact positif mesurable sur les résultats scolaires ou le climat scolaire."
+      },
+      "evidenceSummary": "Les évaluations empiriques internationales (OCDE, études britanniques et américaines sur le port de l'uniforme) ne montrent aucun effet significatif de l'uniforme sur la réussite académique ni sur la réduction durable du harcèlement.",
+      "supportingEvidence": "Les partisans y voient un outil de discipline, de cohésion collective et d'atténuation des marques vestimentaires de richesse à l'école.",
+      "contradictingEvidence": "Les chercheurs en sciences de l'éducation soulignent que l'uniforme détourne des milliards d'euros qui seraient bien plus utiles pour réduire la taille des classes, recruter des enseignants et financer les RASED.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'uniforme à l'école : bilan des recherches scientifiques internationales",
+          "publisherOrJournal": "CNESCO / DEPP",
+          "year": 2024,
+          "url": "https://www.education.gouv.fr/etudes-et-statistiques",
+          "kind": "institution"
+        },
+        {
+          "title": "Does Wearing a School Uniform Improve Academic Performance?",
+          "publisherOrJournal": "Early Childhood Research Quarterly (NBER / Ohio State)",
+          "year": 2022,
+          "url": "https://www.sciencedirect.com/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron (Les Héritiers et La Reproduction : les inégalités scolaires sont structurelles et culturelles, non vestimentaires), John Dewey (pédagogie démocratique et émancipatrice), Célestin Freinet (coopération plutôt que discipline autoritaire).",
+        "empiricalStudies": "Les méta-analyses internationales (dont Ansari et al., 2022, et les synthèses de la DEPP) montrent que l'uniforme scolaire n'améliore ni les notes, ni l'assiduité, ni le sentiment d'appartenance ; l'expérimentation française lancée en 2024 chiffre le coût à environ 200 € par élève.",
+        "normativeAssessment": "Cette mesure privilégie une réponse disciplinaire et symbolique qui masque les déterminants réels des inégalités scolaires (ségrégation sociale des établissements, manque de moyens humains, classes surchargées). Allouer près de 2 milliards d'euros à des uniformes plutôt qu'à la réduction des effectifs par classe et au soutien pédagogique des élèves en difficulté est inefficace du point de vue de l'égalité des chances et de l'émancipation.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-27",
+      "theme": "Éducation",
+      "title": "Augmenter de 30 % les heures consacrées au français et aux mathématiques.",
+      "summary": "Nicolas Dupont-Aignan propose d'augmenter de 30 % les heures d'enseignement consacrées au français et aux mathématiques dans les programmes scolaires.",
+      "searchQuery": "augmenter heures consacrées français mathématiques",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Une hausse de 30 % du volume horaire en français et mathématiques implique soit des milliers de recrutements supplémentaires d'enseignants (plusieurs milliards d'euros), soit une réduction drastique des autres disciplines (arts, langues, histoire-géographie, EPS, sciences).",
+        "legalAndEU": "Relève de la compétence nationale via les arrêtés ministériels fixant les grilles horaires du primaire et du secondaire.",
+        "timeline": "Difficilement applicable à court terme faute de vivier suffisant de professeurs de mathématiques et de lettres (les concours de recrutement ne font déjà pas le plein).",
+        "concreteReality": "Allonger les journées des élèves français — déjà parmi les plus chargées de l'OCDE en heures annuelles — ou supprimer les enseignements artistiques, civiques et scientifiques nuirait à l'équilibre éducatif."
+      },
+      "evidenceSummary": "Les rapports de l'OCDE (PISA) et de la DEPP montrent que la France dispense déjà davantage d'heures de français et de mathématiques que la moyenne de l'OCDE, et que les difficultés tiennent plutôt à la taille des classes, à la formation continue et aux inégalités sociales.",
+      "supportingEvidence": "Renforcer la maîtrise des savoirs fondamentaux (lecture, écriture, calcul) est indispensable pour lutter contre l'échec scolaire.",
+      "contradictingEvidence": "Les pédagogues et syndicats rappellent que la quantité d'heures ne compense pas le manque d'enseignants formés et que réduire les disciplines d'éveil appauvrit la culture des élèves des milieux populaires.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Regards sur l'éducation 2024 : temps d'instruction en France et dans l'OCDE",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/fr/publications/regards-sur-l-education.html",
+          "kind": "institution"
+        },
+        {
+          "title": "Résultats PISA 2022 et inégalités scolaires en France",
+          "publisherOrJournal": "DEPP / Ministère de l'Éducation",
+          "year": 2023,
+          "url": "https://www.education.gouv.fr/etudes-et-statistiques",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Antoine Prost (histoire des réformes scolaires et échec de l'empilement horaire), Bernard Lahire (inégalités sociales face à l'écrit et pratiques pédagogiques), Paulo Freire (éducation critique et globale).",
+        "empiricalStudies": "Selon Regards sur l'éducation (OCDE, 2024), les élèves français du primaire ont déjà l'un des volumes horaires annuels les plus élevés d'Europe en lecture/écriture et mathématiques, alors que les effectifs par classe y sont aussi parmi les plus chargés ; PISA 2022 confirme que la France est le pays de l'OCDE où l'origine sociale pèse le plus sur les résultats en maths.",
+        "normativeAssessment": "Si la maîtrise du français et des mathématiques est un levier essentiel d'émancipation, l'augmentation mécanique de 30 % des heures sans réduction des effectifs par classe ni revalorisation des méthodes pédagogiques risque d'alourdir la fatigue scolaire et d'évincer les disciplines artistiques, civiques et sportives, qui jouent un rôle clé dans l'épanouissement des enfants des classes populaires.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-28",
+      "theme": "Éducation",
+      "title": "Revenir à la méthode syllabique d’apprentissage de la lecture.",
+      "summary": "Le programme prévoit d'imposer le retour exclusif à la méthode syllabique pour l'apprentissage de la lecture à l'école primaire.",
+      "searchQuery": "revenir méthode syllabique apprentissage lecture",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Coût très faible, limité à la mise à jour des manuels scolaires et à la formation continue des professeurs des écoles.",
+        "legalAndEU": "Relève des programmes nationaux arrêtés par le ministère de l'Éducation nationale.",
+        "timeline": "Applicable dès la rentrée scolaire suivante.",
+        "concreteReality": "Dans les faits, la méthode globale pure n'est quasiment plus utilisée en France depuis des décennies ; les instructions officielles depuis 2018 recommandent déjà explicitement une approche syllabique structurée fondée sur le décodage graphème-phonème."
+      },
+      "evidenceSummary": "Les travaux de sciences cognitives (Stanislas Dehaene) et du Conseil scientifique de l'Éducation nationale (CSEN) confirment l'efficacité supérieure du décodage graphophonémique (syllabique) associé au travail sur la compréhension et le vocabulaire.",
+      "supportingEvidence": "La méthode syllabique explicite aide particulièrement les élèves issus de milieux défavorisés à maîtriser rapidement le code alphabétique.",
+      "contradictingEvidence": "Les chercheurs en didactique rappellent que réduire la lecture au seul déchiffrage mécanique sans travailler simultanément le sens, le vocabulaire et la littérature appauvrit la compréhension des textes.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La pédagogie de la lecture au CP : recommandations du CSEN",
+          "publisherOrJournal": "Conseil scientifique de l'Éducation nationale",
+          "year": 2022,
+          "url": "https://www.reseau-canope.fr/conseil-scientifique-de-leducation-nationale.html",
+          "kind": "institution"
+        },
+        {
+          "title": "L'apprentissage de la lecture en France : pratiques des enseignants",
+          "publisherOrJournal": "DEPP / Lire et Écrire",
+          "year": 2020,
+          "url": "https://www.education.gouv.fr/etudes-et-statistiques",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Stanislas Dehaene (neurosciences cognitives de la lecture), Roland Goigoux (enquête Lire et Écrire sur les pratiques efficaces au CP), Jérôme Deauvieau (sociologie des manuels de lecture et inégalités sociales).",
+        "empiricalStudies": "L'enquête nationale Lire et Écrire dirigée par Roland Goigoux (2016) montre que l'apprentissage explicite du code graphème-phonème (syllabique) dès le début du CP favorise la progression des élèves les plus faibles, à condition d'être articulé avec la compréhension et l'écriture.",
+        "normativeAssessment": "L'apprentissage rigoureux et explicite du décodage syllabique est effectivement un outil d'égalité sociale qui profite d'abord aux enfants éloignés de la culture écrite familiale. Toutefois, cette proposition enfonce en partie une porte déjà ouverte dans les programmes actuels et ne doit pas réduire la liberté pédagogique à un automatisme mécanique coupé de l'accès au sens et à la culture littéraire.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-29",
+      "theme": "Éducation",
+      "title": "Réserver l’accès au lycée à l’obtention du brevet.",
+      "summary": "Nicolas Dupont-Aignan propose de réserver l'accès au lycée (général, technologique et professionnel) aux seuls élèves ayant obtenu le diplôme national du brevet (DNB) en fin de classe de troisième.",
+      "searchQuery": "réserver accès lycée obtention brevet",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Le coût budgétaire dépendrait de l'augmentation massive des redoublements en 3e ou de la création de classes préparatoires au lycée pour les quelque 10 à 15 % d'élèves recalés chaque année.",
+        "legalAndEU": "La scolarité étant obligatoire jusqu'à 16 ans (et l'obligation de formation jusqu'à 18 ans depuis 2020), l'État a l'obligation légale d'accueillir et de former ces jeunes ; bloquer l'accès au lycée imposerait de créer des filières d'accueil coûteuses.",
+        "timeline": "Applicable par décret sur le plan réglementaire, mais désorganiserait immédiatement les collèges et lycées professionnels dès la première rentrée.",
+        "concreteReality": "Environ 12 à 14 % des candidats échouent au brevet chaque année (soit plus de 100 000 jeunes) ; la plupart s'orientent vers la voie professionnelle ou le CAP, et leur interdire le lycée accroîtrait massivement le décrochage scolaire."
+      },
+      "evidenceSummary": "Les travaux de la DEPP, de l'OCDE et des sociologues de l'éducation montrent de manière consensuelle que le redoublement massif et les barrages précoces accroissent les inégalités sociales et le décrochage sans améliorer le niveau global.",
+      "supportingEvidence": "Les partisans estiment que le brevet retrouverait ainsi sa valeur d'examen de fin de collège et inciterait les élèves au travail.",
+      "contradictingEvidence": "Les chercheurs soulignent que cette mesure frapperait quasi exclusivement les enfants des classes populaires, en les privant de l'accès aux qualifications professionnelles et en alimentant l'exclusion juvénile.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effets du redoublement et de la sélection précoce sur la réussite scolaire",
+          "publisherOrJournal": "CNESCO / DEPP",
+          "year": 2023,
+          "url": "https://www.education.gouv.fr/etudes-et-statistiques",
+          "kind": "institution"
+        },
+        {
+          "title": "Le décrochage scolaire en France : statistiques et facteurs",
+          "publisherOrJournal": "INSEE / DEPP",
+          "year": 2024,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu (l'école comme machine de tri social légitimant les inégalités), François Dubet (justice scolaire et égalité des chances contre le méritocratisme excluant), Éric Maurin (effets néfastes de la sélection précoce).",
+        "empiricalStudies": "Selon la DEPP, le taux de réussite au DNB avoisine 85 à 88 %, mais les échecs sont fortement corrélés à l'origine sociale ; les méta-analyses de l'OCDE et du CNESCO démontrent que le redoublement précoce augmente la probabilité de sortie sans diplôme.",
+        "normativeAssessment": "Conditionner l'accès au lycée à l'obtention du brevet constitue une mesure socialement régressive et anti-émancipatrice. En érigeant un barrage à 14-15 ans, elle sanctionne les difficultés sociales et culturelles accumulées au collège au lieu d'y remédier par un accompagnement personnalisé, et condamne plus de 100 000 jeunes par an à la relégation ou au décrochage.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-30",
+      "theme": "Éducation",
+      "title": "Augmenter de 15 % en 4 ans les salaires nets des professeurs.",
+      "summary": "Le programme prévoit d'augmenter de 15 % en quatre ans les salaires nets de l'ensemble des professeurs afin de restaurer l'attractivité du métier enseignant.",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "La masse salariale des enseignants du public et du privé sous contrat s'élevant à environ 50 milliards d'euros par an, une hausse nette de 15 % coûte entre 7 et 9 milliards d'euros annuels à terme (environ 2 milliards supplémentaires par an sur 4 ans).",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen ; mise en œuvre via le dégel du point d'indice ou des revalorisations indiciaires dans les lois de finances.",
+        "timeline": "Déploiement échelonné sur 4 ans dès le premier budget du quinquennat.",
+        "concreteReality": "Les enseignants français ayant perdu environ 15 à 20 % de pouvoir d'achat en trente ans selon l'IPP et l'OCDE, cette hausse permettrait de combler une partie du retard et de freiner la crise des vocations."
+      },
+      "evidenceSummary": "L'OCDE et l'Institut des politiques publiques (IPP) montrent que les salaires des enseignants français en milieu de carrière sont nettement inférieurs à la moyenne européenne (notamment comparés à l'Allemagne), expliquant la chute du nombre de candidats aux concours.",
+      "supportingEvidence": "Revaloriser les enseignants est un investissement indispensable pour attirer des diplômés qualifiés, stabiliser les équipes en éducation prioritaire et améliorer la réussite des élèves.",
+      "contradictingEvidence": "Les contraintes budgétaires imposent de trouver des recettes fiscales pérennes pour financer durablement ces 7 à 9 milliards d'euros annuels.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rémunération des enseignants en France : évolution sur longue période",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/publications/",
+          "kind": "study"
+        },
+        {
+          "title": "Regards sur l'éducation : salaires des enseignants dans l'OCDE",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/fr/publications/regards-sur-l-education.html",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Julien Grenet et Thomas Breda (IPP, travaux sur la perte d'attractivité du métier enseignant), Amartya Sen (l'éducation publique de qualité comme socle des capabilités), Émile Durkheim (rôle central des instituteurs et professeurs dans la cohésion républicaine).",
+        "empiricalStudies": "D'après l'OCDE (2024), les enseignants français titulaires de 15 ans d'expérience gagnent environ 15 à 20 % de moins que la moyenne de l'OCDE à pouvoir d'achat comparable ; la DEPP documente plus de 3 000 postes non pourvus aux concours enseignants ces dernières années.",
+        "normativeAssessment": "Revaloriser significativement et sans contrepartie managériale les salaires des professeurs est une mesure juste, nécessaire et émancipatrice. Un service public d'éducation fort et attractif constitue le premier outil d'égalité sociale et de démocratisation culturelle.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "dupont-aignan-31",
+      "theme": "Sécurité",
+      "title": "10 000 policiers et gendarmes supplémentaires nets en 5 ans.",
+      "summary": "Nicolas Dupont-Aignan propose de recruter 10 000 policiers et gendarmes supplémentaires nets en cinq ans pour renforcer la présence des forces de l'ordre sur le terrain.",
+      "searchQuery": "policiers gendarmes supplémentaires nets",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Le recrutement, la formation, l'équipement et la rémunération de 10 000 agents nets supplémentaires représentent un coût récurrent d'environ 600 à 800 millions d'euros par an en régime de croisière, hors coûts immobiliers et de véhicules.",
+        "legalAndEU": "Entièrement compatible avec le droit national et européen ; s'inscrit dans la continuité des lois d'orientation et de programmation du ministère de l'Intérieur (LOPMI).",
+        "timeline": "Étalement sur 5 ans permettant d'absorber la formation en écoles de police et de gendarmerie (~2 000 créations nettes par an).",
+        "concreteReality": "La France compte déjà un ratio de policiers et gendarmes par habitant proche de la moyenne européenne, mais les effectifs sont fortement mobilisés par les tâches administratives, le maintien de l'ordre et la garde statique."
+      },
+      "evidenceSummary": "Les travaux de sociologie policière (Sebastian Roché, Christian Mouhanna) et de la Cour des comptes montrent que l'efficacité contre la délinquance dépend moins du volume brut d'effectifs que de l'organisation du travail, de la police de proximité et du lien de confiance avec la population.",
+      "supportingEvidence": "Davantage d'agents sur le terrain permet théoriquement de réduire les délais d'intervention et de soulager la charge de travail dans les commissariats et brigades.",
+      "contradictingEvidence": "Les chercheurs rappellent qu'augmenter les effectifs policiers sans réformer la doctrine d'emploi (police de proximité vs logique du chiffre) ni investir dans la prévention sociale et la justice produit des effets limités sur la sécurité.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effectifs et l'organisation de la police nationale et de la gendarmerie",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Police de proximité et confiance citoyenne : bilans comparés",
+          "publisherOrJournal": "CESDIP / CNRS",
+          "year": 2022,
+          "url": "https://www.cesdip.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Sebastian Roché (sociologie de la police et confiance démocratique), Laurent Mucchielli (efficacité comparée de la police de proximité versus l'approche purement répressive), Didier Fassin (pratiques policières dans les quartiers populaires).",
+        "empiricalStudies": "Selon Eurostat et la Cour des comptes, la France dispose d'environ 370 policiers et gendarmes pour 100 000 habitants (supérieur à l'Allemagne) ; les études empiriques montrent que la présence policière visible n'abaisse durablement l'insécurité que lorsqu'elle repose sur l'îlotage et la médiation.",
+        "normativeAssessment": "Le droit à la sécurité et à la tranquillité publique est un droit fondamental qui bénéficie d'abord aux classes populaires, premières victimes des violences et cambriolages. Cependant, recruter 10 000 agents sans restaurer une véritable police de proximité respectueuse de la population, sans lutte contre les contrôles discriminatoires et sans investissement parallèle dans la prévention sociale et la justice risque de renforcer une gestion purement coercitive.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "dupont-aignan-32",
+      "theme": "Sécurité",
+      "title": "Instaurer une présomption de légitime défense pour permettre aux policiers de se défendre contre des agresseurs.",
+      "summary": "Le candidat propose d'instaurer une présomption de légitime défense en faveur des policiers et gendarmes lorsqu'ils font usage de la force ou de leur arme contre des agresseurs.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Aucun coût budgétaire direct, mais risque de contentieux coûteux devant la Cour européenne des droits de l'homme.",
+        "legalAndEU": "Se heurte frontalement à l'article 2 de la Convention européenne des droits de l'homme (droit à la vie) et à la jurisprudence constante du Conseil constitutionnel qui exigent que tout usage de la force létale soit absolument nécessaire et strictement proportionné.",
+        "timeline": "Une telle loi serait très probablement censurée par le Conseil constitutionnel avant même sa promulgation, ou condamnée par la CEDH.",
+        "concreteReality": "L'article L. 435-1 du Code de la sécurité intérieure encadre déjà spécifiquement l'usage des armes par les forces de l'ordre ; inverser la charge de la preuve fragiliserait le contrôle démocratique de la force publique."
+      },
+      "evidenceSummary": "La Défenseure des droits, la CNCDH et les juristes pénalistes soulignent que l'article 122-5 du Code pénal protège déjà pleinement les policiers en situation de légitime défense réelle, et qu'une présomption légale créerait une quasi-impunité.",
+      "supportingEvidence": "Les syndicats de police demandent une protection juridique renforcée face à l'exposition croissante des agents aux refus d'obtempérer et agressions.",
+      "contradictingEvidence": "Les études sur l'assouplissement des règles de tir (notamment après la loi de 2017 sur l'article L. 435-1) ont documenté une hausse significative des tirs mortels lors de refus d'obtempérer.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Avis sur l'usage des armes par les forces de l'ordre et la légitime défense",
+          "publisherOrJournal": "Commission nationale consultative des droits de l'homme (CNCDH)",
+          "year": 2023,
+          "url": "https://www.cncdh.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport sur les relations police-population et l'usage de la force",
+          "publisherOrJournal": "Défenseur des droits",
+          "year": 2023,
+          "url": "https://www.defenseurdesdroits.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Max Weber (le monopole de la violence physique légitime strictement encadré par le droit), Didier Fassin (La Force de l'ordre : usage de la force et inégalités raciales/sociales), Mireille Delmas-Marty (garanties de l'État de droit face au tout-sécuritaire).",
+        "empiricalStudies": "Les travaux de Sebastian Roché et Paul Rocher montrent une hausse des tirs policiers mortels sur véhicules en mouvement après l'adoption de l'article L. 435-1 en 2017, touchant de manière disproportionnée des jeunes des quartiers populaires.",
+        "normativeAssessment": "Instaurer une présomption de légitime défense pour la force armée de l'État porte une atteinte grave à l'État de droit, au principe de proportionnalité et au droit fondamental à la vie. Dans un contexte de tensions entre police et jeunesse des quartiers populaires, affaiblir le contrôle judiciaire sur les tirs policiers accroît le risque d'arbitraire et d'inégalité devant la loi.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-33",
+      "theme": "Sécurité",
+      "title": "Abroger la loi du 23 mars 2019 de laxisme judiciaire, qui exonère de passage en prison toute peine de prison ferme inférieure à 1 an.",
+      "summary": "Nicolas Dupont-Aignan propose d'abroger la loi du 23 mars 2019 de programmation et de réforme pour la justice, accusée d'exonérer d'incarcération les peines de prison ferme inférieures à un an.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "L'incarcération systématique de toutes les courtes peines entraînerait une explosion du nombre de détenus (plusieurs dizaines de milliers supplémentaires), exigeant la construction urgente de dizaines de prisons pour plusieurs milliards d'euros.",
+        "legalAndEU": "La loi de 2019 n'exonère pas de prison les peines inférieures à un an : elle encourage leur aménagement (bracelet électronique, semi-liberté, TIG) entre 1 et 6 mois (et facultativement jusqu'à 1 an) conformément aux recommandations du Conseil de l'Europe contre la surpopulation carcérale.",
+        "timeline": "L'abrogation législative est rapide, mais inapplicable matériellement dans un parc carcéral déjà saturé à plus de 125-130 % d'occupation.",
+        "concreteReality": "Les prisons françaises comptaient déjà plus de 80 000 détenus pour environ 62 000 places en 2024-2025 ; supprimer les aménagements de courtes peines provoquerait une crise sanitaire et sécuritaire immédiate en détention."
+      },
+      "evidenceSummary": "Les études criminologiques du ministère de la Justice, de l'IPP et de la Cour des comptes démontrent que les courtes peines d'emprisonnement ferme favorisent la récidive (environ 60 % dans les 5 ans) par rapport aux peines aménagées en milieu ouvert.",
+      "supportingEvidence": "Les partisans de la fermeté estiment que la non-exécution en prison des courtes peines alimente un sentiment d'impunité chez les délinquants et les victimes.",
+      "contradictingEvidence": "Les magistrats, le Contrôleur général des lieux de privation de liberté et les économistes de la justice rappellent que la prison ferme courte désocialise (perte d'emploi et de logement) et aggrave la récidive tout en coûtant plus de 100 euros par jour et par détenu.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les courtes peines d'emprisonnement et la récidive",
+          "publisherOrJournal": "Ministère de la Justice / Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Prison ou alternatives : impact sur la récidive en France",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2022,
+          "url": "https://www.ipp.eu/publications/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault (Surveiller et punir : l'échec historique de la prison à réduire la délinquance), Loïc Wacquant (Les Prisons de la misère : pénalisation de la pauvreté), Laurent Mucchielli (inefficacité des politiques purement carcérales).",
+        "empiricalStudies": "Selon la Direction de l'administration pénitentiaire (DAP), la densité carcérale dépasse 128 % en 2024 et atteint 155 % en maison d'arrêt ; les études de l'IPP et du ministère de la Justice prouvent que les aménagements de peine (travail d'intérêt général, bracelet, suivi socio-judiciaire) réduisent significativement le taux de récidive par rapport à l'incarcération sèche.",
+        "normativeAssessment": "Supprimer les aménagements de courtes peines repose sur une logique purement rétributive qui contredit l'ensemble des données scientifiques sur la récidive. Cette politique enfermerait massivement des personnes socialement précarisées dans des prisons surpeuplées et indignes, brisant leur insertion professionnelle et familiale au détriment de la sécurité publique à long terme.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-34",
+      "theme": "Sécurité",
+      "title": "Instaurer une peine de perpétuité réelle et non modifiable et soumettre à référendum le rétablissement de la peine de mort pour les meurtres d’enfants.",
+      "summary": "Le candidat propose d'instaurer une peine de perpétuité réelle et non modifiable, et de soumettre à référendum le rétablissement de la peine de mort pour les meurtres d'enfants.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Aucun coût budgétaire significatif, mais conséquences juridiques et diplomatiques majeures.",
+        "legalAndEU": "Le rétablissement de la peine de mort est absolument interdit par l'article 66-1 de la Constitution française (introduit en 2007), par les protocoles n° 6 et n° 13 de la CEDH et par la Charte des droits fondamentaux de l'UE ; de même, une perpétuité totalement incompressible sans possibilité de réexamen est jugée contraire à l'article 3 de la CEDH (traitement inhumain et dégradant).",
+        "timeline": "Juridiquement impossible sans abroger l'article 66-1 de la Constitution et quitter à la fois le Conseil de l'Europe (CEDH) et l'Union européenne.",
+        "concreteReality": "La France connaît déjà une perpétuité dite « incompressible » (période de sûreté perpétuelle avec réexamen exceptionnel possible après 30 ans) pour les crimes les plus graves, dont les meurtres d'enfants."
+      },
+      "evidenceSummary": "Toutes les études criminologiques internationales (NBER, Académie nationale des sciences américaine) concluent à l'absence d'effet dissuasif de la peine de mort sur les taux d'homicides.",
+      "supportingEvidence": "La proposition s'appuie sur l'émotion légitime suscitée par les crimes atroces contre des enfants pour réclamer une justice perçue comme absolue.",
+      "contradictingEvidence": "Les juristes et défenseurs des droits humains rappellent le risque irréversible d'erreur judiciaire, l'absence de dissuasion et la rupture civilisationnelle que constituerait le retour de la peine capitale en Europe.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'abolition de la peine de mort en France et en Europe",
+          "publisherOrJournal": "Conseil constitutionnel / Vie-publique.fr",
+          "year": 2021,
+          "url": "https://www.vie-publique.fr/eclairages/281415-abolition-de-la-peine-de-mort-40-ans-apres-la-loi-badinter",
+          "kind": "institution"
+        },
+        {
+          "title": "Deterrence and the Death Penalty",
+          "publisherOrJournal": "National Research Council / NBER",
+          "year": 2012,
+          "url": "https://nap.nationalacademies.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Badinter (l'abolition comme exigence morale contre la justice qui tue), Cesare Beccaria (Des délits et des peines : inutilité et barbarie de la peine capitale), Albert Camus (Réflexions sur la guillotine).",
+        "empiricalStudies": "Les comparaisons criminologiques entre États américains avec et sans peine de mort (Donohue & Wolfers, NBER) ne montrent aucune baisse des homicides liée à la peine capitale ; en Europe, aucun État membre du Conseil de l'Europe (hors Biélorussie hors-conseil) n'applique la peine de mort.",
+        "normativeAssessment": "Proposer le rétablissement de la peine de mort — fût-ce par référendum — et une perpétuité sans aucun espoir de réexamen constitue une régression morale et juridique majeure. La dignité humaine est inaliénable, et une justice démocratique ne peut s'abaisser au meurtre légal ni au renoncement définitif à la réhabilitation, au prix de rompre avec les traités fondamentaux des droits humains.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-35",
+      "theme": "Sécurité",
+      "title": "Baisser la majorité pénale à 16 ans.",
+      "summary": "Nicolas Dupont-Aignan propose d'abaisser l'âge de la majorité pénale de 18 ans à 16 ans, soumettant ainsi les mineurs de 16 et 17 ans aux mêmes juridictions et peines que les adultes.",
+      "searchQuery": "baisser majorité pénale",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "L'incarcération accrue de mineurs en quartiers adultes ou établissements spécialisés coûterait plusieurs dizaines à centaines de millions d'euros supplémentaires à l'administration pénitentiaire.",
+        "legalAndEU": "Contrevient à la Convention internationale des droits de l'enfant (CIDE, article 1er et 40), ratifiée par la France, ainsi qu'au principe fondamental reconnu par les lois de la République (PFRLR) dégagé par le Conseil constitutionnel en 2002 imposant une justice pénale spécifique et éducative pour les mineurs de moins de 18 ans.",
+        "timeline": "Serait censuré par le Conseil constitutionnel sans révision constitutionnelle préalable et dénonciation de la CIDE.",
+        "concreteReality": "Les mineurs de 16 à 18 ans peuvent déjà être incarcérés et condamnés jusqu'à 20 ans de réclusion (voire la perpétuité en cas de levée de l'excuse de minorité) par les cours d'assises des mineurs pour les crimes graves."
+      },
+      "evidenceSummary": "Les recherches en psychologie du développement, neurosciences et criminologie montrent que le cerveau des adolescents (notamment le cortex préfrontal régulant l'impulsivité) est encore en maturation entre 16 et 18 ans et que l'emprisonnement en milieu adulte multiplie la récidive.",
+      "supportingEvidence": "Les partisans invoquent une précocité accrue de certains jeunes délinquants et souhaitent des sanctions plus lourdes pour les mineurs multirécidivistes.",
+      "contradictingEvidence": "Les juges des enfants, la PJJ et les sociologues montrent que l'abaissement de la majorité pénale détruit le primat de l'éducatif sur le répressif et transforme les adolescents en délinquants d'habitude.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La justice pénale des mineurs et le principe constitutionnel de l'excuse de minorité",
+          "publisherOrJournal": "Conseil constitutionnel / Vie-publique.fr",
+          "year": 2023,
+          "url": "https://www.vie-publique.fr/fiches/268904-justice-des-mineurs-les-grands-principes",
+          "kind": "institution"
+        },
+        {
+          "title": "L'effet de l'incarcération des mineurs sur la récidive",
+          "publisherOrJournal": "CESDIP / CNRS",
+          "year": 2022,
+          "url": "https://www.cesdip.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Laurent Mucchielli (sociologie de la délinquance juvénile et défense de l'ordonnance de 1945), Loïc Wacquant (criminalisation de la jeunesse précarisée), Laurence Steinberg (neurosciences de l'adolescence et responsabilité pénale).",
+        "empiricalStudies": "Selon le ministère de la Justice, les mineurs représentent environ 15 % des personnes mises en cause mais le taux de récidive après incarcération sèche en établissement pénitentiaire pour mineurs dépasse 65 %, contre un taux nettement moindre avec un suivi éducatif renforcé en milieu ouvert.",
+        "normativeAssessment": "Abaisser la majorité pénale à 16 ans rompt avec l'héritage humaniste de l'ordonnance de 1945 et les droits fondamentaux de l'enfant. Traiter des adolescents en construction comme des adultes devant la justice répressive frappe principalement les jeunes des quartiers relégués et détruit leurs chances d'émancipation et de réinsertion.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-36",
+      "theme": "Immigration",
+      "title": "Rétablir le contrôle aux frontières en sortant de Schengen, en recrutant 10 000 agents spécialisés (policiers de l’air et des frontières, douaniers) et en mobilisant l’armée si nécessaire.",
+      "summary": "Le programme prévoit de rétablir les contrôles systématiques aux frontières nationales en sortant de l'espace Schengen, en recrutant 10 000 policiers aux frontières et douaniers et en mobilisant l'armée si nécessaire.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Le recrutement de 10 000 agents spécialisés plus la mobilisation militaire et les infrastructures frontalières représentent plus de 800 millions à 1 milliard d'euros par an, sans compter le coût économique des embouteillages logistiques (estimé par France Stratégie à plusieurs milliards d'euros de perte de PIB).",
+        "legalAndEU": "La sortie unilatérale de l'espace Schengen nécessite de dénoncer les traités européens sur la libre circulation (TUE/TFUE) ; la mobilisation de l'armée pour des missions de police intérieure pose des questions juridiques d'encadrement strict.",
+        "timeline": "Inapplicable rapidement sans rupture majeure avec l'Union européenne et les pays voisins (Belgique, Allemagne, Italie, Espagne, Suisse).",
+        "concreteReality": "La France compte près de 2 900 km de frontières terrestres avec des centaines de points de passage quotidiens pour les travailleurs frontaliers (~450 000 Français travaillant en Suisse, au Luxembourg, en Allemagne ou en Belgique) et les flux de marchandises."
+      },
+      "evidenceSummary": "France Stratégie et le CEPII estiment que le rétablissement permanent des frontières intérieures de l'espace Schengen réduirait fortement les échanges commerciaux intra-européens, le tourisme et pénaliserait les travailleurs frontaliers.",
+      "supportingEvidence": "Les partisans considèrent que le contrôle national des frontières est indispensable pour maîtriser les flux migratoires irréguliers et lutter contre les trafics.",
+      "contradictingEvidence": "Les études empiriques montrent que les contrôles fixes aux frontières terrestres sont faciles à contourner et coûtent très cher à l'économie régionale et aux citoyens européens.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le coût économique du rétablissement des frontières dans l'espace Schengen",
+          "publisherOrJournal": "France Stratégie",
+          "year": 2016,
+          "url": "https://www.strategie.gouv.fr/publications/cout-economique-dun-retablissement-controles-aux-frontieres-espace-schengen",
+          "kind": "institution"
+        },
+        {
+          "title": "Les travailleurs frontaliers en France",
+          "publisherOrJournal": "INSEE",
+          "year": 2024,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Gérard Noiriel (histoire sociale des frontières et de l'identification des personnes), Étienne Balibar (les frontières comme lieux d'exclusion et de tri inégalitaire), Christian Dustmann et CEPII (coûts économiques des barrières à la mobilité).",
+        "empiricalStudies": "France Stratégie chiffre à plus de 10 milliards d'euros par an le coût pour la France d'une fermeture durable de Schengen (pertes touristiques, délais routiers, impact sur les 450 000 travailleurs frontaliers recensés par l'INSEE).",
+        "normativeAssessment": "Sortir de Schengen et militariser les frontières intérieures porte atteinte à la liberté de circulation, frappe durement les travailleurs frontaliers et renforce une logique sécuritaire et nationaliste de fermeture. La coopération solidaire aux frontières extérieures, la création de voies légales et sûres et le respect des droits humains offrent une réponse bien plus juste et rationnelle.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-37",
+      "theme": "Immigration",
+      "title": "Limiter strictement le regroupement familial et supprimer le régime d’exception accordé aux Algériens, qui permet le regroupement pour des enfants recueillis par Kafala judiciaire, un dispositif contraire aux principes de laïcité.",
+      "summary": "Nicolas Dupont-Aignan propose de restreindre strictement le regroupement familial et de supprimer l'accord franco-algérien de 1968 permettant notamment le regroupement d'enfants recueillis par kafala judiciaire, jugée contraire à la laïcité.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Impact budgétaire minime à court terme, voire négatif à long terme en freinant l'intégration familiale et la contribution démographique des ménages réguliers.",
+        "legalAndEU": "Le droit au respect de la vie familiale normale est protégé par l'article 8 de la CEDH, le préambule de la Constitution de 1946 (PFLR reconnu par le Conseil constitutionnel) et la directive européenne 2003/86/CE sur le regroupement familial ; la dénonciation unilatérale de l'accord franco-algérien de 1968 relève du droit des traités mais soumettrait simplement les ressortissants algériens au droit commun (CESEDA).",
+        "timeline": "Une restriction drastique du regroupement familial serait censurée par le Conseil constitutionnel et la CEDH.",
+        "concreteReality": "La kafala judiciaire est une mesure de protection de l'enfance reconnue par la Convention de La Haye de 1996 et la jurisprudence de la Cour de cassation dans l'intérêt supérieur de l'enfant ; elle n'impose aucune pratique religieuse dans l'ordre juridique français."
+      },
+      "evidenceSummary": "L'INED et l'INSEE rappellent que le regroupement familial ne représente qu'environ 25 à 30 % des titres de séjour délivrés (incluant les conjoints de Français) et constitue un facteur clé de stabilité sociale et d'intégration.",
+      "supportingEvidence": "Les promoteurs de la mesure souhaitent réduire l'immigration familiale et aligner le statut des ressortissants algériens sur le droit commun.",
+      "contradictingEvidence": "Les démographes et sociologues montrent qu'empêcher les travailleurs réguliers de vivre avec leur famille précarise leur situation, nuit à la scolarité et à l'intégration, et prive les enfants recueillis par kafala d'une protection familiale.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accord franco-algérien de 1968 et l'immigration familiale en France",
+          "publisherOrJournal": "Vie-publique.fr / INED",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/eclairages/291664-accord-franco-algerien-de-1968-que-contient-il",
+          "kind": "institution"
+        },
+        {
+          "title": "Les titres de séjour en France : chiffres clés",
+          "publisherOrJournal": "Ministère de l'Intérieur / INSEE",
+          "year": 2024,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Gérard Noiriel (histoire de l'immigration et instrumentalisation de la laïcité), Abdelmalek Sayad (La Double Absence : le déracinement du travailleur immigré privé de sa famille), Patrick Weil (droit de la nationalité et accords franco-algériens).",
+        "empiricalStudies": "Selon les statistiques du ministère de l'Intérieur et de l'INED, le regroupement familial au sens strict ne concerne qu'environ 12 000 à 15 000 personnes par an (moins de 5 % des premiers titres de séjour), et les études longitudinales (ELIPA) montrent que la vie en famille favorise l'apprentissage du français et l'emploi.",
+        "normativeAssessment": "Restreindre le droit fondamental à vivre en famille et cibler spécifiquement les enfants recueillis par kafala au nom d'une laïcité dévoyée contrevient à l'intérêt supérieur de l'enfant et à l'égalité des droits. La mesure stigmatise une nationalité particulière et fragilise l'intégration sociale de travailleurs légaux.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-38",
+      "theme": "Immigration",
+      "title": "Limiter le droit d’asile aux personnes le demandant directement aux frontières et refuser toute attribution sur le territoire national ou après plusieurs semaines de clandestinité.",
+      "summary": "Le candidat propose de limiter le droit d'asile aux seules personnes déposant leur demande directement aux frontières et de refuser toute demande formulée sur le territoire national après une entrée irrégulière.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Créer des zones d'attente et des centres de rétention capables de traiter des dizaines de milliers de demandes directement aux frontières nécessiterait des investissements immobiliers et humains massifs.",
+        "legalAndEU": "Viole directement le droit d'asile constitutionnel (alinéa 4 du Préambule de 1946), la Convention de Genève de 1951 (article 31 interdisant de sanctionner l'entrée irrégulière des réfugiés) et le règlement européen Dublin / Pacte Asile et Migration.",
+        "timeline": "Serait immédiatement annulé par le Conseil constitutionnel, le Conseil d'État et la CJUE.",
+        "concreteReality": "La majorité des demandeurs d'asile fuyant des persécutions ou des zones de guerre ne peuvent obtenir de visa préalable et entrent nécessairement sur le territoire par des voies informelles avant de se présenter aux guichets de l'OFPRA."
+      },
+      "evidenceSummary": "Le HCR (Haut-Commissariat des Nations unies pour les réfugiés) et l'OFPRA rappellent que l'article 31 de la Convention de Genève protège explicitement les réfugiés contre les pénalités liées à une entrée irrégulière.",
+      "supportingEvidence": "Les partisans souhaitent décourager les demandes jugées dilatoires après un séjour irrégulier sur le territoire.",
+      "contradictingEvidence": "Les juristes et associations de défense des droits humains soulignent que cette mesure supprimerait de facto l'accès à la protection internationale pour la quasi-totalité des persécutés.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Convention de Genève de 1951 relative au statut des réfugiés (article 31)",
+          "publisherOrJournal": "UNHCR",
+          "year": 1951,
+          "url": "https://www.unhcr.org/fr/convention-de-1951-relative-au-statut-des-refugies",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport d'activité de l'OFPRA : profil et parcours des demandeurs d'asile",
+          "publisherOrJournal": "OFPRA",
+          "year": 2024,
+          "url": "https://www.ofpra.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt (le droit d'avoir des droits et la condition des réfugiés dans Les Origines du totalitarisme), Seyla Benhabib (droits des autres et hospitalité cosmopolitique), Gérard Noiriel (histoire du droit d'asile en France).",
+        "empiricalStudies": "D'après les rapports de l'OFPRA et d'Eurostat, plus de 80 % des demandeurs d'asile reconnus réfugiés en France ont déposé leur demande sur le territoire national faute de visas humanitaires accessibles dans les pays d'origine ou de transit.",
+        "normativeAssessment": "Fermer l'accès à l'asile aux personnes entrées sans visa sur le territoire revient à vider de sa substance un droit humain fondamental inscrit dans la Constitution française et la Convention de Genève. Cette approche ignore la réalité des persécutions et expose des personnes vulnérables au refoulement vers des pays dangereux.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-39",
+      "theme": "Immigration",
+      "title": "Conditionner l’immigration économique au taux de chômage : si le chômage est élevé, cette immigration doit rester exceptionnelle.",
+      "summary": "Nicolas Dupont-Aignan propose de conditionner l'immigration économique au taux de chômage national, afin qu'elle reste strictement exceptionnelle tant que le chômage demeure élevé.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "Pas de coût budgétaire direct, mais perte de recettes fiscales et sociales et ralentissement de la croissance dans les secteurs confrontés à des pénuries de main-d'œuvre (santé, BTP, agriculture, hôtellerie, informatique).",
+        "legalAndEU": "L'admission au séjour des travailleurs non-européens relève déjà largement du pouvoir national (opposabilité de la situation de l'emploi, liste des métiers en tension), mais les citoyens de l'UE bénéficient de la libre circulation des travailleurs.",
+        "timeline": "Applicable rapidement par décret et circulaire ministérielle restreignant la délivrance des autorisations de travail.",
+        "concreteReality": "Le chômage global coexiste avec des centaines de milliers d'emplois non pourvus dans des métiers spécifiques en tension (aides-soignants, couvreurs, saisonniers agricoles, ingénieurs) ; l'idée d'un « gâteau fixe » du travail est réfutée par l'économie du travail."
+      },
+      "evidenceSummary": "Les travaux de David Card, Christian Dustmann, du CEPII et de l'OFCE montrent que l'immigration de travail complète largement la main-d'œuvre locale dans les secteurs en tension sans augmenter le chômage des natifs et contribue positivement aux finances publiques.",
+      "supportingEvidence": "Les partisans estiment qu'il faut prioriser le retour à l'emploi des chômeurs résidant en France en revalorisant les salaires plutôt que de recourir à l'immigration.",
+      "contradictingEvidence": "Les économistes du travail rappellent que le sophisme de la quantité fixe de travail ignore le fait que les travailleurs immigrés créent aussi de la demande, des services essentiels et des cotisations sociales.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effets économiques de l'immigration : synthèse des travaux du CEPII",
+          "publisherOrJournal": "CEPII",
+          "year": 2023,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les métiers en tension en France",
+          "publisherOrJournal": "DARES",
+          "year": 2024,
+          "url": "https://dares.travail-emploi.gouv.fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "David Card (prix Nobel d'économie, impact nul ou positif de l'immigration sur l'emploi local), Christian Dustmann (effets fiscaux et complémentaires sur le marché du travail), Hippolyte d'Albis (CEPII/PSE, travaux sur les effets macroéconomiques positifs de l'immigration en Europe).",
+        "empiricalStudies": "L'étude d'Hippolyte d'Albis, Ekrame Boubtane et Dramane Coulibaly (Science Advances / CEPII) sur 15 pays européens montre que les flux migratoires réduisent le chômage et améliorent le solde budgétaire public ; la DARES recense plus de 300 000 emplois difficiles à pourvoir en France.",
+        "normativeAssessment": "Opposer les travailleurs chômeurs aux travailleurs immigrés repose sur une erreur économique (le sophisme du volume fixe d'emplois) et risque de priver des secteurs vitaux comme le soin aux personnes âgées, la santé ou le bâtiment d'une main-d'œuvre indispensable. L'amélioration des salaires et des conditions de travail doit bénéficier à tous les travailleurs, quelle que soit leur origine, plutôt que de servir de prétexte à la fermeture.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "dupont-aignan-40",
+      "theme": "Immigration",
+      "title": "Supprimer l’Aide Médicale d’État (AME) et mettre en place dans chaque département un dispensaire d’urgence pour les étrangers en situation irrégulière, avant leur expulsion.",
+      "summary": "Le programme prévoit de supprimer l'Aide Médicale d'État (AME) et de la remplacer par un dispensaire d'urgence dans chaque département pour les étrangers en situation irrégulière avant leur expulsion.",
+      "searchQuery": "supprimer aide médicale état mettre",
+      "officialSourceUrl": "https://www.debout-la-france.fr/notre-projet/",
+      "feasibility": {
+        "budget": "L'AME coûte environ 1,2 milliard d'euros par an (soit moins de 0,5 % des dépenses de santé). Sa suppression entraînerait une hausse des passages coûteux aux urgences hospitalières et des coûts épidémiologiques bien supérieurs, comme l'a montré le rapport Evin-Stefanini (2023).",
+        "legalAndEU": "Le Conseil constitutionnel protège le droit à la protection de la santé (alinéa 11 du Préambule de 1946) pour toute personne résidant sur le territoire ; de plus, la suppression de l'AME contrevient à la Charte sociale européenne et à l'éthique médicale.",
+        "timeline": "Pourrait être votée en loi de finances, mais exposée à une censure constitutionnelle et à une forte opposition du corps médical et des hôpitaux publics.",
+        "concreteReality": "Concentrer tous les soins dans un seul dispensaire départemental créerait des déserts d'accès pour les maladies contagieuses (tuberculose, VIH, hépatites) et saturerait les services d'urgences déjà en crise."
+      },
+      "evidenceSummary": "Le rapport officiel Evin-Stefanini (2023), la Cour des comptes, l'IGAS et l'Académie nationale de médecine concluent unanimement que l'AME est un dispositif utile de santé publique, économiquement rationnel et qui ne constitue pas un facteur d'appel migratoire.",
+      "supportingEvidence": "Les partisans considèrent que les soins gratuits doivent être réservés aux personnes en situation régulière hors urgence vitale.",
+      "contradictingEvidence": "Médecins, épidémiologistes et économistes de la santé avertissent que retarder les soins préventifs transforme des pathologies bénignes en hospitalisations d'urgence lourdes payées par la solidarité nationale et accroît les risques épidémiques pour toute la population.",
+      "sources": [
+        {
+          "title": "Source officielle — Nicolas Dupont-Aignan (DLF)",
+          "publisherOrJournal": "DLF",
+          "year": null,
+          "url": "https://www.debout-la-france.fr/notre-projet/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Nicolas Dupont-Aignan (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/dupont-aignan/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport sur l'Aide Médicale d'État (Evin-Stefanini)",
+          "publisherOrJournal": "Inspection générale des affaires sociales (IGAS) / IGF",
+          "year": 2023,
+          "url": "https://www.igas.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'Aide Médicale de l'État : bilan et enjeux de santé publique",
+          "publisherOrJournal": "IRDES",
+          "year": 2023,
+          "url": "https://www.irdes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Didier Fassin (santé publique, justice et politiques de l'humanitaire), Paul Farmer (inégalités sociales et maladies infectieuses), Amartya Sen (la santé comme bien public indivisible).",
+        "empiricalStudies": "Le rapport Evin-Stefanini (2023) confirme que seuls environ 50 % des personnes éligibles recourent à l'AME, que l'immigration pour motif médical est marginale, et que la suppression de l'AME en Espagne en 2012 a provoqué une surmortalité évitable et un surcoût hospitalier avant son rétablissement en 2018.",
+        "normativeAssessment": "Supprimer l'Aide Médicale d'État est une mesure à la fois inhumaine, socialement discriminatoire et contre-productive sur le plan sanitaire et financier. Refuser les soins primaires à des personnes précarisées aggrave leur souffrance, met en danger la santé collective face aux maladies transmissibles et alourdit la charge des urgences hospitalières.",
+        "normativeVerdict": "Critique"
+      }
+    }
+  ]
+}

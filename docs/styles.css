@@ -4040,6 +4040,61 @@ html, body {
   color: var(--ink);
 }
 
+.ios-party-theme-group {
+  margin-bottom: 18px;
+}
+
+.ios-party-theme-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ios-party-theme-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+}
+
+.ios-party-theme-group-count {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tertiary);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--elevated);
+  border: 0.5px solid var(--hairline);
+}
+
+.ios-academic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ios-verdict-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 0.8px solid currentColor;
+  background: var(--elevated);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
 .politics-saved-pill {
   display: inline-flex;
   align-items: center;

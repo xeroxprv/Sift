@@ -1,0 +1,1971 @@
+{
+  "id": "lisnard",
+  "name": "Nouvelle Énergie",
+  "shortName": "Nouvelle Énergie",
+  "leader": "David Lisnard",
+  "spectrumLabel": "Droite",
+  "officialProgramUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+  "proposals": [
+    {
+      "id": "lisnard-01",
+      "theme": "Économie",
+      "title": "La suppression de la C3S (Contribution sociale de solidarité au bénéfice de la Sécurité Sociale) et, le cas échéant, de la CVAE (Contribution sur la valeur ajoutée des entreprises au bénéfice des collectivités territoriales) représenterait 11,5 milliards d’euros qui s’ajouteraient à la baisse de 10 milliards déjà prévue par le gouvernement, soit au total une diminution de moitié des impôts de production, de 2% à 1% du PIB.",
+      "summary": "Dans le programme de David Lisnard (Nouvelle Énergie), il est proposé de supprimer la C3S et, le cas échéant, la CVAE, pour un montant supplémentaire de 11,5 milliards d'euros s'ajoutant aux 10 milliards déjà engagés, afin de réduire de moitié les impôts de production (de 2 % à 1 % du PIB).",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "La mesure représente une perte de recettes brutes de 11,5 milliards d'euros par an pour la Sécurité sociale (C3S) et les collectivités territoriales (CVAE), nécessitant soit des économies publiques équivalentes, soit un transfert de fiscalité (TVA ou dotations d'État) pour éviter un creusement du déficit.",
+        "legalAndEU": "Compatible avec le droit constitutionnel et le droit de l'Union européenne, la suppression d'impôts nationaux sur la production relevant de la souveraineté fiscale, sous réserve de respecter l'autonomie financière des collectivités territoriales (article 72-2 de la Constitution).",
+        "timeline": "Déploiement envisageable sur un à deux exercices budgétaires via une loi de finances, avec un étalement possible pour absorber l'impact sur les comptes sociaux et locaux.",
+        "concreteReality": "La baisse bénéficie surtout aux grandes entreprises industrielles et commerciales (notamment assujetties à la C3S à partir de 19 millions d'euros de chiffre d'affaires), tandis que le financement compensatoire des collectivités et de la protection sociale reste un défi majeur."
+      },
+      "evidenceSummary": "Les travaux du Conseil d'analyse économique (CAE), de l'IPP et de l'OFCE montrent que les impôts de production pèsent sur la compétitivité-coût et les chaînes de valeur, mais que leur suppression profite de manière très concentrée aux grandes entreprises sans garantie de réinvestissement intégral dans l'emploi ou les salaires.",
+      "supportingEvidence": "Les économistes favorables à la baisse des impôts sur le chiffre d'affaires (comme la C3S) soulignent qu'ils créent un effet de cascade fiscal pénalisant l'industrie exportatrice et les investissements productifs par rapport aux concurrents européens.",
+      "contradictingEvidence": "L'OFCE et l'IPP rappellent que la suppression de la CVAE et de la C3S réduit des recettes stables de la protection sociale et des territoires, avec un effet multiplicateur modéré à court terme et un risque de transfert de la charge fiscale vers les ménages (via la TVA ou la réduction des services publics).",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les impôts sur la production : quel impact sur la compétitivité ?",
+          "publisherOrJournal": "Conseil d'analyse économique (CAE)",
+          "year": 2019,
+          "url": "https://www.cae-eco.fr/les-impots-sur-la-production-quel-impact-sur-la-competitivite",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation de la baisse des impôts de production",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2021,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty, Gabriel Zucman et Emmanuel Saez analysent comment la réduction continue de la fiscalité pesant sur le capital et les entreprises déplace l'effort contributif vers les revenus du travail et la consommation. À l'inverse, Philippe Aghion et Jean Tirole soulignent les distorsions induites par les taxes sur le chiffre d'affaires (effet de cascade) sur l'innovation industrielle.",
+        "empiricalStudies": "Selon le Conseil d'analyse économique (2019) et l'OFCE, les impôts de production représentent en France environ le double de la moyenne de la zone euro en part du PIB, mais les évaluations de France Stratégie et de l'IPP montrent que les baisses précédentes (2021) ont surtout accru les marges des grandes entreprises et les dividendes, avec un impact limité sur l'emploi à court terme.",
+        "normativeAssessment": "Au prisme de la justice sociale et de l'équité fiscale, supprimer la C3S (qui finance la solidarité vieillesse) et la CVAE sans contrepartie progressive risque d'éroder le financement de la protection sociale et des services publics locaux. Si l'allègement des distorsions productives peut soutenir la réindustrialisation, l'absence de conditionnalité écologique ou salariale fragilise la redistribution et la solidarité territoriale.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-02",
+      "theme": "Économie",
+      "title": "Une mesure essentielle sera l’instauration d’un contrat de travail unique pour les nouveaux emplois, fusionnant CDI et CDD avec des indemnités de licenciement qui seraient progressives.",
+      "summary": "David Lisnard propose d'instaurer un contrat de travail unique pour les nouvelles embauches, fusionnant CDI et CDD avec des indemnités de licenciement progressives selon l'ancienneté.",
+      "searchQuery": "mesure essentielle sera instauration contrat",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Impact budgétaire direct faible pour l'État, mais potentiel effet sur les comptes de l'assurance-chômage (Unédic) selon l'évolution du taux de rotation de la main-d'œuvre et des ruptures conventionnelles.",
+        "legalAndEU": "Nécessite une réforme profonde du Code du travail et une mise en conformité avec la convention n° 158 de l'OIT et la Charte sociale européenne, qui exigent un motif valable pour tout licenciement et un contrôle juridictionnel.",
+        "timeline": "Mise en œuvre législative à moyen terme (6 à 18 mois), précédée d'une concertation avec les partenaires sociaux et limitée aux nouveaux contrats pour éviter une censure constitutionnelle pour atteinte aux situations acquises.",
+        "concreteReality": "Vise à réduire la dualité du marché du travail entre CDI protégés et CDD précaires, mais risque de généraliser la flexibilité à l'ensemble des salariés si les seuils d'indemnisation restent bas."
+      },
+      "evidenceSummary": "Les travaux de Cahuc, Kramarz, Blanchard et Tirole ont théorisé le contrat unique pour réduire la segmentation du marché du travail, tandis que les études de la DARES et de l'OFCE montrent que la précarité des CDD courts répond aussi à des besoins structurels de flexibilité saisonnière ou de sous-traitance.",
+      "supportingEvidence": "Les partisans du contrat unique estiment qu'il supprime l'effet de seuil entre CDD et CDI, fluidifie les transitions professionnelles et réduit l'incertitude juridique liée aux contentieux prud'homaux.",
+      "contradictingEvidence": "Plusieurs économistes et juristes du travail soulignent que la suppression de la distinction CDD/CDI peut affaiblir la protection contre le licenciement abusif, sans réduire l'usage de l'intérim ou des contrats très courts dans les secteurs à forte saisonnalité.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Protection de l'emploi et procédures de licenciement",
+          "publisherOrJournal": "Conseil d'analyse économique (Blanchard & Tirole)",
+          "year": 2003,
+          "url": "https://www.cae-eco.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les contrats courts en France : dynamiques et déterminants",
+          "publisherOrJournal": "DARES (Ministère du Travail)",
+          "year": 2022,
+          "url": "https://dares.travail-emploi.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Castel a montré comment le statut salarial stable constitue le socle de la sécurité sociale et de l'émancipation face aux aléas de l'existence, tandis qu'Alain Supiot critique la transformation du droit du travail en simple outil d'ajustement marchand. À l'opposé, Pierre Cahuc et Jean Tirole défendent le contrat unique pour résorber le dualisme entre travailleurs protégés et précaires.",
+        "empiricalStudies": "Les données de la DARES montrent que plus de 85 % des embauches en France se font en CDD (souvent de moins d'un mois), mais les études comparatives de l'OCDE et de l'OIT sur les réformes du marché du travail (comme en Italie avec le Jobs Act de 2015) révèlent que l'assouplissement des licenciements augmente la rotation sans accroître durablement l'emploi net.",
+        "normativeAssessment": "Du point de vue de la justice sociale et de l'émancipation, réduire la segmentation entre contrats précaires et stables est un objectif légitime, mais l'alignement par le bas des protections contre le licenciement affaiblit le pouvoir de négociation des travailleurs. Une véritable sécurisation des parcours exigerait plutôt le renforcement des droits attachés à la personne et une responsabilisation financière des employeurs abusant des contrats courts.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-03",
+      "theme": "Économie",
+      "title": "Un système de charges patronales négatives pour les embauches de personnes au RSA depuis plus de 2 ans sera créé.",
+      "summary": "Le programme prévoit la création d'un système de charges patronales négatives (subvention nette à l'embauche) pour les entreprises recrutant des bénéficiaires du RSA inscrits depuis plus de deux ans.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût modéré à ciblé (quelques centaines de millions à 1-2 milliards d'euros selon le barème et le volume d'embauches), partiellement compensé par les économies de RSA versées par les départements et les recettes fiscales induites.",
+        "legalAndEU": "Doit respecter les règles européennes sur les aides d'État (règlement général d'exemption par catégorie pour l'emploi des travailleurs défavorisés), qui encadrent les subventions salariales.",
+        "timeline": "Déploiement rapide à court terme (3 à 6 mois) par décret ou loi de finances via les réseaux de l'Urssaf et de France Travail.",
+        "concreteReality": "Permet de lever une partie du frein financier à l'embauche des chômeurs de très longue durée, mais expose à des effets d'aubaine et de substitution vis-à-vis d'autres demandeurs d'emploi."
+      },
+      "evidenceSummary": "Les évaluations des emplois francs et des exonérations ciblées (DARES, IPP, Card et al.) montrent un effet positif sur le retour à l'emploi des publics très éloignés du marché du travail, mais tempéré par des effets d'aubaine et une stigmatisation potentielle.",
+      "supportingEvidence": "Des expériences ciblées d'aides à l'embauche pour les chômeurs de longue durée facilitent la reprise de contact avec l'entreprise et compensent une productivité initiale perçue comme inférieure.",
+      "contradictingEvidence": "La DARES et l'IPP observent fréquemment des effets de substitution (un bénéficiaire du RSA remplace un autre candidat peu qualifié) et un maintien difficile dans l'emploi à l'issue de la période subventionnée.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation des emplois francs et aides à l'embauche",
+          "publisherOrJournal": "DARES (Ministère du Travail)",
+          "year": 2023,
+          "url": "https://dares.travail-emploi.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Politiques actives du marché du travail : méta-analyse",
+          "publisherOrJournal": "NBER / David Card, Jochen Kluve, Andrea Weber",
+          "year": 2018,
+          "url": "https://www.nber.org/papers/w21431",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen insiste sur le développement des capabilités réelles (formation, accompagnement, santé) plutôt que sur de seules incitations pécuniaires, tandis que David Card et Andrea Weber ont analysé l'efficacité comparée des subventions salariales dans les politiques actives de l'emploi. Robert Castel rappelle que la désaffiliation sociale requiert un accompagnement global.",
+        "empiricalStudies": "La méta-analyse de Card, Kluve et Weber (2018, NBER) indique que les subventions à l'embauche dans le secteur privé produisent des gains d'emploi à moyen terme supérieurs aux programmes purement publics, mais les évaluations de la DARES sur les contrats aidés et les emplois francs montrent des effets d'aubaine pouvant dépasser 50 % sans accompagnement socioprofessionnel.",
+        "normativeAssessment": "Cette mesure répond positivement à un objectif d'inclusion des personnes exclues durablement de l'emploi, mais son efficacité émancipatrice reste conditionnée à la qualité des emplois proposés et à l'absence d'effet de trappe à bas salaires. Sans formation ni sécurisation des parcours, une subvention purement patronale risque de financer des emplois précaires et peu qualifiants.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-04",
+      "theme": "Économie",
+      "title": "conserver un socle de pension minimale par répartition pour tous les retraités, attribué à tous sans condition dès l’âge de 65 ans, complété par un minimum-vieillesse à hauteur de 1000 euros par mois.",
+      "summary": "David Lisnard propose de maintenir un socle de pension minimale par répartition attribué sans condition dès 65 ans à tous les retraités, complété par un minimum-vieillesse porté à 1 000 euros par mois.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "La revalorisation du minimum-vieillesse et l'universalisation d'un socle dès 65 ans représentent un coût de plusieurs milliards d'euros par an, sauf à être financées par un décalage généralisé de l'âge légal de départ ou une capitalisation complémentaire.",
+        "legalAndEU": "Relève de la compétence nationale en matière de sécurité sociale (PLFSS), compatible avec le droit européen dès lors que les règles de coordination des pensions sont respectées.",
+        "timeline": "Mise en œuvre progressive sur le quinquennat via une loi de financement de la Sécurité sociale, en articulation avec le calendrier de l'âge de la retraite.",
+        "concreteReality": "Garantit un plancher contre la grande pauvreté des personnes âgées, mais le seuil de 65 ans et de 1 000 euros reste inférieur au seuil de pauvreté monétaire (environ 1 216 euros à 60 % du revenu médian selon l'INSEE)."
+      },
+      "evidenceSummary": "Les rapports du Conseil d'orientation des retraites (COR) et de la DREES montrent que le taux de pauvreté des retraités augmente légèrement et que les petites pensions touchent majoritairement les femmes et les carrières hachées.",
+      "supportingEvidence": "Un socle universel simplifie les droits, réduit le non-recours à l'ASPA (estimé à près de 50 % chez les personnes âgées isolées) et sécurise un revenu de base à la vieillesse.",
+      "contradictingEvidence": "Fixer l'accès sans condition à 65 ans pénalise les travailleurs aux carrières longues ou pénibles ayant une espérance de vie plus faible, tandis que 1 000 euros mensuels demeurent en deçà du seuil de pauvreté européen.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évolutions et perspectives des retraites en France",
+          "publisherOrJournal": "Conseil d'orientation des retraites (COR)",
+          "year": 2024,
+          "url": "https://www.cor-retraites.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les retraités et les retraites — Édition 2024",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Rawls, par son principe de différence, justifie l'amélioration prioritaire de la situation des plus vulnérables au sein de la solidarité intergénérationnelle. Gøsta Esping-Andersen souligne l'importance des régimes universels de base pour démarchandiser la vieillesse, tandis que Thomas Piketty met en garde contre l'érosion des systèmes par répartition au profit de la capitalisation.",
+        "empiricalStudies": "Selon la DREES (2024), près de 50 % des personnes éligibles à l'ASPA n'y recourent pas en raison de la stigmatisation et du mécanisme de récupération sur succession, et l'INSEE montre que l'espérance de vie sans incapacité varie de plus de 6 ans entre ouvriers et cadres.",
+        "normativeAssessment": "L'universalisation d'un socle sans condition de ressources réduirait le non-recours et constituerait un progrès pour la dignité des plus modestes. Toutefois, l'âge uniforme de 65 ans sans prise en compte de la pénibilité reproduit une injustice sociale majeure liée aux inégalités d'espérance de vie, et un plafond à 1 000 euros reste insuffisant pour garantir une véritable émancipation matérielle.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-05",
+      "theme": "Économie",
+      "title": "Permettre à tout accord d’entreprise de déroger à la durée légale à la hausse comme à la baisse, dans le respect du repos minimum de onze heures. Majoration des heures supplémentaires à 10 % par défaut, sans supplément de charges patronales. Supprimer l’obligation légale de 12 jours ouvrés consécutifs avant le 31 octobre.",
+      "summary": "Nouvelle Énergie propose de permettre à tout accord d'entreprise de déroger à la durée légale du travail (à la hausse comme à la baisse) dans la limite du repos de 11 heures, de plafonner par défaut la majoration des heures supplémentaires à 10 % sans surcotisation patronale, et de supprimer l'obligation de 12 jours ouvrés de congés consécutifs avant le 31 octobre.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "L'exonération de supplément de charges patronales sur les heures supplémentaires réduit les recettes de la Sécurité sociale, tandis que la flexibilisation horaire n'a pas de coût budgétaire direct pour l'État.",
+        "legalAndEU": "La limite de 11 heures de repos quotidien respecte la directive européenne 2003/88/CE sur le temps de travail (48 heures hebdomadaires maximum en moyenne), mais l'inversion complète de la hiérarchie des normes remet en cause l'ordre public social français.",
+        "timeline": "Applicable à court terme par ordonnances ou projet de loi travail dès le début du mandat.",
+        "concreteReality": "Accroît fortement la latitude des employeurs dans les négociations d'entreprise, notamment dans les PME où la représentation syndicale est faible ou inexistante."
+      },
+      "evidenceSummary": "Les études de la DARES, de l'OFCE et de l'INSEE montrent que l'allongement du temps de travail et la baisse de la majoration des heures supplémentaires tendent à comprimer les créations d'emplois et à réduire les gains salariaux des heures travaillées.",
+      "supportingEvidence": "Les entreprises gagnent en réactivité face aux variations de carnets de commandes et réduisent le coût marginal du recours aux heures supplémentaires.",
+      "contradictingEvidence": "Les travaux sur la santé au travail (DARES) montrent qu'une amplitude horaire élargie et le fractionnement imposé des congés augmentent la fatigue chronique, les risques psychosociaux et les inégalités entre salariés selon le rapport de force local.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Durée du travail, conditions de travail et santé des salariés",
+          "publisherOrJournal": "DARES (Ministère du Travail)",
+          "year": 2023,
+          "url": "https://dares.travail-emploi.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Heures supplémentaires et emploi : bilan économique",
+          "publisherOrJournal": "OFCE",
+          "year": 2019,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi analysait déjà le travail comme une marchandise fictive dont la déréglementation totale menace la cohésion humaine et familiale. Alain Supiot critique la remise en cause de la hiérarchie des normes qui laisse le salarié isolé face au pouvoir de direction, tandis que Nancy Fraser souligne les effets genrés de l'imprévisibilité des horaires et des congés sur l'articulation des temps de vie.",
+        "empiricalStudies": "Selon la DARES et l'Eurofound, l'allongement de la durée hebdomadaire du travail au-delà de 40 heures accroît significativement les accidents du travail et l'épuisement professionnel, tandis que les évaluations de l'OFCE sur la défiscalisation des heures supplémentaires montrent un effet de substitution au détriment des embauches nouvelles.",
+        "normativeAssessment": "Cette proposition sacrifie les garanties collectives et la santé des travailleurs au profit de la flexibilité patronale. En abaissant la majoration des heures supplémentaires à 10 % et en fragilisant le droit au repos continu estival, elle réduit le pouvoir d'émancipation des salariés, accentue l'asymétrie dans les petites entreprises et va à rebours des enjeux de qualité de vie et de partage du travail.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-06",
+      "theme": "Institutions & société",
+      "title": "Le principe de base de la nouvelle décentralisation serait de transférer aux collectivités territoriales, outre l’essentiel des compétences aujourd’hui exercées par l’Etat (dont les effectifs seront ainsi diminués par la suppression des services correspondant dont les DREAL, ARS, DIREN, etc, ces tâches étant transférées aux provinces) en dehors de son périmètre régalien et de garant des libertés publiques, un pouvoir normatif (décrets et arrêtés d’application des lois votées par le Parlement).",
+      "summary": "David Lisnard propose une décentralisation massive transférant aux collectivités territoriales l'essentiel des compétences non régaliennes de l'État, y compris un pouvoir normatif réglementaire local et la suppression des services déconcentrés (DREAL, ARS, DIREN).",
+      "searchQuery": "principe base nouvelle décentralisation serait",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Transfert massif de crédits et de personnels (plusieurs dizaines de milliards d'euros), avec un risque de coûts de transition élevés et de creusement des écarts fiscaux entre territoires riches et pauvres sans péréquation renforcée.",
+        "legalAndEU": "Exige une révision constitutionnelle (articles 1, 21, 37 et titre XII) pour doter les collectivités d'un véritable pouvoir normatif dérogeant aux décrets nationaux et garantir le principe d'égalité devant la loi.",
+        "timeline": "Réforme structurelle de long terme (2 à 5 ans) nécessitant une révision constitutionnelle, des lois organiques et un vaste transfert administratif.",
+        "concreteReality": "Rapproche la décision des élus locaux, mais fragilise l'unité des politiques nationales de santé, d'environnement et de solidarité sur l'ensemble du territoire."
+      },
+      "evidenceSummary": "Les rapports de la Cour des comptes sur la décentralisation soulignent les risques de fragmentation, de doublons administratifs et d'inégalités territoriales lorsque les transferts de compétences ne s'accompagnent pas d'une péréquation rigoureuse.",
+      "supportingEvidence": "La subsidiarité permet d'adapter les politiques publiques aux réalités locales, de réduire la bureaucratie centrale et d'accroître la responsabilité politique des exécutifs territoriaux.",
+      "contradictingEvidence": "La suppression des DREAL et des ARS affaiblit les capacités de contrôle environnemental et sanitaire indépendantes face aux pressions économiques locales, et accentue la fracture entre métropoles aisées et territoires ruraux ou populaires.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La décentralisation : un bilan contrasté",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les finances locales et la péréquation territoriale",
+          "publisherOrJournal": "Observatoire des finances et de la gestion publique locales (OFGL)",
+          "year": 2024,
+          "url": "https://www.collectivites-locales.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon analyse les tensions entre proximité démocratique et égalité républicaine, montrant que la décentralisation sans solidarité nationale risque de légitimer des inégalités géographiques. Elinor Ostrom valorise la gouvernance polycentrique pour les biens communs locaux, mais à condition qu'existent des règles de coordination et de contrôle supra-locales.",
+        "empiricalStudies": "La Cour des comptes (2023) documente que les précédents actes de décentralisation n'ont pas réduit la dépense publique globale mais ont accru les écarts de qualité de service (par exemple dans les aides sociales départementales ou l'entretien des lycées) entre territoires à fort potentiel fiscal et départements défavorisés.",
+        "normativeAssessment": "Si le renforcement de la démocratie locale peut favoriser l'appropriation citoyenne, l'octroi d'un pouvoir normatif dérogatoire combiné à la suppression des services de contrôle environnemental (DREAL) et sanitaire (ARS) menace directement l'égalité des droits sur le territoire et la protection écologique face aux intérêts économiques locaux.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-07",
+      "theme": "Institutions & société",
+      "title": "Le budget de la justice est de loin le plus faible d’Europe (0,20% du PIB) ainsi que par le nombre des juges (10,9 pour 100 000 habitants, la médiane étant de 17,7) et procureurs. Il faut rattraper la moyenne européenne.",
+      "summary": "Nouvelle Énergie propose d'augmenter fortement le budget de la justice et les effectifs de magistrats et de procureurs pour rattraper la moyenne européenne (en passant de 0,20 % du PIB et 10,9 juges pour 100 000 habitants vers la médiane de 17,7).",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Représente un effort budgétaire significatif de plusieurs milliards d'euros par an à terme (doublement progressif du budget de la justice, immobilier judiciaire, rémunérations et greffes).",
+        "legalAndEU": "Pleinement conforme à la Constitution et aux recommandations du Conseil de l'Europe et de l'Union européenne sur l'efficacité et l'indépendance de la justice.",
+        "timeline": "Moyen à long terme (5 à 10 ans) en raison de la durée de formation des magistrats à l'ENM (31 mois) et de l'augmentation progressive des capacités d'accueil.",
+        "concreteReality": "Répond à une urgence structurelle reconnue par l'ensemble des acteurs judiciaires pour réduire les délais de jugement civils et pénaux."
+      },
+      "evidenceSummary": "Les rapports biennaux de la CEPEJ (Conseil de l'Europe) et les États généraux de la justice confirment le sous-financement chronique de la justice française par rapport à ses voisins européens.",
+      "supportingEvidence": "L'augmentation des effectifs de magistrats, greffiers et personnels de justice améliore l'accès au droit, réduit la durée des procédures et renforce la confiance démocratique dans l'État de droit.",
+      "contradictingEvidence": "L'investissement financier seul ne résout pas tous les blocages organisationnels sans réforme parallèle de la procédure civile et pénale, et la formation de nouveaux magistrats crée un goulot d'étranglement sur plusieurs années.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Systèmes judiciaires européens — Rapport d'évaluation de la CEPEJ",
+          "publisherOrJournal": "Conseil de l'Europe (CEPEJ)",
+          "year": 2024,
+          "url": "https://www.coe.int/fr/web/cepej",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport du Comité des États généraux de la justice",
+          "publisherOrJournal": "Ministère de la Justice",
+          "year": 2022,
+          "url": "https://www.justice.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Rawls place les libertés fondamentales et l'accès égal à une justice impartiale au cœur du premier principe de justice. Amartya Sen et Martha Nussbaum soulignent que l'effectivité des droits civiques et sociaux dépend de la capacité concrète des institutions judiciaires à protéger les citoyens les plus vulnérables contre l'arbitraire.",
+        "empiricalStudies": "Les données comparatives de la CEPEJ (2024) confirment que la France se situe nettement en dessous de la médiane européenne en nombre de juges professionnels pour 100 000 habitants (environ 11 contre près de 18) et consacre une part plus faible de son PIB à l'institution judiciaire, entraînant des délais parmi les plus longs d'Europe occidentale.",
+        "normativeAssessment": "Cette proposition constitue un investissement public essentiel pour l'État de droit, l'égalité devant la justice et la protection des justiciables modestes, notamment dans les contentieux familiaux, sociaux et prud'homaux. Elle mérite toutefois d'être articulée avec un renforcement de l'aide juridictionnelle et une orientation moins exclusivement répressive des moyens pénaux.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "lisnard-08",
+      "theme": "Institutions & société",
+      "title": "Remplacer le principe de précaution par le principe de responsabilité : le premier paralyse en l’absence de certitude, le second responsabilise en présence de risque maîtrisé.",
+      "summary": "David Lisnard propose de remplacer le principe de précaution (inscrit dans la Charte de l'environnement) par un principe de responsabilité, estimant que le premier paralyse l'innovation en l'absence de certitude scientifique.",
+      "searchQuery": "remplacer principe précaution principe responsabilité",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Pas de coût budgétaire direct, mais risque de coûts différés majeurs pour les finances publiques en cas de dommages sanitaires ou écologiques non prévenus (dépollution, santé publique).",
+        "legalAndEU": "Se heurte à un obstacle juridique majeur : le principe de précaution a valeur constitutionnelle (article 5 de la Charte de l'environnement de 2004) et figure à l'article 191 du Traité sur le fonctionnement de l'Union européenne (TFUE).",
+        "timeline": "Exigerait une révision constitutionnelle (article 89) et une renégociation des traités européens, rendant son application hautement improbable à court ou moyen terme.",
+        "concreteReality": "Faciliterait l'autorisation rapide de projets industriels ou technologiques, mais réduirait la protection préventive des populations et des écosystèmes face aux risques émergents."
+      },
+      "evidenceSummary": "Les rapports de l'Agence européenne pour l'environnement (AEE) sur les « signaux précoces et leçons tardives » montrent que l'absence de précaution face à des risques incertains (amiante, PFAS, perturbateurs endocriniens) engendre des coûts humains et économiques colossaux.",
+      "supportingEvidence": "Les critiques du principe de précaution soutiennent qu'une interprétation rigoriste freine la recherche biotechnologique, le déploiement industriel et la prise d'initiative entrepreneuriale.",
+      "contradictingEvidence": "La jurisprudence du Conseil constitutionnel et du Conseil d'État applique déjà le principe de précaution de manière proportionnée, et son abandon exposerait la société à des catastrophes sanitaires et écologiques irréversibles.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Late lessons from early warnings: science, precaution, innovation",
+          "publisherOrJournal": "Agence européenne pour l'environnement (EEA)",
+          "year": 2013,
+          "url": "https://www.eea.europa.eu/publications/late-lessons-2",
+          "kind": "institution"
+        },
+        {
+          "title": "Charte de l'environnement et principe de précaution",
+          "publisherOrJournal": "Conseil constitutionnel",
+          "year": 2005,
+          "url": "https://www.conseil-constitutionnel.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hans Jonas a formulé le principe responsabilité précisément pour exiger une prudence éthique accrue face aux technologies aux effets irréversibles sur les générations futures, à l'opposé d'un usage dérégulateur du terme. Ulrich Beck, dans sa théorie de la société du risque, montre comment la modernisation industrielle produit des dangers systémiques qui imposent la précaution démocratique.",
+        "empiricalStudies": "Les synthèses de l'Agence européenne pour l'environnement (EEA, Late Lessons from Early Warnings) documentent sur des dizaines de cas (amiante, PCB, néonicotinoïdes, bisphénol A) que l'attente de certitudes scientifiques absolues a coûté des centaines de milliers de vies et des dizaines de milliards d'euros aux systèmes de santé publics.",
+        "normativeAssessment": "Remplacer le principe de précaution par une simple responsabilité a posteriori constitue une régression écologique et sanitaire majeure. La réparation financière ex post ne compense jamais les dommages irréversibles à la santé humaine et à la biodiversité, qui frappent en priorité les travailleurs exposés et les populations les plus modestes.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-09",
+      "theme": "Institutions & société",
+      "title": "Le premier jour : le Premier ministre devra nommer un gouvernement composé de douze ministres, pour décider plus vite et assumer davantage.",
+      "summary": "David Lisnard propose que le Premier ministre nomme dès le premier jour un gouvernement resserré de douze ministres afin d'accélérer la prise de décision et de clarifier la responsabilité politique.",
+      "searchQuery": "premier jour premier ministre devra",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Économies marginales sur les cabinets ministériels (quelques millions d'euros), sans impact macroéconomique sur le budget de l'État.",
+        "legalAndEU": "Totalement conforme à l'article 8 de la Constitution, la composition du gouvernement relevant du pouvoir discrétionnaire du président de la République sur proposition du Premier ministre.",
+        "timeline": "Applicable immédiatement dès la formation du gouvernement au lendemain de l'élection.",
+        "concreteReality": "Permet des conseils des ministres plus compacts et une meilleure lisibilité des grands pôles ministériels, mais risque de concentrer un pouvoir considérable entre peu de mains et d'allonger les chaînes hiérarchiques internes."
+      },
+      "evidenceSummary": "La science politique comparée montre que les gouvernements resserrés améliorent parfois la coordination interministérielle, mais que l'efficacité de l'action publique dépend surtout des moyens administratifs et de la clarté des arbitrages.",
+      "supportingEvidence": "Un gouvernement limité à douze ministres évite l'émiettement des portefeuilles, réduit les conflits de périmètre entre secrétariats d'État et renforce la collégialité de l'exécutif.",
+      "contradictingEvidence": "La fusion de vastes domaines (éducation, recherche, culture, travail, écologie, santé) dans de super-ministères peut invisibiliser des enjeux cruciaux comme la transition écologique, les droits des femmes ou le handicap.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'organisation du travail gouvernemental sous la Ve République",
+          "publisherOrJournal": "Vie-publique.fr / Documentation française",
+          "year": 2024,
+          "url": "https://www.vie-publique.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effectifs et moyens des cabinets ministériels",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Max Weber analysait la tension entre rationalisation administrative et concentration du pouvoir politique, tandis que Pierre Rosanvallon souligne que la légitimité démocratique ne se résume pas à la rapidité décisionnelle mais exige pluralisme, délibération et représentation des divers enjeux sociaux.",
+        "empiricalStudies": "Les comparaisons de l'OCDE sur les structures gouvernementales montrent que la taille des cabinets (souvent entre 12 et 20 ministres dans les démocraties européennes, comme en Suisse avec 7 conseillers fédéraux ou en Allemagne avec 16 ministres) n'est corrélée ni à une baisse mécanique de la dépense publique ni à une meilleure performance sociale, qui dépendent plutôt de la qualité de l'administration.",
+        "normativeAssessment": "Mesure essentiellement institutionnelle et symbolique, la réduction à douze ministres peut clarifier les responsabilités politiques sans porter atteinte en soi aux droits sociaux. Toutefois, la dilution de portefeuilles clés (écologie, solidarités, droits humains) au sein de grands ministères régaliens ou économiques risque de reléguer ces priorités au second plan.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-10",
+      "theme": "Institutions & société",
+      "title": "Ces ordonnances supprimeront la moitié des 1 200 agences et opérateurs dont le coût et la redondance ne se justifient pas (480 000 agents) Elles supprimeront les ARS, les DREAL, les MRAe, et autres DREETS (Directions Régionales de l’Économie, de l’Emploi, du Travail et des Solidarités).",
+      "summary": "Nouvelle Énergie propose de supprimer par ordonnances la moitié des 1 200 agences et opérateurs de l'État (représentant 480 000 agents), en ciblant explicitement les ARS, DREAL, MRAe et DREETS.",
+      "searchQuery": "ordonnances supprimeront moitié agences opérateurs",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Présenté comme une source d'économies structurelles, mais la suppression de ces organismes suppose soit la réintégration de leurs missions et personnels dans les ministères ou collectivités, soit des plans de réduction d'effectifs aux coûts de transition élevés.",
+        "legalAndEU": "Le recours aux ordonnances (article 38 de la Constitution) nécessite une loi d'habilitation votée par le Parlement, et plusieurs agences assurent des missions obligatoires issues du droit européen (évaluations environnementales des MRAe, inspection du travail des DREETS).",
+        "timeline": "Engagement rapide par ordonnances en début de mandat, mais la réorganisation effective des 480 000 agents et des contrats s'étalerait sur plusieurs années.",
+        "concreteReality": "Désorganiserait brutalement des services publics essentiels : contrôle sanitaire (ARS), droit du travail et insertion (DREETS), évaluation environnementale indépendante (MRAe) et transition écologique territoriale (DREAL)."
+      },
+      "evidenceSummary": "Les rapports du Sénat et de la Cour des comptes pointent parfois des redondances entre opérateurs, mais confirment que la majorité de leurs effectifs (universités, France Travail, CNRS, ARS) assurent des missions opérationnelles indispensables.",
+      "supportingEvidence": "Une rationalisation de certains opérateurs redondants peut simplifier la gouvernance publique, réduire les strates administratives et restaurer le pilotage politique direct par les élus.",
+      "contradictingEvidence": "La suppression indifférenciée de la moitié des opérateurs et des autorités d'évaluation environnementale ou sociale affaiblirait gravement l'expertise scientifique indépendante, l'inspection du travail et la protection de la santé publique.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les opérateurs de l'État : un effort de rationalisation à poursuivre",
+          "publisherOrJournal": "Sénat (Commission des finances)",
+          "year": 2023,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La gestion des agences et opérateurs de l'État",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato démontre que l'État stratège et les agences publiques spécialisées jouent un rôle irremplaçable dans l'innovation, la régulation et la protection des biens communs. À l'inverse, les approches du New Public Management et de la déréglementation néolibérale analysées par Pierre Bourdieu et Loïc Wacquant tendent à démanteler les fonctions protectrices et régulatrices de l'État social.",
+        "empiricalStudies": "Les annexes budgétaires jaunes sur les opérateurs de l'État montrent que plus de 80 % des 480 000 ETP des opérateurs travaillent dans l'enseignement supérieur, la recherche (CNRS, INRAE), l'emploi (France Travail) ou la santé/environnement ; les rapports du Sénat soulignent que les coupes linéaires produisent souvent une perte de capacité de contrôle sans économies réelles.",
+        "normativeAssessment": "Sous couvert de simplification administrative, la suppression des DREETS, DREAL, MRAe et ARS par ordonnances menace directement les contre-pouvoirs techniques qui protègent les travailleurs (inspection du travail), les usagers du système de santé et les écosystèmes. C'est une remise en cause profonde de la capacité de la puissance publique à garantir l'intérêt général face aux intérêts privés.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-11",
+      "theme": "Écologie",
+      "title": "Or, pour satisfaire au lobby anti-nucléaire, la France a développé ces dernières années une stratégie d’« énergies renouvelables » dérogatoires aux prix du marché et aux règles d’urbanisme. Il faut mettre un terme à cette gabegie en faisant rentrer ces projets dans le droit commun et réinvestir les sommes ainsi économisées dans des projets d’avenir, en particulier les nouvelles technologies nucléaires : recherche et développement des technologies laser pour le traitement des déchets, prolongation de la durée de vie des réacteurs jusqu’à 60 ans, construction d’EPR de nouvelle génération, déploiement de mini-réacteurs nucléaires.",
+      "summary": "David Lisnard propose de mettre fin aux mécanismes dérogatoires (tarifs garantis, dérogations d'urbanisme) soutenant les énergies renouvelables et de réorienter ces crédits vers le nucléaire : prolongation des réacteurs à 60 ans, nouveaux EPR, petits réacteurs modulaires (SMR) et R&D laser sur le traitement des déchets.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Les nouveaux réacteurs EPR2 (estimés à plus de 67 milliards d'euros pour six unités par la Cour des comptes/EDF) et la R&D sur les SMR exigent des financements publics massifs sur plusieurs décennies, dépassant les économies liées à l'arrêt des nouveaux appels d'offres renouvelables.",
+        "legalAndEU": "L'arrêt brutal du soutien aux renouvelables entre en tension avec les objectifs contraignants de la directive européenne RED III sur la part d'énergies renouvelables, tandis que les aides d'État au nucléaire doivent être validées par la Commission européenne.",
+        "timeline": "La prolongation du parc existant est réalisable à moyen terme sous contrôle de l'ASN, mais les nouveaux EPR2 et a fortiori les SMR ne produiront pas d'électricité avant 2035-2040.",
+        "concreteReality": "Expose la France à un déficit de production électrique décarbonée entre 2025 et 2035 si les renouvelables (seule filière déployable rapidement) sont freinées avant l'arrivée des nouveaux réacteurs."
+      },
+      "evidenceSummary": "Les scénarios Futurs énergétiques 2050 de RTE et les analyses de l'ADEME montrent que la décarbonation à moindre coût et la sécurité d'approvisionnement nécessitent un développement rapide des énergies renouvelables en complément du parc nucléaire existant.",
+      "supportingEvidence": "La prolongation des réacteurs nucléaires existants offre une électricité pilotable, très faiblement carbonée et à coût marginal compétitif, tout en réduisant la dépendance aux importations fossiles.",
+      "contradictingEvidence": "RTE souligne que tout scénario visant la neutralité carbone d'ici 2050 exige une hausse massive des énergies renouvelables dès cette décennie, les nouveaux réacteurs nucléaires ne pouvant être raccordés qu'à l'horizon 2035-2040.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE (Réseau de Transport d'Électricité)",
+          "year": 2021,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "institution"
+        },
+        {
+          "title": "La filière EPR : bilan et perspectives financières",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2020,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hans Jonas souligne la responsabilité éthique envers les générations futures face aux déchets radioactifs de longue durée et aux risques technologiques majeurs. Mariana Mazzucato met en lumière le rôle de l'investissement public patient dans les infrastructures énergétiques, tandis que Vaclav Smil rappelle l'inertie temporelle des transitions industrielles lourdes.",
+        "empiricalStudies": "Le rapport Futurs énergétiques 2050 de RTE (2021) démontre que même dans le scénario le plus nucléarisé, la France doit multiplier par plusieurs facteurs ses capacités solaires et éoliennes pour répondre à l'électrification des usages et respecter les échéances climatiques de 2030.",
+        "normativeAssessment": "Si le maintien d'une électricité décarbonée et pilotable est un atout pour la transition climatique et la souveraineté industrielle, le blocage des énergies renouvelables compromet l'atteinte des objectifs de réduction des émissions à court et moyen terme. Une planification écologique juste implique de combiner sobriété énergétique, renouvelables sous contrôle public et débat démocratique sur la sûreté et les déchets nucléaires.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-12",
+      "theme": "Écologie",
+      "title": "Mais la fiscalité environnementale doit respecter trois règles : d’abord se faire à taxation totale constante, ensuite redistribuer les fruits de la taxation au bénéfice des « perdants » des nouvelles dispositions et aux acteurs vertueux qui contribuent à compenser ou amoindrir les pollutions, enfin préserver la compétitivité des entreprises.",
+      "summary": "Nouvelle Énergie propose d'encadrer la fiscalité environnementale par trois principes : stabilité de la pression fiscale globale, redistribution intégrale des recettes vers les ménages et secteurs perdants ainsi que vers les acteurs vertueux, et préservation de la compétitivité des entreprises.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Par construction, la mesure se veut neutre pour les finances publiques (taxation totale constante), mais la redistribution intégrale empêche d'utiliser ces recettes pour financer directement les investissements publics de transition (transports collectifs, rénovation thermique).",
+        "legalAndEU": "Compatible avec le droit européen et la fiscalité carbone communautaire (ETS2), sous réserve de respecter le principe constitutionnel d'égalité devant les charges publiques dans la définition des compensations.",
+        "timeline": "Applicable à court ou moyen terme dans le cadre d'une loi de finances annuelle.",
+        "concreteReality": "Répond à la crise d'acceptabilité sociale de la taxe carbone (illustrée par le mouvement des Gilets jaunes en 2018), mais la condition de compétitivité risque d'exonérer les plus gros émetteurs industriels."
+      },
+      "evidenceSummary": "Les études de l'OFCE, du CAE et de l'IPP sur la fiscalité écologique montrent que la taxe carbone est régressive sans redistribution ciblée, mais devient progressive lorsqu'elle est reversée forfaitairement ou sous condition de revenu aux ménages modestes.",
+      "supportingEvidence": "La redistribution des recettes carbone corrige l'impact régressif sur les ménages ruraux et modestes dépendants des énergies fossiles et renforce l'acceptabilité démocratique du prix du carbone.",
+      "contradictingEvidence": "Imposer une fiscalité globale constante et préserver prioritairement la compétitivité des entreprises limite le signal-prix sur les secteurs les plus polluants et prive l'État de ressources pour investir dans les alternatives bas-carbone.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Une fiscalité carbone socialement juste",
+          "publisherOrJournal": "Conseil d'analyse économique (CAE)",
+          "year": 2019,
+          "url": "https://www.cae-eco.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effets redistributifs de la fiscalité carbone",
+          "publisherOrJournal": "OFCE",
+          "year": 2019,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Lucas Chancel ont montré que les inégalités d'émissions de gaz à effet de serre sont fortement corrélées aux revenus et au patrimoine, rendant injuste toute taxe carbone uniforme non redistribuée. Éloi Laurent insiste sur le lien indissociable entre justice sociale et transition écologique (social-écologie).",
+        "empiricalStudies": "Les travaux de l'OFCE et de l'IPP (2019) confirment qu'une taxe carbone non compensée pèse proportionnellement trois à quatre fois plus sur les 20 % des ménages les plus modestes que sur les plus aisés, alors qu'une rétrocession ciblée inverse cet effet et réduit la pauvreté énergétique.",
+        "normativeAssessment": "Le principe de redistribution des recettes environnementales vers les ménages modestes est pertinent sur le plan de la justice sociale. Toutefois, le verrou de « taxation totale constante » et la priorité donnée à la compétitivité des entreprises risquent de neutraliser l'effort climatique des acteurs les plus émetteurs et de sous-financer les infrastructures publiques indispensables à l'émancipation écologique.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-13",
+      "theme": "Écologie",
+      "title": "Enfin, nous plaidons pour l’autorisation des nouvelles techniques génomiques (NTG), l’usage raisonné des phytosanitaires sur base scientifique, et une réduction de la part des aides conditionnées à des critères idéologiques.",
+      "summary": "David Lisnard plaide pour l'autorisation des nouvelles techniques génomiques (NTG) en agriculture, l'usage des produits phytosanitaires selon une évaluation scientifique, et la réduction des aides agricoles conditionnées à des critères jugés idéologiques.",
+      "searchQuery": "enfin nous plaidons autorisation nouvelles",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Peu coûteuse pour le budget national, mais la réduction des éco-régimes ou aides agroenvironnementales modifierait la répartition des subventions de la PAC entre exploitations intensives et exploitations biologiques ou en transition.",
+        "legalAndEU": "L'autorisation des NTG dépend directement du règlement européen en cours de négociation à Bruxelles ; la France ne peut déroger seule aux règles d'autorisation des OGM/NTG ni aux conditionnalités environnementales fixées par la PAC.",
+        "timeline": "Dépendant du calendrier législatif européen pour les NTG (moyen terme, 2 à 4 ans) et de la prochaine programmation de la PAC (après 2027).",
+        "concreteReality": "Soutient l'agriculture productiviste et semencière, mais affaiblit les incitations à la réduction des pesticides et risque d'accélérer l'effondrement de la biodiversité agricole."
+      },
+      "evidenceSummary": "Les expertises collectives de l'INRAE, de l'Inserm et de l'IPBES documentent les impacts graves des pesticides de synthèse sur la biodiversité et la santé des agriculteurs, ainsi que les limites du modèle intensif face au changement climatique.",
+      "supportingEvidence": "Les partisans des NTG soulignent qu'elles permettent de sélectionner plus rapidement des variétés résistantes à la sécheresse ou à certaines maladies, réduisant potentiellement certains intrants.",
+      "contradictingEvidence": "L'INRAE et l'Anses montrent que la réduction des aides agroécologiques et le maintien des pesticides perpétuent la pollution des nappes phréatiques, la chute des pollinisateurs et les maladies professionnelles agricoles (Parkinson, lymphomes).",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pesticides et effets sur la santé : Nouvelles données",
+          "publisherOrJournal": "Inserm (Expertise collective)",
+          "year": 2021,
+          "url": "https://www.inserm.fr/expertise-collective/pesticides-2021/",
+          "kind": "study"
+        },
+        {
+          "title": "Protéger les cultures en réduisant l'usage des pesticides",
+          "publisherOrJournal": "INRAE",
+          "year": 2023,
+          "url": "https://www.inrae.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Vandana Shiva critique la brevetabilité du vivant et la dépendance accrue des paysans envers les firmes agrochimiques induite par l'ingénierie génétique. Bruno Latour et Philippe Descola appellent à dépasser l'extractivisme agricole pour préserver les équilibres écologiques dont dépend l'humanité.",
+        "empiricalStudies": "L'expertise collective de l'Inserm (2021) établit une présomption forte de lien entre l'exposition professionnelle aux pesticides et plusieurs pathologies graves (maladie de Parkinson, cancers de la prostate, lymphomes), tandis que l'INRAE et l'OFB documentent le déclin de près de 30 % des oiseaux des milieux agricoles en trente ans.",
+        "normativeAssessment": "Diminuer les aides conditionnées à la transition agroécologique tout en libéralisant les phytosanitaires et les NTG privilégie le rendement productiviste de court terme au détriment de la santé des travailleurs agricoles, de la souveraineté semencière et de la préservation des écosystèmes.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-14",
+      "theme": "Europe",
+      "title": "La négociation d’un Traité de démocratisation de l’Europe permettra de revoir la répartition des compétences entre les institutions européennes, et de renforcer les prérogatives des institutions ayant la plus forte légitimité démocratique : le Conseil Européen et le Parlement.",
+      "summary": "Nouvelle Énergie propose de négocier un « Traité de démocratisation de l'Europe » pour réviser la répartition des compétences européennes et renforcer les prérogatives du Conseil européen et du Parlement européen.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Aucun coût budgétaire direct, hors frais diplomatiques et institutionnels liés à la négociation d'un nouveau traité.",
+        "legalAndEU": "La révision des traités européens (article 48 du TUE) requiert l'unanimité des 27 États membres et la ratification par chaque pays (par voie parlementaire ou référendaire), ce qui constitue un seuil politique extrêmement élevé.",
+        "timeline": "Long terme (5 à 10 ans minimum), avec une forte incertitude quant à l'obtention d'un consensus entre les 27 gouvernements.",
+        "concreteReality": "Répond au sentiment de déficit démocratique de l'Union européenne, mais le renforcement simultané du Conseil européen (intergouvernemental) et du Parlement européen comporte des logiques institutionnelles parfois contradictoires."
+      },
+      "evidenceSummary": "Les travaux de science politique européenne (Habermas, Magnette, Dehousse) soulignent que la légitimité de l'UE souffre de la prédominance des mécanismes technocratiques et intergouvernementaux sur la délibération parlementaire transnationale.",
+      "supportingEvidence": "Renforcer les pouvoirs d'initiative et de contrôle du Parlement européen et clarifier les compétences selon le principe de subsidiarité peut rapprocher les décisions européennes des citoyens.",
+      "contradictingEvidence": "Donner davantage de poids au Conseil européen renforce la règle du veto et les rapports de force entre États au détriment de l'intérêt général européen, tandis que l'unanimité exigée rend la réforme difficilement atteignable.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Démocratiser l'Europe : enjeux et réformes institutionnelles",
+          "publisherOrJournal": "Parlement européen (Service de recherche EPRS)",
+          "year": 2023,
+          "url": "https://www.europarl.europa.eu/thinktank/fr/home",
+          "kind": "institution"
+        },
+        {
+          "title": "Conférence sur l'avenir de l'Europe : rapport final",
+          "publisherOrJournal": "Union européenne",
+          "year": 2022,
+          "url": "https://commission.europa.eu/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas plaide pour une véritable constitutionnalisation démocratique de l'Europe passant par un Parlement européen doté du pouvoir d'initiative et par une solidarité budgétaire accrue. Stéphanie Hennette, Thomas Piketty, Guillaume Sacriste et Antoine Vauchez ont également proposé un Traité de démocratisation de l'Europe axé sur le contrôle parlementaire des choix économiques.",
+        "empiricalStudies": "Les enquêtes Eurobaromètre montrent de manière constante que si une majorité de citoyens européens souhaite davantage de transparence et de poids pour le Parlement européen, la paralysie liée à l'unanimité au Conseil est perçue comme un frein majeur à l'action climatique et sociale.",
+        "normativeAssessment": "L'ambition de démocratiser les institutions européennes est positive sur le principe d'émancipation citoyenne. Néanmoins, renforcer le Conseil européen parallèlement au Parlement risque de consacrer une logique intergouvernementale conservatrice et de bloquer toute avancée vers une Europe sociale et fiscale harmonisée.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-15",
+      "theme": "Europe",
+      "title": "En cas d’impossibilité pour un Etat d’exercer sa souveraineté en raison de règles supranationales, il devra être possible, en cas de blocage, de demander aux citoyens d’arbitrer par référendum.",
+      "summary": "David Lisnard propose d'instaurer un mécanisme permettant aux citoyens d'arbitrer par référendum lorsqu'un État se trouve dans l'impossibilité d'exercer sa souveraineté en raison de règles supranationales.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût ponctuel d'organisation d'un référendum national (environ 50 à 100 millions d'euros par scrutin).",
+        "legalAndEU": "Se heurte à l'article 88-1 de la Constitution et au principe de primauté du droit de l'Union européenne (jurisprudence Costa c/ ENEL et Simmenthal) : un référendum national ne permet pas juridiquement de déroger unilatéralement aux traités sans s'exposer à des sanctions de la CJUE ou à une sortie de l'UE.",
+        "timeline": "Nécessiterait une révision de l'article 11 de la Constitution pour élargir le champ du référendum et assumer un conflit juridique ouvert avec les institutions européennes.",
+        "concreteReality": "Offre un outil de consultation directe populaire, mais crée une insécurité juridique majeure si les résultats sont présentés comme pouvant annuler des engagements internationaux en vigueur."
+      },
+      "evidenceSummary": "Les juristes constitutionnalistes et politistes montrent que les référendums sur les normes supranationales peuvent renforcer l'expression populaire, mais débouchent sur des impasses politiques s'ils ne précisent pas les conséquences juridiques (renégociation ou retrait).",
+      "supportingEvidence": "Redonne la parole au peuple souverain face à des blocages perçus comme technocratiques et accroît la légitimité démocratique des choix fondamentaux.",
+      "contradictingEvidence": "Le Conseil d'État et le Conseil constitutionnel rappellent que la hiérarchie des normes interdit à une loi référendaire ordinaire d'écarter des traités ratifiés sans révision constitutionnelle préalable ou dénonciation du traité.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le référendum en France : bilan et perspectives",
+          "publisherOrJournal": "Conseil d'État / Vie-publique.fr",
+          "year": 2022,
+          "url": "https://www.vie-publique.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Primauté du droit de l'Union européenne",
+          "publisherOrJournal": "EUR-Lex (Union européenne)",
+          "year": 2024,
+          "url": "https://eur-lex.europa.eu/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean-Jacques Rousseau conçoit la souveraineté populaire comme inaliénable, mais Hans Kelsen rappelle que tout ordre juridique exige une cohérence normative et le respect des engagements internationaux librement consentis. Pierre Rosanvallon distingue la démocratie d'expression du simple plébiscite binaire.",
+        "empiricalStudies": "L'analyse comparée des référendums européens (France 2005, Grèce 2015, Royaume-Uni 2016) en science politique montre que l'absence de cadre juridique clair sur les suites d'un vote négatif vis-à-vis de règles supranationales génère soit un contournement vécu comme antidémocratique, soit une crise institutionnelle majeure.",
+        "normativeAssessment": "Si le recours au référendum peut constituer un levier d'émancipation démocratique face aux politiques d'austérité ou de dérégulation, son usage dirigé unilatéralement contre le droit supranational sert souvent, dans ce programme, à contourner les garanties européennes en matière de droits fondamentaux, d'asile ou de protection environnementale.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-16",
+      "theme": "Europe",
+      "title": "Nous proposons d’en finir avec les surtranspositions françaises, l’alignement réglementaire avec le marché commun, et la mise en œuvre de clauses miroirs obligatoires pour les produits importés.",
+      "summary": "Nouvelle Énergie propose de mettre fin aux surtranspositions françaises des directives européennes, de privilégier l'alignement réglementaire avec le marché commun et d'instaurer des clauses miroirs obligatoires pour les produits importés.",
+      "searchQuery": "nous proposons finir surtranspositions françaises",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Effet budgétaire faible à neutre ; la mise en place de contrôles douaniers pour vérifier les clauses miroirs nécessiterait toutefois des moyens humains supplémentaires aux frontières.",
+        "legalAndEU": "La suppression des surtranspositions est pleinement légale en droit national. En revanche, les clauses miroirs doivent respecter les règles de l'OMC (accord SPS et TBT) et être décidées au niveau de l'Union européenne (compétence commerciale exclusive de l'UE, article 207 du TFUE).",
+        "timeline": "Court terme pour l'abrogation des surtranspositions nationales ; moyen à long terme pour l'adoption de clauses miroirs à l'échelle européenne.",
+        "concreteReality": "Les clauses miroirs protègent efficacement les agriculteurs et les normes écologiques contre la concurrence déloyale, tandis que la fin systématique des surtranspositions risque d'abaisser les standards français de santé et d'environnement."
+      },
+      "evidenceSummary": "Les rapports du CEPII et du Parlement européen montrent que les clauses miroirs sont juridiquement possibles dans le cadre de l'OMC lorsqu'elles protègent l'environnement mondial ou la santé, alors que l'alignement réglementaire vers le bas nuit à la transition écologique.",
+      "supportingEvidence": "Les clauses miroirs évitent de délocaliser la pollution et garantissent des conditions de concurrence loyales aux producteurs respectant des normes sociales et sanitaires élevées.",
+      "contradictingEvidence": "Supprimer indistinctement toutes les normes françaises allant au-delà du minimum européen revient à aligner la France sur le plus petit dénominateur commun environnemental et social.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Clauses miroirs dans les accords commerciaux et la PAC",
+          "publisherOrJournal": "CEPII / Fondation pour la nature et l'homme",
+          "year": 2022,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Application des normes sanitaires et environnementales aux produits agricoles importés",
+          "publisherOrJournal": "Commission européenne",
+          "year": 2022,
+          "url": "https://commission.europa.eu/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Dani Rodrik démontre dans son trilemme de la mondialisation que la protection des normes sociales et écologiques nationales est incompatible avec le libre-échange dérégulé sans mécanismes de sauvegarde aux frontières. Karl Polanyi souligne que la société doit réencastrer le marché pour protéger la nature et le travail.",
+        "empiricalStudies": "Les travaux du CEPII et de l'IDDRI indiquent que l'absence de clauses miroirs sur les résidus de pesticides ou le bien-être animal expose l'agriculture européenne à une concurrence asymétrique et favorise la déforestation importée, alors que les mécanismes d'ajustement aux frontières réduisent ces fuites.",
+        "normativeAssessment": "Cette proposition est ambivalente : l'instauration de clauses miroirs obligatoires constitue un outil indispensable de justice écologique et de solidarité avec les producteurs respectueux des normes, mais l'abandon systématique des « surtranspositions » menace de niveler par le bas les protections sanitaires et environnementales françaises.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-17",
+      "theme": "Europe",
+      "title": "La PAC doit cesser d’être une politique environnementale hors-sol : elle doit redevenir une politique agricole, recentrée sur la souveraineté alimentaire, la production, et l’augmentation de nos capacités exportatrices.",
+      "summary": "David Lisnard propose de réorienter la Politique agricole commune (PAC) pour qu'elle cesse d'être une « politique environnementale hors-sol » et redevienne centrée sur la souveraineté alimentaire, la production et les exportations.",
+      "searchQuery": "pesticides agroecology sustainable agriculture food policy",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Maintient ou réalloue les quelque 9 milliards d'euros annuels reçus par la France au titre de la PAC vers les aides à la production plutôt que vers les éco-régimes et mesures agroenvironnementales.",
+        "legalAndEU": "La PAC est une compétence partagée fixée par des règlements européens ; une telle réorientation exige une majorité qualifiée au Conseil et l'accord du Parlement européen lors de la réforme post-2027.",
+        "timeline": "Moyen terme (à partir de la prochaine programmation de la PAC en 2028).",
+        "concreteReality": "Répond aux attentes d'une partie du syndicalisme agricole productiviste, mais ignore l'impasse écologique d'un modèle dépendant des engrais azotés de synthèse et des exportations subventionnées."
+      },
+      "evidenceSummary": "Les travaux de l'INRAE, de l'IDDRI et de la Cour des comptes européenne montrent que les paiements directs à l'hectare sans conditionnalité environnementale forte ne protègent ni le revenu des petits éleveurs ni les sols et la biodiversité.",
+      "supportingEvidence": "Soutenir la capacité de production européenne limite la dépendance alimentaire vis-à-vis de pays tiers aux normes environnementales plus laxistes.",
+      "contradictingEvidence": "La Cour des comptes européenne a établi que les fonds verts de la PAC n'ont pas inversé le déclin de la biodiversité, et privilégier l'exportation intensive fragilise les agricultures vivrières des pays du Sud tout en aggravant les pollutions locales (algues vertes, nitrates).",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Biodiversité des terres agricoles : la contribution de la PAC n'a pas permis d'enrayer le déclin",
+          "publisherOrJournal": "Cour des comptes européenne",
+          "year": 2020,
+          "url": "https://www.eca.europa.eu/",
+          "kind": "institution"
+        },
+        {
+          "title": "Une Europe agroécologique en 2050",
+          "publisherOrJournal": "IDDRI",
+          "year": 2018,
+          "url": "https://www.iddri.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Olivier De Schutter (ancien rapporteur spécial de l'ONU sur le droit à l'alimentation) et Marc Dufumier montrent que la souveraineté alimentaire véritable repose sur l'agroécologie paysanne et la rémunération juste des producteurs, non sur l'agrobusiness exportateur subventionné à l'hectare.",
+        "empiricalStudies": "Les évaluations de l'INRAE et de la Cour des comptes (2022) montrent que 80 % des aides directes de la PAC bénéficient aux 20 % d'exploitations les plus grandes, sans garantir la survie des petites fermes ni la résilience hydrique des territoires.",
+        "normativeAssessment": "Opposer souveraineté alimentaire et exigence environnementale constitue une impasse écologique et sociale. Recentrer la PAC sur la production intensive exportatrice aggrave la concentration foncière, détruit la biodiversité et compromet la fertilité future des sols dont dépend la sécurité alimentaire.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-18",
+      "theme": "Europe",
+      "title": "Jeter les bases d’ un processus d’harmonisation des règles fiscales et sociales agricoles en Europe",
+      "summary": "Nouvelle Énergie propose d'engager un processus d'harmonisation des règles fiscales et sociales applicables à l'agriculture au sein de l'Union européenne.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Pas de coût budgétaire direct pour l'État, mais une harmonisation vers le bas ou vers le haut modifierait les cotisations sociales agricoles (MSA) et les recettes fiscales selon le compromis européen.",
+        "legalAndEU": "En droit de l'UE, la fiscalité directe et la protection sociale relèvent de la règle de l'unanimité au Conseil, rendant toute harmonisation contraignante très difficile à adopter à 27.",
+        "timeline": "Long terme (5 à 10 ans) compte tenu des écarts considérables de salaires et de cotisations entre l'Europe de l'Ouest et l'Europe centrale et orientale.",
+        "concreteReality": "Répond à une demande récurrente des agriculteurs français confrontés au dumping social intra-européen (travailleurs détachés, écarts de SMIC et de cotisations)."
+      },
+      "evidenceSummary": "Les études du Sénat, de la Commission européenne et de l'OFCE montrent d'importantes distorsions de concurrence intra-européennes dues aux écarts de coût du travail agricole et de fiscalité du capital.",
+      "supportingEvidence": "L'harmonisation par le haut des standards sociaux et fiscaux protège les travailleurs agricoles (y compris saisonniers) et réduit les distorsions de concurrence loyale au sein du marché unique.",
+      "contradictingEvidence": "Faute d'unanimité entre États membres, le risque existe que la recherche de convergence serve de prétexte à une baisse des cotisations sociales en France plutôt qu'à un relèvement des droits sociaux dans les pays à bas coûts.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Compétitivité de la ferme France et distorsions intra-européennes",
+          "publisherOrJournal": "Sénat",
+          "year": 2024,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Social conditionality in the Common Agricultural Policy",
+          "publisherOrJournal": "Parlement européen",
+          "year": 2023,
+          "url": "https://www.europarl.europa.eu/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Fritz Scharpf analysent comment l'intégration économique européenne sans harmonisation fiscale et sociale alimente une concurrence vers le bas entre États membres. Alain Supiot défend une solidarité sociale transnationale fondée sur des droits fondamentaux communs des travailleurs.",
+        "empiricalStudies": "Les rapports parlementaires français et européens documentent des écarts de coût horaire de la main-d'œuvre agricole allant de 1 à 4 entre certains pays d'Europe de l'Est ou du Sud et la France, favorisant le recours au travail détaché et la précarité saisonnière.",
+        "normativeAssessment": "L'objectif d'harmonisation fiscale et sociale agricole en Europe est pertinent pour lutter contre le dumping social et protéger les revenus paysans. Sa valeur normative dépend toutefois de son sens : elle doit viser un alignement vers le haut des droits sociaux et de la protection des travailleurs saisonniers plutôt qu'une dérégulation compétitive.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-19",
+      "theme": "Santé & social",
+      "title": "Nous défendons aussi la généralisation des maisons de santé pluridisciplinaires à l’échelle de chaque canton, et l’accès direct aux infirmiers, kinés, pharmaciens, pour désengorger les généralistes et fluidifier les parcours.",
+      "summary": "David Lisnard défend la généralisation des maisons de santé pluridisciplinaires à l'échelle de chaque canton et l'ouverture de l'accès direct aux infirmiers, kinésithérapeutes et pharmaciens afin de désengorger les médecins généralistes et de fluidifier les parcours de soins.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût d'investissement modéré à moyen (subventions d'équipement et de fonctionnement via l'Assurance maladie et les collectivités, de l'ordre de quelques centaines de millions d'euros), compensé à terme par une réduction des passages évitables aux urgences.",
+        "legalAndEU": "Compatible avec le droit national et européen ; nécessite des évolutions du Code de la santé publique et des négociations conventionnelles avec les syndicats de professionnels de santé (pratique avancée, protocoles de coopération).",
+        "timeline": "Déploiement progressif sur 3 à 5 ans, déjà amorcé par la loi Rist de 2023 sur l'accès direct aux IPA et kinésithérapeutes.",
+        "concreteReality": "Améliore l'accès aux soins primaires dans les zones sous-denses, mais suppose de disposer de suffisamment de professionnels paramédicaux et de surmonter les réticences corporatistes de certains syndicats médicaux."
+      },
+      "evidenceSummary": "Les évaluations de la DREES, de l'IRDES et de la Cour des comptes montrent que l'exercice coordonné en maisons de santé pluriprofessionnelles améliore la prise en charge des patients chroniques et l'attractivité territoriale pour les jeunes soignants.",
+      "supportingEvidence": "L'IRDES observe une meilleure qualité du suivi diabétique et une réduction du recours inapproprié aux urgences dans les territoires dotés de maisons de santé et de délégations de tâches.",
+      "contradictingEvidence": "Dans les déserts médicaux les plus sévères, l'accès direct aux paramédicaux ne remplace pas totalement le besoin de diagnostic médical complexe et risque de créer une médecine à deux vitesses si les effectifs médicaux restent insuffisants.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les maisons de santé pluriprofessionnelles : un modèle attractif mais encore inégalement réparti",
+          "publisherOrJournal": "IRDES (Institut de recherche et documentation en économie de la santé)",
+          "year": 2022,
+          "url": "https://www.irdes.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les soins de premier recours : organisation et accès",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et Martha Nussbaum rangent l'accès effectif aux soins de santé parmi les capabilités fondamentales conditionnant toute liberté réelle. Didier Fassin analyse les inégalités sociales et territoriales de santé comme un marqueur central des injustices contemporaines.",
+        "empiricalStudies": "Les enquêtes de l'IRDES et de la DREES montrent que les maisons de santé pluriprofessionnelles favorisent le maintien de jeunes professionnels en zone rurale et améliorent la coordination des soins pour les personnes âgées et précaires, tout en réduisant le renoncement aux soins.",
+        "normativeAssessment": "Cette proposition répond de manière constructive à l'urgence des déserts médicaux et favorise l'égalité territoriale d'accès aux soins tout en valorisant les métiers paramédicaux (majoritairement féminins). Elle doit toutefois s'accompagner d'un renforcement de l'offre publique et de la permanence des soins plutôt que de reposer sur le seul secteur libéral.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "lisnard-20",
+      "theme": "Santé & social",
+      "title": "Nous voulons doubler le nombre d’étudiants en médecine d’ici 2030, supprimer Parcoursup, simplifier la LAS/PASS, autoriser l’exercice sous supervision dès la 5e année, et ouvrir tous les lieux de stage, publics comme privés.",
+      "summary": "Nouvelle Énergie propose de doubler le nombre d'étudiants en médecine d'ici 2030, de supprimer Parcoursup, de simplifier les voies LAS/PASS, d'autoriser l'exercice sous supervision dès la 5e année et d'ouvrir tous les lieux de stage, publics comme privés.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût très élevé pour les universités et les CHU (recrutement d'enseignants-chercheurs, locaux, rémunération des étudiants hospitaliers et maîtres de stage), estimé à plusieurs milliards d'euros sur la décennie.",
+        "legalAndEU": "Compatible avec le droit européen (directive 2005/36/CE sur la reconnaissance des qualifications médicales), qui impose toutefois un volume minimal d'heures de formation pratique et théorique.",
+        "timeline": "En raison de la durée des études de médecine (9 à 11 ans), un doublement des admissions d'ici 2030 ne produira des médecins pleinement qualifiés qu'à l'horizon 2036-2040.",
+        "concreteReality": "Les facultés de médecine et les CHU manquent déjà de terrains de stage et d'encadrants ; doubler les promotions sans investissement massif risque de dégrader la qualité de la formation clinique."
+      },
+      "evidenceSummary": "Les rapports de la DREES, du Sénat et de l'ONDPS montrent que la fin du numerus clausus (2020) n'a produit qu'une hausse modeste des effectifs faute de capacités d'accueil hospitalo-universitaires, et que l'effet sur la démographie médicale est différé d'une décennie.",
+      "supportingEvidence": "Augmenter fortement le vivier de formation est indispensable pour compenser les départs à la retraite et le vieillissement de la population à moyen-long terme.",
+      "contradictingEvidence": "La suppression de Parcoursup sans mécanisme alternatif clair de régulation et le recours massif à des étudiants de 5e année en autonomie partielle peuvent fragiliser la sécurité des soins et accroître l'échec en premier cycle.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Démographie des professionnels de santé : projections à l'horizon 2050",
+          "publisherOrJournal": "DREES",
+          "year": 2023,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La réforme du premier cycle des études de santé (PASS/LAS)",
+          "publisherOrJournal": "Sénat",
+          "year": 2023,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron ont montré comment les filières sélectives opaques reproduisent les inégalités sociales d'accès aux professions prestigieuses comme la médecine. Amartya Sen souligne que l'investissement dans le capital humain et les infrastructures publiques de formation est une condition de la justice sociale.",
+        "empiricalStudies": "Selon la DREES (2023), la densité médicale continuera de stagner ou de baisser jusqu'au début des années 2030 malgré la réforme PASS/LAS, et les données ministérielles révèlent une forte surreprésentation des enfants de cadres et professions libérales en médecine.",
+        "normativeAssessment": "Former davantage de médecins et simplifier les parcours d'accès répond à un besoin social majeur d'accès aux soins et de démocratisation universitaire. Cependant, l'ouverture aux stages privés sans régulation de l'installation et le manque de moyens annoncés pour l'université publique risquent de ne pas corriger les déserts médicaux ni la reproduction sociale.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-21",
+      "theme": "Santé & social",
+      "title": "Nous proposons la création d’un consortium pharmaceutique européen, sur le modèle d’Airbus, pour mutualiser la demande, garantir des prix, et relocaliser les chaînes de valeur.",
+      "summary": "David Lisnard propose de créer un consortium pharmaceutique européen sur le modèle d'Airbus afin de mutualiser la demande, de sécuriser les prix et de relocaliser les chaînes de valeur des médicaments essentiels.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Mobilise des investissements publics-privés européens de plusieurs milliards d'euros sur plusieurs années, partagés entre États membres participants et financements de l'UE (BEI, fonds industriels).",
+        "legalAndEU": "S'inscrit dans la dynamique de l'Alliance européenne pour les médicaments critiques et du projet de règlement européen sur les médicaments critiques, tout en devant respecter le droit européen de la concurrence (PIIEC / IPCEI).",
+        "timeline": "Moyen à long terme (4 à 8 ans) pour la construction de sites de production de principes actifs et la négociation entre États européens.",
+        "concreteReality": "Répond à une vulnérabilité stratégique majeure révélée par les pénuries récurrentes d'antibiotiques et de paracétamol, fortement dépendantes de la Chine et de l'Inde."
+      },
+      "evidenceSummary": "Les rapports de l'ANSM, du Sénat et du Parlement européen documentent une explosion des ruptures de stock de médicaments d'intérêt thérapeutique majeur due à la délocalisation des principes actifs et à la pression sur les prix des génériques.",
+      "supportingEvidence": "La mutualisation des achats et des investissements industriels à l'échelle européenne permet d'atteindre la taille critique pour relocaliser la production de molécules matures à coût soutenable.",
+      "contradictingEvidence": "Les consortiums industriels européens (type Airbus) prennent du temps à émerger et risquent de capter des subventions publiques sans garantie de maîtrise des prix si la gouvernance reste dominée par les grands groupes pharmaceutiques privés.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pénuries de médicaments : trouver d'urgence le bon remède",
+          "publisherOrJournal": "Sénat (Commission d'enquête)",
+          "year": 2023,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Critical Medicines Alliance : rapport stratégique",
+          "publisherOrJournal": "Commission européenne (HERA)",
+          "year": 2025,
+          "url": "https://health.ec.europa.eu/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato plaide pour une politique industrielle orientée par missions publiques où l'État partage non seulement les risques mais aussi la gouvernance et la propriété intellectuelle des biens essentiels de santé. Joseph Stiglitz critique la financiarisation des brevets pharmaceutiques au détriment de la santé publique mondiale.",
+        "empiricalStudies": "L'ANSM a recensé près de 5 000 signalements de ruptures ou risques de ruptures de médicaments d'intérêt thérapeutique majeur en 2023, et les études européennes montrent que plus de 60 à 80 % des principes actifs des médicaments matures sont produits hors d'Europe.",
+        "normativeAssessment": "La relocalisation et la mutualisation européenne de la production de médicaments essentiels servent directement la justice sanitaire, la solidarité européenne et la protection des patients les plus vulnérables. Pour être pleinement émancipatrice, cette initiative devrait intégrer un pôle public du médicament garantissant la transparence des prix et l'accès universel.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "lisnard-22",
+      "theme": "Santé & social",
+      "title": "Supprimer les ARS et confier la répartition des moyens publics aux préfets, en association avec les collectivités et les représentants des soignants.",
+      "summary": "Nouvelle Énergie propose de supprimer les Agences régionales de santé (ARS) et de confier la répartition des moyens publics de santé aux préfets, en lien avec les collectivités territoriales et les représentants des soignants.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Économies administratives limitées sur les structures de direction des ARS (quelques dizaines de millions d'euros), car les fonctions de pilotage de l'ONDAM, de sécurité sanitaire et de gestion hospitalière devront être assurées par les préfectures.",
+        "legalAndEU": "Nécessite une loi modifiant profondément le Code de la santé publique (abrogation des dispositions issues de la loi HPST de 2009) et réorganisant les compétences sanitaires de l'État.",
+        "timeline": "Réorganisation administrative sur 1 à 2 ans avec transfert de milliers d'agents publics vers les préfectures ou collectivités.",
+        "concreteReality": "Répond aux critiques sur la bureaucratisation des ARS, mais confier la politique de santé aux préfets (corps administratif généraliste axé sur l'ordre public) risque d'affaiblir l'expertise sanitaire et de politiser la répartition des moyens."
+      },
+      "evidenceSummary": "Les rapports du Sénat et de la Cour des comptes sur les ARS critiquent leur éloignement des élus locaux pendant la crise du Covid-19, mais soulignent aussi la nécessité d'une expertise technique régionale unifiée entre l'hôpital, la ville et le médico-social.",
+      "supportingEvidence": "Associer davantage les élus locaux et les soignants aux décisions territoriales de santé améliore la prise en compte des réalités de terrain et la légitimité démocratique.",
+      "contradictingEvidence": "La suppression des ARS et le transfert au préfet recréent un morcellement administratif entre sécurité sanitaire, médico-social et financement hospitalier, sans résoudre le manque structurel de moyens de l'hôpital public.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les agences régionales de santé : une réforme à achever",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2020,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Santé dans les territoires : redonner de la proximité aux ARS",
+          "publisherOrJournal": "Sénat",
+          "year": 2022,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Frédéric Pierru analyse la managérialisation du système de santé français à travers la création des ARS, mais avertit que la simple suppression d'une agence sans remise en cause de la tarification à l'activité ni de l'austérité budgétaire (ONDAM) ne résout pas la crise de l'hôpital public. Pierre Rosanvallon souligne l'importance de la démocratie sanitaire participative impliquant usagers et soignants.",
+        "empiricalStudies": "Les évaluations post-Covid (Cour des comptes, Sénat) montrent que les difficultés d'accès aux soins tiennent avant tout à la contrainte budgétaire hospitalière, au manque de lits et à la démographie médicale, bien plus qu'à l'existence même des ARS.",
+        "normativeAssessment": "Si l'association des élus locaux et des soignants aux choix sanitaires va dans le sens d'une meilleure démocratie territoriale, confier la répartition des moyens aux préfets — représentants de l'exécutif sans mandat démocratique local — risque de renforcer la verticalité étatique tout en désorganisant la veille sanitaire et le secteur médico-social.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-23",
+      "theme": "Santé & social",
+      "title": "Garantir la liberté d’installation des médecins et instaurer un conventionnement différencié selon les besoins définis localement par les élus et communautés soignantes, afin d’orienter l’offre là où elle manque le plus.",
+      "summary": "David Lisnard propose de garantir la liberté d'installation des médecins libéraux tout en instaurant un conventionnement différencié défini localement par les élus et les communautés soignantes pour orienter l'offre vers les zones déficitaires.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Impact budgétaire neutre ou légèrement positif si les majorations tarifaires en zones sous-denses sont compensées par un moindre conventionnement dans les zones sur-dotées.",
+        "legalAndEU": "Relève de la loi de financement de la Sécurité sociale et des conventions médicales conclues entre l'Assurance maladie et les syndicats de médecins ; conforme au droit européen.",
+        "timeline": "Applicable à court ou moyen terme (1 à 2 ans) lors de la renégociation de la convention médicale.",
+        "concreteReality": "Tente un compromis entre le maintien de la liberté d'installation et la régulation par le conventionnement sélectif (déjà appliqué aux infirmiers, kinésithérapeutes et pharmaciens), mais se heurte à une forte opposition des syndicats de médecins libéraux."
+      },
+      "evidenceSummary": "Les rapports de la Cour des comptes, de l'UFC-Que Choisir et de la DREES montrent que les aides financières purement incitatives à l'installation ont échoué à résorber les déserts médicaux, contrairement au conventionnement sélectif appliqué aux professions paramédicales.",
+      "supportingEvidence": "Le conventionnement différencié a permis de rééquilibrer efficacement la répartition territoriale des infirmiers libéraux, sages-femmes et masseurs-kinésithérapeutes.",
+      "contradictingEvidence": "Le maintien de la liberté d'installation permet aux médecins de s'installer hors secteur conventionné (secteur 3) dans les zones aisées et sur-dotées, risquant de renforcer une médecine à deux vitesses avec des dépassements d'honoraires élevés.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les médecins libéraux : une répartition territoriale inégale malgré les aides",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Zonages et régulation de l'installation des professionnels de santé",
+          "publisherOrJournal": "DREES / IRDES",
+          "year": 2023,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Rawls exige que les biens premiers et les services de santé essentiels soient accessibles à tous indépendamment du lieu de résidence. Pierre Bourdieu et Didier Fassin montrent comment la concentration des professionnels de santé dans les métropoles et littoraux favorisés cumule les inégalités sociales et spatiales.",
+        "empiricalStudies": "Selon la Cour des comptes (2024), plus de 6 millions de Français vivent sans médecin traitant et les écarts de densité de généralistes entre départements dépassent un facteur 2,5, tandis que les incitations financières sans régulation n'ont eu qu'un effet marginal.",
+        "normativeAssessment": "L'introduction d'un conventionnement différencié va dans le bon sens pour corriger les inégalités territoriales d'accès aux soins. Toutefois, l'attachement absolu à la liberté d'installation risque de laisser persister des zones désertées et d'encourager le développement d'une médecine non conventionnée réservée aux plus aisés.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-24",
+      "theme": "Éducation",
+      "title": "Nous proposons un droit réel au libre choix de l’école, garanti par la transparence des résultats et l’instauration progressive d’un chèque-éducation : un financement public équivalent, que la famille choisisse l’enseignement public ou privé.",
+      "summary": "Nouvelle Énergie propose d'instaurer un « libre choix de l'école » garanti par la transparence des résultats et la mise en place progressive d'un chèque-éducation assurant un financement public équivalent pour l'enseignement public et privé.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût élevé pour les finances publiques (plusieurs milliards d'euros par an) si le financement public des établissements privés (y compris hors contrat ou pour les frais de fonctionnement et d'investissement) est aligné intégralement sur le coût d'un élève du public.",
+        "legalAndEU": "Remet en cause l'équilibre de la loi Debré de 1959 et la loi Falloux de 1850 (qui encadre strictement les subventions d'investissement aux écoles privées) et pose des questions constitutionnelles liées au principe de laïcité et au caractère propre des établissements privés.",
+        "timeline": "Réforme législative de moyen terme (2 à 5 ans) susceptible de déclencher de vives mobilisations politiques et syndicales.",
+        "concreteReality": "Accélère la mise en concurrence marchande des établissements scolaires, creuse la ségrégation sociale entre écoles privées sélectives et école publique accueillant tous les élèves, et affaiblit le service public d'éducation."
+      },
+      "evidenceSummary": "Les évaluations internationales de l'OCDE (PISA) et des économistes de l'éducation (Card, Epple, Hsieh) sur les chèques-éducation (Suède, Chili, États-Unis) montrent qu'ils augmentent fortement la ségrégation sociale et scolaire sans améliorer les performances globales.",
+      "supportingEvidence": "Les partisans du chèque-éducation affirment qu'il élargit la liberté de choix des familles modestes aujourd'hui contraintes par la carte scolaire et stimule l'émulation entre établissements.",
+      "contradictingEvidence": "Les études empiriques sur la Suède (système des friskolor) et le Chili prouvent que le chèque-éducation entraîne un écrémage social, une fuite des classes moyennes hors du public et une baisse globale du niveau mesuré par PISA.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Public and Private Schools: How Management and Funding Relate to their Socio-economic Profile",
+          "publisherOrJournal": "OCDE (PISA)",
+          "year": 2012,
+          "url": "https://www.oecd.org/education/school/programmeforinternationalstudentassessmentpisa/",
+          "kind": "study"
+        },
+        {
+          "title": "Mixité sociale dans les collèges publics et privés",
+          "publisherOrJournal": "DEPP / Ministère de l'Éducation nationale",
+          "year": 2023,
+          "url": "https://www.education.gouv.fr/etudes-et-statistiques-1145",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron ont démontré que les mécanismes de choix scolaire et de concurrence renforcent la reproduction des privilèges culturels et sociaux. Élisabeth Bautier et François Dubet soulignent que l'école commune est le creuset de l'égalité citoyenne et de l'émancipation collective, à l'opposé du modèle néolibéral du consommateur d'école théorisé par Milton Friedman.",
+        "empiricalStudies": "Les données de la DEPP et de l'IPP montrent déjà une forte ségrégation sociale en faveur du secteur privé sous contrat en France (qui accueille deux fois moins d'élèves très défavorisés que le public). En Suède, l'introduction généralisée des bons scolaires dans les années 1990 a entraîné l'une des plus fortes baisses des scores PISA de l'OCDE et une explosion de la ségrégation.",
+        "normativeAssessment": "L'instauration d'un chèque-éducation est profondément contraire aux objectifs de justice sociale, d'égalité des chances et de mixité républicaine. En transformant l'éducation en marché concurrentiel financé par l'impôt sans obligation d'accueil universel pour le privé, elle condamne l'école publique à devenir un secteur relégué pour les familles les plus vulnérables.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-25",
+      "theme": "Éducation",
+      "title": "De même, il faut rendre l’école publique désirable à nouveau. Cela passe par la liberté donnée aux chefs d’établissement de recruter leurs équipes pédagogiques, d’appliquer leurs méthodes, de gérer leur budget, de refuser les élèves qui nuisent au collectif.",
+      "summary": "David Lisnard propose d'accorder aux chefs d'établissement public la liberté de recruter leurs équipes pédagogiques, de choisir leurs méthodes, de gérer leur budget et de pouvoir refuser les élèves « qui nuisent au collectif ».",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Impact budgétaire limité sur le total des dépenses d'éducation, mais risque de déséquilibres financiers entre établissements attractifs et établissements en difficulté.",
+        "legalAndEU": "Le recrutement direct des enseignants par les chefs d'établissement remet en cause le statut général de la fonction publique d'État (gestion nationale par concours et mutations) ; le refus d'élèves heurte l'obligation constitutionnelle d'instruction et le droit à l'éducation (Préambule de 1946).",
+        "timeline": "Nécessiterait une réforme statutaire et législative majeure sur 2 à 4 ans, face à une forte opposition syndicale.",
+        "concreteReality": "Permettre à des établissements publics de refuser des élèves en difficulté crée un mécanisme d'exclusion en cascade vers les collèges et lycées les plus fragiles, aggravant la relégation territoriale."
+      },
+      "evidenceSummary": "Les recherches en sociologie de l'éducation et les rapports de l'IGEN/IGÉSR montrent que l'autonomie managériale sans régulation de la mixité sociale accroît les écarts entre établissements et dégrade le climat scolaire dans les quartiers défavorisés.",
+      "supportingEvidence": "Une plus grande autonomie pédagogique des équipes locales peut favoriser l'adaptation des projets éducatifs aux besoins spécifiques des élèves.",
+      "contradictingEvidence": "Donner aux proviseurs et principaux le droit de trier les élèves et de recruter de gré à gré expose au clientélisme, à l'arbitraire hiérarchique et à la concentration des élèves en grande difficulté dans quelques établissements « poubelles ».",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'autonomie des établissements scolaires : bilans et enjeux",
+          "publisherOrJournal": "CNESCO (Centre national d'étude des systèmes scolaires)",
+          "year": 2019,
+          "url": "https://www.cnesco.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Inégalités scolaires et ségrégation urbaine",
+          "publisherOrJournal": "IPP (Institut des politiques publiques)",
+          "year": 2022,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "François Dubet et Marie Duru-Bellat montrent que l'autonomie des établissements sans péréquation ni obligation d'accueil renforce les inégalités de destin scolaire. Agnès van Zanten analyse comment les stratégies d'évitement et de sélection produisent des ghettos scolaires.",
+        "empiricalStudies": "Les synthèses du CNESCO et de l'OCDE montrent que l'autonomie pédagogique n'améliore les résultats des élèves que lorsqu'elle s'accompagne d'une forte équité de ressources et de l'absence de sélection sociale des élèves, ce que contredit le droit de refus.",
+        "normativeAssessment": "Si la souplesse pédagogique pour les équipes enseignantes peut être bénéfique, le droit pour un chef d'établissement public de refuser des élèves porte atteinte au droit universel à l'éducation et à l'égalité républicaine. Cette logique de tri et de managérialisation renforce l'exclusion des jeunes les plus fragiles au lieu de leur offrir un accompagnement éducatif renforcé.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-26",
+      "theme": "Éducation",
+      "title": "Nous proposons l’instauration d’un certificat de fin de primaire, dont la validation conditionnera l’entrée au collège.",
+      "summary": "Nouvelle Énergie propose d'instaurer un certificat de fin de primaire dont l'obtention conditionnerait l'entrée au collège.",
+      "searchQuery": "nous proposons instauration certificat primaire",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût administratif d'organisation des épreuves nationales et coût potentiel très élevé du redoublement massif en CM2 (un redoublement coûte environ 7 500 euros par élève selon la DEPP).",
+        "legalAndEU": "Nécessite une modification du Code de l'éducation (fin du collège unique automatique et du cycle de consolidation CM1-CM2-6e), tout en respectant l'obligation d'instruction jusqu'à 16 ans.",
+        "timeline": "Applicable en 1 à 2 ans par loi et décrets réglementaires.",
+        "concreteReality": "Entraînerait une forte hausse des redoublements en primaire ou la création de classes de relégation avant la 6e, pénalisant de manière disproportionnée les élèves issus de milieux populaires."
+      },
+      "evidenceSummary": "L'ensemble des études de la DEPP, de l'OCDE et du CNESCO démontrent que le redoublement précoce est inefficace sur le plan pédagogique, coûteux pour les finances publiques et socialement très inégalitaire.",
+      "supportingEvidence": "Les partisans d'un examen de passage estiment qu'il fixe un objectif clair d'acquisition des savoirs fondamentaux (lire, écrire, compter) avant le passage au collège.",
+      "contradictingEvidence": "Selon la DEPP et l'OCDE, à niveau scolaire égal, les élèves de milieux défavorisés redoublent davantage, et le redoublement augmente significativement le risque de décrochage scolaire ultérieur sans combler durablement les lacunes.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le redoublement : un coût élevé pour une efficacité limitée",
+          "publisherOrJournal": "CNESCO",
+          "year": 2015,
+          "url": "https://www.cnesco.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "L'état de l'École — Coûts et performances du système éducatif",
+          "publisherOrJournal": "DEPP (Ministère de l'Éducation nationale)",
+          "year": 2024,
+          "url": "https://www.education.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron ont analysé comment les barrages d'examen précoces transforment les inégalités culturelles héritées en verdicts scolaires définitifs d'élimination. Philippe Meirieu défend la pédagogie différenciée et le soutien continu plutôt que le tri et le redoublement.",
+        "empiricalStudies": "Les enquêtes PISA de l'OCDE et les travaux longitudinaux de la DEPP montrent de façon consensuelle que les pays pratiquant le redoublement massif obtiennent de moins bons résultats globaux et de plus fortes inégalités sociales que ceux qui privilégient la remédiation individualisée dès le plus jeune âge.",
+        "normativeAssessment": "Conditionner l'entrée au collège à un certificat de fin de primaire réintroduit une barrière sociale sélective à l'âge de 10-11 ans. Loin de garantir l'émancipation par les savoirs fondamentaux, cette mesure stigmatise les élèves en difficulté et aggrave le décrochage des enfants issus des classes populaires.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-27",
+      "theme": "Éducation",
+      "title": "L’initiation au grec, au latin, et à la philosophie sera étendu, dès le primaire, comme nous l’avons expérimenté avec succès à Cannes.",
+      "summary": "David Lisnard propose d'étendre l'initiation au grec ancien, au latin et à la philosophie dès l'école primaire, en s'appuyant sur l'expérimentation menée à Cannes.",
+      "searchQuery": "initiation grec latin philosophie sera",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût modéré lié à la formation des professeurs des écoles et à la fourniture de ressources pédagogiques (quelques dizaines de millions d'euros à l'échelle nationale), sauf si des intervenants extérieurs sont massivement recrutés.",
+        "legalAndEU": "Relève des programmes scolaires définis par décret et arrêté ministériel (Conseil supérieur des programmes), pleinement compatible avec le droit national et européen.",
+        "timeline": "Déploiement progressif sur 2 à 4 ans, nécessitant l'adaptation des maquettes de formation des enseignants (INSPE).",
+        "concreteReality": "L'initiation à la philosophie et à l'étymologie stimule l'esprit critique et le vocabulaire, mais la généralisation des langues anciennes dès le primaire se heurte au manque de temps scolaire et de formation des instituteurs."
+      },
+      "evidenceSummary": "Les recherches en sciences de l'éducation (UNESCO, Tozzi) montrent que les ateliers de philosophie dès le primaire développent l'argumentation, l'empathie et la maîtrise de la langue, particulièrement chez les élèves de milieux populaires.",
+      "supportingEvidence": "L'ouverture précoce à la philosophie et aux racines étymologiques grecques et latines démocratise des savoirs historiquement réservés aux filières d'élite et enrichit le lexique.",
+      "contradictingEvidence": "Certains pédagogues soulignent que l'ajout de nouveaux enseignements sans allègement des programmes ou baisse des effectifs par classe risque de disperser le temps consacré aux apprentissages fondamentaux.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La philosophie, une école de la liberté",
+          "publisherOrJournal": "UNESCO",
+          "year": 2007,
+          "url": "https://unesdoc.unesco.org/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les ateliers de philosophie à l'école primaire : évaluation pédagogique",
+          "publisherOrJournal": "Revue française de pédagogie / Cairn.info",
+          "year": 2018,
+          "url": "https://www.cairn.info/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jacques Rancière, dans Le Maître ignorant, et Paulo Freire défendent l'accès universel à la pensée critique et aux humanités comme vecteur d'émancipation intellectuelle. Michel Tozzi a théorisé les discussions à visée philosophique à l'école primaire comme outil de démocratisation de la parole.",
+        "empiricalStudies": "Les évaluations menées par l'UNESCO et les chercheurs en sciences de l'éducation sur les ateliers philosophiques en primaire montrent des progrès notables dans la structuration de la pensée, la compréhension orale et la réduction des inhibitions langagières des élèves défavorisés.",
+        "normativeAssessment": "Démocratiser l'accès à la philosophie et aux humanités classiques dès l'école primaire est une démarche émancipatrice qui brise le monopole des élites sur la culture légitime. Son succès suppose toutefois de préserver des effectifs réduits par classe et de ne pas l'instrumentaliser dans une logique élitiste.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "lisnard-28",
+      "theme": "Éducation",
+      "title": "Nous proposons une augmentation de 20 % des rémunérations en cinq ans, conditionnée à une réorganisation profonde : autonomie accrue, présence renforcée dans l’établissement, formation continue obligatoire, évaluation régulière.",
+      "summary": "Nouvelle Énergie propose d'augmenter les rémunérations des enseignants de 20 % sur cinq ans, en contrepartie d'une autonomie accrue, d'une présence renforcée dans l'établissement, d'une formation continue obligatoire et d'une évaluation régulière.",
+      "searchQuery": "nous proposons augmentation rémunérations cinq",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût budgétaire très important : la masse salariale de l'Éducation nationale dépassant 55 milliards d'euros, une hausse de 20 % représente environ 10 à 12 milliards d'euros par an à l'issue des cinq ans.",
+        "legalAndEU": "Conforme au droit national et européen ; exige toutefois des réformes du statut particulier des enseignants (décrets de 1950 et 2014 sur les obligations réglementaires de service) et une négociation salariale.",
+        "timeline": "Étalement explicite sur cinq ans (un quinquennat), permettant une montée en charge progressive des crédits et des nouvelles obligations de service.",
+        "concreteReality": "Répond à la crise majeure d'attractivité du métier d'enseignant en France, mais la conditionnalité à un « travailler plus » dans l'établissement risque d'être perçue comme un simple échange temps-salaire ne corrigeant pas le décrochage salarial historique."
+      },
+      "evidenceSummary": "Les données de l'OCDE (Regards sur l'éducation) et de la DEPP confirment que les enseignants français sont nettement moins payés que la moyenne de l'OCDE en début et milieu de carrière, tout en ayant un temps d'enseignement devant élèves supérieur.",
+      "supportingEvidence": "Une revalorisation de 20 % permettrait de rattraper une partie du décrochage salarial accumulé depuis vingt ans et d'attirer davantage de candidats aux concours de recrutement.",
+      "contradictingEvidence": "Conditionner la hausse à une présence accrue et à une évaluation managériale alourdit la charge de travail d'enseignants déjà soumis à un fort temps de préparation et de correction hors classe.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Regards sur l'éducation 2024 : les salaires des enseignants",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/fr/publications/regards-sur-l-education_19991495.htm",
+          "kind": "institution"
+        },
+        {
+          "title": "Revaloriser le métier d'enseignant",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Max Weber et Pierre Bourdieu soulignent que la dévalorisation matérielle et symbolique des corps enseignants fragilise l'autorité du savoir et le rôle émancipateur de l'école publique. Philippe Aghion insiste sur la corrélation entre la qualité et la rémunération des enseignants et l'égalité des chances.",
+        "empiricalStudies": "Selon l'OCDE (2024), les salaires statutaires des enseignants français après 15 ans d'ancienneté restent inférieurs de 15 à 25 % à la moyenne des pays comparables (Allemagne, Pays-Bas), tandis que les postes non pourvus aux concours (CAPES, CRPE) atteignent des niveaux record.",
+        "normativeAssessment": "Revaloriser de 20 % les enseignants constitue une nécessité impérieuse pour sauver le service public d'éducation et garantir un enseignement de qualité dans les quartiers populaires et ruraux. Toutefois, lier cette revalorisation à une contrepartie managériale et à une hausse du temps de présence obligatoire risque de pénaliser le travail invisible de préparation et de décourager la profession.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-29",
+      "theme": "Sécurité",
+      "title": "Il faut un basculement radical et supprimer les réductions de peine automatiques, mettre fin aux aménagements dès l’audience, rétablir les peines planchers pour les récidivistes, appliquer systématiquement une sanction, même courte, dès la première infraction, accélérer les procédures, doubler les effectifs dans les juridictions correctionnelles, renforcer les greffes et dématérialiser l’ensemble du circuit judiciaire.",
+      "summary": "David Lisnard propose de supprimer les réductions de peine automatiques et les aménagements de peine dès l'audience, de rétablir les peines planchers pour les récidivistes, de sanctionner systématiquement dès la première infraction, de doubler les effectifs des tribunaux correctionnels, de renforcer les greffes et de dématérialiser la procédure pénale.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût très lourd : le doublement des effectifs correctionnels et l'explosion prévisible de la population carcérale (construction de dizaines de milliers de places de prison supplémentaires, alors qu'une place coûte plus de 100 euros par jour en fonctionnement et 200 000 à 300 000 euros à construire) représentent plusieurs milliards d'euros.",
+        "legalAndEU": "Le rétablissement des peines planchers et la suppression des aménagements doivent respecter le principe constitutionnel d'individualisation des peines (article 8 de la DDHC, jurisprudence du Conseil constitutionnel) et l'article 3 de la CEDH interdisant les traitements inhumains ou dégradants liés à la surpopulation carcérale.",
+        "timeline": "Les réformes législatives pénales peuvent être votées à court terme, mais la construction de nouvelles prisons et la formation des magistrats prennent 5 à 10 ans.",
+        "concreteReality": "Dans un système carcéral déjà saturé à plus de 125 % d'occupation en maison d'arrêt, l'incarcération systématique aggrave dramatiquement la surpopulation et le taux de récidive."
+      },
+      "evidenceSummary": "Les travaux criminologiques (Mucchielli, Kensey, Contrôleur général des lieux de privation de liberté, Cour des comptes) montrent que les peines courtes fermes non aménagées et les peines planchers n'ont pas d'effet dissuasif durable et augmentent la récidive par rapport aux peines alternatives.",
+      "supportingEvidence": "Le renforcement des greffes, des juridictions correctionnelles et de la dématérialisation accélère le jugement et répond à l'attente de réponse pénale rapide.",
+      "contradictingEvidence": "La suppression des aménagements et les peines planchers (déjà expérimentées entre 2007 et 2014) n'ont pas réduit la délinquance mais ont fait exploser la surpopulation carcérale, la France ayant été condamnée par la CEDH (arrêt J.M.B. c/ France, 2020).",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Une politique pénale à repenser face à la surpopulation carcérale",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Mesurer la récidive après une peine privative de liberté ou une sanction en milieu ouvert",
+          "publisherOrJournal": "Ministère de la Justice (DAP / SDSE)",
+          "year": 2021,
+          "url": "https://www.justice.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault a montré dès Surveiller et punir que la prison échoue historiquement à réduire la récidive et tend à produire la délinquance. Loïc Wacquant analyse le basculement vers l'État pénal qui gère la précarité sociale par l'enfermement de masse, tandis que Laurent Mucchielli documente l'inefficacité des politiques purement punitives.",
+        "empiricalStudies": "Les statistiques du ministère de la Justice (Kensey et Benaouda) montrent que le taux de récidive dans les 5 ans suivant une sortie de prison sèche dépasse 60 %, contre environ 30 à 35 % pour les peines aménagées ou effectuées en milieu ouvert avec suivi socio-éducatif.",
+        "normativeAssessment": "Si le doublement des moyens humains des juridictions et des greffes est utile pour rendre la justice dans des délais raisonnables, le volet répressif (peines planchers, fin des aménagements et des réductions de peine) viole le principe d'individualisation, aggrave la surpopulation carcérale indigne et frappe prioritairement les personnes les plus marginalisées sans améliorer la sécurité.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-30",
+      "theme": "Sécurité",
+      "title": "Nous voulons abaisser la majorité pénale à 16 ans, inverser le principe de l’excuse de minorité dès 13 ans, créer un nouveau délit d’instrumentalisation de mineur, mettre en place des internats disciplinaires fermés, étendre la comparution immédiate dès 13 ans pour les cas graves, et généraliser les travaux d’intérêt général dès le premier acte délictueux.",
+      "summary": "Nouvelle Énergie propose d'abaisser la majorité pénale à 16 ans, d'inverser le principe de l'excuse de minorité dès 13 ans, de créer un délit d'instrumentalisation de mineur, d'ouvrir des internats disciplinaires fermés, d'étendre la comparution immédiate dès 13 ans et de généraliser les travaux d'intérêt général dès le premier délit.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "La création d'internats disciplinaires fermés et la multiplication des procédures en comparution immédiate pour mineurs impliquent des coûts importants de construction, d'encadrement spécialisé (PJJ) et de justice.",
+        "legalAndEU": "L'abaissement de la majorité pénale à 16 ans et la suppression quasi générale de l'atténuation des peines dès 13 ans entrent en conflit frontal avec un principe fondamental reconnu par les lois de la République (PFRLR, décision du Conseil constitutionnel du 29 août 2002) imposant une justice adaptée et éducative pour les mineurs, ainsi qu'avec la Convention internationale des droits de l'enfant (CIDE).",
+        "timeline": "Exigerait une révision constitutionnelle pour contourner le PFRLR sur la justice des mineurs, rendant la mesure juridiquement inapplicable par simple loi.",
+        "concreteReality": "Traiter des adolescents de 13 à 17 ans comme des adultes en comparution immédiate brise les parcours scolaires et d'insertion et favorise l'ancrage dans la délinquance."
+      },
+      "evidenceSummary": "Les études de la Protection judiciaire de la jeunesse (PJJ), du Défenseur des droits et de la criminologie internationale (NBER, Mucchielli) démontrent que l'incarcération précoce et la comparution expéditive des mineurs augmentent fortement la récidive à l'âge adulte.",
+      "supportingEvidence": "La sanction spécifique de l'instrumentalisation des mineurs par les réseaux criminels vise à protéger les jeunes utilisés comme « petites mains » du trafic, et les TIG peuvent avoir un rôle responsabilisant s'ils sont encadrés.",
+      "contradictingEvidence": "Le Défenseur des droits et le Conseil constitutionnel rappellent que la primauté de l'éducatif sur le répressif est le seul levier efficace de sortie de la délinquance juvénile, et que les comparutions immédiates dès 13 ans privent l'enfant d'une enquête sociale indispensable.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les droits de l'enfant et la justice pénale des mineurs",
+          "publisherOrJournal": "Défenseur des droits",
+          "year": 2023,
+          "url": "https://www.defenseurdesdroits.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Juvenile Incarceration, Human Capital, and Future Crime: Evidence from Randomly Assigned Judges",
+          "publisherOrJournal": "NBER / Anna Aizer & Joseph Doyle",
+          "year": 2015,
+          "url": "https://www.nber.org/papers/w19102",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Laurent Mucchielli et Véronique Le Goaziou montrent que la délinquance des mineurs est étroitement liée aux ruptures familiales, scolaires et territoriales et ne recule pas sous l'effet du durcissement pénal. Robert Castel souligne que la réponse sécuritaire envers la jeunesse vulnérable se substitue à la protection sociale et éducative.",
+        "empiricalStudies": "L'étude de référence d'Aizer et Doyle (2015, NBER) démontre sur des données quasi-expérimentales que l'incarcération des mineurs réduit de 13 points la probabilité d'achever le lycée et augmente de 22 points la probabilité d'incarcération à l'âge adulte.",
+        "normativeAssessment": "Abaisser la majorité pénale à 16 ans, supprimer l'excuse de minorité dès 13 ans et généraliser les internats fermés constituent une grave régression des droits fondamentaux de l'enfant. Au lieu de réparer les failles de l'aide sociale à l'enfance et de l'école, cette approche enferme et stigmatise des adolescents en construction.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-31",
+      "theme": "Sécurité",
+      "title": "Il faut ainsi permettre aux communes volontaires d’armer leur police municipale et de disposer d’outils réels : accès aux fichiers, possibilité de verbalisation renforcée, procédures d’amendes forfaitaires délictuelles.",
+      "summary": "David Lisnard propose de permettre aux communes volontaires d'armer leur police municipale et de leur donner de nouveaux pouvoirs : accès aux fichiers nationaux, verbalisation élargie et recours aux amendes forfaitaires délictuelles.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût supporté par les budgets communaux volontaires (équipement en armes, gilets pare-balles, formation continue au tir, sécurisation des locaux et logiciels d'accès aux fichiers), accentuant les écarts de moyens entre communes riches et pauvres.",
+        "legalAndEU": "L'armement des polices municipales est déjà possible sur décision du maire et agrément du préfet ; en revanche, l'extension des pouvoirs de police judiciaire (accès direct aux fichiers et amendes délictuelles) est encadrée par l'article 66 de la Constitution, qui place la police judiciaire sous la direction de l'autorité judiciaire et non des maires.",
+        "timeline": "Court à moyen terme (1 à 2 ans) via une modification du Code de la sécurité intérieure et du Code de procédure pénale.",
+        "concreteReality": "Répond à la demande de certains maires confrontés au désengagement de la police nationale, mais risque de créer une sécurité à plusieurs vitesses selon la richesse fiscale des communes et d'accroître les incidents liés au port d'arme."
+      },
+      "evidenceSummary": "Les rapports de la Cour des comptes et des chercheurs du CESDIP (Roché, Malochet) montrent que le développement des polices municipales armées s'effectue de manière très inégale sur le territoire et soulève des enjeux de formation, de contrôle déontologique et de coordination avec l'État.",
+      "supportingEvidence": "Dans les communes exposées à une délinquance armée, l'équipement et la réactivité locale de la police municipale peuvent rassurer les élus et les agents intervenant en primo-intervention.",
+      "contradictingEvidence": "La Cour des comptes et les sociologues de la police soulignent le risque de transfert de charge financière de l'État vers les communes et les dangers d'une multiplication d'agents armés disposant de prérogatives judiciaires sans contrôle indépendant suffisant.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les polices municipales : une montée en puissance mal maîtrisée",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2020,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les polices municipales en France : sociologie d'une institution",
+          "publisherOrJournal": "CESDIP / CNRS (Virginie Malochet)",
+          "year": 2007,
+          "url": "https://www.cesdip.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Max Weber définit l'État par le monopole de la violence physique légitime ; Sebastian Roché et Fabien Jobard analysent comment la municipalisation armée et l'extension des amendes forfaitaires délictuelles fragmentent ce monopole et exposent davantage les minorités et les jeunes des quartiers populaires à des contrôles arbitraires.",
+        "empiricalStudies": "Selon la Cour des comptes (2020) et le ministère de l'Intérieur, plus de la moitié des policiers municipaux sont déjà armés, mais les disparités de dotation par habitant dépassent un rapport de 1 à 10 entre communes aisées et communes populaires, tandis que l'efficacité sur la criminalité grave reste non démontrée.",
+        "normativeAssessment": "Transférer des prérogatives de police judiciaire et le port d'arme à des forces municipales génère une inégalité territoriale face au service public régalien de la sécurité : les communes riches se dotent de polices équipées tandis que l'État se désengage. L'extension des amendes forfaitaires délictuelles sans contrôle judiciaire préalable accroît également les risques d'atteinte aux libertés publiques.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-32",
+      "theme": "Sécurité",
+      "title": "Face au narcotrafic : cellules locales anti-stups sous autorité du préfet, confiscations ciblées et visibles, infiltration numérique des réseaux sociaux, coopération internationale renforcée, task forces dédiées en outre-mer.",
+      "summary": "Nouvelle Énergie propose de lutter contre le narcotrafic par des cellules locales anti-stupéfiants placées sous l'autorité du préfet, des confiscations patrimoniales ciblées et visibles, l'infiltration numérique des réseaux sociaux, une coopération internationale renforcée et des task forces en outre-mer.",
+      "searchQuery": "face narcotrafic cellules locales anti",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Coût modéré à moyen (renforcement des enquêteurs cyber, coopération douanière et judiciaire, moyens dédiés en outre-mer), partiellement autofinancé par les saisies et confiscations d'avoirs criminels (AGRASC).",
+        "legalAndEU": "L'infiltration numérique et les saisies patrimoniales sont déjà encadrées par le Code de procédure pénale et le droit européen (directive sur le gel et la confiscation des avoirs criminels) ; leur extension doit respecter les garanties de contrôle par un magistrat du siège.",
+        "timeline": "Court terme (6 à 18 mois), plusieurs dispositions convergeant avec les travaux parlementaires récents sur le narcotrafic.",
+        "concreteReality": "Cible efficacement le haut du spectre financier et logistique des réseaux (blanchiment, ports, réseaux sociaux, outre-mer), mais l'efficacité reste limitée si la demande de stupéfiants n'est pas traitée comme un enjeu de santé publique."
+      },
+      "evidenceSummary": "Les travaux de la commission d'enquête sénatoriale sur le narcotrafic (2024) et de l'OFDT confirment l'efficacité des enquêtes financières et des saisies d'avoirs criminels pour déstabiliser les réseaux, contrairement à la seule répression des consommateurs ou petits vendeurs.",
+      "supportingEvidence": "Frapper le blanchiment, saisir visiblement les biens mal acquis et renforcer la coopération internationale (ports, Amérique du Sud, Europe) attaquent la rentabilité réelle des organisations criminelles.",
+      "contradictingEvidence": "Placer les cellules locales sous l'autorité du préfet plutôt que du procureur de la République pose un risque de confusion entre police administrative et direction de la police judiciaire ; de plus, l'absence de volet sanitaire et de prévention limite l'impact durable.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Un sursaut contre le narcotrafic : rapport de la commission d'enquête",
+          "publisherOrJournal": "Sénat",
+          "year": 2024,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Drogues et addictions : données essentielles",
+          "publisherOrJournal": "OFDT (Observatoire français des drogues et des tendances addictives)",
+          "year": 2023,
+          "url": "https://www.ofdt.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Laurent Mucchielli et Michel Kokoreff montrent que les opérations policières spectaculaires contre les points de deal déplacent les trafics sans les tarir, alors que le suivi des flux financiers et de la corruption portuaire vise le cœur économique du crime organisé. Howard Becker souligne la nécessité d'articuler régulation et approche sanitaire des usages.",
+        "empiricalStudies": "Le rapport du Sénat (2024) et les données de l'AGRASC montrent que la saisie systématique des avoirs criminels et la coopération douanière européenne (Europol, ports du Havre et d'Anvers) sont nettement plus efficaces pour affaiblir les cartels que les interpellations de rue.",
+        "normativeAssessment": "S'attaquer aux flux financiers, au blanchiment et aux réseaux transnationaux est pertinent pour protéger les quartiers populaires et les territoires ultramarins de l'emprise criminelle. Toutefois, la mise sous autorité préfectorale au détriment du contrôle judiciaire et l'absence de politique de santé publique et de réduction des risques limitent la portée émancipatrice de cette mesure.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "lisnard-33",
+      "theme": "Immigration",
+      "title": "Revenir sur l’accord franco-algérien de 1968",
+      "summary": "David Lisnard propose de dénoncer ou de renégocier l'accord franco-algérien du 27 décembre 1968 régissant la circulation, l'emploi et le séjour des ressortissants algériens en France.",
+      "searchQuery": "revenir accord franco algérien",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Impact budgétaire quasi nul ou marginal sur le traitement administratif des titres de séjour.",
+        "legalAndEU": "L'accord de 1968 est un traité bilatéral qui ne comporte pas de clause de dénonciation unilatérale expresse ; sa remise en cause exige soit une renégociation diplomatique avec Alger, soit une dénonciation unilatérale au regard de la Convention de Vienne sur le droit des traités, ce qui ferait basculer les ressortissants algériens dans le droit commun (CESEDA).",
+        "timeline": "Court à moyen terme sur le plan juridique interne, mais avec des répercussions diplomatiques, économiques et consulaires durables avec l'Algérie.",
+        "concreteReality": "Souvent présenté comme un totem politique, le basculement dans le droit commun aurait des effets contrastés (parfois plus restrictifs sur les certificats de résidence de 10 ans, mais aussi plus favorables sur l'accès au travail des étudiants ou aux titres « passeport talent » dont les Algériens sont aujourd'hui exclus)."
+      },
+      "evidenceSummary": "Les rapports parlementaires (Assemblée nationale, 2023) et les études de l'INSEE et du CEPII montrent que l'accord de 1968 comporte à la fois des dispositions dérogatoires favorables et d'autres nettement plus restrictives que le droit commun, et que son impact quantitatif sur les flux migratoires est limité.",
+      "supportingEvidence": "Aligner le régime des ressortissants algériens sur le droit commun (CESEDA) harmoniserait les règles administratives applicables aux ressortissants de pays tiers.",
+      "contradictingEvidence": "Le rapport d'information parlementaire de 2023 souligne que la dénonciation de l'accord n'entraînerait pas de baisse massive de l'immigration mais provoquerait une crise diplomatique majeure affectant la coopération sécuritaire, économique et les laissez-passer consulaires.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accord franco-algérien du 27 décembre 1968 : rapport d'information",
+          "publisherOrJournal": "Assemblée nationale (Commission des lois)",
+          "year": 2023,
+          "url": "https://www.assemblee-nationale.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les immigrés et les descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE",
+          "year": 2023,
+          "url": "https://www.insee.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Abdelmalek Sayad a analysé l'histoire postcoloniale de l'immigration algérienne en France et la manière dont le statut juridique précaire façonne l'inégalité civique des travailleurs immigrés. Étienne Balibar interroge la persistance de hiérarchies postcoloniales dans le traitement administratif des étrangers.",
+        "empiricalStudies": "Selon le rapport de l'Assemblée nationale (2023) et les données du ministère de l'Intérieur, les ressortissants algériens représentent environ 10 % des premiers titres de séjour délivrés chaque année (principalement pour motifs familiaux et étudiants) et l'accord de 1968 les prive déjà de nombreux titres du droit commun.",
+        "normativeAssessment": "Si l'harmonisation juridique des statuts de séjour pourrait se concevoir dans un cadre diplomatique apaisé et égalitaire, la remise en cause unilatérale de l'accord de 1968 s'inscrit ici dans une logique de stigmatisation postcoloniale visant à restreindre les droits de résidence et de vie familiale d'une communauté spécifique.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-34",
+      "theme": "Immigration",
+      "title": "Diviser par huit la délivrance de titres de séjour",
+      "summary": "Nouvelle Énergie propose de diviser par huit le nombre de titres de séjour délivrés chaque année en France (passant d'environ 320 000 premiers titres à près de 40 000).",
+      "searchQuery": "diviser huit délivrance titres séjour",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Impact économique et budgétaire fortement négatif à moyen terme : l'immigration légale (étudiants, travailleurs, familles) contribue positivement à la population active, à la croissance du PIB et aux recettes fiscales et sociales selon l'OCDE et le CEPII.",
+        "legalAndEU": "Juridiquement impossible sans violer massivement la Constitution et les engagements internationaux : la majorité des titres de séjour actuels relèvent de droits fondamentaux protégés (droit au respect de la vie privée et familiale, article 8 de la CEDH ; droit d'asile, Convention de Genève ; directives européennes sur les étudiants et travailleurs).",
+        "timeline": "Inapplicable en l'état du droit constitutionnel et européen ; supposerait une rupture avec la CEDH et l'Union européenne.",
+        "concreteReality": "Provoquerait une pénurie aiguë de main-d'œuvre dans les secteurs en tension (santé, BTP, hôtellerie-restauration, agriculture, aide à la personne), asphyxierait les universités publiques (qui perdraient plus de 100 000 étudiants internationaux par an) et basculerait des centaines de milliers de résidents dans l'irrégularité."
+      },
+      "evidenceSummary": "Les travaux de l'OCDE, du CEPII, de l'INSEE et de Christian Dustmann démontrent que l'immigration légale soutient la dynamique démographique, comble des pénuries de compétences et a un impact budgétaire net neutre à positif.",
+      "supportingEvidence": "Aucun élément empirique robuste ne soutient qu'une division par huit des titres de séjour soit réalisable sans récession sectorielle ni violations graves des droits fondamentaux.",
+      "contradictingEvidence": "Selon le CEPII et l'OCDE, la réduction drastique des entrées légales contracte l'offre de travail, aggrave le ratio de dépendance démographique face au vieillissement et fragilise le financement des retraites par répartition.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Perspectives des migrations internationales",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/fr/migrations/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'impact budgétaire et économique de l'immigration en France",
+          "publisherOrJournal": "CEPII",
+          "year": 2021,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Christian Dustmann et Giovanni Peri ont démontré empiriquement que l'immigration tend à être complémentaire du travail natif et soutient la croissance sans réduire les salaires moyens. Seyla Benhabib et Nancy Fraser rappellent que le droit à la mobilité, à l'unité familiale et à l'hospitalité constitue un pilier de la justice cosmopolitique.",
+        "empiricalStudies": "Les études du CEPII et de l'OCDE (2021-2024) montrent que les immigrés contribuent davantage en impôts et cotisations sociales qu'ils ne reçoivent en prestations dans la plupart des pays de l'OCDE, et l'INSEE souligne que les travailleurs immigrés occupent une part essentielle des métiers dits « de première ligne » (nettoyage, bâtiment, soins).",
+        "normativeAssessment": "Diviser par huit la délivrance des titres de séjour est une mesure économiquement destructrice, socialement injuste et incompatible avec les droits humains fondamentaux (droit d'asile, droit de vivre en famille, accueil universitaire). Elle fabriquerait massivement de la précarité et des travailleurs sans droits exposés à l'exploitation.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-35",
+      "theme": "Immigration",
+      "title": "Mettre fin à l’automaticité du droit du sol",
+      "summary": "David Lisnard propose de mettre fin à l'automaticité du droit du sol pour l'acquisition de la nationalité française à la majorité des enfants nés en France de parents étrangers.",
+      "searchQuery": "mettre automaticité droit",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Aucun impact budgétaire significatif, hormis des coûts administratifs supplémentaires liés à l'instruction de dossiers de naturalisation discrétionnaires.",
+        "legalAndEU": "Bien que le Conseil constitutionnel ait jugé en 1993 que le droit du sol n'est pas un principe fondamental reconnu par les lois de la République (sous réserve de ne pas créer d'apatridie), sa suppression intégrale heurterait la tradition républicaine issue du Code civil et de la loi de 1889, ainsi que les engagements contre l'apatridie (Convention de New York de 1961).",
+        "timeline": "Applicable à court ou moyen terme par une loi ordinaire modifiant le Code civil.",
+        "concreteReality": "Créerait une catégorie permanente de jeunes nés, élevés et scolarisés en France mais maintenus dans un statut d'étranger, entravant leur insertion civique et professionnelle (accès à la fonction publique, droit de vote)."
+      },
+      "evidenceSummary": "Les recherches sociologiques et historiques (Weil, Schnapper, Tribalat, INED) montrent que le droit du sol est un puissant facteur d'intégration sociale, scolaire et professionnelle, tandis que sa restriction engendre marginalisation et sentiment d'exclusion.",
+      "supportingEvidence": "Les partisans de la suppression estiment que la nationalité doit résulter d'une démarche volontaire et d'une assimilation vérifiée plutôt que du lieu de naissance.",
+      "contradictingEvidence": "Les études comparatives (Allemagne avant 2000 vs après 2000) montrent que la privation de nationalité à la naissance ou à la majorité pour les enfants nés sur le territoire produit des minorités durables privées de droits politiques et freine la mobilité sociale.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Qu'est-ce qu'un Français ? Histoire de la nationalité française depuis la Révolution",
+          "publisherOrJournal": "Patrick Weil / Gallimard / CNRS",
+          "year": 2005,
+          "url": "https://www.cnrs.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Trajectoires et Origines 2 (TeO2) : diversité des populations en France",
+          "publisherOrJournal": "INED / INSEE",
+          "year": 2023,
+          "url": "https://www.ined.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Dominique Schnapper définit la citoyenneté républicaine comme une communauté de citoyens ouverte par l'école et l'égalité des droits, que le droit du sol garantit contre la conception ethnique de la nation. Patrick Weil et Étienne Balibar montrent que supprimer le droit du sol institue une ségrégation juridique héréditaire.",
+        "empiricalStudies": "L'enquête Trajectoires et Origines (INED-INSEE) et les recherches comparatives européennes sur la réforme allemande de la nationalité en 2000 montrent que l'accès facilité à la nationalité pour les enfants nés dans le pays améliore significativement leur réussite scolaire, leur insertion sur le marché du travail et leur participation civique.",
+        "normativeAssessment": "Mettre fin au droit du sol rompt avec le principe républicain d'égalité et d'intégration des enfants qui grandissent en France. En fabriquant des citoyens de seconde zone privés de droits civiques malgré leur naissance et leur scolarisation sur le territoire, cette mesure approfondit les discriminations et fracture la cohésion sociale.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-36",
+      "theme": "Immigration",
+      "title": "Inscrire la primauté du droit national en matière migratoire dans la Constitution afin de rendre inapplicables les décisions de la CJUE et de la CEDH contraires à l’intérêt national",
+      "summary": "Nouvelle Énergie propose d'inscrire dans la Constitution la primauté du droit national en matière migratoire afin de rendre inapplicables les décisions de la Cour de justice de l'Union européenne (CJUE) et de la Cour européenne des droits de l'homme (CEDH) jugées contraires à l'intérêt national.",
+      "searchQuery": "inscrire primauté droit national matière",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "Pas de coût budgétaire direct, mais expose la France à de lourdes astreintes financières prononcées par la CJUE pour manquement au droit de l'Union européenne et à d'éventuelles sanctions ou suspensions de fonds européens.",
+        "legalAndEU": "Provoque une crise juridique majeure : le droit de l'UE repose sur le principe de primauté (arrêt Costa c/ ENEL, 1964) et la France ne peut écarter unilatéralement la CJUE et la CEDH sans violer l'article 55 et le titre XV de la Constitution ni engager une sortie de fait de l'Union européenne et du Conseil de l'Europe.",
+        "timeline": "Exige une révision constitutionnelle (article 89, majorité des 3/5 au Congrès ou référendum), avec des conséquences diplomatiques immédiates en cas d'adoption.",
+        "concreteReality": "Priverait les personnes étrangères et les demandeurs d'asile des recours juridictionnels européens garantissant le respect des droits humains (interdiction des expulsions vers des pays pratiquant la torture, regroupement familial)."
+      },
+      "evidenceSummary": "Les juristes de droit public et européen (Conseil d'État, doctrine constitutionnaliste) rappellent qu'un État membre ne peut sélectionner « à la carte » les arrêts de la CJUE ou de la CEDH sans rompre avec l'État de droit européen.",
+      "supportingEvidence": "Réaffirme une conception absolue de la souveraineté nationale face aux juridictions supranationales.",
+      "contradictingEvidence": "Le Conseil d'État et la Commission de Venise soulignent qu'écarter les cours européennes affaiblit l'universalité des droits fondamentaux et menace l'appartenance même de la France à l'espace juridique européen et à Schengen.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La hiérarchie des normes et la primauté du droit international et européen",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2021,
+          "url": "https://www.conseil-etat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "État de droit et exécution des arrêts de la Cour européenne des droits de l'homme",
+          "publisherOrJournal": "Conseil de l'Europe",
+          "year": 2024,
+          "url": "https://www.coe.int/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt a analysé dans Les Origines du totalitarisme le péril mortel que représente la privation du « droit d'avoir des droits » pour les étrangers et les apatrides lorsque les États s'affranchissent des garanties supranationales. Mireille Delmas-Marty défend l'articulation des ordres juridiques autour des droits humains universels.",
+        "empiricalStudies": "Les bilans de la CEDH et de la CJUE montrent que les condamnations de la France en matière migratoire concernent principalement des violations graves de l'article 3 (traitements inhumains ou dégradants en rétention ou lors d'expulsions) et de l'article 5 (détention arbitraire d'enfants en centre de rétention).",
+        "normativeAssessment": "Inscrire dans la Constitution le droit de passer outre la CEDH et la CJUE en matière migratoire constitue une atteinte directe à l'État de droit et à l'universalité des droits humains. Une telle clause vise précisément à soustraire les personnes étrangères et les exilés à la protection contre l'arbitraire étatique et les traitements inhumains.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "lisnard-37",
+      "theme": "Immigration",
+      "title": "Supprimer l’Aide Médicale d’État (AME) et la remplacer par une aide d’urgence : 700 millions d’euros d’économies",
+      "summary": "David Lisnard propose de supprimer l'Aide médicale d'État (AME) et de la remplacer par une aide limitée aux soins d'urgence, revendiquant 700 millions d'euros d'économies.",
+      "searchQuery": "supprimer aide médicale état remplacer",
+      "officialSourceUrl": "https://www.unenouvelleenergie.fr/notre-programme/",
+      "feasibility": {
+        "budget": "L'économie brute affichée d'environ 700 millions d'euros (sur un budget total de l'AME d'environ 1,2 milliard d'euros en 2024, soit 0,4 % des dépenses de santé) est largement illusoire selon les rapports officiels : le report vers les soins d'urgence hospitaliers coûte beaucoup plus cher à l'Assurance maladie et aux hôpitaux publics.",
+        "legalAndEU": "Se heurte au droit à la protection de la santé (alinéa 11 du Préambule de 1946) et aux engagements internationaux (Charte sociale européenne, Convention internationale des droits de l'enfant pour les mineurs).",
+        "timeline": "Applicable à court terme par une loi de finances, mais avec un effet désorganisateur immédiat sur les services d'urgences hospitaliers.",
+        "concreteReality": "Supprimer la médecine de ville et la prévention pour les personnes sans titre de séjour retarde le diagnostic de pathologies graves et infectieuses (tuberculose, VIH, diabète), saturant les urgences hospitalières et créant un risque épidémiologique pour toute la population."
+      },
+      "evidenceSummary": "Le rapport Evin-Stefanini (2023), les travaux de l'IGAS-IGF, de la DREES et de l'Académie nationale de médecine concluent unanimement que l'AME est un dispositif de santé publique indispensable et économiquement rationnel, dont la suppression accroîtrait les coûts hospitaliers.",
+      "supportingEvidence": "Les partisans de la suppression mettent en avant un signal dissuasif supposé contre l'immigration irrégulière, bien qu'aucune étude ne confirme un effet d'appel d'air sanitaire.",
+      "contradictingEvidence": "L'IGAS, l'IGF, l'INSERM (étude Premiers Pas) et l'Académie de médecine démontrent que seuls 50 % des personnes éligibles recourent à l'AME, qu'elle ne constitue pas un facteur d'attraction migratoire et que sa suppression augmente les hospitalisations d'urgence évitables.",
+      "sources": [
+        {
+          "title": "Source officielle — David Lisnard (Nouvelle Énergie)",
+          "publisherOrJournal": "Nouvelle Énergie",
+          "year": null,
+          "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de David Lisnard (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/lisnard/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'aide médicale d'État : diagnostic et propositions (Rapport Evin-Stefanini)",
+          "publisherOrJournal": "Inspection générale des affaires sociales (IGAS) / IGF",
+          "year": 2023,
+          "url": "https://www.igas.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Santé et recours aux soins des personnes sans titre de séjour (Enquête Premiers Pas)",
+          "publisherOrJournal": "IRDES / Inserm",
+          "year": 2020,
+          "url": "https://www.irdes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Didier Fassin et Paul Farmer montrent que l'accès universel aux soins relève à la fois de la dignité humaine élémentaire et de la solidarité sanitaire collective face aux inégalités structurelles. Amartya Sen rappelle que la santé est une condition première de l'existence digne, qui ne saurait être subordonnée au statut administratif.",
+        "empiricalStudies": "Le rapport officiel Evin-Stefanini (IGAS-IGF, 2023) et l'enquête Premiers Pas de l'IRDES établissent que la quasi-totalité des bénéficiaires viennent en France pour des motifs familiaux, économiques ou d'asile et non pour se faire soigner, et que restreindre l'AME aux urgences accroît les coûts de prise en charge hospitalière des maladies non traitées à temps.",
+        "normativeAssessment": "Supprimer l'AME pour la réduire à une aide d'urgence est une mesure inhumaine, scientifiquement infondée et contre-productive sur le plan sanitaire et financier. Elle expose des personnes très vulnérables (y compris des enfants et des femmes enceintes) à des souffrances évitables tout en mettant en danger la santé publique globale et en alourdissant la charge de l'hôpital public.",
+        "normativeVerdict": "Critique"
+      }
+    }
+  ]
+}

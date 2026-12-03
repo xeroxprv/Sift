@@ -219,35 +219,136 @@ struct PartyDetailView: View {
 
     // MARK: - Proposal List
 
-    private var proposalsListSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(selectedTheme == .all ? "FLAGSHIP PROPOSALS" : selectedTheme.displayName.uppercased())
-                    .font(EditorialTheme.metaLabel())
-                    .tracking(1.2)
-                    .foregroundStyle(EditorialTheme.secondaryInk)
-
-                Spacer()
-
-                Text(
-                    selectedTheme == .all
-                        ? "\(filteredProposals.count) measures"
-                        : "\(filteredProposals.count) sur \(party.proposals.count)"
-                )
-                .font(.system(size: 11, weight: .medium))
-                .monospacedDigit()
-                .foregroundStyle(EditorialTheme.tertiaryInk)
+    private var groupedThemeSections: [(theme: PoliticsTheme, proposals: [PolicyProposal])] {
+        PoliticsTheme.allCases
+            .filter { $0 != .all }
+            .compactMap { theme in
+                let matches = party.proposals.filter { resolvePoliticsTheme(for: $0) == theme }
+                return matches.isEmpty ? nil : (theme: theme, proposals: matches)
             }
-            .padding(.bottom, 2)
+    }
 
-            ForEach(Array(filteredProposals.enumerated()), id: \.element.id) { index, proposal in
-                NavigationLink {
-                    ProposalDetailView(party: party, proposal: proposal)
-                        .environmentObject(politicsStore)
-                } label: {
-                    proposalCard(proposal: proposal, index: index + 1)
+    private var uncategorizedProposals: [PolicyProposal] {
+        party.proposals.filter { resolvePoliticsTheme(for: $0) == nil }
+    }
+
+    private var proposalsListSection: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            if selectedTheme == .all {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("TOUTES LES MESURES")
+                        .font(EditorialTheme.metaLabel())
+                        .tracking(1.2)
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+
+                    Spacer()
+
+                    Text("\(party.proposals.count) \(party.proposals.count == 1 ? "mesure" : "mesures")")
+                        .font(.system(size: 11, weight: .medium))
+                        .monospacedDigit()
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
                 }
-                .buttonStyle(EditorialPressButtonStyle())
+
+                ForEach(groupedThemeSections, id: \.theme.id) { section in
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack(spacing: 6) {
+                            Image(systemName: section.theme.systemImage)
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+
+                            Text(section.theme.displayName.uppercased())
+                                .font(EditorialTheme.metaLabel())
+                                .tracking(1.1)
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+
+                            Spacer()
+
+                            Text("\(section.proposals.count)")
+                                .font(.system(size: 11, weight: .semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 2)
+                                .background(EditorialTheme.elevatedSurface)
+                                .clipShape(Capsule())
+                                .overlay(
+                                    Capsule()
+                                        .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                                )
+                        }
+                        .padding(.top, 4)
+
+                        ForEach(Array(section.proposals.enumerated()), id: \.element.id) { index, proposal in
+                            NavigationLink {
+                                ProposalDetailView(party: party, proposal: proposal)
+                                    .environmentObject(politicsStore)
+                            } label: {
+                                proposalCard(proposal: proposal, index: index + 1)
+                            }
+                            .buttonStyle(EditorialPressButtonStyle())
+                        }
+                    }
+                }
+
+                if !uncategorizedProposals.isEmpty {
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "doc.text")
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+
+                            Text("AUTRES MESURES")
+                                .font(EditorialTheme.metaLabel())
+                                .tracking(1.1)
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+
+                            Spacer()
+
+                            Text("\(uncategorizedProposals.count)")
+                                .font(.system(size: 11, weight: .semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                        }
+                        .padding(.top, 4)
+
+                        ForEach(Array(uncategorizedProposals.enumerated()), id: \.element.id) { index, proposal in
+                            NavigationLink {
+                                ProposalDetailView(party: party, proposal: proposal)
+                                    .environmentObject(politicsStore)
+                            } label: {
+                                proposalCard(proposal: proposal, index: index + 1)
+                            }
+                            .buttonStyle(EditorialPressButtonStyle())
+                        }
+                    }
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(selectedTheme.displayName.uppercased())
+                            .font(EditorialTheme.metaLabel())
+                            .tracking(1.2)
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+
+                        Spacer()
+
+                        Text("\(filteredProposals.count) sur \(party.proposals.count)")
+                            .font(.system(size: 11, weight: .medium))
+                            .monospacedDigit()
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                    }
+                    .padding(.bottom, 2)
+
+                    ForEach(Array(filteredProposals.enumerated()), id: \.element.id) { index, proposal in
+                        NavigationLink {
+                            ProposalDetailView(party: party, proposal: proposal)
+                                .environmentObject(politicsStore)
+                        } label: {
+                            proposalCard(proposal: proposal, index: index + 1)
+                        }
+                        .buttonStyle(EditorialPressButtonStyle())
+                    }
+                }
             }
         }
         .padding(.horizontal, 20)
@@ -364,28 +465,7 @@ struct PartyDetailView: View {
     }
 
     private func resolvePoliticsTheme(for proposal: PolicyProposal) -> PoliticsTheme? {
-        if let direct = proposal.politicsTheme {
-            return direct
-        }
-        let normalized = proposal.theme
-            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-
-        for theme in PoliticsTheme.allCases where theme != .all {
-            let normalizedDisplay = theme.displayName
-                .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
-            if normalized == theme.rawValue || normalized == normalizedDisplay {
-                return theme
-            }
-        }
-
-        if normalized.contains("econom") || normalized.contains("fisc") { return .economie }
-        if normalized.contains("energ") || normalized.contains("climat") || normalized.contains("ecolog") { return .energie }
-        if normalized.contains("social") || normalized.contains("retrait") { return .social }
-        if normalized.contains("securit") || normalized.contains("immigr") { return .securite }
-        if normalized.contains("europ") || normalized.contains("internation") { return .europe }
-        if normalized.contains("sant") || normalized.contains("educat") { return .sante }
-        return nil
+        proposal.politicsTheme
     }
 
     private func spectrumColor(for label: String) -> Color {

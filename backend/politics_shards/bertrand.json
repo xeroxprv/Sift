@@ -1,0 +1,2156 @@
+{
+  "id": "bertrand",
+  "name": "Nous France (ex-LR)",
+  "shortName": "Nous France",
+  "leader": "Xavier Bertrand",
+  "spectrumLabel": "Droite",
+  "officialProgramUrl": "https://www.nousfrance.fr/vision/",
+  "proposals": [
+    {
+      "id": "bertrand-01",
+      "theme": "Économie",
+      "title": "Si on vit plus longtemps, il faut accepter de travailler plus longtemps, de repousser l’âge légal",
+      "summary": "Dans le programme de Xavier Bertrand, il est proposé de repousser l'âge légal de départ à la retraite pour s'adapter à l'augmentation de l'espérance de vie.",
+      "searchQuery": "longtemps faut accepter travailler longtemps",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Cette mesure génère des économies substantielles pour les régimes de retraite par répartition et améliore l'équilibre budgétaire à moyen terme, tout en pouvant déplacer le coût vers les dépenses d'indemnisation du chômage ou des minima sociaux pour les seniors.",
+        "legalAndEU": "La modification de l'âge légal relève du domaine de la loi et nécessite un vote au Parlement, sans obstacle direct au regard des traités européens qui laissent aux États membres la compétence en matière d'organisation de leurs systèmes de protection sociale.",
+        "timeline": "Horizon de mise en œuvre à moyen terme (1 à 3 ans), nécessitant un calendrier progressif d'application pour lisser l'impact sur les différentes générations.",
+        "concreteReality": "Sur le plan pratique, cela se traduit par une augmentation de la durée d'activité, mais pose le défi direct du maintien en emploi des seniors pour éviter une bascule vers la précarité avant l'ouverture des droits."
+      },
+      "evidenceSummary": "Les travaux démographiques et économiques montrent que l'allongement de l'espérance de vie modifie l'équilibre financier des systèmes de retraite par répartition, posant la question du choix entre augmentation des cotisations, baisse des pensions ou recul de l'âge de départ (Carrière, Légaré & Purenne, 2016).",
+      "supportingEvidence": "Les partisans du recul de l'âge légal, à l'instar des analyses sur l'ajustement structurel des régimes de retraite (Pech, 2010), soutiennent que travailler plus longtemps est indispensable pour préserver le modèle social sans alourdir excessivement le coût du travail par les cotisations.",
+      "contradictingEvidence": "En revanche, les travaux de Michaël Zemmour (2025) soulignent que le report de l'âge pèse de manière disproportionnée sur les travailleurs aux carrières hachées ou exerçant des métiers pénibles, déplaçant souvent le coût de l'inactivité des caisses de retraite vers l'assurance chômage ou la baisse des taux d'emploi des seniors.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Vivre et travailler plus longtemps au Canada : la réalité des baby-boomers",
+          "publisherOrJournal": "Cahiers québécois de démographie",
+          "year": 2016,
+          "url": "https://doi.org/10.7202/1035955ar",
+          "kind": "study"
+        },
+        {
+          "title": "« J’ai été longtemps minoritaire »",
+          "publisherOrJournal": "Tijdschrift voor Rechtsgeschiedenis / Revue d Histoire du Droit / The Legal History Review",
+          "year": 2017,
+          "url": "https://doi.org/10.1163/15718190-08512p10",
+          "kind": "study"
+        },
+        {
+          "title": "Travailler plus longtemps ?",
+          "publisherOrJournal": "Alternatives Économiques",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/ae.290.0057",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty, Bernard Friot, Michael Zemmour, Amartya Sen et Gosta Esping-Andersen analysent la retraite non comme une variable d'ajustement comptable, mais comme un droit social fondamental lié à la redistribution des richesses et à l'espérance de vie en bonne santé. Esping-Andersen souligne que les régimes universels et solidaires réduisent la pauvreté des personnes âgées, tandis que Piketty et Zemmour rappellent que la hausse de l'âge légal agit comme un impôt régressif sur les travailleurs manuels.",
+        "empiricalStudies": "Selon la DREES et l'INSEE, l'écart d'espérance de vie à 35 ans entre les cadres et les ouvriers atteint environ 6 ans chez les hommes, et les 5 % les plus pauvres ont une espérance de vie inférieure de 13 ans à celle des 5 % les plus riches. Les travaux de l'IPP et de l'OFCE montrent que le report de l'âge légal augmente le nombre de seniors en situation de chômage, d'invalidité ou de RSA avant la liquidation de leur pension.",
+        "normativeAssessment": "Du point de vue de la justice sociale et de l'égalité réelle, le report uniforme de l'âge légal pénalise les travailleurs aux carrières pénibles ou hachées et transfère la charge de l'ajustement budgétaire sur le travail plutôt que sur le capital ou les hauts revenus. Une approche émancipatrice privilégierait la reconnaissance de la pénibilité, la progressivité des cotisations et le partage du temps de travail plutôt qu'un allongement contraint de la vie active.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-02",
+      "theme": "Économie",
+      "title": "Avec moi, il n’y aura pas de taxation des voitures électriques",
+      "summary": "Dans le programme de Xavier Bertrand, il est garanti qu'aucun impôt ou taxe spécifique ne sera appliqué aux véhicules électriques.",
+      "searchQuery": "aura taxation voitures électriques",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "L'absence de taxation ou de malus pénalisant sur les véhicules électriques préserve le pouvoir d'achat des acheteurs mais prive l'État de recettes fiscales potentielles liées à la possession ou à l'usage de ces flots automobiles.",
+        "legalAndEU": "La mesure est compatible avec les cadres fiscaux nationaux, bien qu'elle doive s'articuler avec les directives européennes de tarification du carbone et de réduction des émissions du parc automobile.",
+        "timeline": "Horizon de mise en œuvre immédiat, s'agissant d'un engagement de non-création de prélèvements obligatoires.",
+        "concreteReality": "Pratiquement, cela soutient l'achat de véhicules propres et l'électrification du parc, tout en posant la question du financement futur de l'entretien des infrastructures routières traditionnellement adossé aux taxes sur les carburants fossiles."
+      },
+      "evidenceSummary": "Les études prospectives sur l'industrie automobile et la mobilité électrique (Solignac, 2018) analysent l'évolution des parcs de véhicules et les comportements d'achat face aux incitations fiscales et écologiques.",
+      "supportingEvidence": "Les arguments favorables soulignent que l'exonération fiscale lève un frein important à l'adoption de technologies propres par les ménages aux revenus intermédiaires dans une période de transition forcée.",
+      "contradictingEvidence": "Les travaux sur la fiscalité écologique rappellent que l'absence de contribution des véhicules électriques aux taxes assises sur les transports contribue à l'érosion des recettes publiques destinées à l'entretien des réseaux de transport et ne résout pas les externalités négatives liées au trafic routier (congestion, usure des routes).",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'industrie automobile à l'épreuve des voitures électriques : entre changement et continuité",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2014,
+          "url": "https://doi.org/10.70675/b52f1f4ez26efz42bdza29az19b11383e7f3",
+          "kind": "study"
+        },
+        {
+          "title": "Véhicule électrique et forme urbaine : une évaluation prospective",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2018,
+          "url": "https://doi.org/10.70675/22fdcbf2z67d3z4eccz947bzf7617db1fe84",
+          "kind": "study"
+        },
+        {
+          "title": "Voitures de collection, voitures de fonction, voitures électriques… Rapports masculins à la mobilité et à l’écologie dans un cercle d’affaires bruxellois",
+          "publisherOrJournal": "Nouvelles Questions Féministes",
+          "year": 2021,
+          "url": "https://doi.org/10.3917/nqf.402.0099",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Eloi Laurent, Lucas Chancel, Kate Raworth et Mariana Mazzucato étudient l'articulation entre transition écologique et justice sociale. Chancel et Piketty ont montré que les taxes environnementales uniformes sont socialement régressives si elles ne sont pas accompagnées d'une redistribution ciblée, tandis que Laurent insiste sur la nécessité de concilier décarbonation et pouvoir d'achat des ménages modestes et périurbains.",
+        "empiricalStudies": "Les enquêtes de l'INSEE et de l'ADEME indiquent que les ménages des zones rurales et périurbaines consacrent une part nettement supérieure de leur budget aux déplacements contraints en voiture, mais que l'achat de véhicules électriques neufs reste concentré dans les déciles de revenus supérieurs. Selon France Stratégie et l'OFCE, les aides ciblées (bonus écologique modulé, leasing social) sont plus efficaces pour décarboner le parc automobile que la seule absence de fiscalité.",
+        "normativeAssessment": "Éviter une fiscalité punitive sur les véhicules électriques protège les ménages dépendants de la voiture contre une double peine financière dans la transition. Toutefois, cette mesure reste insuffisante sur le plan écologique et social : sans investissement massif dans les transports collectifs, le ferroviaire et le leasing social, l'exonération profite surtout aux ménages aisés capables d'acquérir un véhicule neuf tout en maintenant un modèle centré sur l'automobile individuelle.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-03",
+      "theme": "Économie",
+      "title": "Les heures travaillées au-delà de 35h seront clairement sans impôt et sans charge sociale comme l’étaient les heures supplémentaires en 2007.",
+      "summary": "Dans le programme de Xavier Bertrand, toutes les heures supplémentaires travaillées au-delà de 35 heures hebdomadaires seraient intégralement exonérées d'impôt sur le revenu et de cotisations sociales salariales et patronales, sur le modèle de la loi TEPA de 2007.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "L'exonération totale fiscale et sociale des heures supplémentaires représente un coût très élevé pour les finances publiques et la Sécurité sociale, estimé entre 5 et 9 milliards d'euros par an selon le périmètre retenu, nécessitant une compensation intégrale par l'État.",
+        "legalAndEU": "La mesure relève de la loi de finances et de la loi de financement de la Sécurité sociale, sans obstacle majeur du droit européen, mais exige de respecter la directive européenne sur le temps de travail (plafond de 48 heures hebdomadaires en moyenne).",
+        "timeline": "Horizon de mise en œuvre à court terme (6 à 12 mois), par voie législative dès la première loi de finances suivant l'élection.",
+        "concreteReality": "Les entreprises peuvent recourir davantage aux heures supplémentaires des salariés déjà en poste au lieu de créer de nouveaux emplois, tout en générant des effets d'aubaine importants sur les heures déjà effectuées."
+      },
+      "evidenceSummary": "Les évaluations ex post de la loi TEPA de 2007 réalisées par l'OFCE, l'IPP et la DARES montrent que la défiscalisation des heures supplémentaires a eu un impact quasi nul sur l'emploi et la croissance, tout en engendrant un coût budgétaire massif.",
+      "supportingEvidence": "Les partisans de la mesure soulignent qu'elle augmente directement le revenu net des salariés qui travaillent davantage et répond aux besoins de main-d'œuvre dans les secteurs en tension sans augmenter le coût horaire pour l'employeur.",
+      "contradictingEvidence": "Les travaux empiriques de Pierre Cahuc, Stéphane Carcillo et de l'OFCE démontrent que la loi TEPA a surtout provoqué un effet d'aubaine et une optimisation fiscale, freinant les embauches nouvelles et creusant le déficit de la Sécurité sociale sans améliorer la productivité globale.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'exonération des heures supplémentaires : bilan d'une mesure coûteuse et peu efficace",
+          "publisherOrJournal": "OFCE / Sciences Po",
+          "year": 2012,
+          "url": "https://www.ofce.sciences-po.fr/pdf/pbrief/2012/pbrief2012-03.pdf",
+          "kind": "study"
+        },
+        {
+          "title": "Évaluation de la défiscalisation des heures supplémentaires",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2019,
+          "url": "https://www.ipp.eu/publication/juillet-2019-heures-supplementaires/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Cahuc, Dominique Méda, Michel Husson et Robert Castel ont analysé les effets du « travailler plus pour gagner plus ». Méda et Husson soulignent que le subventionnement des heures supplémentaires va à l'encontre de la réduction collective du temps de travail et du partage de l'emploi, tandis que Castel rappelle que l'exonération de cotisations sociales fragilise la propriété sociale et le financement solidaire de la protection sociale.",
+        "empiricalStudies": "L'évaluation de la loi TEPA (2007-2012) par l'OFCE, l'IPP et la Cour des comptes montre un coût annuel supérieur à 4,5 milliards d'euros pour un effet nul ou négatif sur les créations d'emplois, les entreprises substituant des heures supplémentaires défiscalisées à des embauches ou à des augmentations de salaire de base.",
+        "normativeAssessment": "Cette mesure affaiblit la solidarité nationale en asséchant les recettes de la Sécurité sociale et favorise l'intensification du travail au détriment de la qualité de vie, de la santé au travail et de l'insertion des chômeurs. En privilégiant la prime à l'allongement du temps de travail plutôt que la revalorisation des salaires de base, elle renforce la subordination salariale et ne contribue ni à l'émancipation ni à la transition écologique.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-04",
+      "theme": "Économie",
+      "title": "Enfin dans les entreprises de plus de 250 salariés, il ne pourra plus y avoir de versement de dividendes aux actionnaires s’il n’y a pas un plus accordé aux salariés, sous forme de participation ou d’intéressement ou d’actions gratuites.",
+      "summary": "Dans le programme de Xavier Bertrand, les entreprises de plus de 250 salariés ne pourraient plus verser de dividendes aux actionnaires sans accorder simultanément un complément de rémunération aux salariés sous forme de participation, d'intéressement ou d'actions gratuites.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Coût budgétaire direct limité pour l'État, voire positif via les prélèvements fiscaux sur les primes si elles ne sont pas intégralement exonérées, mais un manque à gagner possible si les dispositifs d'épargne salariale bénéficient du forfait social réduit.",
+        "legalAndEU": "La mesure nécessite une modification du Code du travail et du Code de commerce. Elle doit être compatible avec la liberté d'entreprendre (Conseil constitutionnel) et la libre circulation des capitaux dans l'Union européenne.",
+        "timeline": "Horizon de mise en œuvre à court ou moyen terme (1 à 2 ans), après concertation avec les partenaires sociaux.",
+        "concreteReality": "Les grands groupes déjà dotés d'accords de participation ou d'intéressement pourraient satisfaire l'obligation à moindre coût par des primes symboliques si aucun plancher proportionnel aux dividendes n'est fixé."
+      },
+      "evidenceSummary": "Les études de l'IPP, de la DARES et de France Stratégie montrent que le partage de la valeur via l'intéressement et la participation bénéficie surtout aux salariés des grandes entreprises rentables, mais reste très inégalement réparti et ne remplace pas les hausses de salaires pérennes.",
+      "supportingEvidence": "Les économistes favorables au partage de la valeur soulignent que lier la rémunération du capital à celle du travail peut atténuer la capture de la valeur ajoutée par les actionnaires et renforcer l'implication des salariés.",
+      "contradictingEvidence": "Les travaux de l'OFCE et de l'INSEE indiquent que les entreprises peuvent contourner ce type de conditionnalité en versant des primes marginales ou en privilégiant les rachats d'actions plutôt que les dividendes, sans réduire les écarts de revenus entre capital et travail.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le partage de la valeur en France : bilan et perspectives",
+          "publisherOrJournal": "France Stratégie",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/publications/partage-de-valeur",
+          "kind": "study"
+        },
+        {
+          "title": "Participation, intéressement et épargne salariale en 2022",
+          "publisherOrJournal": "DARES",
+          "year": 2024,
+          "url": "https://dares.travail-emploi.gouv.fr/publications/la-participation-linteressement-et-lepargne-salariale",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty, Gabriel Zucman, Isabelle Ferreras et Olivier Favereau analysent la gouvernance d'entreprise et le partage de la valeur ajoutée. Piketty montre que la part des dividendes dans le revenu national a fortement progressé au détriment des salaires depuis les années 1980, tandis que Ferreras défend une codétermination réelle donnant aux travailleurs un pouvoir de décision sur la répartition des profits, bien au-delà de primes octroyées unilatéralement.",
+        "empiricalStudies": "Selon l'INSEE et la DARES, la quasi-totalité des entreprises de plus de 250 salariés disposent déjà d'un dispositif de participation ou d'intéressement, mais les montants versés restent modestes au regard de la hausse des dividendes du CAC 40 (plus de 70 milliards d'euros distribués en 2023-2024, hors rachats d'actions). L'IPP relève que l'épargne salariale exonérée réduit les cotisations sociales finançant les retraites et la santé.",
+        "normativeAssessment": "Poser le principe d'une limite à la distribution unilatérale des dividendes reconnaît la contribution collective du travail à la création de richesse. Cependant, faute d'inclure les rachats d'actions, de fixer un ratio contraignant ou de passer par le salaire socialisé et la démocratisation des conseils d'administration, la mesure reste largement symbolique et risque d'entériner la substitution des primes aléatoires aux hausses de salaires.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-05",
+      "theme": "Économie",
+      "title": "Dans les entreprises de 11 à 50 salariés, un dispositif de partage du résultat sous forme de prime ou bien de participation ou d’intéressement sera rendu obligatoire.",
+      "summary": "Dans le programme de Xavier Bertrand, un dispositif obligatoire de partage du résultat (prime, participation ou intéressement) serait instauré dans toutes les entreprises de 11 à 50 salariés.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Impact budgétaire net dépendant du régime fiscal et social appliqué : si les primes sont exonérées de cotisations, la perte de recettes pour la Sécurité sociale pourrait atteindre 1 à 2 milliards d'euros par an.",
+        "legalAndEU": "La mesure prolonge la loi sur le partage de la valeur de novembre 2023 en la rendant obligatoire sans condition de seuil de rentabilité sur trois exercices ; elle relève de la loi nationale sans obstacle européen.",
+        "timeline": "Horizon de mise en œuvre à court terme (1 an), avec un accompagnement administratif pour les TPE-PME.",
+        "concreteReality": "Dans les petites structures (11 à 50 salariés), la mise en place d'accords d'intéressement ou de participation représente une charge de gestion supplémentaire et risque de se traduire par de faibles montants ou un gel des salaires de base."
+      },
+      "evidenceSummary": "Les données de la DARES et de l'INSEE montrent que les PME de 11 à 50 salariés utilisent beaucoup moins la participation et l'intéressement que les grands groupes, et que la généralisation de primes variables peut freiner la progression du salaire fixe.",
+      "supportingEvidence": "Les défenseurs du dispositif font valoir qu'il réduit les inégalités d'accès à l'épargne salariale entre salariés des grands groupes et salariés des PME, tout en associant ces derniers aux résultats de leur entreprise.",
+      "contradictingEvidence": "Les études de l'OFCE et de la DARES soulignent que les primes de partage du résultat sont pro-cycliques, soumises à l'aléa conjoncturel et souvent utilisées par les employeurs comme substitut aux augmentations générales de salaires, sans garantir de droits sociaux associés (retraite, chômage).",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Prime de partage de la valeur et salaires : quel effet de substitution ?",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/publication/prime-de-partage-de-la-valeur/",
+          "kind": "study"
+        },
+        {
+          "title": "Les dispositifs de partage de la valeur dans les PME",
+          "publisherOrJournal": "DARES",
+          "year": 2023,
+          "url": "https://dares.travail-emploi.gouv.fr/publications",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Bernard Friot, Robert Castel, Bruno Amable et Thomas Piketty examinent la distinction entre salaire socialisé et rémunération variable. Friot et Castel montrent que les primes exonérées de cotisations affaiblissent le salaire comme statut protecteur, tandis qu'Amable souligne que l'individualisation et la variabilisation des rémunérations fragilisent les négociations collectives de branche.",
+        "empiricalStudies": "Les études de l'IPP sur la prime de partage de la valeur (ex-prime Macron) révèlent un effet de substitution significatif : environ un tiers du montant des primes versées vient en remplacement d'augmentations de salaire pérennes. La DARES constate par ailleurs que les PME de 11 à 50 salariés concentrent une part importante des bas salaires et des emplois peu syndiqués.",
+        "normativeAssessment": "Étendre le partage des bénéfices aux salariés des PME part d'une intention d'équité face aux grands groupes, mais la forme retenue — des primes ou de l'intéressement — privilégie une logique patrimoniale et aléatoire sur la revalorisation garantie des grilles salariales. Pour l'émancipation des travailleurs et la pérennité de la protection sociale, l'augmentation des salaires de base et le renforcement des conventions collectives demeurent plus justes.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-06",
+      "theme": "Institutions & société",
+      "title": "L’État central doit se concentrer – et exceller – sur ses missions régaliennes : la justice, la sécurité, le contrôle de l’immigration, la défense et la diplomatie. Pour tout le reste, la gestion de la vie quotidienne doit être locale.",
+      "summary": "Dans le programme de Xavier Bertrand, l'État central doit se recentrer strictement sur ses missions régaliennes (justice, sécurité, immigration, défense, diplomatie), le reste étant transféré aux collectivités locales.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "La décentralisation des compétences non régaliennes implique un transfert croisé de ressources fiscales et de budgets entre l'État et les collectivités locales, avec un risque de divergence budgétaire selon la richesse fiscale des territoires.",
+        "legalAndEU": "Cette réorganisation profonde nécessite une révision constitutionnelle pour redéfinir l'répartition des compétences territoriales et respecter le principe de libre administration des collectivités locales.",
+        "timeline": "Horizon de mise en œuvre à long terme (> 3 ans), compte tenu de la complexité institutionnelle des transferts de charges et de personnels.",
+        "concreteReality": "Sur le terrain, cette mesure peut améliorer l'adéquation des politiques publiques aux besoins locaux, mais fait courir le risque de creuser des inégalités territoriales de service public si les compensations financières ne sont pas adéquates."
+      },
+      "evidenceSummary": "Les analyses économiques de la répartition des richesses et de la fiscalité locale (Saez & Zucman, 2016; Piketty et al., 2024) montrent que la décentralisation des charges sans autonomie fiscale équilibrée exacerbe les disparités territoriales.",
+      "supportingEvidence": "Les promoteurs du recentrage régalien estiment qu'un État recentré sur ses missions essentielles gagne en efficacité opérationnelle et permet une gestion de proximité plus agile de la vie quotidienne.",
+      "contradictingEvidence": "Les études empiriques sur la mobilité et les chocs économiques régionaux (Jaeger et al., 2018) rappellent qu'un désengagement de l'État central des politiques de solidarité nationale affaiblit la cohésion territoriale et pénalise les régions économiquement fragiles.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Shift-Share Instruments and the Impact of Immigration",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 2018,
+          "url": "https://doi.org/10.3386/w24285",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi, Pierre Rosanvallon, Nancy Fraser et Romain Pasquier analysent le rôle de l'État social face au recentrage sur les seules fonctions régaliennes. Polanyi montre que l'État intervient historiquement pour protéger la société contre les déséquilibres du marché, tandis que Fraser et Rosanvallon rappellent que la solidarité nationale et les services publics universels garantissent l'égalité citoyenne sur l'ensemble du territoire.",
+        "empiricalStudies": "Selon la Cour des comptes, l'INSEE et France Stratégie, la France présente déjà de fortes disparités de potentiel fiscal entre départements et communes ; les réformes de décentralisation antérieures sans péréquation renforcée ont accru les écarts d'accès aux services publics (santé, action sociale, transports) entre territoires riches et territoires ruraux ou désindustrialisés.",
+        "normativeAssessment": "Réduire l'État central à ses fonctions régaliennes (police, justice, défense, immigration) remet en cause l'État social redistributeur et risque d'accentuer les inégalités territoriales et sociales. La véritable émancipation démocratique suppose une décentralisation coopérative dotée d'une péréquation nationale forte et de garanties d'égalité d'accès aux services publics, non un retrait de l'État des missions sociales, éducatives et écologiques.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-07",
+      "theme": "Institutions & société",
+      "title": "Je crois profondément à la logique d’un mandat unique de cinq ans.",
+      "summary": "Dans le programme de Xavier Bertrand, le président de la République serait élu pour un mandat unique de cinq ans, sans possibilité de réélection immédiate.",
+      "searchQuery": "crois profondément logique mandat unique",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Impact budgétaire nul : le rythme électoral quinquennal reste inchangé.",
+        "legalAndEU": "La mesure exige une révision de l'article 6 de la Constitution (par voie de référendum ou par le Congrès à la majorité des trois cinquièmes), sans incidence sur le droit de l'Union européenne.",
+        "timeline": "Horizon de mise en œuvre à moyen terme (1 à 2 ans), soumis aux aléas d'une majorité parlementaire qualifiée ou d'un vote référendaire.",
+        "concreteReality": "Un président ne pouvant se représenter pourrait être affranchi des calculs électoraux de court terme, mais risque aussi de perdre rapidement son autorité politique (« canard boiteux ») face au Parlement et à l'opinion."
+      },
+      "evidenceSummary": "Les travaux de science politique comparée sur les régimes présidentiels (Amérique latine, Corée du Sud) montrent que le mandat unique limite les dérives clientélistes liées à la réélection, mais affaiblit la responsabilité démocratique (accountability) du dirigeant devant les électeurs.",
+      "supportingEvidence": "Les partisans du mandat unique estiment qu'il permet au chef de l'État de mener des réformes structurelles courageuses sans être paralysé par la préparation de sa réélection dès la moitié du quinquennat.",
+      "contradictingEvidence": "Les politistes soulignent que la suppression de la réélection supprime la sanction électorale du bilan sortant et accentue le caractère hyper-présidentiel d'un exécutif déjà très concentré sous la Ve République.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La limitation des mandats présidentiels : bilan comparé",
+          "publisherOrJournal": "Revue française de science politique / Cairn",
+          "year": 2019,
+          "url": "https://shs.cairn.info/revue-francaise-de-science-politique",
+          "kind": "study"
+        },
+        {
+          "title": "Rapport du Comité de réflexion sur la modernisation et le rééquilibrage des institutions",
+          "publisherOrJournal": "Vie Publique / Documentation française",
+          "year": 2007,
+          "url": "https://www.vie-publique.fr/rapport/29622-une-ve-republique-plus-democratique",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon, Bastien François, Dominique Rousseau et Juan Linz ont analysé les limites du présidentialisme et de la Ve République. Rosanvallon souligne que la démocratie exige une réactivité continue et une reddition de comptes entre les élections, tandis que Bastien François montre que le problème institutionnel français réside moins dans la rééligibilité que dans la concentration excessive du pouvoir exécutif au détriment du Parlement.",
+        "empiricalStudies": "Les analyses comparatives en science politique (notamment sur la Corée du Sud et le Mexique) montrent que le mandat unique non renouvelable ne réduit pas mécaniquement la polarisation ni les crises institutionnelles, et tend à raccourcir l'horizon d'action utile du président à deux ou trois ans avant l'ouverture de la course à sa succession.",
+        "normativeAssessment": "Le mandat unique vise à moraliser l'exercice du pouvoir en évitant la logique de campagne permanente, ce qui répond à une critique légitime de la personnalisation politique. Toutefois, sans rééquilibrage parlementaire, proportionnelle ni démocratie participative (référendum d'initiative citoyenne, conventions citoyennes), cette réforme laisse intacte la verticalité du pouvoir et prive les citoyens du droit de sanctionner ou reconduire un bilan.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-08",
+      "theme": "Institutions & société",
+      "title": "Je suis pour que les Corses se prononcent par référendum. Ce serait la moindre des choses.",
+      "summary": "Dans le programme de Xavier Bertrand, les électeurs corses seraient consultés par référendum sur l'évolution institutionnelle et l'autonomie de l'île.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Coût marginal limité à l'organisation matérielle du scrutin référendaire local (quelques millions d'euros).",
+        "legalAndEU": "Conformément à l'article 72-1 et à l'article 72-4 de la Constitution, une consultation locale ou un changement de statut requiert une loi ou une révision constitutionnelle préalable (notamment pour un pouvoir normatif autonome).",
+        "timeline": "Horizon de mise en œuvre à moyen terme (1 à 2 ans), selon que le scrutin est consultatif ou décisionnel après révision constitutionnelle.",
+        "concreteReality": "La consultation permettrait de trancher démocratiquement le débat sur l'autonomie corse, mais la portée réelle dépendrait de la formulation exacte de la question et des garanties sur la solidarité nationale et les droits sociaux."
+      },
+      "evidenceSummary": "Les travaux de droit constitutionnel et de science politique sur les territoires insulaires européens montrent que la consultation directe des populations renforce la légitimité des statuts d'autonomie et réduit les tensions politiques lorsque le cadre juridique est clair.",
+      "supportingEvidence": "Les partisans du référendum rappellent que le consentement démocratique des Corses est indispensable pour stabiliser durablement les relations entre l'île et l'État central.",
+      "contradictingEvidence": "Les juristes soulignent qu'un référendum local à valeur purement consultative reste sans effet contraignant sans révision constitutionnelle, et qu'une autonomie fiscale mal encadrée peut fragiliser les finances d'un territoire insulaire dépendant des transferts nationaux.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La Corse et la République : les enjeux constitutionnels de l'autonomie",
+          "publisherOrJournal": "Sénat — Rapport d'information",
+          "year": 2023,
+          "url": "https://www.senat.fr/rapports.html",
+          "kind": "institution"
+        },
+        {
+          "title": "Statuts d'autonomie insulaires en Europe et démocratie locale",
+          "publisherOrJournal": "Pouvoirs / Cairn",
+          "year": 2022,
+          "url": "https://shs.cairn.info/revue-pouvoirs",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas, Will Kymlicka, Romain Pasquier et Wanda Mastor analysent la reconnaissance des identités régionales et la démocratie délibérative. Kymlicka défend un fédéralisme ou une autonomie asymétrique respectueuse des droits culturels minoritaires dès lors qu'elle garantit les droits fondamentaux de tous les citoyens, tandis que Habermas insiste sur la légitimité issue de la délibération publique.",
+        "empiricalStudies": "Selon l'INSEE, la Corse présente un taux de pauvreté parmi les plus élevés de France métropolitaine (environ 18 %) et une forte dépendance aux transferts publics et au tourisme. Les comparaisons européennes (Sardaigne, Baléares, Écosse) montrent que la consultation référendaire clarifie le mandat démocratique mais exige des mécanismes de péréquation pour éviter le creusement des inégalités.",
+        "normativeAssessment": "Donner la parole aux citoyens corses par référendum est conforme à l'idéal d'émancipation démocratique et de reconnaissance territoriale, à condition que le processus s'accompagne de garanties sociales, écologiques (maîtrise du foncier face à la spéculation) et d'une solidarité budgétaire nationale préservée pour les habitants les plus vulnérables de l'île.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "bertrand-09",
+      "theme": "Institutions & société",
+      "title": "Si les Français me font confiance, en 2032, 1 % du budget de l’État sera consacré à la culture.",
+      "summary": "Dans le programme de Xavier Bertrand, la part du budget de l'État consacrée à la culture serait portée à 1 % à l'horizon 2032.",
+      "searchQuery": "français font confiance budget état",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Le budget de la mission Culture (hors audiovisuel public) avoisine aujourd'hui 0,8 à 0,9 % des dépenses du budget général de l'État ; atteindre 1 % représente un effort supplémentaire estimé entre 500 millions et 1,2 milliard d'euros par an selon la trajectoire budgétaire en 2032.",
+        "legalAndEU": "La mesure relève exclusivement des lois de finances annuelles et de la programmation pluriannuelle des finances publiques, sans obstacle européen.",
+        "timeline": "Horizon de mise en œuvre progressif à long terme (objectif fixé à 2032).",
+        "concreteReality": "La portée réelle dépend du périmètre exact retenu (inclusion ou non de l'audiovisuel public et des dépenses fiscales) et de la répartition des crédits entre grands établissements parisiens et territoires ruraux ou populaires."
+      },
+      "evidenceSummary": "Les rapports du ministère de la Culture (DEPS) et de la Cour des comptes montrent que la dépense publique culturelle reste très concentrée en Île-de-France, alors que les collectivités territoriales assurent déjà plus des deux tiers du financement public de la culture.",
+      "supportingEvidence": "Les défenseurs du seuil de 1 % (objectif historique porté depuis Jack Lang) soulignent que la culture est un vecteur essentiel de cohésion sociale, d'attractivité territoriale et de souveraineté face aux plateformes numériques mondiales.",
+      "contradictingEvidence": "Les études sociologiques (DEPS, INSEE) rappellent qu'une hausse mécanique du budget de l'État ne réduit pas à elle seule les inégalités d'accès aux pratiques culturelles si les moyens ne ciblent pas l'éducation artistique et les territoires sous-dotés.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Chiffres clés, statistiques de la culture et de la communication",
+          "publisherOrJournal": "Ministère de la Culture — DEPS",
+          "year": 2024,
+          "url": "https://www.culture.gouv.fr/Thematiques/Etudes-et-statistiques",
+          "kind": "study"
+        },
+        {
+          "title": "Le financement public de la culture par l'État et les collectivités",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu, Alain Darbel, Bernard Lahire et Philippe Coulangeon ont démontré comment les inégalités sociales structurent l'accès aux biens culturels légitimes. Bourdieu et Darbel soulignent que la gratuité ou l'offre culturelle ne suffisent pas sans démocratisation scolaire et médiation culturelle, tandis que Lahire met en évidence la stratification des pratiques culturelles contemporaines.",
+        "empiricalStudies": "Les enquêtes décennales du DEPS (Pratiques culturelles des Français) et les données de la Cour des comptes montrent que les ménages diplômés et urbains captent l'essentiel des subventions aux grandes institutions nationales (opéras, musées nationaux), tandis que les équipements de proximité en zones rurales et quartiers populaires peinent à boucler leurs budgets.",
+        "normativeAssessment": "Sanctuariser 1 % du budget de l'État pour la culture constitue un signal positif en faveur d'un bien commun non marchand et de l'émancipation intellectuelle et sensible. Pour être pleinement juste socialement, cet effort doit toutefois être orienté vers la démocratisation culturelle, le soutien aux artistes précaires et aux lieux intermédiaires dans les territoires délaissés, plutôt que vers le seul patrimoine prestigieux.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "bertrand-10",
+      "theme": "Institutions & société",
+      "title": "Au-delà, je plaide pour adapter les lois par territoire.",
+      "summary": "Dans le programme de Xavier Bertrand, les lois nationales pourraient être adaptées localement afin de tenir compte des spécificités de chaque territoire.",
+      "searchQuery": "delà plaide adapter lois territoire",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Impact budgétaire indirect : la différenciation normative peut optimiser certaines dépenses locales, mais augmente les coûts d'ingénierie juridique et de contrôle administratif.",
+        "legalAndEU": "L'extension du droit à la différenciation (au-delà de la loi « 3DS » de 2022) exige une révision de l'article 72 de la Constitution pour autoriser des dérogations pérennes aux lois nationales, tout en respectant le principe constitutionnel d'égalité devant la loi et le droit européen.",
+        "timeline": "Horizon de mise en œuvre à moyen ou long terme (2 à 4 ans), compte tenu de la révision constitutionnelle requise.",
+        "concreteReality": "L'adaptation locale peut fluidifier l'application de normes nationales inadaptées aux zones rurales, montagnardes ou ultramarines, mais crée un risque de fragmentation réglementaire et de concurrence sociale ou environnementale entre territoires."
+      },
+      "evidenceSummary": "Les rapports du Conseil d'État et du Sénat sur la différenciation territoriale montrent qu'elle améliore l'efficacité de l'action publique sur des enjeux géographiques spécifiques, mais nécessite des garde-fous stricts pour ne pas rompre l'égalité républicaine.",
+      "supportingEvidence": "Les élus locaux et chercheurs en administration publique soulignent qu'une norme uniforme appliquée à des territoires très hétérogènes (métropoles, ruralité, outre-mer) produit souvent des blocages et des coûts inutiles.",
+      "contradictingEvidence": "Les juristes et sociologues des politiques publiques alertent sur le risque d'un « dumping » réglementaire local (social, urbanistique ou environnemental) et d'une inégalité d'accès aux droits selon le lieu de résidence.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La différenciation territoriale : un levier pour l'efficacité publique ?",
+          "publisherOrJournal": "Conseil d'État — Étude annuelle",
+          "year": 2022,
+          "url": "https://www.conseil-etat.fr/publications-colloques/etudes",
+          "kind": "institution"
+        },
+        {
+          "title": "Loi 3DS et différenciation territoriale : bilan et perspectives",
+          "publisherOrJournal": "Sénat — Délégation aux collectivités territoriales",
+          "year": 2023,
+          "url": "https://www.senat.fr/commissions/delegation_collectivites_territoriales.html",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom, Alain Delcamp, Romain Pasquier et Jacques Donzelot ont étudié la gouvernance polycentrique et l'articulation entre échelles locales et État national. Ostrom montre que l'adaptation des règles aux réalités locales améliore la gestion des communs lorsque les communautés participent à leur définition, mais les juristes français rappellent que l'égalité des droits fondamentaux exige un socle national intangible.",
+        "empiricalStudies": "Les bilans des expérimentations prévues par l'article 72 alinéa 4 de la Constitution (réalisés par le Conseil d'État et le Sénat) montrent un faible recours historique en raison de la lourdeur des procédures et du risque contentieux, tandis que la loi 3DS de 2022 n'a permis que des adaptations encadrées.",
+        "normativeAssessment": "Adapter certaines modalités d'application de la loi aux réalités géographiques, climatiques ou sociales des territoires peut favoriser une démocratie plus proche des citoyens. Toutefois, l'adaptation des lois ne doit jamais devenir un prétexte à l'abaissement des normes sociales, environnementales ou des droits fondamentaux : le socle républicain d'égalité doit demeurer garanti partout.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-11",
+      "theme": "Écologie",
+      "title": "Je suis pour les énergies renouvelables et je préfère le photovoltaïque que ces satanées éoliennes, je l'ai toujours dit. Mais le photovoltaïque oui, sans prendre sur les terres agricoles, ni raser les forêts.",
+      "summary": "Dans le programme de Xavier Bertrand, le développement des énergies renouvelables est orienté en priorité vers le photovoltaïque, à l'exclusion des éoliennes et en préservant strictement les terres agricoles et les forêts.",
+      "searchQuery": "pesticides agroecology sustainable agriculture food policy",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Le financement du photovoltaïque repose sur des investissements privés stimulés par des appels d'offres publics et des mécanismes de soutien tarifaire.",
+        "legalAndEU": "La mesure s'inscrit dans les objectifs européens de transition énergétique et de réduction des émissions, tout en devant respecter le droit de l'urbanisme et le code rural en matière de protection des sols.",
+        "timeline": "Horizon de mise en œuvre à moyen terme (1 à 3 ans) pour l'accélération des projets solaires sur les toitures et les zones artificialisées.",
+        "concreteReality": "En pratique, exclure les terres agricoles et les forêts restreint fortement les surfaces disponibles pour le photovoltaïque au sol, obligeant à concentrer les installations sur les toitures, les ombrières de parking et les friches industrielles."
+      },
+      "evidenceSummary": "Les scénarios prospectifs de l'ADEME (Transitions 2050) et de RTE (Futurs énergétiques 2050) modélisent les mix énergétiques optimaux et soulignent l'importance de la sobriété d'usage des sols pour concrétiser la transition bas-carbone.",
+      "supportingEvidence": "Les travaux en agroécologie (Mottet et al., 2020; Menia et al., 2025) appuient la protection des terres arables et des massifs forestiers contre l'artificialisation liée aux grands projets énergétiques, préservant ainsi la souveraineté alimentaire et les puits de carbone naturels.",
+      "contradictingEvidence": "Les rapports du GIEC (AR6 WGIII, 2022) indiquent que l'atteinte des objectifs climatiques mondiaux nécessite une mobilisation rapide de toutes les sources renouvelables disponibles, ce qui rend l'exclusion stricte de certaines technologies (éolien) ou de certains espaces (solaire au sol) plus difficile à équilibrer sur le plan technique.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Assessing Transitions to Sustainable Agricultural and Food Systems: A Tool for Agroecology Performance Evaluation (TAPE)",
+          "publisherOrJournal": "Frontiers in Sustainable Food Systems",
+          "year": 2020,
+          "url": "https://doi.org/10.3389/fsufs.2020.579154",
+          "kind": "study"
+        },
+        {
+          "title": "Agroecology: A pathway to sustainable agriculture and food system resilience",
+          "publisherOrJournal": "Elsevier eBooks",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/b978-0-443-38325-0.00001-0",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Philippe Descola, Eloi Laurent, Jean-Baptiste Fressoz et Vaclav Smil analysent les choix énergétiques au regard des limites planétaires et de l'occupation des sols. Smil et Fressoz rappellent qu'aucune transition énergétique crédible vers la neutralité carbone ne peut se passer d'un bouquet diversifié d'énergies renouvelables, et que l'opposition frontale entre solaire et éolien relève davantage de conflits d'usage et de représentations paysagères que de l'optimum climatique.",
+        "empiricalStudies": "Selon RTE (Futurs énergétiques 2050) et l'ADEME, la complémentarité saisonnière entre photovoltaïque (pic estival) et éolien terrestre et en mer (pic hivernal, lors des pics de consommation électrique) est indispensable pour assurer la sécurité d'approvisionnement et limiter le recours aux centrales fossiles. Les données de l'ADEME montrent que la couverture des toitures et parkings en solaire ne suffit pas à compenser l'arrêt de l'éolien.",
+        "normativeAssessment": "Préserver les terres agricoles et les forêts face à l'artificialisation est un impératif écologique et de souveraineté alimentaire majeur. Cependant, disqualifier l'éolien tout en restreignant le solaire aux surfaces déjà artificialisées crée un goulot d'étranglement énergétique qui risque de prolonger la dépendance aux énergies fossiles ou à un parc nucléaire vieillissant, compromettant la justice climatique envers les générations futures.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-12",
+      "theme": "Écologie",
+      "title": "Très clairement la transition écologique, il faut la faire mais pas en disant aux classes moyennes, aux catégories populaires qu'elles doivent payer.",
+      "summary": "Dans le programme de Xavier Bertrand, la transition écologique doit être menée sans faire peser son coût financier sur les classes moyennes et les catégories populaires.",
+      "searchQuery": "très clairement transition écologique faut",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Protéger les ménages modestes et moyens tout en finançant la décarbonation (rénovation thermique, transports collectifs, aides à la conversion) suppose un financement public massif de 20 à 30 milliards d'euros par an, compensé par une fiscalité sur les hauts patrimoines, les superprofits ou les activités polluantes.",
+        "legalAndEU": "Compatible avec le Pacte vert européen et le Fonds social pour le climat de l'UE, qui prévoit justement de compenser l'impact social de la tarification carbone sur les ménages vulnérables.",
+        "timeline": "Horizon de mise en œuvre continu sur l'ensemble du quinquennat (1 à 5 ans).",
+        "concreteReality": "Sans mécanisme de financement alternatif explicite (fiscalité progressive, conditionnalité des aides aux entreprises), le refus de toute contribution des ménages risque soit de ralentir la transition écologique, soit d'alourdir la dette publique."
+      },
+      "evidenceSummary": "Les travaux de Lucas Chancel, de l'OFCE et de Jean Pisani-Ferry montrent que la transition écologique est socialement acceptable et efficace uniquement si l'effort financier est redistribué en faveur des déciles modestes et moyens et financé par les plus hauts revenus et le capital.",
+      "supportingEvidence": "Les économistes de l'environnement confirment que les taxes carbone non redistribuées pèsent proportionnellement beaucoup plus sur les ménages modestes et ruraux, provoquant un rejet social majeur (comme lors du mouvement des Gilets jaunes).",
+      "contradictingEvidence": "Les experts du Haut Conseil pour le climat et de l'ADEME rappellent que l'absence d'alternative de financement claire (réorientation des subventions fossiles, fiscalité climatique sur les hauts revenus ou le kérosène) peut transformer ce discours protecteur en immobilisme écologique.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les incidences économiques de l'action pour le climat",
+          "publisherOrJournal": "France Stratégie (Rapport Pisani-Ferry / Mahfouz)",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/publications/incidences-economiques-de-laction-climat",
+          "kind": "study"
+        },
+        {
+          "title": "La fiscalité carbone à l'épreuve de la justice sociale",
+          "publisherOrJournal": "OFCE / Sciences Po",
+          "year": 2019,
+          "url": "https://www.ofce.sciences-po.fr/blog/la-fiscalite-carbone-a-lepreuve-de-la-justice-sociale/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Lucas Chancel, Eloi Laurent, Thomas Piketty et Nancy Fraser soulignent que la question écologique est indissociable de la question sociale. Chancel montre que les 10 % les plus riches émettent une part disproportionnée des gaz à effet de serre (notamment via l'aviation et le patrimoine financier), justifiant une contribution climatique fortement progressive plutôt qu'une taxe uniforme sur la consommation.",
+        "empiricalStudies": "Le rapport Pisani-Ferry / Mahfouz (France Stratégie, 2023) chiffre à environ 66 milliards d'euros par an les investissements supplémentaires nécessaires pour la transition d'ici 2030, dont la moitié à la charge du secteur public, et conclut qu'une transition juste exige de cibler les aides vers les ménages modestes et de mettre à contribution les hauts patrimoines.",
+        "normativeAssessment": "Refuser que les classes populaires et moyennes paient le coût de la crise écologique qu'elles n'ont pas principalement causée est une exigence fondamentale de justice sociale et écologique. Toutefois, cette promesse n'est crédible que si elle s'accompagne d'une fiscalité écologique ciblant les grandes fortunes, les dividendes carbonés et les entreprises polluantes, faute de quoi elle reste un slogan sans levier de transformation.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-13",
+      "theme": "Écologie",
+      "title": "Mais je crois beaucoup à la télésurveillance, je crois aussi beaucoup aux drones, de façon à détecter les départs de feu le plus tôt possible.",
+      "summary": "Dans le programme de Xavier Bertrand, le déploiement de systèmes de télésurveillance et de drones serait généralisé pour détecter de manière précoce les départs de feux de forêt.",
+      "searchQuery": "mais crois beaucoup télésurveillance crois",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Coût modéré à l'échelle nationale (quelques dizaines de millions d'euros pour l'équipement et la maintenance des réseaux de caméras thermiques et de drones), souvent cofinancé par l'État, les régions et les SDIS.",
+        "legalAndEU": "L'utilisation de drones et de caméras thermiques par les services d'incendie et de secours (SDIS) est encadrée par le Code de la sécurité intérieure, le RGPD et les règles de la CNIL sur la captation d'images.",
+        "timeline": "Horizon de mise en œuvre à court terme (6 à 18 mois), plusieurs départements expérimentant déjà ces dispositifs.",
+        "concreteReality": "La détection précoce réduit le délai d'intervention des secours, mais ne remplace ni les moyens humains de lutte (sapeurs-pompiers, Canadair) ni la gestion préventive des massifs forestiers (débroussaillement, sylviculture diversifiée)."
+      },
+      "evidenceSummary": "Les retours d'expérience des SDIS et les rapports parlementaires sur les méga-feux de 2022 montrent que les outils technologiques améliorent la réactivité, mais que l'efficacité globale repose avant tout sur la prévention forestière et les effectifs de terrain.",
+      "supportingEvidence": "Les études techniques en sécurité civile confirment que les réseaux de caméras automatisées et de drones réduisent le temps entre l'éclosion d'un feu et l'alerte, limitant les surfaces brûlées lors des épisodes de sécheresse.",
+      "contradictingEvidence": "Les chercheurs en écologie du feu et la Cour des comptes rappellent qu'une approche exclusivement technologique risque de négliger les causes structurelles des incendies : réchauffement climatique, monocultures résineuses vulnérables, sous-effectifs des sapeurs-pompiers et non-application des obligations légales de débroussaillement.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La prévention et la lutte contre les incendies de forêt",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Adapter les forêts françaises au changement climatique et aux incendies",
+          "publisherOrJournal": "INRAE / Haut Conseil pour le climat",
+          "year": 2023,
+          "url": "https://www.hautconseilclimat.fr/publications/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Baptiste Morizot, Philippe Descola, Jean-Baptiste Fressoz et Evgeny Morozov analysent les limites du solutionnisme technologique face aux crises écologiques. Morozov critique la tentation de substituer des dispositifs de surveillance high-tech aux politiques structurelles, tandis que Morizot plaide pour une cohabitation active et préventive avec les écosystèmes forestiers vivants.",
+        "empiricalStudies": "Selon la Cour des comptes (2023) et l'INRAE, 90 % des départs de feux sont d'origine humaine et l'extension des zones à risque (jusqu'au nord de la France) est directement liée au réchauffement climatique. Les rapports sénatoriaux sur les incendies de 2022 soulignent le manque critique de renouvellement de la flotte aérienne et la nécessité d'un financement pérenne des SDIS et de l'ONF.",
+        "normativeAssessment": "L'usage ciblé de capteurs et de drones pour protéger les forêts, la biodiversité et les populations rurales est un outil utile de sécurité civile, sous réserve de garanties strictes contre toute dérive vers la surveillance policière des citoyens. Sur le plan écologique, cette mesure demeure toutefois insuffisante si elle ne s'accompagne pas d'une politique ambitieuse d'atténuation climatique et de renforcement des moyens publics humains (ONF, pompiers).",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-14",
+      "theme": "Écologie",
+      "title": "Chaque commune ou intercommunalité pourra décider d’installer sur son territoire des lieux de production, tels que des sites de production d’énergie solaire. Avec les communes et des opérateurs industriels, les citoyens doivent pouvoir prendre des participations dans les sociétés de projet et bénéficier ainsi de prix de l’électricité réduits. La Caisse des dépôts devra assurer le financement de cette nouvelle forme d’économie mixte et citoyenne.",
+      "summary": "Dans le programme de Xavier Bertrand, chaque commune ou intercommunalité pourrait créer des sociétés de projet solaire associant collectivités, opérateurs industriels et citoyens, avec un financement de la Caisse des dépôts permettant aux habitants de bénéficier de tarifs d'électricité réduits.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Mobilisation de prêts de long terme et de fonds propres de la Caisse des dépôts et consignations (Banque des Territoires), sans coût budgétaire direct immédiat pour l'État hors garanties éventuelles.",
+        "legalAndEU": "Le dispositif s'appuie sur les directives européennes sur les communautés d'énergie renouvelable (RED II / RED III) et sur les sociétés d'économie mixte (SEM) ou sociétés publiques locales (SPL) déjà prévues par le Code général des collectivités territoriales.",
+        "timeline": "Horizon de mise en œuvre à moyen terme (1 à 3 ans), le temps de structurer les sociétés de projet et de raccorder les installations au réseau.",
+        "concreteReality": "Le modèle favorise l'acceptabilité locale des projets solaires et la réappropriation citoyenne de l'énergie, mais la réduction effective des factures dépend des règles de marché européen de l'électricité (autoconsommation collective, PPA locaux)."
+      },
+      "evidenceSummary": "Les études de l'ADEME et d'Énergie Partagée montrent que les projets d'énergie renouvelable à gouvernance locale et citoyenne génèrent 2 à 3 fois plus de retombées économiques territoriales que les projets purement privés et rencontrent beaucoup moins de recours contentieux.",
+      "supportingEvidence": "Les travaux sur les communs énergétiques confirment que l'implication financière des habitants et des communes accélère le déploiement du solaire tout en distribuant les bénéfices localement.",
+      "contradictingEvidence": "Les analystes énergétiques relèvent que les petites communes manquent souvent d'ingénierie technique pour négocier face aux opérateurs industriels et que les ménages les plus précaires n'ont pas d'épargne à investir dans des parts de sociétés de projet.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les retombées économiques locales des projets citoyens d'énergie renouvelable",
+          "publisherOrJournal": "ADEME / Énergie Partagée",
+          "year": 2022,
+          "url": "https://librairie.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Communautés d'énergie et autoconsommation collective en France",
+          "publisherOrJournal": "Commission de régulation de l'énergie (CRE)",
+          "year": 2023,
+          "url": "https://www.cre.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom, Mariana Mazzucato, Pierre Dardot et Christian Laval étudient la gouvernance des communs et le rôle de la puissance publique orientée vers les missions d'intérêt général. Ostrom démontre que la gestion polycentrique et citoyenne des ressources renforce la confiance et la durabilité, tandis que Mazzucato valorise l'intervention des banques publiques d'investissement (comme la Caisse des dépôts) pour orienter la transition verte.",
+        "empiricalStudies": "Selon l'ADEME, les projets renouvelables participatifs présentent un taux d'acceptabilité locale très supérieur à la moyenne et conservent une part majoritaire de la valeur créée dans l'économie locale. Les données de la CRE montrent toutefois que l'autoconsommation collective progresse encore lentement en France face aux obstacles tarifaires et administratifs.",
+        "normativeAssessment": "Associer communes, citoyens et financement public pour produire une énergie solaire locale à prix maîtrisé incarne une démarche vertueuse de réappropriation démocratique et écologique de l'énergie. Pour garantir l'égalité sociale, il convient toutefois d'éviter que l'accès aux tarifs réduits ne soit réservé aux seuls ménages capables d'investir du capital, en incluant d'office les ménages en précarité énergétique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "bertrand-15",
+      "theme": "Écologie",
+      "title": "Oui il faut limiter le développement des éoliennes, car à un moment donné trop, c’est trop !",
+      "summary": "Dans le programme de Xavier Bertrand, le développement de l'énergie éolienne (notamment terrestre) serait fortement freiné voire plafonné en France.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Un moratoire ou un plafonnement de l'éolien prive l'État de recettes fiscales locales (IFER) et oblige à investir davantage dans d'autres moyens de production décarbonés ou à importer de l'électricité lors des pics hivernaux.",
+        "legalAndEU": "La mesure entrerait en tension directe avec les objectifs contraignants de l'Union européenne sur les énergies renouvelables (directive RED III visant 42,5 % d'EnR en 2030), exposant la France à des sanctions financières européennes.",
+        "timeline": "Horizon de mise en œuvre à court terme (6 à 12 mois) par révision de la Programmation pluriannuelle de l'énergie (PPE) et durcissement des autorisations préfectorales.",
+        "concreteReality": "Sur le terrain, l'arrêt du développement éolien accroît le risque de tensions sur le réseau électrique en hiver, période durant laquelle le solaire produit très peu, et retarde la sortie des énergies fossiles."
+      },
+      "evidenceSummary": "Les scénarios de RTE et de l'ADEME établissent que l'éolien terrestre et maritime constitue un pilier indispensable pour atteindre la neutralité carbone en 2050 et sécuriser l'approvisionnement électrique hivernal.",
+      "supportingEvidence": "Les opposants à l'éolien mettent en avant les impacts paysagers, la perception de nuisances par une partie des riverains ruraux et le caractère intermittent de la production.",
+      "contradictingEvidence": "Selon RTE, l'ADEME et le Haut Conseil pour le climat, renoncer à l'éolien rend impossible la décarbonation du mix énergétique à l'horizon 2035-2040, car de nouveaux réacteurs nucléaires (EPR2) ne pourront pas être mis en service avant 2035-2038.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Futurs énergétiques 2050 : principaux résultats",
+          "publisherOrJournal": "RTE (Réseau de Transport d'Électricité)",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Rapport annuel 2024 : Tenir le cap de la décarbonation",
+          "publisherOrJournal": "Haut Conseil pour le climat",
+          "year": 2024,
+          "url": "https://www.hautconseilclimat.fr/publications/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean-Baptiste Fressoz, Vaclav Smil, Eloi Laurent et Bruno Latour analysent les blocages politiques de la transition énergétique. Fressoz montre que l'histoire énergétique est faite d'empilements et que freiner les filières renouvelables matures prolonge mécaniquement l'usage du pétrole et du gaz, tandis que Laurent rappelle l'urgence de respecter nos engagements climatiques européens.",
+        "empiricalStudies": "Les modélisations de RTE (Futurs énergétiques 2050) démontrent que même dans le scénario le plus volontariste sur le nucléaire, la France doit fortement développer l'éolien terrestre et en mer pour électrifier les transports et l'industrie d'ici 2035. La France a déjà dû s'acquitter d'amendes ou de pénalités de compensation pour non-atteinte de ses objectifs EnR européens de 2020.",
+        "normativeAssessment": "Limiter l'éolien au nom de la protection des paysages ruraux répond à certaines inquiétudes locales mal accompagnées, mais constitue un contresens écologique majeur face à l'urgence climatique. Plutôt que de bloquer une énergie décarbonée et bon marché, la justice écologique et territoriale commanderait de démocratiser l'implantation via des projets citoyens et d'imposer une planification transparente.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-16",
+      "theme": "Europe",
+      "title": "Avec moi, jamais la France ne partagera son siège à l'ONU",
+      "summary": "Dans le programme de Xavier Bertrand, la France s'interdit catégoriquement de partager son siège de membre permanent au Conseil de sécurité de l'ONU.",
+      "searchQuery": "jamais france partagera siège",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "La mesure n'a pas d'incidence budgétaire directe, s'agissant d'un maintien de statu quo diplomatique.",
+        "legalAndEU": "La position est pleinement conforme au droit international et à la Charte des Nations unies, le siège permanent de la France relevant de sa souveraineté exclusive sans exigence juridique européenne de partage.",
+        "timeline": "Horizon de mise en œuvre immédiat, s'agissant d'un principe intangible de politique étrangère.",
+        "concreteReality": "Sur le plan diplomatique, cela préserve le statut de puissance nucléaire et de membre permanent de la France, tout en maintenant les débats récurrents au niveau européen sur la représentation unifiée des pays de l'UE."
+      },
+      "evidenceSummary": "Les analyses institutionnelles de la gouvernance internationale et européenne (Institut Jacques Delors, 2024) étudient les tensions entre la souveraineté nationale des États membres de l'UE et les aspirations à une politique étrangère et de sécurité commune.",
+      "supportingEvidence": "Les tenants de la préservation du siège national arguent que le statut de membre permanent au Conseil de sécurité garantit à la France une voix indépendante et un poids stratégique majeur qu'une dilution européenne affaiblirait.",
+      "contradictingEvidence": "Les analyses critiques de la gouvernance mondiale soulignent que le refus persistant de toute mutualisation ou fédéralisation de la représentation européenne affaiblit l'influence collective de l'Union face aux autres superpuissances.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+          "publisherOrJournal": "Institut Jacques Delors",
+          "year": 2024,
+          "url": "https://www.institutdelors.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "Représenter la France à la cour des tsarines. Les deux ambassades de Joachim-Jacques de La Chétardie de 1739 à 1744",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2017,
+          "url": "https://doi.org/10.70675/d06a43daz8dadz4539zbf84zc0a5d590722d",
+          "kind": "study"
+        },
+        {
+          "title": "Kaplan (Steven L.) – Le pain maudit. Retour sur la France des années oubliées. 1945-1958 . – Paris, Fayard, 2008. 1140 p. Illustrations. Index",
+          "publisherOrJournal": "Revue française de science politique",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/rfsp.601.0164p",
+          "kind": "study"
+        },
+        {
+          "title": "Origines de l'état de siège en France (Ancien régime - Révolution)",
+          "publisherOrJournal": "Agence Bibliographique de l'Enseignement Supérieur",
+          "year": 2026,
+          "url": "https://doi.org/10.70675/22af86edz2369z46b8z9164z1e98705c6bda",
+          "kind": "study"
+        },
+        {
+          "title": "« LA GUERRE EST TOTALEMENT CHANGÉE DANS CETTE PARTIE DU MONDE » :",
+          "publisherOrJournal": "« Changer le système de la guerre » : le siège en Nouvelle-France, 1755-1760",
+          "year": 2020,
+          "url": "https://doi.org/10.2307/j.ctv1h0p206.7",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas, Ulrich Beck, Bertrand Badie et Stanley Hoffmann étudient la souveraineté nationale à l'ère de l'interdépendance mondiale. Badie souligne que la défense rigide des privilèges diplomatiques issus de 1945 peine à répondre aux défis globaux (climat, inégalités Nord-Sud), tandis que Habermas plaide pour une souveraineté européenne partagée capable d'agir comme contrepoids démocratique dans la mondialisation.",
+        "empiricalStudies": "Les travaux de l'IFRI et du SIPRI montrent que le siège permanent au Conseil de sécurité de l'ONU confère à la France un poids diplomatique unique, mais qu'aucune réforme de la Charte des Nations unies n'est juridiquement envisageable à court terme sans accord unanime des cinq membres permanents. L'Europe reste divisée sur la politique étrangère et de défense commune.",
+        "normativeAssessment": "Refuser le partage du siège onusien préserve une capacité d'action diplomatique autonome, utile lorsqu'elle sert le multilatéralisme et le droit international (comme en 2003 en Irak). Néanmoins, d'un point de vue cosmopolitique et démocratique, cette posture conservatrice ignore la nécessaire réforme de la gouvernance mondiale pour mieux représenter les pays du Sud global et freine la construction d'une solidarité politique européenne.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-17",
+      "theme": "Europe",
+      "title": "J'ai bien l'intention qu'on reparle avec la Russie.",
+      "summary": "Dans le programme de Xavier Bertrand, la France devrait rétablir des canaux de dialogue diplomatique avec la Russie.",
+      "searchQuery": "bien intention reparle russie",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Coût budgétaire direct nul : la mesure relève de l'orientation diplomatique et des services du ministère des Affaires étrangères.",
+        "legalAndEU": "La politique étrangère reste une compétence nationale, mais la France est liée par les sanctions européennes adoptées à l'unanimité au Conseil de l'UE et par les engagements au sein de l'OTAN et en soutien à l'Ukraine.",
+        "timeline": "Horizon de mise en œuvre dépendant de l'évolution du conflit en Ukraine et du consensus européen.",
+        "concreteReality": "Un dialogue bilatéral unilatéral avec Moscou sans garanties préalables sur la souveraineté ukrainienne risque d'isoler la France vis-à-vis de ses partenaires européens (notamment d'Europe centrale et orientale) et d'affaiblir la solidarité continentale."
+      },
+      "evidenceSummary": "Les analyses des instituts de relations internationales (IFRI, FRS, Carnegie) montrent que les tentatives de dialogue bilatéral franco-russes menées entre 2019 et 2022 n'ont pas empêché l'invasion de l'Ukraine et ont suscité une profonde défiance des pays d'Europe de l'Est.",
+      "supportingEvidence": "Les partisans du réalisme diplomatique estiment qu'aucune architecture de sécurité durable en Europe ne peut être construite à long terme sans inclure un canal de communication avec la Russie, notamment sur le contrôle des armements.",
+      "contradictingEvidence": "Les chercheurs en sécurité européenne soulignent que dialoguer sans rapport de force ni coordination européenne préalable légitime l'agression militaire, fragilise le droit international et divise l'Union européenne.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La France, l'Europe et la Russie après l'invasion de l'Ukraine",
+          "publisherOrJournal": "Institut français des relations internationales (IFRI)",
+          "year": 2023,
+          "url": "https://www.ifri.org/fr/publications",
+          "kind": "study"
+        },
+        {
+          "title": "Architecture de sécurité européenne et guerre en Ukraine",
+          "publisherOrJournal": "Fondation pour la recherche stratégique (FRS)",
+          "year": 2024,
+          "url": "https://www.frstrategie.org/publications",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Bertrand Badie, Françoise Thom, Pierre Hassner et Jürgen Habermas éclairent les tensions entre réalisme diplomatique et défense du droit international. Hassner et Habermas soulignent que la paix durable en Europe repose sur le respect de la souveraineté des peuples et le rejet de la force armée, tandis que Thom analyse la stratégie de division des démocraties européennes menée par le Kremlin.",
+        "empiricalStudies": "Les bilans documentés par l'IFRI et le Carnegie Endowment montrent que les initiatives bilatérales françaises de « dialogue stratégique » avec Moscou avant 2022 n'ont produit aucune concession russe et ont entamé la crédibilité de la France auprès des États baltes, de la Pologne et de l'Ukraine.",
+        "normativeAssessment": "Si le maintien de canaux diplomatiques pour prévenir l'escalade nucléaire et préparer la paix est souhaitable en principe, l'annonce d'une reprise unilatérale du dialogue sans poser comme préalable le retrait des troupes d'occupation et la justice pour l'Ukraine affaiblit le droit des peuples à disposer d'eux-mêmes et la solidarité démocratique européenne.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-18",
+      "theme": "Europe",
+      "title": "Je porterai la création d’une Alliance méditerranéenne de contrôle de l’immigration, qui réunira les États des deux rives et Frontex.",
+      "summary": "Dans le programme de Xavier Bertrand, la France proposerait la création d'une Alliance méditerranéenne de contrôle de l'immigration réunissant les États des deux rives de la Méditerranée et l'agence européenne Frontex.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Coût diplomatique et financier significatif (financements européens et nationaux pour la coopération sécuritaire, les équipements frontaliers et les accords avec les pays tiers, de l'ordre de plusieurs centaines de millions d'euros au niveau de l'UE).",
+        "legalAndEU": "L'extension des opérations de Frontex hors des frontières de l'UE exige des accords de statut avec les États tiers et doit respecter le principe juridique fondamental de non-refoulement (Convention de Genève de 1951 et Charte des droits fondamentaux de l'UE).",
+        "timeline": "Horizon de mise en œuvre à moyen ou long terme (2 à 4 ans), nécessitant l'accord des 27 États membres de l'UE et des pays d'Afrique du Nord.",
+        "concreteReality": "Les États de la rive sud (Tunisie, Libye, Algérie, Maroc) refusent généralement le déploiement de forces européennes sur leur sol et monnaient leur coopération policière contre des contreparties financières et politiques."
+      },
+      "evidenceSummary": "Les recherches du CEPII, du Migration Policy Institute et du Haut-Commissariat des Nations unies pour les réfugiés (HCR) montrent que l'externalisation des frontières réduit marginalement certaines routes tout en déplaçant les flux vers des voies plus dangereuses et en exposant les migrants à de graves atteintes aux droits humains.",
+      "supportingEvidence": "Les partisans d'une approche coopérative soulignent que la gestion des flux migratoires et la lutte contre les réseaux de passeurs ne peuvent être efficaces qu'en associant les pays de départ et de transit.",
+      "contradictingEvidence": "Les études empiriques et les rapports du Conseil de l'Europe et d'Amnesty International montrent que les accords d'externalisation (Turquie, Libye, Tunisie) rendent l'UE dépendante de régimes autoritaires et entraînent des refoulements illégaux sans traiter les causes profondes des migrations.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Externalisation des politiques migratoires européennes : bilan et droits fondamentaux",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII",
+          "year": 2023,
+          "url": "https://www.cepii.fr/CEPII/fr/publications/lettre/",
+          "kind": "study"
+        },
+        {
+          "title": "Frontex et les droits fondamentaux aux frontières extérieures de l'UE",
+          "publisherOrJournal": "Parlement européen — Étude",
+          "year": 2023,
+          "url": "https://www.europarl.europa.eu/thinktank/fr/home",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "François Héran, Catherine Wihtol de Wenden, Seyla Benhabib et Achille Mbembe analysent la politique d'externalisation des frontières européennes. Héran et Wihtol de Wenden montrent que la militarisation des frontières maritimes alimente l'économie des passeurs au lieu de la tarir, tandis que Benhabib rappelle que le droit d'asile et l'hospitalité constituent des obligations morales et juridiques universelles.",
+        "empiricalStudies": "Selon les données de l'OIM (Missing Migrants Project) et du HCR, le renforcement des contrôles en Méditerranée centrale sans voies légales d'accès a coïncidé avec un taux de mortalité record en mer. Les évaluations de l'accord UE-Tunisie de 2023 montrent par ailleurs de graves violations documentées des droits des exilés refoulés dans les zones désertiques.",
+        "normativeAssessment": "Coopérer avec les pays méditerranéens sur la mobilité et le codéveloppement est nécessaire, mais centrer cette alliance sur le contrôle policier et l'externalisation avec Frontex subordonne les droits humains et le droit d'asile à une logique sécuritaire. Une politique juste privilégierait le sauvetage en mer, des voies légales et sûres de migration et des partenariats de développement écologique et économique équitables avec la rive sud.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-19",
+      "theme": "Santé & social",
+      "title": "Il faut appliquer la loi Léonetti et développer des soins palliatifs partout en France.",
+      "summary": "Dans le programme de Xavier Bertrand, il est préconisé d'appliquer pleinement la loi Léonetti et d'étendre le développement des soins palliatifs sur l'ensemble du territoire français.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Le renforcement des structures de soins palliatifs nécessite un investissement public massif et récurrent dans les infrastructures hospitalières et médico-sociales, documenté par les rapports de la DREES.",
+        "legalAndEU": "La mesure s'inscrit dans le cadre juridique existant de la législation sur la fin de vie et respecte pleinement les compétences nationales en matière de santé publique au sein de l'Union européenne.",
+        "timeline": "Horizon de mise en œuvre à moyen terme (1 à 3 ans), conditionné par la formation des personnels soignants et l'ouverture de lits dédiés.",
+        "concreteReality": "Concrètement, cela permettrait de réduire les inégalités territoriales d'accès aux soins de fin de vie, sous réserve de surmonter la pénurie actuelle de professionnels spécialisés."
+      },
+      "evidenceSummary": "Les données de la DREES (2024) mettent en évidence des disparités territoriales marquées dans l'offre de soins et la prise en charge de la dépendance et de la fin de vie à travers le pays.",
+      "supportingEvidence": "Les travaux sur l'économie des politiques de santé (Bozio & Grenet, 2010) soutiennent que le développement des soins palliatifs répond à un besoin sanitaire croissant lié au vieillissement de la population, tout en garantissant la dignité des parcours de soins.",
+      "contradictingEvidence": "Les analyses des inégalités territoriales de santé (Perrin & van Hoorn Alkema, 2026; Bonal et al., 2024) rappellent que sans une politique incitative forte pour contrer la désertification médicale, l'extension des structures se heurtera à un manque chronique de personnel qualifié.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Abortion in France’s ‘Medical Deserts’: How Healthcare Professionals Are Contributing to the Production of Territorial Inequalities",
+          "publisherOrJournal": "Population (English Edition)",
+          "year": 2026,
+          "url": "https://doi.org/10.3917/e.popu.pr1.0183",
+          "kind": "study"
+        },
+        {
+          "title": "A French classification to describe medical deserts: a multi-professional approach based on the first contact with the healthcare system",
+          "publisherOrJournal": "International Journal of Health Geographics",
+          "year": 2024,
+          "url": "https://doi.org/10.1186/s12942-024-00366-7",
+          "kind": "study"
+        },
+        {
+          "title": "Access to healthcare for undocumented migrants in France: a critical examination of State Medical Assistance",
+          "publisherOrJournal": "Public Health Reviews",
+          "year": 2016,
+          "url": "https://doi.org/10.1186/s40985-016-0017-4",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen, Martha Nussbaum, Paul Ricœur et Marie de Hennezel réfléchissent à la dignité humaine, à l'autonomie et à l'accompagnement de la fin de vie. Sen et Nussbaum soulignent que les capabilités fondamentales incluent le droit à ne pas subir de souffrances évitables et à mourir dignement, tandis que Ricœur insiste sur la sollicitude envers la vulnérabilité extrême.",
+        "empiricalStudies": "Selon la Cour des comptes (2023) et le Centre national des soins palliatifs et de la fin de vie (CNSPFV), plus de 20 départements français restent dépourvus d'unité de soins palliatifs et près de la moitié des patients nécessitant des soins palliatifs n'y ont pas accès à temps, malgré la loi Claeys-Leonetti de 2016.",
+        "normativeAssessment": "Garantir l'accès universel aux soins palliatifs sur tout le territoire est une exigence impérative de justice sociale et de solidarité face aux inégalités territoriales devant la mort. Toutefois, s'en tenir à la seule loi Leonetti sans ouvrir de droit à l'aide active à mourir (pour les situations réfractaires) limite l'autonomie personnelle et la liberté de conscience des patients en fin de vie.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-20",
+      "theme": "Santé & social",
+      "title": "Les médecins libéraux passent environ 10 à 20% de leur temps à remplir des dossiers pour la Sécurité sociale. Un assistant administratif, financé par le département, permettrait de libérer du temps pour le soin.",
+      "summary": "Dans le programme de Xavier Bertrand, il est proposé de financer par les départements un assistant administratif pour les médecins libéraux afin de les décharger des tâches de gestion pour la Sécurité sociale.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Le financement de postes d'assistants administratifs par les conseils départementaux représente un coût de fonctionnement récurrent pour les budgets locaux, déjà sollicités sur le plan social.",
+        "legalAndEU": "La mesure relève de la libre administration des collectivités territoriales et des accords conventionnels entre l'Assurance maladie et les syndicats de médecins, sans opposition du droit européen.",
+        "timeline": "Horizon de mise en œuvre à court ou moyen terme (1 à 2 ans), nécessitant des conventions de financement entre départements et professionnels de santé.",
+        "concreteReality": "Concrètement, cela permettrait de libérer du temps médical précieux dans les zones sous-dotées, à condition de recruter et de former le personnel administratif nécessaire."
+      },
+      "evidenceSummary": "Les données de la DREES (2024) documentent la charge administrative croissante pesant sur les professionnels de santé libéraux et son impact sur le temps consacré aux soins effectifs.",
+      "supportingEvidence": "Les analyses économiques des politiques de santé (Bozio & Grenet, 2010) soutiennent que le partage des tâches administratives améliore la productivité du système de soins et l'attractivité de l'exercice libéral face à la crise de la démographie médicale.",
+      "contradictingEvidence": "Les critiques de ce type de dispositif pointent le risque de transfert de charges non compensées de l'État vers les départements, ce qui pourrait fragiliser les finances locales les plus exsangues sans garantir une réallocation équitable du temps médical vers les patients les plus précaires.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Frédéric Pierru, André Grimaldi, Ivan Illich et Didier Tabuteau analysent la bureaucratisation du système de santé et les conditions d'exercice des soignants. Pierru et Grimaldi montrent que l'accumulation de tâches administratives et de tarification à l'acte détourne les professionnels du cœur de leur métier relationnel de soin.",
+        "empiricalStudies": "Selon la DREES et les enquêtes de l'Assurance maladie, les médecins généralistes consacrent en moyenne 5 à 10 heures par semaine aux tâches administratives et déclarent une surcharge croissante liée à la désertification médicale. Le déploiement des assistants médicaux financés par l'Assurance maladie (environ 6 000 postes créés) a permis d'augmenter la patientèle suivie de 10 à 15 %.",
+        "normativeAssessment": "Alléger la charge administrative des médecins pour libérer du temps de soin améliore l'accès aux soins et la qualité de la relation thérapeutique. Cependant, confier ce financement aux départements plutôt qu'à la Sécurité sociale risque de creuser les inégalités entre départements riches et pauvres, là où un financement national solidaire et le développement des centres de santé salariés seraient plus équitables.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-21",
+      "theme": "Santé & social",
+      "title": "Avec Yannick Neuder (député LR, ex-ministre de la Santé), nous proposons une grande loi pluriannuelle de santé.",
+      "summary": "Dans le programme de Xavier Bertrand, une grande loi pluriannuelle de santé (co-construite avec Yannick Neuder) fixerait sur plusieurs années les objectifs, les moyens financiers et la formation des professionnels de santé.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Une programmation pluriannuelle crédible implique de sanctuariser une progression de l'ONDAM (objectif national de dépenses d'assurance maladie) supérieure à l'évolution tendancielle, représentant plusieurs milliards d'euros par an pour l'hôpital public, la prévention et les revalorisations salariales.",
+        "legalAndEU": "Le dispositif s'inscrit dans le cadre des lois de programmation (article 34 de la Constitution) et doit s'articuler avec les lois de financement de la Sécurité sociale (LFSS) annuelles, sans obstacle européen.",
+        "timeline": "Horizon de mise en œuvre à court terme (6 à 12 mois) pour le vote de la loi, avec des effets pluriannuels sur 5 à 10 ans.",
+        "concreteReality": "Une loi pluriannuelle donne de la visibilité aux hôpitaux, aux universités de médecine et aux ARS, mais sa portée réelle dépend de son caractère contraignant face aux arbitrages budgétaires annuels de Bercy."
+      },
+      "evidenceSummary": "Les rapports du Sénat, de la Cour des comptes et de la DREES soulignent que le pilotage annuel par l'ONDAM favorise les coupes budgétaires de court terme sur l'hôpital public et nuit à la planification des effectifs soignants.",
+      "supportingEvidence": "Les économistes de la santé et les fédérations hospitalières (FHF) approuvent le principe d'une programmation pluriannuelle permettant d'anticiper les besoins démographiques (vieillissement) et la formation des médecins et infirmiers (qui prend 6 à 10 ans).",
+      "contradictingEvidence": "Les observateurs des finances publiques rappellent que les lois de programmation non contraignantes sont fréquemment contournées lors des votes annuels de PLFSS si aucune ressource nouvelle n'est affectée.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pour une véritable programmation pluriannuelle de la santé",
+          "publisherOrJournal": "Sénat — Commission des affaires sociales",
+          "year": 2023,
+          "url": "https://www.senat.fr/rapports.html",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'évolution de l'ONDAM",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "André Grimaldi, Frédéric Pierru, Didier Tabuteau et Amartya Sen critiquent la gouvernance comptable de la santé publique. Grimaldi et Pierru montrent que la gestion annuelle par l'austérité de l'ONDAM et la tarification à l'activité ont fragilisé l'hôpital public et épuisé les soignants, plaidant pour une planification sanitaire fondée sur les besoins de santé des populations.",
+        "empiricalStudies": "Les données de la DREES et de l'INSEE montrent une baisse continue du nombre de lits d'hospitalisation complète depuis vingt ans et un vieillissement rapide de la population française (les plus de 75 ans passeront de 9,5 % à près de 15 % d'ici 2040), rendant indispensable une anticipation pluriannuelle des effectifs et des infrastructures.",
+        "normativeAssessment": "Sortir du pilotage budgétaire à vue pour inscrire la santé dans une programmation pluriannuelle va dans le sens de l'intérêt général et de la protection du service public hospitalier. Son caractère émancipateur et juste dépendra toutefois de la place accordée à la prévention, à la réduction des inégalités sociales de santé et à la démocratie sanitaire (usagers et soignants).",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "bertrand-22",
+      "theme": "Santé & social",
+      "title": "Il faut réformer le système de santé, pas pour 2 ou 3 ans, mais avec une perspective 2040-2050.",
+      "summary": "Dans le programme de Xavier Bertrand, la réforme du système de santé doit être pensée à long terme à l'horizon 2040-2050, au-delà des ajustements conjoncturels de deux ou trois ans.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "La prospective 2040-2050 implique d'anticiper une hausse structurelle des dépenses de santé et de perte d'autonomie (estimée par le Haut Conseil pour l'avenir de l'assurance maladie à +1,5 à +2 points de PIB d'ici 2045).",
+        "legalAndEU": "Relève de la souveraineté nationale en matière d'organisation des systèmes de soins et de protection sociale.",
+        "timeline": "Horizon stratégique de planification sur 15 à 25 ans, amorcé dès le début du quinquennat.",
+        "concreteReality": "La planification à long terme est indispensable pour former des médecins (10 ans d'études), adapter les hôpitaux au vieillissement et intégrer les effets sanitaires du réchauffement climatique."
+      },
+      "evidenceSummary": "Les travaux prospectifs du HCAAM, de la DREES et de France Stratégie confirment que les défis démographiques (vieillissement, maladies chroniques) et écologiques (canicules, émergences infectieuses) exigent une refondation de long terme centrée sur la prévention et les soins primaires.",
+      "supportingEvidence": "Les experts de santé publique soulignent qu'investir aujourd'hui dans la prévention, la formation et l'environnement réduit fortement les coûts curatifs futurs et améliore l'espérance de vie en bonne santé.",
+      "contradictingEvidence": "Sans mesures concrètes et financées à court terme pour enrayer la crise actuelle des urgences, des déserts médicaux et des restes à charge, l'affichage d'un horizon 2040-2050 peut servir à différer les décisions urgentes.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'avenir du système de santé à l'horizon 2040-2050",
+          "publisherOrJournal": "Haut Conseil pour l'avenir de l'assurance maladie (HCAAM)",
+          "year": 2022,
+          "url": "https://www.strategie.gouv.fr/reseaux-institutionnels/haut-conseil-lavenir-de-lassurance-maladie-hcaam",
+          "kind": "institution"
+        },
+        {
+          "title": "Projections démographiques et offre de soins à l'horizon 2050",
+          "publisherOrJournal": "DREES — Études et Résultats",
+          "year": 2023,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michael Marmot, Didier Fassin, Eloi Laurent et Pierre Rosanvallon mettent en lumière les déterminants sociaux et environnementaux de la santé. Marmot démontre que la santé d'une population dépend avant tout des conditions de vie, de travail, de logement et de pollution tout au long de l'existence, bien au-delà de la seule médecine curative.",
+        "empiricalStudies": "Selon la DREES et Santé publique France, l'espérance de vie sans incapacité stagne ou progresse moins vite dans les catégories populaires, et les maladies chroniques (diabète, pathologies cardiovasculaires, santé mentale) affecteront plus de 25 millions de personnes d'ici 2040.",
+        "normativeAssessment": "Inscrire la réforme du système de santé dans une vision 2040-2050 est pertinent face à l'inertie démographique et à la crise écologique. Pour être socialement juste et émancipatrice, cette prospective doit toutefois rompre avec la logique marchande et le recours croissant aux complémentaires privées, au profit d'un « 100 % Sécu » et d'une politique ambitieuse de santé environnementale.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "bertrand-23",
+      "theme": "Santé & social",
+      "title": "Les jeunes médecins ne sont pas des pions qu'on déplace sur un échiquier. Un jeune médecin, il a une femme, il a des enfants, ce n'est pas un jeune qui serait avec son sac à dos et qu’on peut déplacer comme ça. Si on fait ça, il n'y a plus de jeunes qui feront médecine. Il y a autre chose à faire. Quand ils s’installent en milieu rural, il faut qu’on les décharge complètement de toute la paperasse pour qu’ils puissent soigner, soigner, soigner.",
+      "summary": "Dans le programme de Xavier Bertrand, toute régulation contraignante de l'installation des jeunes médecins en milieu rural est refusée ; l'attractivité des déserts médicaux passerait uniquement par la décharge administrative complète des praticiens qui s'y installent.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Le financement d'une prise en charge administrative complète pour les médecins ruraux représente plusieurs centaines de millions d'euros par an, à la charge de l'Assurance maladie ou des collectivités.",
+        "legalAndEU": "Le maintien de la liberté totale d'installation respecte la convention médicale actuelle et ne nécessite aucune modification législative contraignante.",
+        "timeline": "Horizon de mise en œuvre à court terme (6 à 12 mois) via des aides conventionnelles ou départementales.",
+        "concreteReality": "Les expériences passées montrent que les aides purement incitatives et la simplification administrative améliorent le confort d'exercice, mais ne suffisent pas à résorber les déserts médicaux dans les zones rurales et périurbaines les moins attractives."
+      },
+      "evidenceSummary": "Les évaluations de la Cour des comptes (2024) et de l'IRDES montrent que les milliards d'euros consacrés aux aides incitatives à l'installation libérale ont eu un effet très limité sur la réduction des inégalités territoriales d'accès aux soins.",
+      "supportingEvidence": "Les syndicats de jeunes médecins soutiennent que la coercition découragerait les vocations médicales vers la médecine générale et provoquerait un contournement vers le secteur 2 ou l'exercice non clinique.",
+      "contradictingEvidence": "La Cour des comptes et de nombreux économistes de la santé observent que la liberté d'installation financée par la solidarité nationale entretient une concentration des médecins dans les zones déjà bien dotées, au détriment de l'égalité républicaine d'accès aux soins.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'organisation des soins de premier recours : bilan des aides à l'installation",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Déserts médicaux : les limites des politiques exclusivement incitatives",
+          "publisherOrJournal": "IRDES (Institut de recherche et documentation en économie de la santé)",
+          "year": 2023,
+          "url": "https://www.irdes.fr/recherche/questions-d-economie-de-la-sante.html",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Rawls, Amartya Sen, Frédéric Pierru et Brigitte Dormont analysent l'accès aux soins comme un bien premier indispensable à l'égalité des chances. Dormont et Pierru soulignent l'asymétrie du modèle français : la formation des médecins et leurs honoraires sont largement socialisés, mais leur répartition géographique reste laissée au libre choix individuel, créant une injustice territoriale majeure.",
+        "empiricalStudies": "Selon la DREES et la Cour des comptes (2024), près de 6 millions de Français vivent dans un désert médical (dont plus de 700 000 personnes en affection de longue durée sans médecin traitant), et les aides financières à l'installation (plus de 200 millions d'euros par an) n'ont pas inversé la désertification des territoires ruraux et des quartiers populaires.",
+        "normativeAssessment": "Décharger les médecins ruraux de la paperasse est utile, mais refuser toute régulation de l'installation (telle que le conventionnement sélectif appliqué aux infirmiers, pharmaciens ou kinésithérapeutes) ou le développement massif de centres de santé publics salariés fait passer l'intérêt corporatiste avant le droit fondamental à la santé des populations rurales et populaires.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-24",
+      "theme": "Éducation",
+      "title": "Il faut que, dans son parcours scolaire, de l’école jusqu’au lycée, il n’y ait pas un élève qui passe à côté d’une œuvre ou d’un spectacle.",
+      "summary": "Dans le programme de Xavier Bertrand, il est exigé que chaque élève, de l'école au lycée, bénéficie obligatoirement d'un accès concret à une œuvre ou un spectacle culturel.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Le financement repose sur des partenariats publics entre l'Éducation nationale, les collectivités locales et les structures culturelles, engendrant des coûts de billetterie et de transport significatifs.",
+        "legalAndEU": "La mesure relève de la compétence de l'État en matière de programmes scolaires et de l'organisation partenariale avec les collectivités territoriales, sans contrariété avec le droit européen.",
+        "timeline": "Horizon de mise en œuvre à court ou moyen terme (1 à 2 ans), nécessitant une coordination logistique avec les acteurs culturels locaux.",
+        "concreteReality": "Pratiquement, cela favorise la démocratisation culturelle pour les élèves éloignés de l'offre artistique, mais pose la contrainte logistique du transport et de l'aménagement des temps scolaires en milieu rural."
+      },
+      "evidenceSummary": "La littérature en économie de l'éducation (Woessmann, 2010) analyse l'impact des politiques d'enrichissement du parcours scolaire sur l'équité des chances et la réussite des élèves issus de milieux défavorisés.",
+      "supportingEvidence": "Les partisans de l'élargissement du socle éducatif, appuyés par des réflexions sur le financement de l'éducation publique (Reiff, 2014), soulignent que l'accès à la culture renforce le capital culturel des élèves et réduit les inégalités de destin.",
+      "contradictingEvidence": "Les études sur les réformes scolaires décentralisées (Hazans, 2021) avertissent que la mise en place de telles mesures sans dotation budgétaire spécifique par établissement risque de creuser les écarts entre les territoires bien dotés et ceux souffrant d'enclavement.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Cross-country evidence on teacher performance pay",
+          "publisherOrJournal": "Economics of Education Review",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.econedurev.2010.12.008",
+          "kind": "study"
+        },
+        {
+          "title": "How to pay for public education",
+          "publisherOrJournal": "Theory and Research in Education",
+          "year": 2014,
+          "url": "https://doi.org/10.1177/1477878513517344",
+          "kind": "study"
+        },
+        {
+          "title": "Teacher Pay, Class Size and Local Governments: Evidence from the Latvian Reform",
+          "publisherOrJournal": "Elsevier BV",
+          "year": 2021,
+          "url": "https://doi.org/10.2139/ssrn.1704264",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu, Jean-Claude Passeron, Jacques Rancière et John Dewey ont montré le rôle décisif du capital culturel hérité dans la reproduction des inégalités scolaires. Bourdieu et Passeron soulignent que l'école républicaine reste inégalitaire tant qu'elle suppose acquise une familiarité culturelle réservée aux milieux favorisés, tandis que Rancière défend l'émancipation intellectuelle et sensible pour tous.",
+        "empiricalStudies": "Les évaluations de la DEPP et du ministère de la Culture sur le dispositif « 100 % EAC » (éducation artistique et culturelle) montrent que si l'objectif est affiché depuis 2018, seuls environ 60 à 70 % des élèves en bénéficient effectivement chaque année, avec de forts écarts entre les établissements urbains proches des équipements culturels et les zones rurales.",
+        "normativeAssessment": "Garantir à chaque élève, de l'école au lycée, la rencontre avec des œuvres et des spectacles vivants est une mesure profondément juste et émancipatrice qui démocratise l'accès au capital culturel. Sa réussite suppose toutefois des moyens financiers dédiés aux transports scolaires en milieu rural et à l'intervention d'artistes rémunérés dignement, au-delà du seul affichage.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "bertrand-25",
+      "theme": "Éducation",
+      "title": "Le chef d’établissement doit devenir le véritable patron des écoles, des collèges et des lycées.",
+      "summary": "Dans le programme de Xavier Bertrand, le chef d'établissement scolaire doit se voir confier un rôle élargi de véritable dirigeant des écoles, collèges et lycées.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Le renforcement du rôle de direction n'implique pas nécessairement un coût budgétaire massif, mais nécessite une revalorisation indemnitaire et un accompagnement managérial de l'encadrement.",
+        "legalAndEU": "Cette réforme du statut des personnels de direction relève de la compétence réglementaire de l'État et du statut de la fonction publique de l'État, sans interférence du droit de l'Union européenne.",
+        "timeline": "Horizon de mise en œuvre à moyen terme (1 à 3 ans), nécessitant des concertations syndicales approfondies.",
+        "concreteReality": "Sur le terrain, cela offre une plus grande autonomie de pilotage pédagogique et organisationnel aux établissements, tout en modifiant profondément la culture professionnelle enseignante et le dialogue social interne."
+      },
+      "evidenceSummary": "La recherche internationale en économie de l'éducation (Woessmann, 2010) analyse l'impact de l'autonomie de gestion des établissements scolaires et du leadership des chefs d'établissement sur la performance des systèmes éducatifs.",
+      "supportingEvidence": "Les partisans d'une plus grande autonomie locale, appuyés par des travaux sur la gouvernance éducative, affirment qu'un management de proximité renforcé permet de mieux adapter les réponses pédagogiques aux spécificités du terrain et d'améliorer le climat scolaire.",
+      "contradictingEvidence": "Les études sur la performance des réformes de gouvernance (Hazans, 2021) avertissent qu'un renforcement unilatéral des pouvoirs de direction sans contrepoids collégiaux peut détériorer le climat de travail et accentuer le sentiment de subordination des équipes pédagogiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Cross-country evidence on teacher performance pay",
+          "publisherOrJournal": "Economics of Education Review",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.econedurev.2010.12.008",
+          "kind": "study"
+        },
+        {
+          "title": "How to pay for public education",
+          "publisherOrJournal": "Theory and Research in Education",
+          "year": 2014,
+          "url": "https://doi.org/10.1177/1477878513517344",
+          "kind": "study"
+        },
+        {
+          "title": "Teacher Pay, Class Size and Local Governments: Evidence from the Latvian Reform",
+          "publisherOrJournal": "Elsevier BV",
+          "year": 2021,
+          "url": "https://doi.org/10.2139/ssrn.1704264",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Christian Laval, Agnès van Zanten, François Dubet et Pierre Merle analysent la managérialisation de l'école publique. Laval et Merle montrent que le renforcement du pouvoir hiérarchique des chefs d'établissement (recrutement des enseignants, gestion budgétaire autonome) importe des logiques néolibérales de mise en concurrence des établissements et fragilise le statut protecteur des enseignants.",
+        "empiricalStudies": "Les comparaisons internationales de l'OCDE (PISA) et les travaux de Nathalie Mons montrent que l'autonomie accrue des chefs d'établissement en matière de recrutement et de sélection tend à accentuer la ségrégation scolaire entre établissements favorisés et établissements relégués, sans gain prouvé sur la réduction des inégalités d'apprentissage.",
+        "normativeAssessment": "Transformer le chef d'établissement en « véritable patron » des écoles, collèges et lycées menace la collégialité pédagogique, l'indépendance professionnelle des enseignants et l'égalité du service public d'éducation sur le territoire. Une école émancipatrice repose sur le travail en équipe, la baisse des effectifs par classe et la coopération démocratique de la communauté éducative, non sur le management vertical.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-26",
+      "theme": "Éducation",
+      "title": "L’école doit davantage être intégrée à la vie locale. Cela veut dire qu’il n’y aura plus aucune fermeture de classe en milieu rural sans accord du maire.",
+      "summary": "Dans le programme de Xavier Bertrand, aucune fermeture de classe en milieu rural ne pourrait être décidée par l'Éducation nationale sans l'accord préalable du maire de la commune concernée.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Le maintien de classes à très faibles effectifs en zone rurale génère un surcoût en postes d'enseignants (estimé à plusieurs dizaines ou centaines de millions d'euros par an à l'échelle nationale selon le nombre de fermetures gelées).",
+        "legalAndEU": "La mesure nécessite une modification du Code de l'éducation pour transférer un droit de veto aux maires sur la carte scolaire du premier degré, ce qui peut soulever une question de répartition de compétences entre l'État (employeur des enseignants) et les communes.",
+        "timeline": "Horizon de mise en œuvre à court terme (6 à 12 mois), dès la préparation de la rentrée scolaire suivante.",
+        "concreteReality": "Donner un droit de veto au maire protège les écoles rurales contre la dévitalisation des villages, mais risque de figer l'allocation des postes d'enseignants au détriment des zones urbaines ou périurbaines en croissance démographique si l'enveloppe globale de postes n'est pas augmentée."
+      },
+      "evidenceSummary": "Les travaux de la DEPP et des géographes de l'éducation (Yves Alpe, Jean-Luc Fauguet) montrent que la présence d'une école est un facteur clé de vitalité démographique et sociale des communes rurales, mais que le maintien de classes isolées pose des défis pédagogiques et budgétaires.",
+      "supportingEvidence": "Les élus ruraux et sociologues des territoires soulignent que la fermeture d'une école accélère le déclin des villages, allonge les temps de transport des jeunes enfants et pénalise les familles populaires rurales.",
+      "contradictingEvidence": "La Cour des comptes rappelle qu'à enveloppe constante d'enseignants, bloquer les fermetures de classes en déprise démographique empêche de réduire les effectifs par classe dans les écoles populaires urbaines et périurbaines.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'école rurale en France : dynamiques territoriales et réussites scolaires",
+          "publisherOrJournal": "DEPP — Éducation & formations",
+          "year": 2022,
+          "url": "https://www.education.gouv.fr/etudes-et-statistiques-1145",
+          "kind": "study"
+        },
+        {
+          "title": "La gestion des enseignants du premier degré et la carte scolaire",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Yves Alpe, Bernard Charlot, Christophe Guilluy et Pierre Rosanvallon analysent le rôle de l'école comme service public structurant des territoires ruraux. Alpe montre que les élèves des écoles rurales obtiennent des résultats comparables ou supérieurs à la moyenne nationale malgré une origine sociale souvent plus modeste, grâce à la taille humaine des classes.",
+        "empiricalStudies": "Selon la DEPP et l'INSEE, les territoires ruraux représentent environ un tiers des communes mais perdent des effectifs scolaires en raison de la baisse de la natalité. Les enquêtes montrent que le regroupement pédagogique intercommunal (RPI) permet souvent de préserver la qualité d'accueil tout en évitant l'isolement d'une classe unique.",
+        "normativeAssessment": "Associer les maires et les habitants aux décisions de carte scolaire et refuser l'abandon des services publics ruraux répond à une exigence légitime d'égalité territoriale. Toutefois, pour ne pas sacrifier les écoles des quartiers populaires urbains, ce droit de regard doit s'accompagner d'une augmentation globale des postes d'enseignants plutôt que d'une concurrence entre territoires.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "bertrand-27",
+      "theme": "Sécurité",
+      "title": "Avec l’idée d’une majorité pénale dès 15 ans, le juge aura la possibilité d’infliger les mêmes sanctions que pour un adulte",
+      "summary": "Dans le programme de Xavier Bertrand, il est suggéré d'instaurer une majorité pénale dès 15 ans, permettant aux juges d'infliger aux mineurs les mêmes sanctions qu'aux majeurs.",
+      "searchQuery": "idée majorité pénale juge aura",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "L'application de peines de prison accrues pour les mineurs engendre des coûts budgétaires importants liés à la construction et à la gestion de places de détention supplémentaires adaptées.",
+        "legalAndEU": "Cette mesure se heurte à des obstacles constitutionnels majeurs liés au principe de responsabilité atténuée des mineurs (reconnu par le Conseil constitutionnel) ainsi qu'aux conventions internationales ratifiées par la France, telles que la Convention internationale des droits de l'enfant (CIDE).",
+        "timeline": "Horizon de mise en œuvre à long terme (> 3 ans), en raison de la nécessité de réviser les textes fondamentaux et d'adapter l'infrastructure carcérale.",
+        "concreteReality": "Sur le terrain, la mise en œuvre risque d'entraîner une surpopulation carcérale juvénile accrue sans garantie avérée de baisse de la récidive selon les retours d'expériences comparées en matière de justice des mineurs."
+      },
+      "evidenceSummary": "La littérature en sciences criminelles et pénales étudie l'impact de l'aggravation des peines sur la délinquance juvénile, questionnant l'efficacité dissuasive de l'alignement des sanctions des mineurs sur celles des adultes (Mascala, 2010).",
+      "supportingEvidence": "Les partisans d'un durcissement pénal arguent, à travers certaines lectures de la doctrine juridique (Vergès, 2012), qu'une réponse plus ferme dès l'âge de 15 ans permet de marquer la gravité des actes commis et de répondre à un sentiment d'impunité face à l'évolution de la délinquance.",
+      "contradictingEvidence": "Les études en économie du crime et en sociologie pénale nuancent fortement l'efficacité de la judiciarisation lourde des mineurs, montrant souvent que l'incarcération précoce augmente les taux de récidive par rapport aux mesures éducatives ciblées.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Procédure pénale",
+          "publisherOrJournal": "Revue de science criminelle et de droit pénal comparé",
+          "year": 2012,
+          "url": "https://doi.org/10.3917/rsc.1201.0201",
+          "kind": "study"
+        },
+        {
+          "title": "Les opinions dissidentes du juge devant la Cour pénale internationale.",
+          "publisherOrJournal": "Agence Bibliographique de l'Enseignement Supérieur",
+          "year": 2026,
+          "url": "https://doi.org/10.70675/473f8d38za3b4z4129za24dzd317e93247cd",
+          "kind": "study"
+        },
+        {
+          "title": "La fonction de l’apparence vraisemblable dans l’enquête pénale",
+          "publisherOrJournal": "Juge et Apparence(s)",
+          "year": 2010,
+          "url": "https://doi.org/10.4000/books.putc.293",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Laurent Mucchielli, Loïc Wacquant, Michel Foucault et Robert Castel analysent la pénalisation croissante de la jeunesse populaire. Mucchielli montre que l'abaissement de la majorité pénale rompt avec le principe fondateur de l'ordonnance de 1945 (primauté de l'éducatif sur le répressif), tandis que Wacquant décrit le basculement de l'État social vers l'État pénal.",
+        "empiricalStudies": "Les statistiques du ministère de la Justice et les recherches criminologiques (CESDIP, CNRS) montrent qu'il n'y a pas d'explosion de la délinquance des mineurs sur longue période, et que l'incarcération précoce des adolescents augmente fortement le taux de récidive par rapport aux mesures éducatives en milieu ouvert.",
+        "normativeAssessment": "Instaurer une majorité pénale dès 15 ans permettant d'infliger des peines d'adultes constitue une régression majeure des droits de l'enfant et de la justice des mineurs. Loin de protéger la société, l'enfermement précoce produit de la désocialisation et de la récidive ; une politique juste et efficace investirait dans la Protection judiciaire de la jeunesse (PJJ), l'éducation et la prévention.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-28",
+      "theme": "Sécurité",
+      "title": "si on s’en prend à un policier, à un gendarme, à un pompier ou un maire : la peine de prison doit être automatique",
+      "summary": "Dans le programme de Xavier Bertrand, toute agression commise contre un policier, un gendarme, un pompier ou un maire doit faire l'objet d'une peine de prison automatique.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "L'automatisation des peines de prison engendre un engorgement supplémentaire des tribunaux et nécessite une augmentation drastique du nombre de places de détention, représentant un coût budgétaire très élevé.",
+        "legalAndEU": "Cette mesure se heurte frontalement au principe constitutionnel d'individualisation des peines garanti par le Conseil constitutionnel, qui interdit les peines automatiques ou planchers rigides sans appréciation souveraine du juge.",
+        "timeline": "Horizon de mise en œuvre à long terme (> 3 ans), nécessitant impérativement une révision de la Constitution.",
+        "concreteReality": "Sur le plan opérationnel, la menace d'une automaticité peine souvent à dissuader les auteurs d'actes impulsifs et risque de renforcer la judiciarisation des contentieux sans régler les causes profondes des violences."
+      },
+      "evidenceSummary": "La littérature en économie du crime (Chalfin & McCrary, 2017) évalue l'impact de la certitude et de la sévérité des sanctions sur la dissuasion des infractions, montrant que la certitude d'interpellation est généralement plus dissuasive que la sévérité automatique de la peine.",
+      "supportingEvidence": "Les partisans des peines planchers et de l'automaticité, appuyés par des courants de justice rétributive (Ardalani et al., 2025), estiment qu'un signal pénal inflexible est indispensable pour restaurer l'autorité de l'État et protéger les représentants dépositaires de l'autorité publique.",
+      "contradictingEvidence": "Les analyses empiriques de criminologie soulignent que l'automatisation des peines supprime l'office du juge, contredit la jurisprudence constitutionnelle et ne réduit pas durablement la délinquance, tout en accentuant la surpopulation carcérale.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Criminal Deterrence: A Review of the Literature",
+          "publisherOrJournal": "Journal of Economic Literature",
+          "year": 2017,
+          "url": "https://doi.org/10.1257/jel.20141147",
+          "kind": "study"
+        },
+        {
+          "title": "Retributive Criminal Justice and Recidivism",
+          "publisherOrJournal": "Interdisciplinary Studies in Society, Law, and Politics",
+          "year": 2025,
+          "url": "https://doi.org/10.61838/kman.isslp.4.4.1",
+          "kind": "study"
+        },
+        {
+          "title": "Policing",
+          "publisherOrJournal": "Rehabilitating Criminal Justice",
+          "year": 2025,
+          "url": "https://doi.org/10.1017/9781009586931.002",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Cesare Beccaria, Michel Foucault, Laurent Mucchielli et Didier Fassin rappellent que l'individualisation des peines par un juge indépendant est un pilier de l'État de droit depuis les Lumières. Fassin et Mucchielli montrent que les peines automatiques (« peines planchers ») transfèrent le pouvoir de juger du tribunal vers le parquet et les forces de l'ordre, tout en aggravant la surpopulation carcérale.",
+        "empiricalStudies": "Le bilan des peines planchers instaurées entre 2007 et 2014 (évalué par le ministère de la Justice et le Sénat) a montré qu'elles n'avaient aucun effet dissuasif mesurable sur la récidive ou sur les violences envers les dépositaires de l'autorité publique, tout en provoquant une hausse mécanique des incarcérations courtes.",
+        "normativeAssessment": "Protéger les policiers, gendarmes, pompiers et maires contre les violences est légitime, mais l'automaticité de la peine de prison porte atteinte à l'indépendance de la justice, au principe constitutionnel d'individualisation des sanctions et à l'efficacité de la prévention. Les peines alternatives et la médiation demeurent plus adaptées pour les délits mineurs sans gravité physique.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-29",
+      "theme": "Sécurité",
+      "title": "Pour avoir une politique pénale crédible et efficace, une démocratie comme la nôtre doit disposer de 80.000 places de prison au minimum.",
+      "summary": "Dans le programme de Xavier Bertrand, la capacité du parc pénitentiaire français serait portée à un minimum de 80 000 places de prison.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "La construction d'environ 18 000 places supplémentaires (par rapport aux ~62 000 places actuelles) représente un investissement immobilier de 4 à 6 milliards d'euros, auquel s'ajoute un coût de fonctionnement annuel de plus d'un milliard d'euros (personnels pénitentiaires, maintenance).",
+        "legalAndEU": "Relève de la loi de programmation pour la justice, mais doit aussi répondre aux condamnations répétées de la France par la Cour européenne des droits de l'homme (CEDH) pour conditions de détention indignes (arrêt J.M.B. c. France, 2020).",
+        "timeline": "Horizon de mise en œuvre à long terme (5 à 10 ans), la construction d'un établissement pénitentiaire prenant en moyenne 6 à 8 ans (foncier, concertation locale, travaux).",
+        "concreteReality": "Les programmes immobiliers précédents (15 000 places lancées en 2018) ont accumulé d'importants retards ; de plus, l'extension du parc carcéral s'accompagne historiquement d'une hausse proportionnelle du nombre de détenus (« effet d'appel d'air »)."
+      },
+      "evidenceSummary": "Les travaux de criminologie (CESDIP, CNCDH) et les rapports du Contrôleur général des lieux de privation de liberté (CGLPL) montrent que la construction de nouvelles places de prison ne résout jamais durablement la surpopulation carcérale si les peines courtes et la détention provisoire continuent d'augmenter.",
+      "supportingEvidence": "Les partisans de l'extension du parc carcéral soulignent que la France dépasse 125 % de densité carcérale globale (et plus de 150 % en maison d'arrêt), rendant l'encellulement individuel impossible sans nouvelles places.",
+      "contradictingEvidence": "Les chercheurs et le CGLPL démontrent que l'augmentation de l'offre carcérale entraîne systématiquement un recours accru à l'emprisonnement ferme par les juridictions, maintenant la surpopulation tout en détournant des milliards d'euros de la réinsertion et de la justice de proximité.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport annuel d'activité : surpopulation carcérale et dignité des détenus",
+          "publisherOrJournal": "Contrôleur général des lieux de privation de liberté (CGLPL)",
+          "year": 2024,
+          "url": "https://www.cglpl.fr/rapports-annuels/",
+          "kind": "institution"
+        },
+        {
+          "title": "La politique pénitentiaire et l'exécution des programmes immobiliers",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Loïc Wacquant, Michel Foucault, Didier Fassin et Annie Kensey analysent la fonction sociale de la prison et l'inflation carcérale. Wacquant montre que le tout-carcéral frappe principalement les classes populaires précarisées et se substitue aux politiques sociales, tandis que Kensey et les démographes pénitentiaires démontrent que les alternatives à l'incarcération réduisent bien mieux la récidive.",
+        "empiricalStudies": "Selon le ministère de la Justice et le CGLPL (2024), la France a dépassé 78 000 détenus pour environ 62 000 places opérationnelles. Les études du CESDIP et de la DAP montrent que les condamnés sortant de prison ferme sans aménagement récidivent environ deux fois plus souvent que ceux ayant bénéficié d'un aménagement de peine ou d'un suivi en milieu ouvert.",
+        "normativeAssessment": "L'objectif de 80 000 places répond à la surpopulation par une fuite en avant immobilière et punitive, au lieu de développer la régulation carcérale, les peines alternatives, la justice restaurative et la prévention sociale. Cet investissement massif dans l'enfermement détourne des ressources publiques essentielles de l'éducation, du soin psychiatrique et de la réinsertion.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-30",
+      "theme": "Sécurité",
+      "title": "Les auteurs d’attentats terroristes ne seront plus libérables avant 50 ans, au lieu de 30 ans aujourd’hui",
+      "summary": "Dans le programme de Xavier Bertrand, la période de sûreté applicable aux auteurs d'attentats terroristes condamnés à la perpétuité serait portée de 30 ans à 50 ans avant toute possibilité de libération conditionnelle.",
+      "searchQuery": "auteurs attentats terroristes seront libérables",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Impact budgétaire très faible (quelques dizaines de personnes concernées à l'échelle nationale, même si le coût de détention longue en quartier spécialisé et le vieillissement en prison augmentent avec le temps).",
+        "legalAndEU": "La mesure expose directement la France à une condamnation par la Cour européenne des droits de l'homme (CEDH), qui exige une possibilité réaliste de réexamen de la peine après 25 à 30 ans au titre de l'article 3 (interdiction des peines inhumaines ou dégradantes, arrêt Vinter c. Royaume-Uni et Bodein c. France).",
+        "timeline": "Horizon de mise en œuvre à court terme (6 à 12 mois) par modification du Code pénal, mais avec un risque élevé de censure constitutionnelle et conventionnelle.",
+        "concreteReality": "La loi prévoit déjà la « perpétuité réelle » (période de sûreté perpétuelle avec réexamen possible au bout de 30 ans) pour les attentats terroristes ; porter le seuil à 50 ans revient de facto à supprimer tout espoir d'examen pour un adulte condamné."
+      },
+      "evidenceSummary": "Les juristes de droit pénal et la jurisprudence de la CEDH soulignent qu'une peine incompressible de 50 ans équivaut à une peine perpétuelle sans perspective d'élargissement, contraire aux principes européens des droits humains et sans effet dissuasif sur des terroristes prêts à mourir.",
+      "supportingEvidence": "Les partisans de la mesure mettent en avant l'exigence de protection absolue de la société et de reconnaissance de la gravité exceptionnelle des crimes terroristes.",
+      "contradictingEvidence": "Les criminologues et juristes rappellent que la France dispose déjà d'un arsenal répressif parmi les plus sévères d'Europe (perpétuité incompressible depuis 2016) et que le passage à 50 ans est juridiquement inapplicable devant les juges européens.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La perpétuité réelle devant la Cour européenne des droits de l'homme",
+          "publisherOrJournal": "Revue de science criminelle et de droit pénal comparé / Cairn",
+          "year": 2021,
+          "url": "https://shs.cairn.info/revue-de-science-criminelle-et-de-droit-penal-compare",
+          "kind": "study"
+        },
+        {
+          "title": "Fiche thématique : La réclusion criminelle à perpétuité et la CEDH",
+          "publisherOrJournal": "Cour européenne des droits de l'homme (CEDH)",
+          "year": 2023,
+          "url": "https://www.echr.coe.int/fr/factsheets",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Cesare Beccaria, Robert Badinter, Mireille Delmas-Marty et Michel Foucault ont montré que la légitimité de la justice démocratique repose sur la proportionnalité, la révocabilité et l'humanité des peines. Delmas-Marty met en garde contre le « droit pénal de l'ennemi » qui, sous couvert de lutte antiterroriste, abolit les principes fondamentaux de l'État de droit.",
+        "empiricalStudies": "Les études juridiques comparées et la jurisprudence constante de la CEDH (arrêts Vinter, 2013 et Hutchinson, 2017) confirment qu'une période de sûreté de 50 ans sans possibilité de réexamen à 25-30 ans viole l'article 3 de la Convention européenne des droits de l'homme. Par ailleurs, la criminologie du terrorisme établit l'absence d'effet dissuasif de l'allongement de la sûreté sur les auteurs d'attentats.",
+        "normativeAssessment": "Cette surenchère pénale purement symbolique s'écarte des principes d'humanité, de dignité et d'État de droit qui fondent la justice démocratique. Préserver la possibilité d'un réexamen judiciaire au bout de 30 ans (sans pour autant impliquer une libération automatique) protège à la fois la société et l'intégrité morale de la République.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-31",
+      "theme": "Sécurité",
+      "title": "Je souhaite enfin que tout détenu étranger soit systématiquement expulsé à l’issue de sa peine de prison.",
+      "summary": "Dans le programme de Xavier Bertrand, tout ressortissant étranger condamné et détenu en France ferait l'objet d'une expulsion systématique vers son pays d'origine à l'issue de sa peine de prison.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Coût logistique et administratif élevé (allongement des durées en centres de rétention administrative, escortes policières, contentieux), estimé à plusieurs dizaines de millions d'euros par an.",
+        "legalAndEU": "L'expulsion automatique sans examen de proportionnalité viole l'article 8 de la CEDH (droit au respect de la vie privée et familiale pour les étrangers résidant en France depuis l'enfance ou parents d'enfants français), l'article 3 (interdiction de renvoi vers des pays pratiquant la torture) et le principe constitutionnel d'individualisation des peines.",
+        "timeline": "Horizon de mise en œuvre à court terme sur le plan législatif, mais fortement bloqué par les recours juridictionnels et les obstacles diplomatiques.",
+        "concreteReality": "Le principal obstacle pratique à l'exécution des expulsions reste la délivrance des laissez-passer consulaires par les pays d'origine, qui refusent souvent de reprendre leurs ressortissants."
+      },
+      "evidenceSummary": "Les rapports de la Cour des comptes (2024) et du Sénat sur l'exécution des mesures d'éloignement montrent que le taux d'exécution des OQTF reste faible (environ 7 à 10 %) principalement en raison des refus consulaires des pays tiers et des protections légales liées à la vie familiale.",
+      "supportingEvidence": "Les partisans de l'expulsion systématique estiment que la commission d'un délit ou d'un crime rompt le pacte d'hospitalité et que le retrait des délinquants étrangers renforce la sécurité publique.",
+      "contradictingEvidence": "Les juristes, sociologues et défenseurs des droits rappellent que la « double peine » (prison puis bannissement) frappe des personnes ayant parfois toute leur vie en France, ne réduit pas la délinquance et demeure largement inapplicable faute d'accords avec les pays d'origine.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La politique de lutte contre l'immigration irrégulière : bilan des éloignements",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "La double peine et la jurisprudence de la Cour européenne des droits de l'homme",
+          "publisherOrJournal": "GISTI / Plein Droit",
+          "year": 2023,
+          "url": "https://www.gisti.org/spip.php?rubrique2",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Abdelmalek Sayad, Didier Fassin, Michel Foucault et Seyla Benhabib analysent la « double peine » comme l'expression d'une inégalité de statut devant la loi pénale. Sayad a montré que la condamnation d'un étranger réactive l'illusion du « provisoire » et le bannit d'une société où il a souvent grandi ou travaillé, tandis que les juristes soulignent la rupture d'égalité entre justiciables pour un même fait.",
+        "empiricalStudies": "Selon la Cour des comptes (2024) et le ministère de l'Intérieur, les étrangers représentent environ 25 % de la population carcérale (en grande partie pour des infractions à la législation sur les étrangers ou des délits liés à la précarité), mais l'exécution forcée des expulsions se heurte dans plus de 80 % des cas à l'absence de laissez-passer consulaire ou aux protections de la CEDH.",
+        "normativeAssessment": "Rétablir une « double peine » systématique et aveugle porte atteinte à l'égalité devant la justice, au droit à la vie familiale et à la réinsertion sociale. Une justice équitable juge les actes commis par une personne sans ajouter un bannissement automatique fondé sur sa nationalité.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-32",
+      "theme": "Immigration",
+      "title": "Chaque année, le Parlement fixera des quotas par type d’immigration, en-dehors de l’asile qui fera l’objet d’une réforme spécifique.",
+      "summary": "Dans le programme de Xavier Bertrand, il est prévu que le Parlement fixe chaque année des quotas d'immigration par type, en excluant la politique d'asile qui fera l'objet d'une réforme distincte.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "La mise en place d'un système de quotas engendre des coûts administratifs accrus pour les services consulaires et les préfectures chargés du filtrage et de la gestion des flux.",
+        "legalAndEU": "Cette mesure se heurte à de fortes contraintes juridiques européennes et internationales, notamment les traités de l'Union européenne sur la libre circulation et les accords de coopération avec les pays tiers, ainsi que le principe constitutionnel du droit d'asile.",
+        "timeline": "Horizon de mise en œuvre à moyen terme (1 à 3 ans), nécessitant des modifications législatives internes et d'éventuelles négociations ou dérogations au niveau européen.",
+        "concreteReality": "Pratiquement, l'application de quotas stricts se révèle souvent complexe à piloter en raison de la pression migratoire internationale et des besoins de main-d'œuvre de certains secteurs économiques."
+      },
+      "evidenceSummary": "Les recherches démographiques et économiques sur l'immigration (Philippe & Valette, 2023; INSEE / Héran, 2023) analysent les flux migratoires réels et battent en brèche les idées reçues sur leur pilotage purement comptable.",
+      "supportingEvidence": "Les partisans des quotas soutiennent, à travers des analyses de régulation des flux (Jaeger et al., 2018), qu'une planification votée par la représentation nationale permet de restaurer la maîtrise souveraine des frontières et d'ajuster l'immigration aux capacités d'intégration du pays.",
+      "contradictingEvidence": "Les études macroéconomiques et démographiques (INSEE / Héran, 2023) démontrent que l'immigration répond à des dynamiques économiques et démographiques structurelles (vieillissement de la population, tensions de recrutement) que les quotas unilatéraux peinent à réguler efficacement sans nuire à certains secteurs.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Shift-Share Instruments and the Impact of Immigration",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 2018,
+          "url": "https://doi.org/10.3386/w24285",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "François Héran, Catherine Wihtol de Wenden, Hillel Rapoport et Giovanni Peri analysent les politiques de quotas migratoires. Héran démontre que l'essentiel de l'immigration légale en France relève du droit constitutionnel et européen (regroupement familial, étudiants, asile), réduisant l'immigration économique sur laquelle des quotas pourraient s'appliquer à une part minoritaire.",
+        "empiricalStudies": "Selon les données de l'INSEE, du ministère de l'Intérieur et du CEPII, les titres de séjour délivrés pour motif économique ne représentent qu'environ 15 à 18 % du total annuel (~320 000 titres), tandis que les secteurs en tension (BTP, hôtellerie-restauration, aide à domicile, santé) dépendent fortement de la main-d'œuvre étrangère.",
+        "normativeAssessment": "Fixer des quotas annuels au Parlement relève d'une vision comptable et utilitariste des personnes migrantes qui ignore les droits fondamentaux (vie familiale, asile) et les besoins réels des services publics et de l'économie. Une politique juste privilégierait l'accueil digne, l'égalité des droits sociaux pour les travailleurs et l'ouverture de voies légales régulières.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-33",
+      "theme": "Immigration",
+      "title": "Pour pouvoir entrer en France et rejoindre son conjoint, l’étranger devra d’abord obtenir un « passeport républicain ». Ce passeport républicain lui sera délivré s’il réussit un examen attestant d’un niveau suffisant de maîtrise de la langue française et de sa connaissance et du respect des principes qui sont les nôtres : la laïcité à la Française, la stricte égalité entre les hommes et les femmes, la primauté de la loi républicaine sur tout autre principe.",
+      "summary": "Dans le programme de Xavier Bertrand, le regroupement familial serait conditionné à l'obtention préalable d'un « passeport républicain » validant par un examen un niveau de langue française et le respect de la laïcité, de l'égalité femmes-hommes et de la primauté de la loi républicaine.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Coût administratif et logistique pour l'organisation d'examens à l'étranger via le réseau consulaire et l'OFII (quelques dizaines de millions d'euros par an).",
+        "legalAndEU": "La mesure se heurte à la directive européenne 2003/86/CE relative au droit au regroupement familial, à l'article 8 de la CEDH et au préambule de la Constitution de 1946 : la Cour de justice de l'UE (CJUE) interdit que des tests d'intégration préalables rendent l'exercice du droit à la vie familiale impossible ou excessivement difficile.",
+        "timeline": "Horizon de mise en œuvre à moyen terme (1 à 2 ans), avec un risque élevé d'annulation par le Conseil constitutionnel ou la CJUE.",
+        "concreteReality": "Exiger un niveau linguistique élevé et un examen idéologique depuis le pays d'origine pénalise surtout les conjoints issus de pays où l'offre de cours de français (Alliances françaises, Instituts français) est faible ou coûteuse."
+      },
+      "evidenceSummary": "Les évaluations de l'OFII, de l'INED et de la Cour des comptes sur le Contrat d'intégration républicaine (CIR) montrent que l'apprentissage du français est nettement plus efficace une fois la personne installée en France avec un accompagnement social et linguistique gratuit.",
+      "supportingEvidence": "Les promoteurs de la mesure estiment qu'une maîtrise préalable du français et l'adhésion aux valeurs républicaines facilitent l'intégration professionnelle et sociale dès l'arrivée.",
+      "contradictingEvidence": "Les sociologues et juristes relèvent que conditionner la vie familiale à un examen subjectif sur les « principes » crée de l'arbitraire administratif, sépare durablement les familles et contrevient au droit européen.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'intégration des étrangers primo-arrivants et le Contrat d'intégration républicaine",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        },
+        {
+          "title": "Trajectoires et Origines 2 (TeO2) : diversité des populations en France",
+          "publisherOrJournal": "INED / INSEE",
+          "year": 2023,
+          "url": "https://www.ined.fr/fr/publications/editions/grandes-enquetes/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Joan Wallach Scott, Étienne Balibar, François Héran et Nancy Fraser analysent l'instrumentalisation des valeurs républicaines (laïcité, égalité femmes-hommes) comme barrières d'exclusion aux frontières. Scott et Balibar montrent que transformer des principes politiques en tests de conformité culturelle réservés aux étrangers relève d'une suspicion discriminatoire contraire à l'universalisme républicain.",
+        "empiricalStudies": "Les enquêtes TeO2 (INED/INSEE) et les rapports de la Cour des comptes montrent que la grande majorité des immigrés adhèrent aux lois de la République et que les principaux freins à l'intégration sont le sous-financement des cours de français en France (quelques centaines d'heures seulement dans le CIR) et la précarité administrative.",
+        "normativeAssessment": "Garantir la laïcité et l'égalité femmes-hommes est un impératif républicain qui doit s'appliquer par l'éducation, la loi commune et le soutien aux associations sur le territoire, non par un filtrage moral et linguistique empêchant des conjoints de vivre ensemble. Conditionner le droit fondamental à la vie familiale à un « passeport républicain » est socialement excluant et juridiquement fragile.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-34",
+      "theme": "Immigration",
+      "title": "C’est pourquoi j’abrogerai la circulaire de régularisation de novembre 2012. Et la loi posera une règle simple : plus aucun étranger entré illégalement en France ne pourra être régularisé.",
+      "summary": "Dans le programme de Xavier Bertrand, la circulaire Valls du 28 novembre 2012 encadrant l'admission exceptionnelle au séjour serait abrogée et la loi interdirait toute régularisation d'un étranger entré irrégulièrement en France.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Impact budgétaire négatif à moyen terme : maintenir des travailleurs sans papiers dans l'économie informelle prive l'État et la Sécurité sociale de cotisations sociales et d'impôts.",
+        "legalAndEU": "Une interdiction absolue de toute régularisation se heurterait au pouvoir constitutionnel de régularisation pour motifs humanitaires ou vie privée et familiale (article 8 de la CEDH et intérêt supérieur de l'enfant protégé par la CIDE).",
+        "timeline": "Horizon de mise en œuvre immédiat par voie de circulaire ministérielle pour l'abrogation, puis par voie législative (6 à 12 mois).",
+        "concreteReality": "Supprimer toute voie de régularisation par le travail ou la vie familiale n'entraîne pas le départ des personnes concernées, mais les maintient durablement dans la clandestinité, le non-recours aux droits et la vulnérabilité au travail dissimulé."
+      },
+      "evidenceSummary": "Les études de l'OFII, du CEPII et de la DARES montrent que les régularisations au titre de la circulaire Valls (environ 30 000 personnes par an) concernent majoritairement des travailleurs occupant des emplois déclarés dans des secteurs en tension ou des parents d'enfants scolarisés en France.",
+      "supportingEvidence": "Les partisans de la mesure affirment que la possibilité de régularisation crée un « appel d'air » pour l'immigration irrégulière et affaiblit la crédibilité des décisions d'éloignement.",
+      "contradictingEvidence": "Les économistes et sociologues du travail démontrent que l'absence de voie de régularisation favorise la surexploitation patronale d'une main-d'œuvre sans droits, tire les salaires vers le bas et détruit des recettes fiscales et sociales.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'admission exceptionnelle au séjour : bilan statistique de la circulaire de 2012",
+          "publisherOrJournal": "Ministère de l'Intérieur — DGEF",
+          "year": 2023,
+          "url": "https://www.immigration.interieur.gouv.fr/Info-ressources/Etudes-et-statistiques",
+          "kind": "institution"
+        },
+        {
+          "title": "Les travailleurs sans-papiers et les métiers en tension en France",
+          "publisherOrJournal": "DARES / Institut Convergences Migrations",
+          "year": 2023,
+          "url": "https://www.icmigrations.cnrs.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Emmanuel Terray, Pierre Bourdieu, Didier Fassin et Christian Dustmann analysent la fonction économique de l'irrégularité administrative. Terray a qualifié le maintien de travailleurs sans papiers de « délocalisation sur place », soulignant que l'interdiction de régularisation ne supprime pas la présence des travailleurs mais les prive de droits syndicaux et sociaux au profit d'employeurs peu scrupuleux.",
+        "empiricalStudies": "Selon le ministère de l'Intérieur et l'Institut Convergences Migrations, environ 30 000 à 35 000 personnes sont régularisées chaque année via la circulaire de 2012, dont environ un tiers par le travail (BTP, nettoyage, restauration, aide à la personne). Les études économiques du NBER et du CEPII montrent que la régularisation augmente les salaires, l'intégration fiscale et réduit la délinquance de survie.",
+        "normativeAssessment": "Interdire absolument toute régularisation fabrique des « sans-droits » permanents au sein de la société française, favorise l'exploitation au travail et bafoue les liens familiaux et humains tissés sur le territoire. L'égalité des droits des travailleurs et la dignité humaine commandent au contraire de régulariser les travailleurs sans papiers et les familles enracinées.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-35",
+      "theme": "Immigration",
+      "title": "Enfin, il est impératif de supprimer l’aide médicale d’État pour les adultes, et de limiter leur prise en charge aux seuls soins urgents et vitaux.",
+      "summary": "Dans le programme de Xavier Bertrand, l'aide médicale d'État (AME) serait supprimée pour les adultes en situation irrégulière, dont la prise en charge serait restreinte aux seuls soins urgents et vitaux.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "L'AME représente environ 1,2 milliard d'euros par an (0,5 % des dépenses de santé). Sa suppression entraînerait une économie apparente à très court terme, mais provoquerait un surcoût hospitalier majeur à moyen terme en raison de l'aggravation des pathologies traitées tardivement aux urgences.",
+        "legalAndEU": "La mesure doit respecter l'alinéa 11 du Préambule de la Constitution de 1946 (droit à la protection de la santé pour tous) et les engagements internationaux de la France, notamment la Charte sociale européenne et la Convention des droits de l'enfant.",
+        "timeline": "Horizon de mise en œuvre à court terme (6 à 12 mois) par la loi de finances.",
+        "concreteReality": "Priver les adultes sans papiers de soins primaires et de prévention accroît les risques épidémiques (tuberculose, hépatites, infections), surcharge les services d'urgences hospitalières déjà en crise et reporte le coût sur les hôpitaux publics."
+      },
+      "evidenceSummary": "Le rapport officiel Evin-Stefanini (2023), l'IGAS, l'Inspection générale des finances (IGF) et l'Académie nationale de médecine convergent unanimement pour conclure que la suppression de l'AME serait une erreur sanitaire, financière et organisationnelle.",
+      "supportingEvidence": "Les partisans de la suppression estiment que l'AME constituerait un facteur d'attractivité migratoire et une charge financière injustifiée pour les contribuables.",
+      "contradictingEvidence": "Le rapport Evin-Stefanini (2023) et les études de l'IRDES montrent qu'il n'existe aucun « tourisme médical » significatif lié à l'AME (le taux de non-recours dépasse 49 %) et que sa suppression coûterait plus cher aux hôpitaux publics.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport sur l'Aide médicale d'État (AME) — Mission Evin-Stefanini",
+          "publisherOrJournal": "IGAS / IGF — Gouvernement français",
+          "year": 2023,
+          "url": "https://www.igas.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Le recours à l'Aide médicale d'État des personnes en situation irrégulière",
+          "publisherOrJournal": "IRDES (Enquête Premiers Pas)",
+          "year": 2019,
+          "url": "https://www.irdes.fr/recherche/questions-d-economie-de-la-sante.html",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Didier Fassin, Paul Farmer, Amartya Sen et Michael Marmot rappellent que le droit aux soins est un droit humain inconditionnel et un impératif de santé publique collective. Fassin souligne que restreindre l'accès aux soins des plus vulnérables au nom du contrôle migratoire viole la déontologie médicale et met en danger la santé de l'ensemble de la population.",
+        "empiricalStudies": "Selon le rapport IGAS-IGF de 2023 (Claude Evin et Patrick Stefanini) et l'enquête Premiers Pas de l'IRDES, près d'une personne éligible sur deux n'a pas recours à l'AME, les soins de ville coûtent bien moins cher que les passages tardifs aux urgences hospitalières, et les maladies infectieuses non traitées exposent toute la collectivité.",
+        "normativeAssessment": "Supprimer l'AME pour les adultes est une mesure moralement injustifiable, sanitairement dangereuse et économiquement contre-productive. La solidarité universelle devant la maladie et la protection des soignants contre le tri des patients exigent non seulement le maintien de l'AME, mais son intégration pleine dans le régime général de la Sécurité sociale.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "bertrand-36",
+      "theme": "Immigration",
+      "title": "Toute demande d’asile devra être examinée par l’OFPRA dans un délai maximal d’un mois, pendant lequel le demandeur sera assigné à résidence.",
+      "summary": "Dans le programme de Xavier Bertrand, toute demande d'asile devrait être instruite et tranchée par l'OFPRA dans un délai maximal d'un mois, période durant laquelle le demandeur d'asile serait assigné à résidence.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.nousfrance.fr/vision/",
+      "feasibility": {
+        "budget": "Réduire le délai d'instruction de l'OFPRA à 1 mois (contre ~4 à 6 mois actuellement) tout en assignant à résidence plus de 140 000 demandeurs par an nécessiterait un triplement des effectifs d'officiers de protection, d'interprètes et de structures d'hébergement surveillé, pour un coût de plusieurs centaines de millions d'euros par an.",
+        "legalAndEU": "L'assignation à résidence systématique de tout demandeur d'asile sans évaluation individuelle est contraire au droit européen (directive Accueil 2013/33/UE et Pacte sur la migration et l'asile), à la Convention de Genève de 1951 et à la liberté d'aller et venir (Conseil constitutionnel).",
+        "timeline": "Horizon de mise en œuvre irréaliste à court terme compte tenu des contraintes de recrutement, de traduction et d'organisation administrative de l'OFPRA.",
+        "concreteReality": "Un examen expéditif en moins d'un mois ne laisse pas aux demandeurs le temps de réunir leurs preuves de persécution, de trouver un accompagnement juridique ou de surmonter les traumatismes, multipliant les erreurs d'appréciation et les recours devant la CNDA."
+      },
+      "evidenceSummary": "Les rapports de la Cour des comptes, du Sénat et du Conseil d'État sur le droit d'asile montrent que l'accélération forcée des procédures sans moyens humains suffisants réduit la qualité de l'instruction et engorge la Cour nationale du droit d'asile (CNDA).",
+      "supportingEvidence": "Les partisans d'une instruction rapide soulignent que des délais longs maintiennent les demandeurs dans l'incertitude et rendent plus difficile l'éloignement des personnes déboutées.",
+      "contradictingEvidence": "Les juristes et associations de défense des réfugiés (Cimade, Forum réfugiés) démontrent qu'un délai butoir d'un mois assorti d'une assignation à résidence généralisée porte atteinte aux droits de la défense et assimile les demandeurs d'asile à des suspects.",
+      "sources": [
+        {
+          "title": "Source officielle — Xavier Bertrand (Nous France)",
+          "publisherOrJournal": "Nous France",
+          "year": null,
+          "url": "https://www.nousfrance.fr/vision/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Xavier Bertrand (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/bertrand/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport d'activité de l'OFPRA : délais d'instruction et demandes d'asile",
+          "publisherOrJournal": "OFPRA",
+          "year": 2024,
+          "url": "https://www.ofpra.gouv.fr/libraries/rapport-dactivite",
+          "kind": "institution"
+        },
+        {
+          "title": "La gestion de l'accueil et de l'hébergement des demandeurs d'asile",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt, Seyla Benhabib, Karen Akoka et Didier Fassin analysent le droit d'asile comme le fondement même des droits humains. Arendt rappelait que le droit d'avoir des droits commence par l'asile, tandis qu'Akoka et Fassin montrent comment la bureaucratisation et l'accélération des procédures transforment le statut de réfugié en une épreuve de suspicion permanente.",
+        "empiricalStudies": "Selon le rapport d'activité de l'OFPRA (2024), l'office a enregistré plus de 140 000 demandes d'asile avec un délai moyen d'instruction d'environ 120 à 150 jours, et la Cour nationale du droit d'asile (CNDA) annule chaque année environ un quart des décisions de rejet de l'OFPRA, prouvant qu'un examen précipité génère de graves erreurs.",
+        "normativeAssessment": "Raccourcir les délais d'attente grâce à des moyens humains renforcés à l'OFPRA est souhaitable pour éviter la précarisation des exilés, mais imposer un plafond rigide d'un mois et une assignation à résidence systématique bafoue la présomption de bonne foi des persécutés, la dignité humaine et le droit international d'asile.",
+        "normativeVerdict": "Critique"
+      }
+    }
+  ]
+}

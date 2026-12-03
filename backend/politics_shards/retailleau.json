@@ -1,0 +1,1359 @@
+{
+  "id": "retailleau",
+  "name": "Les Républicains",
+  "shortName": "LR",
+  "leader": "Bruno Retailleau",
+  "spectrumLabel": "Droite",
+  "officialProgramUrl": "https://www.avecretailleau.fr/projet",
+  "proposals": [
+    {
+      "id": "retailleau-01",
+      "theme": "Économie",
+      "title": "Baisser les cotisations de 30 milliards d'euros par an. La moitié revient directement aux salariés, soit environ 500 euros nets par an au salaire médian, sans qu'ils aient rien à changer à leur organisation. L'autre moitié revient aux entreprises, en baisse durable du coût du travail dès la première heure travaillée, pour restaurer leur compétitivité.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de baisser les cotisations sociales de 30 milliards d'euros par an, répartis à parité entre une hausse du net pour les salariés et une baisse du coût du travail pour les entreprises.",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Le coût brut s'élève à 30 milliards d'euros par an, ce qui nécessite des compensations par la réduction de la dépense publique ou l'affectation d'autres recettes fiscales sous peine d'accroître le déficit de la Sécurité sociale.",
+        "legalAndEU": "La mesure est compatible avec le droit national et européen, bien qu'une baisse de cotisations sociales affectant le financement de la protection sociale doive respecter les équilibres des lois de financement.",
+        "timeline": "Une mise en œuvre rapide à court terme (quelques mois après le vote d'une loi de finances rectificative).",
+        "concreteReality": "Elle génère un gain de pouvoir d'achat immédiat pour les salariés et une baisse du coût du travail, mais pose la question du financement pérenne des prestations sociales."
+      },
+      "evidenceSummary": "Les analyses de l'OFCE et les travaux de Michaël Zemmour (2025) soulignent que toute baisse des cotisations sociales pose la question cruciale du modèle de financement de la protection sociale et de sa solidarité intergénérationnelle.",
+      "supportingEvidence": "Les partisans de la mesure, s'appuyant sur les théories économiques libérales, affirment qu'elle stimule la compétitivité des entreprises et redonne du pouvoir d'achat direct aux salariés sans passer par des hausses de salaires bruts.",
+      "contradictingEvidence": "Les économistes de l'OFCE rappellent que réduire les cotisations sans compensation adéquate fragilise les comptes sociaux et peut accentuer les inégalités si les allègements profitent principalement aux franges les plus élevées des salaires.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "The Effects of Minimum Wage Policies on Employment and Inflation",
+          "publisherOrJournal": "Advances in Economics Management and Political Sciences",
+          "year": 2025,
+          "url": "https://doi.org/10.54254/2754-1169/2025.ld29809",
+          "kind": "study"
+        },
+        {
+          "title": "Wage Rigidity, Collective Bargaining, and the Minimum Wage: Evidence from French Agreement Data",
+          "publisherOrJournal": "The Review of Economics and Statistics",
+          "year": 2013,
+          "url": "https://doi.org/10.1162/rest_a_00329",
+          "kind": "study"
+        },
+        {
+          "title": "The Federal Minimum Wage, Inflation, and Employment",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 1981,
+          "url": "https://doi.org/10.3386/w0652",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty, Emmanuel Saez et Gabriel Zucman analysent l'effet régressif des baisses indifférenciées de cotisations sociales sur le financement de l'État social ; Robert Castel rappelle que les cotisations fondent la « propriété sociale » des travailleurs, tandis que David Card et Alan Krueger montrent que la compétitivité ne se réduit pas au coût du travail.",
+        "empiricalStudies": "Selon l'OFCE et l'IPP, les allègements généraux de cotisations (CICE puis bascules en baisses de charges) coûtent plus de 70 milliards d'euros par an pour un effet modéré sur l'emploi (environ 100 000 à 200 000 emplois créés à un coût unitaire élevé) et favorisent des trappes à bas salaires selon le Conseil d'analyse économique.",
+        "normativeAssessment": "Au prisme de la justice sociale et de la solidarité, réduire de 30 milliards d'euros les cotisations sociales sans compensation fiscale progressive fragilise le salaire socialisé (retraites, santé, famille) au profit d'un gain individuel limité. Une telle mesure accentue la dépendance des travailleurs aux assurances privées et accroît les inégalités de protection.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-02",
+      "theme": "Économie",
+      "title": "Instaurer un seuil « zéro cotisation » à partir de 1 623 heures par an, au lieu de 1 607. Au-delà, plus aucune cotisation sociale, ni salariale ni patronale : le salarié garde plus de 90 % du brut, seules la CSG et la CRDS restent dues, et l'exonération d'impôt sur les heures supplémentaires est maintenue. Le temps de travail est annualisé.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé d'instaurer un seuil « zéro cotisation » au-delà de 1 623 heures annuelles travaillées, permettant au salarié de conserver plus de 90 % de son salaire brut tout en annualisant le temps de travail.",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Le coût pour les finances publiques et les organismes sociaux est élevé, car l'exonération des cotisations salariales et patronales au-delà du seuil doit être compensée par le budget de l'État pour éviter de creuser le déficit social.",
+        "legalAndEU": "La mise en place de telles exonérations doit respecter le droit du travail national et les directives européennes relatives au temps de travail.",
+        "timeline": "Un horizon de mise en œuvre à moyen terme, nécessitant des négociations avec les partenaires sociaux et une législation spécifique.",
+        "concreteReality": "Cette mesure incite à l'allongement du temps de travail effectif et augmente le salaire net perçu par les heures supplémentaires, tout en modifiant en profondeur le calcul des cotisations sociales."
+      },
+      "evidenceSummary": "Les travaux de Thomas Piketty, Emmanuel Saez et Gabriel Zucman (WID.world, 2024) sur la fiscalité et les revenus analysent l'impact de la structure des prélèvements obligatoires sur la distribution des salaires et le financement de la protection sociale.",
+      "supportingEvidence": "Les partisans soutiennent que cette mesure récompense directement l'effort et le travail supplémentaire en garantissant un gain net très fort pour les salariés qui dépassent le seuil fixé.",
+      "contradictingEvidence": "Les économistes du travail et de la protection sociale soulignent le risque d'un affaiblissement durable des ressources des régimes sociaux et de potentielles distorsions dans l'organisation du temps de travail.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "The Effects of Minimum Wage Policies on Employment and Inflation",
+          "publisherOrJournal": "Advances in Economics Management and Political Sciences",
+          "year": 2025,
+          "url": "https://doi.org/10.54254/2754-1169/2025.ld29809",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Castel et Dominique Méda soulignent les risques d'une intensification du temps de travail sur la santé et la cohésion sociale ; Amartya Sen et Martha Nussbaum évaluent le temps libre comme une capabilité essentielle à l'émancipation humaine, tandis que Thomas Piketty critique les niches fiscales et sociales sur les heures supplémentaires.",
+        "empiricalStudies": "Les évaluations de l'IPP et de la DARES sur la loi TEPA (2007) et la défiscalisation des heures supplémentaires montrent un effet quasi nul sur l'emploi global, un coût budgétaire supérieur à 3 milliards d'euros par an et un risque d'éviction des embauches nouvelles au profit d'un allongement de la durée travaillée des salariés déjà en poste.",
+        "normativeAssessment": "Du point de vue de l'émancipation et de l'équité, exonérer intégralement de cotisations les heures au-delà de 1 623 heures annualisées encourage la surexploitation du temps de travail, pénalise le partage de l'emploi pour les chômeurs et assèche les recettes de la Sécurité sociale tout en creusant l'écart entre salariés à temps plein contraint et travailleurs précaires.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-03",
+      "theme": "Économie",
+      "title": "Créer un Compte social unique, sur le modèle du compte fiscal : chaque adulte disposera d'un compte retraçant toutes les aides non contributives qu'il perçoit, quelle qu'en soit l'origine. Un plafond national s'appliquera ensuite : le total ne pourra pas dépasser 70 % du SMIC net par adulte, hors handicap, dépendance et vieillesse. Ni la retraite ni le chômage n'entrent dans ce calcul.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de créer un Compte social unique regroupant toutes les aides non contributives perçues par chaque adulte et d'instaurer un plafond national fixé à 70 % du SMIC net, hors handicap, dépendance, vieillesse, retraite et chômage.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "La création du système d'information inter-administratif représente un coût initial de plusieurs centaines de millions d'euros, tandis que le plafonnement à 70 % du SMIC net vise des économies estimées entre 1 et 3 milliards d'euros par an selon le périmètre exact des aides prises en compte.",
+        "legalAndEU": "La mesure nécessite une loi ordinaire et une mise en conformité avec le RGPD pour le croisement automatisé des données sociales ; elle pourrait être contestée devant le Conseil constitutionnel au regard du onzième alinéa du Préambule de 1946 garantissant des moyens convenables d'existence.",
+        "timeline": "Le déploiement technique d'un compte social unifié reliant CAF, départements, communes et État exige 2 à 4 ans d'intégration informatique et réglementaire.",
+        "concreteReality": "Le plafonnement risque de réduire les ressources des ménages pauvres cumulant RSA, APL et aides locales, alors même que le non-recours aux prestations atteint déjà plus de 30 % selon la DREES."
+      },
+      "evidenceSummary": "Les travaux de la DREES et de l'IPP montrent que la pauvreté monétaire en France est aggravée par un fort taux de non-recours aux aides sociales plutôt que par des cumuls excessifs, lesquels restent statistiquement marginaux.",
+      "supportingEvidence": "Les partisans de la mesure soutiennent qu'un compte unifié améliore la lisibilité des transferts, lutte contre la fraude aux aides locales et garantit que les revenus du travail demeurent toujours supérieurs aux revenus d'assistance.",
+      "contradictingEvidence": "Selon la DREES et le Secours Catholique, moins de 2 % des bénéficiaires de minima sociaux approchent un cumul élevé, et un plafond à 70 % du SMIC net maintient les allocataires très en dessous du seuil de pauvreté (60 % du revenu médian).",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Loïc Wacquant analyse le glissement de l'État social vers un État disciplinaire qui surveille les pauvres ; John Rawls, avec le principe de différence, exige que les politiques publiques maximisent la situation des plus défavorisés, tandis que Nancy Fraser souligne la stigmatisation liée au ciblage et au contrôle accru des prestations.",
+        "empiricalStudies": "Les enquêtes de la DREES et de l'ONPES établissent que le non-recours au RSA dépasse 34 % et que le niveau des minima sociaux place déjà la majorité des allocataires sous le seuil de pauvreté monétaire (INSEE).",
+        "normativeAssessment": "Au regard de la justice sociale et de la dignité humaine, plafonner les aides non contributives à 70 % du SMIC net punit les ménages les plus vulnérables, notamment les familles monoparentales exposées aux coûts du logement, et renforce une logique de suspicion administrative contraire à l'émancipation.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-04",
+      "theme": "Économie",
+      "title": "Fusionner douze dispositifs en un Revenu familial de 240 euros par enfant, versé chaque mois à tous, dès le premier enfant, de la naissance à dix-huit ans. Le conditionner à une résidence régulière en France et à l'exercice d'une activité professionnelle depuis au moins cinq ans. En permettre la suspension temporaire par décision de justice en cas de défaillance éducative. Conserver les aides spécifiques pour les moins de trois ans, les parents seuls, le logement et le handicap.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de fusionner douze dispositifs familiaux en un Revenu familial universel de 240 euros par mois et par enfant dès le premier enfant, conditionné à une résidence régulière, cinq ans d'activité professionnelle et susceptible d'être suspendu en cas de défaillance éducative.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Verser 240 euros par mois à environ 13 à 14 millions d'enfants représenterait près de 38 à 40 milliards d'euros brut par an, partiellement compensés par la fusion des douze aides existantes, laissant un besoin de financement net important si les ménages modestes ne sont pas perdants.",
+        "legalAndEU": "L'exclusion des enfants dont les parents n'ont pas cinq ans d'activité professionnelle en France se heurte au principe constitutionnel d'égalité, à la Convention internationale des droits de l'enfant et au droit européen de coordination de la sécurité sociale pour les citoyens de l'UE.",
+        "timeline": "La refonte de douze prestations sociales et fiscales (quotient familial ou aides CAF) nécessiterait une loi de financement de la Sécurité sociale et une transition de 18 à 36 mois.",
+        "concreteReality": "La condition d'activité de cinq ans et la suspension judiciaire pénaliseraient directement les enfants de familles précaires, chômeurs de longue durée ou jeunes parents, augmentant le risque de pauvreté infantile."
+      },
+      "evidenceSummary": "Les études de l'IPP et de l'OFCE sur la politique familiale montrent qu'une allocation unique dès le premier enfant réduit la pauvreté si elle est universelle et inconditionnelle, mais que les conditions d'activité excluent les ménages les plus vulnérables.",
+      "supportingEvidence": "Les défenseurs de la réforme soulignent la simplification administrative majeure, la fin des effets de seuil dès le premier enfant et le soutien nataliste apporté aux classes moyennes actives.",
+      "contradictingEvidence": "La Cour des comptes et la DREES rappellent que la suspension des allocations familiales est inefficace sur l'absentéisme scolaire ou la délinquance et aggrave la précarité des enfants concernés.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen conçoit les aides à l'enfance comme un investissement dans les capabilités fondamentales qui ne doit pas dépendre du statut des parents ; Pierre Bourdieu et Robert Castel montrent comment la précarité familiale reproduit les inégalités scolaires et sociales lorsque la protection est conditionnelle.",
+        "empiricalStudies": "Selon l'INSEE et l'IPP, le taux de pauvreté des enfants atteint environ 20 % en France ; les évaluations des dispositifs de suspension d'allocations (type loi Ciotti de 2010, abrogée en 2013) n'ont démontré aucun effet positif sur l'assiduité scolaire selon la DEPP et la Cour des comptes.",
+        "normativeAssessment": "Si le principe d'une allocation substantielle dès le premier enfant peut favoriser l'égalité des chances, le conditionner à cinq ans d'activité professionnelle et le soumettre à une sanction judiciaire transforme un droit de l'enfant en privilège méritocratique et aggrave l'injustice subie par les plus pauvres.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-05",
+      "theme": "Institutions & société",
+      "title": "Ouvrir le référendum législatif à tout sujet, sans exception. Seule la révision constitutionnelle restera hors de sa portée et continuera de suivre la procédure de l'article 89. La loi adoptée par référendum sera à l'abri de toute remise en cause par un juge, quel qu'il soit, sur le fondement de tout texte, quel qu'il soit.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé d'ouvrir le référendum législatif à tout sujet sans exception, à l'exception des révisions constitutionnelles, et de soustraire la loi ainsi adoptée à tout contrôle juridictionnel.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "L'organisation régulière de référendums engendre des coûts logistiques et d'organisation publique comparables à ceux des scrutins nationaux.",
+        "legalAndEU": "Cette mesure implique une révision constitutionnelle profonde (notamment de l'article 11 ou de la création d'un nouveau dispositif) et pose la question de la compatibilité avec le contrôle de constitutionnalité et les traités européens.",
+        "timeline": "Un horizon de mise en œuvre à moyen terme (1 à 2 ans), soumis à l'adoption d'une réforme constitutionnelle.",
+        "concreteReality": "L'absence de contrôle juridictionnel sur les lois référendaires modifierait radicalement l'équilibre des pouvoirs en donnant une primauté absolue au législateur référendaire sur les normes constitutionnelles et conventionnelles existantes."
+      },
+      "evidenceSummary": "Les travaux sur la démocratie participative et délibérative (tels que ceux de Dimitri Courant, 2021, ou Harry Brighouse et Marc Fleurbaey, 2010) analysent l'impact institutionnel de l'extension des outils de démocratie directe.",
+      "supportingEvidence": "Les partisans de cette proposition estiment qu'elle redonne le dernier mot aux citoyens et renforce la vitalité démocratique en contournant les blocages institutionnels ou technocratiques.",
+      "contradictingEvidence": "Les constitutionnalistes avertissent que supprimer tout contrôle de constitutionnalité sur des lois adoptées par référendum fragilise la protection des droits fondamentaux des minorités et rompt la hiérarchie des normes.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Democracy and Proportionality",
+          "publisherOrJournal": "Journal of Political Philosophy",
+          "year": 2010,
+          "url": "https://doi.org/10.1111/j.1467-9760.2008.00316.x",
+          "kind": "study"
+        },
+        {
+          "title": "Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy?",
+          "publisherOrJournal": "Frontiers in Political Science",
+          "year": 2021,
+          "url": "https://doi.org/10.3389/fpos.2020.591983",
+          "kind": "study"
+        },
+        {
+          "title": "Descriptive representation in the British Columbia Citizens' Assembly",
+          "publisherOrJournal": "Designing Deliberative Democracy",
+          "year": 2008,
+          "url": "https://doi.org/10.1017/cbo9780511491177.007",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas et John Rawls insistent sur le fait que la démocratie délibérative exige le respect des droits fondamentaux et des minorités contre la tyrannie de la majorité ; Dominique Rousseau souligne le rôle indispensable du juge constitutionnel comme gardien des libertés face au pouvoir majoritaire.",
+        "empiricalStudies": "Les travaux comparatifs de science politique (OCDE, Commission de Venise) montrent que les référendums sans contrôle de constitutionnalité ni délibération citoyenne encadrée (comme les conventions citoyennes) exposent les droits fondamentaux à des reculs brutaux.",
+        "normativeAssessment": "Élargir le référendum peut accroître la participation populaire, mais soustraire la loi référendaire à tout contrôle juridictionnel au nom d'une souveraineté absolue menace les droits humains, la protection des minorités et les engagements écologiques internationaux.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-06",
+      "theme": "Institutions & société",
+      "title": "Introduire à l'article 62 de la Constitution une procédure de « dernier mot démocratique » : lorsque le Conseil constitutionnel censurera une loi, le Président de la République pourra en appeler au peuple, ou au Congrès, pour désavouer cette décision et l'autoriser à promulguer la loi",
+      "summary": "Dans le programme de Bruno Retailleau, il est introduit une procédure de « dernier mot démocratique » permettant au Président de la République de soumettre au peuple ou au Congrès une loi censurée par le Conseil constitutionnel pour pouvoir la promulguer.",
+      "searchQuery": "introduire article constitution procédure dernier",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "L'organisation éventuelle de référendums d'appel au peuple engendre des coûts logistiques similaires à ceux des autres consultations nationales.",
+        "legalAndEU": "Cette réforme nécessite une révision constitutionnelle majeure de l'article 62 de la Constitution, qui définit actuellement l'autorité des décisions du Conseil constitutionnel.",
+        "timeline": "Un horizon de mise en œuvre à moyen terme (1 à 2 ans), dépendant d'une modification de la Constitution.",
+        "concreteReality": "Elle modifie fondamentalement l'équilibre institutionnel de la Ve République en subordonnant le contrôle de constitutionnalité à la volonté politique ou populaire majoritaire."
+      },
+      "evidenceSummary": "Les analyses institutionnelles, telles que celles de l'Institut Jacques Delors (2024) ou les études sur les constitutions européennes (Kaarlo Heikki Tuori, 2012), soulignent le rôle crucial des juridictions constitutionnelles dans l'État de droit.",
+      "supportingEvidence": "Les partisans de la mesure estiment qu'elle remet la démocratie au-dessus du gouvernement des juges en permettant au peuple ou à ses représentants de surmonter une censure constitutionnelle.",
+      "contradictingEvidence": "Les constitutionnalistes avertissent qu'une telle disposition vide de sa substance la fonction protectrice du Conseil constitutionnel et fragilise l'État de droit en permettant de contourner les normes fondamentales.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+          "publisherOrJournal": "Institut Jacques Delors",
+          "year": 2024,
+          "url": "https://www.institutdelors.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "La Constitution économique parmi les Constitutions européennes",
+          "publisherOrJournal": "Revue internationale de droit économique",
+          "year": 2012,
+          "url": "https://doi.org/10.3917/ride.254.0559",
+          "kind": "study"
+        },
+        {
+          "title": "Les ressources naturelles dans les constitutions des États d’Afrique noire francophone",
+          "publisherOrJournal": "Revue juridique et politique en Afrique",
+          "year": 2026,
+          "url": "https://doi.org/10.3917/rjpa.010.0119",
+          "kind": "study"
+        },
+        {
+          "title": "L'illuminisme dans un protestantisme de constitution récente (Brésil) (second et dernier article)",
+          "publisherOrJournal": "Revue de l'histoire des religions",
+          "year": 1952,
+          "url": "https://doi.org/10.3406/rhr.1952.5868",
+          "kind": "study"
+        },
+        {
+          "title": "Statuts du 5 octobre 1948, révisés le 22 octobre 1996 et amendés en dernier lieu le 13 décembre 2023 (comprenant les Règles de procédure du Congrès mondial de la nature, amendés en dernier lieu le 13 décembre 2023) et règlement révisé le 22 octobre 1996 et amendé en dernier lieu le 9 mai 2025",
+          "publisherOrJournal": "IUCN",
+          "year": 2025,
+          "url": "https://doi.org/10.2305/vkxs8804",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Montesquieu et John Rawls fondent l'État de droit sur la séparation des pouvoirs et la protection constitutionnelle des libertés égales pour tous ; à l'inverse, les théoriciens du constitutionnalisme populaire comme Jeremy Waldron relativisent le contrôle judiciaire, mais le mécanisme proposé donne au seul exécutif l'initiative de contourner le Conseil constitutionnel.",
+        "empiricalStudies": "L'analyse comparée des démocraties européennes (Commission de Venise, Conseil d'État) indique que permettre à l'exécutif de faire annuler une censure constitutionnelle affaiblit l'indépendance de la justice et rapproche le régime des dérives illibérales observées en Europe centrale.",
+        "normativeAssessment": "Donner au Président de la République le pouvoir de faire désavouer le Conseil constitutionnel rompt l'équilibre des pouvoirs, fragilise les garanties sociales et environnementales inscrites dans le bloc de constitutionnalité et menace l'émancipation juridique des citoyens face à l'arbitraire exécutif.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-07",
+      "theme": "Institutions & société",
+      "title": "Introduire dans la Constitution une clause de sauvegarde nationale. Lorsqu'une interprétation jurisprudentielle d'un traité international fera obstacle à une loi que les Français ont souhaitée, le peuple par référendum, ou le Parlement par une loi organique, pourra faire primer la loi française sur cette interprétation. La décision relèvera de la procédure applicable aux lois organiques, contrôle de constitutionnalité compris par la voie parlementaire.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé d'inscrire dans la Constitution une « clause de sauvegarde nationale » permettant au peuple par référendum ou au Parlement par loi organique de faire primer la loi française sur l'interprétation jurisprudentielle d'un traité international.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "La réforme n'a pas de coût budgétaire direct, mais expose l'État français à des astreintes financières de la Cour de justice de l'Union européenne (CJUE) et à des condamnations devant la Cour européenne des droits de l'homme (CEDH).",
+        "legalAndEU": "Elle nécessite une révision constitutionnelle (article 89) et entre en contradiction frontale avec le principe de primauté du droit de l'Union européenne (arrêt Costa c/ ENEL) ainsi qu'avec la Convention européenne des droits de l'homme.",
+        "timeline": "Une révision constitutionnelle suivie de lois organiques prendrait au minimum 12 à 24 mois, mais déclencherait immédiatement des procédures d'infraction européennes.",
+        "concreteReality": "Les juridictions nationales se retrouveraient prises entre l'obligation d'appliquer la clause nationale et leurs obligations européennes, créant une insécurité juridique majeure pour les citoyens et les entreprises."
+      },
+      "evidenceSummary": "La doctrine juridique (Conseil d'État, Commission européenne) confirme qu'aucun État membre ne peut unilatéralement écarter l'interprétation des traités par la CJUE ou la CEDH sans remettre en cause son appartenance à l'ordre juridique européen.",
+      "supportingEvidence": "Les promoteurs de la clause invoquent la souveraineté démocratique et citent des réserves d'identité constitutionnelle formulées par la Cour de Karlsruhe en Allemagne pour justifier un verrou national.",
+      "contradictingEvidence": "Les juristes européens soulignent que la Cour constitutionnelle allemande n'a jamais donné au gouvernement ou au Parlement le droit d'écarter au cas par cas les droits fondamentaux garantis par la CEDH ou les traités.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas défend un constitutionnalisme post-national garantissant les droits sociaux et humains au-delà des frontières ; Mireille Delmas-Marty montre comment l'articulation des ordres juridiques protège les plus vulnérables contre les replis souverainistes.",
+        "empiricalStudies": "Les précédents hongrois et polonais documentés par la Commission européenne et la CJUE montrent que la remise en cause unilatérale de la primauté des traités entraîne des sanctions financières (gel de fonds européens) et un recul mesurable de l'État de droit.",
+        "normativeAssessment": "Derrière l'invocation de la souveraineté, cette clause vise à contourner les protections européennes des droits humains, des migrants et de l'environnement, affaiblissant l'universalité des droits et la coopération internationale indispensable face aux crises écologiques.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-08",
+      "theme": "Institutions & société",
+      "title": "Expliciter dans la Constitution la portée du principe de laïcité, en posant que nul ne peut invoquer son origine ou ses convictions religieuses pour s'exonérer de la règle commune. Cette définition constitutionnelle permettra d'étendre par la loi la neutralité du service public aux usagers, et de sécuriser la possibilité d'organiser des événements festifs s'inscrivant dans la tradition judéo-chrétienne de la France.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé d'inscrire dans la Constitution que nul ne peut invoquer ses convictions religieuses pour déroger à la règle commune, d'étendre la neutralité du service public aux usagers et de sécuriser l'organisation d'événements festifs liés à la tradition judéo-chrétienne.",
+      "searchQuery": "expliciter constitution portée principe laïcité",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Aucun impact budgétaire direct, hors coûts potentiels de contentieux administratifs et de formation des agents publics à de nouvelles règles de contrôle des usagers.",
+        "legalAndEU": "La modification de la laïcité pour restreindre la liberté de religion des usagers des services publics et privilégier explicitement une « tradition judéo-chrétienne » se heurte à la loi de 1905, à l'article 1er de la Constitution et à l'article 9 de la CEDH.",
+        "timeline": "Exige une révision constitutionnelle via l'article 89 (vote concordant des deux assemblées puis référendum ou Congrès), difficile à obtenir à court terme.",
+        "concreteReality": "Étendre la neutralité aux usagers des services publics (hôpitaux, mairies, universités, transports) poserait d'immenses difficultés pratiques d'application et risquerait d'exclure certaines femmes ou croyants de l'accès aux droits."
+      },
+      "evidenceSummary": "Selon le Conseil d'État et les juristes de la laïcité (Jean Baubérot, Patrick Weil), la loi de 1905 garantit la neutralité de l'État et de ses agents précisément pour protéger la liberté de conscience et d'expression des usagers.",
+      "supportingEvidence": "Les partisans y voient un rempart contre le communautarisme, les revendications religieuses dans les services publics et la disparition de traditions culturelles locales comme les crèches de Noël.",
+      "contradictingEvidence": "Les travaux juridiques et sociologiques montrent qu'imposer la neutralité aux usagers renverse le principe de 1905 et crée une rupture d'égalité en favorisant une tradition religieuse particulière dans l'espace public.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean Baubérot et Émile Poulat rappellent que la laïcité républicaine repose sur la neutralité de la puissance publique et non sur l'invisibilisation des croyances des citoyens ; Nancy Fraser souligne comment la reconnaissance culturelle asymétrique produit des injustices de statut envers les minorités.",
+        "empiricalStudies": "Les rapports de la CNCDH et du Défenseur des droits documentent que les restrictions vestimentaires ou religieuses ciblant les usagers accroissent le sentiment de discrimination et le renoncement à certains services publics ou activités associatives.",
+        "normativeAssessment": "Cette réécriture constitutionnelle dénature la laïcité émancipatrice de 1905 en associant un contrôle accru des usagers minoritaires à une reconnaissance privilégiée d'une tradition majoritaire, ce qui porte atteinte à l'égalité de citoyenneté et à la liberté de conscience.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-09",
+      "theme": "Écologie",
+      "title": "Supprimer le principe de précaution tel qu'il figure dans la Charte de l'environnement, par une révision constitutionnelle soumise au référendum. Abandonner sur les produits phytosanitaires les trajectoires arbitraires, à commencer par l'objectif uniforme de réduction de 50 % fixé par Ecophyto 2030, au profit d'une logique d'autorisation au cas par cas, fondée sur l'analyse scientifique des risques et des bénéfices.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de supprimer le principe de précaution de la Charte de l'environnement par voie référendaire et d'abandonner les objectifs uniformes de réduction des produits phytosanitaires au profit d'une analyse au cas par cas.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Cette mesure n'entraîne pas de coût budgétaire direct et peut même réduire les dépenses administratives liées à l'application de certains plans nationaux.",
+        "legalAndEU": "Une révision constitutionnelle par référendum est requise pour modifier la Charte de l'environnement, tout en devant concilier ces choix avec les directives européennes sur les pesticides et l'environnement.",
+        "timeline": "Un horizon de mise en œuvre à moyen terme (1 à 2 ans), dépendant de l'organisation d'un référendum.",
+        "concreteReality": "Le passage à une logique d'autorisation au cas par cas modifierait les conditions de mise sur le marché des produits agricoles, suscitant des débats sur la protection sanitaire et environnementale."
+      },
+      "evidenceSummary": "Les scénarios de l'ADEME (Transitions 2050) et les travaux du GIEC (2022) soulignent l'importance de la gestion des risques environnementaux et de la réduction des intrants chimiques pour la préservation des écosystèmes.",
+      "supportingEvidence": "Les partisans de la mesure estiment que le principe de précaution est devenu un frein paralysant pour l'innovation, l'agriculture et la recherche scientifique, et qu'il doit être remplacé par une gestion rationnelle fondée sur la science.",
+      "contradictingEvidence": "Les organisations environnementales et scientifiques rappellent que le principe de précaution est une garantie essentielle face aux risques irréversibles pour la santé publique et la biodiversité.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Democracy and Proportionality",
+          "publisherOrJournal": "Journal of Political Philosophy",
+          "year": 2010,
+          "url": "https://doi.org/10.1111/j.1467-9760.2008.00316.x",
+          "kind": "study"
+        },
+        {
+          "title": "Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy?",
+          "publisherOrJournal": "Frontiers in Political Science",
+          "year": 2021,
+          "url": "https://doi.org/10.3389/fpos.2020.591983",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hans Jonas, avec le « principe responsabilité », et Bruno Latour montrent que l'incertitude scientifique face aux dommages irréversibles sur le vivant impose la prudence ; Karl Polanyi avertit contre la marchandisation sans frein de la nature et de la santé humaine.",
+        "empiricalStudies": "L'expertise collective INSERM (2021) établit des présomptions fortes de liens entre exposition aux pesticides et pathologies graves (lymphomes, maladie de Parkinson, troubles du développement) ; l'EFSA et l'INRAE documentent l'effondrement de la biodiversité des insectes et des oiseaux en milieu agricole.",
+        "normativeAssessment": "Supprimer le principe de précaution de la Constitution et abandonner l'objectif de réduction des pesticides sacrifie la santé des travailleurs agricoles, des riverains et l'intégrité des écosystèmes au profit de rendements agro-industriels de court terme, en contradiction totale avec la justice écologique.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-10",
+      "theme": "Écologie",
+      "title": "Fixer d'emblée un horizon de 80 ans. Les contrôles décennaux de l'autorité de sûreté ne disparaissent pas, mais leur rôle change : au lieu de décider si la centrale peut survivre dix ans de plus, ils vérifient qu'elle reste sur la trajectoire prévue. Aujourd'hui on investit pour dix ans en espérant continuer. Demain on investira pour quatre-vingts.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de fixer d'emblée un horizon d'exploitation de 80 ans pour les réacteurs nucléaires existants, en transformant les contrôles décennaux de l'autorité de sûreté en vérifications de trajectoire plutôt qu'en autorisations de prolongation.",
+      "searchQuery": "fixer emblée horizon contrôles décennaux",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Prolonger le parc jusqu'à 80 ans nécessite des investissements de maintenance lourde (Grand Carénage étendu) chiffrés en dizaines de milliards d'euros, mais reste généralement moins coûteux par MWh que la construction de réacteurs neufs selon la Cour des comptes.",
+        "legalAndEU": "La mesure exige une modification du Code de l'environnement et du rôle de l'ASNR (ex-ASN/IRSN), tout en devant respecter les directives européennes Euratom sur la sûreté nucléaire et l'indépendance de l'autorité de contrôle.",
+        "timeline": "Le cadre législatif peut être voté en 12 mois, mais la validation technique de l'aptitude des cuves et enceintes de confinement au-delà de 60 ans s'étale sur les décennies 2030-2050.",
+        "concreteReality": "Les experts techniques soulignent que la durée de vie des composants non remplaçables (cuve du réacteur, enceinte béton) dépend de leur vieillissement physique réel et ne peut être garantie a priori par décret politique."
+      },
+      "evidenceSummary": "Les rapports de la Cour des comptes, de RTE (Futurs énergétiques 2050) et de l'ASN soulignent que la prolongation des réacteurs existants est économiquement compétitive pour la décarbonation si la sûreté reste strictement vérifiée réacteur par réacteur.",
+      "supportingEvidence": "Aux États-Unis, la NRC a déjà accordé des licences jusqu'à 80 ans pour plusieurs réacteurs à eau pressurisée, et RTE souligne le besoin d'électricité bas-carbone pilotable d'ici 2050.",
+      "contradictingEvidence": "L'IRSN et les experts indépendants rappellent que le parc français présente des spécificités (corrosion sous contrainte, vieillissement des cuves) qui interdisent de réduire le pouvoir décisionnel de l'autorité de sûreté.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Ulrich Beck analyse la « société du risque » et la nécessité d'institutions de contrôle indépendantes pour les technologies à haut potentiel de catastrophe ; Elinor Ostrom et Jean-Baptiste Fressoz insistent sur la gouvernance démocratique et transparente des infrastructures énergétiques.",
+        "empiricalStudies": "Les scénarios de RTE (2021) montrent que la prolongation des réacteurs jusqu'à 60 ans réduit le coût du système électrique bas-carbone, mais la Cour des comptes (2020) et l'ASN rappellent que l'indépendance des revues décennales conditionne l'acceptabilité et la sûreté.",
+        "normativeAssessment": "Si la prolongation sûre du parc existant peut contribuer à la décarbonation, affaiblir le pouvoir de décision de l'autorité de sûreté en fixant politiquement un horizon de 80 ans subordonne la sécurité des populations et des travailleurs du nucléaire à des impératifs industriels.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "retailleau-11",
+      "theme": "Écologie",
+      "title": "Veiller à l'avancement des six EPR2, dont le premier doit être mis en service d'ici 2038, et construire une filière nucléaire européenne fondée sur la modularité des composants et la stabilisation de leur conception, pour que chaque réacteur bénéficie de l'expérience du précédent. Si l'avancement des six premiers est satisfaisant, confirmer la commande de huit EPR2 supplémentaires dès les deux premières années du mandat.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de sécuriser la construction des six premiers réacteurs EPR2 (premier raccordement visé d'ici 2038), de structurer une filière nucléaire européenne modulaire et de confirmer dès les deux premières années du mandat une commande de huit EPR2 supplémentaires.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Le coût des six premiers EPR2 est estimé par EDF et la Cour des comptes à au moins 67,4 milliards d'euros (euros 2020, hors financement), et 14 EPR2 engageraient plus de 140 à 160 milliards d'euros d'investissements publics et garantis.",
+        "legalAndEU": "Le financement public massif de nouveaux réacteurs nécessite une notification et une approbation de la Commission européenne au titre des aides d'État, comme pour le projet tchèque Dukovany ou Hinkley Point C.",
+        "timeline": "Le premier EPR2 ne devrait pas produire d'électricité avant 2038 au plus tôt ; engager 8 réacteurs supplémentaires dès 2027-2029 suppose une montée en charge industrielle sans précédent de la filière.",
+        "concreteReality": "La filière nucléaire française souffre encore de pénuries de soudeurs, d'ingénieurs et de retards de chaîne d'approvisionnement documentés sur Flamanville 3 et Hinkley Point C."
+      },
+      "evidenceSummary": "La Cour des comptes (2025) et les rapports de RTE soulignent le besoin de capacités pilotables bas-carbone à long terme, mais alertent sur les dérapages récurrents de coûts et de délais du programme EPR2.",
+      "supportingEvidence": "L'effet de série, la standardisation du design et le partage d'expérience en Europe peuvent réduire les coûts unitaires et sécuriser la souveraineté électrique face à l'électrification des usages.",
+      "contradictingEvidence": "La Cour des comptes (janvier 2025) a pointé l'absence de financement bouclé pour les six premiers EPR2 et le risque d'éviction budgétaire au détriment des énergies renouvelables et de la rénovation thermique immédiatement disponibles.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato analyse le rôle de l'État entrepreneur dans le financement de grandes infrastructures bas-carbone de long terme ; à l'inverse, Amory Lovins et Jason Hickel soulignent que les mégaprojets centralisés et lents détournent des capitaux de la sobriété et des renouvelables rapides à déployer.",
+        "empiricalStudies": "Selon la Cour des comptes (2025) et le GIEC (AR6), le coût actualisé de l'électricité (LCOE) du solaire et de l'éolien a chuté de plus de 70-85 % en dix ans alors que les réacteurs européens récents ont connu des surcoûts de 300 à 400 %, tandis que RTE note l'utilité d'un socle nucléaire pour la stabilité du réseau.",
+        "normativeAssessment": "Engager quatorze EPR2 avant même d'avoir sécurisé le financement et la maîtrise industrielle des six premiers fait peser un risque financier majeur sur les générations futures et risque de ralentir la réduction immédiate des émissions d'ici 2035 par effet d'éviction budgétaire.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "retailleau-12",
+      "theme": "Europe",
+      "title": "Faire interdiction au Parlement, aux juridictions et à toute administration d'appliquer les règlements, les directives et les jurisprudences de la Cour de justice de l'Union dans deux cas seulement : lorsqu'ils sont contraires à la Constitution, et lorsqu'ils sortent du champ de compétences que les traités reconnaissent à l'Union. Poser sans ambiguïté que le Conseil constitutionnel est compétent pour vérifier que les institutions européennes respectent les limites fixées par les traités.",
+      "summary": "Dans le programme de Bruno Retailleau, il est prévu d'interdire au Parlement, aux juridictions et aux administrations d'appliquer les normes de l'Union européenne lorsqu'elles sont contraires à la Constitution ou hors des compétences des traités.",
+      "searchQuery": "interdiction parlement juridictions toute administration",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "La mesure n'a pas de coût budgétaire direct, mais des conséquences économiques indirectes majeures en cas de contentieux avec l'Union européenne.",
+        "legalAndEU": "Cette disposition contrevient directement au principe de primauté du droit de l'Union européenne tel qu'établi par la Cour de justice de l'Union européenne (CJUE), plaçant la France en situation de rupture conventionnelle.",
+        "timeline": "Un horizon de mise en œuvre à moyen terme, nécessitant une révision constitutionnelle unilatérale.",
+        "concreteReality": "Une telle mesure risquerait d'enclencher une crise institutionnelle européenne majeure, des procédures d'infraction et de perturber le fonctionnement du marché unique pour les entreprises françaises."
+      },
+      "evidenceSummary": "Les rapports de l'Institut Jacques Delors (2024) sur la gouvernance de l'UE soulignent l'interdépendance juridique et le caractère indispensable du respect du droit européen pour le bon fonctionnement du marché intérieur.",
+      "supportingEvidence": "Les partisans de cette mesure soutiennent qu'elle est nécessaire pour restaurer la souveraineté nationale et démocratique face à ce qu'ils qualifient d'activisme juridictionnel européen.",
+      "contradictingEvidence": "Les spécialistes du droit européen rappellent que la primauté du droit de l'UE est la pierre angulaire de l'intégration européenne et que son rejet unilatéral équivaudrait de facto à une sortie partielle ou totale des règles communes.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+          "publisherOrJournal": "Institut Jacques Delors",
+          "year": 2024,
+          "url": "https://www.institutdelors.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "Reddition de comptes et Parlement",
+          "publisherOrJournal": "Revue française d administration publique",
+          "year": 2017,
+          "url": "https://doi.org/10.3917/rfap.160.1257",
+          "kind": "study"
+        },
+        {
+          "title": "Les victimes devant les juridictions pénales internationales.",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2011,
+          "url": "https://doi.org/10.70675/9d8285a7zb654z46d3z9560zcc238ed0e7db",
+          "kind": "study"
+        },
+        {
+          "title": "Placcart et ordonnance…contenant interdiction et deffence de toute monnoye d'argent…n'estant de la forge et coing de sa Maiesté, [1571]",
+          "publisherOrJournal": "The Plantin Press Online",
+          "year": 2023,
+          "url": "https://doi.org/10.1163/9789004525863-cp013489",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hans Kelsen et Jürgen Habermas montrent que la cohérence d'un ordre juridique européen repose sur une hiérarchie des normes partagée et un contrôle juridictionnel indépendant ; Dani Rodrik théorise le « trilemme de l'économie mondiale » entre intégration économique, État-nation et démocratie.",
+        "empiricalStudies": "Les analyses du Conseil d'État et des instituts économiques (CEPII, Bruegel) montrent que la fragmentation du marché unique par la non-application sélective des directives expose un État à des sanctions financières journalières de la CJUE et à une fuite des investissements et coopérations industrielles.",
+        "normativeAssessment": "Si la critique de la gouvernance technocratique européenne est légitime, interdire unilatéralement aux juges et administrations d'appliquer le droit européen (y compris les protections sociales, environnementales et des travailleurs détachés) affaiblit la coopération solidaire en Europe au profit d'un unilatéralisme juridiquement risqué.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-13",
+      "theme": "Europe",
+      "title": "Porter au niveau européen l'imposition systématique de clauses de réciprocité dans tous les accords commerciaux. Changer la doctrine des contrôles : ils seront réalisés prioritairement sur le marché, au point de vente, avec une remontée de responsabilité jusqu'à l'importateur. À effectifs constants, au moins la moitié des contrôles portera sur les produits importés. Renforcer le mécanisme d'ajustement carbone aux frontières et l'étendre aux produits transformés. Mobiliser la commande publique comme levier industriel, sur des critères compatibles avec le droit européen.",
+      "summary": "Dans le programme de Bruno Retailleau, il est préconisé d'imposer des clauses de réciprocité dans tous les accords commerciaux européens, de renforcer les contrôles aux frontières sur les produits importés et de mobiliser la commande publique sur des critères industriels.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "La mise en place de contrôles renforcés aux points de vente et sur les importations nécessite des redéploiements ou des renforcements d'effectifs pour les services sanitaires et douaniers.",
+        "legalAndEU": "Ces mesures nécessitent d'être négociées et adoptées au niveau de l'Union européenne pour être compatibles avec le droit du marché unique et les règles de l'Organisation mondiale du commerce (OMC).",
+        "timeline": "Un horizon de mise en œuvre à moyen ou long terme, tributaire des négociations complexes entre les États membres de l'UE.",
+        "concreteReality": "Elles visent à protéger les producteurs locaux contre la concurrence internationale jugée déloyale tout en favorisant la réindustrialisation par la commande publique."
+      },
+      "evidenceSummary": "Les rapports et analyses de l'ADEME (2022) ainsi que les données macroéconomiques internationales rappellent les défis liés à l'empreinte carbone des importations et à la structuration des chaînes de valeur mondiales.",
+      "supportingEvidence": "Les partisans de cette politique affirment qu'elle est indispensable pour rétablir une concurrence équitable pour les agriculteurs et les industriels européens face à des pays tiers aux normes moins strictes.",
+      "contradictingEvidence": "Les économistes du commerce international rappellent le risque de mesures de rétorsion de la part des partenaires commerciaux de l'UE et de pressions haussières sur les prix de certains produits importés.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi et Dani Rodrik soulignent que le libre-échange non régulé détruit les protections sociales et écologiques ; Thomas Piketty propose un « social-fédéralisme » conditionnant les accords commerciaux à des normes climatiques, fiscales et sociales contraignantes.",
+        "empiricalStudies": "Les travaux du CEPII et de l'OFCE sur le Mécanisme d'ajustement carbone aux frontières (MACF) et les clauses miroirs montrent que leur extension aux produits transformés et le renforcement des contrôles aux frontières réduisent les fuites de carbone et le dumping environnemental et social.",
+        "normativeAssessment": "Imposer des clauses de réciprocité environnementales et sanitaires dans les échanges commerciaux, étendre le mécanisme carbone aux produits transformés et mobiliser la commande publique vont dans le sens d'une écologie protectrice et d'une justice sociale internationale contre le dumping, sous réserve de ne pas pénaliser les pays du Sud sans transferts de technologies.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "retailleau-14",
+      "theme": "Europe",
+      "title": "S'opposer totalement à l'European Grid Package et exiger le respect strict des traités, qui reconnaissent à chaque État le droit souverain de déterminer son mix énergétique. Constituer une coalition d'États favorables au nucléaire pour imposer la neutralité technologique, s'opposer au Conseil européen à tout projet portant atteinte à notre souveraineté énergétique, et saisir la Cour de justice de l'Union lorsque la Commission excédera ses compétences.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de s'opposer à l'European Grid Package, de défendre la souveraineté des États membres sur leur mix énergétique, de former une coalition pro-nucléaire pour la neutralité technologique et de saisir la CJUE en cas d'excès de compétence de la Commission.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Pas de coût budgétaire direct pour l'action diplomatique et contentieuse, mais le refus d'intégrer certains mécanismes européens d'interconnexion pourrait priver la France de subventions du Mécanisme pour l'interconnexion en Europe (MIE).",
+        "legalAndEU": "L'article 194 du TFUE reconnaît le droit de chaque État membre à déterminer son mix énergétique, ce qui offre une base juridique solide pour contester des actes de la Commission jugés intrusifs, même si la régulation des réseaux transfrontaliers relève de compétences partagées.",
+        "timeline": "Action diplomatique immédiate dès la prise de fonction au Conseil européen ; les recours éventuels devant la CJUE prennent 18 à 36 mois.",
+        "concreteReality": "La France bénéficie déjà largement des interconnexions électriques européennes pour exporter ses excédents nucléaires ou importer lors des pics hivernaux, ce qui impose un équilibre entre souveraineté et coopération réseau."
+      },
+      "evidenceSummary": "Les études de RTE et de l'ACER soulignent que les interconnexions européennes économisent plusieurs milliards d'euros par an en sécurité d'approvisionnement, tout en confirmant que l'article 194 TFUE protège le choix national du mix électrique.",
+      "supportingEvidence": "La formation de l'Alliance du nucléaire (12 à 14 États membres) a déjà permis d'intégrer le nucléaire dans la taxonomie verte européenne et le Net-Zero Industry Act au nom de la neutralité technologique.",
+      "contradictingEvidence": "Les économistes de l'énergie (Bruegel, IDDRI) rappellent que bloquer la planification coordonnée des réseaux européens ralentit l'intégration des énergies renouvelables et accroît le coût global de la transition en Europe.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom montre que la gestion efficace des biens communs, tels que les réseaux électriques européens, exige une gouvernance polycentrique coopérative plutôt qu'un repli purement national ; Jean Pisani-Ferry insiste sur la coordination européenne pour minimiser le coût de la décarbonation.",
+        "empiricalStudies": "Selon RTE et l'Agence européenne de coopération des régulateurs de l'énergie (ACER), l'intégration des marchés et des réseaux électriques européens génère environ 34 milliards d'euros de gains annuels de bien-être social en Europe en lissant les pointes et en réduisant le recours aux centrales fossiles.",
+        "normativeAssessment": "Défendre la neutralité technologique en faveur d'énergies bas-carbone est défendable, mais s'opposer frontalement à la planification européenne des réseaux électriques risque de freiner la solidarité énergétique continentale et l'essor des renouvelables indispensables à l'urgence climatique.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "retailleau-15",
+      "theme": "Éducation",
+      "title": "Supprimer la carte scolaire et mettre fin à la règle non écrite du 80-20, qui bride depuis quarante ans un enseignement de plus en plus demandé. Réaffirmer la liberté de choisir comme la liberté constitutionnelle qu'elle est. Rendre aux parents qui le souhaitent la liberté d'instruire leur enfant en famille jusqu'à six ans.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de supprimer la carte scolaire, d'abandonner la règle non écrite du 80-20 concernant l'enseignement privé, et de rétablir la liberté d'instruction en famille jusqu'à six ans.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "La suppression de la carte scolaire et la modification du financement de l'enseignement privé nécessitent une réévaluation des flux de subventions publiques aux établissements sous et hors contrat.",
+        "legalAndEU": "La liberté d'enseignement est un principe fondamental reconnu par les lois de la République (PFRLR), ce qui rend la mesure conforme au droit constitutionnel national.",
+        "timeline": "Un horizon de mise en œuvre à court ou moyen terme via un projet de loi ordinaire sur l'éducation.",
+        "concreteReality": "La fin de la carte scolaire pourrait modifier la mixité sociale dans les établissements publics selon les stratégies d'évitement des familles, tandis que l'élargissement de l'instruction en famille concernerait un nombre restreint de foyers."
+      },
+      "evidenceSummary": "Les travaux en économie de l'éducation (notamment Antoine Bozio et Julien Grenet, 2010) étudient l'impact de l'assouplissement de la carte scolaire sur la ségrégation résidentielle et sociale dans les collèges et lycées.",
+      "supportingEvidence": "Les partisans de la mesure font valoir qu'elle consacre la liberté de choix des parents pour l'éducation de leurs enfants et met fin à une contrainte bureaucratique inefficace.",
+      "contradictingEvidence": "Les études empiriques montrent souvent que l'abolition totale de la carte scolaire tend à accentuer l'entre-soi social et scolaire au détriment des élèves issus des milieux modestes.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Cross-country evidence on teacher performance pay",
+          "publisherOrJournal": "Economics of Education Review",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.econedurev.2010.12.008",
+          "kind": "study"
+        },
+        {
+          "title": "How to pay for public education",
+          "publisherOrJournal": "Theory and Research in Education",
+          "year": 2014,
+          "url": "https://doi.org/10.1177/1477878513517344",
+          "kind": "study"
+        },
+        {
+          "title": "Teacher Pay, Class Size and Local Governments: Evidence from the Latvian Reform",
+          "publisherOrJournal": "Elsevier BV",
+          "year": 2021,
+          "url": "https://doi.org/10.2139/ssrn.1704264",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron ont démontré comment l'école reproduit les inégalités sociales lorsque les choix des familles dotées en capital culturel concentrent les ressources dans certains établissements ; François Dubet montre que la suppression de la carte scolaire accroît la ségrégation sociale et ethnique.",
+        "empiricalStudies": "Les études de la DEPP et de l'IPP sur l'assouplissement de la carte scolaire (2007) et le financement public-privé (règle des 80-20) montrent que la libéralisation du choix scolaire profite majoritairement aux familles favorisées, accentue la fuite des élèves aisés hors des collèges populaires et creuse les écarts de niveau entre établissements.",
+        "normativeAssessment": "Supprimer la carte scolaire, lever le plafond de financement du privé (80-20) et faciliter l'instruction en famille jusqu'à 6 ans détruit la mixité sociale, affaiblit l'école publique commune et prive les enfants les plus vulnérables d'un creuset d'émancipation égalitaire.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-16",
+      "theme": "Éducation",
+      "title": "Créer 1 000 établissements publics innovants d'ici 2032, écoles, collèges et lycées, dans les villes comme dans les campagnes et les quartiers. Créés par contrat de cinq ans avec l'académie et la collectivité, ils auront totale liberté dans le recrutement de leurs professeurs, l'organisation des cycles et leurs méthodes pédagogiques, avec autorisation de déroger aux programmes. Évalués tous les trois ans, ils perdront ce statut s'ils échouent. Pour tous les autres, l'autonomie devient la règle : le Conseil supérieur des programmes est supprimé, les programmes ne fixent plus que de grandes orientations.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de créer 1 000 établissements publics innovants d'ici 2032 dotés d'une autonomie totale de recrutement et de dérogation aux programmes, et de supprimer le Conseil supérieur des programmes pour généraliser l'autonomie pédagogique.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "La création et la dotation de 1 000 établissements expérimentaux impliquent des coûts administratifs, d'évaluation triennale et de primes/moyens spécifiques estimés à plusieurs centaines de millions d'euros par an.",
+        "legalAndEU": "La suppression du Conseil supérieur des programmes et la dérogation généralisée aux programmes nationaux nécessitent une modification du Code de l'éducation ; le principe constitutionnel d'égalité devant le service public d'enseignement pourrait être invoqué.",
+        "timeline": "Déploiement progressif sur le quinquennat (2027-2032) via des contrats quinquennaux avec les académies et collectivités territoriales.",
+        "concreteReality": "Le recrutement direct des enseignants par les chefs d'établissement risque d'aggraver la pénurie de professeurs dans les territoires ruraux et les quartiers populaires au profit des établissements les plus attractifs."
+      },
+      "evidenceSummary": "Les évaluations de l'OCDE (PISA) et de la DEPP montrent que l'autonomie des établissements n'améliore les résultats que lorsqu'elle s'accompagne d'un fort encadrement national égalitaire et de moyens ciblés, sinon elle creuse les inégalités.",
+      "supportingEvidence": "Les partisans citent l'exemple des écoles autonomes ou expérimentales (comme certaines initiatives locales) permettant d'adapter la pédagogie aux besoins des élèves et de dynamiser les équipes.",
+      "contradictingEvidence": "Les études internationales sur les « charter schools » américaines ou les « free schools » suédoises (IPP, NBER) montrent une hausse de la ségrégation scolaire et des performances très inégales sans gain global pour les élèves défavorisés.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Philippe Meirieu rappellent qu'un cadre national commun et des programmes exigeants protègent les élèves de milieux populaires contre la relégation dans des filières au rabais ; John Rawls exige que les institutions éducatives compensent les inégalités de naissance.",
+        "empiricalStudies": "Les données de l'OCDE et de la DEPP montrent que le modèle suédois d'autonomie et de concurrence entre établissements a provoqué une baisse continue des performances en PISA et une forte hausse des écarts sociaux depuis les années 2000.",
+        "normativeAssessment": "Sous couvert d'innovation, généraliser la dérogation aux programmes et le recrutement local fragilise le statut protecteur des enseignants, accentue la mise en concurrence des écoles publiques et menace l'égalité républicaine d'accès aux savoirs émancipateurs.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-17",
+      "theme": "Éducation",
+      "title": "Aligner intégralement le début de carrière sur la moyenne européenne, soit 135 euros nets de plus chaque mois, et combler au moins la moitié de l'écart au cœur de la carrière, soit environ 300 euros nets supplémentaires. Sur le traitement, pas sur les primes. Ouvrir des contrats de mission de cinq ans, mieux rémunérés, pour affecter les meilleurs professeurs là où la tâche est la plus rude, et en finir avec une gestion où le barème et l'ancienneté commandent tout.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé d'augmenter le traitement indiciaire des enseignants (+135 euros nets par mois en début de carrière et +300 euros nets en milieu de carrière) et de créer des contrats de mission de cinq ans mieux rémunérés pour les affectations difficiles, en s'affranchissant du barème à l'ancienneté.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Revaloriser de 135 à 300 euros nets le traitement indiciaire d'environ 850 000 enseignants représente un coût budgétaire brut élevé, de l'ordre de 4 à 6 milliards d'euros par an (cotisations incluses).",
+        "legalAndEU": "La revalorisation du point ou des grilles indiciaires relève du décret et de la loi de finances ; la création de contrats de mission dérogeant aux règles d'affectation statutaire exige une réforme du statut de la fonction publique enseignante.",
+        "timeline": "La hausse des traitements peut être appliquée dès la première loi de finances ; la refonte des affectations et contrats de mission prendrait 12 à 24 mois de négociation et de mise en œuvre.",
+        "concreteReality": "L'alignement du traitement de base répond à une crise d'attractivité majeure (postes non pourvus aux concours), mais les contrats de mission hors barème risquent d'introduire de l'arbitraire managérial."
+      },
+      "evidenceSummary": "La Cour des comptes et l'OCDE (Regards sur l'éducation) confirment que les salaires des enseignants français en début et milieu de carrière sont nettement inférieurs à la moyenne de l'OCDE et de l'UE, expliquant la chute des candidatures aux concours.",
+      "supportingEvidence": "La revalorisation du traitement indiciaire (et non des primes) améliore les droits à la retraite et restaure l'attractivité du métier ; des incitations ciblées peuvent stabiliser les équipes en zone prioritaire.",
+      "contradictingEvidence": "Les syndicats et sociologues de l'éducation alertent sur le risque que des contrats de mission de 5 ans hors barème précarisent le statut et renforcent le pouvoir discrétionnaire hiérarchique au détriment de la liberté pédagogique.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et Martha Nussbaum considèrent l'éducation de qualité comme le socle des capabilités démocratiques, ce qui suppose des enseignants reconnus et bien rémunérés ; François Dubet souligne toutefois que la justice scolaire requiert des règles d'affectation transparentes plutôt qu'une gestion managériale.",
+        "empiricalStudies": "Selon la DEPP et l'OCDE (2024), les enseignants français du premier et second degré gagnent en moyenne 15 à 20 % de moins en milieu de carrière que leurs homologues de l'UE-22, tandis que les études sur les primes de fidélisation en REP+ (IPP) montrent qu'elles réduisent le turnover lorsqu'elles sont durables.",
+        "normativeAssessment": "Revaloriser substantiellement le traitement de base des enseignants est une mesure de justice sociale et d'investissement public indispensable pour l'émancipation de la jeunesse, même si la remise en cause du barème statutaire appelle une vigilance contre l'arbitraire hiérarchique.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "retailleau-18",
+      "theme": "Sécurité",
+      "title": "Inscrire dans la Constitution le droit à la sécurité, à égalité avec les libertés fondamentales. Ce droit deviendra un principe de rang constitutionnel que le juge devra mettre en balance avec les autres, et non plus une simple considération d'ordre public qui s'incline devant eux.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé d'inscrire le droit à la sécurité dans la Constitution, au même niveau que les libertés fondamentales, afin qu'il soit pleinement pris en compte par le juge lors des arbitrages juridiques.",
+      "searchQuery": "inscrire constitution droit sécurité égalité",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Cette mesure n'engendre pas de coût budgétaire direct significatif, car elle relève d'une modification de l'architecture juridique et constitutionnelle française.",
+        "legalAndEU": "La modification de la Constitution nécessite le recours à l'article 89 (vote conforme des deux assemblées puis référendum ou Congrès) et soulève des débats sur l'équilibre des droits fondamentaux.",
+        "timeline": "Un horizon de mise en œuvre à moyen terme (1 à 2 ans), dépendant des majorités politiques nécessaires pour voter la révision constitutionnelle.",
+        "concreteReality": "Cette modification constitutionnelle modifierait la jurisprudence du Conseil constitutionnel et des juridictions administratives et judiciaires dans la conciliation entre ordre public et libertés."
+      },
+      "evidenceSummary": "Les travaux sociologiques et statistiques, notamment ceux de François Héran (INSEE, 2023) ainsi que l'analyse du CEPII par Arnaud Philippe et Jérôme Valette (2023), soulignent la complexité des politiques de sécurité et de leur articulation avec les indicateurs démographiques et de délinquance.",
+      "supportingEvidence": "Les partisans de cette mesure estiment qu'elle permettrait de rééquilibrer notre droit en offrant une base constitutionnelle renforcée aux politiques de sécurité publique, répondant ainsi à une forte demande sociale de protection.",
+      "contradictingEvidence": "Des constitutionnalistes et des organisations de défense des droits humains soulignent le risque d'une mise en balance qui pourrait affaiblir les libertés publiques individuelles traditionnellement garanties par le bloc de constitutionnalité.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "La volonté d’une égalité des droits effective et concrète entre les femmes et les hommes",
+          "publisherOrJournal": "Revue des droits de l’homme",
+          "year": 2013,
+          "url": "https://doi.org/10.4000/revdh.855",
+          "kind": "study"
+        },
+        {
+          "title": "Droits linguistiques et droits fondamentaux en Espagne",
+          "publisherOrJournal": "Revue générale de droit",
+          "year": 2019,
+          "url": "https://doi.org/10.7202/1057025ar",
+          "kind": "study"
+        },
+        {
+          "title": "Inscrire le droit à l’eau potable dans la Constitution ?",
+          "publisherOrJournal": "The Conversation Media Group Ltd",
+          "year": 2025,
+          "url": "https://doi.org/10.64628/aak.cfydwtqrp",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Rawls place la priorité absolue sur les libertés de base égales pour tous (liberté d'aller et venir, sûreté contre l'arbitraire, vie privée) ; Mireille Delmas-Marty et Michel Foucault analysent comment l'élévation de la sécurité au rang de droit concurrent des libertés fondamentales légitime l'extension permanente des dispositifs d'exception.",
+        "empiricalStudies": "Les bilans du Conseil d'État, de la CNCDH et du Défenseur des droits sur l'état d'urgence (2015-2017) et la loi SILT montrent que le glissement de la prévention judiciaire vers la police administrative multiplie les atteintes aux libertés sans gain probant démontré sur la criminalité de droit commun.",
+        "normativeAssessment": "Placer la sécurité sur un pied d'égalité constitutionnelle avec les libertés fondamentales rompt l'équilibre libéral et émancipateur de la Déclaration de 1789, où la sûreté protège le citoyen contre l'État, et ouvre la voie à des restrictions durables des droits civiques et de manifestation.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-19",
+      "theme": "Sécurité",
+      "title": "Commander en priorité aux entreprises françaises et européennes les briques critiques de défense fondées sur l'IA : cyberdéfense, cryptographie, planification militaire, drones, robotique, outils d'aide à la décision, analyse du renseignement, navigation autonome et technologies quantiques. Multiplier progressivement par cinq, sur le quinquennat, les moyens consacrés à l'IA de défense, en concentrant l'effort sur quatre priorités : la cybersécurité, les drones et systèmes autonomes, la robotisation et le calcul quantique.",
+      "summary": "Dans le programme de Bruno Retailleau, il est prévu de commander en priorité aux entreprises françaises et européennes les briques critiques de défense liées à l'IA et de multiplier par cinq les moyens consacrés à l'IA de défense sur le quinquennat.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Cette mesure nécessite une augmentation substantielle des crédits de la mission Défense de la loi de programmation militaire, représentant un investissement public pluriannuel majeur.",
+        "legalAndEU": "Elle s'inscrit dans le cadre du droit de la commande publique et des exceptions de sécurité nationale prévues par les traités européens.",
+        "timeline": "Un horizon de mise en œuvre progressif sur l'ensemble du quinquennat.",
+        "concreteReality": "Elle renforce l'autonomie stratégique de la France et de l'Union européenne dans les technologies de pointe, sous réserve de disposer des capacités industrielles et de recherche suffisantes."
+      },
+      "evidenceSummary": "Les travaux macroéconomiques et sectoriels sur l'innovation rappellent que le soutien public à la commande technologique de défense est un levier historique puissant de retombées civiles et d'indépendance industrielle.",
+      "supportingEvidence": "Les partisans de la mesure soulignent qu'elle garantit la souveraineté numérique et militaire de la France face aux dépendances extra-européennes dans des secteurs hyper-sensibles.",
+      "contradictingEvidence": "Certains experts soulignent les difficultés de financement à court terme face aux contraintes budgétaires globales de l'État et le défi du recrutement d'experts qualifiés dans le domaine de l'intelligence artificielle.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Decarbonizing energy: Evaluating fossil fuel displacement by renewables in OECD countries",
+          "publisherOrJournal": "Environmental Science and Pollution Research",
+          "year": 2024,
+          "url": "https://doi.org/10.1007/s11356-024-33324-8",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato montre que la commande publique stratégique et les investissements dans les technologies de pointe façonnent des filières industrielles souveraines ; à l'opposé, Kate Crawford et Shoshana Zuboff alertent sur les risques éthiques, écologiques et de surveillance liés au déploiement massif de l'IA autonome.",
+        "empiricalStudies": "Les rapports de la Cour des comptes, du SIPRI et de l'ADEME soulignent la dépendance critique de l'Europe aux composants américains et asiatiques en IA/cloud, tout en documentant la forte empreinte énergétique et minérale des centres de données et systèmes d'armement autonomes.",
+        "normativeAssessment": "Développer une autonomie technologique européenne face aux monopoles privés américains est stratégiquement cohérent, mais quintupler les crédits dédiés aux systèmes d'armes autonomes et à l'IA militaire pose de graves questions éthiques, de contrôle démocratique et de sobriété matérielle.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "retailleau-20",
+      "theme": "Sécurité",
+      "title": "Lancer un plan Vauban numérique sous pilotage de l'ANSSI : bascule accélérée des hébergements sensibles vers le cloud souverain, cartographie de toutes les dépendances critiques, stress tests technologiques réguliers. Créer au sein de l'ANSSI une inspection générale du numérique rapportant directement au Premier ministre. Organiser, sous pilotage du SGDSN et de l'ANSSI, une capacité de coupure maîtrisée des réseaux compromis, afin d'isoler les compartiments vitaux et de maintenir leur fonctionnement en cas d'attaque.",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de lancer un « plan Vauban numérique » piloté par l'ANSSI : migration des données sensibles vers le cloud souverain, cartographie des dépendances critiques, création d'une inspection générale du numérique et capacité de coupure isolée des réseaux compromis.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "La migration des administrations et hôpitaux vers des clouds qualifiés SecNumCloud et le renforcement des équipes de l'ANSSI nécessitent un investissement pluriannuel estimé entre 500 millions et 1,5 milliard d'euros.",
+        "legalAndEU": "La mesure s'inscrit dans la continuité de la directive européenne NIS 2 et de la loi de programmation militaire, mais une capacité de coupure maîtrisée des réseaux doit être strictement encadrée pour respecter la liberté de communication et le droit européen.",
+        "timeline": "La cartographie et la gouvernance peuvent être lancées sous 6 à 12 mois ; la bascule complète des hébergements sensibles vers le cloud souverain s'étale sur 3 à 5 ans.",
+        "concreteReality": "L'offre française et européenne de cloud souverain (SecNumCloud) reste limitée en capacités et en fonctionnalités face aux hyperscalers américains, ce qui freine les migrations rapides."
+      },
+      "evidenceSummary": "Les rapports annuels de l'ANSSI et de la Cour des comptes documentent une hausse continue des cyberattaques par rançongiciel contre les hôpitaux et collectivités, ainsi qu'une forte dépendance aux fournisseurs extra-européens soumis aux lois extraterritoriales (Cloud Act).",
+      "supportingEvidence": "La sécurisation des infrastructures vitales (santé, énergie, eau, État) protège les services publics essentiels et réduit la vulnérabilité face aux ingérences étrangères et aux cybercriminels.",
+      "contradictingEvidence": "Les associations de défense des libertés numériques (La Quadrature du Net) mettent en garde contre toute capacité étatique de coupure des réseaux qui pourrait être détournée lors de troubles sociaux si le contrôle parlementaire et judiciaire est insuffisant.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Shoshana Zuboff et Evgeny Morozov analysent la souveraineté numérique comme une condition d'autonomie démocratique face au capitalisme de surveillance des GAFAM ; Bruno Latour et les juristes des libertés numériques rappellent que la résilience des infrastructures publiques doit rester soumise au contrôle démocratique.",
+        "empiricalStudies": "Selon les rapports de l'ANSSI et de l'ENISA, plus de 70 % des données publiques européennes transitent par des fournisseurs américains soumis au Cloud Act, tandis que les cyberattaques contre les établissements de santé français ont fortement augmenté depuis 2020.",
+        "normativeAssessment": "Protéger les services publics essentiels (hôpitaux, collectivités, réseaux vitaux) par un cloud souverain et des audits de résilience sert l'intérêt général et l'émancipation collective vis-à-vis des géants privés du numérique, à condition d'encadrer strictement les pouvoirs de coupure réseau par le juge.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "retailleau-21",
+      "theme": "Immigration",
+      "title": "Supprimer le droit du sol sous toutes ses formes, préserver le droit du sang, mettre fin aux déclarations de plein droit, instaurer une procédure unique d'acquisition par décret sous l'autorité du seul ministre de l'Intérieur, et durcir les conditions (dix ans de vie en France, casier vierge, autonomie financière, assimilation vérifiée)",
+      "summary": "Dans le programme de Bruno Retailleau, il est prévu de supprimer le droit du sol sous toutes ses formes, de privilégier le droit du sang et de durcir drastiquement les conditions d'acquisition de la nationalité française.",
+      "searchQuery": "supprimer droit sous formes préserver",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Le coût budgétaire direct se limite aux adaptations administratives des services préfectoraux et du ministère de l'Intérieur pour traiter les dossiers par décret.",
+        "legalAndEU": "Cette réforme bouleverse profondément le droit de la nationalité et nécessiterait une révision constitutionnelle ainsi qu'une conciliation avec les engagements internationaux de la France.",
+        "timeline": "Un horizon de mise en œuvre à moyen terme (1 à 3 ans), nécessitant des évolutions législatives majeures et potentiellement référendaires.",
+        "concreteReality": "La suppression du droit du sol transformerait durablement les conditions d'intégration des enfants de parents étrangers nés en France, tout en alourdissant la charge de traitement des services de l'État."
+      },
+      "evidenceSummary": "Les données de l'INSEE et les analyses de François Héran (2023) documentent l'histoire démographique des flux migratoires et montrent le rôle structurant du droit du sol dans l'assimilation républicaine à long terme.",
+      "supportingEvidence": "Les partisans de cette mesure soutiennent qu'elle permet de clarifier les conditions d'accès à la nationalité et de réaffirmer le principe de la souveraineté nationale en matière d'immigration.",
+      "contradictingEvidence": "Les travaux démographiques et sociologiques avertissent qu'une telle restriction risque d'accroître le nombre de personnes résidant durablement en France sans statut stable, complexifiant l'intégration sociale.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "La femme sous l'angle des droits fondamentaux",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2025,
+          "url": "https://doi.org/10.70675/e5ffbebdz8092z4d3dza664zc0dfaff0a63f",
+          "kind": "study"
+        },
+        {
+          "title": "Le droit maritime comorien : étude de droit comparé : droit français / droit comorien",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2016,
+          "url": "https://doi.org/10.70675/3ed22255zff62z4f7azbd47z48fa3988bb64",
+          "kind": "study"
+        },
+        {
+          "title": "Comment supprimer autrui ?",
+          "publisherOrJournal": "Le Droit de Vivre",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ddv.694.0038",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Gérard Noiriel et Patrick Weil montrent que le droit du sol est un pilier historique de l'intégration républicaine en France depuis le XIXe siècle ; Étienne Balibar et Hannah Arendt analysent comment la privation d'accès à la citoyenneté pour des enfants nés et élevés sur le territoire fabrique une caste de résidents sans droits.",
+        "empiricalStudies": "Les données de l'INSEE et de l'INED montrent que la majorité des jeunes étrangers nés en France qui acquièrent la nationalité par le droit du sol sont pleinement scolarisés et intégrés socialement ; les études comparatives européennes indiquent que la restriction de l'accès à la nationalité freine l'insertion sur le marché du travail.",
+        "normativeAssessment": "Supprimer le droit du sol et soumettre toute naturalisation à la discrétion du ministre de l'Intérieur instaure une citoyenneté ethnique fondée sur l'ascendance, crée une ségrégation civique durable pour des enfants nés en France et contredit frontalement l'idéal universaliste d'égalité et d'émancipation.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-22",
+      "theme": "Immigration",
+      "title": "Instaurer un délai de carence de cinq ans pour les prestations non contributives, maintenir dix ans pour le minimum vieillesse, proportionner les droits maladie, porter la résidence effective à neuf mois, généraliser la condition de quinze ans de cotisation pour les retraités à l'étranger, fermer les droits au départ durable, supprimer l'AME",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé d'instaurer un délai de carence de cinq ans pour l'accès des étrangers aux prestations sociales non contributives, de maintenir dix ans pour le minimum vieillesse et de supprimer l'AME.",
+      "searchQuery": "instaurer délai carence cinq prestations",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Cette mesure vise à générer des économies substantielles pour le budget de l'État et des régimes sociaux en réduisant le périmètre des bénéficiaires éligibles.",
+        "legalAndEU": "Elle doit composer avec les exigences constitutionnelles relatives au droit à la protection de la santé et avec les conventions internationales ratifiées par la France.",
+        "timeline": "Un horizon de mise en œuvre à court ou moyen terme via un projet de loi de financement de la Sécurité sociale ou un texte de loi ordinaire.",
+        "concreteReality": "La suppression de l'Aide médicale d'État (AME) et la mise en place de carences modifient l'accès aux soins et aux minimas sociaux pour les ressortissants étrangers non communautaires."
+      },
+      "evidenceSummary": "Les travaux de l'INSEE et les analyses de l'OFCE (Michaël Zemmour, 2025) sur la protection sociale indiquent que les prestations non contributives représentent une part minoritaire mais politiquement débattue des dépenses sociales totales.",
+      "supportingEvidence": "Les partisans de la mesure estiment qu'elle permet de préserver l'équilibre financier de notre État-providence et d'éviter un effet d'appel migratoire lié aux générosités du système social.",
+      "contradictingEvidence": "Des professionnels de santé et des associations caritatives alertent sur le fait que la suppression de l'AME risque d'aggraver les problèmes de santé publique non pris en charge, entraînant des coûts plus élevés à terme pour les urgences hospitalières.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Facteurs socio-economiques et demographique associés a l'utilisation des moustiquaires impregnees d'insecticides chez les enfants de moins de cinq ans , cote d'ivoire, 2012",
+          "publisherOrJournal": "Université Virtuelle de Côte d'Ivoire",
+          "year": 2017,
+          "url": "https://doi.org/10.71655/uvcibv.tkmb7-5fw48",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Castel et Nancy Fraser montrent que l'exclusion d'une catégorie de travailleurs et de résidents légaux de la protection sociale crée une sous-citoyenneté et alimente la pauvreté ; Paul Farmer et Didier Fassin soulignent que la suppression de l'AME contrevient à l'éthique médicale universelle et met en péril la santé publique.",
+        "empiricalStudies": "Le rapport Evin-Stefanini (2023) et les études de l'IGAS/IGF confirment que l'AME (0,5 % des dépenses de l'Assurance maladie) évite des hospitalisations d'urgence beaucoup plus coûteuses et limite la propagation des maladies infectieuses ; le CEPII montre que les immigrés cotisent davantage à certains régimes qu'ils ne perçoivent à court terme.",
+        "normativeAssessment": "Exclure les résidents étrangers réguliers des aides sociales pendant cinq ans et supprimer l'Aide médicale d'État inflige des privations inhumaines aux plus vulnérables, aggrave les risques sanitaires collectifs et rompt avec le principe élémentaire de solidarité universelle.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-23",
+      "theme": "Immigration",
+      "title": "Frapper les filières dans les pays de départ via la conditionnalité de l'aide, de la coopération policière en amont, du durcissement européen, de peines appliquées sans faiblesse, du retrait des annonces en ligne, du démantèlement des campements et de la fin des subventions aux associations complices",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé de lutter contre les filières d'immigration irrégulière par la conditionnalité de l'aide au développement, la coopération policière en amont, le retrait des annonces en ligne, le démantèlement des campements et la suppression des subventions aux associations jugées complices.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "La réorientation de l'aide publique au développement (APD, environ 15 milliards d'euros) n'a pas de coût net, mais le renforcement policier et les opérations de démantèlement mobilisent des moyens humains et budgétaires importants.",
+        "legalAndEU": "La suppression de subventions à des associations humanitaires sur des critères politiques vagues expose l'État à des annulations devant le juge administratif pour atteinte à la liberté d'association et au principe de neutralité.",
+        "timeline": "La conditionnalité de l'APD et les accords bilatéraux exigent de longues négociations diplomatiques (1 à 3 ans) avec des résultats incertains sur les pays d'origine.",
+        "concreteReality": "Le démantèlement répété des campements sans solution d'hébergement ne réduit pas les flux migratoires mais déplace et précarise davantage des personnes déjà sans abri."
+      },
+      "evidenceSummary": "Les travaux du CEPII, de l'OCDE et de la Cour des comptes montrent que la conditionnalité de l'aide au développement a un impact très limité sur la réduction des départs migratoires et peut au contraire fragiliser la stabilité des pays partenaires.",
+      "supportingEvidence": "La coopération policière ciblée contre les réseaux criminels de passeurs et le retrait des annonces illicites en ligne relèvent d'outils classiques de lutte contre la traite des êtres humains.",
+      "contradictingEvidence": "Les chercheurs (François Héran, CEPII) et ONG documentent que le démantèlement sans hébergement et la criminalisation des associations humanitaires aggravent la détresse sanitaire sans diminuer les arrivées.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Agier et Didier Fassin analysent comment les politiques de harcèlement policier et de destruction des campements produisent une « vie nue » et une relégation humanitaire ; Amartya Sen montre que le développement humain et la paix dans les pays d'origine ne peuvent être instrumentalisés comme monnaie d'échange sécuritaire.",
+        "empiricalStudies": "Les études empiriques du CEPII et de la Banque mondiale établissent que la hausse du niveau de vie initial dans les pays en développement augmente temporairement l'émigration plutôt qu'elle ne la réduit, et que les démantèlements de campements (Calais, Paris) selon le Défenseur des droits déplacent les personnes sans réduire leur nombre.",
+        "normativeAssessment": "Couper les subventions aux associations d'aide humanitaire, conditionner l'aide au développement à des objectifs policiers et multiplier les évacuations de campements sans mise à l'abri porte atteinte à la dignité humaine, à la solidarité internationale et au droit d'asile.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "retailleau-24",
+      "theme": "Immigration",
+      "title": "Appliquer immédiatement et intégralement le règlement européen retour y compris ses clauses optionnelles, maintenir en rétention jusqu'à 24 mois les sortants de prison et profils dangereux, porter les moyens de la lutte contre l'immigration irrégulière de 1,6 à environ 4 milliards d'euros par an, et unifier le contentieux devant le juge administratif",
+      "summary": "Dans le programme de Bruno Retailleau, il est proposé d'appliquer intégralement le règlement européen retour, de porter à 24 mois la durée maximale de rétention pour les sortants de prison ou profils jugés dangereux, de porter le budget de la lutte contre l'immigration irrégulière à 4 milliards d'euros par an et d'unifier le contentieux devant le juge administratif.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.avecretailleau.fr/projet",
+      "feasibility": {
+        "budget": "Passer de 1,6 à 4 milliards d'euros par an représente une dépense publique supplémentaire de 2,4 milliards d'euros par an (construction de CRA, effectifs de police aux frontières, éloignements).",
+        "legalAndEU": "Le Conseil constitutionnel (décision 2018) et la CJUE encadrent strictement la durée de rétention : une durée de 24 mois, même pour des profils dangereux, exige une perspective raisonnable d'éloignement et risque la censure pour privation de liberté disproportionnée.",
+        "timeline": "La construction de nouveaux centres de rétention administrative et le recrutement de personnels prennent 2 à 5 ans ; la réforme du contentieux administratif nécessite une loi organique/ordinaire.",
+        "concreteReality": "La Cour des comptes (2024) a montré que le principal goulot d'étranglement des éloignements n'est pas la durée de rétention mais l'absence de laissez-passer consulaires délivrés par les pays d'origine."
+      },
+      "evidenceSummary": "Le rapport de la Cour des comptes de janvier 2024 sur la politique de lutte contre l'immigration irrégulière souligne le coût élevé de la rétention (environ 1,8 milliard d'euros au total pour des résultats limités en taux d'exécution des OQTF).",
+      "supportingEvidence": "L'unification du contentieux devant un seul ordre de juridiction (administratif) est régulièrement évoquée par des rapports parlementaires pour réduire les délais de procédure.",
+      "contradictingEvidence": "Les données du ministère de l'Intérieur et de la Cour des comptes montrent que 90 % des éloignements depuis les CRA interviennent avant 45 jours : allonger la rétention jusqu'à 24 mois augmente massivement les coûts et les atteintes aux libertés sans augmenter les expulsions.",
+      "sources": [
+        {
+          "title": "Source officielle — Bruno Retailleau (LR)",
+          "publisherOrJournal": "LR",
+          "year": null,
+          "url": "https://www.avecretailleau.fr/projet",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Bruno Retailleau (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/retailleau/programme",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Loïc Wacquant et Michel Foucault analysent l'expansion du complexe carcéral et rétentionnel comme une gestion pénale de la marginalité ; Hannah Arendt critique l'internement administratif prolongé d'individus privés de droits effectifs comme une rupture avec l'État de droit.",
+        "empiricalStudies": "Selon la Cour des comptes (2024) et les rapports annuels sur les CRA (Cimade, Sénat), le taux d'exécution effective des OQTF reste inférieur à 10-15 %, et l'allongement de la rétention de 45 à 90 jours en 2018 n'a pas augmenté la proportion de personnes éloignées.",
+        "normativeAssessment": "Allonger la rétention administrative jusqu'à 24 mois et consacrer 4 milliards d'euros par an à l'enfermement administratif constitue une atteinte grave et disproportionnée à la liberté individuelle (article 66 de la Constitution) pour une efficacité empiriquement infirmée, au détriment d'investissements sociaux et d'accueil.",
+        "normativeVerdict": "Critique"
+      }
+    }
+  ]
+}

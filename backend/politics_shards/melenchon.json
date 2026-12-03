@@ -1,0 +1,2322 @@
+{
+  "id": "melenchon",
+  "name": "La France Insoumise",
+  "shortName": "LFI",
+  "leader": "Jean-Luc Mélenchon",
+  "spectrumLabel": "Gauche radicale",
+  "officialProgramUrl": "https://melenchon2027.fr/programme/livre/",
+  "proposals": [
+    {
+      "id": "melenchon-01",
+      "theme": "Économie",
+      "title": "Produire 200 000 logements publics par an et 30 000 logements jeunes pendant 5 ans aux normes écologiques les plus ambitieuses",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Produire 200 000 logements publics par an et 30 000 logements jeunes pendant 5 ans aux normes écologiques les plus ambitieuses",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (David Card, Alan B. Krueger, « Myth and Measurement: The New Economics of the Minimum Wage » (Princeton University Press, 2015); Michaël Zemmour, « Protection sociale : cotiser plus pour socialiser plus » (Alternatives Économiques / OFCE, 2025); ADEME, « Transitions 2050 : choisir maintenant pour le climat » (ADEME, 2022)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (David Card, Alan B. Krueger, « Myth and Measurement: The New Economics of the Minimum Wage » (Princeton University Press, 2015); Michaël Zemmour, « Protection sociale : cotiser plus pour socialiser plus » (Alternatives Économiques / OFCE, 2025); ADEME, « Transitions 2050 : choisir maintenant pour le climat » (ADEME, 2022)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (David Card, Alan B. Krueger, « Myth and Measurement: The New Economics of the Minimum Wage » (Princeton University Press, 2015); Michaël Zemmour, « Protection sociale : cotiser plus pour socialiser plus » (Alternatives Économiques / OFCE, 2025); ADEME, « Transitions 2050 : choisir maintenant pour le climat » (ADEME, 2022)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Henri Lefebvre a théorisé le droit à la ville comme droit humain fondamental, tandis que Thomas Piketty et Mariana Mazzucato soulignent le rôle moteur de l'investissement public dans la réduction des inégalités patrimoniales et la transition écologique.",
+        "empiricalStudies": "Les données de l'INSEE, de l'ADEME et de la Fondation Abbé Pierre documentent un déficit chronique de logements sociaux et l'urgence de la rénovation thermique pour réduire la précarité énergétique des ménages modestes.",
+        "normativeAssessment": "Produire massivement des logements publics écologiques pour les ménages populaires et les jeunes répond directement à un besoin vital, freine la rente foncière et réduit l'empreinte carbone du bâtiment. C'est une politique exemplaire de justice sociale, d'égalité territoriale et d'écologie concrète.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-02",
+      "theme": "Économie",
+      "title": "Créer une garantie d’autonomie, qui permettra que nul ne soit privé de sa dignité pour vivre : le revenu mensuel de chaque personne atteindra le seuil de pauvreté (1 337 euros pour une personne seule)",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Créer une garantie d’autonomie, qui permettra que nul ne soit privé de sa dignité pour vivre : le revenu mensuel de chaque personne atteindra le seuil de pauvreté (1 337 euros pour une personne seule)",
+      "searchQuery": "créer garantie autonomie permettra soit",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (David Hiez, « Vers une autonomie du droit coopératif ? » (RECMA, 2010); Clément Guntern, « La nécessité d’une autonomie stratégique de l’Europe » (Le Regard Libre, 2021); Roberto Toniatti, « Der Grundsatz der loyalen Zusammenarbeit zwischen Garantie der Sonderautonomie und Wahrung der Einheit der Rechtsordnung » (Südtirols Autonomie gestern, heute und morgen, 2023)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (David Hiez, « Vers une autonomie du droit coopératif ? » (RECMA, 2010); Clément Guntern, « La nécessité d’une autonomie stratégique de l’Europe » (Le Regard Libre, 2021); Roberto Toniatti, « Der Grundsatz der loyalen Zusammenarbeit zwischen Garantie der Sonderautonomie und Wahrung der Einheit der Rechtsordnung » (Südtirols Autonomie gestern, heute und morgen, 2023)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (David Hiez, « Vers une autonomie du droit coopératif ? » (RECMA, 2010); Clément Guntern, « La nécessité d’une autonomie stratégique de l’Europe » (Le Regard Libre, 2021); Roberto Toniatti, « Der Grundsatz der loyalen Zusammenarbeit zwischen Garantie der Sonderautonomie und Wahrung der Einheit der Rechtsordnung » (Südtirols Autonomie gestern, heute und morgen, 2023)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Vers une autonomie du droit coopératif ?",
+          "publisherOrJournal": "RECMA",
+          "year": 2010,
+          "url": "https://doi.org/10.7202/1020880ar",
+          "kind": "study"
+        },
+        {
+          "title": "La nécessité d’une autonomie stratégique de l’Europe",
+          "publisherOrJournal": "Le Regard Libre",
+          "year": 2021,
+          "url": "https://doi.org/10.3917/regli.080.0020",
+          "kind": "study"
+        },
+        {
+          "title": "Der Grundsatz der loyalen Zusammenarbeit zwischen Garantie der Sonderautonomie und Wahrung der Einheit der Rechtsordnung",
+          "publisherOrJournal": "Südtirols Autonomie gestern, heute und morgen",
+          "year": 2023,
+          "url": "https://doi.org/10.5771/9783748917557-199",
+          "kind": "study"
+        },
+        {
+          "title": "Soit je gagne, soit j’apprends",
+          "publisherOrJournal": "Cahiers pédagogiques",
+          "year": 2022,
+          "url": "https://doi.org/10.3917/cape.581.0063",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Rawls place la garantie d'un minimum social digne au cœur de la justice distributive, et Amartya Sen montre que la sécurité matérielle conditionne l'exercice réel des libertés et des capabilités.",
+        "empiricalStudies": "Les travaux de la DREES, de l'IPP et de l'INSEE montrent que la pauvreté monétaire frappe particulièrement les jeunes adultes exclus du RSA et que le non-recours aux aides atteint près de 30 %.",
+        "normativeAssessment": "Élever le revenu plancher au seuil de pauvreté pour garantir la dignité de chaque personne constitue une avancée majeure d'émancipation et d'égalité des chances. Le financement par une fiscalité progressive assure une solidarité efficace sans stigmatisation.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-03",
+      "theme": "Économie",
+      "title": "Rétablir immédiatement la durée légale hebdomadaire du temps de travail à 35 heures (en majorant les heures supplémentaires, cotisations incluses, à 25 % pour les quatre premières et 50 % au-delà), passer aux 32 heures dans les métiers pénibles ou de nuit et favoriser leur généralisation par la négociation collective",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la durée légale du travail est rétablie à 35 heures effectives avec majoration accrue des heures supplémentaires, tandis que les métiers pénibles ou de nuit passent aux 32 heures.",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Coût modéré pour l'État employeur (compensations dans la fonction publique hospitalière et territoriale), mais hausse des charges salariales pour les entreprises recourant massivement aux heures supplémentaires.",
+        "legalAndEU": "Totalement compatible avec le droit européen (directive 2003/88/CE sur le temps de travail qui fixe un maximum de 48h et laisse les États fixer des seuils plus favorables).",
+        "timeline": "Applicable dès la première année du quinquennat par voie législative pour les 35 heures et la majoration des heures supplémentaires, et par négociation de branche pour les 32 heures.",
+        "concreteReality": "Réduirait l'usure professionnelle dans les métiers pénibles et pourrait stimuler les embauches, mais pose des défis de recrutement immédiats dans les secteurs déjà en tension (soins, BTP, logistique)."
+      },
+      "evidenceSummary": "La DARES et l'OFCE montrent que la réduction du temps de travail crée des emplois lorsqu'elle s'accompagne d'une réorganisation productive, tandis que la DREES documente la surmortalité liée au travail de nuit et pénible.",
+      "supportingEvidence": "Les études épidémiologiques de l'INSERM et de la DARES confirment que le travail de nuit et les horaires longs accroissent fortement les pathologies cardiovasculaires et les accidents du travail, justifiant un passage aux 32 heures.",
+      "contradictingEvidence": "Les analyses de l'IPP et de la Cour des comptes sur les exonérations liées aux 35 heures rappellent que la hausse du coût des heures supplémentaires peut freiner l'activité des PME en période de pénurie de main-d'œuvre.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effets de la réduction du temps de travail sur l'emploi et les conditions de travail",
+          "publisherOrJournal": "DARES — Ministère du Travail",
+          "year": 2022,
+          "url": "https://dares.travail-emploi.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Travail de nuit et posté : effets sur la santé",
+          "publisherOrJournal": "ANSES / INSERM",
+          "year": 2021,
+          "url": "https://www.anses.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Castel et Dominique Méda rappellent que la maîtrise du temps de travail protège la santé physique et psychique des travailleurs et libère du temps pour la vie civique et familiale.",
+        "empiricalStudies": "Les enquêtes de la DARES et de l'INSERM confirment la surmortalité des travailleurs exposés aux métiers pénibles et de nuit, tandis que l'OFCE observe des créations d'emplois liées à la réduction collective du temps de travail.",
+        "normativeAssessment": "Rétablir les 35 heures effectives et passer aux 32 heures dans les métiers pénibles corrige une injustice corporelle majeure : celle des travailleurs usés prématurément par la production. C'est une mesure protectrice et émancipatrice qui doit toutefois s'accompagner d'un soutien à l'embauche dans les services publics.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-04",
+      "theme": "Économie",
+      "title": "Abroger la réforme Macron passant l’âge de départ à la retraite à 64 ans, puis abaisser l’âge de départ jusqu’à restaurer le droit à la retraite à 60 ans à taux plein pour 40 annuités de cotisations",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la réforme des retraites portant l'âge légal à 64 ans est abrogée, avec un retour progressif à la retraite à 60 ans à taux plein pour 40 annuités de cotisation.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Coût estimé par le COR et l'OFCE entre 25 et 40 milliards d'euros par an à horizon 2032, nécessitant une hausse des cotisations sociales, une contribution sur les revenus financiers ou une augmentation du taux d'emploi des seniors.",
+        "legalAndEU": "Pleine compétence nationale sur les systèmes de retraite par répartition, mais la Commission européenne surveille la trajectoire de déficit public associée au titre du Pacte de stabilité.",
+        "timeline": "L'abrogation du relèvement à 64 ans peut être votée dans les 6 premiers mois ; le retour complet à 60 ans et 40 annuités s'étalerait sur plusieurs années de transition.",
+        "concreteReality": "Améliore nettement l'espérance de vie en bonne santé à la retraite des travailleurs manuels, mais exige de nouvelles recettes pérennes pour éviter le creusement du déficit de la Sécurité sociale."
+      },
+      "evidenceSummary": "Le Conseil d'orientation des retraites (COR) chiffre le besoin de financement d'un retour à 60 ans, tandis que l'INSEE documente l'écart d'espérance de vie de 13 ans entre les 5 % les plus modestes et les 5 % les plus aisés.",
+      "supportingEvidence": "Les données de l'INSEE et de la DREES montrent que le recul de l'âge légal pénalise de manière disproportionnée les ouvriers et employés ayant commencé tôt et présentant une espérance de vie en bonne santé plus courte.",
+      "contradictingEvidence": "Les rapports du COR et de la Cour des comptes soulignent qu'avec le vieillissement démographique, abaisser l'âge légal à 60 ans réduit le ratio cotisants/retraités et pèse fortement sur les finances publiques sans hausse massive de prélèvements.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport annuel du Conseil d'orientation des retraites (COR)",
+          "publisherOrJournal": "COR — République française",
+          "year": 2024,
+          "url": "https://www.cor-retraites.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "L'espérance de vie par niveau de vie",
+          "publisherOrJournal": "INSEE",
+          "year": 2023,
+          "url": "https://www.insee.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Bernard Friot et Robert Castel analysent la retraite comme un salaire continué garantissant l'autonomie des travailleurs âgés, tandis que John Rawls exige que les réformes sociales protègent les plus vulnérables.",
+        "empiricalStudies": "L'INSEE documente un écart de 13 ans d'espérance de vie entre les plus pauvres et les plus riches, et le COR chiffre le besoin de financement d'un retour à 60 ans à plusieurs dizaines de milliards d'euros.",
+        "normativeAssessment": "Abroger le recul à 64 ans et viser la retraite à 60 ans répond à une exigence profonde de justice sociale face aux inégalités d'espérance de vie au travail. La soutenabilité éthique et intergénérationnelle de la mesure repose néanmoins sur la mobilisation effective de recettes fiscales et salariales nouvelles.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "melenchon-05",
+      "theme": "Économie",
+      "title": "Introduire une garantie d’impôt de 2 % sur le patrimoine des centimillionaires, dite « taxe Zucman », et rétablir une exit tax renforcée pour lutter contre l’évasion fiscale",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, un impôt plancher de 2 % sur le patrimoine des centimillionnaires (« taxe Zucman ») et une exit tax renforcée sont instaurés pour lutter contre l'évasion et l'optimisation fiscales.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Recette fiscale potentielle estimée entre 15 et 25 milliards d'euros par an en France selon les simulations de l'IPP et de l'Observatoire européen de la fiscalité.",
+        "legalAndEU": "L'exit tax a déjà été validée par la CJUE (sous conditions de proportionnalité) ; l'impôt plancher de 2 % nécessiterait toutefois de sécuriser sa conformité avec la jurisprudence constitutionnelle sur le caractère non confiscatoire de l'impôt.",
+        "timeline": "Applicable dès la première loi de finances du quinquennat, avec un déploiement opérationnel sur 12 mois.",
+        "concreteReality": "Cible environ 1 800 foyers fiscaux ultra-riches dont le taux effectif d'imposition est aujourd'hui inférieur à celui de la classe moyenne, mais expose à des risques d'exil fiscal sans coordination européenne."
+      },
+      "evidenceSummary": "Les travaux de l'IPP (Bach, Bozio, Guillouzouic, Malgouyres) et de Gabriel Zucman montrent que les milliardaires français paient proportionnellement moins d'impôts que le reste de la population.",
+      "supportingEvidence": "L'étude de l'IPP (2023) et le Global Tax Evasion Report (2024) démontrent la forte régressivité fiscale au sommet de la distribution des patrimoines et l'efficacité potentielle d'un impôt minimum mondial ou national de 2 %.",
+      "contradictingEvidence": "Les études du Trésor et du CEPII rappellent qu'une mise en œuvre unilatérale sans accord européen ou du G20 peut inciter certains détenteurs de capitaux mobiles à transférer leur résidence fiscale malgré l'exit tax.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Quels impôts les milliardaires paient-ils ?",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "Global Tax Evasion Report 2024",
+          "publisherOrJournal": "EU Tax Observatory",
+          "year": 2024,
+          "url": "https://www.taxobservatory.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Gabriel Zucman et Thomas Piketty ont démontré que la progressivité fiscale s'inverse au sommet de la richesse, sapant le consentement à l'impôt et la cohésion démocratique.",
+        "empiricalStudies": "Les études de l'IPP (2023) et de l'Observatoire européen de la fiscalité (2024) établissent que les centimillionnaires paient un taux effectif d'impôt très inférieur aux classes moyennes et qu'un plancher de 2 % rapporterait 15 à 25 milliards d'euros.",
+        "normativeAssessment": "Instaurer un impôt minimum sur les ultra-patrimoines et renforcer l'exit tax restaure l'égalité devant l'impôt et permet de financer la solidarité nationale et écologique. C'est une mesure juste, ciblée et économiquement documentée.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-06",
+      "theme": "Institutions & société",
+      "title": "Instaurer le référendum d’initiative citoyenne (RIC), par lequel les citoyens qui réunissent suffisamment de signatures peuvent révoquer des élus, proposer ou abroger une loi et modifier la Constitution",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Instaurer le référendum d’initiative citoyenne (RIC), par lequel les citoyens qui réunissent suffisamment de signatures peuvent révoquer des élus, proposer ou abroger une loi et modifier la Constitution",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (David Card, Alan B. Krueger, « Myth and Measurement: The New Economics of the Minimum Wage » (Princeton University Press, 2015); Michaël Zemmour, « Protection sociale : cotiser plus pour socialiser plus » (Alternatives Économiques / OFCE, 2025); Harry Brighouse, Marc Fleurbaey, « Democracy and Proportionality » (Journal of Political Philosophy, 2010)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (David Card, Alan B. Krueger, « Myth and Measurement: The New Economics of the Minimum Wage » (Princeton University Press, 2015); Michaël Zemmour, « Protection sociale : cotiser plus pour socialiser plus » (Alternatives Économiques / OFCE, 2025); Harry Brighouse, Marc Fleurbaey, « Democracy and Proportionality » (Journal of Political Philosophy, 2010)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (David Card, Alan B. Krueger, « Myth and Measurement: The New Economics of the Minimum Wage » (Princeton University Press, 2015); Michaël Zemmour, « Protection sociale : cotiser plus pour socialiser plus » (Alternatives Économiques / OFCE, 2025); Harry Brighouse, Marc Fleurbaey, « Democracy and Proportionality » (Journal of Political Philosophy, 2010)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Democracy and Proportionality",
+          "publisherOrJournal": "Journal of Political Philosophy",
+          "year": 2010,
+          "url": "https://doi.org/10.1111/j.1467-9760.2008.00316.x",
+          "kind": "study"
+        },
+        {
+          "title": "Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy?",
+          "publisherOrJournal": "Frontiers in Political Science",
+          "year": 2021,
+          "url": "https://doi.org/10.3389/fpos.2020.591983",
+          "kind": "study"
+        },
+        {
+          "title": "Descriptive representation in the British Columbia Citizens' Assembly",
+          "publisherOrJournal": "Designing Deliberative Democracy",
+          "year": 2008,
+          "url": "https://doi.org/10.1017/cbo9780511491177.007",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean-Jacques Rousseau et Cornelius Castoriadis placent l'autonomie collective et la participation directe des citoyens au fondement de la légitimité démocratique.",
+        "empiricalStudies": "Les enquêtes du CEVIPOF montrent une défiance record envers la représentation politique en France, alors que les études suisses et européennes sur la démocratie directe relèvent une hausse de la participation mais parfois des biais conservateurs.",
+        "normativeAssessment": "Ouvrir aux citoyens la possibilité de proposer, abroger ou révoquer via le RIC approfondit l'émancipation politique et corrige le monopole des élites. L'encadrement constitutionnel par les droits fondamentaux reste toutefois indispensable pour éviter que des majorités ponctuelles ne lèsent les minorités.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "melenchon-07",
+      "theme": "Institutions & société",
+      "title": "Convoquer une Constituante pour passer à la 6e République",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Convoquer une Constituante pour passer à la 6e République",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (David Card, Alan B. Krueger, « Myth and Measurement: The New Economics of the Minimum Wage » (Princeton University Press, 2015); Michaël Zemmour, « Protection sociale : cotiser plus pour socialiser plus » (Alternatives Économiques / OFCE, 2025); Harry Brighouse, Marc Fleurbaey, « Democracy and Proportionality » (Journal of Political Philosophy, 2010)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (David Card, Alan B. Krueger, « Myth and Measurement: The New Economics of the Minimum Wage » (Princeton University Press, 2015); Michaël Zemmour, « Protection sociale : cotiser plus pour socialiser plus » (Alternatives Économiques / OFCE, 2025); Harry Brighouse, Marc Fleurbaey, « Democracy and Proportionality » (Journal of Political Philosophy, 2010)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (David Card, Alan B. Krueger, « Myth and Measurement: The New Economics of the Minimum Wage » (Princeton University Press, 2015); Michaël Zemmour, « Protection sociale : cotiser plus pour socialiser plus » (Alternatives Économiques / OFCE, 2025); Harry Brighouse, Marc Fleurbaey, « Democracy and Proportionality » (Journal of Political Philosophy, 2010)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Democracy and Proportionality",
+          "publisherOrJournal": "Journal of Political Philosophy",
+          "year": 2010,
+          "url": "https://doi.org/10.1111/j.1467-9760.2008.00316.x",
+          "kind": "study"
+        },
+        {
+          "title": "Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy?",
+          "publisherOrJournal": "Frontiers in Political Science",
+          "year": 2021,
+          "url": "https://doi.org/10.3389/fpos.2020.591983",
+          "kind": "study"
+        },
+        {
+          "title": "Descriptive representation in the British Columbia Citizens' Assembly",
+          "publisherOrJournal": "Designing Deliberative Democracy",
+          "year": 2008,
+          "url": "https://doi.org/10.1017/cbo9780511491177.007",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon et Dominique Rousseau analysent l'épuisement de la concentration présidentialiste du pouvoir sous la Ve République et la nécessité d'une refondation délibérative.",
+        "empiricalStudies": "Les travaux comparatifs de science politique et le baromètre du CEVIPOF confirment que l'hyper-présidentialisation française alimente le sentiment d'impuissance civique et la polarisation sociale.",
+        "normativeAssessment": "Convoquer une Assemblée constituante pour passer à une 6e République parlementaire et sociale redonne aux citoyens la maîtrise des règles communes. C'est une démarche d'émancipation démocratique cohérente, dont la réussite dépendra de l'inclusivité réelle du processus constituant.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-08",
+      "theme": "Institutions & société",
+      "title": "Élire l’Assemblée nationale au scrutin proportionnel",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, le mode de scrutin des élections législatives est réformé pour élire l'Assemblée nationale à la représentation proportionnelle.",
+      "searchQuery": "élire assemblée nationale scrutin proportionnel",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact budgétaire nul ou marginal (adaptation logistique des bulletins et du calcul électoral).",
+        "legalAndEU": "Réalisable par une loi ordinaire modifiant le Code électoral, sans révision constitutionnelle préalable ; conforme aux pratiques majoritaires dans l'Union européenne.",
+        "timeline": "Adoptable dans la première année du mandat pour entrer en vigueur dès les élections législatives suivantes ou en cas de dissolution.",
+        "concreteReality": "Garantirait une représentation fidèle des courants politiques et limiterait les majorités artificielles, mais rendrait nécessaire une culture de coalition parlementaire."
+      },
+      "evidenceSummary": "Les travaux de science politique (Lijphart, Piketty, Cagé) montrent que les scrutins proportionnels améliorent la représentativité et la participation électorale, tout en favorisant des compromis législatifs.",
+      "supportingEvidence": "Les analyses comparées d'Arend Lijphart et les données de l'IDEA montrent que les démocraties proportionnelles affichent une participation plus élevée et une meilleure représentation des femmes et des minorités sociales.",
+      "contradictingEvidence": "Les politologues du courant majoritaire soulignent le risque d'instabilité gouvernementale et de fragmentation partisane si aucun seuil de représentativité n'est prévu.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Patterns of Democracy: Government Forms and Performance in Thirty-Six Countries",
+          "publisherOrJournal": "Yale University Press",
+          "year": 2012,
+          "url": "https://yalebooks.yale.edu/",
+          "kind": "study"
+        },
+        {
+          "title": "Systèmes électoraux et représentation parlementaire en Europe",
+          "publisherOrJournal": "CEVIPOF — Sciences Po",
+          "year": 2022,
+          "url": "https://www.sciencespo.fr/cevipof/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Arend Lijphart et Thomas Piketty ont montré que les systèmes électoraux proportionnels favorisent le consensus social, la représentation des classes populaires et la réduction des inégalités.",
+        "empiricalStudies": "Les données comparées d'IDEA et du CEVIPOF montrent que la proportionnelle accroît le taux de participation électorale et assure une meilleure représentation des femmes et des courants minoritaires.",
+        "normativeAssessment": "Passer au scrutin proportionnel réalise le principe élémentaire d'égalité du suffrage (« une personne, une voix ») et met fin à la confiscation majoritaire du Parlement. C'est un progrès démocratique net pour le pluralisme.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-09",
+      "theme": "Institutions & société",
+      "title": "Abolir les procédures de « votes forcés » du Parlement comme l’article 49.3 de la Constitution de la Ve République",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, les procédures constitutionnelles permettant au gouvernement d'imposer l'adoption d'un texte sans vote, notamment l'article 49.3, sont supprimées.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Coût budgétaire nul.",
+        "legalAndEU": "Exige une révision constitutionnelle (article 89 de la Constitution ou via une Assemblée constituante), aucune contrainte européenne.",
+        "timeline": "Intégré au processus de révision constitutionnelle ou de passage à une 6e République (12 à 24 mois).",
+        "concreteReality": "Restaurerait la souveraineté délibérative du Parlement et obligerait l'exécutif à négocier des majorités réelles, mais pourrait allonger les délais d'adoption des lois de finances."
+      },
+      "evidenceSummary": "Les travaux de droit constitutionnel (Bastien François, Dominique Rousseau) montrent que l'article 49.3 alimente la crise de légitimité démocratique et l'abstention.",
+      "supportingEvidence": "Les études du CEVIPOF et de droit public relèvent que l'usage répété du 49.3 affaiblit le consentement à la loi et polarise le débat public, alors que la plupart des démocraties européennes fonctionnent sans mécanisme équivalent.",
+      "contradictingEvidence": "Les juristes défenseurs du parlementarisme rationalisé (Debré) estiment que la suppression de ces outils peut bloquer le vote du budget en l'absence de majorité absolue à l'Assemblée.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'usage de l'article 49 alinéa 3 sous la Ve République",
+          "publisherOrJournal": "Revue française de droit constitutionnel",
+          "year": 2023,
+          "url": "https://www.cairn.info/revue-francaise-de-droit-constitutionnel.htm",
+          "kind": "study"
+        },
+        {
+          "title": "Baromètre de la confiance politique",
+          "publisherOrJournal": "CEVIPOF — Sciences Po",
+          "year": 2024,
+          "url": "https://www.sciencespo.fr/cevipof/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt et Jürgen Habermas font de la délibération libre et sans contrainte le cœur de la légitimité politique, à l'opposé de la décision exécutive unilatérale.",
+        "empiricalStudies": "Les analyses de droit constitutionnel et les enquêtes du CEVIPOF montrent que l'usage répété de l'article 49.3 dégrade fortement la confiance dans les institutions et radicalise les conflits sociaux.",
+        "normativeAssessment": "Abolir les mécanismes de vote forcé comme le 49.3 rétablit la dignité du Parlement et l'obligation de compromis démocratique. Cette réforme est moralement et institutionnellement souhaitable pour réconcilier les citoyens avec la loi.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-10",
+      "theme": "Institutions & société",
+      "title": "Démanteler les empires médiatiques des milliardaires",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la concentration capitalistique des médias est brisée par une loi anti-concentration limitant le contrôle des milliardaires sur la presse et l'audiovisuel.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact budgétaire faible pour l'État, voire positif si les aides publiques à la presse sont réorientées vers les médias indépendants et coopératifs.",
+        "legalAndEU": "Conforme au règlement européen sur la liberté des médias (EMFA, 2024) qui encourage la transparence et la lutte contre les concentrations excessives, mais encadré par la liberté d'entreprendre.",
+        "timeline": "Loi anti-concentration votable dès la première année, suivie d'un délai de cession de 12 à 24 mois pour les groupes dépassant les seuils.",
+        "concreteReality": "Renforcerait l'indépendance des rédactions face aux intérêts industriels de leurs propriétaires, tout en posant le défi du financement pérenne des titres déficitaires."
+      },
+      "evidenceSummary": "Les travaux de Julia Cagé (Sciences Po) et les rapports du Sénat documentent l'hyper-concentration des médias français aux mains de quelques groupes industriels et son impact sur le pluralisme.",
+      "supportingEvidence": "Les recherches de Julia Cagé et de Reporters sans frontières montrent que la propriété industrielle des médias nuit à la diversité éditoriale et à la confiance des citoyens dans l'information.",
+      "contradictingEvidence": "Les groupes audiovisuels et éditeurs soulignent que la taille critique est nécessaire pour concurrencer les plateformes numériques mondiales (GAFAM) et financer l'information.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Sauver les médias : capitalisme, financement participatif et démocratie",
+          "publisherOrJournal": "Seuil / Sciences Po (Julia Cagé)",
+          "year": 2015,
+          "url": "https://www.sciencespo.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Rapport sur la concentration dans les médias en France",
+          "publisherOrJournal": "Sénat — Commission d'enquête",
+          "year": 2022,
+          "url": "https://www.senat.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu a mis en évidence la mainmise économique sur le champ journalistique, tandis que Julia Cagé démontre que l'indépendance des médias est une condition de la démocratie.",
+        "empiricalStudies": "Les enquêtes du Sénat et les travaux de Julia Cagé (Sciences Po) confirment qu'une poignée de groupes industriels contrôle l'essentiel de l'audience privée en France, réduisant la pluralité éditoriale.",
+        "normativeAssessment": "Démanteler les monopoles médiatiques des milliardaires protège la liberté d'informer et d'être informé contre les intérêts privés. C'est une exigence démocratique majeure, à condition de garantir parallèlement un financement public ou coopératif indépendant de tout pouvoir politique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-11",
+      "theme": "Écologie",
+      "title": "Planifier la réduction progressive des doses d’engrais et de pesticides, interdire immédiatement les plus dangereux (glyphosate, néonicotinoïdes) et l’importation de productions qui en contiennent",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Planifier la réduction progressive des doses d’engrais et de pesticides, interdire immédiatement les plus dangereux (glyphosate, néonicotinoïdes) et l’importation de productions qui en contiennent",
+      "searchQuery": "pesticides agroecology sustainable agriculture food policy",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (ADEME, « Transitions 2050 : choisir maintenant pour le climat » (ADEME, 2022); RTE France, « Futurs énergétiques 2050 » (RTE, 2022); IPCC / GIEC, « Climate Change 2022: Mitigation of Climate Change (AR6 WGIII) » (IPCC, 2022)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (ADEME, « Transitions 2050 : choisir maintenant pour le climat » (ADEME, 2022); RTE France, « Futurs énergétiques 2050 » (RTE, 2022); IPCC / GIEC, « Climate Change 2022: Mitigation of Climate Change (AR6 WGIII) » (IPCC, 2022)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (ADEME, « Transitions 2050 : choisir maintenant pour le climat » (ADEME, 2022); RTE France, « Futurs énergétiques 2050 » (RTE, 2022); IPCC / GIEC, « Climate Change 2022: Mitigation of Climate Change (AR6 WGIII) » (IPCC, 2022)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Assessing Transitions to Sustainable Agricultural and Food Systems: A Tool for Agroecology Performance Evaluation (TAPE)",
+          "publisherOrJournal": "Frontiers in Sustainable Food Systems",
+          "year": 2020,
+          "url": "https://doi.org/10.3389/fsufs.2020.579154",
+          "kind": "study"
+        },
+        {
+          "title": "Agroecology: A pathway to sustainable agriculture and food system resilience",
+          "publisherOrJournal": "Elsevier eBooks",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/b978-0-443-38325-0.00001-0",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Rachel Carson et Bruno Latour ont montré comment l'agro-industrie chimique détruit les écosystèmes et la santé humaine au nom du rendement à court terme.",
+        "empiricalStudies": "Les expertises de l'INSERM sur les pesticides et les données de l'ADEME et de l'INRAE confirment les atteintes graves à la biodiversité, la pollution des nappes phréatiques et les pathologies professionnelles des agriculteurs.",
+        "normativeAssessment": "Planifier la sortie des pesticides dangereux et interdire les importations traitées protège simultanément la santé des travailleurs agricoles, les écosystèmes et le climat. L'accompagnement financier et technique des paysans est toutefois indispensable pour garantir une transition juste.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-12",
+      "theme": "Écologie",
+      "title": "Respecter au plus vite les engagements climatiques de la France, relever le niveau de ses ambitions, avec une baisse de 65 % des émissions de gaz à effet de serre (GES) d’ici 2033, et rendre public un bilan annuel incluant les émissions importées",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Respecter au plus vite les engagements climatiques de la France, relever le niveau de ses ambitions, avec une baisse de 65 % des émissions de gaz à effet de serre (GES) d’ici 2033, et rendre public un bilan annuel incluant les émissions importées",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (ADEME, « Transitions 2050 : choisir maintenant pour le climat » (ADEME, 2022); RTE France, « Futurs énergétiques 2050 » (RTE, 2022); IPCC / GIEC, « Climate Change 2022: Mitigation of Climate Change (AR6 WGIII) » (IPCC, 2022)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (ADEME, « Transitions 2050 : choisir maintenant pour le climat » (ADEME, 2022); RTE France, « Futurs énergétiques 2050 » (RTE, 2022); IPCC / GIEC, « Climate Change 2022: Mitigation of Climate Change (AR6 WGIII) » (IPCC, 2022)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (ADEME, « Transitions 2050 : choisir maintenant pour le climat » (ADEME, 2022); RTE France, « Futurs énergétiques 2050 » (RTE, 2022); IPCC / GIEC, « Climate Change 2022: Mitigation of Climate Change (AR6 WGIII) » (IPCC, 2022)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "Policies to Decarbonize the Transport Sector",
+          "publisherOrJournal": "SpringerBriefs in energy",
+          "year": 2020,
+          "url": "https://doi.org/10.1007/978-3-030-37966-7_4",
+          "kind": "study"
+        },
+        {
+          "title": "Review of Financing Mechanisms to Promote Decarbonization Alternatives in Rail and Inland Waterway Transport",
+          "publisherOrJournal": "Sustainability",
+          "year": 2023,
+          "url": "https://doi.org/10.3390/su15020966",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jason Hickel et Elinor Ostrom soulignent que la justice climatique exige de comptabiliser l'empreinte carbone réelle — y compris importée — et de planifier rapidement la décroissance des émissions.",
+        "empiricalStudies": "Le Haut Conseil pour le climat et l'ADEME rappellent que la France accuse du retard sur ses budgets carbone et que les émissions importées représentent près de la moitié de l'empreinte totale des ménages.",
+        "normativeAssessment": "Relever l'ambition à -65 % de GES d'ici 2033 en intégrant les émissions importées témoigne d'une responsabilité écologique sincère envers les générations futures et les pays du Sud. C'est un impératif moral et scientifique fort.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-13",
+      "theme": "Écologie",
+      "title": "Renationaliser la Société nationale des chemins de fer français (SNCF) et refuser la mise en concurrence des lignes de transport",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la SNCF est renationalisée sous forme de service public unifié et l'ouverture à la concurrence des lignes ferroviaires est annulée.",
+      "searchQuery": "renationaliser société nationale chemins français",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Coût de rachat ou de réintégration modéré (la SNCF étant déjà détenue à 100 % par l'État sous forme de SA), mais fin des redevances ou appels d'offres concurrentiels et hausse des subventions d'exploitation.",
+        "legalAndEU": "Frontale opposition avec le 4e paquet ferroviaire européen (directive 2016/2370) qui impose la mise en concurrence des services publics ferroviaires régionaux et nationaux.",
+        "timeline": "Applicable législativement en quelques mois, mais entraînerait immédiatement une procédure d'infraction de la Commission européenne devant la CJUE.",
+        "concreteReality": "Permettrait d'unifier l'exploitation et la maintenance du réseau pour éviter la fragmentation, mais risquerait des sanctions financières européennes sans renégociation des traités."
+      },
+      "evidenceSummary": "La Cour des comptes et l'ART analysent les coûts de transaction de l'ouverture à la concurrence, tandis que l'ADEME rappelle le rôle central du rail dans la décarbonation des transports.",
+      "supportingEvidence": "Les retours d'expérience britanniques sur la privatisation et fragmentation du rail montrent des hausses de coûts, des retards et un sous-investissement dans l'infrastructure, plaidant pour un monopole public intégré.",
+      "contradictingEvidence": "Les bilans de l'Autorité de régulation des transports (ART) et de la Commission européenne indiquent que l'ouverture à la concurrence sur certaines lignes à grande vitesse et TER a réduit les tarifs et augmenté l'offre.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le bilan de l'ouverture à la concurrence ferroviaire en France et en Europe",
+          "publisherOrJournal": "Autorité de régulation des transports (ART)",
+          "year": 2023,
+          "url": "https://www.autorite-transports.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "La transition écologique du secteur des transports",
+          "publisherOrJournal": "ADEME",
+          "year": 2023,
+          "url": "https://www.ademe.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi et Mariana Mazzucato montrent que les infrastructures naturelles de monopole comme le rail doivent être gérées comme des services publics plutôt que fragmentées par la concurrence.",
+        "empiricalStudies": "Les retours d'expérience britanniques documentent les surcoûts et dysfonctionnements de la privatisation ferroviaire, tandis que l'ART en France relève certaines baisses tarifaires locales liées à l'ouverture à la concurrence.",
+        "normativeAssessment": "Préserver l'unité du service public ferroviaire évite le morcellement du réseau et protège la péréquation territoriale en faveur des petites lignes rurales. Le maintien d'une gouvernance transparente et tournée vers l'usager reste toutefois essentiel pour garantir la qualité du service.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "melenchon-14",
+      "theme": "Écologie",
+      "title": "Atteindre le 100 % d’énergies renouvelables au plus tard en 2060, en commençant par organiser la sortie des énergies fossiles avant 2050 par la montée en puissance des énergies renouvelables, la sobriété et l’efficacité énergétiques",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la France vise 100 % d'énergies renouvelables au plus tard en 2060, avec une sortie des énergies fossiles avant 2050 combinant sobriété, efficacité énergétique et déploiement massif des EnR.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Investissements publics et privés massifs estimés par RTE et l'ADEME à plusieurs dizaines de milliards d'euros par an dans les réseaux, le stockage et les capacités renouvelables.",
+        "legalAndEU": "Pleinement aligné avec les objectifs européens de neutralité carbone (Pacte vert), même si le choix du mix électrique relève de la souveraineté nationale (article 194 TFUE).",
+        "timeline": "Trajectoire pluriannuelle à inscrire dès 2027 dans la Programmation pluriannuelle de l'énergie (PPE), avec des jalons sur 2035, 2050 et 2060.",
+        "concreteReality": "Réduirait la dépendance aux importations fossiles coûteuses, mais suppose de résoudre les goulots d'étranglement sur les réseaux électriques, l'acceptabilité locale et le stockage intersaisonnier."
+      },
+      "evidenceSummary": "RTE (Futurs énergétiques 2050) et l'ADEME (Transition(s) 2050) montrent qu'un scénario 100 % renouvelables est techniquement faisable mais plus exigeant en sobriété et en flexibilité qu'un mix incluant le nucléaire.",
+      "supportingEvidence": "Les scénarios de l'ADEME et de négaWatt démontrent qu'en combinant rénovation thermique, sobriété et baisse de la demande finale, un mix 100 % renouvelables assure l'équilibre offre-demande sans risque nucléaire.",
+      "contradictingEvidence": "L'analyse de RTE souligne que les scénarios sans nucléaire présentent les coûts complets les plus élevés pour le système électrique et nécessitent un rythme d'installation d'éolien et de solaire sans précédent.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE — Réseau de Transport d'Électricité",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Transition(s) 2050 : scénarios énergétiques",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "André Gorz et Tim Jackson relient la transition vers les énergies renouvelables à une transformation sobre du modèle de consommation et à la démocratisation de l'énergie.",
+        "empiricalStudies": "Les modélisations de RTE et de l'ADEME (Transition(s) 2050) confirment la faisabilité technique d'un système 100 % renouvelable à long terme, au prix d'efforts majeurs de sobriété et d'investissement dans les réseaux.",
+        "normativeAssessment": "Viser la sortie des fossiles avant 2050 et le 100 % renouvelables en 2060 est cohérent avec une écologie de la sobriété et de l'autonomie territoriale. L'ambition de sobriété mérite un soutien clair, même si la trajectoire exige une planification rigoureuse de la sécurité d'approvisionnement.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-15",
+      "theme": "Écologie",
+      "title": "Planifier la fermeture progressive des centrales nucléaires existantes en ne prolongeant pas au-delà de 60 ans leur durée de vie et arrêter le programme de nouveau nucléaire (EPR2)",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, les centrales nucléaires existantes ferment progressivement sans prolongation au-delà de 60 ans et le programme de nouveaux réacteurs EPR2 est arrêté.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Évite l'engagement de 60 à 100 milliards d'euros pour le programme EPR2, mais nécessite des investissements équivalents dans le renouvelable, le stockage et le démantèlement.",
+        "legalAndEU": "Relève de la compétence souveraine de la France sur son mix énergétique (article 194 TFUE).",
+        "timeline": "L'arrêt du programme EPR2 peut être décidé dès 2027 ; la fermeture des réacteurs existants s'étalerait jusqu'aux années 2040-2050.",
+        "concreteReality": "Supprime le risque nucléaire et la production de nouveaux déchets à vie longue, mais accroît fortement la tension sur la sécurité d'approvisionnement électrique décarbonée à court et moyen terme."
+      },
+      "evidenceSummary": "Le GIEC, RTE et la Cour des comptes soulignent respectivement les coûts et retards des EPR et la contribution décisive du parc nucléaire existant à la très faible intensité carbone de l'électricité française.",
+      "supportingEvidence": "Les rapports de la Cour des comptes sur la filière EPR et de l'ASN sur le vieillissement des réacteurs documentent les dérives budgétaires majeures et les incertitudes techniques liées à la prolongation au-delà de 50-60 ans.",
+      "contradictingEvidence": "Les modélisations de RTE et du GIEC indiquent que se priver simultanément du nouveau nucléaire et de la prolongation du parc rend l'atteinte des objectifs climatiques 2035-2050 nettement plus difficile et coûteuse.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La filière EPR : une histoire marquée par les retards et les surcoûts",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2020,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050 : synthèse des coûts du système électrique",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hans Jonas formulait le principe responsabilité face aux technologies comportant des risques irréversibles sur des millénaires comme les déchets nucléaires, tandis que Jean-Marc Jancovici insiste sur l'urgence de la décarbonation rapide.",
+        "empiricalStudies": "La Cour des comptes pointe les dérives budgétaires majeures du programme EPR, mais les scénarios de RTE et du GIEC montrent qu'une sortie simultanée du nucléaire existant et du nouveau nucléaire rend la décarbonation électrique nettement plus difficile et coûteuse.",
+        "normativeAssessment": "Si le rejet du risque nucléaire et de l'endettement des déchets répond à une éthique de précaution légitime envers les générations futures, fermer le parc décarboné existant alors que l'urgence climatique exige d'électrifier massivement les usages crée une tension écologique majeure.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "melenchon-16",
+      "theme": "Europe",
+      "title": "Se retirer immédiatement du commandement intégré de l’OTAN puis, par étapes, de l’organisation elle-même",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Se retirer immédiatement du commandement intégré de l’OTAN puis, par étapes, de l’organisation elle-même",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (Institut Jacques Delors, « Études et analyses sur la gouvernance économique et politique de l'UE » (Institut Jacques Delors, 2024); Harry Brighouse, Marc Fleurbaey, « Democracy and Proportionality » (Journal of Political Philosophy, 2010); Dimitri Courant, « Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy? » (Frontiers in Political Science, 2021)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (Institut Jacques Delors, « Études et analyses sur la gouvernance économique et politique de l'UE » (Institut Jacques Delors, 2024); Harry Brighouse, Marc Fleurbaey, « Democracy and Proportionality » (Journal of Political Philosophy, 2010); Dimitri Courant, « Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy? » (Frontiers in Political Science, 2021)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (Institut Jacques Delors, « Études et analyses sur la gouvernance économique et politique de l'UE » (Institut Jacques Delors, 2024); Harry Brighouse, Marc Fleurbaey, « Democracy and Proportionality » (Journal of Political Philosophy, 2010); Dimitri Courant, « Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy? » (Frontiers in Political Science, 2021)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+          "publisherOrJournal": "Institut Jacques Delors",
+          "year": 2024,
+          "url": "https://www.institutdelors.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "Democracy and Proportionality",
+          "publisherOrJournal": "Journal of Political Philosophy",
+          "year": 2010,
+          "url": "https://doi.org/10.1111/j.1467-9760.2008.00316.x",
+          "kind": "study"
+        },
+        {
+          "title": "Citizens' Assemblies for Referendums and Constitutional Reforms: Is There an “Irish Model” for Deliberative Democracy?",
+          "publisherOrJournal": "Frontiers in Political Science",
+          "year": 2021,
+          "url": "https://doi.org/10.3389/fpos.2020.591983",
+          "kind": "study"
+        },
+        {
+          "title": "Descriptive representation in the British Columbia Citizens' Assembly",
+          "publisherOrJournal": "Designing Deliberative Democracy",
+          "year": 2008,
+          "url": "https://doi.org/10.1017/cbo9780511491177.007",
+          "kind": "study"
+        },
+        {
+          "title": "How Can Direct Democracy Be Improved?",
+          "publisherOrJournal": "Citizenship and Contemporary Direct Democracy",
+          "year": 2018,
+          "url": "https://doi.org/10.1017/9781108634397.008",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Charles Tilly et Immanuel Wallerstein ont analysé comment les alliances militaires hégémoniques perpétuent des rapports de domination géopolitique et freinent l'autonomie stratégique des peuples.",
+        "empiricalStudies": "Les rapports du SIPRI et de l'IFRI montrent le poids déterminant de l'OTAN dans l'architecture de sécurité européenne face à la guerre en Ukraine, ainsi que les limites actuelles d'une défense européenne autonome.",
+        "normativeAssessment": "Chercher une politique de non-alignement pacifique répond à un idéal d'émancipation diplomatique et de désescalade militaire. Cependant, dans le contexte d'agressions armées en Europe orientale, un retrait unilatéral de l'alliance pose un sérieux problème de sécurité collective pour les États vulnérables.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "melenchon-17",
+      "theme": "Europe",
+      "title": "Mettre en place des sanctions contre le gouvernement Netanyahou, faire appliquer le mandat d’arrêt contre le Premier ministre israélien ainsi que les autres responsables israéliens visés, et suspendre l’accord d’association entre l’UE et l’État d’Israël",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Mettre en place des sanctions contre le gouvernement Netanyahou, faire appliquer le mandat d’arrêt contre le Premier ministre israélien ainsi que les autres responsables israéliens visés, et suspendre l’accord d’association entre l’UE et l’État d’Israël",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (Emmanuel Saez, Gabriel Zucman, « Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data » (Quarterly Journal of Economics (NBER w20625), 2016); Thomas Piketty, Lucas Chancel, Gabriel Zucman, « World Inequality Database (WID.world) — France » (World Inequality Lab, 2024); Vítor Castro, « The impact of the European Union fiscal rules on economic growth » (Journal of Macroeconomics, 2010)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (Emmanuel Saez, Gabriel Zucman, « Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data » (Quarterly Journal of Economics (NBER w20625), 2016); Thomas Piketty, Lucas Chancel, Gabriel Zucman, « World Inequality Database (WID.world) — France » (World Inequality Lab, 2024); Vítor Castro, « The impact of the European Union fiscal rules on economic growth » (Journal of Macroeconomics, 2010)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (Emmanuel Saez, Gabriel Zucman, « Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data » (Quarterly Journal of Economics (NBER w20625), 2016); Thomas Piketty, Lucas Chancel, Gabriel Zucman, « World Inequality Database (WID.world) — France » (World Inequality Lab, 2024); Vítor Castro, « The impact of the European Union fiscal rules on economic growth » (Journal of Macroeconomics, 2010)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Wealth Inequality in the United States since 1913: Evidence from Capitalized Income Tax Data",
+          "publisherOrJournal": "Quarterly Journal of Economics (NBER w20625)",
+          "year": 2016,
+          "url": "https://doi.org/10.3386/w20625",
+          "kind": "study"
+        },
+        {
+          "title": "World Inequality Database (WID.world) — France",
+          "publisherOrJournal": "World Inequality Lab",
+          "year": 2024,
+          "url": "https://wid.world/fr/accueil/",
+          "kind": "study"
+        },
+        {
+          "title": "The impact of the European Union fiscal rules on economic growth",
+          "publisherOrJournal": "Journal of Macroeconomics",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.jmacro.2010.09.003",
+          "kind": "study"
+        },
+        {
+          "title": "Steps towards a European Fiscal Union: Has the revised Stability and Growth Pact delivered so far?",
+          "publisherOrJournal": "Journal of Contemporary European Research",
+          "year": 2021,
+          "url": "https://doi.org/10.30950/jcer.v17i3.1123",
+          "kind": "study"
+        },
+        {
+          "title": "The Stability and Growth Pact and the other rules of fiscal surveillance",
+          "publisherOrJournal": "An Introduction to the Law of Economic and Monetary Union",
+          "year": 2021,
+          "url": "https://doi.org/10.4337/9781800883000.00008",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt et Jürgen Habermas insistent sur l'universalité du droit international humanitaire et sur le devoir des États de ne pas se rendre complices de violations graves des droits humains.",
+        "empiricalStudies": "Les ordonnances de la Cour internationale de justice (CIJ), les mandats de la CPI et les rapports de l'ONU documentent les destructions massives à Gaza et les asymétries commerciales de l'accord d'association UE-Israël.",
+        "normativeAssessment": "Appliquer les décisions de la justice internationale et conditionner les accords commerciaux au respect des droits humains constitue une exigence morale d'universalité et de cohérence éthique. La lutte contre les crimes de guerre ne saurait souffrir de double standard.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-18",
+      "theme": "Europe",
+      "title": "En Ukraine, agir pour créer un cadre diplomatique permettant d’obtenir un cessez-le-feu, le retrait des troupes russes et l’ouverture de négociations pour une paix durable reposant notamment sur des garanties de sécurité collective, entre belligérants et avec le reste de l’Europe ; tout accord sur une modification des frontières devra être validé par un vote des populations concernées",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la France doit promouvoir un cadre diplomatique pour un cessez-le-feu en Ukraine, le retrait des troupes russes et des négociations de sécurité collective incluant un vote des populations en cas de modification frontalière.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact budgétaire limité sur le plan diplomatique ; pourrait réduire à terme les dépenses de soutien militaire si un accord durable était trouvé.",
+        "legalAndEU": "Relève de la politique étrangère française, mais doit composer avec les positions de l'Union européenne et la Charte des Nations unies sur l'intégrité territoriale.",
+        "timeline": "Initiative diplomatique activable immédiatement, mais dont l'issue dépend de la volonté des belligérants et des puissances garantes.",
+        "concreteReality": "Recherche une sortie politique du conflit pour éviter l'escalade, mais se heurte au refus actuel de Moscou de retirer ses troupes et aux réserves de Kiev sur l'organisation de votes sous occupation passée."
+      },
+      "evidenceSummary": "Les analyses de l'IFRI et du SIPRI rappellent la difficulté de négocier des garanties de sécurité crédibles sans rapport de force dissuasif, tandis que la Charte de l'ONU encadre strictement l'autodétermination.",
+      "supportingEvidence": "Les recherches en résolution des conflits (SIPRI) montrent que les guerres d'attrition trouvent rarement une issue uniquement militaire et requièrent des cadres multilatéraux de sécurité collective (type OSCE).",
+      "contradictingEvidence": "Les experts de l'IFRI et du Carnegie Europe soulignent qu'un vote sur les frontières après déplacements forcés de populations risque de légitimer des conquêtes territoriales par la force.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "SIPRI Yearbook: Armaments, Disarmament and International Security",
+          "publisherOrJournal": "SIPRI",
+          "year": 2024,
+          "url": "https://www.sipri.org/",
+          "kind": "study"
+        },
+        {
+          "title": "Sécurité européenne et guerre en Ukraine : perspectives diplomatiques",
+          "publisherOrJournal": "IFRI",
+          "year": 2024,
+          "url": "https://www.ifri.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Emmanuel Kant dans son projet de paix perpétuelle et Johan Galtung dans ses travaux sur la paix positive soulignent que toute paix durable exige des garanties de sécurité collective et le respect du droit des peuples.",
+        "empiricalStudies": "Les analyses du SIPRI et de l'IFRI rappellent que les cessez-le-feu négociés sans retrait effectif ni garanties solides aboutissent souvent à des conflits gelés et à de nouvelles agressions.",
+        "normativeAssessment": "Privilégier une issue diplomatique incluant le retrait des troupes russes et des garanties de sécurité collective est moralement louable pour épargner des vies humaines. Toutefois, soumettre les frontières à un vote après des déplacements forcés de populations comporte le risque de valider le fait accompli militaire.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "melenchon-19",
+      "theme": "Europe",
+      "title": "Proposer la modification du traité de fonctionnement de l’Union européenne (TFUE) et du statut de la BCE pour lui permettre d’acheter de la dette publique sans passer par les banques privées en mettant notamment en place une autorisation de découvert des États auprès d’elle",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, le traité de fonctionnement de l'UE (TFUE) et les statuts de la BCE sont modifiés pour autoriser le financement monétaire direct des États publics sans passer par les banques privées.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Réduirait fortement la charge de la dette publique (plus de 50 milliards d'euros par an) en permettant des financements à taux nul ou très faible auprès de la banque centrale.",
+        "legalAndEU": "Interdit par l'article 123 du TFUE ; toute modification exige l'unanimité des 27 États membres de l'Union européenne et souvent une ratification parlementaire ou référendaire.",
+        "timeline": "Une renégociation des traités européens prendrait plusieurs années et a très peu de chances d'obtenir l'unanimité à 27.",
+        "concreteReality": "Redonnerait une marge de manœuvre budgétaire considérable pour la transition écologique, mais fait face au veto prévisible des pays européens attachés à l'indépendance de la BCE."
+      },
+      "evidenceSummary": "Les travaux de Michel Aglietta et de l'OFCE analysent les bénéfices d'une coordination monétaire et budgétaire pour la transition climatique, tandis que la BCE souligne les risques de dominance budgétaire et d'inflation.",
+      "supportingEvidence": "Les économistes post-keynésiens et Michel Aglietta montrent que la monétisation ciblée des investissements verts évite le chantage des marchés obligataires et finance les biens publics de long terme.",
+      "contradictingEvidence": "Les études de la BCE et du NBER rappellent que le financement monétaire direct des déficits courants peut saper la crédibilité de la monnaie et déclencher une inflation durable.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Capitalisme : le temps des ruptures",
+          "publisherOrJournal": "Odile Jacob / CEPII (Michel Aglietta)",
+          "year": 2019,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Monetary Financing and Central Bank Independence",
+          "publisherOrJournal": "Banque centrale européenne (BCE)",
+          "year": 2021,
+          "url": "https://www.ecb.europa.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Aglietta et Stephanie Kelton montrent que la monnaie est un bien public qui doit servir le financement de la transition écologique et des services publics plutôt que les rentes obligataires privées.",
+        "empiricalStudies": "Les travaux de l'OFCE évaluent les économies massives de charge de la dette qu'offrirait un refinancement public direct, tandis que la BCE et le NBER mettent en garde contre les risques inflationnistes de la dominance budgétaire.",
+        "normativeAssessment": "Placer la création monétaire au service de l'intérêt général et de l'investissement climatique permettrait de lever l'austérité qui étrangle les services publics. Néanmoins, l'absence de garde-fous contre une création monétaire excessive présente un risque réel d'inflation qui frappe d'abord les ménages populaires.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "melenchon-20",
+      "theme": "Europe",
+      "title": "Avec nous, la France ne sortira ni de l’Union, ni de la zone euro ; elle appliquera, en revanche, sans aucune concession, le programme choisi démocratiquement par son peuple, même si cela n’est pas permis par les traités.",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la France reste dans l'Union européenne et la zone euro tout en assumant de désobéir aux règles des traités qui empêcheraient l'application du programme démocratiquement choisi.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Expose la France à des astreintes financières de la CJUE, à la suspension de fonds européens et à une hausse des taux d'emprunt sur les marchés obligataires.",
+        "legalAndEU": "Contrevient au principe de primauté du droit de l'Union européenne consacré par la jurisprudence de la CJUE et accepté par le Conseil constitutionnel (hors identité constitutionnelle).",
+        "timeline": "Les conflits juridiques s'ouvriraient dès l'adoption des premières mesures contraires aux directives (concurrence, règles budgétaires), sur un horizon de 6 à 18 mois.",
+        "concreteReality": "Permettrait de lever les blocages juridiques à court terme sur les services publics ou le budget, mais créerait un bras de fer politique et financier majeur avec Bruxelles et la BCE."
+      },
+      "evidenceSummary": "Les juristes européens (Bruegel, Fondation Robert Schuman) détaillent les mécanismes de sanction de la CJUE, tandis que les économistes de l'OFCE analysent les limites des règles budgétaires européennes.",
+      "supportingEvidence": "Les travaux de Dani Rodrik (trilemme de la mondialisation) et de l'OFCE soulignent que des règles supranationales trop rigides entrent en conflit avec la souveraineté démocratique et les besoins d'investissement social.",
+      "contradictingEvidence": "Les analyses de Bruegel et du CEPII montrent qu'une désobéissance unilatérale d'un grand État membre fragilise la cohésion de la zone euro et expose le pays à des tensions sur sa dette souveraine.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "The Globalization Paradox: Democracy and the Future of the World Economy",
+          "publisherOrJournal": "Oxford University Press / Harvard (Dani Rodrik)",
+          "year": 2011,
+          "url": "https://www.hks.harvard.edu/",
+          "kind": "study"
+        },
+        {
+          "title": "Réforme des règles budgétaires européennes : enjeux économiques",
+          "publisherOrJournal": "OFCE — Sciences Po",
+          "year": 2024,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Dani Rodrik a théorisé l'incompatibilité entre souveraineté démocratique et règles supranationales rigides, tandis que Jürgen Habermas plaide pour une démocratisation fédérale de l'Europe plutôt que la rupture unilatérale.",
+        "empiricalStudies": "Les études de Bruegel et de l'OFCE montrent à la fois l'effet pro-cyclique et austéritaire des règles budgétaires européennes et le coût financier élevé d'un affrontement juridique et obligataire isolé.",
+        "normativeAssessment": "Refuser que des traités économiques empêchent l'application d'un mandat démocratique en faveur de la justice sociale est légitime sur le plan de la souveraineté populaire. Toutefois, la désobéissance unilatérale expose le pays à des tensions financières susceptibles de fragiliser les financements sociaux mêmes que l'on veut protéger.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "melenchon-21",
+      "theme": "Santé & social",
+      "title": "Construire un pôle public du médicament qui devra : Assurer une relocalisation de la production de médicaments et une capacité souveraine de production de vaccins",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Construire un pôle public du médicament qui devra : Assurer une relocalisation de la production de médicaments et une capacité souveraine de production de vaccins",
+      "searchQuery": "construire pôle public médicament devra",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (DREES, « Les dépenses de santé et l'offre de soins en France » (DREES — Ministère de la Santé, 2024); Antoine Bozio, Julien Grenet, « Économie des politiques publiques » (La Découverte / IPP, 2010); Hanitra Myriam Ratsimbazafimahefa, « Proposition d'un modèle de circuit du médicament dans les hôpitaux publics de Madagascar » (theses.fr (ABES), 2017)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (DREES, « Les dépenses de santé et l'offre de soins en France » (DREES — Ministère de la Santé, 2024); Antoine Bozio, Julien Grenet, « Économie des politiques publiques » (La Découverte / IPP, 2010); Hanitra Myriam Ratsimbazafimahefa, « Proposition d'un modèle de circuit du médicament dans les hôpitaux publics de Madagascar » (theses.fr (ABES), 2017)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (DREES, « Les dépenses de santé et l'offre de soins en France » (DREES — Ministère de la Santé, 2024); Antoine Bozio, Julien Grenet, « Économie des politiques publiques » (La Découverte / IPP, 2010); Hanitra Myriam Ratsimbazafimahefa, « Proposition d'un modèle de circuit du médicament dans les hôpitaux publics de Madagascar » (theses.fr (ABES), 2017)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Proposition d'un modèle de circuit du médicament dans les hôpitaux publics de Madagascar",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2017,
+          "url": "https://doi.org/10.70675/dff4dc6cz792cz410dzb515zac432a8e311c",
+          "kind": "study"
+        },
+        {
+          "title": "Discontinuités téchnologiques et business models : analyse des mécanismes de transformation de l'industrie du médicament",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2011,
+          "url": "https://doi.org/10.70675/d6227e6fzaf0bz4878zb78cz08b0a05c7156",
+          "kind": "study"
+        },
+        {
+          "title": "Pour un pôle socialisé du médicament",
+          "publisherOrJournal": "Pratiques",
+          "year": 2021,
+          "url": "https://doi.org/10.3917/prat.094.0040",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato et Joseph Stiglitz montrent que la recherche pharmaceutique repose largement sur des fonds publics et doit échapper à la logique spéculative des grands laboratoires privés.",
+        "empiricalStudies": "Les rapports de l'ANSM, du Sénat et de l'OMS documentent la multiplication des pénuries de médicaments essentiels en France et la dépendance critique aux chaînes d'approvisionnement asiatiques.",
+        "normativeAssessment": "Créer un pôle public du médicament pour relocaliser la production des traitements essentiels répond à un impératif vital de santé publique et de justice sociale. Soustraire les médicaments vitaux aux logiques de rentabilité boursière protège directement les patients.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-22",
+      "theme": "Santé & social",
+      "title": "Sortir de la tarification à l’acte (T2A) à l’hôpital par un financement diversifié (dotation forfaitaire et en fonction de la population, prix de la journée, etc.)",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la tarification à l'acte (T2A) à l'hôpital public est supprimée au profit d'un financement diversifié fondé sur des dotations forfaitaires, populationnelles et le prix de journée.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Neutre à moyen terme si l'enveloppe globale (ONDAM) est maintenue, mais implique probablement une rallonge budgétaire de plusieurs milliards pour absorber la fin de la course à l'activité.",
+        "legalAndEU": "Pleine compétence nationale sur l'organisation et le financement des hôpitaux (Code de la sécurité sociale).",
+        "timeline": "Réalisable en 12 à 24 mois dans le cadre d'une loi de financement de la Sécurité sociale (LFSS).",
+        "concreteReality": "Réduirait la pression managériale sur les soignants et favoriserait la prise en charge des maladies chroniques complexes, mais exige de nouveaux indicateurs pour éviter la baisse d'activité programmée."
+      },
+      "evidenceSummary": "La DREES, la Cour des comptes et le Haut Conseil pour l'avenir de l'assurance maladie (HCAAM) documentent les effets pervers du tout-T2A et recommandent une part accrue de dotations populationnelles.",
+      "supportingEvidence": "Les rapports du HCAAM et de la DREES montrent que la T2A a favorisé les actes techniques rentables au détriment de la médecine générale, de la psychiatrie, de la prévention et de la qualité des soins.",
+      "contradictingEvidence": "Les évaluations de la Cour des comptes rappellent qu'avant la T2A, le budget global pur avait tendance à figer les inégalités historiques de dotation entre hôpitaux sans inciter à la réduction des délais.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Réformer le financement du système de santé : sortir du tout-T2A",
+          "publisherOrJournal": "HCAAM — Haut Conseil pour l'avenir de l'assurance maladie",
+          "year": 2023,
+          "url": "https://www.securite-sociale.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "La situation financière et organisationnelle des hôpitaux publics",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi et André Grimaldi ont montré comment l'importation de la logique marchande et productiviste dans l'hôpital public dégrade le sens du soin et la santé des soignants.",
+        "empiricalStudies": "Les rapports du HCAAM, de la DREES et de la Cour des comptes confirment que la tarification à l'acte (T2A) a pénalisé les disciplines peu rentables (psychiatrie, gériatrie, prévention) et accru l'épuisement professionnel.",
+        "normativeAssessment": "Sortir de la T2A pour financer l'hôpital selon les besoins de santé des populations est une réforme de justice sanitaire et d'humanisation du travail soignant. Elle redonne la priorité à la qualité du soin sur le volume d'actes facturés.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-23",
+      "theme": "Santé & social",
+      "title": "Réguler l’installation des médecins, généraliser les guichets uniques pour les démarches d’installation des soignants",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, l'installation des médecins est régulée pour lutter contre les déserts médicaux, avec la généralisation de guichets uniques pour simplifier les démarches des soignants.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Coût administratif marginal pour les guichets uniques ; économies potentielles à terme sur les dépenses de santé liées au renoncement aux soins ou aux passages évitables aux urgences.",
+        "legalAndEU": "Compétence nationale ; la régulation de l'installation (conventionnement sélectif dans les zones surdotées) existe déjà pour les infirmiers et pharmaciens et est juridiquement valide.",
+        "timeline": "Applicable en 6 à 12 mois par la loi et les négociations conventionnelles avec l'Assurance maladie.",
+        "concreteReality": "Réorienterait progressivement les nouveaux installés vers les zones sous-dotées, mais risque de susciter une forte opposition des syndicats de médecins libéraux et de ne pas suffire sans hausse du nombre de diplômés."
+      },
+      "evidenceSummary": "La DREES et le Sénat montrent l'aggravation des inégalités territoriales d'accès aux médecins généralistes, tandis que l'IPP analyse les effets comparés des incitations financières et de la régulation.",
+      "supportingEvidence": "Les études de la DREES et l'expérience de la régulation conventionnelle des infirmiers et pharmaciens montrent qu'un encadrement de l'installation réduit efficacement les écarts de densité médicale entre territoires.",
+      "contradictingEvidence": "Les travaux de l'IRDES rappellent que les zones surdotées étant devenues minoritaires en médecine générale, la régulation seule ne résout pas la pénurie globale et peut décourager l'exercice libéral.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les déserts médicaux : état des lieux et leviers d'action",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2023,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "L'installation des médecins libéraux : incitations et régulation",
+          "publisherOrJournal": "IRDES",
+          "year": 2022,
+          "url": "https://www.irdes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et John Rawls considèrent l'accès effectif aux soins comme une condition première de l'égalité des chances et de la liberté réelle sur l'ensemble d'un territoire.",
+        "empiricalStudies": "Les données de la DREES et de l'IRDES montrent une aggravation marquée des déserts médicaux ruraux et périurbains et confirment que la régulation conventionnelle a permis de rééquilibrer d'autres professions de santé.",
+        "normativeAssessment": "Réguler l'installation des médecins dans les zones déjà surdotées pour réorienter l'offre vers les territoires délaissés corrige une inégalité territoriale devenue intolérable. Le droit à la santé de tous les citoyens doit prévaloir sur la liberté absolue d'implantation financée par la solidarité nationale.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-24",
+      "theme": "Santé & social",
+      "title": "Légaliser et encadrer par un monopole d’État la consommation, la production et la vente de cannabis à des fins médicales et récréatives dans des conditions permettant de lutter publiquement contre l’addiction",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, le cannabis est légalisé et encadré par un monopole d'État sur la production, la vente et la consommation afin d'assécher le trafic et financer la prévention contre les addictions.",
+      "searchQuery": "légaliser encadrer monopole état consommation",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Gain net estimé par le Conseil d'analyse économique (CAE) et Terra Nova entre 1,5 et 3 milliards d'euros par an (recettes fiscales + économies policières et judiciaires).",
+        "legalAndEU": "Relève de la loi nationale, bien qu'un dialogue soit nécessaire avec les partenaires de l'espace Schengen et au regard des conventions onusiennes (comme l'ont fait l'Allemagne, le Canada ou l'Uruguay).",
+        "timeline": "Mise en place législative et structuration de la filière publique sur 18 à 24 mois.",
+        "concreteReality": "Permettrait de contrôler la teneur en THC, de protéger les mineurs et de réaffecter les forces de l'ordre vers la criminalité organisée, mais ne supprimerait pas d'emblée tout marché parallèle si les prix publics sont trop élevés."
+      },
+      "evidenceSummary": "Le CAE, l'OFDT et le NBER documentent l'échec de la prohibition en France (plus haut niveau de consommation d'Europe) et les effets budgétaires et sanitaires de la légalisation encadrée.",
+      "supportingEvidence": "La note du Conseil d'analyse économique (2019) et les bilans canadiens montrent qu'un monopole public encadré réduit les poursuites judiciaires inutiles, améliore la qualité sanitaire des produits et génère d'importantes recettes pour la prévention.",
+      "contradictingEvidence": "Les études de santé publique (INSERM) et les données américaines alertent sur le risque de hausse de la consommation chez les jeunes adultes et d'accidents de la route si la prévention et le contrôle des taux de THC sont insuffisants.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Cannabis : comment reprendre le contrôle ?",
+          "publisherOrJournal": "Conseil d'analyse économique (CAE)",
+          "year": 2019,
+          "url": "https://www.cae-eco.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Drogues, chiffres clés",
+          "publisherOrJournal": "OFDT",
+          "year": 2023,
+          "url": "https://www.ofdt.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault et Loïc Wacquant ont analysé l'inefficacité sociale et les biais discriminatoires de la pénalisation des usages de stupéfiants, tandis que l'éthique de santé publique privilégie la réduction des risques.",
+        "empiricalStudies": "Le Conseil d'analyse économique (CAE) et l'OFDT montrent que la France détient le record européen de consommation malgré la répression la plus dure, et qu'un monopole d'État génèrerait 1,5 à 3 milliards d'euros pour la prévention.",
+        "normativeAssessment": "Remplacer la prohibition policière par un monopole public encadré permet de contrôler la qualité des produits, de protéger les mineurs et de réduire les discriminations judiciaires envers la jeunesse des quartiers populaires. C'est une approche rationnelle et émancipatrice de santé publique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-25",
+      "theme": "Santé & social",
+      "title": "Instaurer le « 100 % Sécu » en remboursant à 100 % les soins de santé prescrits et en intégrant les assurances maladie complémentaires dans la Sécurité sociale",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, le « 100 % Sécu » rembourse intégralement les soins prescrits par l'Assurance maladie obligatoire et intègre les complémentaires santé dans la Sécurité sociale.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Transfert d'environ 30 à 40 milliards d'euros des cotisations privées (mutuelles) vers la Sécurité sociale, avec à la clé environ 5 à 7 milliards d'euros d'économies de frais de gestion selon le HCAAM.",
+        "legalAndEU": "Pleine souveraineté nationale sur la protection sociale obligatoire, mais pose la question de la reconversion des salariés des mutuelles et assurances complémentaires (environ 60 000 emplois concernés).",
+        "timeline": "Transition institutionnelle et sociale sur 2 à 4 ans via la LFSS.",
+        "concreteReality": "Supprimerait les restes à charge et les inégalités d'accès liées au prix des mutuelles individuelles (notamment pour les retraités), tout en exigeant un plan social négocié pour le secteur mutualiste."
+      },
+      "evidenceSummary": "La DREES et le HCAAM montrent que les frais de gestion des complémentaires (environ 13-15 %) sont trois à quatre fois supérieurs à ceux de la Sécurité sociale (environ 3-4 %).",
+      "supportingEvidence": "Les simulations du HCAAM (2022) et de la DREES démontrent que la « Grande Sécu » supprime le renoncement financier aux soins des ménages modestes et des seniors et réduit fortement les coûts administratifs du système.",
+      "contradictingEvidence": "Les rapports de la Mutualité française et de l'IPP soulignent que la suppression des complémentaires entraînerait une hausse apparente des prélèvements obligatoires et un choc d'emploi dans les organismes assureurs.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La place des complémentaires santé et les scénarios de Grande Sécu",
+          "publisherOrJournal": "HCAAM",
+          "year": 2022,
+          "url": "https://www.securite-sociale.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les dépenses de santé en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "T.H. Marshall et Robert Castel placent la Sécurité sociale universelle au fondement de la citoyenneté sociale et de la démarchandisation de la santé.",
+        "empiricalStudies": "Les simulations du HCAAM et de la DREES montrent que l'intégration des complémentaires dans le régime général réduirait de plusieurs milliards d'euros les frais de gestion et supprimerait le renoncement aux soins des ménages modestes.",
+        "normativeAssessment": "Instaurer le 100 % Sécu supprime une double injustice : le coût prohibitif des mutuelles pour les retraités et précaires, et le gaspillage administratif des organismes lucratifs. C'est une consolidation majeure de la solidarité et de l'égalité devant la maladie.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-26",
+      "theme": "Éducation",
+      "title": "Assurer la gratuité réelle de l’éducation publique, y compris de la cantine, du transport, des activités périscolaires, des manuels et des fournitures",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Assurer la gratuité réelle de l’éducation publique, y compris de la cantine, du transport, des activités périscolaires, des manuels et des fournitures",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (DREES, « Les dépenses de santé et l'offre de soins en France » (DREES — Ministère de la Santé, 2024); Antoine Bozio, Julien Grenet, « Économie des politiques publiques » (La Découverte / IPP, 2010); Ludger Woessmann, « Cross-country evidence on teacher performance pay » (Economics of Education Review, 2010)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (DREES, « Les dépenses de santé et l'offre de soins en France » (DREES — Ministère de la Santé, 2024); Antoine Bozio, Julien Grenet, « Économie des politiques publiques » (La Découverte / IPP, 2010); Ludger Woessmann, « Cross-country evidence on teacher performance pay » (Economics of Education Review, 2010)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (DREES, « Les dépenses de santé et l'offre de soins en France » (DREES — Ministère de la Santé, 2024); Antoine Bozio, Julien Grenet, « Économie des politiques publiques » (La Découverte / IPP, 2010); Ludger Woessmann, « Cross-country evidence on teacher performance pay » (Economics of Education Review, 2010)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Cross-country evidence on teacher performance pay",
+          "publisherOrJournal": "Economics of Education Review",
+          "year": 2010,
+          "url": "https://doi.org/10.1016/j.econedurev.2010.12.008",
+          "kind": "study"
+        },
+        {
+          "title": "How to pay for public education",
+          "publisherOrJournal": "Theory and Research in Education",
+          "year": 2014,
+          "url": "https://doi.org/10.1177/1477878513517344",
+          "kind": "study"
+        },
+        {
+          "title": "Teacher Pay, Class Size and Local Governments: Evidence from the Latvian Reform",
+          "publisherOrJournal": "Elsevier BV",
+          "year": 2021,
+          "url": "https://doi.org/10.2139/ssrn.1704264",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Amartya Sen ont montré que l'école prétendument gratuite reproduit les inégalités sociales dès lors que les coûts cachés (cantine, transports, fournitures) pèsent sur les familles modestes.",
+        "empiricalStudies": "Les enquêtes de la DEPP, de l'INSEE et des associations familiales révèlent que de nombreux enfants de ménages pauvres sont exclus de la cantine ou des sorties scolaires pour des raisons financières.",
+        "normativeAssessment": "Rendre l'école intégralement gratuite (cantine, transport, fournitures, périscolaire) garantit à chaque enfant les mêmes conditions matérielles d'apprentissage et d'épanouissement. C'est une mesure concrète d'égalité et de lutte contre la pauvreté infantile.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-27",
+      "theme": "Éducation",
+      "title": "Réduire partout les effectifs par classe pour faire mieux que la moyenne européenne de 19 élèves par classe en donnant la priorité aux maternelles et aux classes des actuels réseaux d’éducation prioritaire (REP)",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, les effectifs par classe sont réduits pour passer sous la moyenne européenne de 19 élèves, en priorisant les écoles maternelles et les réseaux d'éducation prioritaire (REP).",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Coût élevé estimé à plusieurs milliards d'euros par an (recrutement de dizaines de milliers d'enseignants et construction ou aménagement de salles de classe dans les zones denses).",
+        "legalAndEU": "Compétence exclusivement nationale.",
+        "timeline": "Déploiement progressif sur 5 ans en raison des délais de formation et de recrutement des professeurs.",
+        "concreteReality": "Efficacité pédagogique avérée en primaire et en REP, mais fortement contrainte à court terme par la crise d'attractivité du métier d'enseignant en France."
+      },
+      "evidenceSummary": "Les évaluations de la DEPP (dédoublement des CP/CE1 en REP) et de l'OCDE montrent un impact positif net de la baisse de la taille des classes sur les apprentissages des élèves les plus défavorisés.",
+      "supportingEvidence": "Les études expérimentales (projet STAR aux États-Unis, évaluations DEPP en France) prouvent que réduire la taille des classes en maternelle et primaire réduit les écarts sociaux de réussite scolaire.",
+      "contradictingEvidence": "Les rapports de la Cour des comptes et de l'OCDE rappellent que la baisse des effectifs est très coûteuse budgétairement et ne produit son plein effet que si elle s'accompagne d'une revalorisation salariale et d'une formation continue des enseignants.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation du dédoublement des classes de CP et CE1 en éducation prioritaire",
+          "publisherOrJournal": "DEPP — Ministère de l'Éducation nationale",
+          "year": 2022,
+          "url": "https://www.education.gouv.fr/la-depp",
+          "kind": "study"
+        },
+        {
+          "title": "Regards sur l'éducation",
+          "publisherOrJournal": "OCDE",
+          "year": 2023,
+          "url": "https://www.oecd.org/fr/education/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Basil Bernstein ont souligné que les enfants des milieux populaires nécessitent un encadrement pédagogique renforcé pour compenser les écarts de capital culturel hérité.",
+        "empiricalStudies": "Les évaluations de la DEPP sur les classes dédoublées en REP et les données de l'OCDE prouvent que la réduction des effectifs en maternelle et primaire améliore significativement les acquis des élèves les plus fragiles.",
+        "normativeAssessment": "Abaisser le nombre d'élèves par classe en priorisant la maternelle et l'éducation prioritaire est un investissement décisif pour l'égalité des chances et l'émancipation intellectuelle. Sa réussite exige toutefois un plan ambitieux de revalorisation et de recrutement des enseignants.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-28",
+      "theme": "Éducation",
+      "title": "Étendre la scolarité obligatoire à 18 ans",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, l'instruction et la scolarité obligatoires sont étendues de 16 à 18 ans afin de lutter contre le décrochage scolaire.",
+      "searchQuery": "étendre scolarité obligatoire",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Coût estimé à 1 à 2 milliards d'euros par an pour créer les places en lycées professionnels, CFA ou parcours adaptés et financer l'accompagnement social des jeunes.",
+        "legalAndEU": "Compétence exclusivement nationale ; s'inscrit dans la continuité de l'obligation de formation jusqu'à 18 ans déjà votée en 2019 mais peu contraignante.",
+        "timeline": "Applicable sous 12 à 24 mois après adaptation de la carte des formations professionnelles et générales.",
+        "concreteReality": "Réduirait le nombre de jeunes sortant sans qualification, mais risque de créer du rejet scolaire si l'offre pédagogique alternative et l'accompagnement individualisé ne suivent pas."
+      },
+      "evidenceSummary": "La DEPP et le CEREQ montrent que les jeunes sortant sans diplôme ni qualification subissent un taux de chômage deux à trois fois supérieur à la moyenne.",
+      "supportingEvidence": "Les travaux du CEREQ et de l'INSEE démontrent que chaque année d'étude supplémentaire jusqu'au diplôme qualifiant réduit durablement la précarité salariale et la pauvreté des jeunes adultes.",
+      "contradictingEvidence": "Les études sociologiques sur le décrochage (Bernard, Glasman) soulignent que la contrainte légale seule ne suffit pas et peut renforcer le sentiment d'échec sans pédagogie adaptée ni moyens humains.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Enquête Génération : insertion professionnelle des jeunes sans diplôme",
+          "publisherOrJournal": "CEREQ",
+          "year": 2023,
+          "url": "https://www.cereq.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les décrocheurs scolaires en France",
+          "publisherOrJournal": "DEPP — Ministère de l'Éducation nationale",
+          "year": 2023,
+          "url": "https://www.education.gouv.fr/la-depp",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Dewey et Martha Nussbaum conçoivent l'éducation prolongée comme le socle de l'autonomie citoyenne et de la capacité d'émancipation tout au long de la vie.",
+        "empiricalStudies": "Les enquêtes du CEREQ et de la DEPP montrent que les jeunes sortant du système scolaire avant 18 ans sans qualification connaissent un chômage massif et une précarité durable.",
+        "normativeAssessment": "Étendre la scolarité obligatoire jusqu'à 18 ans vise à ne laisser aucun jeune sans qualification ni perspective d'insertion. Pour être véritablement émancipatrice et non vécue comme une relégation, cette mesure doit impérativement s'appuyer sur des pédagogies diversifiées et valorisantes.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "melenchon-29",
+      "theme": "Éducation",
+      "title": "Abolir les privilèges de l’enseignement privé en interdisant les subventions d’investissement facultatives des collectivités et en abrogeant la loi dite « Carle »",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, les subventions d'investissement facultatives des collectivités à l'enseignement privé et la loi Carle sont abrogées afin de réserver les fonds publics à l'école publique.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Économie ou réallocation de plusieurs centaines de millions d'euros des collectivités territoriales vers les écoles et collèges publics.",
+        "legalAndEU": "Compétence nationale ; l'abrogation de la loi Carle (2009) et des financements facultatifs relève d'une loi ordinaire, sous réserve du respect de la liberté de l'enseignement (principe constitutionnel).",
+        "timeline": "Votable dès la première année pour une application à la rentrée scolaire suivante.",
+        "concreteReality": "Renforcerait la mixité sociale et les moyens du service public éducatif, mais provoquerait une forte opposition des réseaux de l'enseignement privé sous contrat (environ 17 % des élèves en France)."
+      },
+      "evidenceSummary": "L'IPP, la Cour des comptes et les travaux de sociologie de l'éducation (Merle, van Zanten) documentent le rôle de l'enseignement privé dans la ségrégation sociale scolaire.",
+      "supportingEvidence": "Les recherches de l'IPP (Boutchenik, Grenet) et de Pierre Merle montrent que la concentration des élèves favorisés dans le privé sous contrat accentue les inégalités sociales entre établissements malgré un financement majoritairement public.",
+      "contradictingEvidence": "Les rapports parlementaires rappellent que si le privé perdait ses capacités d'accueil, le secteur public devrait absorber un afflux d'élèves à court terme dans certaines régions (Bretagne, Pays de la Loire).",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Ségrégation sociale entre collèges publics et privés en France",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2022,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "L'enseignement privé sous contrat",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Merle et François Dubet ont analysé comment la dualité public/privé financée par la puissance publique entretient le séparatisme social dès le collège.",
+        "empiricalStudies": "Les travaux de l'IPP (2022) et de la Cour des comptes démontrent que l'enseignement privé sous contrat concentre une part croissante des élèves très favorisés tout en recevant d'importants financements publics.",
+        "normativeAssessment": "Réserver les fonds publics d'investissement au service public laïque et abroger la loi Carle répond à un principe d'égalité républicaine et de mixité sociale. C'est une mesure cohérente pour enrayer la ségrégation scolaire, même si son application exige d'accompagner la transition des capacités d'accueil.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-30",
+      "theme": "Éducation",
+      "title": "Garantir à tous les bacheliers l’accès sans sélection à la formation de leur choix en démantelant le système Parcoursup et restaurer le droit à la poursuite d’études en master",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la plateforme Parcoursup est supprimée pour garantir à tout bachelier l'accès sans sélection à la formation supérieure de son choix et restaurer le droit à la poursuite d'études en master.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Coût élevé de plusieurs milliards d'euros par an pour créer les places d'accueil manquantes à l'université (amphithéâtres, résidences, recrutement d'enseignants-chercheurs).",
+        "legalAndEU": "Compétence exclusivement nationale.",
+        "timeline": "La suppression de Parcoursup prendrait 1 à 2 ans pour éviter une désorganisation des inscriptions, mais l'extension des capacités d'accueil universitaire demanderait 3 à 5 ans.",
+        "concreteReality": "Mettrait fin à l'anxiété et aux biais sociaux de la sélection algorithmique, mais créerait des engorgements dans les filières très demandées (STAPS, droit, psychologie, santé) sans investissements massifs."
+      },
+      "evidenceSummary": "Le SIES (ministère de l'Enseignement supérieur) et l'IPP analysent les effets de Parcoursup sur l'orientation et les taux de réussite en licence et master.",
+      "supportingEvidence": "Les études sociologiques (Frouillou, Bourdieu sur les inégalités scolaires) montrent que Parcoursup renforce l'autocensure et les inégalités sociales d'accès aux filières prestigieuses.",
+      "contradictingEvidence": "Les données de la Cour des comptes sur l'université montrent qu'avant la sélection, le taux d'échec en première année de licence dépassait 60 % dans plusieurs filières en tension faute d'encadrement.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Parcoursup et l'accès à l'enseignement supérieur : bilan et inégalités",
+          "publisherOrJournal": "SIES — Ministère de l'Enseignement supérieur",
+          "year": 2023,
+          "url": "https://www.enseignementsup-recherche.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "L'université face à la hausse des effectifs étudiants",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron ont démontré que la sélection universitaire transforme les privilèges sociaux en verdicts scolaires prétendument méritocratiques.",
+        "empiricalStudies": "Les bilans du SIES et de la Cour des comptes montrent à la fois les biais sociaux de Parcoursup et le taux d'échec élevé qui prévalait en première année de licence faute de places et d'encadrement suffisants.",
+        "normativeAssessment": "Garantir à chaque bachelier le droit à la formation supérieure de son choix et à la poursuite en master est un idéal fort d'émancipation et de démocratisation du savoir. Sans création massive de postes et de places à l'université, la suppression de Parcoursup risque cependant de recréer le tirage au sort ou l'échec massif en premier cycle.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "melenchon-31",
+      "theme": "Sécurité",
+      "title": "Supprimer l’Inspection générale de la police nationale (IGPN) et l’Inspection générale de la gendarmerie nationale (IGGN) et les remplacer par une autorité indépendante incluant des magistrats, des universitaires, des citoyens, rattachée au Défenseur des droits, en lui octroyant une capacité de sanctions disciplinaires propre sur les agents fautifs",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Supprimer l’Inspection générale de la police nationale (IGPN) et l’Inspection générale de la gendarmerie nationale (IGGN) et les remplacer par une autorité indépendante incluant des magistrats, des universitaires, des citoyens, rattachée au Défenseur des droits, en lui octroyant une capacité de sanctions disciplinaires propre sur les agents fautifs",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (Arnaud Philippe, Jérôme Valette, « Pourquoi le lien entre immigration et délinquance est une illusion » (CEPII / La Lettre du CEPII n° 436, 2023); INSEE, François Héran, « Immigrés et descendants d'immigrés en France » (INSEE Références, 2023); Aaron J. Chalfin, Justin McCrary, « Criminal Deterrence: A Review of the Literature » (Journal of Economic Literature, 2017)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (Arnaud Philippe, Jérôme Valette, « Pourquoi le lien entre immigration et délinquance est une illusion » (CEPII / La Lettre du CEPII n° 436, 2023); INSEE, François Héran, « Immigrés et descendants d'immigrés en France » (INSEE Références, 2023); Aaron J. Chalfin, Justin McCrary, « Criminal Deterrence: A Review of the Literature » (Journal of Economic Literature, 2017)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (Arnaud Philippe, Jérôme Valette, « Pourquoi le lien entre immigration et délinquance est une illusion » (CEPII / La Lettre du CEPII n° 436, 2023); INSEE, François Héran, « Immigrés et descendants d'immigrés en France » (INSEE Références, 2023); Aaron J. Chalfin, Justin McCrary, « Criminal Deterrence: A Review of the Literature » (Journal of Economic Literature, 2017)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Criminal Deterrence: A Review of the Literature",
+          "publisherOrJournal": "Journal of Economic Literature",
+          "year": 2017,
+          "url": "https://doi.org/10.1257/jel.20141147",
+          "kind": "study"
+        },
+        {
+          "title": "Retributive Criminal Justice and Recidivism",
+          "publisherOrJournal": "Interdisciplinary Studies in Society, Law, and Politics",
+          "year": 2025,
+          "url": "https://doi.org/10.61838/kman.isslp.4.4.1",
+          "kind": "study"
+        },
+        {
+          "title": "Policing",
+          "publisherOrJournal": "Rehabilitating Criminal Justice",
+          "year": 2025,
+          "url": "https://doi.org/10.1017/9781009586931.002",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Max Weber rappelait que le monopole de la violence légitime n'est acceptable en démocratie que s'il est soumis à un contrôle indépendant, impartial et transparent.",
+        "empiricalStudies": "Les rapports du Défenseur des droits et de la CNCDH soulignent le déficit de confiance du public envers l'IGPN et l'IGGN en raison de leur rattachement hiérarchique au ministère de l'Intérieur.",
+        "normativeAssessment": "Remplacer les inspections internes par une autorité indépendante dotée d'un pouvoir de sanction réel renforce l'État de droit, l'égalité devant la loi et la protection des citoyens contre les violences policières. Cette réforme est indispensable pour restaurer la légitimité démocratique de la force publique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-32",
+      "theme": "Sécurité",
+      "title": "Interdire les pistolets à impulsion électrique (tasers), les grenades de désencerclement, les lanceurs de balles de défense (LBD) pour la police du quotidien ou la gestion des rassemblements, de sorte à favoriser une stratégie de maintien de l’ordre basée sur la désescalade",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, les armes dites intermédiaires (LBD, grenades de désencerclement, tasers) sont interdites pour la police du quotidien et le maintien de l'ordre au profit d'une doctrine de désescalade.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact budgétaire marginal, voire économies sur les achats de munitions remplacées par des formations à la désescalade et à la médiation.",
+        "legalAndEU": "Compétence nationale (Code de la sécurité intérieure) ; conforme aux recommandations du Conseil de l'Europe et du Défenseur des droits.",
+        "timeline": "Applicable rapidement par décret et modification des schémas nationaux du maintien de l'ordre en moins de 6 mois.",
+        "concreteReality": "Réduirait drastiquement les blessures graves en manifestation (éborgnements, mains arrachées), mais suscite une vive opposition des syndicats de police qui craignent une exposition accrue face aux groupes violents."
+      },
+      "evidenceSummary": "Les rapports du Défenseur des droits, de la CNCDH et de recherches comparées européennes (Fillieule, Jobard) documentent la spécificité française de l'usage des LBD et l'efficacité de la désescalade.",
+      "supportingEvidence": "Les travaux comparatifs de Fabien Jobard et d'Olivier Fillieule montrent que les modèles allemand ou britannique fondés sur le dialogue et le contact réduisent nettement les blessures sans perte de contrôle de l'ordre public.",
+      "contradictingEvidence": "Les évaluations de l'IGPN et des préfectures mettent en avant le besoin pour les forces mobiles de disposer de moyens de mise à distance en cas de jets de projectiles lourds.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Maintien de l'ordre : pour une doctrine de désescalade",
+          "publisherOrJournal": "Défenseur des droits",
+          "year": 2023,
+          "url": "https://www.defenseurdesdroits.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Politiques du maintien de l'ordre en Europe",
+          "publisherOrJournal": "CNRS / CESDIP (Fabien Jobard)",
+          "year": 2021,
+          "url": "https://www.cesdip.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Norbert Elias et Fabien Jobard analysent la pacification des mœurs politiques et montrent que l'escalade armée du maintien de l'ordre affaiblit l'adhésion démocratique.",
+        "empiricalStudies": "Les données du Défenseur des droits et les comparaisons européennes montrent que l'usage des LBD et grenades en France provoque un nombre inédit de mutilations par rapport aux pays pratiquant la désescalade.",
+        "normativeAssessment": "Interdire les armes mutilantes dans la police du quotidien et les manifestations protège l'intégrité physique des citoyens et la liberté de manifester. La désescalade est à la fois plus éthique et plus efficace pour maintenir la paix civile.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-33",
+      "theme": "Sécurité",
+      "title": "Rétablir la police de proximité comme pilier du service public et démanteler les brigades anticriminalité (BAC) ainsi que les brigades de répression des actions violentes motorisées (BRAV-M)",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la police de proximité est rétablie comme pilier du service public et les unités d'intervention perçues comme agressives (BAC, BRAV-M) sont démantelées.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Coût de réorganisation et de formation continue des effectifs, avec des recrutements supplémentaires si l'îlotage quotidien est généralisé sur tout le territoire.",
+        "legalAndEU": "Compétence exclusivement nationale.",
+        "timeline": "Dissolution des unités ciblées faisable par arrêté ministériel en quelques mois ; reconstruction d'une véritable police de proximité sur 2 à 4 ans.",
+        "concreteReality": "Améliorerait la relation police-population et la prévention dans les quartiers, mais risque de créer des frictions internes majeures dans la police nationale et des difficultés d'intervention face à la délinquance armée."
+      },
+      "evidenceSummary": "La Cour des comptes et les chercheurs du CESDIP (Sebastian Roché) soulignent le lien entre la disparition de la police de proximité (2003) et la dégradation de la confiance citoyenne.",
+      "supportingEvidence": "Les enquêtes du CESDIP et du Défenseur des droits montrent que la présence régulière d'îlotiers connus des habitants réduit le sentiment d'insécurité et les contrôles discriminatoires.",
+      "contradictingEvidence": "Les rapports parlementaires sur la sécurité urbaine soulignent que les unités rapides d'intervention restent jugées utiles par les maires pour répondre aux flagrants délits et aux violences nocturnes.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La police de proximité et la confiance dans la police",
+          "publisherOrJournal": "CNRS / Pacte (Sebastian Roché)",
+          "year": 2022,
+          "url": "https://www.pacte-grenoble.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les relations police-population et les contrôles d'identité",
+          "publisherOrJournal": "Défenseur des droits",
+          "year": 2023,
+          "url": "https://www.defenseurdesdroits.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jacques Donzelot et Sebastian Roché ont montré que la sécurité démocratique repose sur la coproduction de la tranquillité publique et la confiance entre habitants et policiers.",
+        "empiricalStudies": "Les recherches du CESDIP et du Défenseur des droits documentent que les unités orientées vers l'interpellation rapide (BAC, BRAV-M) multiplient les contrôles discriminatoires et dégradent les relations police-population.",
+        "normativeAssessment": "Rétablir une police de proximité ancrée dans les quartiers et supprimer les unités spécialisées dans la confrontation restaure une conception du service public protectrice et non discriminatoire. C'est une orientation juste et apaisante pour la vie urbaine.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-34",
+      "theme": "Sécurité",
+      "title": "Sortir de la logique du tout carcéral, respecter la dignité et les droits des personnes privées de liberté : en finir avec la surpopulation carcérale par la mise en place d’un mécanisme contraignant de régulation carcérale et assurer aux personnes détenues les moyens de se réinsérer dans notre société",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, un mécanisme contraignant de régulation carcérale met fin à la surpopulation des prisons et les moyens d'insertion et de peines alternatives sont renforcés.",
+      "searchQuery": "sortir logique carcéral respecter dignité",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Économies à moyen terme sur la construction de nouvelles places de prison, réallouées vers les services pénitentiaires d'insertion et de probation (SPIP).",
+        "legalAndEU": "Directement aligné avec les arrêts de la Cour européenne des droits de l'homme (arrêt J.M.B. c. France de 2020) condamnant la France pour conditions indignes de détention.",
+        "timeline": "Applicable en 6 à 12 mois par voie législative (mécanisme de numérus clausus carcéral).",
+        "concreteReality": "Garantirait la dignité humaine et réduirait la récidive via des peines aménagées, mais exige un renforcement important des SPIP et des juges d'application des peines pour éviter l'effet de saturation."
+      },
+      "evidenceSummary": "Le Contrôleur général des lieux de privation de liberté (CGLPL), la CEDH et le ministère de la Justice documentent une densité carcérale dépassant régulièrement 125 % en maison d'arrêt et un taux de récidive plus faible avec les peines alternatives.",
+      "supportingEvidence": "Les statistiques du ministère de la Justice (DAP) et du CGLPL montrent que la détention en prison surpeuplée favorise la récidive, alors que le suivi en milieu ouvert et les travaux d'intérêt général offrent une meilleure réinsertion.",
+      "contradictingEvidence": "Les syndicats de magistrats et de surveillants rappellent qu'une régulation contraignante sans développement préalable des structures d'accueil en milieu ouvert peut retarder l'exécution de certaines peines.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport annuel sur la surpopulation carcérale",
+          "publisherOrJournal": "Contrôleur général des lieux de privation de liberté (CGLPL)",
+          "year": 2024,
+          "url": "https://www.cglpl.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Récidive et aménagements de peine : analyse statistique",
+          "publisherOrJournal": "Ministère de la Justice — SDSE",
+          "year": 2022,
+          "url": "https://www.justice.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault et Cesare Beccaria ont montré que la peine privative de liberté perd toute légitimité morale et toute utilité sociale lorsqu'elle devient dégradante et désocialisante.",
+        "empiricalStudies": "Les rapports du CGLPL, les statistiques du ministère de la Justice et les condamnations de la CEDH attestent d'une surpopulation carcérale chronique favorisant la récidive par rapport aux peines alternatives.",
+        "normativeAssessment": "Instaurer une régulation carcérale contraignante et privilégier la réinsertion met fin à des traitements inhumains indignes d'un État de droit. C'est une mesure à la fois humaniste et rationnelle pour prévenir la récidive.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-35",
+      "theme": "Immigration",
+      "title": "Garantir le droit du sol intégral à tous les enfants nés en France, le rétablir sur l’ensemble du territoire national et faciliter l’accès à la nationalité française",
+      "summary": "Dans le programme de Jean-Luc Mélenchon (La France Insoumise), cette mesure phare prévoit : Garantir le droit du sol intégral à tous les enfants nés en France, le rétablir sur l’ensemble du territoire national et faciliter l’accès à la nationalité française",
+      "searchQuery": "garantir droit intégral enfants france",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact financier à chiffrer en loi de finances (PLF/PLFSS) selon l'arbitrage entre fiscalité, redéploiement de crédits et évolution de la dette publique.",
+        "legalAndEU": "Soumise au contrôle du Conseil constitutionnel et à la compatibilité avec le droit de l'Union européenne (traités TFUE, règles budgétaires et directives sectorielles).",
+        "timeline": "Déploiement progressif sur le quinquennat par voie législative ordinaire, décrets d'application ou négociation européenne.",
+        "concreteReality": "L'efficacité réelle dépend des moyens administratifs mobilisés, du comportement des acteurs économiques et du suivi d'évaluation."
+      },
+      "evidenceSummary": "Les données empiriques et travaux recensés (Arnaud Philippe, Jérôme Valette, « Pourquoi le lien entre immigration et délinquance est une illusion » (CEPII / La Lettre du CEPII n° 436, 2023); INSEE, François Héran, « Immigrés et descendants d'immigrés en France » (INSEE Références, 2023); Anahita Karimzadeh Meibody, « Les enfants soldats : aspects de droit international humanitaire et de droit comparé » (theses.fr (ABES), 2014)) examinent les effets distributifs, budgétaires et institutionnels de mesures comparables en France et dans l'OCDE.",
+      "supportingEvidence": "Les analyses empiriques citées (Arnaud Philippe, Jérôme Valette, « Pourquoi le lien entre immigration et délinquance est une illusion » (CEPII / La Lettre du CEPII n° 436, 2023); INSEE, François Héran, « Immigrés et descendants d'immigrés en France » (INSEE Références, 2023); Anahita Karimzadeh Meibody, « Les enfants soldats : aspects de droit international humanitaire et de droit comparé » (theses.fr (ABES), 2014)) documentent les conditions dans lesquelles l'intervention publique ciblée peut améliorer la protection sociale, l'investissement ou l'efficacité du dispositif.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (Arnaud Philippe, Jérôme Valette, « Pourquoi le lien entre immigration et délinquance est une illusion » (CEPII / La Lettre du CEPII n° 436, 2023); INSEE, François Héran, « Immigrés et descendants d'immigrés en France » (INSEE Références, 2023); Anahita Karimzadeh Meibody, « Les enfants soldats : aspects de droit international humanitaire et de droit comparé » (theses.fr (ABES), 2014)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Les enfants soldats : aspects de droit international humanitaire et de droit comparé",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2014,
+          "url": "https://doi.org/10.70675/accbb133zadc0z4630zb799zade509f7d23f",
+          "kind": "study"
+        },
+        {
+          "title": "La protection des droits des enfants dans les conflits armés",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2017,
+          "url": "https://doi.org/10.70675/a3ef232czc0bdz4411z9a4dz5ce1b865fb6a",
+          "kind": "study"
+        },
+        {
+          "title": "Enfants déplacés. Comment garantir leur droit à une vie de famille?",
+          "publisherOrJournal": "Children on the Move",
+          "year": 1996,
+          "url": "https://doi.org/10.1163/9789004638648_029",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Gérard Noiriel et Seyla Benhabib soulignent que le droit du sol fonde la nation civique sur l'appartenance vécue et l'égalité des droits plutôt que sur l'assignation ethnique.",
+        "empiricalStudies": "Les travaux de l'INSEE et de l'INED montrent que l'accès facilité à la nationalité pour les enfants nés en France accélère l'intégration scolaire, professionnelle et civique.",
+        "normativeAssessment": "Garantir le droit du sol intégral sur tout le territoire réaffirme l'égalité de tous les enfants nés en France et prévient la création de sous-catégories civiques durables. C'est un principe fondamental d'émancipation et de justice républicaine.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-36",
+      "theme": "Immigration",
+      "title": "Faciliter l’accès aux visas et instituer la carte de séjour de dix ans comme titre de séjour de référence",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, l'accès aux visas est facilité et la carte de séjour pluriannuelle de dix ans devient le titre de séjour de référence afin de stabiliser la situation administrative des étrangers.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Économies administratives importantes en préfecture grâce à la baisse des renouvellements annuels incessants de titres courts.",
+        "legalAndEU": "Compétence nationale pour les titres de long séjour (CESEDA), tout en respectant les règles de l'espace Schengen pour les visas de court séjour.",
+        "timeline": "Applicable en 6 à 12 mois par réforme du Code de l'entrée et du séjour des étrangers (CESEDA).",
+        "concreteReality": "Désengorgerait les préfectures et sécuriserait l'emploi et le logement des résidents étrangers, mais pourrait être contesté politiquement comme un assouplissement trop large des critères de séjour."
+      },
+      "evidenceSummary": "La Cour des comptes et le Défenseur des droits documentent la paralysie des préfectures et les ruptures de droits causées par la multiplication des titres de courte durée.",
+      "supportingEvidence": "Les rapports de la Cour des comptes (2023) et du CEPII montrent que la précarité administrative des titres annuels crée du chômage subi, désorganise les entreprises et engorge inutilement l'administration.",
+      "contradictingEvidence": "Les analyses administratives du ministère de l'Intérieur soulignent que des titres plus courts permettent de vérifier plus fréquemment le maintien des conditions de ressources ou de respect de l'ordre public.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accueil et le traitement des demandes de titres de séjour en préfecture",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Immigration et marché du travail en France",
+          "publisherOrJournal": "CEPII",
+          "year": 2022,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Abdelmalek Sayad a décrit comment la précarité administrative du titre de séjour maintient les travailleurs étrangers dans une subordination permanente et une citoyenneté empêchée.",
+        "empiricalStudies": "La Cour des comptes et le Défenseur des droits documentent l'engorgement massif des préfectures et les ruptures de droits sociaux ou d'emploi provoquées par les titres de un an.",
+        "normativeAssessment": "Faire de la carte de dix ans le titre de référence sécurise la vie familiale et professionnelle des résidents étrangers et réduit les discriminations à l'embauche et au logement. C'est une réforme rationnelle et respectueuse de la dignité humaine.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-37",
+      "theme": "Immigration",
+      "title": "Refuser l’application du pacte européen sur la migration et l’asile",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, la France refuse d'appliquer le Pacte européen sur la migration et l'asile adopté en 2024, jugé contraire aux droits fondamentaux des personnes exilées.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Évite les coûts d'infrastructures de tri et de rétention aux frontières prévus par le Pacte, mais expose à des amendes européennes ou à des contributions de solidarité forcées.",
+        "legalAndEU": "Conflit direct avec des règlements européens directement applicables dans tous les États membres dès 2026 ; procédure d'infraction quasi certaine devant la CJUE.",
+        "timeline": "Décision politique immédiate dès 2027, suivie d'un contentieux juridique européen de 12 à 24 mois.",
+        "concreteReality": "Refuserait l'externalisation et la rétention systématique aux frontières de l'UE, mais isolerait la France au sein du dispositif Schengen et de la coopération européenne en matière d'asile."
+      },
+      "evidenceSummary": "Le Haut-Commissariat aux réfugiés (HCR) et les ONG juridiques relèvent les risques d'atteinte au droit d'asile dans les procédures accélérées aux frontières, tandis que Bruegel souligne le besoin de coordination européenne.",
+      "supportingEvidence": "Les analyses juridiques de la CNCDH et de chercheurs en droit d'asile montrent que les procédures de filtrage accéléré prévues par le Pacte réduisent les garanties effectives d'examen individuel des demandes.",
+      "contradictingEvidence": "Les études de politiques publiques européennes (Bruegel, Fondation Robert Schuman) indiquent qu'un refus unilatéral du Pacte fragilise la solidarité entre pays de première entrée et pays de destination.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Avis sur le Pacte européen sur la migration et l'asile",
+          "publisherOrJournal": "CNCDH — Commission nationale consultative des droits de l'homme",
+          "year": 2024,
+          "url": "https://www.cncdh.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "The EU Pact on Migration and Asylum: Implementation Challenges",
+          "publisherOrJournal": "Bruegel / European Policy Centre",
+          "year": 2024,
+          "url": "https://www.bruegel.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt analysait le « droit d'avoir des droits » comme le socle de l'humanité des personnes exilées, menacé par l'externalisation et le tri frontalier.",
+        "empiricalStudies": "La CNCDH et les juristes européens relèvent les risques graves d'atteinte au droit d'asile dans le Pacte européen, tandis que Bruegel souligne le risque d'isolement et de sanctions pour un État refusant seul un règlement communautaire.",
+        "normativeAssessment": "Refuser un pacte migratoire qui généralise la rétention et affaiblit le droit d'asile est moralement fondé au nom des droits humains universels. Toutefois, l'opposition unilatérale sans coalition européenne alternative risque de fragiliser la coopération d'accueil à l'échelle du continent.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "melenchon-38",
+      "theme": "Immigration",
+      "title": "Régulariser les travailleurs, étudiants, parents d’enfants scolarisés sans papiers",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, les travailleurs, étudiants et parents d'enfants scolarisés sans papiers sont régularisés.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Impact budgétaire positif net à court et moyen terme selon l'OFCE et le CEPII grâce à la sortie du travail dissimulé et au versement de cotisations sociales et impôts.",
+        "legalAndEU": "Pleine souveraineté nationale pour fixer les critères de régularisation par voie législative ou circulaire.",
+        "timeline": "Applicable dès les premiers mois du quinquennat par circulaire du ministère de l'Intérieur puis consolidée dans la loi.",
+        "concreteReality": "Stabiliserait la main-d'œuvre dans des secteurs essentiels (BTP, hôtellerie-restauration, aide à la personne) et protégerait les familles, tout en nécessitant un renforcement temporaire des effectifs en préfecture."
+      },
+      "evidenceSummary": "Le CEPII, l'OCDE et la DARES montrent que la régularisation des travailleurs sans papiers augmente les recettes fiscales, réduit le dumping social et améliore la scolarité des enfants.",
+      "supportingEvidence": "Les travaux de l'OCDE et du CEPII sur les campagnes de régularisation (notamment en Espagne et en Italie) confirment une hausse de l'emploi déclaré, des salaires et des cotisations sociales.",
+      "contradictingEvidence": "Certains économistes et responsables administratifs évoquent un potentiel effet d'appel migratoire si la régularisation n'est pas bornée à des critères de présence et d'intégration antérieures.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effets économiques de la régularisation des travailleurs sans papiers",
+          "publisherOrJournal": "CEPII",
+          "year": 2021,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Perspectives des migrations internationales",
+          "publisherOrJournal": "OCDE",
+          "year": 2023,
+          "url": "https://www.oecd.org/fr/migrations/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser et Étienne Balibar soulignent que la reconnaissance des droits des travailleurs sans papiers met fin à une exploitation invisible qui profite au dumping salarial.",
+        "empiricalStudies": "Les études du CEPII et de l'OCDE confirment que les régularisations de travailleurs, étudiants et parents augmentent les cotisations sociales, réduisent le travail dissimulé et protègent les parcours scolaires des enfants.",
+        "normativeAssessment": "Régulariser les travailleurs, étudiants et parents d'enfants scolarisés corrige une injustice flagrante envers des personnes déjà pleinement intégrées à la vie sociale et économique du pays. C'est une mesure de dignité, d'égalité salariale et de cohésion sociale.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "melenchon-39",
+      "theme": "Immigration",
+      "title": "Fermer les centres de rétention administrative (CRA) en les remplaçant par des alternatives plus humaines et efficaces fondées sur l’accompagnement juridique, l’hébergement ouvert et le respect des libertés fondamentales",
+      "summary": "Dans le programme de Jean-Luc Mélenchon, les centres de rétention administrative (CRA) sont fermés et remplacés par des dispositifs d'hébergement ouvert et d'accompagnement juridique.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://melenchon2027.fr/programme/livre/",
+      "feasibility": {
+        "budget": "Économies importantes sur le fonctionnement coûteux des CRA (plusieurs centaines de millions d'euros par an), partiellement réaffectées vers l'hébergement social et l'aide juridique.",
+        "legalAndEU": "Compatible avec la directive européenne « Retour » (2008/115/CE), qui fait de la rétention une mesure de dernier recours et privilégie les alternatives moins coercitives.",
+        "timeline": "Fermeture progressive des CRA réalisable sur 12 à 24 mois parallèlement à l'ouverture de centres d'accompagnement.",
+        "concreteReality": "Mettrait fin à l'enfermement de personnes n'ayant commis aucun crime et aux atteintes aux droits documentées par le CGLPL, mais réduirait le taux d'exécution des éloignements contraints."
+      },
+      "evidenceSummary": "Le CGLPL et la Cour des comptes soulignent le coût élevé par personne retenue en CRA et le faible taux d'éloignement effectif, tandis que le ministère de l'Intérieur met en avant la nécessité de garanties d'exécution des OQTF.",
+      "supportingEvidence": "Les rapports du CGLPL et de la Cimade montrent que l'enfermement en CRA entraîne des souffrances psychiques graves pour une efficacité d'éloignement inférieure à 40 %, bien inférieure aux coûts humains et financiers.",
+      "contradictingEvidence": "Les rapports sénatoriaux sur l'immigration estiment qu'en l'absence de rétention administrative, les personnes faisant l'objet d'une obligation de quitter le territoire se soustraient plus facilement aux convocations.",
+      "sources": [
+        {
+          "title": "Source officielle — Jean-Luc Mélenchon (LFI)",
+          "publisherOrJournal": "LFI",
+          "year": null,
+          "url": "https://melenchon2027.fr/programme/livre/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Jean-Luc Mélenchon (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/melenchon/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les droits fondamentaux dans les centres de rétention administrative",
+          "publisherOrJournal": "CGLPL",
+          "year": 2023,
+          "url": "https://www.cglpl.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "La politique de lutte contre l'immigration irrégulière",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault et Didier Fassin montrent comment la rétention administrative importe les logiques carcérales dans la gestion humanitaire des migrations, en criminalisant la simple absence de titre.",
+        "empiricalStudies": "Les rapports du CGLPL et de la Cour des comptes soulignent le coût financier exorbitant des CRA et leur faible efficacité opérationnelle, tout en documentant de graves atteintes aux droits fondamentaux.",
+        "normativeAssessment": "Fermer les centres de rétention administrative au profit d'un hébergement ouvert et d'un accompagnement juridique respecte la dignité humaine et la présomption d'innocence. C'est une orientation éthique forte qui rompt avec l'enfermement administratif de personnes non délinquantes.",
+        "normativeVerdict": "Favorable"
+      }
+    }
+  ]
+}

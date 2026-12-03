@@ -1,0 +1,1918 @@
+{
+  "id": "philippe",
+  "name": "Horizons",
+  "shortName": "Horizons",
+  "leader": "Édouard Philippe",
+  "spectrumLabel": "Centre droit",
+  "officialProgramUrl": "https://www.edouardphilippe.fr/",
+  "proposals": [
+    {
+      "id": "philippe-01",
+      "theme": "Économie",
+      "title": "Créer une allocation familiale unique dès le premier enfant, à hauteur de 350€, en fusionnant les dispositifs existants trop complexes et trop éparpillés, dégressive avec le revenu.",
+      "summary": "Dans le programme d'Édouard Philippe (Horizons), il est proposé de créer une allocation familiale unique dès le premier enfant, à hauteur de 350 euros par mois, en fusionnant les dispositifs existants jugés trop complexes et éparpillés, tout en la rendant dégressive selon le revenu du foyer.",
+      "searchQuery": "créer allocation familiale unique premier",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Selon les paramètres de dégressivité retenus, la création d'une allocation de 350 euros dès le premier enfant représente un coût brut de plusieurs dizaines de milliards d'euros par an, partiellement compensé par la suppression des aides familiales existantes (allocations familiales, PAJE, complément familial, voire quotient familial).",
+        "legalAndEU": "La réforme relève du domaine législatif et réglementaire national via la loi de financement de la sécurité sociale (LFSS), sans obstacle au regard du droit de l'Union européenne ni de la Constitution, sous réserve du respect du principe d'égalité devant les charges publiques.",
+        "timeline": "Déploiement envisageable à moyen terme (12 à 24 mois), le temps de voter la fusion des prestations en LFSS et d'adapter les systèmes d'information de la Cnaf et des CAF locales.",
+        "concreteReality": "Simplification majeure du recours aux droits pour les parents et réduction du non-recours, mais risque d'effets de seuil ou de pertes nettes pour certains ménages des classes moyennes ou familles nombreuses selon le barème de dégressivité."
+      },
+      "evidenceSummary": "La littérature économique et les travaux institutionnels sur les politiques familiales montrent que l'unification des prestations réduit le non-recours et améliore la lisibilité, tandis que le ciblage par le revenu accroît l'efficacité redistributive au risque d'affaiblir le consentement à l'universalité.",
+      "supportingEvidence": "La DREES et le Haut Conseil de la famille, de l'enfance et de l'âge (HCFEA) soulignent que la fragmentation actuelle des aides familiales génère du non-recours chez les ménages modestes et des inégalités horizontales, notamment l'exclusion du premier enfant des allocations familiales de base.",
+      "contradictingEvidence": "L'IPP et l'OFCE rappellent que la fusion de prestations aux logiques différentes (natalité, garde, pauvreté) peut créer des perdants parmi les familles nombreuses ou monoparentales si l'enveloppe globale n'est pas augmentée, et que l'impact direct sur la fécondité reste modéré.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les politiques familiales en France : bilan et perspectives",
+          "publisherOrJournal": "Haut Conseil de la famille, de l'enfance et de l'âge (HCFEA)",
+          "year": 2023,
+          "url": "https://www.hcfea.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Réformer les prestations familiales : quels effets redistributifs ?",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2022,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Gøsta Esping-Andersen analyse le rôle de la démarchandisation dans les régimes d'État-providence et montre que les prestations universelles consolidées soutiennent mieux l'égalité des chances dès la petite enfance. Thomas Piketty et Camille Landais ont également documenté les biais régressifs du quotient familial par rapport à des transferts forfaitaires ou dégressifs.",
+        "empiricalStudies": "Les microsimulations de l'IPP et de la DREES indiquent que remplacer des avantages fiscaux plafonnés par une allocation forfaitaire dès le premier enfant réduit significativement la pauvreté infantile (près de 20 % des enfants en France selon l'INSEE). L'OFCE souligne toutefois que la neutralité budgétaire stricte pénaliserait les familles de trois enfants et plus.",
+        "normativeAssessment": "Étendre le soutien dès le premier enfant et introduire une dégressivité selon le revenu répond à une exigence de justice sociale et d'équité verticale, en corrigeant l'effet anti-redistributif du quotient familial et en luttant contre la pauvreté infantile. Toutefois, l'absence de garantie sur le maintien des droits des familles monoparentales et le risque de contraction de l'enveloppe globale au nom de la simplification imposent une vigilance sur le calibrage effectif du barème.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-02",
+      "theme": "Économie",
+      "title": "Conclure un pacte fiscal inédit avec les entreprises : 50 Md€ de baisses d'impôts de production contre 50 Md€ d'aides publiques improductives en moins, le plus grand choc de compétitivité jamais réalisé.",
+      "summary": "Édouard Philippe propose un pacte fiscal avec les entreprises reposant sur une baisse de 50 milliards d'euros des impôts de production, financée intégralement par la suppression de 50 milliards d'euros d'aides publiques aux entreprises jugées improductives.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "L'opération se veut neutre budgétairement (50 Md€ contre 50 Md€), mais la Cour des comptes et France Stratégie évaluent les aides publiques aux entreprises entre 140 et 200 Md€ selon le périmètre : en supprimer 50 Md€ implique de tailler massivement dans des exonérations de cotisations ou le CIR, au risque de créer des déséquilibres sectoriels.",
+        "legalAndEU": "La suppression ou refonte d'impôts de production (C3S, CVAE résiduelle, taxe foncière) et d'aides d'État relève des lois de finances nationales, dans le respect des règles européennes sur les aides d'État et du Pacte de stabilité.",
+        "timeline": "Mise en œuvre progressive sur un quinquennat (3 à 5 ans) afin d'éviter un choc brutal de trésorerie pour les entreprises dépendantes des aides supprimées et pour les collectivités locales affectées.",
+        "concreteReality": "Les entreprises industrielles fortement taxées sur la production seraient gagnantes, tandis que les secteurs intensifs en main-d'œuvre peu qualifiée bénéficiaires d'allègements de cotisations ou de subventions ciblées subiraient une hausse nette de leurs coûts."
+      },
+      "evidenceSummary": "Les évaluations économiques montrent que les impôts de production pénalisent l'investissement et l'industrie, mais que les effets d'aubaine des baisses fiscales non conditionnées restent élevés et que la suppression de 50 Md€ d'aides toucherait inévitablement des dispositifs sociaux ou de R&D.",
+      "supportingEvidence": "Le Conseil d'analyse économique (CAE) et l'INSEE ont montré que la France conserve des impôts de production nettement supérieurs à la moyenne européenne (environ 3,5 % du PIB contre 2 % dans l'UE), ce qui pèse sur la compétitivité-coût de l'industrie exposée.",
+      "contradictingEvidence": "L'OFCE et France Stratégie soulignent que l'essentiel des « aides publiques » recouvre des allègements généraux de cotisations sociales sur les bas salaires, le CIR ou des aides à la transition écologique, dont la suppression aurait des effets récessifs sur l'emploi et la décarbonation.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les impôts sur la production en France et en Europe",
+          "publisherOrJournal": "Conseil d'analyse économique (CAE)",
+          "year": 2020,
+          "url": "https://www.cae-eco.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les aides publiques aux entreprises : évaluation et conditionnalité",
+          "publisherOrJournal": "France Stratégie",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato critique les transferts fiscaux inconditionnels aux entreprises privées et plaide pour des aides publiques orientées par des missions sociales et écologiques. Gabriel Zucman et Thomas Piketty montrent que la baisse des impôts sur le capital et la production, sans contrepartie ni progressivité, accroît les inégalités de patrimoine sans garantir l'investissement productif.",
+        "empiricalStudies": "Les travaux de l'IPP et de France Stratégie sur le CICE et les baisses d'impôts de production montrent un effet modeste sur l'emploi par euro dépensé et une capture partielle par les marges ou les dividendes. Par ailleurs, la Cour des comptes estime qu'une coupe de 50 Md€ d'aides toucherait nécessairement les allègements sur les bas salaires, augmentant le coût du travail peu qualifié selon l'OFCE.",
+        "normativeAssessment": "Si la rationalisation de niches fiscales inefficaces est souhaitable, ce troc fiscal privilégie une logique d'offre compétitive sans aucune conditionnalité sociale, salariale ou environnementale. En menaçant des dispositifs de soutien à l'emploi ou à la transition écologique pour alléger uniformément la fiscalité des entreprises, la mesure risque d'accentuer les inégalités primaires et d'affaiblir la capacité d'orientation démocratique de l'économie.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-03",
+      "theme": "Économie",
+      "title": "Permettre aux entreprises de fixer librement le temps de travail pour sortir des 35h, de la manière la plus adaptée à leur activité, avec zéro cotisation patronale au-delà de la 37ème heure.",
+      "summary": "La proposition vise à permettre aux entreprises de fixer librement la durée du travail pour sortir du cadre légal des 35 heures, selon les besoins de leur activité, en supprimant toute cotisation patronale au-delà de la 37e heure travaillée.",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "L'exonération totale de cotisations patronales au-delà de la 37e heure réduirait les recettes de la Sécurité sociale de plusieurs milliards d'euros par an, creusant le déficit des branches maladie, vieillesse et famille sauf compensation budgétaire de l'État.",
+        "legalAndEU": "La réforme nécessite une modification profonde du Code du travail (loi ordinaire) et doit respecter la directive européenne 2003/88/CE sur le temps de travail (plafond de 48 heures hebdomadaires en moyenne et repos minimal).",
+        "timeline": "Adoption législative possible sous 6 à 12 mois, suivie d'une phase de renégociation des accords d'entreprise ou de branche dans un délai de 12 à 24 mois.",
+        "concreteReality": "Risque d'augmentation du temps de travail subi dans les secteurs à faible pouvoir de négociation syndicale, d'éviction des embauches par recours aux heures supplémentaires exonérées, et de dégradation des conditions de travail."
+      },
+      "evidenceSummary": "Les travaux empiriques sur le temps de travail montrent que l'allongement non régulé de la durée hebdomadaire tend à substituer des heures supplémentaires aux créations d'emplois et à fragiliser la santé au travail.",
+      "supportingEvidence": "Certains économistes libéraux et organisations patronales estiment qu'une plus grande flexibilité horaire permet de répondre aux difficultés de recrutement dans les secteurs en tension et d'augmenter le volume global d'heures travaillées.",
+      "contradictingEvidence": "L'OFCE et la DARES montrent que l'exonération des heures supplémentaires (comme sous la loi TEPA de 2007) a eu un effet quasi nul sur l'activité économique, un coût budgétaire élevé par emploi et un effet d'aubaine massif sur les heures déjà effectuées.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation des exonérations sur les heures supplémentaires",
+          "publisherOrJournal": "OFCE — Sciences Po",
+          "year": 2019,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Durée du travail et santé des salariés",
+          "publisherOrJournal": "DARES — Ministère du Travail",
+          "year": 2022,
+          "url": "https://dares.travail-emploi.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Alain Supiot analyse la déréglementation du temps de travail comme une remise en cause de la fonction protectrice du droit du travail face à la subordination salariale. Dominique Méda et Robert Castel soulignent que la réduction et l'encadrement collectif du temps de travail sont des conquêtes émancipatrices essentielles pour l'autonomie personnelle, l'égalité femmes-hommes et la santé.",
+        "empiricalStudies": "Les évaluations de la loi TEPA menées par l'IPP et l'OFCE ont démontré que la défiscalisation et l'exonération des heures supplémentaires coûtaient environ 3 à 4 milliards d'euros par an pour un impact négligeable sur le PIB et potentiellement négatif sur l'emploi. L'INSEE et l'OMS documentent par ailleurs la hausse des risques cardiovasculaires et d'épuisement professionnel au-delà de 40-45 heures hebdomadaires.",
+        "normativeAssessment": "Laisser aux employeurs la liberté de fixer le temps de travail tout en subventionnant par des exonérations sociales l'allongement de la durée travaillée constitue un recul majeur pour l'émancipation des travailleurs et l'égalité. La mesure affaiblit le financement solidaire de la protection sociale, aggrave la pénibilité, pénalise la conciliation entre vie professionnelle et vie familiale (qui repose majoritairement sur les femmes) et tourne le dos à la sobriété productive.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-04",
+      "theme": "Économie",
+      "title": "Sauver nos retraites sans hausse des cotisations ni baisse générale des pensions : porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans en moins de dix ans, pour ceux qui le peuvent.",
+      "summary": "Édouard Philippe propose de relever progressivement l'âge légal de départ à la retraite à 65 ans et d'allonger la durée de cotisation à 45 ans en moins de dix ans, afin d'équilibrer le système sans hausse des cotisations ni baisse générale des pensions.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Selon le Conseil d'orientation des retraites (COR), le recul de l'âge légal à 65 ans génère environ 15 à 20 milliards d'euros d'économies brutes à horizon 2030-2035, mais une partie est absorbée par le surcroît de dépenses d'assurance chômage, d'invalidité et de RSA pour les seniors non en emploi.",
+        "legalAndEU": "La mesure relève d'une loi de financement de la sécurité sociale (LFSS) ou d'une loi ordinaire sur les retraites, sans contrainte juridique européenne directe, bien qu'elle réponde aux recommandations de la Commission européenne sur la soutenabilité des finances publiques.",
+        "timeline": "Calendrier très resserré (moins de dix ans), impliquant une accélération du rythme d'augmentation de l'âge et des trimestres supérieur à celui de la réforme de 2023.",
+        "concreteReality": "En France, le taux d'emploi des 60-64 ans reste inférieur à 40 % : repousser l'âge à 65 ans et 45 annuités allongerait la période de précarité (« SAS de pauvreté ») pour les travailleurs usés ou licenciés avant la retraite."
+      },
+      "evidenceSummary": "Les données démographiques et socio-économiques montrent que le recul uniforme de l'âge légal pèse de manière fortement régressive sur les travailleurs manuels et les bas revenus, dont l'espérance de vie en bonne santé est nettement plus courte.",
+      "supportingEvidence": "La Cour des comptes et le COR indiquent que le recul de l'âge effectif de départ est le levier le plus rapide pour améliorer mécaniquement le solde financier du régime par répartition sans augmenter le coût du travail.",
+      "contradictingEvidence": "La DREES et l'INSEE montrent que les 5 % les plus pauvres ont une espérance de vie inférieure de 13 ans chez les hommes à celle des 5 % les plus riches, et que la moitié des 60-64 ans ne sont ni en emploi ni en retraite dès 62 ans.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évolutions et perspectives des retraites en France — Rapport annuel",
+          "publisherOrJournal": "Conseil d'orientation des retraites (COR)",
+          "year": 2024,
+          "url": "https://www.cor-retraites.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'espérance de vie par niveau de vie : méthode et principaux résultats",
+          "publisherOrJournal": "INSEE",
+          "year": 2018,
+          "url": "https://www.insee.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et John Rawls invitent à évaluer les institutions à l'aune des capabilités réelles et de la situation des plus désavantagés. Michael Zemmour et Bruno Palier montrent que le recul uniforme de l'âge de départ agit comme un impôt régressif sur les travailleurs ayant commencé tôt et exposé leur corps à la pénibilité.",
+        "empiricalStudies": "Selon la DREES et l'IPP, le relèvement de l'âge légal frappe disproportionnellement les ouvriers, les employés et les femmes aux carrières hachées, qui perdent une part bien plus importante de leur durée totale de retraite que les cadres. De plus, l'OFCE estime qu'environ 20 à 30 % des économies brutes sur les pensions sont annulées par les transferts vers l'Unédic, l'AAH et les minima sociaux.",
+        "normativeAssessment": "Imposer 65 ans et 45 ans de cotisation en moins de dix ans est profondément injuste sur le plan social. En refusant toute hausse des cotisations sur les hauts revenus ou le capital pour faire porter l'ajustement exclusivement sur le temps de vie au travail, cette réforme aggrave les inégalités face à la mort et à la maladie, nie la réalité de l'usure professionnelle et condamne des centaines de milliers de seniors précaires au chômage ou aux minima sociaux.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-05",
+      "theme": "Économie",
+      "title": "Généraliser à tous les salariés la retraite par capitalisation collective, qui existe déjà pour les fonctionnaires, et ouvrir un plan d'épargne retraite à chaque Français, avec un premier versement de l'État de 500€ dès le premier emploi.",
+      "summary": "La proposition entend généraliser la retraite par capitalisation collective à tous les salariés (sur le modèle de la RAFP des fonctionnaires) et ouvrir un plan d'épargne retraite à chaque Français dès le premier emploi, doté d'un versement initial de l'État de 500 euros.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Le versement de 500 euros à chaque nouvel entrant sur le marché du travail (environ 700 000 à 800 000 jeunes par an) coûterait autour de 350 à 400 millions d'euros par an, auxquels s'ajouteraient les avantages fiscaux et sociaux liés à la généralisation de l'épargne retraite.",
+        "legalAndEU": "Mise en œuvre par loi ordinaire et LFSS, nécessitant une négociation avec les partenaires sociaux pour l'instauration d'une cotisation obligatoire ou par défaut dans le secteur privé, conforme au droit européen des fonds de pension (directive IORP II).",
+        "timeline": "Déploiement sur 2 à 4 ans, le temps de structurer la gouvernance paritaire ou financière des fonds et de créer les comptes individuels.",
+        "concreteReality": "Le passage partiel à la capitalisation pose le problème de la double cotisation pour la génération de transition et expose les futures pensions aux aléas des marchés financiers et de l'inflation."
+      },
+      "evidenceSummary": "L'analyse économique distingue la stabilité intergénérationnelle de la répartition des rendements potentiellement plus élevés mais volatils de la capitalisation, qui tend à amplifier les inégalités de carrière.",
+      "supportingEvidence": "Des économistes comme Philippe Aghion ou Jean Tirole soulignent qu'une dose de capitalisation collective peut diversifier les risques démographiques et orienter l'épargne longue vers le financement de l'économie productive européenne.",
+      "contradictingEvidence": "Le COR et l'OFCE rappellent que la capitalisation ne résout pas le problème macroéconomique du partage de la valeur ajoutée entre actifs et retraités, génère des frais de gestion plus élevés que la répartition et pénalise les bas salaires aux carrières discontinues.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Répartition et capitalisation : analyse économique comparée",
+          "publisherOrJournal": "Conseil d'orientation des retraites (COR)",
+          "year": 2021,
+          "url": "https://www.cor-retraites.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Retraite par capitalisation et inégalités de patrimoine",
+          "publisherOrJournal": "OFCE — Sciences Po",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nicholas Barr démontre que répartition et capitalisation reposent toutes deux sur la production courante au moment où les pensions sont versées (le mythe de l'épargne abritée de la démographie). Thomas Piketty et Bernard Friot alertent sur le fait que l'introduction de la capitalisation individualise le risque, favorise la finance et érode le pilier solidaire du salaire socialisé.",
+        "empiricalStudies": "Les comparaisons internationales de l'OCDE et du COR montrent que les systèmes à forte composante par capitalisation (États-Unis, Royaume-Uni, Pays-Bas) affichent des frais de gestion nettement supérieurs à ceux des régimes par répartition français et produisent de fortes inégalités de pension selon la date de départ en retraite (risque de krach) et le niveau d'épargne préalable.",
+        "normativeAssessment": "Bien que présentée comme collective et dotée d'un coup de pouce initial symbolique de 500 euros, la généralisation de la capitalisation fragilise le pacte intergénérationnel de la répartition. Elle transfère les risques financiers sur les travailleurs, réduit la solidarité envers les carrières précaires ou interrompues, et risque de servir de cheval de Troie à une baisse progressive du taux de remplacement des retraites publiques.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-06",
+      "theme": "Institutions & société",
+      "title": "Supprimer le juge d'application des peines afin de garantir que ce qu'un juge a décidé ne soit pas défait par un autre que lui.",
+      "summary": "Édouard Philippe propose de supprimer le juge de l'application des peines (JAP) afin de garantir que la peine prononcée par la juridiction de jugement soit exécutée intégralement sans être modifiée ultérieurement par un autre magistrat.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Impact budgétaire indirect majeur : la suppression des aménagements de peine décidés par le JAP entraînerait un gonflement mécanique de la population carcérale, nécessitant la construction et le fonctionnement de milliers de places de prison supplémentaires (plusieurs milliards d'euros sur dix ans).",
+        "legalAndEU": "Risque élevé d'inconstitutionnalité : le Conseil constitutionnel reconnaît le principe d'individualisation des peines (article 8 de la DDHC) et la Cour européenne des droits de l'homme (CEDH) exige une perspective de réexamen et de réinsertion pour les longues peines.",
+        "timeline": "Réforme législative rapide sur le papier (6 à 12 mois), mais exposée à des recours constitutionnels immédiats (QPC) et à une désorganisation des tribunaux judiciaires.",
+        "concreteReality": "La suppression du JAP priverait le système pénitentiaire de son principal outil de gestion de la surpopulation carcérale (déjà supérieure à 125 % en maison d'arrêt) et supprimerait le suivi judiciaire de la réinsertion."
+      },
+      "evidenceSummary": "Les études criminologiques et les rapports officiels convergent pour montrer que les aménagements de peine supervisés réduisent significativement la récidive par rapport aux sorties sèches de prison.",
+      "supportingEvidence": "Les partisans de la mesure invoquent un besoin de lisibilité et de fermeté de la réponse pénale face au sentiment d'impunité ressenti par les victimes et l'opinion publique lorsque les peines sont aménagées.",
+      "contradictingEvidence": "La Cour des comptes, le ministère de la Justice et le Contrôleur général des lieux de privation de liberté (CGLPL) démontrent que les sorties sèches sans aménagement multiplient le taux de récidive et aggravent la surpopulation carcérale.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La politique de réinsertion des personnes détenues",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les effets des aménagements de peine sur la récidive",
+          "publisherOrJournal": "Direction de l'administration pénitentiaire (DAP) — Ministère de la Justice",
+          "year": 2021,
+          "url": "https://www.justice.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault dans Surveiller et punir et Robert Badinter ont montré que la peine privative de liberté ne peut être légitime dans un État de droit que si elle vise l'amendement et la réinsertion. Loïc Wacquant et David Garland analysent l'abandon de l'idéal réhabilitatif au profit d'une pénalité purement neutralisante et populiste.",
+        "empiricalStudies": "Les études longitudinales du ministère de la Justice et de l'INSEE/CESDIP confirment que les condamnés bénéficiant d'une libération conditionnelle ou d'un aménagement suivi par un JAP ont un taux de récidive inférieur de 10 à 15 points à ceux qui purgent leur peine jusqu'au bout avant une sortie sèche.",
+        "normativeAssessment": "Supprimer le juge d'application des peines constitue une régression grave pour les droits humains, l'État de droit et l'efficacité sociale de la justice. En sacrifiant l'individualisation des peines et la réinsertion sur l'autel d'une rhétorique punitive, la mesure aggraverait l'indignité des conditions carcérales, renforcerait l'exclusion sociale des détenus et produirait davantage de récidive.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-07",
+      "theme": "Institutions & société",
+      "title": "Renforcer la responsabilité des juges, avec une révision de la composition du CSM et l’instauration d’un « devoir de redevabilité » à l’égard des victimes.",
+      "summary": "La proposition prévoit de renforcer la responsabilité des magistrats en révisant la composition du Conseil supérieur de la magistrature (CSM) et en instaurant un « devoir de redevabilité » des juges à l'égard des victimes.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût budgétaire direct faible, lié à l'extension éventuelle des moyens disciplinaires du CSM et des dispositifs d'information ou de médiation auprès des victimes.",
+        "legalAndEU": "La modification de la composition du CSM exige une révision constitutionnelle (article 65 de la Constitution, vote en termes identiques puis Congrès à 3/5 ou référendum) et doit respecter les standards européens d'indépendance judiciaire (Commission de Venise, CJUE).",
+        "timeline": "Horizon long et politiquement incertain (18 à 36 mois minimum) en raison de l'exigence d'une majorité qualifiée au Congrès pour réviser la Constitution.",
+        "concreteReality": "Risque de pression accrue sur les magistrats dans les affaires sensibles, favorisant une justice défensive (recours systématique à la détention provisoire pour se couvrir) au détriment des libertés individuelles."
+      },
+      "evidenceSummary": "La recherche juridique souligne la nécessité d'un équilibre délicat entre responsabilité disciplinaire des magistrats et protection de leur indépendance face aux pressions politiques et médiatiques.",
+      "supportingEvidence": "Plusieurs rapports parlementaires et de la Cour des comptes ont relevé que les délais et le sentiment d'opacité de la justice nourrissent une défiance citoyenne, plaidant pour une meilleure pédagogie et transparence disciplinaire.",
+      "contradictingEvidence": "La Commission de Venise, le CSM lui-même et les syndicats de la magistrature rappellent que les justiciables peuvent déjà saisir le CSM depuis 2008 et qu'une redevabilité directe envers les victimes remettrait en cause l'impartialité du juge.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport d'activité et bilan disciplinaire du Conseil supérieur de la magistrature",
+          "publisherOrJournal": "Conseil supérieur de la magistrature (CSM)",
+          "year": 2023,
+          "url": "https://www.conseil-superieur-magistrature.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Standards européens sur l'indépendance du système judiciaire",
+          "publisherOrJournal": "Commission de Venise — Conseil de l'Europe",
+          "year": 2022,
+          "url": "https://www.venice.coe.int/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Montesquieu et John Rawls placent l'indépendance du pouvoir judiciaire au fondement de la sûreté des citoyens et de l'équité procédurale. Antoine Garapon et Denis Salas analysent la montée d'une « démocratie d'émotion » qui tend à substituer la satisfaction victimaire à la fonction tierce et impartiale du juge.",
+        "empiricalStudies": "Les statistiques du CSM montrent que la saisine directe par les justiciables existe depuis la révision constitutionnelle de 2008 mais reste très majoritairement irrecevable car elle porte sur le contenu des décisions juridictionnelles plutôt que sur des fautes disciplinaires. Les comparaisons européennes (CEPEJ) indiquent que la défiance envers la justice française s'explique d'abord par le manque de moyens humains et les délais de traitement.",
+        "normativeAssessment": "Si la transparence et l'accueil des victimes doivent être améliorés par des moyens humains et une meilleure information, instaurer un « devoir de redevabilité » des juges envers les victimes et modifier le CSM dans un sens moins corporatif ou plus politique menace l'indépendance de la justice. Une telle orientation risque d'intimider les magistrats, d'éroder la présomption d'innocence et d'affaiblir le contre-pouvoir judiciaire indispensable à la protection des plus vulnérables.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-08",
+      "theme": "Institutions & société",
+      "title": "Renforcer l'autorité du Garde des Sceaux sur le parquet, notamment par la possibilité d'adresser des instructions individuelles aux procureurs.",
+      "summary": "Édouard Philippe propose de renforcer l'autorité du Garde des Sceaux sur le ministère public, notamment en rétablissant la possibilité pour le ministre de la Justice d'adresser des instructions individuelles aux procureurs.",
+      "searchQuery": "renforcer autorité garde sceaux parquet",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Aucun impact budgétaire significatif.",
+        "legalAndEU": "Rupture frontale avec la loi du 25 juillet 2013 qui a interdit les instructions individuelles et avec la jurisprudence européenne : la CJUE et la CEDH ont déjà jugé que le parquet français, soumis au pouvoir exécutif, ne constitue pas une « autorité judiciaire indépendante » au sens du mandat d'arrêt européen ou de l'article 5 CEDH.",
+        "timeline": "Adoption législative possible en moins de 6 mois par loi ordinaire, mais immédiatement contestée devant le Conseil constitutionnel et les juridictions européennes.",
+        "concreteReality": "Le rétablissement des instructions individuelles exposerait chaque dossier sensible (politique, financier, maintien de l'ordre) au soupçon d'ingérence gouvernementale, minant davantage la confiance publique dans la justice."
+      },
+      "evidenceSummary": "Le consensus juridique européen et institutionnel français va dans le sens opposé : renforcer l'indépendance statutaire du parquet plutôt que sa subordination hiérarchique à l'exécutif.",
+      "supportingEvidence": "Les défenseurs de cette mesure invoquent la légitimité démocratique du gouvernement élu pour conduire la politique pénale nationale de manière homogène sur tout le territoire.",
+      "contradictingEvidence": "La Cour européenne des droits de l'homme (arrêt Medvedyev, Moulin), le GRECO du Conseil de l'Europe et le CSM recommandent au contraire de couper tout lien de subordination individuelle entre le ministre et les procureurs.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Cinquième cycle d'évaluation sur la France — Prévention de la corruption et indépendance du parquet",
+          "publisherOrJournal": "GRECO — Conseil de l'Europe",
+          "year": 2020,
+          "url": "https://www.coe.int/fr/web/greco",
+          "kind": "institution"
+        },
+        {
+          "title": "L'indépendance du ministère public en Europe",
+          "publisherOrJournal": "Commission nationale consultative des droits de l'homme (CNCDH)",
+          "year": 2021,
+          "url": "https://www.cncdh.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Montesquieu et Jürgen Habermas rappellent que la séparation entre le pouvoir exécutif et la poursuite des infractions est une condition de légitimité de l'État de droit démocratique. Mireille Delmas-Marty a longuement montré comment l'alignement du parquet sur les standards européens d'indépendance protège les citoyens contre l'arbitraire politique.",
+        "empiricalStudies": "Les rapports du GRECO et de la Commission européenne sur l'État de droit pointent régulièrement la France comme un cas problématique en raison du mode de nomination des procureurs et de leur rattachement hiérarchique au Garde des Sceaux, ce qui a déjà conduit la Cour de cassation et la CEDH à restreindre les prérogatives du parquet français.",
+        "normativeAssessment": "Rétablir les instructions individuelles du ministre de la Justice aux procureurs représente une atteinte directe à la séparation des pouvoirs et à l'égalité des citoyens devant la loi. En permettant au pouvoir exécutif d'orienter ou de freiner des poursuites dans des affaires individuelles, cette mesure ouvre la porte aux conflits d'intérêts politiques et affaiblit les garanties fondamentales des libertés publiques.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-09",
+      "theme": "Institutions & société",
+      "title": "Donner un pouvoir de sanction pénale aux maires afin qu'ils puissent réprimer les petites infractions, ces incivilités qui pourrissent la vie de millions de Français.",
+      "summary": "La proposition vise à conférer un pouvoir de sanction pénale direct aux maires afin qu'ils puissent réprimer les petites infractions et les incivilités du quotidien.",
+      "searchQuery": "donner pouvoir sanction pénale maires",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût administratif pour les communes (traitement des contentieux, formation, équipements de verbalisation), compensé en partie par les recettes éventuelles d'amendes si elles sont affectées aux collectivités.",
+        "legalAndEU": "Obstacle constitutionnel majeur : en vertu des articles 66 de la Constitution et 16 de la DDHC, le pouvoir de prononcer des sanctions pénales appartient exclusivement à l'autorité judiciaire indépendante ; un maire, autorité administrative élue, ne peut exercer une fonction juridictionnelle répressive.",
+        "timeline": "Une telle réforme exigerait probablement une révision constitutionnelle ou devrait être cantonnée à des amendes administratives encadrées sous contrôle du juge, soit 12 à 24 mois minimum.",
+        "concreteReality": "Risque fort d'inégalités territoriales de traitement devant la loi pénale selon la sensibilité politique du maire, et de conflits de proximité ou d'arbitraire dans les petites communes."
+      },
+      "evidenceSummary": "Le droit constitutionnel et les travaux de sociologie policière montrent que la confusion entre autorité politique locale et pouvoir de sanction pénale fragilise l'impartialité et l'égalité devant la loi.",
+      "supportingEvidence": "L'Association des maires de France (AMF) relève régulièrement la frustration des élus locaux face au classement sans suite de petites incivilités (dépôts sauvages, nuisances) par des parquets engorgés.",
+      "contradictingEvidence": "Le Conseil constitutionnel et le Conseil d'État rappellent strictement la séparation entre police administrative (prévention, maire) et justice pénale (répression, juge), tandis que la CNCDH alerte sur les dérives discriminatoires de sanctions de proximité.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les pouvoirs de police du maire et la sanction des incivilités",
+          "publisherOrJournal": "Sénat — Commission des lois",
+          "year": 2022,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Séparation des pouvoirs et sanctions administratives",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2021,
+          "url": "https://www.conseil-etat.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Cesare Beccaria et John Rawls insistent sur le fait que la justice pénale doit être impersonnelle, prévisible et rendue par un tiers indépendant, jamais par une autorité politique soumise à des pressions électorales locales. Sebastian Roché analyse comment la délégation répressive locale sans contrôle judiciaire strict accroît les contrôles ciblés et les tensions sociales.",
+        "empiricalStudies": "Les travaux de criminologie et les bilans des amendes administratives existantes (dépôts sauvages, stationnement) montrent que la réponse purement pécuniaire ou punitive aux incivilités a un effet dissuasif limité en l'absence de médiation sociale et de services publics de proximité, tout en pénalisant plus lourdement les ménages précaires.",
+        "normativeAssessment": "Confier un pouvoir de sanction pénale aux maires rompt avec le principe républicain d'égalité des citoyens devant la loi et fragilise la séparation des pouvoirs. Au lieu de traiter les causes sociales des incivilités par la médiation, la prévention et les services publics, cette mesure expose les habitants — notamment les jeunes et les populations marginalisées — à un pouvoir répressif discrétionnaire et territorialement inégal.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-10",
+      "theme": "Institutions & société",
+      "title": "Supprimer le code français de la commande publique dès l'entrée en vigueur du futur règlement européen sur les marchés publics, sans transposition ni ajout de règles nationales.",
+      "summary": "Édouard Philippe propose de supprimer le Code français de la commande publique dès l'entrée en vigueur du futur règlement européen sur les marchés publics, afin d'appliquer directement les règles européennes sans surtransposition ni ajout national.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Économies potentielles de coûts administratifs et de délais pour les acheteurs publics et les PME, mais risque de moindre maîtrise de clauses sociales ou environnementales nationales.",
+        "legalAndEU": "Faisabilité conditionnée à l'adoption effective d'un règlement européen unifié (aujourd'hui, la commande publique repose sur des directives européennes de 2014 nécessitant une transposition). Supprimer le code français supprimerait aussi des protections spécifiques (loi MOP, sous-traitance, allotiissement).",
+        "timeline": "Dépendant du calendrier législatif européen (au moins 3 à 5 ans pour l'adoption d'un éventuel règlement européen).",
+        "concreteReality": "Simplifierait certaines procédures complexes pour les collectivités, mais risquerait de priver l'État et les communes d'outils juridiques adaptés pour favoriser les PME locales, l'insertion professionnelle et les achats écologiques."
+      },
+      "evidenceSummary": "Les études sur la commande publique montrent que si la simplification réduit les coûts de transaction, la suppression des règles nationales encadrant la sous-traitance et l'allotissement favorise les grands groupes au détriment des PME et du mieux-disant social.",
+      "supportingEvidence": "La Cour des comptes et le Médiateur des entreprises ont souvent pointé la complexité et la « surtransposition » françaises qui dissuadent les petites entreprises de répondre aux appels d'offres publics.",
+      "contradictingEvidence": "Les travaux de France Stratégie et de l'Observatoire économique de la commande publique montrent que les dispositions françaises (allotissement obligatoire, paiement direct des sous-traitants, clauses d'insertion) protègent les PME et soutiennent l'emploi local.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La commande publique : un levier stratégique pour la transition écologique et sociale",
+          "publisherOrJournal": "France Stratégie",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "L'accès des PME à la commande publique",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi montre que les marchés ne sont jamais naturels mais encastrés dans des règles juridiques qui déterminent à qui profite la richesse produite. Mariana Mazzucato défend l'utilisation stratégique de la commande publique comme levier de transformation écologique et sociale plutôt que comme simple procédure concurrentielle minimaliste.",
+        "empiricalStudies": "Selon les données de l'Observatoire économique de la commande publique (OECP), les marchés publics représentent environ 160 milliards d'euros par an en France (près de 6 % du PIB), et les clauses sociales et environnementales y progressent mais restent encore minoritaires (~20 à 30 %). La suppression du cadre national protecteur de la sous-traitance et de l'allotissement réduirait la part des PME dans l'attribution des marchés.",
+        "normativeAssessment": "Alléger la bureaucratie pesant sur les petites communes et les artisans est légitime, mais supprimer purement et simplement le Code de la commande publique revient à désarmer l'action publique. Sans règles nationales ambitieuses imposant le mieux-disant écologique, le respect des droits des travailleurs sous-traitants et l'accès des PME, la commande publique risque de s'aligner sur le seul critère du moins-disant financier.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-11",
+      "theme": "Écologie",
+      "title": "Assurer notre souveraineté énergétique en relançant le nucléaire (lancement de 8 EPR supplémentaires en plus des 6 déjà prévus), en développant les renouvelables et en électrifiant massivement nos usages.",
+      "summary": "La proposition vise à assurer la souveraineté énergétique de la France en lançant 8 réacteurs nucléaires EPR supplémentaires (en plus des 6 déjà annoncés), tout en développant les énergies renouvelables et en électrifiant massivement les usages.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Investissement colossal estimé entre 60 et 100 milliards d'euros pour les seuls 8 EPR supplémentaires (au-delà des ~50-67 Md€ des 6 premiers EPR2), posant la question de l'endettement d'EDF et du financement public.",
+        "legalAndEU": "Le soutien public au nucléaire et le mécanisme de régulation des prix nécessitent l'accord de la Commission européenne au titre des aides d'État, même si le nucléaire figure désormais dans la taxonomie européenne sous conditions.",
+        "timeline": "Horizon très long : mise en service des 8 réacteurs supplémentaires entre 2040 et 2050 au plus tôt, ne répondant donc pas aux objectifs climatiques urgents de 2030.",
+        "concreteReality": "Forte tension sur les compétences industrielles (soudeurs, ingénieurs nucléaires) et sur la capacité d'EDF à mener 14 chantiers EPR en parallèle sans dérapages de coûts et de délais (cf. Flamanville 3)."
+      },
+      "evidenceSummary": "Les scénarios énergétiques de RTE montrent que l'électrification massive est indispensable à la neutralité carbone, mais débattent de la faisabilité industrielle et du coût comparé d'un parc très nucléarisé face aux renouvelables.",
+      "supportingEvidence": "RTE (Futurs énergétiques 2050) indique que le maintien d'un socle nucléaire combiné aux renouvelables réduit les besoins en flexibilité et en réseaux par rapport à un scénario 100 % renouvelables.",
+      "contradictingEvidence": "La Cour des comptes et l'ADEME alertent sur les retards et surcoûts historiques de la filière EPR, la baisse rapide des coûts du solaire et de l'éolien, et le fait que ces réacteurs n'arriveront pas à temps pour l'échéance climatique de 2030-2035.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Futurs énergétiques 2050 — Synthèse et analyse économique",
+          "publisherOrJournal": "RTE",
+          "year": 2021,
+          "url": "https://www.rte-france.com/",
+          "kind": "institution"
+        },
+        {
+          "title": "La filière EPR : bilan et perspectives financières",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2020,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nicholas Stern et Christian Gollier insistent sur la nécessité d'investissements massifs dans la décarbonation compte tenu du coût de l'inaction climatique. À l'inverse, Dominique Bourg et Timothée Parrique soulignent que le tout-technologique sans sobriété énergétique maintient des vulnérabilités écologiques (ressources, eau de refroidissement, déchets).",
+        "empiricalStudies": "Les rapports de RTE et de l'ADEME montrent que la consommation d'électricité devra augmenter d'environ 35 % d'ici 2050 pour sortir des énergies fossiles. Toutefois, les données de l'AIE et de Lazard montrent que le coût actualisé (LCOE) du solaire et de l'éolien est désormais nettement inférieur à celui du nouveau nucléaire, tandis que l'augmentation des canicules menace la disponibilité estivale de certains réacteurs.",
+        "normativeAssessment": "L'objectif d'électrification massive pour sortir des énergies fossiles et garantir un service public de l'énergie décarbonée va dans le sens de l'intérêt général écologique. Toutefois, miser sur 14 EPR2 sans plan de sobriété structurel ni priorité budgétaire suffisante pour les renouvelables et l'isolation thermique dès cette décennie comporte un double risque : un pari industriel coûteux à l'horizon 2045 et un sous-investissement dans les solutions immédiates de justice climatique.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-12",
+      "theme": "Écologie",
+      "title": "Instaurer un prix du carbone aux frontières européennes pour protéger nos industries qui décarbonent face à une concurrence déloyale.",
+      "summary": "Édouard Philippe propose d'instaurer un prix du carbone aux frontières de l'Union européenne afin de protéger les industries qui décarbonent contre la concurrence déloyale de pays aux normes environnementales plus faibles.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Le mécanisme génère des recettes douanières carbone propres pour le budget européen (estimées entre 5 et 15 Md€/an à plein régime), tout en évitant les pertes fiscales liées à la désindustrialisation.",
+        "legalAndEU": "Ce mécanisme existe déjà sous la forme du MACF (Mécanisme d'ajustement carbone aux frontières / CBAM), adopté par l'UE en 2023 et en phase transitoire jusqu'en 2026 ; son élargissement nécessite une négociation au niveau de l'UE et le respect des règles de l'OMC.",
+        "timeline": "Déploiement progressif déjà engagé (2023-2034 pour l'UE), avec un élargissement possible à de nouveaux secteurs (chimie, plastiques, produits manufacturés) d'ici 2028-2030.",
+        "concreteReality": "Efficace pour limiter les « fuites de carbone » dans les secteurs de base (acier, ciment, engrais, aluminium), mais complexe à contrôler sur les produits finis et susceptible de renchérir certains intrants industriels."
+      },
+      "evidenceSummary": "Le consensus économique reconnaît la pertinence écologique de la tarification carbone aux frontières pour éviter les fuites de carbone, tout en soulignant la nécessité d'accompagner les pays en développement et les ménages modestes.",
+      "supportingEvidence": "Le CEPII, Bruegel et le CAE démontrent qu'un mécanisme d'ajustement carbone aux frontières est indispensable pour rendre compatible une tarification carbone ambitieuse en Europe avec le maintien d'une base industrielle locale.",
+      "contradictingEvidence": "Plusieurs études du CEPII et de la CNUCED soulignent que le MACF peut pénaliser les exportations de pays en développement vulnérables et susciter des représailles commerciales, sans couvrir les exportations européennes hors UE.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le mécanisme d'ajustement carbone aux frontières : enjeux commerciaux et climatiques",
+          "publisherOrJournal": "CEPII",
+          "year": 2023,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Tarification du carbone aux frontières et compétitivité européenne",
+          "publisherOrJournal": "Bruegel",
+          "year": 2022,
+          "url": "https://www.bruegel.org/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "William Nordhaus et Joseph Stiglitz soutiennent qu'une tarification carbone coordonnée ou accompagnée d'ajustements aux frontières est essentielle pour surmonter le problème du passager clandestin climatique. Eloi Laurent et Lucas Chancel rappellent toutefois que toute fiscalité écologique doit être socialement redistribuée pour ne pas peser sur les ménages modestes ni sur les pays du Sud.",
+        "empiricalStudies": "Les modélisations du CEPII et de l'OFCE montrent que le MACF réduit efficacement les fuites de carbone dans la sidérurgie et le ciment (de 15 à 25 % à moins de 5 %), tout en préservant l'emploi industriel européen, à condition d'étendre progressivement le dispositif aux produits transformés.",
+        "normativeAssessment": "Instaurer un prix du carbone aux frontières européennes est une mesure pertinente de justice écologique et de régulation du libre-échange, qui met fin au dumping environnemental et protège les emplois industriels engagés dans la décarbonation. Pour être pleinement juste à l'échelle mondiale, ses recettes devraient toutefois financer la transition énergétique des pays du Sud et la compensation sociale des ménages européens.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "philippe-13",
+      "theme": "Écologie",
+      "title": "Rendre aux Français l'accès à l'eau en lançant un plan baignade national pour rendre baignables toutes nos rivières et rénover nos piscines.",
+      "summary": "La proposition prévoit de lancer un plan national de baignade visant à rendre baignables l'ensemble des rivières françaises et à rénover le parc de piscines publiques.",
+      "searchQuery": "rendre français accès lançant plan",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Investissement public important, de l'ordre de plusieurs milliards d'euros sur dix ans pour la mise aux normes des réseaux d'assainissement (eaux usées, eaux pluviales), la dépollution agricole et la rénovation énergétique des quelque 4 000 piscines publiques.",
+        "legalAndEU": "Compatible et même aligné avec la directive-cadre européenne sur l'eau et les directives sur les eaux de baignade et les eaux résiduaires urbaines.",
+        "timeline": "Horizon de moyen à long terme (5 à 10 ans) : la rénovation des piscines est réalisable en 3 à 5 ans, mais l'assainissement complet de toutes les rivières face aux pollutions diffuses (nitrates, pesticides) prendra une décennie.",
+        "concreteReality": "Amélioration directe de la qualité de vie face aux canicules et de l'apprentissage de la natation, mais la réussite dépend de la régulation stricte des rejets agricoles et industriels, et pas seulement des stations d'épuration."
+      },
+      "evidenceSummary": "Les agences de l'eau et les collectivités confirment le besoin urgent de rénover des piscines énergivores et d'améliorer la qualité bactériologique et chimique des cours d'eau face au réchauffement climatique.",
+      "supportingEvidence": "La Cour des comptes et l'ANDES soulignent que de nombreuses piscines municipales ferment faute de moyens de rénovation thermique, creusant les inégalités d'accès à la natation et au rafraîchissement estival.",
+      "contradictingEvidence": "L'OFB et les agences de l'eau rappellent que plus de la moitié des masses d'eau françaises n'atteignent pas le bon état écologique en raison des pollutions agricoles diffuses, un obstacle qui ne peut être levé sans contraindre le modèle agro-industriel.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "État des eaux et gestion des milieux aquatiques en France",
+          "publisherOrJournal": "Office français de la biodiversité (OFB)",
+          "year": 2023,
+          "url": "https://www.ofb.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La gestion des équipements sportifs aquatiques par les collectivités",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom a théorisé l'eau et les bassins versants comme des biens communs nécessitant une gouvernance démocratique locale et des règles contraignantes contre les surexploitations et pollutions. Éric Klinenberg et Bruno Latour soulignent l'importance des infrastructures sociales publiques (comme les piscines et cours d'eau accessibles) pour la résilience urbaine et l'égalité face aux canicules.",
+        "empiricalStudies": "Selon le ministère des Sports et l'INSEE, près d'un enfant sur cinq ne sait pas nager à l'entrée en sixième, avec de fortes inégalités sociales et territoriales. Par ailleurs, l'INRAE et les agences de l'eau montrent que la restauration de la qualité des eaux passe impérativement par la réduction des intrants agricoles dans les aires d'alimentation.",
+        "normativeAssessment": "Rendre les rivières baignables et rénover les piscines publiques sert directement l'égalité sociale, l'émancipation par l'accès aux loisirs et à la natation, ainsi que l'adaptation écologique aux vagues de chaleur. Cette ambition reste toutefois tributaire de la volonté politique de réguler les pollutions agricoles et industrielles, sans quoi l'objectif resterait partiellement rhétorique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "philippe-14",
+      "theme": "Écologie",
+      "title": "Réorganiser l'État pour s'adapter, en créant une DATAR 2.0, opérateur unique de l'adaptation au changement climatique qui fusionnera les quatre agences existantes et en mobilisant ingénieurs, agronomes, urbanistes au service de l'adaptation dans les territoires.",
+      "summary": "Édouard Philippe propose de réorganiser l'État face au changement climatique en créant une « DATAR 2.0 », opérateur unique de l'adaptation réunissant quatre agences existantes et mobilisant ingénieurs, agronomes et urbanistes dans les territoires.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "La fusion de quatre agences existantes vise une rationalisation administrative à budget constant dans un premier temps, mais le déploiement d'ingénierie territoriale (agronomes, urbanistes) dans les communes nécessitera des crédits nouveaux.",
+        "legalAndEU": "Création d'un établissement public national par voie législative (loi ordinaire), pleinement compatible avec le droit européen et la loi Climat et Résilience.",
+        "timeline": "Mise en place institutionnelle sur 12 à 18 mois, avec un risque connu de période de flottement administratif lors des fusions d'agences publiques.",
+        "concreteReality": "Répond à un besoin réel d'ingénierie dans les petites et moyennes collectivités, mais la fusion d'agences aux métiers très différents (ADEME, Cerema, ANCT, OFB selon le périmètre) risque de créer une structure lourde ou de réduire les moyens dédiés à la biodiversité."
+      },
+      "evidenceSummary": "Les rapports publics constatent l'éparpillement des aides et le déficit d'ingénierie locale pour l'adaptation climatique, tout en mettant en garde contre les coûts cachés des fusions d'agences.",
+      "supportingEvidence": "Le Sénat et France Stratégie relèvent que les communes rurales et périurbaines manquent cruellement d'ingénieurs et d'urbanistes pour concevoir des plans d'adaptation (retrait-gonflement des argiles, îlots de chaleur, gestion de l'eau).",
+      "contradictingEvidence": "La Cour des comptes a souvent montré que les grandes fusions d'agences étatiques génèrent des coûts de réorganisation élevés sans économies immédiates et peuvent diluer des expertises spécialisées.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Adapter la France au changement climatique : enjeux d'ingénierie territoriale",
+          "publisherOrJournal": "Sénat — Délégation à la prospective",
+          "year": 2023,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'adaptation au changement climatique : bilan des politiques publiques",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon et Patrick Le Galès analysent la transformation de l'État territorial et soulignent que la planification écologique exige un retour de l'expertise publique de terrain contre le recours excessif aux cabinets de conseil privés. Elinor Ostrom rappelle cependant l'importance de préserver l'autonomie et la connaissance fine des acteurs locaux.",
+        "empiricalStudies": "Selon le Haut Conseil pour le climat (HCC) et le Cerema, la France reste mal préparée à un réchauffement de +4 °C d'ici 2100, notamment faute de compétences techniques dans 70 % des intercommunalités. L'ADEME estime que chaque euro investi dans la prévention et l'adaptation climatique évite entre 4 et 7 euros de dommages futurs.",
+        "normativeAssessment": "Reconstituer une capacité publique d'ingénierie et de planification territoriale (agronomes, urbanistes, ingénieurs) au service des collectivités constitue un progrès notable pour la justice territoriale et la solidarité écologique. Il convient toutefois de veiller à ce que la fusion d'agences ne serve pas de prétexte à des suppressions de postes ou à un recul des missions de protection de la biodiversité.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "philippe-15",
+      "theme": "Écologie",
+      "title": "Créer un fonds unique d'adaptation au changement climatique, réunissant le fonds Barnier et le Fonds vert, doté de 2 milliards d'euros par an pour des investissements à impact mesurable.",
+      "summary": "La proposition consiste à créer un fonds unique d'adaptation au changement climatique, fusionnant le fonds Barnier et le Fonds vert, doté de 2 milliards d'euros par an pour financer des investissements à impact mesurable.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Une dotation annuelle sanctuarisée de 2 milliards d'euros est réaliste mais reste inférieure aux besoins estimés par l'I4CE et le Haut Conseil pour le climat (plusieurs milliards supplémentaires par an pour les collectivités).",
+        "legalAndEU": "Mise en œuvre via la loi de finances annuelle (PLF), en assurant la continuité du financement du fonds Barnier (actuellement alimenté par une taxe sur les primes d'assurance catastrophes naturelles).",
+        "timeline": "Opérationnel rapidement (dès le premier budget, sous 6 à 12 mois) car il s'appuie sur deux fonds déjà existants.",
+        "concreteReality": "La fusion simplifie le guichet pour les élus locaux, mais le niveau de 2 Md€/an risque d'être insuffisant si l'on y agrège l'ensemble des missions actuelles du Fonds vert (rénovation des écoles, friches, biodiversité) et du fonds Barnier (prévention des risques naturels)."
+      },
+      "evidenceSummary": "Les instituts climatiques soulignent la nécessité d'un financement pluriannuel stable pour l'adaptation, tout en alertant sur le sous-dimensionnement d'une enveloppe de 2 milliards d'euros face aux coûts croissants des sinistres.",
+      "supportingEvidence": "L'I4CE et France Urbaine saluent le principe d'un guichet unique pluriannuel permettant aux collectivités de planifier leurs investissements d'adaptation et de mesurer leur efficacité.",
+      "contradictingEvidence": "Le Fonds vert avait déjà atteint 2 à 2,5 Md€ en 2023-2024 avant d'être réduit, et le fonds Barnier représente environ 250 M€/an : les fusionner à 2 Md€/an équivaut à une stagnation ou une baisse des moyens cumulés par rapport aux besoins.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'adaptation au changement climatique : quels financements pour les collectivités ?",
+          "publisherOrJournal": "I4CE — Institute for Climate Economics",
+          "year": 2024,
+          "url": "https://www.i4ce.org/",
+          "kind": "study"
+        },
+        {
+          "title": "Rapport annuel — Agir pour la justice climatique et l'adaptation",
+          "publisherOrJournal": "Haut Conseil pour le climat (HCC)",
+          "year": 2024,
+          "url": "https://www.hautconseilclimat.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nicholas Stern et Lucas Chancel soulignent que l'adaptation climatique est un enjeu majeur de justice sociale : les ménages modestes et les territoires vulnérables subissent le plus durement les inondations, sécheresses et canicules alors qu'ils contribuent le moins aux émissions. Jean Pisani-Ferry insiste sur la nécessité de sanctuariser les investissements publics verts hors des coupes budgétaires de court terme.",
+        "empiricalStudies": "Selon la Caisse centrale de réassurance (CCR) et l'I4CE, le coût des sinistres climatiques en France pourrait doubler d'ici 2050 pour dépasser 6 milliards d'euros par an, tandis que les collectivités ont besoin d'au moins 3 à 4 milliards d'euros annuels supplémentaires de financements publics pour adapter les bâtiments et infrastructures.",
+        "normativeAssessment": "Unifier les guichets et sanctuariser un fonds dédié à l'adaptation climatique répond à un impératif de protection des populations vulnérables et de prévoyance écologique. Néanmoins, plafonner ce fonds fusionné à 2 milliards d'euros par an risque d'organiser une contraction déguisée des crédits écologiques et de laisser les communes les plus pauvres démunies face à l'accélération des catastrophes.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-16",
+      "theme": "Europe",
+      "title": "Protéger le marché européen face à la concurrence déloyale chinoise, en imposant transferts de technologie, quotas de production et joint-ventures dans les secteurs stratégiques et permettre l'émergence de géants capables de sauver notre industrie automobile, sidérurgique et nucléaire.",
+      "summary": "Édouard Philippe propose de protéger le marché européen face à la concurrence déloyale chinoise en imposant des transferts de technologie, des quotas de production et des coentreprises (joint-ventures) dans les secteurs stratégiques (automobile, sidérurgie, nucléaire).",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût budgétaire direct limité pour les finances publiques, l'outil reposant sur des instruments réglementaires et commerciaux européens, avec d'éventuelles recettes douanières si des droits compensateurs s'y ajoutent.",
+        "legalAndEU": "La politique commerciale commune relève de la compétence exclusive de l'Union européenne : cette proposition exige une majorité qualifiée au Conseil de l'UE et une révision des engagements à l'OMC, où les transferts forcés de technologie sont en principe contestés.",
+        "timeline": "Négociation européenne complexe nécessitant 2 à 4 ans pour faire évoluer la doctrine commerciale de l'UE face aux réticences d'États membres très exportateurs vers la Chine (comme l'Allemagne).",
+        "concreteReality": "Rééquilibre asymétrique bienvenu face aux pratiques historiques de la Chine envers les entreprises européennes, mais risque de mesures de rétorsion chinoises sur les exportations agricoles, aéronautiques ou de luxe françaises."
+      },
+      "evidenceSummary": "Les économistes du commerce international soulignent que les subventions massives et les surcapacités chinoises menacent l'industrie verte européenne, justifiant une politique commerciale plus défensive et réciproque.",
+      "supportingEvidence": "Bruegel et le CEPII montrent que les véhicules électriques, batteries et panneaux solaires chinois bénéficient d'aides publiques massives justifiant des droits compensateurs et des exigences de contenu local européen.",
+      "contradictingEvidence": "D'autres analyses du CEPII et de l'OCDE avertissent que des quotas ou transferts forcés peuvent déclencher des guerres commerciales coûteuses et renchérir le coût des équipements nécessaires à la transition énergétique européenne.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La stratégie industrielle européenne face aux surcapacités chinoises",
+          "publisherOrJournal": "Bruegel",
+          "year": 2024,
+          "url": "https://www.bruegel.org/",
+          "kind": "institution"
+        },
+        {
+          "title": "Guerres commerciales et relocalisation industrielle en Europe",
+          "publisherOrJournal": "CEPII",
+          "year": 2023,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Dani Rodrik critique l'hyper-mondialisation non régulée qui détruit les bases industrielles et les pactes sociaux nationaux, plaidant pour un rééquilibrage permettant aux États de défendre leurs normes sociales et environnementales. Ha-Joon Chang rappelle que toutes les puissances industrielles ont utilisé des mesures de protection et de transfert technologique pour bâtir leurs capacités productives.",
+        "empiricalStudies": "Les travaux de l'OFCE et de Bruegel sur le choc chinois montrent que la concurrence des importations subventionnées a entraîné des pertes d'emplois industriels durables dans les bassins manufacturiers européens, tandis que l'exigence de coentreprises pratiquée par Pékin depuis trente ans a permis à la Chine d'acquérir le leadership technologique dans l'automobile électrique.",
+        "normativeAssessment": "Rompre avec la naïveté du libre-échange intégral pour protéger les travailleurs européens, exiger la réciprocité technologique et préserver une industrie stratégique bas-carbone en Europe est pertinent sur le plan social et écologique. L'enjeu normatif est toutefois d'articuler cette protection avec une véritable planification écologique et des garanties sur la qualité des emplois créés plutôt que de simples champions capitalistiques.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-17",
+      "theme": "Europe",
+      "title": "Achever le marché unique européen en supprimant les spécifications nationales qui agissent comme des droits de douane, pour permettre aux entreprises françaises d'opérer sur un marché de 450 millions de consommateurs.",
+      "summary": "La proposition vise à achever le marché unique européen en supprimant les spécifications techniques et normes nationales qui agissent comme des barrières non tarifaires, afin de permettre aux entreprises françaises d'opérer librement sur un marché de 450 millions de consommateurs.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Impact budgétaire direct nul, avec des gains de croissance potentiels à long terme susceptibles d'augmenter les recettes fiscales.",
+        "legalAndEU": "Relève des traités européens et de règlements d'harmonisation de l'UE, ce qui suppose un consensus au Conseil et au Parlement européen ; la France peut déjà réduire ses propres surtranspositions nationales.",
+        "timeline": "Horizon de 2 à 5 ans pour l'adoption de paquets législatifs européens d'harmonisation dans les services, l'énergie ou le numérique.",
+        "concreteReality": "L'harmonisation réduit les coûts pour les entreprises exportatrices, mais la suppression des normes nationales plus exigeantes risque de tirer les standards environnementaux, sanitaires ou sociaux vers le bas (nivellement par le bas)."
+      },
+      "evidenceSummary": "Les rapports Draghi et Letta confirment que la fragmentation du marché unique freine la taille critique des entreprises européennes, mais la recherche économique alerte sur les risques de dumping réglementaire si l'harmonisation se fait sans socle social et écologique élevé.",
+      "supportingEvidence": "Le rapport Letta (2024) et le FMI estiment que les barrières internes au marché unique dans les services et les biens équivalent à des droits de douane de 45 % à 110 %, pénalisant la productivité européenne.",
+      "contradictingEvidence": "Les travaux de l'Institut syndical européen (ETUI) et de l'OFCE montrent que l'harmonisation par reconnaissance mutuelle sans harmonisation sociale et fiscale vers le haut favorise la concurrence déloyale entre États membres.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Much More Than a Market — Rapport sur l'avenir du marché unique",
+          "publisherOrJournal": "Commission européenne (Rapport Letta)",
+          "year": 2024,
+          "url": "https://commission.europa.eu/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'intégration du marché unique européen et ses effets distributifs",
+          "publisherOrJournal": "OFCE — Sciences Po",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Fritz Scharpf distingue l'intégration négative (suppression des barrières nationales par le marché) de l'intégration positive (construction de règles sociales et écologiques communes), montrant que la première affaiblit les États-providence nationaux si la seconde ne suit pas. Karl Polanyi alerte également contre l'extension d'un marché autorégulateur détaché des protections sociales.",
+        "empiricalStudies": "Selon le FMI et la Commission européenne, l'achèvement du marché unique dans les services et les réseaux pourrait accroître le PIB européen de 2 à 4 % à long terme. Toutefois, les études de l'ETUI montrent que la libéralisation transfrontalière des services (détachement, sous-traitance) s'est souvent traduite par une pression à la baisse sur les salaires et les normes de sécurité.",
+        "normativeAssessment": "Lever les frictions administratives inutiles au sein de l'Union peut soutenir l'activité, mais supprimer sans distinction les « spécifications nationales » comporte un risque majeur de nivellement par le bas. Une approche juste exigerait d'harmoniser par le haut les protections sanitaires, environnementales et sociales avant de démanteler les garde-fous nationaux.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-18",
+      "theme": "Europe",
+      "title": "Construire une union européenne des marchés de capitaux pour financer l’innovation et la prospérité européenne.",
+      "summary": "Édouard Philippe propose de construire une Union européenne des marchés de capitaux (UMC) pour mobiliser l'épargne européenne et financer l'innovation et la croissance des entreprises sur le continent.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Aucun coût budgétaire direct pour l'État, mais l'harmonisation fiscale et les incitations à l'investissement en actions pourraient impliquer des ajustements fiscaux.",
+        "legalAndEU": "Projet européen ancien nécessitant des règlements européens sur la supervision des marchés (ESMA), l'insolvabilité et la titrisation, bloqué depuis dix ans par les divergences entre États membres sur la souveraineté financière.",
+        "timeline": "Horizon de 3 à 5 ans minimum compte tenu des blocages politiques persistants au Conseil de l'UE.",
+        "concreteReality": "Permettrait de réduire la fuite de l'épargne européenne (~300 Md€/an) vers les marchés américains, mais renforcerait la financiarisation de l'économie et l'influence des investisseurs institutionnels sur la gouvernance des entreprises."
+      },
+      "evidenceSummary": "Les rapports européens plaident pour l'UMC afin de financer les transitions verte et numérique, tandis que la recherche critique souligne les risques d'instabilité financière et de court-termisme actionnarial.",
+      "supportingEvidence": "La BCE, le rapport Draghi (2024) et Bruegel montrent que le financement des entreprises européennes reste trop dépendant des banques (70 % contre 30 % aux États-Unis), limitant le capital-risque pour l'innovation.",
+      "contradictingEvidence": "Les économistes hétérodoxes et les travaux sur la crise de 2008 rappellent que l'intégration dérégulée des marchés financiers et la relance de la titrisation accroissent les risques systémiques et la captation de la valeur par la finance.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "The future of European competitiveness",
+          "publisherOrJournal": "Commission européenne (Rapport Draghi)",
+          "year": 2024,
+          "url": "https://commission.europa.eu/",
+          "kind": "institution"
+        },
+        {
+          "title": "Capital Markets Union and financial stability",
+          "publisherOrJournal": "Banque centrale européenne (BCE)",
+          "year": 2024,
+          "url": "https://www.ecb.europa.eu/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hyman Minsky a démontré l'instabilité intrinsèque des systèmes financiers dominés par les marchés de capitaux et la titrisation. Thomas Piketty et Mariana Mazzucato soulignent que les marchés financiers privés privilégient la rentabilité à court terme et les rachats d'actions plutôt que les investissements patients à utilité sociale et écologique.",
+        "empiricalStudies": "Selon la BCE et le rapport Draghi, les ménages européens épargnent environ 1 400 milliards d'euros par an, mais une part importante finance l'économie américaine faute de marché intégré. Cependant, les études empiriques du NBER et de l'OFCE sur la financiarisation montrent que le basculement vers la finance de marché augmente la part des profits distribués en dividendes au détriment des salaires et de la R&D.",
+        "normativeAssessment": "Orienter l'épargne européenne vers les besoins productifs du continent plutôt que vers les marchés américains répond à un enjeu réel de souveraineté. Toutefois, privilégier une Union des marchés de capitaux libérale plutôt qu'un pôle public d'investissement (via la BEI et des emprunts communs européens) risque d'accroître la financiarisation, l'instabilité économique et les inégalités patrimoniales.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-19",
+      "theme": "Europe",
+      "title": "Développer une infrastructure d'intelligence artificielle européenne souveraine, en soutenant nos champions et en doublant notre capacité de calcul en cinq ans.",
+      "summary": "Édouard Philippe propose de développer une infrastructure européenne souveraine d'intelligence artificielle en soutenant les champions technologiques européens et en doublant la capacité de calcul disponible sur le continent en cinq ans.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Investissement public-privé massif de plusieurs milliards d'euros à l'échelle européenne (supercalculateurs EuroHPC, centres de données, énergie décarbonée), nécessitant un cofinancement national et européen.",
+        "legalAndEU": "Pleinement compatible avec le cadre européen (AI Act, programme Europe numérique, PIIEC / IPCEI sur le cloud et l'IA), sous réserve du respect des règles sur les aides d'État.",
+        "timeline": "Objectif réaliste sur un quinquennat (3 à 5 ans) pour doubler la capacité de calcul publique et hybride, à condition de sécuriser les raccordements électriques et l'approvisionnement en semi-conducteurs.",
+        "concreteReality": "Réduit la dépendance stratégique envers les hyperscalers américains et chinois, mais pose un défi écologique majeur lié à la consommation électrique et en eau des centres de données."
+      },
+      "evidenceSummary": "Les rapports européens soulignent le retard critique de l'UE en puissance de calcul face aux États-Unis, tandis que les études environnementales et sociales alertent sur l'empreinte énergétique de l'IA et la capture de la valeur par quelques acteurs privés.",
+      "supportingEvidence": "Le rapport Draghi (2024) et la Commission européenne montrent que l'UE détient moins de 5 % de la puissance de calcul mondiale dédiée à l'IA, justifiant un rattrapage d'infrastructures publiques.",
+      "contradictingEvidence": "L'ADEME, l'ARCEP et le Shift Project alertent sur l'explosion de la consommation électrique et hydrique des datacenters d'IA, susceptible de concurrencer d'autres usages de la décarbonation.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'intelligence artificielle : enjeux de souveraineté et de compétitivité européenne",
+          "publisherOrJournal": "Commission européenne (EuroHPC / Rapport Draghi)",
+          "year": 2024,
+          "url": "https://digital-strategy.ec.europa.eu/",
+          "kind": "institution"
+        },
+        {
+          "title": "Impact environnemental du numérique et des centres de données",
+          "publisherOrJournal": "ADEME — ARCEP",
+          "year": 2023,
+          "url": "https://www.ademe.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Kate Crawford et Shoshana Zuboff analysent l'infrastructure matérielle de l'IA (extraction minière, énergie, travail invisible) et les risques de concentration du pouvoir par le capitalisme de surveillance. Mariana Mazzucato défend l'investissement public dans les technologies de rupture à condition d'un partage collectif des bénéfices et d'une gouvernance publique.",
+        "empiricalStudies": "Selon l'Agence internationale de l'énergie (AIE) et l'ADEME, la consommation électrique mondiale des centres de données et de l'IA pourrait doubler d'ici 2026-2030. Par ailleurs, l'OCDE et l'IPP soulignent que les gains de productivité de l'IA profitent prioritairement aux détenteurs du capital si aucune régulation du travail et du partage de la valeur n'est prévue.",
+        "normativeAssessment": "Bâtir une souveraineté numérique européenne pour échapper à la tutelle des géants américains est légitime, notamment grâce au socle énergétique bas-carbone français. Toutefois, soutenir des « champions » privés et doubler les capacités de calcul sans conditionnalité écologique stricte (sobriété numérique, réutilisation de chaleur), ni garanties démocratiques et sociales sur l'usage de l'IA au travail, reste insuffisant.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-20",
+      "theme": "Europe",
+      "title": "Peser à l'échelle européenne avec un « Buy European Tech Act » et des achats technologiques groupés entre États membres.",
+      "summary": "La proposition prévoit d'instaurer un « Buy European Tech Act » et de généraliser les achats technologiques groupés entre États membres de l'Union européenne afin de soutenir la demande pour les solutions numériques européennes.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "À budget de commande publique constant, l'achat groupé permet des économies d'échelle, même si la préférence européenne peut induire un léger surcoût initial par rapport aux géants américains déjà amortis.",
+        "legalAndEU": "Exige une révision des directives européennes sur les marchés publics et une renégociation ou dérogation ciblée vis-à-vis de l'Accord sur les marchés publics (AMP) de l'OMC, au nom de la sécurité nationale et stratégique.",
+        "timeline": "Horizon de 2 à 4 ans pour négocier et adopter un règlement européen de préférence technologique, comme cela a été engagé dans la défense ou les technologies propres (Net-Zero Industry Act).",
+        "concreteReality": "Offrirait enfin des débouchés stables aux PME et éditeurs logiciels européens (cloud, cybersécurité, IA), mais se heurte aux habitudes des administrations déjà verrouillées dans les écosystèmes Microsoft, AWS ou Google."
+      },
+      "evidenceSummary": "Les experts en politique industrielle confirment que la commande publique est le levier le plus efficace pour faire émerger des filières technologiques souveraines, à condition de garantir l'interopérabilité et l'ouverture.",
+      "supportingEvidence": "France Stratégie et le rapport Letta soulignent que le Buy American Act aux États-Unis a joué un rôle décisif dans la croissance des entreprises technologiques américaines grâce aux contrats fédéraux.",
+      "contradictingEvidence": "Certains économistes libéraux et acheteurs publics craignent une perte de qualité fonctionnelle à court terme ou des tensions commerciales avec les États-Unis au sein de l'OMC.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Souveraineté numérique : le levier de la commande publique européenne",
+          "publisherOrJournal": "Institut Montaigne / France Stratégie",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Acheter européen pour bâtir la souveraineté technologique",
+          "publisherOrJournal": "Bruegel",
+          "year": 2024,
+          "url": "https://www.bruegel.org/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato et Dani Rodrik montrent que l'État acheteur et prescripteur est un moteur historique de l'innovation utile lorsqu'il oriente la demande vers des objectifs stratégiques collectifs. Lawrence Lessig et Richard Stallman rappellent que la véritable souveraineté et l'émancipation numérique passent aussi par les logiciels libres et les standards ouverts.",
+        "empiricalStudies": "Les données de la DINUM et de la Cour des comptes révèlent que plus de 70 % du marché européen du cloud est capté par trois acteurs américains, créant une dépendance juridique (Cloud Act) et économique massive. Les achats groupés dans le domaine spatial ou de la défense ont prouvé leur efficacité pour structurer des filières européennes.",
+        "normativeAssessment": "Utiliser la puissance de la commande publique européenne pour briser le monopole des géants numériques américains et protéger les données des citoyens est une orientation pertinente pour la souveraineté démocratique. Cette démarche serait encore plus émancipatrice si elle privilégiait explicitement les logiciels libres, les communs numériques et des critères sociaux et écologiques stricts.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "philippe-21",
+      "theme": "Santé & social",
+      "title": "Stabiliser les dépenses de santé en dépensant mieux, en misant sur la prévention et les transformations technologiques plutôt que sur la seule hausse des moyens.",
+      "summary": "Édouard Philippe propose de stabiliser les dépenses de santé en « dépensant mieux », en misant sur la prévention et les transformations technologiques plutôt que sur l'augmentation continue des moyens financiers.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Vise à freiner la progression tendancielle de l'ONDAM (~3 à 4 % par an liée au vieillissement et aux innovations médicales) ; toutefois, les investissements initiaux en prévention et en numérique coûtent plusieurs milliards avant de produire des économies à long terme.",
+        "legalAndEU": "Mise en œuvre via les lois de financement de la sécurité sociale (LFSS) et les conventions médicales, dans le respect du cadre national de l'Assurance maladie.",
+        "timeline": "Les gains d'efficience liés à la prévention ne se matérialisent qu'à moyen et long terme (5 à 15 ans), alors que la contrainte budgétaire immédiate risque de peser dès la première année sur l'hôpital public.",
+        "concreteReality": "Risque élevé de rationnement déguisé des soins et d'aggravation de la crise de l'hôpital public et des déserts médicaux si la « stabilisation des dépenses » se traduit par des coupes de lits ou de personnel."
+      },
+      "evidenceSummary": "La littérature en économie de la santé montre que la prévention améliore l'espérance de vie en bonne santé, mais ne réduit pas nécessairement les dépenses globales à court terme ; contenir les dépenses dans un contexte de vieillissement accroît le reste à charge ou dégrade l'accès aux soins.",
+      "supportingEvidence": "La Cour des comptes et l'OCDE relèvent que la France consacre une part élevée de son PIB à la santé (environ 12 %) mais sous-investit dans la prévention primaire (environ 2 % des dépenses de santé).",
+      "contradictingEvidence": "La DREES, l'IRDES et les collectifs hospitaliers démontrent que les politiques d'austérité sur l'ONDAM depuis quinze ans ont conduit à une saturation des urgences, à la fuite des soignants et à une hausse des inégalités territoriales de santé.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé en France — Bilan et comparaisons internationales",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Prévention et soutenabilité du système de santé",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et Michael Marmot établissent que la santé est une capabilité fondamentale et que les inégalités de santé reflètent d'abord les déterminants sociaux (logement, travail, environnement, alimentation). Frédéric Pierru analyse comment la logique gestionnaire et comptable (« dépenser mieux » sous plafond strict) a fragilisé l'hôpital public français.",
+        "empiricalStudies": "Selon la DREES et l'INSEE, les ouvriers vivent en moyenne 6 à 7 ans de moins que les cadres et souffrent davantage de maladies chroniques évitables. Les travaux de l'IRDES montrent que les économies imposées à l'hôpital public ont accru l'épuisement professionnel des soignants sans résoudre le coût croissant des médicaments innovants ni les dépassements d'honoraires.",
+        "normativeAssessment": "Développer la prévention et les outils numériques utiles est indispensable, mais vouloir « stabiliser les dépenses de santé » face au vieillissement démographique et à la crise hospitalière revient à programmer une austérité sanitaire. Une approche juste exigerait de renforcer les moyens de l'hôpital public, de réguler les prix des laboratoires pharmaceutiques et d'agir sur les déterminants sociaux et environnementaux de la maladie.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-22",
+      "theme": "Éducation",
+      "title": "Faire des chefs d'établissements les véritables patrons de l'école : liberté d'adapter les méthodes et les horaires, d'imposer l'uniforme, de fixer les règles de discipline, de participer au recrutement et à l’évaluation de leur équipe.",
+      "summary": "La proposition vise à faire des chefs d'établissement les « véritables patrons » de l'école, avec la liberté d'adapter les méthodes pédagogiques et les horaires, d'imposer l'uniforme, de fixer les règles de discipline et de participer au recrutement et à l'évaluation de leur équipe enseignante.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût administratif et salarial potentiel si l'autonomie s'accompagne d'une revalorisation des chefs d'établissement et d'un financement de l'uniforme scolaire pour les familles modestes (estimé à plusieurs centaines de millions d'euros).",
+        "legalAndEU": "Réforme profonde du Code de l'éducation et du statut général de la fonction publique (statut des enseignants, affectation par mutation nationale), suscitant une forte opposition syndicale.",
+        "timeline": "Déploiement législatif et statutaire complexe sur 2 à 4 ans, nécessitant une refonte du paritarisme et des règles de gestion des ressources humaines de l'Éducation nationale.",
+        "concreteReality": "Risque majeur d'accentuation des inégalités entre établissements (« marché scolaire »), de mise en concurrence des équipes, de favoritisme dans le recrutement et de fuite des enseignants des zones difficiles."
+      },
+      "evidenceSummary": "Les recherches sociologiques et comparatives (PISA, CNESCO) montrent que l'autonomie managériale des chefs d'établissement tend à accroître la ségrégation scolaire lorsqu'elle n'est pas encadrée par une forte régulation égalitaire.",
+      "supportingEvidence": "Certains rapports de l'OCDE soulignent que l'autonomie pédagogique des équipes dans certains pays (comme la Finlande) peut favoriser l'adaptation locale aux besoins des élèves.",
+      "contradictingEvidence": "Les travaux de la DEPP, du CNESCO et de sociologues de l'éducation montrent que l'autonomie managériale à l'anglo-saxonne (recrutement local, discipline stricte, uniforme) n'améliore pas les résultats scolaires et creuse les écarts entre établissements favorisés et défavorisés.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les inégalités scolaires d'origine sociale et territoriale en France",
+          "publisherOrJournal": "CNESCO",
+          "year": 2022,
+          "url": "https://www.cnesco.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Autonomie des établissements scolaires et équité éducative",
+          "publisherOrJournal": "OCDE — PISA",
+          "year": 2023,
+          "url": "https://www.oecd.org/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron ont montré comment l'école reproduit les inégalités sociales sous couvert de méritocratie formelle. Christian Laval et Agnès van Zanten analysent comment la managérialisation néolibérale de l'école (« chef d'établissement patron ») transforme le service public d'éducation en quasi-marché concurrentiel et affaiblit l'autonomie pédagogique collective des enseignants.",
+        "empiricalStudies": "Les évaluations PISA de l'OCDE et les études de la DEPP confirment que la France souffre d'un des plus forts déterminismes sociaux scolaires de l'OCDE, aggravé par la ségrégation entre collèges. Les expérimentations sur le port de l'uniforme (évaluées notamment au Royaume-Uni par l'Education Endowment Foundation) n'ont montré aucun impact significatif sur les apprentissages ni sur le climat scolaire.",
+        "normativeAssessment": "Transposer le modèle de l'entreprise privée à l'école publique en érigeant le chef d'établissement en « patron » doté de pouvoirs disciplinaires et de recrutement menace l'égalité républicaine d'accès au savoir et la liberté pédagogique. Cette orientation risque d'accroître la hiérarchisation entre établissements, de précariser les enseignants et de privilégier le contrôle disciplinaire sur l'émancipation intellectuelle.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-23",
+      "theme": "Éducation",
+      "title": "Créer un service public universel du soutien scolaire, combinant assistant IA personnalisé et brigades d'anciens professeurs et d'étudiants volontaires.",
+      "summary": "La proposition prévoit de créer un service public universel du soutien scolaire combinant un assistant d'intelligence artificielle personnalisé et des brigades composées d'anciens professeurs et d'étudiants volontaires.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût estimé entre 500 millions et 1,5 milliard d'euros par an selon la rémunération ou indemnisation des étudiants/retraités et le coût de développement et d'exploitation d'une plateforme publique d'IA souveraine.",
+        "legalAndEU": "Mise en œuvre par voie législative et réglementaire, devant respecter strictement le RGPD et l'AI Act européen (l'IA dans l'éducation étant classée à « haut risque » par l'UE).",
+        "timeline": "Déploiement progressif sur 1 à 3 ans (expérimentation de l'outil IA et recrutement territorial des brigades de soutien).",
+        "concreteReality": "Répond à une forte demande des familles qui n'ont pas les moyens de payer des cours particuliers privés, mais risque de substituer du bénévolat et des algorithmes à un véritable encadrement par des enseignants titulaires formés."
+      },
+      "evidenceSummary": "Les études en sciences de l'éducation montrent que le tutorat humain individualisé est efficace pour réduire les écarts scolaires, alors que les assistants IA seuls profitent surtout aux élèves déjà autonomes et posent des questions de fracture numérique.",
+      "supportingEvidence": "Les méta-analyses du NBER et de J-PAL (Esther Duflo) montrent que le tutorat en petit groupe ou individuel améliore nettement les résultats en lecture et mathématiques, surtout pour les élèves en difficulté.",
+      "contradictingEvidence": "L'UNESCO et la DEPP mettent en garde contre la délégation pédagogique à des IA génératives (risques d'erreurs, baisse de l'effort cognitif, isolement) et rappellent que le soutien scolaire est plus efficace lorsqu'il est assuré par des professionnels formés en lien direct avec la classe.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'intelligence artificielle générative dans l'éducation : orientations et risques",
+          "publisherOrJournal": "UNESCO",
+          "year": 2023,
+          "url": "https://www.unesco.org/",
+          "kind": "institution"
+        },
+        {
+          "title": "Efficacité du tutorat scolaire et réduction des inégalités d'apprentissage",
+          "publisherOrJournal": "Abdul Latif Jameel Poverty Action Lab (J-PAL) / NBER",
+          "year": 2022,
+          "url": "https://www.povertyactionlab.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Paulo Freire conçoit l'éducation comme une pratique dialogique et relationnelle de libération, incompatible avec une instruction purement algorithmique ou standardisée. Bernard Stiegler alerte également sur la prolétarisation des savoirs lorsque les outils numériques remplacent la médiation humaine.",
+        "empiricalStudies": "Les expérimentations randomisées analysées par le J-PAL montrent des gains d'apprentissage importants grâce au tutorat humain structuré, mais des résultats très mitigés pour les logiciels adaptatifs utilisés sans accompagnement enseignant. Par ailleurs, la Cour des comptes note que le marché privé du soutien scolaire en France dépasse 2 milliards d'euros par an, creusant les inégalités sociales.",
+        "normativeAssessment": "Créer un service public gratuit de soutien scolaire pour concurrencer le marché privé des cours particuliers répond à un objectif juste d'égalité des chances. Cependant, s'appuyer sur des étudiants volontaires peu formés et sur l'IA plutôt que de renforcer les heures d'accompagnement par des enseignants titulaires statutaires comporte un risque de déqualification pédagogique et de médecine à deux vitesses pour les élèves en difficulté.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-24",
+      "theme": "Éducation",
+      "title": "Augmenter de 20 % la rémunération moyenne des enseignants sur le quinquennat, pour la porter au moins au niveau de la moyenne européenne, notamment en milieu de carrière.",
+      "summary": "Édouard Philippe propose d'augmenter de 20 % la rémunération moyenne des enseignants sur la durée du quinquennat, afin de la porter au moins au niveau de la moyenne européenne, notamment en milieu de carrière.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Impact budgétaire conséquent mais soutenable sur un quinquennat : la masse salariale des enseignants avoisinant 45 à 50 milliards d'euros par an, une hausse de 20 % représente environ 9 à 10 milliards d'euros annuels supplémentaires à terme (soit ~2 Md€/an de montée en charge).",
+        "legalAndEU": "Mise en œuvre par décrets statutaires et lois de finances annuelles, sans contrainte juridique européenne directe (hors trajectoire globale de déficit public).",
+        "timeline": "Déploiement progressif sur 5 ans (2027-2032), permettant d'étaler l'effort budgétaire et de négocier les grilles indiciaires.",
+        "concreteReality": "Mesure indispensable pour enrayer la crise historique de recrutement aux concours enseignants (CAPES, CRPE) et restaurer l'attractivité du métier, à condition qu'il s'agisse d'une hausse de salaire indiciaire sans alourdissement excessif du temps de travail."
+      },
+      "evidenceSummary": "L'OCDE et la Cour des comptes confirment que le décrochage salarial des enseignants français, en particulier en milieu de carrière, est la cause principale de la crise d'attractivité du métier.",
+      "supportingEvidence": "Les données de l'OCDE (Regards sur l'éducation) montrent qu'après 15 ans d'exercice, les enseignants français gagnent environ 15 à 25 % de moins que la moyenne des pays de l'OCDE et de l'UE comparable.",
+      "contradictingEvidence": "La Cour des comptes et le ministère des Finances soulignent le coût budgétaire élevé d'une revalorisation générale dans un contexte de contrainte sur les finances publiques, appelant souvent à des contreparties en missions supplémentaires.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Regards sur l'éducation — Rémunération des enseignants",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'attractivité du métier d'enseignant : bilan et enjeux budgétaires",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et Martha Nussbaum soulignent que l'investissement dans l'éducation publique et ceux qui la dispensent est le socle même des capabilités humaines et de la démocratie. Éric Maurin et Thomas Piketty ont montré que la dévalorisation relative du salaire enseignant depuis quarante ans a affaibli la qualité et la mixité sociale du recrutement dans le service public éducatif.",
+        "empiricalStudies": "Selon la DEPP et l'INSEE, le pouvoir d'achat des enseignants français a reculé d'environ 15 à 20 % en euros constants depuis le début des années 2000 par rapport aux autres cadres de la fonction publique et du privé, expliquant la baisse continue du nombre de candidats aux concours et le recours croissant aux contractuels précaires.",
+        "normativeAssessment": "Revaloriser de 20 % le salaire des enseignants sur le quinquennat est une mesure de justice sociale et d'intérêt général qui répond à une urgence éducative majeure. Elle renforce le service public d'éducation, condition première de l'émancipation de tous les enfants, à condition que cette hausse soit financée par une fiscalité juste et non par des coupes dans d'autres postes de l'Éducation nationale.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "philippe-25",
+      "theme": "Éducation",
+      "title": "Réduire les effectifs d'élèves en classe, en maternelle et en primaire.",
+      "summary": "La proposition prévoit de réduire les effectifs d'élèves par classe à l'école maternelle et à l'école élémentaire.",
+      "searchQuery": "réduire effectifs élèves classe maternelle",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût élevé en emplois publics et en locaux : réduire la taille moyenne des classes nécessite le recrutement de plusieurs dizaines de milliers de professeurs des écoles supplémentaires (plusieurs milliards d'euros par an) ainsi que des investissements immobiliers des communes.",
+        "legalAndEU": "Relève exclusivement du budget de l'État (PLF) et des collectivités territoriales pour le bâti scolaire, sans obstacle juridique.",
+        "timeline": "Mise en œuvre progressive sur 3 à 5 ans, contrainte par la capacité à recruter et former suffisamment de professeurs des écoles.",
+        "concreteReality": "La baisse démographique actuelle (moins de naissances en France) offre une opportunité historique de réduire les effectifs par classe à budget constant ou modérément croissant en évitant de fermer des classes."
+      },
+      "evidenceSummary": "Le consensus scientifique international et français démontre que la réduction de la taille des classes en maternelle et au primaire produit des effets positifs durables, en particulier pour les élèves de milieux populaires.",
+      "supportingEvidence": "Les évaluations de la DEPP sur le dédoublement des CP/CE1 en REP/REP+ et le projet américain STAR (Alan Krueger) montrent des progrès significatifs en lecture et mathématiques et une réduction des écarts sociaux.",
+      "contradictingEvidence": "Certains économistes de l'éducation (Eric Hanushek) estiment que le coût par élève de la baisse des effectifs est élevé comparé à des actions ciblées sur la formation continue des enseignants.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation du dédoublement des classes de CP et CE1 en éducation prioritaire",
+          "publisherOrJournal": "DEPP — Ministère de l'Éducation nationale",
+          "year": 2022,
+          "url": "https://www.education.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Taille des classes et réussite scolaire : enseignements internationaux",
+          "publisherOrJournal": "IPP — Institut des politiques publiques",
+          "year": 2021,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Rawls et Pierre Bourdieu montrent que la compensation précoce des inégalités culturelles et matérielles dès la petite enfance est indispensable pour rendre réelle l'égalité des chances. Thomas Piketty a souligné que les classes surchargées en France (parmi les plus élevées d'Europe en primaire selon l'OCDE) pénalisent prioritairement les enfants des classes populaires.",
+        "empiricalStudies": "L'OCDE montre que la France compte en moyenne plus de 21-22 élèves par classe en primaire contre moins de 19 dans la moyenne européenne. Les travaux empiriques de Thomas Piketty et Mathieu Valdenaire (2006) puis les évaluations de la DEPP confirment qu'une réduction de la taille des classes à l'école primaire augmente durablement la réussite scolaire et réduit l'échec en début de scolarité.",
+        "normativeAssessment": "Réduire le nombre d'élèves par classe en maternelle et en primaire — en profitant notamment du recul démographique plutôt que de supprimer des postes — est une politique publique exemplaire en faveur de l'égalité, de l'émancipation des enfants et de l'amélioration des conditions de travail des enseignants.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "philippe-26",
+      "theme": "Éducation",
+      "title": "Interdire strictement les téléphones portables à l'école primaire et au collège, avec confiscation immédiate en cas d'usage et restitution aux parents.",
+      "summary": "Édouard Philippe propose d'interdire strictement les téléphones portables à l'école primaire et au collège, avec confiscation immédiate en cas d'usage et restitution obligatoire aux parents.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût très faible, limité à l'acquisition éventuelle de pochettes ou casiers sécurisés dans les établissements.",
+        "legalAndEU": "L'utilisation du téléphone est déjà interdite par la loi du 3 août 2018 dans les écoles et collèges : il s'agit surtout d'en durcir l'application matérielle et la procédure de confiscation/restitution aux responsables légaux via le règlement intérieur et le Code de l'éducation.",
+        "timeline": "Application quasi immédiate dès la rentrée scolaire suivant l'adoption des directives ou du décret (3 à 6 mois).",
+        "concreteReality": "Mesure largement soutenue par les équipes éducatives et les parents sur le principe, mais dont l'application pratique (stockage, responsabilité juridique en cas de vol ou dégradation, convocation des parents travailleurs) pèse sur la vie scolaire déjà en sous-effectif."
+      },
+      "evidenceSummary": "Les études psychologiques et éducatives confirment que l'absence de smartphone en classe réduit les distractions et le cyberharcèlement scolaire, tout en soulignant que l'interdiction seule ne remplace pas l'éducation critique aux écrans.",
+      "supportingEvidence": "L'UNESCO (Rapport GEM 2023) et la commission française sur les écrans (2024) recommandent d'écarter les smartphones des établissements scolaires pour protéger l'attention, le sommeil et les interactions sociales.",
+      "contradictingEvidence": "Des chercheurs en sciences de l'information soulignent que l'interdiction purement punitive ne résout pas les usages hors temps scolaire et que la restitution exclusive aux parents peut pénaliser les familles monoparentales ou aux horaires contraints.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Enfants et écrans : à la recherche du temps perdu",
+          "publisherOrJournal": "Commission d'experts sur l'impact de l'exposition des jeunes aux écrans",
+          "year": 2024,
+          "url": "https://www.elysee.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La technologie dans l'éducation : qui commande ?",
+          "publisherOrJournal": "UNESCO (Rapport mondial de suivi sur l'éducation)",
+          "year": 2023,
+          "url": "https://www.unesco.org/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Bernard Stiegler et Jonathan Crary analysent la captation de l'attention des jeunes générations par l'économie numérique commerciale comme une atteinte à la capacité de concentration et d'autonomie critique. Hartmut Rosa souligne le besoin d'espaces scolaires préservés de l'accélération numérique pour construire des relations humaines authentiques.",
+        "empiricalStudies": "Les études empiriques de la LSE (Beland & Murphy) et les synthèses de l'UNESCO indiquent que l'interdiction effective du smartphone à l'école améliore modestement les résultats scolaires, surtout chez les élèves les plus fragiles, et réduit les incidents liés aux réseaux sociaux pendant le temps scolaire.",
+        "normativeAssessment": "Protéger les enfants et adolescents de la captation commerciale de leur attention et du cyberharcèlement dans l'enceinte scolaire est positif pour leur santé mentale et leur émancipation intellectuelle. Toutefois, l'approche gagnerait à privilégier l'éducation critique aux médias et les moyens humains de vie scolaire plutôt que le seul durcissement disciplinaire pesant sur les parents.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-27",
+      "theme": "Sécurité",
+      "title": "Mettre en place des peines planchers pour les infractions les plus graves, en particulier lorsqu'elles portent atteinte à l'intégrité physique des personnes dépositaires de l'autorité publique et des professeurs.",
+      "summary": "La proposition prévoit d'instaurer des peines planchers pour les infractions les plus graves, en particulier lorsqu'elles portent atteinte à l'intégrité physique des personnes dépositaires de l'autorité publique et des enseignants.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Surcoût pénitentiaire important à moyen terme en raison de l'allongement automatique des peines fermes dans un parc carcéral déjà saturé à plus de 125 %.",
+        "legalAndEU": "Le Conseil constitutionnel (décisions de 2007 et 2011) tolère les peines planchers uniquement si le juge conserve la possibilité d'y déroger par une décision motivée au nom du principe d'individualisation des peines (article 8 de la DDHC).",
+        "timeline": "Adoption législative rapide possible en 6 mois (loi pénale), comme en 2007 avant leur abrogation en 2014.",
+        "concreteReality": "L'expérience française des peines planchers entre 2007 et 2014 a montré un engorgement des tribunaux et des prisons sans baisse démontrée de la délinquance ni de la récidive."
+      },
+      "evidenceSummary": "Le bilan empirique des peines planchers en France (2007-2014) et aux États-Unis conclut à leur inefficacité dissuasive, à leur coût carcéral élevé et à l'affaiblissement de l'individualisation judiciaire.",
+      "supportingEvidence": "Les partisans invoquent une exigence de fermeté symbolique et de protection morale envers les policiers, gendarmes, pompiers et enseignants victimes de violences.",
+      "contradictingEvidence": "Le ministère de la Justice (bilan de la loi de 2007), la Cour des comptes et les études criminologiques américaines (National Research Council) montrent que les peines planchers n'ont aucun effet dissuasif sur les passages à l'acte violents et augmentent la récidive.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Bilan de l'application des peines minimales d'emprisonnement (2007-2014)",
+          "publisherOrJournal": "Ministère de la Justice — DACG",
+          "year": 2014,
+          "url": "https://www.justice.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "The Growth of Incarceration in the United States: Exploring Causes and Consequences",
+          "publisherOrJournal": "National Research Council (NBER / Académies des sciences US)",
+          "year": 2014,
+          "url": "https://www.nber.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Cesare Beccaria et Michel Foucault ont montré que ce n'est pas la sévérité automatique des peines qui prévient les infractions, mais la certitude de la réponse et la justice sociale en amont. Loïc Wacquant critique le recours aux peines planchers comme un instrument de populisme pénal qui remplace la prévention sociale par l'enfermement de masse.",
+        "empiricalStudies": "Les évaluations statistiques du ministère de la Justice sur la période 2007-2014 ont établi que les peines planchers ont allongé la durée moyenne d'incarcération de plusieurs mois sans réduire le taux de récidive ni les violences contre les dépositaires de l'autorité publique, tout en aggravant la surpopulation des maisons d'arrêt.",
+        "normativeAssessment": "Si la protection des enseignants et des agents publics contre les violences est impérative, le retour aux peines planchers est une réponse inefficace et injuste. Elle porte atteinte à l'individualisation des peines et à l'indépendance d'appréciation du juge, aggrave l'indignité carcérale et détourne les ressources publiques de la prévention, de la santé mentale et de la médiation sociale.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-28",
+      "theme": "Sécurité",
+      "title": "Créer un « état d’urgence narco » avec des moyens juridiques d’exception limités dans le temps et dans l’espace, allant jusqu’à l’utilisation ciblée de la reconnaissance faciale.",
+      "summary": "Édouard Philippe propose de créer un « état d'urgence narco » doté de moyens juridiques d'exception limités dans le temps et dans l'espace, incluant le recours ciblé à la reconnaissance faciale.",
+      "searchQuery": "créer état urgence narco moyens",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût élevé en déploiement policier, systèmes de vidéosurveillance algorithmique/biomètrique et infrastructures de traitement des données.",
+        "legalAndEU": "Obstacles juridiques majeurs : le règlement européen sur l'IA (AI Act) interdit en principe l'identification biométrique à distance en temps réel dans l'espace public (sauf exceptions très étroites pour le terrorisme ou les crimes graves listés) ; le Conseil constitutionnel encadre strictement les régimes d'exception et la proportionnalité des atteintes à la vie privée.",
+        "timeline": "Adoption législative nationale exposée à des censures constitutionnelles et à des recours devant la CJUE et la CEDH, retardant ou limitant fortement son application.",
+        "concreteReality": "Risque d'inscription durable de mesures d'exception dans le droit commun (comme pour l'état d'urgence antiterroriste en 2017) et de surveillance généralisée des quartiers populaires sans s'attaquer aux racines économiques et financières du trafic."
+      },
+      "evidenceSummary": "Les experts en libertés publiques et en criminologie soulignent que les régimes d'exception et la reconnaissance faciale portent une atteinte disproportionnée aux droits fondamentaux tout en déplaçant simplement les points de deal.",
+      "supportingEvidence": "Les rapports parlementaires sur le narcotrafic (Sénat, 2024) soulignent l'ampleur de la menace et recommandent un renforcement des moyens d'enquête financière et de la coordination judiciaire (parquet national anti-stupéfiants).",
+      "contradictingEvidence": "La CNIL, le Défenseur des droits et la Quadrature du Net alertent sur les dérives autoritaires de la reconnaissance faciale (biais discriminatoires, effet dissuasif sur la liberté d'aller et venir) et sur l'inefficacité des états d'urgence locaux face à des réseaux transnationaux.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'impact du narcotrafic en France et les réponses publiques",
+          "publisherOrJournal": "Sénat — Commission d'enquête sur le narcotrafic",
+          "year": 2024,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Reconnaissance faciale et libertés fondamentales : position et risques",
+          "publisherOrJournal": "CNIL",
+          "year": 2023,
+          "url": "https://www.cnil.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Giorgio Agamben a théorisé comment l'état d'exception tend à devenir la norme permanente de gouvernement, suspendant les garanties de l'État de droit. Shoshana Zuboff et Michel Foucault montrent que la surveillance biométrique de masse instaure un contrôle social asymétrique qui fragilise l'émancipation civique.",
+        "empiricalStudies": "Les recherches criminologiques de l'INHESJ et du CESDIP montrent que les opérations policières territorialisées sans démantèlement des circuits financiers et sans politiques sociales et sanitaires de réduction des risques entraînent surtout un déplacement géographique des trafics. Les tests du NIST confirment par ailleurs des taux d'erreur plus élevés de la reconnaissance faciale sur les personnes racisées.",
+        "normativeAssessment": "Instaurer un « état d'urgence narco » avec reconnaissance faciale représente une dérive sécuritaire grave pour les libertés publiques et l'égalité des citoyens. En ciblant des territoires spécifiques par des régimes d'exception et la surveillance biométrique plutôt que par le suivi des flux financiers, la légalisation encadrée ou la prévention sanitaire et sociale, cette mesure menace l'État de droit.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-29",
+      "theme": "Sécurité",
+      "title": "Porter le nombre de réservistes de 45 000 à 250 000 et le service militaire volontaire de 3 000 à 50 000 places par an.",
+      "summary": "La proposition vise à porter le nombre de réservistes militaires de 45 000 à 250 000 et à étendre le service militaire volontaire de 3 000 à 50 000 places par an.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût très important : la multiplication par plus de cinq des réservistes et par seize du service militaire volontaire représenterait plusieurs milliards d'euros par an en soldes, équipements, infrastructures de casernement et encadrement militaire.",
+        "legalAndEU": "Relève de la loi de programmation militaire (LPM) et des lois de finances nationales, sans obstacle juridique européen.",
+        "timeline": "Montée en puissance difficile sur 5 à 10 ans : l'armée de Terre peine déjà à atteindre l'objectif de 80 000 réservistes fixé par la LPM 2024-2030 faute d'encadrants et de casernes disponibles.",
+        "concreteReality": "Risque de mobiliser massivement les crédits et le personnel d'active des armées pour encadrer des volontaires au détriment des capacités opérationnelles, tout en posant la question de la militarisation de l'insertion des jeunes."
+      },
+      "evidenceSummary": "Les évaluations parlementaires et de la Cour des comptes sur le SNU et la réserve opérationnelle soulignent la difficulté à recruter, encadrer et financer un passage à une telle échelle.",
+      "supportingEvidence": "Face au retour des conflits de haute intensité en Europe, l'IHEDN et les états-majors soulignent l'intérêt d'une réserve opérationnelle élargie pour renforcer la résilience nationale.",
+      "contradictingEvidence": "La Cour des comptes a pointé les coûts cachés et les fragilités logistiques des dispositifs de jeunesse sous uniforme (SNU/SMV), tandis que les sociologues rappellent que l'insertion sociale relève d'abord de l'éducation et de l'emploi civil.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le service national universel et les dispositifs d'engagement de la jeunesse",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La réserve opérationnelle dans la loi de programmation militaire",
+          "publisherOrJournal": "Assemblée nationale — Commission de la défense",
+          "year": 2023,
+          "url": "https://www.assemblee-nationale.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean Jaurès dans L'Armée nouvelle défendait l'idée d'une défense citoyenne ancrée dans la nation plutôt qu'une caste militaire fermée, mais subordonnée aux valeurs républicaines et pacifiques. À l'inverse, Charles Tilly et les sociologues contemporains rappellent que la priorité des politiques de jeunesse doit rester l'émancipation civile, éducative et sociale.",
+        "empiricalStudies": "Selon la Cour des comptes et les rapports parlementaires sur le SMV et le SNU, le coût annuel par jeune accueilli en internat militaire dépasse 15 000 à 20 000 euros, soit un budget très supérieur aux dispositifs civils d'insertion professionnelle ou de service civique, avec des capacités d'accueil limitées dans les régiments.",
+        "normativeAssessment": "Si le renforcement de la résilience démocratique et de la défense européenne face aux menaces géopolitiques mérite attention, multiplier par seize le service militaire volontaire et viser 250 000 réservistes absorbe des milliards d'euros au détriment des services publics civils d'éducation, de formation et de service civique. L'insertion et la cohésion sociale de la jeunesse passent d'abord par l'égalité des droits sociaux plutôt que par l'encadrement militaire.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-30",
+      "theme": "Sécurité",
+      "title": "Développer les réserves communales de sécurité civile, pour rassembler à terme plusieurs dizaines de milliers de citoyens volontaires, formés et organisés.",
+      "summary": "La proposition encourage le développement des réserves communales de sécurité civile afin de rassembler plusieurs dizaines de milliers de citoyens volontaires, formés et organisés pour appuyer les collectivités face aux crises.",
+      "searchQuery": "développer réserves communales sécurité civile",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût budgétaire modéré pour l'État et les communes (équipement de base, assurance, formation aux premiers secours et à la gestion de crise), estimé à quelques dizaines de millions d'euros par an.",
+        "legalAndEU": "Le cadre juridique existe déjà (loi de modernisation de la sécurité civile de 2004, article L. 724-1 du Code de la sécurité intérieure) ; il suffit de le généraliser et de le doter de financements incitatifs.",
+        "timeline": "Déploiement rapide possible sur 12 à 24 mois dans l'ensemble des communes et intercommunalités volontaires.",
+        "concreteReality": "Très utile face à la multiplication des crises climatiques (inondations, feux de forêt, canicules), à condition de ne pas servir de substitut bénévole aux sapeurs-pompiers professionnels et volontaires ni aux services techniques municipaux."
+      },
+      "evidenceSummary": "Les retours d'expérience des collectivités et du Haut Conseil pour le climat montrent l'utilité de la mobilisation citoyenne de proximité dans la gestion des crises climatiques, en complément des secours professionnels.",
+      "supportingEvidence": "La Sécurité civile et l'AMF soulignent que les réserves communales facilitent l'alerte, l'accueil des sinistrés et l'entraide locale lors des catastrophes naturelles.",
+      "contradictingEvidence": "Les syndicats de sapeurs-pompiers rappellent que les volontaires communaux ne peuvent remplacer les moyens professionnels sous-dotés de la sécurité civile face à l'intensification des feux et inondations.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les réserves communales de sécurité civile : guide et bilan",
+          "publisherOrJournal": "Direction générale de la sécurité civile et de la gestion des crises (DGSCGC)",
+          "year": 2022,
+          "url": "https://www.interieur.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Adaptation aux risques climatiques et sécurité civile",
+          "publisherOrJournal": "Sénat — Délégation aux collectivités territoriales",
+          "year": 2023,
+          "url": "https://www.senat.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom et Éric Klinenberg montrent que la résilience des sociétés face aux catastrophes climatiques repose autant sur l'auto-organisation solidaire des communautés locales que sur les infrastructures matérielles. Rebecca Solnit documente la puissance de l'entraide citoyenne lors des désastres.",
+        "empiricalStudies": "Les retours d'expérience de la DGSCGC et du Cerema après les inondations et mégafeux récents confirment que les communes dotées d'une réserve communale active assurent une mise à l'abri plus rapide des personnes âgées et isolées. En France, seules environ 1 000 à 1 500 communes sur 35 000 en disposent aujourd'hui.",
+        "normativeAssessment": "Développer les réserves communales de sécurité civile favorise la solidarité de proximité, l'engagement citoyen non marchand et la protection des personnes vulnérables face au dérèglement climatique. Pour rester fidèle à un idéal de justice sociale, cette mobilisation citoyenne doit toutefois compléter — et jamais remplacer — le renforcement des effectifs et des moyens des sapeurs-pompiers et des services publics.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "philippe-31",
+      "theme": "Sécurité",
+      "title": "Instituer un « droit de savoir » inspiré de la Sarah's law britannique qui permet aux parents de saisir la police pour faire vérifier l'absence d'antécédents d'une personne entrant en contact avec leur enfant.",
+      "summary": "Édouard Philippe propose d'instituer un « droit de savoir » inspiré de la Sarah's law britannique, permettant aux parents de saisir la police pour faire vérifier l'absence d'antécédents de pédocriminalité d'une personne entrant en contact avec leur enfant.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût administratif modéré lié au traitement des demandes par les services de police/gendarmerie et à l'accès encadré au FIJAISV (Fichier judiciaire automatisé des auteurs d'infractions sexuelles ou violentes).",
+        "legalAndEU": "Encadrement juridique délicat au regard de la protection des données personnelles (RGPD), du droit au respect de la vie privée et du principe de réinsertion après exécution de la peine (CEDH et Conseil constitutionnel).",
+        "timeline": "Adoption législative possible en 6 à 12 mois, mais soumise à un contrôle strict du Conseil constitutionnel et de la CNIL sur les critères de divulgation.",
+        "concreteReality": "Contrairement aux emplois et activités encadrées (où le contrôle du FIJAISV existe déjà obligatoirement), l'extension aux relations privées ou de voisinage comporte un risque de dénonciations abusives, de stigmatisation ou de vengeance personnelle."
+      },
+      "evidenceSummary": "L'évaluation britannique du Child Sex Offender Disclosure Scheme (Sarah's Law) montre un bilan nuancé : utile dans certains cas ciblés mais à faible impact statistique global, la grande majorité des violences sur mineurs étant commises au sein du cercle familial proche par des personnes sans antécédent connu.",
+      "supportingEvidence": "Le Home Office britannique a relevé que la procédure encadrée (divulgation confidentielle limitée au tuteur légal en cas de risque avéré, sans registre public) évite les chasses aux sorcières tout en rassurant les parents.",
+      "contradictingEvidence": "La CIIVISE et les criminologues rappellent que plus de 80 % des violences sexuelles sur enfants sont incestueuses ou commises par des proches jamais condamnés auparavant, limitant fortement la portée préventive d'une consultation de fichier.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Child Sex Offender Disclosure Scheme: Pilot Evaluation",
+          "publisherOrJournal": "UK Home Office",
+          "year": 2010,
+          "url": "https://www.gov.uk/",
+          "kind": "institution"
+        },
+        {
+          "title": "Violences sexuelles faites aux enfants : rapport et recommandations",
+          "publisherOrJournal": "CIIVISE",
+          "year": 2023,
+          "url": "https://www.ciivise.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault et Robert Badinter rappellent que l'État de droit repose sur la réhabilitation après la peine et la prévention des risques de justice privée. Dorothée Dussy et les travaux féministes sur les violences intrafamiliales montrent que la focalisation sur le « prédateur inconnu » masque la réalité systémique de l'inceste et des violences ordinaires.",
+        "empiricalStudies": "Selon les données de la CIIVISE et de l'ONDRP/SSMSI, environ 160 000 enfants subissent des violences sexuelles chaque année en France, dont plus des trois quarts dans la sphère familiale ou amicale proche, par des auteurs très majoritairement inconnus des fichiers judiciaires. L'évaluation britannique de Sarah's Law montre un taux de divulgation positive faible (~10-15 % des demandes).",
+        "normativeAssessment": "La protection des enfants contre les violences sexuelles est un impératif moral absolu. Si un mécanisme strictement confidentiel et encadré par l'autorité judiciaire peut offrir une garantie marginale dans des situations de doute précis, le « droit de savoir » risque d'entretenir l'illusion que le danger vient surtout d'inconnus fichés, au lieu d'investir massivement dans la prévention à l'école, le repérage de l'inceste et les moyens de la justice et de la protection de l'enfance.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "philippe-32",
+      "theme": "Immigration",
+      "title": "Un objectif clair : diviser par deux l’immigration dans notre pays.",
+      "summary": "La proposition fixe un objectif chiffré global : diviser par deux l'immigration légale en France.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Impact budgétaire négatif à moyen terme : selon les modélisations du CEPII et de l'OCDE, une baisse de 50 % de l'immigration réduit la population active, la croissance potentielle et les recettes fiscales et sociales nettes.",
+        "legalAndEU": "Juridiquement irréaliste sans remettre en cause les engagements constitutionnels et européens : la majorité des titres de séjour relève de droits fondamentaux (vie familiale — art. 8 CEDH, droit d'asile — Convention de Genève, étudiants et travailleurs européens).",
+        "timeline": "Objectif politiquement affiché pour le quinquennat, mais inatteignable sans révision constitutionnelle majeure et sortie ou renégociation des traités européens et internationaux.",
+        "concreteReality": "Diviser par deux l'immigration aggraverait brutalement les pénuries de main-d'œuvre dans des secteurs essentiels (soin à la personne, BTP, hôtellerie-restauration, agriculture, hôpital) et priverait les universités françaises d'étudiants internationaux."
+      },
+      "evidenceSummary": "Le consensus économique (OCDE, CEPII, OFCE) montre que l'immigration a un impact neutre à légèrement positif sur les finances publiques et le marché du travail, et que les quotas globaux arbitraires nuisent à la dynamique démographique et économique.",
+      "supportingEvidence": "Les partisans de la réduction quantitative invoquent la pression perçue sur certains services publics locaux, le logement social et la cohésion culturelle.",
+      "contradictingEvidence": "Le CEPII, l'INED et l'OCDE démontrent que les immigrés contribuent positivement aux recettes fiscales et sociales sur leur cycle de vie et sont indispensables pour atténuer le choc du vieillissement démographique en France.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'impact budgétaire et économique de l'immigration en France et dans l'OCDE",
+          "publisherOrJournal": "CEPII / OCDE",
+          "year": 2021,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Population immigrée et dynamique démographique de la France",
+          "publisherOrJournal": "INED",
+          "year": 2023,
+          "url": "https://www.ined.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt et Seyla Benhabib défendent le « droit d'avoir des droits » et la hospitalité cosmopolitique contre l'exclusion arbitraire des étrangers. François Héran démontre empiriquement que les discours sur l'« appel d'air » ou l'explosion migratoire sont démentis par la démographie, la France accueillant proportionnellement moins d'immigrés que la plupart de ses voisins européens.",
+        "empiricalStudies": "Selon le ministère de l'Intérieur et l'INSEE, les quelque 320 000 premiers titres de séjour délivrés par an sont composés d'environ un tiers d'étudiants, un tiers de motifs familiaux, 15 à 20 % de motifs économiques et 10 à 15 % de motifs humanitaires. Les travaux de Hippolyte d'Albis (CEPII/PSE) montrent qu'un flux migratoire positif soutient le PIB par habitant et réduit le chômage à moyen terme.",
+        "normativeAssessment": "Fixer un objectif comptable de division par deux de l'immigration reprend une rhétorique d'exclusion qui désigne les personnes étrangères comme responsables des difficultés des services publics. Sur le plan moral, social et économique, cette mesure porte atteinte aux droits fondamentaux, affaiblit l'universalité de l'accueil et prive la société française d'une solidarité démographique et productive essentielle.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-33",
+      "theme": "Immigration",
+      "title": "Dénoncer l'accord de 1968 avec l'Algérie pour reprendre le contrôle des flux migratoires.",
+      "summary": "Édouard Philippe propose de dénoncer unilatéralement l'accord franco-algérien du 27 décembre 1968 afin d'appliquer le droit commun migratoire aux ressortissants algériens et de reprendre le contrôle des flux.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Impact budgétaire direct minime, mais conséquences économiques potentielles importantes en cas de crise diplomatique et commerciale avec l'Algérie (énergie, exportations, investissements).",
+        "legalAndEU": "L'accord de 1968 est un traité international bilatéral : sa dénonciation unilatérale par la France est juridiquement possible selon le droit international (avec préavis diplomatique), ce qui ferait basculer les ressortissants algériens dans le CESEDA de droit commun.",
+        "timeline": "Procédure diplomatique et juridique réalisable en 6 à 18 mois par décision de l'exécutif (après information du Parlement), mais générant des tensions diplomatiques durables.",
+        "concreteReality": "Contrairement aux idées reçues, l'accord de 1968 n'est plus systématiquement plus favorable que le droit commun (il exclut par exemple les Algériens de certains titres passeport-talent ou du statut d'étudiant de droit commun sur le travail), et sa dénonciation ne réduirait guère les flux qui sont surtout familiaux (protégés par l'art. 8 CEDH)."
+      },
+      "evidenceSummary": "Les juristes et démographes montrent que l'accord de 1968 est largement obsolète et souvent plus restrictif que le droit commun sur certains aspects, si bien que sa dénonciation aurait un impact symbolique et diplomatique bien supérieur à son effet réel sur les flux.",
+      "supportingEvidence": "Un rapport parlementaire (2023) a estimé que certaines dispositions de l'accord (notamment le certificat de résidence de 10 ans après 3 ans de séjour régulier dans certains cas) créent des régimes dérogatoires coûteux et complexes.",
+      "contradictingEvidence": "Les spécialistes du droit des étrangers (GISTI, Patrick Weil) et du Quai d'Orsay rappellent que la majorité des régularisations ou visas algériens relève de la CEDH (vie privée et familiale) et que la dénonciation ruinerait la coopération consulaire sur les OQTF.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accord franco-algérien du 27 décembre 1968 : analyse juridique et statistique",
+          "publisherOrJournal": "Assemblée nationale — Rapport d'information",
+          "year": 2023,
+          "url": "https://www.assemblee-nationale.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Qu'est-ce que l'accord franco-algérien de 1968 ?",
+          "publisherOrJournal": "Institut convergences migrations (ICM) / INED",
+          "year": 2023,
+          "url": "https://www.icmigrations.cnrs.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Benjamin Stora et Patrick Weil éclairent la genèse historique de l'accord de 1968, issu de l'histoire coloniale et des accords d'Évian, et soulignent que son instrumentalisation politique actuelle relève davantage de la mémoire conflictuelle que de l'efficacité administrative. Étienne Balibar analyse comment la racialisation des débats migratoires cible spécifiquement les populations postcoloniales.",
+        "empiricalStudies": "Selon les statistiques du ministère de l'Intérieur et de l'INED, les ressortissants algériens représentent environ 10 à 12 % des premiers titres de séjour délivrés chaque année (~30 000 titres), un niveau stable qui s'explique par les liens familiaux et historiques anciens, et non par les spécificités juridiques de l'accord de 1968.",
+        "normativeAssessment": "Dénoncer l'accord de 1968 comme un geste politique spectaculaire est une mesure plus symbolique que rationnelle, qui stigmatise spécifiquement une nationalité issue de l'histoire coloniale de la France et dégrade inutilement les relations bilatérales et humaines entre les deux sociétés, sans offrir aucune solution aux enjeux d'accueil et d'intégration.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-34",
+      "theme": "Immigration",
+      "title": "Mettre fin au dévoiement de l'asile en faisant voter chaque année par le Parlement une liste de pays sûrs et en mettant fin à l’asile à vie.",
+      "summary": "La proposition prévoit de faire voter chaque année par le Parlement une liste de « pays d'origine sûrs » et de mettre fin au caractère permanent de la protection accordée aux réfugiés (« fin de l'asile à vie »).",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût administratif élevé pour l'OFPRA et la CNDA, qui devraient réexaminer périodiquement des dizaines de milliers de dossiers de réfugiés pour vérifier si la situation dans leur pays d'origine permet un retour.",
+        "legalAndEU": "Risque fort d'incompatibilité avec la Convention de Genève de 1951 (qui prévoit des clauses de cessation individuelles et strictes) et le Pacte européen sur la migration et l'asile ; en France, le Conseil d'État annule régulièrement l'inscription de pays instables sur la liste des pays sûrs.",
+        "timeline": "Réforme législative rapide (6 à 12 mois) mais immédiatement exposée à des contentieux européens (CJUE, CEDH) et administratifs.",
+        "concreteReality": "Maintenir les réfugiés dans une précarité administrative permanente (« statut révocable ») freine gravement leur intégration linguistique, professionnelle et psychologique, tout en engorgeant les préfectures."
+      },
+      "evidenceSummary": "Le droit international des réfugiés et les études sur l'intégration montrent que la stabilité du statut de réfugié est la condition première de l'insertion sociale et économique, tandis que le réexamen systématique sature l'administration.",
+      "supportingEvidence": "Certains États européens (comme le Danemark) ont instauré des titres temporaires révisables pour les bénéficiaires de la protection subsidiaire, arguant d'une incitation au retour si le pays se stabilise.",
+      "contradictingEvidence": "Le HCR, la CNCDH et France terre d'asile soulignent que le statut de réfugié n'est déjà pas « à vie » (la Convention de Genève prévoit la cessation si les circonstances changent durablement) et que la précarisation du titre nuit à l'emploi et à la santé mentale des exilés.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Droit d'asile et clauses de cessation : principes de la Convention de Genève",
+          "publisherOrJournal": "Haut-Commissariat des Nations unies pour les réfugiés (HCR)",
+          "year": 2022,
+          "url": "https://www.unhcr.org/",
+          "kind": "institution"
+        },
+        {
+          "title": "Politiques d'asile et intégration sur le marché du travail en Europe",
+          "publisherOrJournal": "OCDE / CEPII",
+          "year": 2023,
+          "url": "https://www.oecd.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt (Nous autres réfugiés) et Jacques Derrida ont montré que la protection de ceux qui fuient les persécutions est un devoir moral inconditionnel qui exige un statut sûr permettant de reconstruire une vie digne. Karen Akoka analyse la politisation de l'OFPRA et l'érosion progressive du droit d'asile sous la pression sécuritaire.",
+        "empiricalStudies": "Les études longitudinales de l'INED et de l'IPP sur les réfugiés (enquête ELIPA) démontrent que l'obtention rapide d'un titre de séjour stable de 10 ans augmente nettement l'accès à l'emploi qualifié et la maîtrise du français, alors que l'incertitude juridique (telle qu'observée au Danemark) provoque un repli et une précarité durable.",
+        "normativeAssessment": "Remettre en cause la stabilité du statut de réfugié et politiser annuellement la liste des pays sûrs au Parlement porte atteinte au principe fondamental de protection des personnes persécutées. Maintenir les exilés dans la peur permanente d'une expulsion entrave leur émancipation et contredit les engagements humanitaires et constitutionnels de la République.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-35",
+      "theme": "Immigration",
+      "title": "Suspendre le regroupement familial pour la durée du quinquennat.",
+      "summary": "Édouard Philippe propose de suspendre le regroupement familial pour toute la durée du quinquennat.",
+      "searchQuery": "suspendre regroupement familial durée quinquennat",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Effet économique et fiscal négatif à terme en réduisant l'ancrage durable, l'activité féminine et la natalité des ménages étrangers légalement installés.",
+        "legalAndEU": "Inconstitutionnalité et inconventionalité quasi certaines : le droit de mener une vie familiale normale est un principe à valeur constitutionnelle (Préambule de 1946, décision du Conseil constitutionnel de 1993), protégé par l'article 8 de la CEDH et par la directive européenne 2003/86/CE relative au droit au regroupement familial.",
+        "timeline": "Une suspension générale de 5 ans serait censurée d'emblée par le Conseil constitutionnel et condamnée par la CJUE et la CEDH, sauf révision constitutionnelle et sortie de la CEDH et de l'UE.",
+        "concreteReality": "Séparer de force pendant cinq ans des travailleurs étrangers résidant légalement en France de leurs conjoints et enfants crée une détresse humaine majeure et désincite les talents et travailleurs étrangers à venir ou rester en France."
+      },
+      "evidenceSummary": "La jurisprudence constitutionnelle et européenne interdit toute suspension générale du regroupement familial, et les études sociologiques montrent que la vie en famille est un facteur clé d'intégration sociale et scolaire.",
+      "supportingEvidence": "Les promoteurs de la mesure y voient un levier rapide pour réduire le nombre d'entrées légales (le regroupement familial stricto sensu représente environ 12 000 à 15 000 personnes par an, auxquelles s'ajoutent les familles de Français).",
+      "contradictingEvidence": "Le Conseil d'État, la CNCDH et l'INED rappellent que le regroupement familial stricto sensu est déjà très encadré (ressources, logement, 18 mois de séjour) et que l'empêcher nuit à l'intégration des travailleurs déjà présents.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le droit au regroupement familial au regard du droit constitutionnel et européen",
+          "publisherOrJournal": "Conseil d'État / GISTI",
+          "year": 2023,
+          "url": "https://www.conseil-etat.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'immigration familiale en France : chiffres et réalités",
+          "publisherOrJournal": "INED",
+          "year": 2023,
+          "url": "https://www.ined.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Martha Nussbaum inscrit la vie familiale et l'attachement affectif parmi les capabilités humaines centrales sans lesquelles aucune vie digne n'est possible. Abdelmalek Sayad a montré comment les politiques utilitaristes réduisant l'immigré à une pure force de travail célibataire niant sa dimension humaine et familiale produisent une souffrance sociale profonde.",
+        "empiricalStudies": "Selon les statistiques du ministère de l'Intérieur et de l'INED, le regroupement familial stricto sensu concerne à peine 12 000 à 14 000 personnes par an (soit environ 4 % des titres de séjour). Les enquêtes longitudinales (ELIPA) montrent que la présence de la famille stabilise les parcours professionnels et réduit la précarité.",
+        "normativeAssessment": "Suspendre le regroupement familial pendant cinq ans est une mesure moralement inacceptable et juridiquement contraire aux droits fondamentaux. Elle traite les travailleurs étrangers comme des variables d'ajustement privées du droit élémentaire de vivre avec leurs enfants et leur conjoint, tout en étant contre-productive pour la cohésion sociale.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "philippe-36",
+      "theme": "Immigration",
+      "title": "Mettre en place une politique de quotas migratoires permettant de choisir notre immigration économique.",
+      "summary": "La proposition prévoit d'instaurer une politique de quotas migratoires votés par le Parlement afin de choisir et d'orienter l'immigration économique selon les besoins du pays.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://www.edouardphilippe.fr/",
+      "feasibility": {
+        "budget": "Coût administratif faible lié à la gestion des plafonds par secteur ou métier par le ministère du Travail et l'OFII.",
+        "legalAndEU": "Des quotas nationaux sur l'immigration de travail extra-européenne sont juridiquement possibles en vertu de l'article 79 § 5 du TFUE (qui réserve aux États membres le droit de fixer les volumes d'entrée de ressortissants de pays tiers à des fins d'emploi), mais ne peuvent s'appliquer ni aux citoyens de l'UE, ni aux réfugiés, ni à l'immigration familiale.",
+        "timeline": "Mise en œuvre législative rapide (6 à 12 mois) via un débat annuel au Parlement, comme prévu partiellement par la loi asile et immigration de 2018-2024.",
+        "concreteReality": "Les expériences étrangères (Italie, Espagne) montrent que les quotas fixés annuellement par voie politique s'adaptent mal à la réactivité des besoins des entreprises et engendrent souvent un décalage administratif ou du travail dissimulé."
+      },
+      "evidenceSummary": "Les économistes du travail montrent que les quotas rigides peinent à anticiper les tensions sectorielles réelles, tandis que l'immigration sélective purement utilitariste pose des questions éthiques de fuite des cerveaux pour les pays d'origine.",
+      "supportingEvidence": "Certains pays comme le Canada ou l'Australie utilisent des systèmes à points ou des plafonds professionnels pour ajuster l'immigration de travail aux métiers en tension.",
+      "contradictingEvidence": "L'OCDE et France Stratégie soulignent que l'immigration de travail ne représente déjà que 15 à 18 % des titres en France et que les systèmes de quotas rigides (comme le decreto flussi italien) génèrent des goulots d'étranglement bureaucratiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Édouard Philippe (Horizons)",
+          "publisherOrJournal": "Horizons",
+          "year": null,
+          "url": "https://www.edouardphilippe.fr/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Édouard Philippe (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/philippe/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Gérer les migrations de travail : comparaison des systèmes de quotas et à points",
+          "publisherOrJournal": "OCDE",
+          "year": 2023,
+          "url": "https://www.oecd.org/",
+          "kind": "institution"
+        },
+        {
+          "title": "Les métiers en tension et le rôle de la main-d'œuvre étrangère",
+          "publisherOrJournal": "DARES — France Stratégie",
+          "year": 2023,
+          "url": "https://dares.travail-emploi.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser et Sandro Mezzadra analysent la « gestion différentielle des migrations » qui trie les êtres humains selon leur rentabilité économique immédiate, créant une hiérarchie de droits entre travailleurs qualifiés courtisés et travailleurs essentiels précarisés. Amartya Sen souligne également les effets asymétriques de l'extraction de compétences (« brain drain ») sur les pays du Sud.",
+        "empiricalStudies": "Selon la DARES, les travailleurs immigrés occupent une part cruciale dans des métiers en tension souvent pénibles et mal rémunérés (nettoyage, aide à domicile, bâtiment, sécurité, restauration), où l'absence de revalorisation salariale entretient les pénuries. L'OCDE montre que les quotas annuels décidés a priori répondent moins efficacement aux besoins que les régularisations par le travail et les négociations de branche.",
+        "normativeAssessment": "Si la planification des besoins en compétences peut se concevoir dans un cadre transparent, réduire la politique migratoire à un tri utilitariste par quotas (« choisir notre immigration ») subordonne la dignité humaine à la rentabilité marchande. Une approche de justice sociale privilégierait l'égalité des droits pour tous les travailleurs, la régularisation des travailleurs sans-papiers des secteurs essentiels et la revalorisation des salaires et conditions de travail.",
+        "normativeVerdict": "Nuancé"
+      }
+    }
+  ]
+}

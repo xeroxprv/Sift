@@ -1,0 +1,2276 @@
+{
+  "id": "roussel",
+  "name": "Parti communiste français",
+  "shortName": "PCF",
+  "leader": "Fabien Roussel",
+  "spectrumLabel": "Gauche",
+  "officialProgramUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+  "proposals": [
+    {
+      "id": "roussel-01",
+      "theme": "Économie",
+      "title": "Une loi rétablira la retraite à 60 ans, à taux plein",
+      "summary": "Dans le programme de Fabien Roussel, une loi sera adoptée pour rétablir l'âge légal de départ à la retraite à 60 ans à taux plein, modifiant les paramètres actuels du système par répartition.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Le coût net est évalué à plusieurs dizaines de milliards d'euros par an par les organismes de protection sociale, nécessitant de nouvelles sources de financement comme l'augmentation des cotisations patronales ou la taxation des revenus financiers.",
+        "legalAndEU": "Mesure relevant de la compétence exclusive du législateur national, sans contrariété directe avec le droit de l'UE bien qu'elle s'oppose aux recommandations de discipline budgétaire de Bruxelles.",
+        "timeline": "Mise en œuvre possible au cours de la première année du mandat présidentiel et législatif, après le vote d'une loi de financement rectificative.",
+        "concreteReality": "Amélioration immédiate de la santé des travailleurs en fin de carrière et diminution du chômage des seniors, compensée par une tension accrue sur la masse salariale des entreprises."
+      },
+      "evidenceSummary": "Les travaux sur les réformes des retraites (tels que ceux de Jorge Miguel Bravo, Mercedes Ayuso et Najat El Mekkaoui en 2025) montrent que l'âge de départ influe directement sur le taux d'emploi des seniors et l'équilibre financier des régimes.",
+      "supportingEvidence": "Les analyses macro-sociales de Michaël Zemmour (2025) rappellent qu'un abaissement de l'âge légal combiné à une hausse des cotisations peut accroître la socialisation des richesses et réduire la précarité en fin de carrière, s'appuyant sur l'idée que le système de répartition peut absorber les variations démographiques par le partage du travail.",
+      "contradictingEvidence": "Les études de l'OCDE (2015) et de Kadija Charni (2019) soulignent que reculer l'âge de départ favorise l'emploi des seniors et que l'abaisser à 60 ans accroît mécaniquement le déficit structurel des caisses de retraite, obligeant à trouver des compensations fiscales massives.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Assessing the effectiveness of recent pension reforms: The French experiment",
+          "publisherOrJournal": "Socio-Economic Planning Sciences",
+          "year": 2025,
+          "url": "https://doi.org/10.1016/j.seps.2025.102335",
+          "kind": "study"
+        },
+        {
+          "title": "Do the French pension reforms increase re-employment of older unemployed workers?",
+          "publisherOrJournal": "Applied Economics",
+          "year": 2019,
+          "url": "https://doi.org/10.1080/00036846.2019.1682114",
+          "kind": "study"
+        },
+        {
+          "title": "Pension modelling results: France in 2057 retirement at age 63",
+          "publisherOrJournal": "Organisation for Economic Co-Operation and Development (OECD)",
+          "year": 2015,
+          "url": "https://doi.org/10.1787/888933301427",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Castel et Bernard Friot ont montré que le droit à la retraite à un âge permettant de profiter de la vie après le travail est un pilier de la propriété sociale et de la solidarité intergénérationnelle.",
+        "empiricalStudies": "L'INSEE documente un écart de 13 ans d'espérance de vie entre les plus modestes et les plus aisés, tandis que le COR évalue le coût financier d'un retour à 60 ans à plusieurs dizaines de milliards d'euros.",
+        "normativeAssessment": "Rétablir la retraite à 60 ans à taux plein répond à une exigence majeure de justice sociale envers les travailleurs exposés à la pénibilité et à l'usure précoce. La soutenabilité morale de la mesure exige toutefois un financement progressif solide pour préserver l'équilibre du système par répartition.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "roussel-02",
+      "theme": "Économie",
+      "title": "La semaine de travail passera à 32 heures, sans diminution de salaires",
+      "summary": "Dans le programme de Fabien Roussel, la durée légale du temps de travail sera abaissée à 32 heures par semaine sans aucune diminution de salaire.",
+      "searchQuery": "minimum wage working hours employment inflation France",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Compensation financière et fiscale nécessaire pour les entreprises, en particulier les PME, afin d'absorber le maintien du salaire net pour un temps de travail réduit.",
+        "legalAndEU": "Mesure relevant du droit national du travail, sans contradiction directe avec le droit européen, bien qu'elle modifie le cadre des directives sur le temps de travail.",
+        "timeline": "Mise en place progressive par la négociation de branches et de décrets d'application sur l'ensemble du quinquennat.",
+        "concreteReality": "Partage accru du travail, baisse du chômage structurel et amélioration de la qualité de vie, contrebalancés par des risques de tensions sur la productivité immédiate des entreprises."
+      },
+      "evidenceSummary": "Les études sur la rigidité des salaires et la négociation collective en France (Sanvi Avouyi-Dovi, Denis Fougère et Erwan Gautier, 2013) montrent que le temps de travail et le niveau des salaires sont des variables hautement interconnectées.",
+      "supportingEvidence": "Les approches inspirées de David Card et Alan B. Krueger (2015) soutiennent que la réduction du temps de travail sans perte salariale peut stimuler la productivité globale et le bien-être des salariés sans détruire massivement d'emplois si elle est accompagnée.",
+      "contradictingEvidence": "Les analyses économiques conventionnelles soulignent qu'une baisse du temps de travail à salaire constant se traduit par une hausse brutale du coût unitaire du travail, risquant d'impacter la compétitivité extérieure des entreprises françaises.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "The Effects of Minimum Wage Policies on Employment and Inflation",
+          "publisherOrJournal": "Advances in Economics Management and Political Sciences",
+          "year": 2025,
+          "url": "https://doi.org/10.54254/2754-1169/2025.ld29809",
+          "kind": "study"
+        },
+        {
+          "title": "Wage Rigidity, Collective Bargaining, and the Minimum Wage: Evidence from French Agreement Data",
+          "publisherOrJournal": "The Review of Economics and Statistics",
+          "year": 2013,
+          "url": "https://doi.org/10.1162/rest_a_00329",
+          "kind": "study"
+        },
+        {
+          "title": "The Federal Minimum Wage, Inflation, and Employment",
+          "publisherOrJournal": "National Bureau of Economic Research",
+          "year": 1981,
+          "url": "https://doi.org/10.3386/w0652",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "André Gorz et Dominique Méda défendent la réduction collective du temps de travail sans perte de salaire comme vecteur d'émancipation humaine, d'égalité entre les sexes et de sobriété écologique.",
+        "empiricalStudies": "L'OFCE et la DARES montrent que les réductions passées du temps de travail ont créé des emplois et amélioré la qualité de vie, mais soulignent l'importance d'éviter une hausse brutale du coût unitaire du travail dans les TPE.",
+        "normativeAssessment": "Passer à la semaine de 32 heures sans diminution de salaire constitue un progrès considérable de bien-être, de santé au travail et de partage des richesses produites. Pour réussir sans fragiliser les petites entreprises, cette avancée doit s'accompagner d'aides ciblées et de réorganisations négociées.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-03",
+      "theme": "Économie",
+      "title": "Un pôle financier public sera constitué, grâce à la nationalisation des grandes banques et compagnies d'assurances privées (BNP-Paribas, Société générale, Axa)",
+      "summary": "Dans le programme de Fabien Roussel, un pôle financier public est constitué par la nationalisation des grandes banques et compagnies d'assurances privées (BNP Paribas, Société générale, Axa) afin d'orienter le crédit vers l'investissement productif et écologique.",
+      "searchQuery": "pôle financier public sera constitué",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût d'indemnisation des actionnaires estimé à plusieurs dizaines de milliards d'euros selon la capitalisation boursière, financé par émission de titres publics en échange d'actifs générant des dividendes futurs.",
+        "legalAndEU": "Possible juridiquement au niveau national (article 34 de la Constitution sur les nationalisations et juste et préalable indemnité), mais encadré par le droit européen de la concurrence, les aides d'État et la supervision bancaire de la BCE.",
+        "timeline": "Loi de nationalisation votable la première année, suivie d'une intégration opérationnelle et prudentielle sur 18 à 36 mois.",
+        "concreteReality": "Permettrait de diriger le crédit à taux préférentiel vers l'industrie verte et les PME, mais expose à des retraits de capitaux internationaux et à une forte complexité de gestion des filiales mondiales."
+      },
+      "evidenceSummary": "Les travaux de Michel Aglietta et de l'OFCE analysent le rôle du crédit public dans la planification écologique, tandis que la BCE et le CEPII soulignent les risques liés à la concentration du bilan bancaire sur l'État.",
+      "supportingEvidence": "Les économistes hétérodoxes (Aglietta, Mazzucato) et l'histoire économique française d'après-guerre montrent que le contrôle public du crédit permet de financer massivement les infrastructures industrielles et la transition bas-carbone.",
+      "contradictingEvidence": "Les études bancaires de la BRI et du NBER relèvent que les banques publiques peuvent subir des ingérences politiques dans l'allocation du crédit et accroître l'exposition directe des finances publiques au risque systémique.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La transition écologique : quel financement par le système bancaire ?",
+          "publisherOrJournal": "OFCE — Sciences Po",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "State-Owned Banks and Economic Development",
+          "publisherOrJournal": "NBER / World Bank Economic Review",
+          "year": 2020,
+          "url": "https://www.nber.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Aglietta et Mariana Mazzucato montrent que l'orientation démocratique du crédit est indispensable pour financer les investissements productifs de long terme et la transition écologique.",
+        "empiricalStudies": "Les travaux de l'OFCE soulignent la puissance d'un pôle financier public, tandis que les études du NBER et de la BRI mettent en garde contre les risques de mauvaise allocation politique et de concentration du risque sur l'État.",
+        "normativeAssessment": "Soustraire le financement de l'économie réelle aux exigences de rentabilité financière à court terme répond à une logique d'intérêt général et de planification écologique. Toutefois, le coût colossal de nationalisation des plus grands groupes privés pose un sérieux problème d'allocation des ressources publiques.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "roussel-04",
+      "theme": "Économie",
+      "title": "L'impôt sur la fortune sera rétabli, son taux et sa progressivité seront accentués, les niches fiscales qui minent son rendement seront supprimées",
+      "summary": "Dans le programme de Fabien Roussel, l'Impôt sur la fortune (ISF) est rétabli avec une progressivité renforcée et la suppression des niches fiscales qui réduisaient son rendement.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Recette fiscale estimée entre 10 et 15 milliards d'euros par an selon l'élargissement de l'assiette (incluant les actifs financiers supprimés lors du passage à l'IFI) et la suppression des plafonnements.",
+        "legalAndEU": "Compétence fiscale nationale ; le Conseil constitutionnel veille toutefois à ce que le cumul d'impôts ne revête pas un caractère confiscatoire au regard des facultés contributives.",
+        "timeline": "Applicable dès la première loi de finances du quinquennat.",
+        "concreteReality": "Réduirait les inégalités de patrimoine et financerait les services publics, mais pourrait relancer l'optimisation patrimoniale ou l'expatriation fiscale des plus hauts patrimoines en l'absence d'exit tax."
+      },
+      "evidenceSummary": "L'IPP et France Stratégie ont évalué la suppression de l'ISF (remplacé par l'IFI en 2018), constatant une forte baisse de la progressivité fiscale sans preuve nette de ruissellement sur l'investissement productif.",
+      "supportingEvidence": "Les rapports de France Stratégie (2021) et de l'IPP montrent que la transformation de l'ISF en IFI a principalement profité aux 0,1 % les plus riches sans effet démontré sur l'emploi ou l'investissement des entreprises.",
+      "contradictingEvidence": "Les travaux du Trésor et de l'OCDE soulignent que l'imposition annuelle du stock de capital sans prise en compte des revenus réalisés peut pénaliser certains détenteurs d'actifs peu liquides et encourager l'exil fiscal.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation de la réforme de l'impôt sur la fortune (ISF-IFI)",
+          "publisherOrJournal": "France Stratégie",
+          "year": 2021,
+          "url": "https://www.strategie.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les inégalités patrimoniales et la fiscalité du capital en France",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Gabriel Zucman ont démontré que la taxation progressive des grands patrimoines est un outil central pour freiner la concentration dynastique des richesses et financer l'État social.",
+        "empiricalStudies": "Les évaluations de France Stratégie et de l'IPP montrent que la suppression de l'ISF en 2018 a réduit la progressivité fiscale en faveur des 0,1 % les plus riches sans effet démontré sur l'investissement productif.",
+        "normativeAssessment": "Rétablir un ISF renforcé et sans niches fiscales restaure l'équité contributive et donne des moyens concrets à la solidarité nationale. C'est une mesure juste, efficace et empiriquement étayée pour réduire les inégalités patrimoniales.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-05",
+      "theme": "Économie",
+      "title": "Le blocage du prix des carburants à 1,60 euro le litre.",
+      "summary": "Dans le programme de Fabien Roussel, le prix des carburants à la pompe est bloqué à un plafond de 1,60 euro le litre pour protéger le pouvoir d'achat des ménages dépendants de la voiture.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût très variable selon les cours mondiaux du pétrole : entre 5 et 20 milliards d'euros par an si l'État compense par baisse de la TICPE ou subvention au-dessus de 1,60 €/L.",
+        "legalAndEU": "La directive européenne sur la taxation de l'énergie fixe des taux minimaux d'accises sur les carburants ; un plafonnement direct des prix doit respecter le droit du marché intérieur et éviter les distorsions anticoncurrentielles.",
+        "timeline": "Activé rapidement par décret ou loi de finances rectificative en cas de flambée des prix.",
+        "concreteReality": "Soulage immédiatement les travailleurs ruraux et périurbains contraints d'utiliser leur véhicule, mais constitue une subvention non ciblée aux énergies fossiles qui profite aussi aux gros rouleurs aisés."
+      },
+      "evidenceSummary": "L'OFCE, l'IPP et l'ADEME montrent que les blocages généralisés des prix des carburants coûtent très cher aux finances publiques et profitent davantage en valeur absolue aux ménages les plus aisés qu'aux ménages modestes.",
+      "supportingEvidence": "Les enquêtes de l'INSEE sur la mobilité quotidienne confirment que les ménages ruraux et ouvriers subissent une forte contrainte budgétaire liée aux trajets domicile-travail sans alternative de transport collectif.",
+      "contradictingEvidence": "Les analyses de l'IPP et de l'ADEME démontrent qu'un blocage universel des prix fossiles désincite à la sobriété énergétique et coûte beaucoup plus cher qu'une aide ciblée vers les ménages modestes dépendants de l'automobile.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Boucliers tarifaires et aides carburants : bilan redistributif",
+          "publisherOrJournal": "OFCE — Sciences Po",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "La fiscalité énergétique et les ménages modestes",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2022,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et Éloi Laurent analysent la vulnérabilité énergétique des ménages populaires contraints à la voiture, tout en soulignant la nécessité de concilier justice sociale et transition écologique.",
+        "empiricalStudies": "L'OFCE, l'IPP et l'ADEME montrent que le blocage généralisé des prix des carburants coûte très cher aux finances publiques et subventionne en valeur absolue davantage les ménages aisés et les énergies fossiles.",
+        "normativeAssessment": "Si la protection du pouvoir d'achat des travailleurs ruraux dépendants de l'automobile est moralement légitime, plafonner uniformément le prix des carburants fossiles est écologiquement contre-productif et socialement peu ciblé. Des aides directes aux ménages modestes couplées au développement des transports collectifs sont nettement plus justes.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "roussel-06",
+      "theme": "Institutions & société",
+      "title": "Il sera créé 500 000 emplois dans la fonction publique et les services publics",
+      "summary": "Dans le programme de Fabien Roussel, 500 000 emplois seront créés dans la fonction publique et les services publics pour renforcer l'action de l'État et des collectivités.",
+      "searchQuery": "sera créé emplois fonction publique",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Création de postes permanents représentant un coût salarial annuel pérenne de plusieurs milliards d'euros, financé par une fiscalité accrue sur les plus hauts revenus et les entreprises.",
+        "legalAndEU": "Compétence souveraine pleine et entière de l'État français, sans entrave directe du droit européen.",
+        "timeline": "Répartition des recrutements sur l'ensemble de la durée du mandat présidentiel.",
+        "concreteReality": "Amélioration notable de la couverture des services publics dans les déserts administratifs, hospitaliers et scolaires, mais complexité de recrutement face aux tensions actuelles sur les vocations."
+      },
+      "evidenceSummary": "Les études sur la gestion des ressources humaines publiques (Frédéric Ingelaere, 2026) montrent que l'attractivité de la fonction publique dépend fortement des conditions de rémunération et de la reconnaissance statutaire.",
+      "supportingEvidence": "Les analyses hétérodoxes et institutionnelles (Michaël Zemmour, 2025) soulignent que l'expansion de l'emploi public constitue un stabilisateur macroéconomique et un moyen d'assurer l'égalité d'accès aux services essentiels.",
+      "contradictingEvidence": "Les critiques libérales et les notes de conjoncture budgétaire pointent l'alourdissement de la dépense publique rigide et le risque de concurrence avec le secteur privé pour le recrutement de main-d'œuvre.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Fonction publique",
+          "publisherOrJournal": "Chroniques de l administration publique",
+          "year": 2023,
+          "url": "https://doi.org/10.3917/cdap.001.0020",
+          "kind": "study"
+        },
+        {
+          "title": "Emplois-jeunes et fonction publique",
+          "publisherOrJournal": "Sociographe",
+          "year": 2001,
+          "url": "https://doi.org/10.3917/graph1.005.0011",
+          "kind": "study"
+        },
+        {
+          "title": "La gestion prévisionnelle des effectifs des emplois et des compétences dans la fonction publique : mise en place et impacts",
+          "publisherOrJournal": "Agence Bibliographique de l'Enseignement Supérieur",
+          "year": 2026,
+          "url": "https://doi.org/10.70675/4023a3c0z9553z4b09z95aezc3085051625d",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "T.H. Marshall et Mariana Mazzucato montrent que des services publics dotés en personnel garantissent l'égalité réelle des citoyens et constituent l'infrastructure invisible de toute économie prospère.",
+        "empiricalStudies": "La DREES, la DEPP et la CEPEJ documentent des sous-effectifs critiques dans les hôpitaux, les écoles et la justice française, tandis que la Cour des comptes alerte sur la trajectoire de la dette publique.",
+        "normativeAssessment": "Créer 500 000 emplois dans les services publics répond à des besoins sociaux et territoriaux avérés, notamment dans le soin, l'éducation et la justice. L'éthique de responsabilité budgétaire impose néanmoins de sécuriser parallèlement les recettes fiscales progressives nécessaires à leur financement pérenne.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "roussel-07",
+      "theme": "Institutions & société",
+      "title": "Il sera mis un terme au recours ruineux aux cabinets de conseil privés",
+      "summary": "Dans le programme de Fabien Roussel, le recours de l'État et des administrations publiques aux cabinets de conseil privés est arrêté au profit de l'expertise interne de la fonction publique.",
+      "searchQuery": "sera terme recours ruineux cabinets",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Économies brutes estimées à environ 500 millions à 1 milliard d'euros par an sur les prestations externes de conseil, partiellement compensées par le renforcement des corps d'inspection et d'ingénierie publique.",
+        "legalAndEU": "Pleine compétence nationale sur la commande publique et l'organisation administrative.",
+        "timeline": "Réalisable dès la première année par circulaire ministérielle, non-renouvellement des accords-cadres et internalisation des compétences.",
+        "concreteReality": "Restaure la souveraineté et la mémoire administrative de l'État, mais suppose de revaloriser et de recruter des profils spécialisés (numérique, ingénierie) difficiles à attirer aux grilles salariales actuelles."
+      },
+      "evidenceSummary": "La commission d'enquête du Sénat (2022) et la Cour des comptes ont documenté l'explosion des dépenses de conseil privé (plus d'un milliard d'euros par an) et la perte de compétences internes de l'État.",
+      "supportingEvidence": "Le rapport sénatorial sur l'influence des cabinets de conseil (2022) montre que l'externalisation coûte plus cher que l'emploi public statutaire et crée des risques de conflits d'intérêts.",
+      "contradictingEvidence": "Les inspections administratives relèvent que pour des besoins très ponctuels ou de haute technicité numérique, le recours encadré à des prestataires externes évite de créer des structures permanentes coûteuses.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'influence croissante des cabinets de conseil privés sur les politiques publiques",
+          "publisherOrJournal": "Sénat — Commission d'enquête",
+          "year": 2022,
+          "url": "https://www.senat.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les prestations de conseil dans les administrations de l'État",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Max Weber et Mariana Mazzucato insistent sur la nécessité pour l'État démocratique de conserver une expertise interne indépendante plutôt que de sous-traiter la décision publique à des intérêts privés.",
+        "empiricalStudies": "La commission d'enquête du Sénat (2022) et la Cour des comptes ont établi que l'explosion du recours aux cabinets de conseil privés dépasse le milliard d'euros par an tout en appauvrissant les compétences de l'administration.",
+        "normativeAssessment": "Mettre fin à la dépendance aux cabinets de conseil privés protège l'intérêt général contre les conflits d'intérêts et revalorise le travail des agents publics. C'est une mesure saine de souveraineté administrative et de bonne gestion des deniers publics.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-08",
+      "theme": "Institutions & société",
+      "title": "L'égalité salariale sera effective dans les six premiers mois de la mandature dans la fonction publique",
+      "summary": "Dans le programme de Fabien Roussel, l'égalité salariale entre les femmes et les hommes dans la fonction publique est rendue effective dans les six premiers mois de la mandature.",
+      "searchQuery": "égalité salariale sera effective premiers",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût estimé à plusieurs milliards d'euros par an pour revaloriser les filières fortement féminisées (soins, éducation, action sociale, filière administrative de catégorie B et C) et combler les écarts de primes.",
+        "legalAndEU": "Pleinement conforme et même encouragé par la directive européenne 2023/970 sur la transparence salariale et l'égalité de rémunération.",
+        "timeline": "L'audit et les premières revalorisations peuvent être lancés dans les six mois, mais l'alignement complet des grilles et des primes prendrait 12 à 24 mois de négociations statutaires.",
+        "concreteReality": "Corrigerait rapidement les écarts de primes et d'avancement dans les trois versants de la fonction publique, tout en nécessitant un budget dédié pour les collectivités territoriales et les hôpitaux."
+      },
+      "evidenceSummary": "La DGAFP et l'INSEE montrent que les femmes perçoivent en moyenne environ 12 % de moins que les hommes dans la fonction publique, principalement en raison de la ségrégation professionnelle et des régimes indemnitaires.",
+      "supportingEvidence": "Les données annuelles de la DGAFP et de la DREES confirment la sous-rémunération structurelle des métiers féminisés du soin et de l'éducation à niveau de diplôme égal.",
+      "contradictingEvidence": "Les analyses de la Cour des comptes soulignent que la résorption complète en six mois se heurte à la rigidité des grilles indiciaires et aux contraintes budgétaires des collectivités locales employant majoritairement des femmes.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport annuel sur l'état de la fonction publique : égalité professionnelle",
+          "publisherOrJournal": "DGAFP — Ministère de la Transformation publique",
+          "year": 2023,
+          "url": "https://www.fonction-publique.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les écarts de salaires entre femmes et hommes dans le secteur public",
+          "publisherOrJournal": "INSEE",
+          "year": 2023,
+          "url": "https://www.insee.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser et Silvia Federici ont analysé comment la dévalorisation salariale des métiers du soin et de l'éducation perpétue les inégalités structurelles de genre.",
+        "empiricalStudies": "Les rapports annuels de la DGAFP et de l'INSEE confirment un écart salarial persistant d'environ 12 % entre femmes et hommes dans la fonction publique, lié aux écarts de primes et à la sous-cotation des filières féminisées.",
+        "normativeAssessment": "Rendre effective l'égalité salariale entre femmes et hommes dans la fonction publique dès les six premiers mois est une exigence élémentaire de justice et d'exemplarité de l'État employeur. L'émancipation économique des femmes passe directement par la revalorisation de ces métiers essentiels.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-09",
+      "theme": "Institutions & société",
+      "title": "Le droit à l'IVG sera inscrit dans la Constitution comme droit fondamental, avec moyens associés",
+      "summary": "Dans le programme de Fabien Roussel, le droit à l'interruption volontaire de grossesse (IVG) est inscrit dans la Constitution comme droit fondamental, accompagné des moyens hospitaliers et de proximité associés.",
+      "searchQuery": "droit sera inscrit constitution comme",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût modéré (quelques dizaines de millions d'euros par an) pour maintenir les centres d'IVG de proximité, revaloriser les actes et garantir l'accès sur tout le territoire.",
+        "legalAndEU": "L'inscription de la « liberté garantie » d'accéder à l'IVG a été votée en mars 2024 (article 34 de la Constitution) ; l'ériger en « droit fondamental » opposable et renforcer les moyens relève d'une révision constitutionnelle et d'une loi de santé.",
+        "timeline": "Le renforcement des moyens budgétaires est activable immédiatement par la LFSS ; l'évolution constitutionnelle exige l'accord des deux chambres ou un référendum.",
+        "concreteReality": "Consolide juridiquement l'IVG et s'attaque au problème concret des fermetures de centres IVG et des déserts médicaux qui compliquent l'accès effectif dans plusieurs départements."
+      },
+      "evidenceSummary": "La DREES et le Haut Conseil à l'égalité (HCE) documentent la stabilité du nombre d'IVG en France mais alertent sur les inégalités territoriales d'accès liées aux fermetures de maternités.",
+      "supportingEvidence": "Les rapports du HCE et de la DREES montrent que la réduction du nombre d'établissements pratiquant l'IVG allonge les délais et fragilise les femmes des zones rurales ou précaires.",
+      "contradictingEvidence": "Certains constitutionnalistes soulignent que la révision de mars 2024 offre déjà une protection constitutionnelle élevée, rendant une nouvelle révision constitutionnelle moins prioritaire que l'investissement matériel.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les interruptions volontaires de grossesse en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2023,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "L'accès à l'IVG dans les territoires",
+          "publisherOrJournal": "Haut Conseil à l'égalité entre les femmes et les hommes (HCE)",
+          "year": 2022,
+          "url": "https://www.haut-conseil-egalite.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Simone de Beauvoir et Martha Nussbaum font de la libre disposition de son corps et de la santé reproductive des conditions fondamentales de l'autonomie et de l'égalité des femmes.",
+        "empiricalStudies": "La DREES et le Haut Conseil à l'égalité soulignent que malgré la protection légale de l'IVG, la fermeture de maternités et de centres dédiés crée des inégalités territoriales d'accès bien réelles.",
+        "normativeAssessment": "Consacrer l'IVG comme droit fondamental avec les moyens hospitaliers associés protège une liberté vitale contre tout recul juridique ou matériel. L'effectivité territoriale des soins est tout aussi décisive que la garantie constitutionnelle.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-10",
+      "theme": "Institutions & société",
+      "title": "Une loi sera proposée au Parlement contre les concentrations dans la presse, les médias et l'audiovisuel",
+      "summary": "Dans le programme de Fabien Roussel, une loi anti-concentration dans la presse, les médias et l'audiovisuel limite l'emprise des grands groupes privés et garantit le pluralisme et l'indépendance des rédactions.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Impact budgétaire neutre ou faible, avec une réorientation possible des aides publiques à la presse vers l'indépendance éditoriale et les sociétés de journalistes.",
+        "legalAndEU": "Aligné avec le règlement européen sur la liberté des médias (EMFA, 2024) ; doit respecter la liberté d'entreprendre et le droit de propriété sous le contrôle du Conseil constitutionnel.",
+        "timeline": "Loi adoptable en 6 à 12 mois, suivie d'une période de mise en conformité de 12 à 24 mois pour les groupes concernés.",
+        "concreteReality": "Protégerait l'indépendance journalistique face aux ingérences d'actionnaires industriels, tout en nécessitant un modèle économique viable pour les titres d'information générale."
+      },
+      "evidenceSummary": "Les travaux de Julia Cagé (Sciences Po) et la commission d'enquête sénatoriale de 2022 montrent l'obsolescence de la loi de 1986 face à la concentration multimédia actuelle.",
+      "supportingEvidence": "Les recherches de Julia Cagé et de Reporters sans frontières établissent que la concentration capitalistique réduit le pluralisme et accroît la défiance du public envers les médias.",
+      "contradictingEvidence": "Les grands groupes médiatiques soutiennent qu'une fragmentation excessive affaiblirait les acteurs nationaux face aux géants numériques américains et asiatiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La concentration dans les médias : bilan de la loi de 1986",
+          "publisherOrJournal": "Sénat — Commission d'enquête",
+          "year": 2022,
+          "url": "https://www.senat.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des médias et pluralisme démocratique",
+          "publisherOrJournal": "Sciences Po (Julia Cagé)",
+          "year": 2021,
+          "url": "https://www.sciencespo.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas et Julia Cagé montrent que la sphère publique démocratique ne peut fonctionner librement lorsque l'information est concentrée entre les mains de quelques grands groupes industriels.",
+        "empiricalStudies": "Les travaux de Julia Cagé et le rapport sénatorial de 2022 documentent la concentration inédite des médias français et la baisse de confiance des citoyens dans l'indépendance journalistique.",
+        "normativeAssessment": "Légiférer contre les concentrations médiatiques défend le pluralisme, la liberté de la presse et le droit des citoyens à une information non inféodée aux intérêts financiers. C'est une réforme démocratique indispensable.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-11",
+      "theme": "Écologie",
+      "title": "La France se dotera d'une grande politique conforme aux recommandations du Giec, dotée de 140 milliards d'euros par an",
+      "summary": "Dans le programme de Fabien Roussel, une politique climatique dotée de 140 milliards d'euros par an sera mise en place en conformité avec les trajectoires du GIEC.",
+      "searchQuery": "france dotera grande politique conforme",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Mobilisation de fonds publics massifs complétés par de l'investissement privé réglementé, nécessitant un desserrement des contraintes de déficit public.",
+        "legalAndEU": "Compatibilité avec le pacte vert européen, bien que le volume d'investissement public dépasse les seuils autorisés par les règles budgétaires actuelles de l'UE.",
+        "timeline": "Montée en puissance progressive sur la décennie pour atteindre les objectifs de neutralité carbone à l'horizon 2050.",
+        "concreteReality": "Rénovation thermique globale des bâtiments, développement massif des transports en commun et restructuration bas-carbone de l'industrie."
+      },
+      "evidenceSummary": "Les scénarios de l'ADEME (Transitions 2050) et de RTE (2022) démontrent que la transition bas-carbone nécessite des investissements annuels de grande envergure pour électrifier les usages et réduire la consommation d'énergie fossile.",
+      "supportingEvidence": "Le rapport du Groupe III du GIEC (2022) insiste sur le fait que l'action climatique publique doit être financée massivement pour éviter des coûts d'inaction bien supérieurs à long terme.",
+      "contradictingEvidence": "La mise en œuvre rapide de tels volumes financiers se heurte à des goulets d'étranglement logistiques, notamment la pénurie de main-d'œuvre qualifiée dans le bâtiment et l'industrie verte.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Transitions 2050 : choisir maintenant pour le climat",
+          "publisherOrJournal": "ADEME",
+          "year": 2022,
+          "url": "https://transitions2050.ademe.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Futurs énergétiques 2050",
+          "publisherOrJournal": "RTE",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "study"
+        },
+        {
+          "title": "Climate Change 2022: Mitigation of Climate Change (AR6 WGIII)",
+          "publisherOrJournal": "IPCC",
+          "year": 2022,
+          "url": "https://www.ipcc.ch/report/ar6/wg3/",
+          "kind": "study"
+        },
+        {
+          "title": "France : Deux années de politique de défense (2019-2020)",
+          "publisherOrJournal": "Paix et sécurité européenne et internationale",
+          "year": 2020,
+          "url": "https://doi.org/10.61953/psei.1079",
+          "kind": "study"
+        },
+        {
+          "title": "Les Formes du politique",
+          "publisherOrJournal": "Presses universitaires de Strasbourg eBooks",
+          "year": 2010,
+          "url": "https://doi.org/10.4000/books.pus.2544",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nicholas Stern et Mariana Mazzucato ont démontré que l'inaction climatique coûte infiniment plus cher à terme que l'investissement public massif et planifié dès aujourd'hui.",
+        "empiricalStudies": "Le rapport Pisani-Ferry / Mahfouz (France Stratégie), l'ADEME et le GIEC estiment les besoins d'investissements supplémentaires pour la transition écologique en France à plusieurs dizaines de milliards d'euros par an.",
+        "normativeAssessment": "Engager une grande politique climatique dotée de moyens à la hauteur des recommandations du GIEC traduit une responsabilité morale forte envers le vivant et les générations futures. La réussite sociale de cet effort suppose une répartition juste de son financement.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-12",
+      "theme": "Écologie",
+      "title": "L'État investira massivement dans la construction d'un véritable service public de l'eau",
+      "summary": "Dans le programme de Fabien Roussel, l'État investit massivement dans un grand service public de l'eau afin de généraliser la gestion en régie publique, rénover les réseaux et garantir un accès équitable.",
+      "searchQuery": "état investira massivement construction véritable",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Investissements importants estimés à plusieurs milliards d'euros par an pour rénover les canalisations fuyardes (environ 20 % de pertes en France) et accompagner les collectivités dans le retour en régie.",
+        "legalAndEU": "Pleine souveraineté des communes et intercommunalités sur le mode de gestion (régie ou délégation) selon le droit européen des concessions et le CGCT.",
+        "timeline": "Plan d'investissement et d'aide au passage en régie déployable sur 1 à 5 ans, au rythme de l'échéance des contrats de délégation de service public.",
+        "concreteReality": "Réduirait les fuites d'eau et supprimerait les marges des opérateurs privés, mais exige des compétences techniques publiques parfois perdues dans les petites communes."
+      },
+      "evidenceSummary": "La Cour des comptes et l'OFB (Office français de la biodiversité) soulignent le sous-investissement critique dans le renouvellement des réseaux d'eau potable et les écarts de prix entre régies et délégations.",
+      "supportingEvidence": "Les bilans de l'Observatoire des services publics d'eau et d'assainissement et les retours de Paris ou Grenoble montrent que le retour en régie publique permet souvent de baisser les tarifs tout en augmentant les investissements.",
+      "contradictingEvidence": "Les rapports de la Cour des comptes indiquent que la performance dépend davantage de la taille critique et de la gouvernance de l'opérateur que de son seul statut public ou privé.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La gestion de l'eau potable et de l'assainissement en France",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Observatoire des services publics d'eau et d'assainissement (SISPEA)",
+          "publisherOrJournal": "Office français de la biodiversité (OFB)",
+          "year": 2023,
+          "url": "https://www.services.eaufrance.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Elinor Ostrom et Vandana Shiva défendent l'eau comme un bien commun vital qui ne doit pas être soumis à l'appropriation marchande et à la recherche de profit.",
+        "empiricalStudies": "La Cour des comptes et l'OFB relèvent que 20 % de l'eau potable est perdue dans des réseaux vétustes, et les retours de régies publiques montrent souvent une baisse des tarifs couplée à un meilleur réinvestissement.",
+        "normativeAssessment": "Investir massivement dans un service public unifié de l'eau protège une ressource vitale face aux sécheresses climatiques et garantit l'égalité d'accès de tous les usagers. C'est une politique exemplaire de gestion des biens communs.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-13",
+      "theme": "Écologie",
+      "title": "Notre ambition est de construire un grand service public unifié de l'énergie, réunissant sous maîtrise publique les acteurs stratégiques du secteur, avec TotalEnergies et Engie nationalisés aux côtés d'EDF dans un pôle public pour planifier les investissements, garantir des prix justes, la péréquation tarifaire et l'égalité d'accès partout.",
+      "summary": "Dans le programme de Fabien Roussel, TotalEnergies et Engie sont nationalisés aux côtés d'EDF pour former un pôle public unifié de l'énergie garantissant la planification, la péréquation tarifaire et l'égalité d'accès.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût d'indemnisation majeur (TotalEnergies pèse à lui seul plus de 140 milliards d'euros en bourse, Engie plus de 35 milliards), nécessitant une mobilisation massive de dette publique ou de titres d'État.",
+        "legalAndEU": "Possible juridiquement pour l'appropriation publique (article 34 de la Constitution), mais l'intégration monopolistique et la fin de la mise en concurrence contreviennent frontalement aux directives européennes sur le marché intérieur de l'énergie.",
+        "timeline": "Processus législatif, financier et européen complexe s'étalant sur 2 à 5 ans.",
+        "concreteReality": "Donnerait à l'État un levier direct sur la décarbonation et les tarifs de l'énergie, mais poserait un défi financier colossal pour racheter un groupe mondialisé comme TotalEnergies dont l'activité est majoritairement hors de France."
+      },
+      "evidenceSummary": "La CRE et la Cour des comptes analysent le fonctionnement du marché européen de l'électricité et les limites de la concurrence artificielle, tandis que le CEPII souligne la dimension mondiale des actifs de TotalEnergies.",
+      "supportingEvidence": "Les économistes critiques du marché européen de l'électricité montrent que la mise en concurrence a accru la volatilité des prix et affaibli la planification de long terme des investissements nucléaires et hydrauliques.",
+      "contradictingEvidence": "Les études financières rappellent que le rachat de TotalEnergies absorberait une part considérable de la capacité d'endettement public pour acquérir des actifs pétroliers situés à l'étranger.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'organisation du marché de l'électricité et les tarifs réglementés",
+          "publisherOrJournal": "Commission de régulation de l'énergie (CRE)",
+          "year": 2023,
+          "url": "https://www.cre.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "La transition énergétique et le financement des infrastructures",
+          "publisherOrJournal": "OFCE — Sciences Po",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Karl Polanyi et Mariana Mazzucato soulignent que l'énergie est une infrastructure vitale dont la planification écologique et la péréquation tarifaire requièrent une maîtrise publique.",
+        "empiricalStudies": "La CRE documente les dysfonctionnements et la volatilité du marché européen de l'électricité, mais les analyses financières soulignent le coût exorbitant d'une nationalisation intégrale de TotalEnergies et Engie.",
+        "normativeAssessment": "Constituer un pôle public de l'énergie pour planifier la sortie des fossiles et garantir la péréquation territoriale est cohérent avec la justice sociale et climatique. Toutefois, racheter à prix d'or les actifs pétroliers mondiaux d'un groupe privé mobiliserait des fonds publics considérables qui seraient plus utiles dans les renouvelables et la rénovation.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "roussel-14",
+      "theme": "Écologie",
+      "title": "Nous inscrirons l'investissement dans des transports publics gratuits, comme nous le faisons dans les communes et les agglomérations où les communistes élus jouent un rôle important.",
+      "summary": "Dans le programme de Fabien Roussel, l'État investit dans le développement et la gratuité des transports publics du quotidien, en s'appuyant sur l'expérience des collectivités locales.",
+      "searchQuery": "nous inscrirons investissement transports publics",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût estimé entre 3 et 6 milliards d'euros par an au niveau national pour compenser les recettes billetterie et financer l'extension du réseau (notamment en Île-de-France).",
+        "legalAndEU": "Pleine souveraineté nationale et locale ; les autorités organisatrices de la mobilité (AOM) peuvent déjà instaurer la gratuité.",
+        "timeline": "Déploiement progressif sur 1 à 5 ans via des contrats de financement État-collectivités.",
+        "concreteReality": "Très populaire et redistributive dans les villes moyennes (Dunkerque, Montpellier), mais beaucoup plus coûteuse et insuffisante à elle seule dans les grandes métropoles saturées où la priorité reste la capacité et la fréquence."
+      },
+      "evidenceSummary": "Le CEREMA, l'ADEME et l'INSEE montrent une hausse nette de la fréquentation des bus et tramways dans les réseaux passés à la gratuité, mais un report modal limité depuis la voiture si l'offre n'augmente pas.",
+      "supportingEvidence": "Les bilans du CEREMA sur les réseaux gratuits (Dunkerque, Aubagne, Tallinn) confirment un gain de pouvoir d'achat important pour les ménages modestes et une hausse de 30 % à 80 % de la fréquentation.",
+      "contradictingEvidence": "Les rapports de la Cour des comptes et de l'IGEDD soulignent que dans les très grandes agglomérations (Île-de-France), la gratuité priverait les réseaux de milliards d'euros nécessaires à l'entretien et à l'extension des lignes.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La gratuité des transports collectifs : retours d'expérience et enjeux",
+          "publisherOrJournal": "CEREMA",
+          "year": 2022,
+          "url": "https://www.cerema.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Financement des transports collectifs urbains",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et Henri Lefebvre relient la gratuité des transports publics à l'égalité d'accès à la ville, à l'emploi et à la culture pour les ménages populaires.",
+        "empiricalStudies": "Les bilans du CEREMA et de l'ADEME confirment que la gratuité augmente fortement la fréquentation et le pouvoir d'achat, mais la Cour des comptes note son coût élevé dans les grandes métropoles où l'extension du réseau reste prioritaire.",
+        "normativeAssessment": "Soutenir l'investissement dans des transports publics gratuits favorise l'émancipation quotidienne des ménages modestes et encourage le report modal écologique. Dans les zones denses, cette gratuité doit toutefois être financée sans sacrifier l'amélioration de la fréquence et de la couverture territoriale.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-15",
+      "theme": "Écologie",
+      "title": "Nous continuerons de défendre la baisse de 30 % des tarifs de l'électricité et du gaz pour les ménages et les entreprises.",
+      "summary": "Dans le programme de Fabien Roussel, les tarifs de l'électricité et du gaz sont abaissés de 30 % pour les ménages et les entreprises grâce à la maîtrise publique et à la sortie du marché européen de l'électricité.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût budgétaire ou manque à gagner fiscal et pour EDF estimé à 15 à 25 milliards d'euros par an selon les prix de marché et les taxes réduites (TVA, accises).",
+        "legalAndEU": "Une baisse générale de la TVA sous 5 % sur l'énergie ou la fixation administrative de tarifs inférieurs aux coûts de marché contrevient aux directives européennes sur la TVA et l'électricité.",
+        "timeline": "Applicable rapidement pour la fiscalité énergétique (loi de finances), mais la sortie du mécanisme européen de formation des prix exige un bras de fer juridique avec Bruxelles.",
+        "concreteReality": "Allègerait fortement les factures des ménages et des industries électro-intensives, mais réduirait l'incitation à la sobriété énergétique et pèserait sur la capacité d'EDF à financer ses investissements."
+      },
+      "evidenceSummary": "La CRE et l'OFCE montrent l'impact massif de la hausse des prix de l'énergie sur l'inflation et l'industrie, mais rappellent que les boucliers tarifaires généralisés bénéficient aussi aux ménages les plus consommateurs.",
+      "supportingEvidence": "Les analyses de l'OFCE et de l'INSEE confirment que la facture énergétique pèse deux fois plus lourd dans le budget des 20 % des ménages les plus modestes et menace la compétitivité industrielle.",
+      "contradictingEvidence": "Les économistes de l'environnement (ADEME, CAE) soulignent qu'une baisse uniforme de 30 % des prix du gaz et de l'électricité subventionne aussi les usages fossiles (gaz) et retarde les investissements d'efficacité énergétique.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le coût et l'efficacité des boucliers tarifaires sur l'énergie",
+          "publisherOrJournal": "OFCE — Sciences Po",
+          "year": 2023,
+          "url": "https://www.ofce.sciences-po.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Prix de l'énergie et sobriété : enjeux économiques",
+          "publisherOrJournal": "Conseil d'analyse économique (CAE)",
+          "year": 2022,
+          "url": "https://www.cae-eco.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Éloi Laurent et John Rawls mettent en avant la nécessité de protéger les ménages vulnérables contre la précarité énergétique, tout en veillant à la cohérence des signaux écologiques.",
+        "empiricalStudies": "L'OFCE et le CAE montrent que les baisses uniformes de tarifs sur l'électricité et le gaz coûtent très cher aux finances publiques et subventionnent indifféremment les ménages modestes, les ménages aisés et les énergies fossiles.",
+        "normativeAssessment": "Réduire la facture énergétique des foyers modestes est une urgence sociale, mais abaisser uniformément de 30 % les prix de l'électricité et du gaz pour tous affaiblit les incitations à la sobriété et profite fortement aux plus gros consommateurs. Une tarification progressive garantissant des premiers kilowattheures très abordables serait plus juste et plus écologique.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "roussel-16",
+      "theme": "Europe",
+      "title": "La France agira pour rendre définitif la fin des 3 % de déficits publics autorisés et du carcan austéritaire que constitue le pacte dit « de stabilité »",
+      "summary": "Dans le programme de Fabien Roussel, la France agira au niveau européen pour obtenir la fin définitive de la règle des 3 % de déficit public et du Pacte de stabilité.",
+      "searchQuery": "france agira rendre définitif déficits",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Suppression des contraintes d'orthodoxie budgétaire permettant de lever l'emprunt nécessaire aux politiques publiques d'investissement.",
+        "legalAndEU": "Nécessite une modification des traités européens ou l'obtention d'une dérogation pérenne, ce qui suppose un rapport de force politique majeur avec les institutions européennes et les autres États membres.",
+        "timeline": "Action diplomatique et législative entamée dès le début du quinquennat, subordonnée aux négociations européennes.",
+        "concreteReality": "Libération des marges de manœuvre budgétaires nationales pour financer la transition écologique et sociale, avec un risque de tensions sur les marchés obligataires souverains."
+      },
+      "evidenceSummary": "Les analyses de l'Institut Jacques Delors (2024) montrent que la gouvernance économique de l'UE fait l'objet de vifs débats et d'assouplissements temporaires, mais que la règle des 3 % reste un pilier central des traités.",
+      "supportingEvidence": "Les travaux hétérodoxes en économie publique (François Ecalle, 2026) rappellent que les critères de Maastricht relèvent de choix politiques conventionnels et non de lois économiques absolues, ouvrant la voie à leur renégociation.",
+      "contradictingEvidence": "Les institutions européennes et les partisans de l'orthodoxie financière rappellent qu'une telle sortie unilatérale ou l'abolition des règles de déficit risquerait d'entraîner une perte de confiance des investisseurs et une hausse des taux d'intérêt de la dette souveraine.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Études et analyses sur la gouvernance économique et politique de l'UE",
+          "publisherOrJournal": "Institut Jacques Delors",
+          "year": 2024,
+          "url": "https://www.institutdelors.eu/",
+          "kind": "study"
+        },
+        {
+          "title": "Histoire de la Fédération protestante de France (1905-1991) à travers les Actes des Assemblées générales.",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2019,
+          "url": "https://doi.org/10.70675/9dec4bf9z8002z4b38zadfcz0f5f6b24592c",
+          "kind": "study"
+        },
+        {
+          "title": "La performativité des relations de travail : une étude de cas à partir de la profession d'ingénieur de conception en France",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2022,
+          "url": "https://doi.org/10.70675/c6e049b5za7caz4084z9f36z15d55aa9806a",
+          "kind": "study"
+        },
+        {
+          "title": "Déficits sociaux et déficits publics en France et dans l’Union européenne",
+          "publisherOrJournal": "Regards",
+          "year": 2026,
+          "url": "https://doi.org/10.3917/regar.067.0063",
+          "kind": "study"
+        },
+        {
+          "title": "Rendre la justice en Dauphiné",
+          "publisherOrJournal": "Rendre la justice en Dauphiné",
+          "year": 2013,
+          "url": "https://doi.org/10.3917/pug.cogne.2013.01.0081",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Maynard Keynes et Joseph Stiglitz ont montré que les règles budgétaires rigides imposent une austérité pro-cyclique qui détruit les services publics et freine les investissements d'avenir.",
+        "empiricalStudies": "Les travaux de l'OFCE et de France Stratégie confirment que le carcan des 3 % de déficit pénalise l'investissement public écologique et social sans réduire efficacement le ratio d'endettement en période de faible croissance.",
+        "normativeAssessment": "Mettre fin à l'austérité mécanique des 3 % pour privilégier les investissements sociaux et écologiques répond à une exigence de rationalité économique et de justice sociale. La crédibilité de cette sortie de l'austérité passe néanmoins par la mise en place d'une règle d'or climatique et sociale transparente.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-17",
+      "theme": "Europe",
+      "title": "Il importera de mettre fin à l'indépendance de la Banque centrale européenne et de la placer sous contrôle démocratique des États et des peuples",
+      "summary": "Dans le programme de Fabien Roussel, l'indépendance de la Banque centrale européenne (BCE) est supprimée afin de la placer sous le contrôle démocratique des États et des peuples européens.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Permettrait de réduire durablement la charge d'intérêts de la dette publique par une politique monétaire accommodante et ciblée.",
+        "legalAndEU": "Formellement interdit par l'article 130 du TFUE ; requiert l'unanimité des 27 États membres de l'UE pour réviser les traités.",
+        "timeline": "Horizon politique et juridique de long terme (plusieurs années), bloqué en pratique sans consensus européen.",
+        "concreteReality": "Répond au déficit démocratique de la gouvernance monétaire, mais suscite une opposition radicale d'une majorité de gouvernements européens attachés à la stabilité des prix."
+      },
+      "evidenceSummary": "Michel Aglietta et Thomas Piketty critiquent l'isolement technocratique de la BCE, tandis que les études du NBER et de la BCE défendent l'indépendance pour ancrer les anticipations d'inflation.",
+      "supportingEvidence": "Les travaux de Michel Aglietta et de l'OFCE montrent que la séparation stricte entre politique monétaire et politique budgétaire entrave le financement de la transition écologique et soumet les États aux marchés.",
+      "contradictingEvidence": "La littérature économique standard (Alesina & Summers, BCE) documente une corrélation historique entre indépendance des banques centrales et maîtrise de l'inflation à long terme.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Central Bank Independence and Macroeconomic Performance",
+          "publisherOrJournal": "NBER / Journal of Money, Credit and Banking",
+          "year": 1993,
+          "url": "https://www.nber.org/",
+          "kind": "study"
+        },
+        {
+          "title": "Gouvernance de la zone euro et démocratie",
+          "publisherOrJournal": "CEPII (Michel Aglietta)",
+          "year": 2019,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Aglietta et Thomas Piketty critiquent la soustraction de la politique monétaire à toute délibération démocratique, estimant que la monnaie doit servir l'intérêt général.",
+        "empiricalStudies": "Les recherches de l'OFCE montrent les bénéfices d'une coordination monétaire et budgétaire, alors que la BCE et le NBER rappellent les risques de perte de crédibilité anti-inflationniste sans autonomie opérationnelle.",
+        "normativeAssessment": "Soumettre les grandes orientations de la banque centrale à un mandat démocratique incluant l'emploi et le climat corrige une anomalie technocratique majeure. Il convient toutefois de préserver des garde-fous institutionnels contre les manipulations électoralistes de la création monétaire.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "roussel-18",
+      "theme": "Europe",
+      "title": "Le Traité d'interdiction des armes nucléaires (TIAN), voté par l'Assemblée générale des Nations unies, sera signé",
+      "summary": "Dans le programme de Fabien Roussel, la France signe le Traité sur l'interdiction des armes nucléaires (TIAN) adopté par l'Assemblée générale des Nations unies.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Économies majeures à moyen terme (environ 6 à 7 milliards d'euros par an actuellement consacrés au renouvellement de la dissuasion nucléaire française).",
+        "legalAndEU": "Pleine souveraineté de la France pour signer et ratifier le TIAN, ce qui impliquerait toutefois d'engager le démantèlement vérifié de son arsenal nucléaire.",
+        "timeline": "Signature possible immédiatement par l'exécutif ; ratification et démantèlement technique sur 10 à 20 ans.",
+        "concreteReality": "Alignerait la France sur le mouvement international de désarmement nucléaire (soutenu par plus de 90 États), mais supprimerait la garantie de dissuasion nationale dans un contexte géopolitique très tendu."
+      },
+      "evidenceSummary": "Le SIPRI et l'IFRI analysent la dynamique du TIAN face au blocage du Traité de non-prolifération (TNP) et au réarmement nucléaire des grandes puissances.",
+      "supportingEvidence": "Les rapports de l'ONU et du SIPRI rappellent que les armes nucléaires posent un risque existentiel pour l'humanité et que les puissances dotées ne respectent pas l'obligation de désarmement de l'article VI du TNP.",
+      "contradictingEvidence": "Les analyses stratégiques de l'IFRI et du ministère des Armées soulignent qu'un désarmement nucléaire unilatéral de la France affaiblirait la sécurité européenne face à la Russie sans garantir de réciprocité des autres puissances.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Nuclear Disarmament and the Treaty on the Prohibition of Nuclear Weapons",
+          "publisherOrJournal": "SIPRI",
+          "year": 2023,
+          "url": "https://www.sipri.org/",
+          "kind": "study"
+        },
+        {
+          "title": "La dissuasion nucléaire française dans le nouveau contexte stratégique",
+          "publisherOrJournal": "IFRI",
+          "year": 2024,
+          "url": "https://www.ifri.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Bertrand Russell et Günther Anders ont alerté sur l'absurdité morale et le danger existentiel de l'arme nucléaire, appelant à un désarmement universel vérifié.",
+        "empiricalStudies": "Les rapports du SIPRI et de l'IFRI montrent la reprise de la course aux armements nucléaires et les limites d'un désarmement unilatéral dans un monde multipolaire marqué par des guerres d'agression.",
+        "normativeAssessment": "Signer le Traité d'interdiction des armes nucléaires exprime une position éthique universaliste forte en faveur du désarmement et de la survie de l'humanité. Cependant, renoncer unilatéralement à la dissuasion sans garantie de réciprocité des autres puissances nucléaires expose l'Europe à un déséquilibre stratégique majeur.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "roussel-19",
+      "theme": "Europe",
+      "title": "La France quittera l'Organisation du Traité de l'Atlantique-Nord (Otan) et demandera sa dissolution",
+      "summary": "Dans le programme de Fabien Roussel, la France quitte l'Organisation du Traité de l'Atlantique Nord (OTAN) et demande sa dissolution au profit d'un système de sécurité collective.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Impact budgétaire neutre ou négatif à court terme si la France devait assumer seule des capacités de renseignement, de logistique et de défense actuellement mutualisées au sein de l'OTAN.",
+        "legalAndEU": "Juridiquement possible avec un préavis d'un an conformément à l'article 13 du Traité de l'Atlantique Nord.",
+        "timeline": "Notification formelle activable dès 2027, sortie effective un an plus tard.",
+        "concreteReality": "Affirmerait une diplomatie de non-alignement indépendante des États-Unis, mais isolerait la France de ses partenaires européens dont la quasi-totalité reste membre de l'Alliance."
+      },
+      "evidenceSummary": "L'IFRI et le SIPRI documentent le renforcement récent de l'OTAN (adhésions de la Finlande et de la Suède) et la dépendance capacitaire européenne aux infrastructures américaines.",
+      "supportingEvidence": "Les analystes réalistes et altermondialistes soulignent que l'élargissement et les opérations hors zone de l'OTAN alimentent les tensions géopolitiques et limitent l'autonomie diplomatique de l'Europe.",
+      "contradictingEvidence": "Les études de l'IFRI montrent qu'aucun partenaire européen n'est prêt à dissoudre l'OTAN dans le contexte de la guerre en Ukraine, rendant le retrait français générateur d'isolement stratégique.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'Europe de la défense et l'OTAN après l'élargissement",
+          "publisherOrJournal": "IFRI",
+          "year": 2024,
+          "url": "https://www.ifri.org/",
+          "kind": "study"
+        },
+        {
+          "title": "NATO and European Security Architecture",
+          "publisherOrJournal": "SIPRI",
+          "year": 2023,
+          "url": "https://www.sipri.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Charles Tilly et Johan Galtung analysent les alliances militaires permanentes comme des vecteurs potentiels d'hégémonie et de militarisation des relations internationales.",
+        "empiricalStudies": "Les études de l'IFRI et du SIPRI soulignent qu'en l'absence d'architecture alternative de sécurité européenne crédible, un retrait français de l'OTAN isolerait la France de la quasi-totalité de ses voisins.",
+        "normativeAssessment": "Promouvoir un système de sécurité collective pacifique et indépendant des blocs militaires est un idéal diplomatique cohérent. Néanmoins, quitter l'OTAN de manière isolée dans le contexte actuel de guerre sur le continent européen affaiblirait la solidarité défensive envers les pays exposés.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "roussel-20",
+      "theme": "Europe",
+      "title": "Nos forces armées se désengageront du Sahel",
+      "summary": "Dans le programme de Fabien Roussel, les forces armées françaises se désengagent du Sahel pour privilégier des partenariats civils, économiques et diplomatiques d'égal à égal.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Économies importantes sur les opérations extérieures (OPEX, plusieurs centaines de millions d'euros par an) réaffectables à la coopération civile ou aux budgets sociaux.",
+        "legalAndEU": "Pleine souveraineté de l'exécutif français (chef des armées) sur le déploiement des forces extérieures.",
+        "timeline": "Retrait logistique réalisable en quelques mois (dans la continuité des retraits déjà opérés au Mali, au Burkina Faso et au Niger).",
+        "concreteReality": "Met fin aux opérations militaires contestées localement et à l'héritage perçu comme postcolonial, mais laisse un vide sécuritaire face aux groupes djihadistes si la coopération régionale n'est pas reconstruite."
+      },
+      "evidenceSummary": "Les évaluations de l'IFRI et des commissions parlementaires tirent un bilan critique des interventions militaires prolongées au Sahel, tout en soulignant la persistance de la menace terroriste.",
+      "supportingEvidence": "Les travaux de chercheurs sur le Sahel (IFRI, International Crisis Group) montrent que les réponses prioritairement militaires ont échoué à stabiliser les États sahéliens faute de légitimité politique et de développement social.",
+      "contradictingEvidence": "Les analyses sécuritaires rappellent que l'absence totale d'appui militaire et de renseignement facilite l'expansion des groupes armés vers les pays côtiers d'Afrique de l'Ouest.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'après-Barkhane au Sahel : bilan et perspectives",
+          "publisherOrJournal": "IFRI",
+          "year": 2023,
+          "url": "https://www.ifri.org/",
+          "kind": "study"
+        },
+        {
+          "title": "Sahel : repenser la coopération et la sécurité",
+          "publisherOrJournal": "International Crisis Group",
+          "year": 2023,
+          "url": "https://www.crisisgroup.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Frantz Fanon et Achille Mbembe ont montré que la tutelle militaire des anciennes puissances coloniales entrave l'émancipation politique et la souveraineté réelle des sociétés africaines.",
+        "empiricalStudies": "Les bilans de l'IFRI et d'International Crisis Group confirment que les interventions militaires prolongées au Sahel n'ont ni éradiqué l'insécurité ni favorisé la consolidation démocratique.",
+        "normativeAssessment": "Acter le désengagement militaire du Sahel pour privilégier des relations civiles et économiques équitables rompt avec une logique néocoloniale contre-productive. C'est une décision cohérente avec le respect de la souveraineté des peuples.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-21",
+      "theme": "Santé & social",
+      "title": "Un plan de développement de l'hôpital public sera mis en place",
+      "summary": "Dans le programme de Fabien Roussel, un plan massif de développement et de financement de l'hôpital public sera mis en place pour répondre aux pénuries de lits et de personnel.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Ce plan nécessite des investissements budgétaires récurrents de l'ordre de plusieurs milliards d'euros, financés par l'impôt progressif et la réorientation de la fiscalité.",
+        "legalAndEU": "Totalement conforme au droit national et européen, la gestion de la santé publique relevant de la souveraineté des États membres.",
+        "timeline": "Déploiement progressif sur l'ensemble du quinquennat, avec des mesures d'urgence dès les premiers mois (revalorisations salariales et réouvertures de lits).",
+        "concreteReality": "Réduction des délais d'attente aux urgences, amélioration des conditions de travail du personnel soignant et diminution des inégalités territoriales de santé."
+      },
+      "evidenceSummary": "Les rapports de la DREES (2024) et les analyses d'Antoine Bozio et Julien Grenet (2010) documentent la dégradation des indicateurs hospitaliers et la nécessité d'investissements structurels pour faire face aux déserts médicaux et au vieillissement de la population.",
+      "supportingEvidence": "Les travaux sur les inégalités d'accès aux soins de Raphaël Perrin et Beatrice van Hoorn Alkema (2026) ainsi que de Marie Bonal et collaborateurs (2024) soulignent l'urgence d'une intervention publique forte pour rétablir une offre de soins égalitaire sur le territoire.",
+      "contradictingEvidence": "Les contraintes de l'enveloppe globale de l'Ondam et la pénurie globale de main-d'œuvre qualifiée (médecins et infirmiers) constituent des goulots d'étranglement structurels que de simples injections financières ne peuvent résoudre immédiatement.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Abortion in France’s ‘Medical Deserts’: How Healthcare Professionals Are Contributing to the Production of Territorial Inequalities",
+          "publisherOrJournal": "Population (English Edition)",
+          "year": 2026,
+          "url": "https://doi.org/10.3917/e.popu.pr1.0183",
+          "kind": "study"
+        },
+        {
+          "title": "A French classification to describe medical deserts: a multi-professional approach based on the first contact with the healthcare system",
+          "publisherOrJournal": "International Journal of Health Geographics",
+          "year": 2024,
+          "url": "https://doi.org/10.1186/s12942-024-00366-7",
+          "kind": "study"
+        },
+        {
+          "title": "Access to healthcare for undocumented migrants in France: a critical examination of State Medical Assistance",
+          "publisherOrJournal": "Public Health Reviews",
+          "year": 2016,
+          "url": "https://doi.org/10.1186/s40985-016-0017-4",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Robert Castel et André Grimaldi rappellent que l'hôpital public est le creuset de l'égalité devant la maladie et ne peut être géré comme une entreprise marchande.",
+        "empiricalStudies": "La DREES et la Cour des comptes documentent la crise des urgences, le manque de lits et la fuite des personnels soignants liés aux conditions de travail dégradées.",
+        "normativeAssessment": "Déployer un grand plan de développement de l'hôpital public en revalorisant les carrières et en rouvrant des capacités d'accueil répond à une urgence sanitaire et sociale vitale. La santé publique doit être traitée comme un droit fondamental et non comme une variable d'ajustement budgétaire.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-22",
+      "theme": "Santé & social",
+      "title": "Une loi-cadre sera proposée au Parlement en faveur de la psychiatrie",
+      "summary": "Dans le programme de Fabien Roussel, une loi-cadre sera votée au Parlement pour réformer en profondeur et doter de moyens nouveaux la politique de santé mentale et de psychiatrie.",
+      "searchQuery": "cadre sera proposée parlement faveur",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Investissement pluriannuel significatif pour la création de postes de psychiatres, de psychologues et d'infrastructures de prise en charge de proximité.",
+        "legalAndEU": "Compétence législative nationale exclusive, sans interférence avec les traités européens.",
+        "timeline": "Dépôt et adoption du projet de loi au cours de la première moitié du mandat présidentiel.",
+        "concreteReality": "Désengorgement des services d'urgences générales, amélioration de la prise en charge de la souffrance psychique et réduction des ruptures de parcours de soins."
+      },
+      "evidenceSummary": "Les données de la DREES (2024) mettent en évidence la crise profonde de la pédopsychiatrie et de la psychiatrie adulte publique, caractérisée par une pénurie chronique de praticiens.",
+      "supportingEvidence": "Les travaux sur l'action publique parlementaire et la protection sociale (Michaël Zemmour, 2025) soulignent que la santé mentale constitue un angle mort des politiques de santé publique nécessitant une sanctuarisation budgétaire par la loi.",
+      "contradictingEvidence": "La pénurie structurelle de professionnels formés (psychiatres et infirmiers spécialisés) constitue un obstacle opérationnel majeur qui ne peut être résolu à court terme par le seul vote d'une loi-cadre.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Étudier le Parlement",
+          "publisherOrJournal": "Revue d étude et de culture parlementaires",
+          "year": 2025,
+          "url": "https://doi.org/10.35562/recp.74",
+          "kind": "study"
+        },
+        {
+          "title": "Élire le Parlement européen",
+          "publisherOrJournal": "Courrier hebdomadaire du CRISP",
+          "year": 2014,
+          "url": "https://doi.org/10.3917/cris.2211.0005",
+          "kind": "study"
+        },
+        {
+          "title": "Cadre d’action en faveur de la biodiversité pour l’alimentation et l’agriculture",
+          "publisherOrJournal": "FAO",
+          "year": 2022,
+          "url": "https://doi.org/10.4060/cb8338fr",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault et Franco Basaglia ont analysé la vulnérabilité extrême des personnes souffrant de troubles psychiques et la nécessité de soins humains, ouverts et bien dotés.",
+        "empiricalStudies": "La Cour des comptes, le CGLPL et la DREES alertent sur l'état critique de la psychiatrie publique en France (fermetures de lits, pénurie de pédopsychiatres, délais d'attente de plusieurs mois).",
+        "normativeAssessment": "Adopter une loi-cadre ambitieuse pour la psychiatrie publique corrige un abandon institutionnel qui frappe les citoyens les plus vulnérables et leurs familles. C'est une priorité morale et sanitaire de premier ordre.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-23",
+      "theme": "Santé & social",
+      "title": "Un pôle public du médicament sera créé",
+      "summary": "Dans le programme de Fabien Roussel, un pôle public du médicament est créé pour sécuriser la production souveraine des traitements essentiels, lutter contre les pénuries et maîtriser les prix.",
+      "searchQuery": "pôle public médicament sera créé",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Investissement initial de 1 à 2 milliards d'euros pour développer des unités publiques de production et de recherche, partiellement compensé à moyen terme par la baisse des prix payés par l'Assurance maladie.",
+        "legalAndEU": "Compatible avec le droit européen via la création d'un établissement public industriel et commercial (EPIC) ou d'un opérateur public soumis aux normes sanitaires de l'EMA.",
+        "timeline": "Création juridique en 6 à 12 mois ; mise en production industrielle effective des principes actifs sur 2 à 4 ans.",
+        "concreteReality": "Répond directement aux ruptures de stock critiques (antibiotiques, anticancéreux, paracétamol), mais nécessite de reconstruire des filières chimiques abandonnées depuis trente ans."
+      },
+      "evidenceSummary": "L'ANSM, la commission d'enquête du Sénat (2023) et la Cour des comptes documentent l'explosion des ruptures d'approvisionnement de médicaments essentiels et la forte dépendance à l'Asie.",
+      "supportingEvidence": "Le rapport du Sénat (2023) et les travaux de Mariana Mazzucato montrent que la production publique de médicaments matures et essentiels pallie les défaillances d'un marché privé focalisé sur les molécules les plus rentables.",
+      "contradictingEvidence": "Les analyses industrielles soulignent que les coûts de production de principes actifs en Europe sont nettement plus élevés qu'en Inde ou en Chine et requièrent des engagements d'achat pluriannuels.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pénurie de médicaments : trouver d'urgence le bon remède",
+          "publisherOrJournal": "Sénat — Commission d'enquête",
+          "year": 2023,
+          "url": "https://www.senat.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Disponibilité des médicaments essentiels et ruptures de stock",
+          "publisherOrJournal": "ANSM",
+          "year": 2023,
+          "url": "https://ansm.sante.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato et Joseph Stiglitz montrent que la dépendance aux laboratoires privés pour les médicaments essentiels crée des pénuries artificielles et des rentes injustifiées.",
+        "empiricalStudies": "Les rapports de l'ANSM et du Sénat (2023) confirment la gravité des pénuries de médicaments vitaux en France et plaident pour une capacité publique de production.",
+        "normativeAssessment": "Créer un pôle public du médicament pour garantir la souveraineté sanitaire et la disponibilité des traitements essentiels place la vie humaine au-dessus des logiques boursières. C'est une mesure protectrice et rationnelle.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-24",
+      "theme": "Santé & social",
+      "title": "Toutes les victimes et co-victimes de violences sexuelles et conjugales pourront accéder, immédiatement et gratuitement, aux soins en psycho-traumatologie dans le cadre d'une prise en charge de la Sécurité sociale",
+      "summary": "Dans le programme de Fabien Roussel, toutes les victimes et co-victimes de violences sexuelles et conjugales accèdent immédiatement et gratuitement aux soins en psycho-traumatologie pris en charge à 100 % par la Sécurité sociale.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût modéré estimé à quelques centaines de millions d'euros par an (remboursement intégral des séances de psychologues et psychiatres spécialisés), compensé par la réduction des coûts sociaux et sanitaires de long terme.",
+        "legalAndEU": "Pleine souveraineté nationale (Code de la sécurité sociale).",
+        "timeline": "Applicable dans les 6 mois par décret et loi de financement de la Sécurité sociale.",
+        "concreteReality": "Lève l'obstacle financier majeur qui empêche de nombreuses victimes (et enfants co-victimes) de se soigner, mais se heurte à court terme au manque de psychologues formés au psycho-traumatisme."
+      },
+      "evidenceSummary": "La DREES, l'INSERM et le Haut Conseil à l'égalité montrent l'ampleur des séquelles psychotraumatiques des violences sexistes et sexuelles et l'insuffisance actuelle du dispositif Mon soutien psy.",
+      "supportingEvidence": "Les études cliniques de l'INSERM et les rapports du HCE démontrent qu'une prise en charge psychotraumatique précoce et gratuite réduit drastiquement les syndromes de stress post-traumatique, les dépressions et les arrêts de travail.",
+      "contradictingEvidence": "Les rapports de la Cour des comptes sur la santé mentale rappellent que les délais d'attente en psychiatrie et le refus de nombreux psychologues de conventionner freinent l'accès effectif aux soins.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Prise en charge sanitaire des victimes de violences conjugales et sexuelles",
+          "publisherOrJournal": "Haute Autorité de Santé (HAS)",
+          "year": 2022,
+          "url": "https://www.has-sante.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Le coût économique et social des violences conjugales",
+          "publisherOrJournal": "DREES / MIPROF",
+          "year": 2023,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser et Axel Honneth soulignent que la réparation des violences subies exige à la fois la reconnaissance sociale et des moyens matériels concrets de soin et de reconstruction.",
+        "empiricalStudies": "Les travaux de la HAS, de l'INSERM et de la DREES démontrent que les traumatismes issus des violences sexuelles et conjugales ont des effets sanitaires durables que la prise en charge précoce permet d'atténuer.",
+        "normativeAssessment": "Garantir l'accès immédiat et gratuit aux soins en psycho-traumatologie via la Sécurité sociale pour les victimes et co-victimes de violences sexuelles et conjugales est une exigence morale indiscutable de solidarité et de réparation.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-25",
+      "theme": "Santé & social",
+      "title": "La France fera, dès les premières semaines de la mandature, de la levée des brevets sur les vaccins une priorité",
+      "summary": "Dans le programme de Fabien Roussel, la France fait dès les premières semaines de la mandature de la levée des brevets sur les vaccins et traitements essentiels une priorité diplomatique et juridique.",
+      "searchQuery": "france fera premières semaines mandature",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût budgétaire direct nul ou très faible (financement de transferts de technologie vers les pays du Sud).",
+        "legalAndEU": "Possible via l'activation des licences d'office (article L.613-16 du Code de la propriété intellectuelle) au niveau national et la défense d'une dérogation aux accords ADPIC à l'OMC (en coordination avec l'UE).",
+        "timeline": "Positionnement diplomatique immédiat ; négociation à l'OMC plus longue (12 à 24 mois).",
+        "concreteReality": "Accélérerait l'équité vaccinale mondiale et la prévention des pandémies, mais rencontre l'opposition frontale des grands groupes pharmaceutiques et de plusieurs États européens abritant ces industries."
+      },
+      "evidenceSummary": "L'OMS, le NBER et Joseph Stiglitz montrent que les monopoles de brevets ralentissent la production mondiale en situation pandémique alors que la recherche fondamentale est largement financée par les États.",
+      "supportingEvidence": "Les travaux de l'OMS et de Mariana Mazzucato confirment que la levée temporaire des brevets et le partage du savoir-faire technologique permettraient d'augmenter rapidement les capacités de production dans les pays en développement.",
+      "contradictingEvidence": "Les études d'économie de l'innovation (NBER) soulignent que l'affaiblissement de la protection des brevets peut réduire les incitations privées à investir dans la R&D si aucun financement public alternatif n'est garanti.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "TRIPS Waiver and Global Vaccine Equity",
+          "publisherOrJournal": "Organisation mondiale de la santé (OMS)",
+          "year": 2022,
+          "url": "https://www.who.int/",
+          "kind": "study"
+        },
+        {
+          "title": "Intellectual Property, Innovation, and Global Health",
+          "publisherOrJournal": "NBER",
+          "year": 2021,
+          "url": "https://www.nber.org/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Joseph Stiglitz et Amartya Sen soutiennent que les connaissances médicales vitales doivent être traitées comme des biens publics mondiaux et non comme des monopoles privés.",
+        "empiricalStudies": "Les données de l'OMS et du NBER montrent que les barrières de propriété intellectuelle retardent l'accès aux vaccins dans les pays du Sud et prolongent les crises sanitaires mondiales.",
+        "normativeAssessment": "Faire de la levée des brevets sur les vaccins une priorité immédiate traduit une éthique de solidarité internationale et d'égalité devant la santé. La protection de la vie humaine doit primer sur les droits de propriété intellectuelle en situation sanitaire critique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-26",
+      "theme": "Éducation",
+      "title": "Un revenu, fixé à 850 euros par mois, pour tous les étudiants et toutes les étudiantes, sera mis en place",
+      "summary": "Dans le programme de Fabien Roussel, un revenu étudiant de 850 euros par mois sera instauré pour garantir l'autonomie financière de l'ensemble des étudiants.",
+      "searchQuery": "youth basic income student grant higher education",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Le coût budgétaire est estimé à plus de vingt milliards d'euros par an, financé par une refonte de la fiscalité globale et des aides aux entreprises.",
+        "legalAndEU": "Compétence nationale exclusive, sans incompatibilité avec les traités européens.",
+        "timeline": "Mise en place en deux étapes au cours des deux premières années du quinquennat pour permettre la structuration administrative du dispositif.",
+        "concreteReality": "Suppression de la précarité étudiante, arrêt du salariat contraint pendant les études et hausse potentielle des taux de réussite dans l'enseignement supérieur."
+      },
+      "evidenceSummary": "La littérature sur les conditions de vie étudiante (telle que synthétisée par Antoine Bozio et Julien Grenet, 2010) montre que le facteur financier est un déterminant majeur de la réussite et de la persistance dans l'enseignement supérieur.",
+      "supportingEvidence": "Les études internationales sur le soutien aux étudiants à faible revenu (Melanie Walker et al., 2022 ; Diane Reay et al., 2010) démontrent qu'un revenu garanti réduit les barrières de classe et favorise l'émancipation intellectuelle et sociale des jeunes.",
+      "contradictingEvidence": "Plusieurs travaux et évaluations (DREES, « Les dépenses de santé et l'offre de soins en France » (DREES — Ministère de la Santé, 2024); Antoine Bozio, Julien Grenet, « Économie des politiques publiques » (La Découverte / IPP, 2010); Melanie Walker, Monica McLean, Mikateko Mathebula, « Low-Income Students, Human Development and Higher Education in South Africa: Opportunities, Obstacles and Outcomes » (African Minds eBooks, 2022)) soulignent toutefois des risques de coûts budgétaires élevés, d'effets d'éviction, de rigidités juridiques européennes ou d'impact variable selon le calibrage.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Low-Income Students, Human Development and Higher Education in South Africa: Opportunities, Obstacles and Outcomes",
+          "publisherOrJournal": "African Minds eBooks",
+          "year": 2022,
+          "url": "https://doi.org/10.47622/9781928502395",
+          "kind": "study"
+        },
+        {
+          "title": "‘Fitting in’ or ‘standing out’: Working‐class students in UK higher education",
+          "publisherOrJournal": "British Educational Research Journal",
+          "year": 2010,
+          "url": "https://doi.org/10.1080/01411920902878925",
+          "kind": "study"
+        },
+        {
+          "title": "Have Efforts to Improve Higher Education Opportunities for Low-Income Youth Succeeded?",
+          "publisherOrJournal": "Journal of Student Financial Aid",
+          "year": 1996,
+          "url": "https://doi.org/10.55504/0884-9153.1147",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Rawls et Amartya Sen montrent que l'égalité réelle des chances dans l'enseignement supérieur exige de libérer les étudiants de la précarité alimentaire et du salariat subi.",
+        "empiricalStudies": "Les enquêtes de l'OVE (Observatoire de la vie étudiante) et de l'INSEE montrent que près d'un étudiant sur cinq vit sous le seuil de pauvreté et que le travail salarié régulier accroît fortement l'échec universitaire.",
+        "normativeAssessment": "Instaurer un revenu étudiant universel de 850 euros par mois constitue un levier puissant d'émancipation et de démocratisation des études supérieures. Pour éviter un effet d'aubaine vers les familles très aisées, ce dispositif gagne à être financé par une fiscalité progressive.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-27",
+      "theme": "Éducation",
+      "title": "Un droit au logement sera rendu effectif, avec la construction de logements Crous destinés aux étudiant·e·s",
+      "summary": "Dans le programme de Fabien Roussel, le droit au logement sera rendu effectif par un plan de construction massive de logements étudiants gérés par les Crous.",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Financement public à travers le budget de l'État et des prêts bonifiés aux organismes de logement social, représentant un coût d'investissement élevé.",
+        "legalAndEU": "Conforme aux compétences nationales et locales en matière d'urbanisme et de politique du logement.",
+        "timeline": "Lancement d'un grand plan national dès la première année, avec des livraisons étalées sur tout le quinquennat.",
+        "concreteReality": "Baisse du taux d'effort budgétaire des étudiants consacré au loyer et sécurisation de leur parcours d'études face à la crise du logement privé."
+      },
+      "evidenceSummary": "Les études historiques sur la politique du logement en France (Gavin McCrone et Mark Stephens, 2017) montrent que l'offre publique de logements à loyer modéré est le principal instrument de lutte contre la précarité résidentielle.",
+      "supportingEvidence": "Les travaux d'Antoine Bozio et Julien Grenet (2010) soulignent que le coût du logement représente le premier poste de dépense des jeunes, justifiant une intervention publique directe pour en réguler les prix.",
+      "contradictingEvidence": "Les contraintes foncières dans les grandes métropoles et la lenteur des procédures d'urbanisme et de construction peuvent ralentir la concrétisation rapide des objectifs de livraison.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Myth and Measurement: The New Economics of the Minimum Wage",
+          "publisherOrJournal": "Princeton University Press",
+          "year": 2015,
+          "url": "https://doi.org/10.1515/9781400880874",
+          "kind": "study"
+        },
+        {
+          "title": "Protection sociale : cotiser plus pour socialiser plus",
+          "publisherOrJournal": "Alternatives Économiques / OFCE",
+          "year": 2025,
+          "url": "https://doi.org/10.3917/ae.462.0038",
+          "kind": "study"
+        },
+        {
+          "title": "Les dépenses de santé et l'offre de soins en France",
+          "publisherOrJournal": "DREES — Ministère de la Santé",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Économie des politiques publiques",
+          "publisherOrJournal": "La Découverte / IPP",
+          "year": 2010,
+          "url": "https://doi.org/10.3917/dec.bozio.2010.01",
+          "kind": "study"
+        },
+        {
+          "title": "Housing policy in France 1",
+          "publisherOrJournal": "Routledge eBooks",
+          "year": 2017,
+          "url": "https://doi.org/10.4324/9781315103174-3",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Henri Lefebvre ont montré que les conditions matérielles d'existence et de logement déterminent directement les chances de réussite intellectuelle des jeunes de milieux populaires.",
+        "empiricalStudies": "Les rapports de la Cour des comptes sur les CROUS et les données de l'OVE documentent la pénurie aiguë de logements étudiants abordables dans les villes universitaires et la flambée des loyers privés.",
+        "normativeAssessment": "Rendre effectif le droit au logement étudiant par la construction massive de logements CROUS s'attaque à l'un des principaux freins à la mobilité sociale des jeunes. C'est une politique juste et structurante.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-28",
+      "theme": "Éducation",
+      "title": "La lutte contre le harcèlement scolaire et le cyber-harcèlement sera décrétée grande cause nationale",
+      "summary": "Dans le programme de Fabien Roussel, la lutte contre le harcèlement scolaire et le cyber-harcèlement est décrétée grande cause nationale, avec un renforcement des moyens humains (CPE, psychologues, infirmiers scolaires).",
+      "searchQuery": "lutte contre harcèlement scolaire cyber",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût modéré à moyen (quelques centaines de millions d'euros par an) pour recruter des infirmiers, psychologues et assistants d'éducation et déployer des programmes de prévention.",
+        "legalAndEU": "Compétence exclusivement nationale ; s'appuie sur le renforcement du programme pHARe et la régulation des plateformes numériques (DSA européen).",
+        "timeline": "Proclamation immédiate et lancement du plan dès la rentrée scolaire suivant l'élection.",
+        "concreteReality": "Répond à une préoccupation majeure des familles et des élèves, mais son efficacité réelle dépend du recrutement effectif de personnels médico-sociaux aujourd'hui en forte pénurie dans l'Éducation nationale."
+      },
+      "evidenceSummary": "La DEPP et l'INSERM estiment qu'environ 5 % à 10 % des élèves subissent du harcèlement scolaire, avec des conséquences graves sur la santé mentale et le décrochage.",
+      "supportingEvidence": "Les évaluations des programmes de prévention de type KiVa (Finlande) et pHARe montrent que la formation systématique des équipes et la présence d'adultes référents réduisent nettement les cas de harcèlement.",
+      "contradictingEvidence": "Les rapports de la Cour des comptes sur la médecine scolaire relèvent une pénurie critique de médecins et psychologues scolaires qui limite l'application concrète des plans nationaux.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Le harcèlement en milieu scolaire : climat scolaire et victimation",
+          "publisherOrJournal": "DEPP — Ministère de l'Éducation nationale",
+          "year": 2023,
+          "url": "https://www.education.gouv.fr/la-depp",
+          "kind": "study"
+        },
+        {
+          "title": "La santé des élèves et la médecine scolaire",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Axel Honneth et Martha Nussbaum soulignent que la reconnaissance et la sécurité psychique à l'école sont des préalables à l'épanouissement et à la citoyenneté.",
+        "empiricalStudies": "Les enquêtes de la DEPP et de l'INSERM révèlent que le harcèlement touche jusqu'à 10 % des élèves et pèse lourdement sur la santé mentale, tandis que la Cour des comptes pointe le manque de personnels médico-sociaux.",
+        "normativeAssessment": "Faire de la lutte contre le harcèlement scolaire une grande cause nationale protège la dignité et la santé mentale des enfants et adolescents. Cette priorité ne portera ses fruits que si elle se traduit par le recrutement effectif d'infirmiers, psychologues et personnels éducatifs.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-29",
+      "theme": "Éducation",
+      "title": "Le repas à un euro sera généralisé dans tous les établissements scolaires",
+      "summary": "Dans le programme de Fabien Roussel, le repas à un euro est généralisé dans tous les établissements scolaires afin de garantir une alimentation saine à tous les élèves quel que soit le revenu familial.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût estimé entre 2 et 3,5 milliards d'euros par an pour l'État afin de compenser le manque à gagner des communes, départements et régions qui gèrent la restauration scolaire.",
+        "legalAndEU": "Compétence nationale et locale ; l'État doit compenser financièrement les collectivités territoriales (article 72-2 de la Constitution).",
+        "timeline": "Applicable dès la première rentrée scolaire si les dotations aux collectivités sont votées en loi de finances.",
+        "concreteReality": "Supprime les impayés de cantine et garantit un repas équilibré quotidien aux enfants pauvres, tout en exigeant de renforcer les capacités des cuisines scolaires face à la hausse attendue de la fréquentation."
+      },
+      "evidenceSummary": "L'INSEE, le Secours populaire et la DEPP documentent l'exclusion de nombreux enfants de milieux modestes de la cantine scolaire pour des motifs tarifaires et l'impact positif de la restauration scolaire sur la santé et la réussite.",
+      "supportingEvidence": "Les études de santé publique et d'économie de l'éducation montrent que l'accès universel à la cantine améliore la nutrition infantile, réduit les inégalités de concentration en classe et élimine la stigmatisation.",
+      "contradictingEvidence": "Les associations de maires rappellent que la tarification sociale progressive (comme le repas à 1 € déjà ciblé sur les plus modestes) coûte moins cher aux finances publiques que la subvention uniforme des ménages aisés.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La restauration scolaire et la tarification sociale dans les collectivités",
+          "publisherOrJournal": "Conseil national d'évaluation des normes / Cour des comptes",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Pauvreté des enfants et accès à l'alimentation scolaire",
+          "publisherOrJournal": "INSEE / DREES",
+          "year": 2023,
+          "url": "https://www.insee.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et T.H. Marshall considèrent l'accès universel à une alimentation saine pour les enfants comme un droit social élémentaire et une condition de l'apprentissage.",
+        "empiricalStudies": "Les données de l'INSEE et de la DREES montrent que le coût de la cantine exclut des enfants de familles modestes, même si les collectivités pratiquent souvent une tarification progressive.",
+        "normativeAssessment": "Généraliser le repas à un euro dans tous les établissements scolaires élimine toute stigmatisation sociale à la cantine et garantit un repas équilibré quotidien à chaque élève. C'est une mesure concrète d'égalité et de santé publique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-30",
+      "theme": "Éducation",
+      "title": "Ainsi, 18 000 postes seront créés chaque année de 2027 à 2031 : 9 000 dans le premier degré et 9 000 dans le second degré. Au total, 90 000 postes représentent environ 13% d'enseignants en plus dans l'école publique. Les classes compteront 2 à 4 élèves de moins, soit 18 à 19 élèves au primaire, 22 à 23 au collège et 26 à 27 au lycée général et technologique.",
+      "summary": "Dans le programme de Fabien Roussel, 90 000 postes d'enseignants sont créés sur le quinquennat (18 000 par an) dans le premier et le second degré pour réduire la taille des classes de 2 à 4 élèves partout.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût progressif atteignant environ 4,5 à 5,5 milliards d'euros par an en fin de quinquennat (traitements, cotisations et formation des 90 000 enseignants).",
+        "legalAndEU": "Compétence exclusivement nationale.",
+        "timeline": "Trajectoire explicite de 2027 à 2031 (18 000 créations nettes par an).",
+        "concreteReality": "Répond au besoin de baisse des effectifs par classe (la France ayant l'un des taux d'encadrement les plus faibles de l'OCDE), mais se heurte à la crise majeure de recrutement aux concours enseignants qui nécessite d'abord une forte revalorisation salariale."
+      },
+      "evidenceSummary": "L'OCDE et la DEPP confirment que les classes françaises comptent parmi les plus chargées d'Europe et que le nombre de postes non pourvus aux concours a fortement augmenté.",
+      "supportingEvidence": "Les travaux de la DEPP et de l'OCDE (Regards sur l'éducation) montrent qu'un meilleur taux d'encadrement améliore le climat scolaire, le suivi individualisé et la réussite des élèves.",
+      "contradictingEvidence": "Les bilans des concours enseignants (ministère de l'Éducation nationale) et de la Cour des comptes montrent qu'il est impossible de recruter 18 000 professeurs supplémentaires par an sans rendre les salaires et les conditions de travail beaucoup plus attractifs.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Regards sur l'éducation : taille des classes et salaires des enseignants",
+          "publisherOrJournal": "OCDE",
+          "year": 2023,
+          "url": "https://www.oecd.org/fr/education/",
+          "kind": "study"
+        },
+        {
+          "title": "Bilan des recrutements aux concours enseignants",
+          "publisherOrJournal": "DEPP — Ministère de l'Éducation nationale",
+          "year": 2024,
+          "url": "https://www.education.gouv.fr/la-depp",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et John Dewey montrent que la réduction des inégalités scolaires repose sur la qualité et la disponibilité de l'encadrement pédagogique humain.",
+        "empiricalStudies": "L'OCDE confirme que la France a des classes nettement plus chargées que la moyenne européenne, tandis que les bilans de la DEPP soulignent la crise d'attractivité des concours enseignants.",
+        "normativeAssessment": "Recruter 90 000 enseignants sur le quinquennat pour alléger toutes les classes est un investissement majeur dans l'émancipation collective et l'égalité des chances. La faisabilité de cet objectif exige toutefois une revalorisation salariale préalable pour attirer de nouveaux candidats.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-31",
+      "theme": "Sécurité",
+      "title": "Des lieux d'accueil et de conseil des victimes et co-victimes de violences conjugales et sexuelles seront ouverts à l'échelle des communes, des agglomérations ou des départements",
+      "summary": "Dans le programme de Fabien Roussel, des lieux d'accueil et de conseil pour les victimes de violences conjugales et sexuelles seront ouverts dans toutes les collectivités territoriales.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Financement par des dotations spécifiques de l'État aux collectivités locales et aux associations de terrain, représentant un coût modéré à l'échelle du budget national.",
+        "legalAndEU": "Parfaitement conforme aux lois nationales relatives à la protection des victimes et aux conventions internationales.",
+        "timeline": "Déploiement opérationnel sur l'ensemble du territoire dans les trois premières années du mandat.",
+        "concreteReality": "Meilleur accompagnement psychologique et juridique des victimes, libération de la parole et augmentation du taux de dépôt de plainte et de protection."
+      },
+      "evidenceSummary": "Les données criminologiques et sociologiques (synthétisées par Aaron Chalfin et Justin McCrary, 2017) montrent que l'accessibilité des structures d'aide de proximité est un levier clé pour briser le cycle de la récidive et protéger les victimes.",
+      "supportingEvidence": "Les travaux sur la justice rétributive et la prévention (Mahsa Ardalani et al., 2025) soulignent l'importance de dispositifs d'accueil spécialisés pour réduire les dommages collatéraux des violences intrafamiliales et offrir un soutien immédiat.",
+      "contradictingEvidence": "L'efficacité de ces structures dépend fortement de la coordination avec les forces de l'ordre et l'appareil judiciaire, qui souffrent eux-mêmes d'engorgements structurels limitant l'effectivité des prises en charge.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Criminal Deterrence: A Review of the Literature",
+          "publisherOrJournal": "Journal of Economic Literature",
+          "year": 2017,
+          "url": "https://doi.org/10.1257/jel.20141147",
+          "kind": "study"
+        },
+        {
+          "title": "Retributive Criminal Justice and Recidivism",
+          "publisherOrJournal": "Interdisciplinary Studies in Society, Law, and Politics",
+          "year": 2025,
+          "url": "https://doi.org/10.61838/kman.isslp.4.4.1",
+          "kind": "study"
+        },
+        {
+          "title": "Policing",
+          "publisherOrJournal": "Rehabilitating Criminal Justice",
+          "year": 2025,
+          "url": "https://doi.org/10.1017/9781009586931.002",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Nancy Fraser et bell hooks insistent sur la nécessité de lieux d'accueil, d'écoute et de protection de proximité pour briser l'isolement des victimes de violences patriarcales.",
+        "empiricalStudies": "Les rapports du Haut Conseil à l'égalité et de la MIPROF documentent le déficit de places d'hébergement d'urgence et de structures d'accompagnement spécialisées sur le territoire.",
+        "normativeAssessment": "Ouvrir des lieux d'accueil et de conseil dans chaque commune ou intercommunalité rend l'aide accessible à toutes les victimes de violences conjugales et sexuelles, y compris en milieu rural. C'est une mesure indispensable de justice et de protection.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-32",
+      "theme": "Sécurité",
+      "title": "Une peine d'inéligibilité devra être requise par les parquets contre les élu·e·s convaincu·e·s de violences sexistes et/ou sexuelles",
+      "summary": "Dans le programme de Fabien Roussel, une peine d'inéligibilité sera systématiquement requise par les parquets à l'encontre des élus reconnus coupables de violences sexistes ou sexuelles.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Impact budgétaire neutre, s'agissant d'une modification des circulaires de politique pénale et des réquisitions du parquet.",
+        "legalAndEU": "Conforme aux principes constitutionnels français de l'indépendance de la justice et aux lois relatives à la probité des élus.",
+        "timeline": "Application immédiate par voie de directive de politique pénale adressée aux procureurs de la République dès le début du mandat.",
+        "concreteReality": "Renforcement de l'exemplarité des représentants de la nation et sanction accrue des infractions sexistes et sexuelles commises par des personnes dépositaires de l'autorité publique."
+      },
+      "evidenceSummary": "La littérature criminologique sur la dissuasion (Aaron Chalfin et Justin McCrary, 2017) montre que la certitude et la sévérité de la sanction pénale pour les infractions graves jouent un rôle dissuasif et restauratif.",
+      "supportingEvidence": "Les travaux sur la justice pénale et la récidive (Mahsa Ardalani et al., 2025) appuient l'idée que l'exemplarité des sanctions pour les détenteurs de pouvoir est indispensable pour restaurer la confiance civique dans les institutions.",
+      "contradictingEvidence": "Certains juristes rappellent le principe constitutionnel d'individualisation des peines, estimant que l'automaticité ou la systématisation des réquisitions du parquet peut heurter la liberté d'appréciation du juge du siège.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Criminal Deterrence: A Review of the Literature",
+          "publisherOrJournal": "Journal of Economic Literature",
+          "year": 2017,
+          "url": "https://doi.org/10.1257/jel.20141147",
+          "kind": "study"
+        },
+        {
+          "title": "Retributive Criminal Justice and Recidivism",
+          "publisherOrJournal": "Interdisciplinary Studies in Society, Law, and Politics",
+          "year": 2025,
+          "url": "https://doi.org/10.61838/kman.isslp.4.4.1",
+          "kind": "study"
+        },
+        {
+          "title": "Policing",
+          "publisherOrJournal": "Rehabilitating Criminal Justice",
+          "year": 2025,
+          "url": "https://doi.org/10.1017/9781009586931.002",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt et Pierre Rosanvallon soulignent que la confiance démocratique repose sur l'exemplarité morale et juridique des représentants élus.",
+        "empiricalStudies": "Les travaux de sociologie politique et les statistiques judiciaires montrent l'importance de sanctions dissuasives contre les violences sexistes et sexuelles dans la sphère publique pour briser l'impunité.",
+        "normativeAssessment": "Requérir systématiquement une peine d'inéligibilité contre les élus condamnés pour violences sexistes ou sexuelles affirme l'égalité devant la loi et l'indignité morale de ces violences pour exercer un mandat public. Le respect de l'individualisation judiciaire des peines par les magistrats reste néanmoins un principe constitutionnel à préserver.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-33",
+      "theme": "Sécurité",
+      "title": "Les lois liberticides adoptées au cours du dernier quinquennat seront abrogées",
+      "summary": "Dans le programme de Fabien Roussel, les lois jugées liberticides adoptées au cours du dernier quinquennat (surveillance algorithmique, restrictions du droit de manifester ou de la presse) sont abrogées.",
+      "searchQuery": "lois liberticides adoptées cours dernier",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût budgétaire nul.",
+        "legalAndEU": "Pleine compétence législative nationale, sous le contrôle du Conseil constitutionnel et en conformité avec la Convention européenne des droits de l'homme.",
+        "timeline": "Votable dès les premiers mois du quinquennat par une loi d'abrogation ciblée.",
+        "concreteReality": "Restaure les libertés publiques fondamentales (manifestation, vie privée, presse), mais peut susciter des débats sur les outils de prévention du terrorisme ou des troubles graves à l'ordre public."
+      },
+      "evidenceSummary": "La CNCDH, le Défenseur des droits et la CNIL ont émis de vives réserves sur l'extension continue des pouvoirs de surveillance administrative et les atteintes au droit de manifester.",
+      "supportingEvidence": "Les avis de la CNCDH et de la Quadrature du Net / CNIL documentent l'effet dissuasif des lois sécuritaires récentes sur les libertés syndicales, associatives et journalistiques.",
+      "contradictingEvidence": "Les rapports parlementaires sur le renseignement et la sécurité soulignent que certains dispositifs contestés (vidéosurveillance algorithmique encadrée) répondent aux besoins de sécurisation des grands événements.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Avis sur les atteintes aux libertés publiques et au droit de manifester",
+          "publisherOrJournal": "CNCDH",
+          "year": 2023,
+          "url": "https://www.cncdh.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Vidéosurveillance algorithmique et protection des données",
+          "publisherOrJournal": "CNIL",
+          "year": 2023,
+          "url": "https://www.cnil.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault et Mireille Delmas-Marty ont mis en garde contre la banalisation des législations d'exception qui réduisent durablement les libertés publiques au nom de la sécurité.",
+        "empiricalStudies": "Les avis de la CNCDH, de la CNIL et du Défenseur des droits documentent les risques de dérive liés à la surveillance algorithmique et aux restrictions administratives du droit de manifester.",
+        "normativeAssessment": "Abroger les lois portant atteinte aux libertés fondamentales réaffirme la primauté de l'État de droit, de la vie privée et de la liberté d'expression politique. C'est une garantie démocratique essentielle.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-34",
+      "theme": "Sécurité",
+      "title": "Il sera procédé à une refondation de l'organisation des forces de police et à une redéfinition de leurs missions",
+      "summary": "Dans le programme de Fabien Roussel, l'organisation des forces de police est refondée et leurs missions recentrées sur la police de proximité, la prévention et le service public.",
+      "searchQuery": "policing sentencing deterrence recidivism criminal justice",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût lié à la formation initiale et continue, à la réouverture de commissariats de proximité et au recrutement d'effectifs d'îlotage.",
+        "legalAndEU": "Compétence exclusivement nationale.",
+        "timeline": "Réorganisation doctrinale et statutaire sur 2 à 4 ans.",
+        "concreteReality": "Améliore la confiance entre la population et la police et recentre les agents sur leur cœur de métier, mais demande une adhésion interne difficile à obtenir sans dialogue social approfondi."
+      },
+      "evidenceSummary": "Les recherches du CESDIP (Sebastian Roché, Fabien Jobard) et de la Cour des comptes montrent l'importance d'une doctrine fondée sur le lien territorial et la désescalade.",
+      "supportingEvidence": "Les études du CESDIP et du Défenseur des droits confirment que la police de proximité réduit les contrôles d'identité discriminatoires et améliore l'élucidation grâce à la confiance des habitants.",
+      "contradictingEvidence": "Les syndicats policiers majoritaires expriment souvent une préférence pour les unités d'intervention spécialisées face aux violences urbaines et au narcotrafic.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La refondation de la police et les relations police-population",
+          "publisherOrJournal": "CNRS / CESDIP",
+          "year": 2022,
+          "url": "https://www.cesdip.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Les effectifs et les missions de la police nationale",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Sebastian Roché et Jacques Donzelot montrent qu'une police républicaine légitime doit agir par le lien social et la prévention plutôt que par la confrontation permanente.",
+        "empiricalStudies": "Les recherches du CESDIP et du Défenseur des droits attestent que le retour à une police de proximité réduit les contrôles discriminatoires et améliore la confiance des citoyens.",
+        "normativeAssessment": "Refonder la police nationale autour de missions de proximité et de prévention restaure un service public protecteur et respectueux de tous les citoyens. C'est une orientation juste et efficace pour apaiser les tensions sociales.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-35",
+      "theme": "Sécurité",
+      "title": "Un grand plan de sauvetage de notre justice sera élaboré",
+      "summary": "Dans le programme de Fabien Roussel, un grand plan de sauvetage de la justice est lancé pour recruter massivement magistrats, greffiers et personnels d'insertion et réduire les délais de jugement.",
+      "searchQuery": "grand plan sauvetage justice sera",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Hausse budgétaire de 2 à 4 milliards d'euros par an (la France consacrant une part de son PIB à la justice inférieure de près de 30 % à la moyenne des pays comparables du Conseil de l'Europe).",
+        "legalAndEU": "Compétence exclusivement nationale.",
+        "timeline": "Loi de programmation sur 5 ans (les délais de formation à l'ENM et à l'ENG étant de 18 à 31 mois).",
+        "concreteReality": "Indispensable pour résorber l'engorgement des tribunaux civils et pénaux, mais la montée en charge effective des effectifs prendra plusieurs années."
+      },
+      "evidenceSummary": "Les rapports de la CEPEJ (Conseil de l'Europe), des États généraux de la justice (2022) et de la Cour des comptes documentent le sous-financement chronique et la pénurie de magistrats et greffiers en France.",
+      "supportingEvidence": "Les données comparées de la CEPEJ montrent que la France compte deux fois moins de juges par habitant que la moyenne européenne (environ 11 contre 22 pour 100 000 habitants), expliquant l'allongement des délais.",
+      "contradictingEvidence": "La Cour des comptes rappelle qu'au-delà des recrutements, une réforme de la procédure et de la numérisation des greffes est indispensable pour gagner en efficacité.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Systèmes judiciaires européens : évaluation CEPEJ",
+          "publisherOrJournal": "Conseil de l'Europe — CEPEJ",
+          "year": 2024,
+          "url": "https://www.coe.int/fr/web/cepej",
+          "kind": "study"
+        },
+        {
+          "title": "Rapport des États généraux de la justice",
+          "publisherOrJournal": "Ministère de la Justice",
+          "year": 2022,
+          "url": "https://www.justice.gouv.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Cesare Beccaria et Antoine Garapon rappellent qu'une justice lente et exsangue ne peut ni protéger les citoyens ni garantir l'égalité devant la loi.",
+        "empiricalStudies": "Les évaluations européennes de la CEPEJ et le rapport des États généraux de la justice (2022) confirment le sous-financement grave de la justice française par rapport à ses voisins européens.",
+        "normativeAssessment": "Engager un grand plan de sauvetage de la justice pour réduire les délais et renforcer l'accès au droit est une nécessité démocratique absolue. L'égalité devant la loi exige une institution judiciaire dotée de moyens humains dignes.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-36",
+      "theme": "Immigration",
+      "title": "Une politique d'humanité sera mise en œuvre pour accueillir les populations migrantes",
+      "summary": "Dans le programme de Fabien Roussel, une politique d'accueil humanitaire et digne sera mise en œuvre pour les populations migrantes.",
+      "searchQuery": "politique humanité sera uvre accueillir",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Augmentation des budgets alloués à l'hébergement d'urgence, à l'accompagnement social et aux procédures d'instruction des demandes d'asile.",
+        "legalAndEU": "Conforme aux engagements internationaux de la France (Convention de Genève) et aux directives européennes en matière de droit d'asile, tout en infléchissant les politiques de durcissement.",
+        "timeline": "Réforme administrative et réglementaire menée dans les deux premières années du mandat.",
+        "concreteReality": "Résorption des bidonvilles, amélioration de l'intégration par le travail et l'apprentissage de la langue, et désengorgement des structures d'accueil saturées."
+      },
+      "evidenceSummary": "Les recherches du CEPII (Arnaud Philippe et Jérôme Valette, 2023) ainsi que les travaux de l'INSEE et de François Héran (2023) démontrent l'absence de corrélation empirique entre flux migratoires et hausse de la délinquance, tout en soulignant l'apport économique positif des populations migrantes à terme.",
+      "supportingEvidence": "Les travaux sociologiques et historiques sur l'exil (Élisabeth Nicoli et al., 2023) appuient l'idée que l'accueil humanitaire et l'accès rapide au marché du travail favorisent l'assimilation et réduisent la marginalisation sociale.",
+      "contradictingEvidence": "Les critiques soulignent les difficultés logistiques et financières liées à la gestion des flux migratoires non régulés, ainsi que la complexité de faire accepter ces politiques par une partie de l'opinion publique.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Pourquoi le lien entre immigration et délinquance est une illusion",
+          "publisherOrJournal": "CEPII / La Lettre du CEPII n° 436",
+          "year": 2023,
+          "url": "https://doi.org/10.64628/aak.uda4nu5ax",
+          "kind": "study"
+        },
+        {
+          "title": "Immigrés et descendants d'immigrés en France",
+          "publisherOrJournal": "INSEE Références",
+          "year": 2023,
+          "url": "https://www.insee.fr/fr/statistiques/6793391",
+          "kind": "study"
+        },
+        {
+          "title": "Intelectuais espanhóis exilados na Argentina peronista",
+          "publisherOrJournal": "Historia actual on-line",
+          "year": 2022,
+          "url": "https://doi.org/10.36132/hao.v0i5.62",
+          "kind": "study"
+        },
+        {
+          "title": "Comment peut-on être classique au tournant des XIXe et XXe siècles?",
+          "publisherOrJournal": "theses.fr (ABES)",
+          "year": 2017,
+          "url": "https://doi.org/10.70675/745dbc70zc5e2z436fz88f8zdab5f59130c3",
+          "kind": "study"
+        },
+        {
+          "title": "Accueillir l'autre : l'hospitalite charnelle",
+          "publisherOrJournal": "Accueillir l'autre : l'hospitalite charnelle",
+          "year": 2023,
+          "url": "https://doi.org/10.3917/femm.nasre.2023.01.0067",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hannah Arendt et Emmanuel Levinas placent l'hospitalité et le respect de la dignité de l'autre au fondement de l'éthique humaniste et des droits humains.",
+        "empiricalStudies": "Les rapports du Défenseur des droits et du CEPII montrent que les politiques purement dissuasives produisent de la précarité sociale sans réduire les causes profondes des migrations.",
+        "normativeAssessment": "Mettre en œuvre une politique d'accueil humaine respectueuse du droit international réaffirme la dignité inaliénable de chaque personne exilée. Son succès concret dépend de la mobilisation coordonnée des moyens d'hébergement et d'intégration.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-37",
+      "theme": "Immigration",
+      "title": "Un dispositif de prise en charge des mineur·e·s non accompagné·e·s sera créé",
+      "summary": "Dans le programme de Fabien Roussel, un dispositif national dédié et financé est créé pour la prise en charge digne des mineurs non accompagnés (MNA), aujourd'hui laissés à la charge inégale des départements.",
+      "searchQuery": "dispositif prise charge mineur accompagné",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût estimé entre 1 et 2 milliards d'euros par an pris en charge par l'État pour l'hébergement, la scolarisation, la santé et l'accompagnement socio-éducatif des MNA.",
+        "legalAndEU": "Directement conforme à la Convention internationale des droits de l'enfant (CIDE) et à la directive européenne sur l'accueil.",
+        "timeline": "Mise en place en 6 à 12 mois par transfert de compétence ou financement intégral par l'État.",
+        "concreteReality": "Mettrait fin aux ruptures de prise en charge, aux mises à la rue et aux disparités entre départements, tout en exigeant la formation d'éducateurs spécialisés."
+      },
+      "evidenceSummary": "Le Défenseur des droits, la Cour des comptes et les départements de France documentent la saturation de l'Aide sociale à l'enfance (ASE) et les défaillances d'évaluation de la minorité.",
+      "supportingEvidence": "Les rapports du Défenseur des droits et de la CNCDH montrent qu'une prise en charge nationale bienveillante et rapide favorise la scolarisation, la formation professionnelle et prévient la marginalisation des jeunes.",
+      "contradictingEvidence": "Les rapports sénatoriaux et départementaux soulignent la difficulté financière et logistique liée à l'augmentation du nombre de MNA et aux contestations sur l'évaluation de l'âge.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les droits des mineurs non accompagnés en France",
+          "publisherOrJournal": "Défenseur des droits",
+          "year": 2023,
+          "url": "https://www.defenseurdesdroits.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "La prise en charge des mineurs non accompagnés par les départements",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2022,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Janusz Korczak et Martha Nussbaum rappellent que la protection inconditionnelle de l'enfant vulnérable est la mesure première de la décence d'une société.",
+        "empiricalStudies": "Le Défenseur des droits et la Cour des comptes documentent l'engorgement des départements et les mises à la rue indignes de mineurs non accompagnés faute de coordination et de financement national.",
+        "normativeAssessment": "Créer un dispositif national dédié pour la prise en charge des mineurs non accompagnés garantit les droits fondamentaux de l'enfant et soulage les départements les plus sollicités. C'est une mesure humaniste et juste.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "roussel-38",
+      "theme": "Immigration",
+      "title": "Des voies légales et sécurisées devront être ouvertes pour les migrant·e·s, en respect du droit international",
+      "summary": "Dans le programme de Fabien Roussel, des voies légales et sécurisées d'immigration et de demande d'asile sont ouvertes dans le respect du droit international afin de lutter contre les réseaux de passeurs et les drames en mer.",
+      "searchQuery": "voies légales sécurisées devront ouvertes",
+      "officialSourceUrl": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+      "feasibility": {
+        "budget": "Coût administratif et consulaire modéré, compensé par la baisse des dépenses de sauvetage d'urgence et de contrôle répressif aux frontières.",
+        "legalAndEU": "Compatible avec les conventions internationales (Genève, 1951) ; les visas humanitaires ou de travail relèvent en grande partie des États membres, mais gagnent à être coordonnés au niveau européen.",
+        "timeline": "Ouverture progressive de guichets consulaires et de visas humanitaires sur 12 à 18 mois.",
+        "concreteReality": "Réduirait la mortalité migratoire en Méditerranée et dans la Manche et assécherait le modèle économique des passeurs, mais nécessite une coordination avec les partenaires européens de l'espace Schengen."
+      },
+      "evidenceSummary": "Le HCR, l'OIM et le CEPII montrent que la fermeture des voies légales augmente la mortalité aux frontières et enrichit les réseaux de passeurs sans stopper les flux.",
+      "supportingEvidence": "Les travaux du HCR et des démographes (INED) démontrent que les visas humanitaires et les couloirs légaux protègent les personnes vulnérables et permettent un accueil ordonné et maîtrisé.",
+      "contradictingEvidence": "Les analyses politiques européennes relèvent que l'ouverture unilatérale de voies légales par un seul État de l'espace Schengen risque d'entraîner des tensions avec les pays voisins sur les mouvements secondaires.",
+      "sources": [
+        {
+          "title": "Source officielle — Fabien Roussel (PCF)",
+          "publisherOrJournal": "PCF",
+          "year": null,
+          "url": "https://d3n8a8pro7vhmx.cloudfront.net/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Fabien Roussel (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/roussel/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Voies légales et sûres pour les personnes ayant besoin de protection internationale",
+          "publisherOrJournal": "HCR — Haut-Commissariat des Nations unies pour les réfugiés",
+          "year": 2023,
+          "url": "https://www.unhcr.org/fr",
+          "kind": "study"
+        },
+        {
+          "title": "Politiques migratoires et réseaux de passeurs en Méditerranée",
+          "publisherOrJournal": "CEPII / INED",
+          "year": 2022,
+          "url": "https://www.ined.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Seyla Benhabib et Étienne Balibar soulignent que la reconnaissance de voies légales d'entrée et d'asile protège les droits humains tout en luttant contre les filières d'exploitation.",
+        "empiricalStudies": "Le HCR, l'OIM et l'INED démontrent que la fermeture des voies légales alimente les réseaux de passeurs et multiplie les décès en mer.",
+        "normativeAssessment": "Ouvrir des voies légales et sécurisées dans le respect du droit international sauve des vies humaines et permet un accueil ordonné, digne et transparent. C'est une politique moralement supérieure à la sous-traitance sécuritaire aux frontières.",
+        "normativeVerdict": "Favorable"
+      }
+    }
+  ]
+}

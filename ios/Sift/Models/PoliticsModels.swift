@@ -3,11 +3,13 @@ import Foundation
 enum PoliticsTheme: String, Codable, CaseIterable, Identifiable, Hashable {
     case all
     case economie
-    case energie
-    case social
-    case securite
+    case institutions
+    case ecologie
     case europe
-    case sante
+    case santeSocial
+    case education
+    case securite
+    case immigration
 
     var id: String { rawValue }
 
@@ -15,11 +17,13 @@ enum PoliticsTheme: String, Codable, CaseIterable, Identifiable, Hashable {
         switch self {
         case .all: return "Tous"
         case .economie: return "Économie"
-        case .energie: return "Énergie & Climat"
-        case .social: return "Social & Retraites"
-        case .securite: return "Sécurité & Immigration"
-        case .europe: return "Europe & International"
-        case .sante: return "Éducation & Santé"
+        case .institutions: return "Institutions & société"
+        case .ecologie: return "Écologie"
+        case .europe: return "Europe"
+        case .santeSocial: return "Santé & social"
+        case .education: return "Éducation"
+        case .securite: return "Sécurité"
+        case .immigration: return "Immigration"
         }
     }
 
@@ -27,12 +31,44 @@ enum PoliticsTheme: String, Codable, CaseIterable, Identifiable, Hashable {
         switch self {
         case .all: return "square.grid.2x2"
         case .economie: return "chart.line.uptrend.xyaxis"
-        case .energie: return "leaf"
-        case .social: return "person.2"
-        case .securite: return "shield"
+        case .institutions: return "building.columns"
+        case .ecologie: return "leaf"
         case .europe: return "globe.europe.africa"
-        case .sante: return "cross.case"
+        case .santeSocial: return "cross.case"
+        case .education: return "graduationcap"
+        case .securite: return "shield"
+        case .immigration: return "person.2"
         }
+    }
+
+    static func resolve(_ raw: String) -> PoliticsTheme? {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let direct = PoliticsTheme(rawValue: trimmed) {
+            return direct
+        }
+        let normalized = trimmed
+            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+
+        for theme in PoliticsTheme.allCases where theme != .all {
+            let normalizedRaw = theme.rawValue
+                .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+            let normalizedDisplay = theme.displayName
+                .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+            if normalized == normalizedRaw || normalized == normalizedDisplay {
+                return theme
+            }
+        }
+
+        if normalized == "all" || normalized == "tous" { return .all }
+        if normalized.contains("econom") || normalized.contains("fisc") || normalized.contains("pouvoir d'achat") || normalized.contains("emploi") || normalized.contains("retrait") { return .economie }
+        if normalized.contains("institut") || normalized.contains("societ") || normalized.contains("democrat") || normalized.contains("justice") { return .institutions }
+        if normalized.contains("ecolog") || normalized.contains("climat") || normalized.contains("energ") || normalized.contains("environ") { return .ecologie }
+        if normalized.contains("europ") || normalized.contains("internation") { return .europe }
+        if normalized.contains("sant") || normalized.contains("social") || normalized.contains("solidar") || normalized.contains("logement") { return .santeSocial }
+        if normalized.contains("educat") || normalized.contains("ecole") || normalized.contains("universit") || normalized.contains("jeun") { return .education }
+        if normalized.contains("securit") || normalized.contains("police") || normalized.contains("defense") { return .securite }
+        if normalized.contains("immigr") || normalized.contains("frontiere") || normalized.contains("asile") { return .immigration }
+        return nil
     }
 }
 
@@ -75,6 +111,13 @@ struct PoliticalParty: Codable, Identifiable, Hashable {
     let proposals: [PolicyProposal]
 }
 
+struct AcademicAnalysis: Codable, Hashable {
+    let authorsAndThinkers: String
+    let empiricalStudies: String
+    let normativeAssessment: String
+    let normativeVerdict: String
+}
+
 struct PolicyProposal: Codable, Identifiable, Hashable {
     let id: String
     let theme: String
@@ -87,9 +130,10 @@ struct PolicyProposal: Codable, Identifiable, Hashable {
     let supportingEvidence: String?
     let contradictingEvidence: String?
     let sources: [PolicySource]
+    let academicAnalysis: AcademicAnalysis?
 
     var politicsTheme: PoliticsTheme? {
-        PoliticsTheme(rawValue: theme.lowercased())
+        PoliticsTheme.resolve(theme)
     }
 }
 

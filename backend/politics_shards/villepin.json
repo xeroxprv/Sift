@@ -1,0 +1,1547 @@
+{
+  "id": "villepin",
+  "name": "La France humaniste",
+  "shortName": "La France humaniste",
+  "leader": "Dominique de Villepin",
+  "spectrumLabel": "Centre",
+  "officialProgramUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+  "proposals": [
+    {
+      "id": "villepin-01",
+      "theme": "Économie",
+      "title": "En fixant par loi organique une règle pluriannuelle pour les déficits définissant une trajectoire de déficits pour les cinq années de la législature, obligeant les lois de finances annuelles à la conformité à la trajectoire et à la sincérité, sous la censure du Conseil Constitutionnel et grâce à des stabilisateurs automatiques en cas d’inaction du gouvernement lors d’un dérapage conjoncturel. En cas de nécessité une supermajorité des 3/5e doit rester capable de déroger à la trajectoire initiale.",
+      "summary": "Dominique de Villepin propose d'inscrire dans une loi organique une règle budgétaire pluriannuelle fixant une trajectoire de déficit public sur les cinq ans de la législature. Les lois de finances annuelles devraient s'y conformer sous le contrôle du Conseil constitutionnel, avec des stabilisateurs automatiques en cas de dérapage et une dérogation possible uniquement à la majorité qualifiée des trois cinquièmes.",
+      "searchQuery": "fixant organique règle pluriannuelle déficits",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "La mesure n'entraîne pas de coût budgétaire direct significatif, mais contraint fortement les marges de manœuvre fiscales et de dépense publique (plus de 160 milliards d'euros de déficit public annuel en 2024-2025). L'activation de stabilisateurs automatiques restrictifs risque d'imposer des coupes ou des hausses d'impôts procycliques.",
+        "legalAndEU": "La révision de la LOLF ou l'adoption d'une loi organique dédiée est juridiquement possible sous réserve de respecter le principe d'annualité budgétaire (article 47 de la Constitution) et la liberté d'appréciation du Parlement. Elle s'aligne sur les règles européennes révisées du Pacte de stabilité et de croissance (2024), mais une supermajorité des 3/5e au Parlement nécessiterait probablement une révision constitutionnelle (article 34 et 47).",
+        "timeline": "Adoption d'une loi organique envisageable en 6 à 12 mois, portée à 18 mois si une révision constitutionnelle est requise pour instaurer la supermajorité des 3/5e et élargir la censure du Conseil constitutionnel.",
+        "concreteReality": "Les lois de programmation des finances publiques (LPFP) existantes sont régulièrement contournées faute de force contraignante. Rendre la trajectoire impérative suppose des mécanismes de gel automatique des crédits qui risquent de paralyser l'investissement public et les services publics en cas de choc économique imprévu."
+      },
+      "evidenceSummary": "La littérature économique sur les règles budgétaires montre qu'elles renforcent la crédibilité souveraine auprès des marchés, mais qu'une rigidité excessive peut aggraver les récessions et comprimer l'investissement public productif.",
+      "supportingEvidence": "Selon le FMI et l'OCDE, les conseils budgétaires indépendants et les règles pluriannuelles bien conçues réduisent le biais de déficit en période de croissance. Les travaux de Charles Wyplosz soulignent toutefois l'intérêt de règles assorties de clauses d'échappement claires plutôt que de plafonds rigides.",
+      "contradictingEvidence": "Les recherches d'Olivier Blanchard, Antonio Fatás et Ilian Mihov montrent que les règles de déficit nominal rigides conduisent à des politiques budgétaires procycliques qui pénalisent la croissance potentielle et l'investissement d'avenir (transition écologique, éducation, recherche) lors des ralentissements.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Fiscal Rules and Fiscal Councils: Recent Trends and Performance",
+          "publisherOrJournal": "Fonds monétaire international (FMI)",
+          "year": 2022,
+          "url": "https://www.imf.org/en/Publications/WP/Issues/2022/04/01/Fiscal-Rules-and-Fiscal-Councils-Recent-Trends-and-Performance-516058",
+          "kind": "institution"
+        },
+        {
+          "title": "La gouvernance des finances publiques en France : bilan des lois de programmation",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications/la-situation-et-les-perspectives-des-finances-publiques",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Olivier Blanchard et Jean Tirole ont analysé les limites des règles numériques rigides face aux chocs macroéconomiques, plaidant pour des standards budgétaires flexibles plutôt que des seuils constitutionnels. À l'inverse, James Buchanan (école des choix publics) défendait les contraintes constitutionnelles pour limiter le biais de dépense des élus. Mariana Mazzucato rappelle que la réduction mécanique des déficits sacrifie souvent les investissements publics stratégiques créateurs de valeur sociale et écologique.",
+        "empiricalStudies": "Les évaluations de l'OFCE et de la Cour des comptes montrent que les règles européennes et les LPFP françaises ont rarement empêché les dérapages en période de crise, mais ont souvent entraîné une baisse de l'investissement public net depuis 2010. Une étude du NBER (Alesina et al., 2019) indique que les ajustements budgétaires fondés sur des coupes de dépenses réduisent moins la croissance à court terme que les hausses d'impôts, mais creusent les inégalités lorsqu'ils touchent les transferts sociaux.",
+        "normativeAssessment": "Du point de vue de la justice sociale et de l'émancipation démocratique, l'inscription d'une règle de déficit assortie d'une supermajorité des trois cinquièmes soulève une double réserve. D'une part, elle verrouille la souveraineté parlementaire future au profit d'une minorité de blocage (2/5e), limitant la capacité des majorités démocratiques à répondre aux urgences sociales ou climatiques. D'autre part, les stabilisateurs automatiques restrictifs risquent de comprimer les services publics essentiels et la protection sociale précisément lorsque la conjoncture se dégrade et que les ménages vulnérables en ont le plus besoin.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-02",
+      "theme": "Économie",
+      "title": "En dessinant une trajectoire réaliste pour passer sous les 3 % de déficits en 2031 (à 2,9 %) car c’est le niveau auquel nous stabiliserons le ratio de dettes par rapport à la richesse nationale. Nous avons su le faire en 2005-2007 et à l’époque la dette de la France était en dessous de ceux de l’Allemagne. À tous ceux qui présentent leur plan il faut demander : où sont vos ressources, baisses de dépenses, augmentations de recettes ; mais aussi quelles sont vos hypothèses de croissance. La nôtre est de 0,8 % les premières années pour tenir compte de la contrainte temporaire d’une réduction des déficits.",
+      "summary": "La proposition fixe une trajectoire de retour du déficit public sous les 3 % du PIB en 2031 (objectif de 2,9 %) afin de stabiliser le ratio de dette publique, en s'appuyant sur une hypothèse de croissance prudente de 0,8 % les premières années et sur un équilibre explicite entre baisses de dépenses et hausses de recettes.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Passer d'un déficit supérieur à 5,5 % du PIB à 2,9 % en 2031 représente un effort structurel cumulé d'environ 70 à 90 milliards d'euros sur cinq ans. Avec une hypothèse de croissance à 0,8 %, les recettes fiscales spontanées seront faibles, exigeant des économies ou des prélèvements nets très importants.",
+        "legalAndEU": "Cette trajectoire répond aux exigences de la procédure pour déficit excessif ouverte par la Commission européenne en 2024 et s'inscrit dans le cadre du plan budgétaire et structurel à moyen terme (PSMT) prévu par le nouveau Pacte de stabilité européen.",
+        "timeline": "Horizon de cinq ans (2027-2031) cohérent avec une législature et avec le calendrier de correction budgétaire négocié avec Bruxelles.",
+        "concreteReality": "L'effort requis est comparable à celui mené entre 2011 et 2017, mais dans un contexte de vieillissement démographique, de hausse de la charge de la dette et de besoins massifs d'investissement pour la transition écologique. Sans préciser la répartition entre coupes de dépenses et fiscalité, l'acceptabilité sociale reste incertaine."
+      },
+      "evidenceSummary": "L'objectif de stabilisation de la dette autour de 2,9 % de déficit dépend étroitement de l'écart entre le taux d'intérêt apparent de la dette et le taux de croissance nominale (r - g).",
+      "supportingEvidence": "Les simulations du Haut Conseil des finances publiques (HCFP) et de l'OFCE confirment qu'une prévision de croissance initiale modeste (0,8 %) évite le biais d'optimisme observé dans les budgets récents, qui a conduit à surestimer les recettes fiscales en 2023 et 2024.",
+      "contradictingEvidence": "Selon le rapport Pisani-Ferry et Mahfouz (France Stratégie, 2023), la transition écologique exige au contraire environ 66 milliards d'euros d'investissements supplémentaires par an d'ici 2030, dont une part publique importante, ce qui rend une contraction rapide du déficit difficile sans hausse ciblée des prélèvements sur les plus aisés.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les incidences économiques de l'action pour le climat",
+          "publisherOrJournal": "France Stratégie",
+          "year": 2023,
+          "url": "https://www.strategie.gouv.fr/publications/incidences-economiques-de-laction-climat",
+          "kind": "institution"
+        },
+        {
+          "title": "Perspectives économiques 2024-2025 : quelle trajectoire pour les finances publiques ?",
+          "publisherOrJournal": "OFCE - Sciences Po",
+          "year": 2024,
+          "url": "https://www.ofce.sciences-po.fr/pdf/revue/185/ofce-185.pdf",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Thomas Piketty et Gabriel Zucman soutiennent que le désendettement public ne doit pas reposer sur l'austérité sociale mais sur une fiscalité progressive renforcée (impôt sur les très hauts patrimoines, lutte contre l'évasion fiscale). Olivier Blanchard rappelle pour sa part que lorsque les taux d'intérêt restent proches ou inférieurs à la croissance nominale, une réduction trop brutale du déficit peut nuire au bien-être collectif.",
+        "empiricalStudies": "Les travaux de l'INSEE et de l'OFCE montrent que le multiplicateur budgétaire en bas de cycle est élevé (autour de 1 à 1,5), ce qui signifie qu'une restriction budgétaire rapide pèse sur l'activité et l'emploi. Par ailleurs, l'Institut des politiques publiques (IPP) a montré que les baisses d'impôts depuis 2017 (flat tax, suppression de l'ISF, baisse des impôts de production) ont réduit les recettes publiques de plus de 50 milliards d'euros par an.",
+        "normativeAssessment": "La sincérité de l'hypothèse de croissance (0,8 %) constitue un progrès méthodologique appréciable. Toutefois, l'évaluation normative d'une trajectoire à 2,9 % en 2031 dépend entièrement de son contenu distributif : si l'ajustement s'opère par la compression des prestations sociales, des retraites modestes ou des services publics locaux, il aggravera les inégalités et fragilisera les droits fondamentaux. À l'inverse, s'il mobilise la contribution des hauts patrimoines et supprime les niches fiscales anti-écologiques, il peut concilier soutenabilité financière et justice sociale.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-03",
+      "theme": "Économie",
+      "title": "En constituant une commission d’enquête exceptionnelle sur la dégradation des comptes publics depuis dix ans. Il s’agira d’élucider les responsabilités politiques dans l’incapacité croissante de l’administration à prévoir les recettes fiscales ou à évaluer les dépenses, à faire un état des lieux réaliste des budgets effectifs pour les différentes missions, hors dépenses de retraites de l’État.",
+      "summary": "Le programme prévoit de créer une commission d'enquête exceptionnelle sur la dégradation des comptes publics au cours des dix dernières années, afin d'établir les responsabilités politiques des erreurs de prévision fiscale et budgétaire et de dresser un état des lieux réel des budgets hors pensions civiles et militaires.",
+      "searchQuery": "pension reform retirement age sustainability France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût marginal (quelques centaines de milliers d'euros pour le fonctionnement de la commission et l'appui d'auditeurs externes), sans impact notable sur le budget de l'État.",
+        "legalAndEU": "Pleinement conforme à l'article 51-2 de la Constitution et à l'ordonnance de 1958 sur les commissions d'enquête parlementaires, qui peuvent être instituées rapidement avec pouvoirs d'investigation sur pièces et sur place.",
+        "timeline": "Mise en place immédiate dès le début de la législature, pour une durée légale maximale de six mois.",
+        "concreteReality": "Une commission d'enquête permet d'auditionner ministres et directeurs d'administration (Budget, Trésor, DGFiP). Toutefois, le Parlement dispose déjà du Haut Conseil des finances publiques et de la Cour des comptes ; le risque est une redondance institutionnelle ou une instrumentalisation partisane."
+      },
+      "evidenceSummary": "Les erreurs de prévision de recettes fiscales en 2023 et 2024 (plus de 40 milliards d'euros d'écart) ont mis en lumière des failles méthodologiques à Bercy et un manque de transparence envers le Parlement.",
+      "supportingEvidence": "Les rapports du Sénat et de l'Assemblée nationale en 2024 ont documenté la rétention d'informations de l'exécutif sur la dérive des recettes de TVA, d'IS et de droits de mutation, confirmant l'utilité d'un contrôle parlementaire renforcé sur la sincérité budgétaire.",
+      "contradictingEvidence": "Plusieurs économistes et magistrats financiers soulignent que le traitement comptable isolé « hors retraites de l'État » est méthodologiquement discutable et risque de brouiller la lisibilité des engagements publics réels.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Économie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport d'information sur la dégradation des comptes publics en 2023 et 2024",
+          "publisherOrJournal": "Sénat - Commission des finances",
+          "year": 2024,
+          "url": "https://www.senat.fr/rap/r24-062/r24-062.html",
+          "kind": "institution"
+        },
+        {
+          "title": "Avis relatif aux prévisions macroéconomiques des projets de loi de finances",
+          "publisherOrJournal": "Haut Conseil des finances publiques (HCFP)",
+          "year": 2024,
+          "url": "https://www.hcfp.fr/liste-des-avis",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Rosanvallon, dans ses travaux sur la contre-démocratie, montre que les institutions de surveillance et d'enquête sont essentielles pour restaurer la confiance civique et la redevabilité des gouvernants. Sur le plan économique, Joseph Stiglitz insiste sur la transparence budgétaire comme condition d'un débat démocratique éclairé contre l'opacité technocratique.",
+        "empiricalStudies": "La Cour des comptes et le HCFP ont établi empiriquement que l'écart de prévision de 2023-2024 résulte à la fois d'une surestimation des élasticités fiscales (impôt sur les sociétés, TVA) et d'un manque de réactivité dans le partage des données infra-annuelles avec le Parlement.",
+        "normativeAssessment": "La recherche de transparence et d'imputabilité politique sur l'usage de l'argent public sert l'idéal démocratique et la souveraineté citoyenne. En revanche, l'exclusion explicite des dépenses de retraites de l'État du périmètre d'analyse peut alimenter une présentation biaisée qui stigmatise les fonctionnaires ou prépare le terrain à des réformes régressives des pensions publiques, au lieu d'examiner objectivement l'ensemble des choix fiscaux et budgétaires (notamment le coût des allègements fiscaux et exonérations de cotisations).",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-04",
+      "theme": "Institutions & société",
+      "title": "Créer quatre conseils réguliers, complétant le conseil des ministres, entourant le président, dotés d’un secrétaire permanent pour assurer le suivi de l’action dans les domaines vitaux de la continuité et de l’unité nationales : un Conseil des Territoires réuni par quinzaine et pilotant l’aménagement concerté du territoire ; un Conseil aux Outre-mer avec un secrétaire général aux Outre-mer ; un Conseil présidentiel de l’Intelligence Artificielle en charge du pilotage de la stratégie nationale d’intelligence artificielle ; un Conseil de Sécurité Nationale avec un Conseiller pour la sécurité nationale disposant de son équipe propre en charge en continu de l’analyse des défis géopolitiques.",
+      "summary": "Dominique de Villepin propose de créer quatre conseils permanents autour du Président de la République (Territoires, Outre-mer, Intelligence artificielle, Sécurité nationale) dotés chacun d'un secrétariat permanent pour compléter le Conseil des ministres et piloter ces enjeux stratégiques.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût de fonctionnement estimé à plusieurs millions d'euros par an (création de quatre secrétariats permanents, équipes d'analystes à l'Élysée), modéré à l'échelle de l'État mais créant de nouvelles structures administratives.",
+        "legalAndEU": "La création de conseils présidés par le chef de l'État relève du pouvoir réglementaire (décret en Conseil des ministres), à l'image du Conseil de défense et de sécurité nationale (article L. 1111-2 du Code de la défense). Elle ne pose pas de difficulté juridique majeure mais accentue la présidentialisation au détriment du Premier ministre.",
+        "timeline": "Installation rapide dès les premiers mois du quinquennat par voie décrétale.",
+        "concreteReality": "La multiplication des conseils élyséens risque de créer des doublons avec les ministères existants (Intérieur, Outre-mer, Économie/Numérique) et avec les instances consultatives (ANCT, CNIA), tout en diluant la responsabilité ministérielle devant le Parlement."
+      },
+      "evidenceSummary": "Les études de science politique sur la Ve République montrent que le recours croissant aux conseils restreints à l'Élysée améliore parfois la réactivité interministérielle mais réduit la collégialité et le contrôle parlementaire.",
+      "supportingEvidence": "Les travaux sur la gouvernance de crise (notamment le Conseil de défense écologique ou sanitaire) montrent qu'un pilotage au sommet facilite l'arbitrage rapide entre ministères aux intérêts divergents.",
+      "contradictingEvidence": "Les juristes et politologues (Bastien François, Olivier Duhamel) soulignent que la multiplication de structures élyséennes opaques contourne la délibération ministérielle, affaiblit le Parlement et rend l'action publique moins lisible pour les citoyens.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les conseils restreints à l'Élysée : une dérive présidentialiste de la Ve République ?",
+          "publisherOrJournal": "Revue française de droit constitutionnel",
+          "year": 2022,
+          "url": "https://www.cairn.info/revue-francaise-de-droit-constitutionnel.htm",
+          "kind": "study"
+        },
+        {
+          "title": "L'organisation du travail gouvernemental et les secrétariats généraux",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2021,
+          "url": "https://www.conseil-etat.fr/publications-colloques/etudes",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Max Weber distinguait la rationalité bureaucratique responsable de la concentration personnalisée du pouvoir. Pierre Rosanvallon analyse la « démocratie d'exercice » et met en garde contre la concentration décisionnelle à l'Élysée qui éloigne les citoyens des lieux de délibération. Elinor Ostrom a démontré que la gouvernance polycentrique, associant collectivités locales et acteurs de terrain, est plus efficace pour les territoires que la centralisation.",
+        "empiricalStudies": "Les études du CEVIPOF et les rapports parlementaires sur la gestion de la crise sanitaire (2020-2021) ont montré que le pilotage par des conseils restreints non soumis aux comptes rendus publics réduit la transparence et affaiblit l'appropriation des décisions par les élus locaux et la société civile.",
+        "normativeAssessment": "Si la création d'instances dédiées aux Outre-mer, aux territoires et à l'IA reconnaît l'importance stratégique de ces enjeux souvent relégués, leur rattachement direct à l'Élysée renforce la verticalité du pouvoir exécutif au détriment de la décentralisation réelle et du contrôle parlementaire. Une véritable émancipation territoriale et démocratique exigerait plutôt le renforcement des pouvoirs des assemblées élues, des collectivités d'Outre-mer et de la participation citoyenne.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-05",
+      "theme": "Institutions & société",
+      "title": "Étendre le domaine réservé du Président de la République aux enjeux de l’Outre-mer, de la culture, ainsi que de l’Intelligence Artificielle parce que ces domaines relèvent du long terme et sont décisifs pour la sauvegarde de notre identité française, dont le Président de la République a la garde.",
+      "summary": "La proposition vise à étendre le « domaine réservé » du Président de la République aux enjeux de l'Outre-mer, de la culture et de l'intelligence artificielle, au motif que ces champs engagent le temps long et l'identité nationale dont le chef de l'État est le garant.",
+      "searchQuery": "étendre domaine réservé président république",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Aucun coût direct immédiat, mais une réorganisation des arbitrages budgétaires sous l'autorité directe de la Présidence pour les crédits de la culture, des Outre-mer et du numérique.",
+        "legalAndEU": "Le « domaine réservé » n'existe pas dans la Constitution de 1958 (l'article 20 confie la détermination et la conduite de la politique de la Nation au Gouvernement). L'extension repose donc sur une pratique politique informelle qui devient inopérante en cas de cohabitation.",
+        "timeline": "Effet immédiat par simple pratique présidentielle hors période de cohabitation, sans texte nécessaire.",
+        "concreteReality": "Centraliser la culture, l'IA et les Outre-mer à l'Élysée risque de déresponsabiliser les ministres de plein exercice et d'éloigner encore davantage les territoires ultramarins d'une gouvernance adaptée à leurs réalités locales."
+      },
+      "evidenceSummary": "La doctrine constitutionnelle unanime rappelle que le « domaine réservé » est une convention politique de fait héritée de la pratique gaullienne, sans fondement textuel, et source d'ambiguïtés institutionnelles.",
+      "supportingEvidence": "Les partisans d'un exécutif fort soutiennent que la continuité présidentielle protège la politique culturelle et la souveraineté technologique des arbitrages budgétaires de court terme de Bercy.",
+      "contradictingEvidence": "Les constitutionnalistes (Guy Carcassonne, Dominique Rousseau) soulignent que l'élargissement du domaine réservé vide l'article 20 de sa substance, réduit le Premier ministre à un rôle d'exécutant et prive le Parlement de prise sur des politiques publiques majeures, le Président étant politiquement irresponsable devant les députés.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La Ve République et le domaine réservé : mythe politique et réalité constitutionnelle",
+          "publisherOrJournal": "Pouvoirs (Revue française d'études constitutionnelles)",
+          "year": 2020,
+          "url": "https://www.revue-pouvoirs.fr/",
+          "kind": "study"
+        },
+        {
+          "title": "Rapport sur les inégalités et le développement des Outre-mer",
+          "publisherOrJournal": "INSEE / IEDOM",
+          "year": 2024,
+          "url": "https://www.insee.fr/fr/statistiques/theme/outre-mer",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Montesquieu et plus récemment Dominique Rousseau rappellent que la concentration des pouvoirs entre les mains d'un chef de l'État irresponsable devant le Parlement affaiblit la démocratie représentative. Frantz Fanon et Aimé Césaire ont analysé combien la tutelle centralisée depuis Paris sur les territoires ultramarins perpétue des rapports asymétriques au détriment de l'autonomie politique et culturelle locale.",
+        "empiricalStudies": "Les données de l'INSEE et de la DREES montrent que les territoires d'Outre-mer subissent des taux de pauvreté 2 à 5 fois supérieurs à ceux de l'Hexagone et un chômage structurel massif, problèmes qui exigent des politiques sociales, d'investissement et d'autonomie locale plutôt qu'une recentralisation symbolique à l'Élysée.",
+        "normativeAssessment": "Étendre un « domaine réservé » non écrit à la culture, à l'IA et aux Outre-mer va à l'encontre de l'émancipation démocratique et de la souveraineté populaire. Soustraire ces domaines cruciaux au débat parlementaire ordinaire et à l'autonomie des territoires ultramarins accentue la concentration monarchique de la Ve République, tout en associant problématiquement la culture et les Outre-mer à une vision homogénéisatrice de l'identité nationale.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "villepin-06",
+      "theme": "Institutions & société",
+      "title": "Installer cinq chantiers présidentiels avec un pilotage à l’Élysée et des équipes interministérielles dédiées, soumis à un objectif de résultat et un rapport annuel sur des défis précis de notre pays : la lutte contre la grande pauvreté ; le relèvement des savoirs fondamentaux à l’école ; la lutte contre les violences envers les femmes et les enfants ; la réduction drastique du nombre de morts au travail ; le chantier de la préservation d’espaces naturels sanctuaires de biodiversité.",
+      "summary": "Le projet prévoit de lancer cinq chantiers présidentiels pilotés à l'Élysée avec des équipes interministérielles et des objectifs annuels chiffrés : lutte contre la grande pauvreté, savoirs fondamentaux à l'école, violences faites aux femmes et aux enfants, réduction des morts au travail et sanctuaires de biodiversité.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "L'impact budgétaire dépend des moyens alloués à chaque chantier : la lutte contre la grande pauvreté et les violences intrafamiliales nécessitent plusieurs milliards d'euros par an (hébergement d'urgence, revalorisation des minima sociaux, inspecteurs du travail, justice) pour produire des résultats mesurables.",
+        "legalAndEU": "La création de délégations interministérielles dédiées relève du pouvoir réglementaire ; les réformes associées (droit du travail, protection de l'enfance, biodiversité) passeront par des projets de loi ordinaires et des lois de finances.",
+        "timeline": "Mise en place des équipes interministérielles en quelques mois, avec reddition de comptes annuelle sur cinq ans.",
+        "concreteReality": "L'affichage de « grandes causes » présidentielles produit souvent des effets limités si les moyens humains sur le terrain (inspecteurs du travail, travailleurs sociaux, magistrats, enseignants) ne suivent pas."
+      },
+      "evidenceSummary": "Les politiques ciblées avec indicateurs de résultats et pilotage interministériel améliorent la coordination de l'action publique lorsqu'elles s'accompagnent de financements pérennes.",
+      "supportingEvidence": "Les travaux de la DREES et de l'ONPES montrent que la coordination entre logement, santé et minima sociaux réduit durablement la grande pauvreté. De même, les études de la DARES confirment que la fréquence des contrôles d'inspection réduit les accidents graves et mortels au travail.",
+      "contradictingEvidence": "Les évaluations des précédents « plans pauvreté » ou « grandes causes » (France Stratégie, Cour des comptes) montrent que sans revalorisation structurelle des crédits et des effectifs, les objectifs chiffrés restent déclaratoires.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Institutions & société)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La pauvreté en France et l'efficacité des transferts sociaux",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/panoramas-de-la-drees/minima-sociaux-et-prestations-sociales",
+          "kind": "institution"
+        },
+        {
+          "title": "Les accidents du travail graves et mortels en France",
+          "publisherOrJournal": "DARES - Ministère du Travail",
+          "year": 2024,
+          "url": "https://dares.travail-emploi.gouv.fr/donnees/les-accidents-du-travail",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen et Martha Nussbaum définissent la justice sociale par le développement des capabilités fondamentales (sécurité physique, éducation, dignité matérielle). Robert Castel a analysé la grande pauvreté comme un processus de désaffiliation sociale appelant une solidarité publique structurée. Sur la santé au travail, Christophe Dejours et Annie Thébaud-Mony ont démontré le lien entre précarisation, sous-traitance et mortalité professionnelle.",
+        "empiricalStudies": "Selon la DARES et l'Assurance maladie, la France enregistre environ 700 à 800 décès liés au travail par an (hors maladies professionnelles), un niveau parmi les plus élevés d'Europe occidentale. Par ailleurs, l'INSEE recense plus de 9 millions de personnes sous le seuil de pauvreté (60 % du niveau de vie médian), tandis que le Muséum national d'Histoire naturelle documente l'effondrement continu des populations d'oiseaux et d'insectes.",
+        "normativeAssessment": "Le choix de ces cinq priorités — éradication de la grande pauvreté, lutte contre les violences sexistes et faites aux enfants, réduction des morts au travail, savoirs scolaires et sanctuaires écologiques — répond à des impératifs majeurs de dignité humaine, d'émancipation et de préservation du vivant. L'engagement d'un rapport annuel chiffré favorise la redevabilité, à condition que ce pilotage élyséen ne reste pas incantatoire et se traduise par un renforcement effectif des services publics sociaux, éducatifs et de l'inspection du travail.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-07",
+      "theme": "Écologie",
+      "title": "En fixant un prix au carbone en France, et autant que possible, dans le monde. C’est le sens d’un encadrement fiscal du prix des produits fossiles, pour atteindre un signal prix durable et incitatif au changement. Le prix du carburant sera plafonné à 2,50 euros par litre, par une réduction des accises en cas de dépassement et maintenu à 1,75 euros par litre par une augmentation respective de l’accise lorsqu’il baissera en dessous. Le prix du gaz sera encadré entre un plancher égal au prix de l’électricité et un plafond égal au double du prix de l’électricité.",
+      "summary": "La proposition instaure un encadrement fiscal du prix des énergies fossiles pour stabiliser le signal-prix : un corridor pour le carburant entre un plancher de 1,75 €/L et un plafond de 2,50 €/L via l'ajustement des accises, et un encadrement du prix du gaz entre une et deux fois le prix de l'électricité.",
+      "searchQuery": "wealth tax capital taxation inequality Piketty Zucman",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Si les cours du pétrole dépassent le plafond (2,50 €/L), la baisse des accises (TICPE/accise sur les produits énergétiques) coûte plusieurs milliards d'euros au budget de l'État (les remises carburant de 2022 avaient coûté environ 8 milliards d'euros). Inversement, sous 1,75 €/L, la hausse des accises génère des recettes.",
+        "legalAndEU": "La directive européenne sur la taxation de l'énergie (2003/96/CE) fixe des taux minima d'accises mais autorise des variations nationales au-dessus de ces planchers. Toutefois, la modulation fréquente des taux exige un dispositif législatif encadré et pourrait se heurter au futur système européen ETS2 (2027).",
+        "timeline": "Inscriptible dès la prochaine loi de finances pour une entrée en vigueur sous 6 à 12 mois.",
+        "concreteReality": "Le mécanisme stabilise le signal-prix pour les investissements bas-carbone tout en protégeant les ménages dépendants de la voiture contre les chocs pétroliers extrêmes. Néanmoins, un plancher à 1,75 €/L reste impopulaire si les cours baissent et si aucune compensation sociale ciblée n'est prévue pour les ménages ruraux modestes."
+      },
+      "evidenceSummary": "Les économistes de l'environnement soulignent l'efficacité d'un corridor de prix carbone pour donner de la visibilité aux acteurs, tout en avertissant des effets régressifs de la fiscalité énergétique sans redistribution.",
+      "supportingEvidence": "Les travaux de Christian Gollier et du Conseil d'analyse économique (CAE) montrent qu'un signal-prix prévisible et croissant est indispensable pour orienter les choix technologiques vers l'électrification et la sobriété.",
+      "contradictingEvidence": "Les études de l'OFCE et de l'IPP sur la taxe carbone (2018) démontrent que les hausses de taxes sur les carburants pèsent proportionnellement beaucoup plus sur les 20 % des ménages les plus modestes et ruraux, créant un risque majeur d'injustice sociale et de rejet politique sans chèque vert redistributif.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Fiscalité carbone et justice sociale : comment compenser les ménages modestes ?",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2022,
+          "url": "https://www.ipp.eu/publication/fiscalite-carbone-et-justice-sociale/",
+          "kind": "study"
+        },
+        {
+          "title": "Les effets redistributifs de la fiscalité énergétique en France",
+          "publisherOrJournal": "OFCE - Sciences Po",
+          "year": 2020,
+          "url": "https://www.ofce.sciences-po.fr/pdf/pbrief/2020/OFCEpbrief75.pdf",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Arthur Pigou a fondé le principe de la tarification des externalités négatives, repris par Jean Tirole et Christian Gollier pour le climat. Cependant, Lucas Chancel et Thomas Piketty montrent que la fiscalité carbone uniforme est socialement régressive si elle n'est pas accompagnée d'une redistribution intégrale des recettes vers les ménages modestes et du financement d'alternatives collectives (transports en commun, rénovation).",
+        "empiricalStudies": "Selon l'INSEE et l'ADEME, les ménages du premier quintile vivant en zone rurale consacrent une part jusqu'à trois fois plus élevée de leur revenu aux dépenses de carburant que les ménages urbains aisés. Les modélisations de l'OFCE montrent qu'un dividende climat forfaitaire ou ciblé sur les déciles inférieurs permet de rendre la tarification carbone progressive.",
+        "normativeAssessment": "Fixer un signal-prix clair pour décourager les énergies fossiles répond à l'urgence écologique, et le plafonnement à 2,50 €/L évite une flambée socialement insoutenable. Toutefois, la mesure reste incomplète sur le plan de la justice sociale : en relevant l'accise sous 1,75 €/L et en doublant potentiellement le prix du gaz par rapport à l'électricité sans prévoir explicitement de chèque énergie compensatoire ni d'aide à la conversion pour les ménages captifs des énergies fossiles, elle risque de pénaliser les classes populaires et périurbaines.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-08",
+      "theme": "Écologie",
+      "title": "En inscrivant l’objectif de la neutralité carbone en 2050 et de la limitation de l’empreinte carbone collective à 2t éqCO2 par habitant dans la Constitution dans le cadre d’une mise à jour de la Charte de l’Environnement. Des objectifs sur lesquels sont alignées les mesures environnementales du projet 2027.",
+      "summary": "La proposition vise à inscrire dans la Constitution, via une mise à jour de la Charte de l'environnement, l'objectif de neutralité carbone en 2050 et la limitation de l'empreinte carbone collective à 2 tonnes d'équivalent CO2 par habitant.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "L'inscription constitutionnelle n'a pas de coût budgétaire direct, mais elle contraint juridiquement les choix budgétaires futurs (investissements publics massifs dans la décarbonation, évalués par France Stratégie à plusieurs dizaines de milliards d'euros par an).",
+        "legalAndEU": "Une révision constitutionnelle (article 89 de la Constitution) requiert le vote en termes identiques des deux chambres puis l'approbation par référendum ou par le Congrès aux trois cinquièmes. L'objectif 2050 est déjà inscrit dans la loi européenne sur le climat (2021) et la loi Énergie-Climat (2019), mais l'empreinte à 2 t inclut les émissions importées.",
+        "timeline": "Processus constitutionnel de 1 à 2 ans si une majorité parlementaire est réunie ; mise en œuvre des politiques associées sur la période 2027-2050.",
+        "concreteReality": "L'empreinte carbone moyenne d'un Français est aujourd'hui d'environ 9 tonnes d'éqCO2 par habitant (données SDES). Atteindre 2 tonnes suppose une transformation profonde des modes de production, de transport, de logement et d'alimentation, ainsi qu'une justiciabilité claire devant le Conseil constitutionnel."
+      },
+      "evidenceSummary": "La constitutionnalisation des objectifs climatiques renforce la hiérarchie des normes en faveur de l'écologie et permet de censurer des lois manifestement incompatibles avec la trajectoire carbone.",
+      "supportingEvidence": "Le Haut Conseil pour le climat (HCC) souligne l'importance de piloter non seulement les émissions territoriales mais l'empreinte carbone globale (incluant les importations), seul indicateur fidèle à la responsabilité climatique réelle de la France.",
+      "contradictingEvidence": "Certains juristes rappellent que la portée normative d'un objectif chiffré dans la Constitution dépend de la jurisprudence du Conseil constitutionnel, qui tend à laisser une large marge d'appréciation au législateur tant qu'il n'y a pas d'erreur manifeste.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport annuel 2024 : Tenir le cap de la décarbonation, protéger la population",
+          "publisherOrJournal": "Haut Conseil pour le climat (HCC)",
+          "year": 2024,
+          "url": "https://www.hautconseilclimat.fr/publications/rapport-annuel-2024/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'empreinte carbone de la France de 1995 à 2023",
+          "publisherOrJournal": "SDES - Ministère de la Transition écologique",
+          "year": 2024,
+          "url": "https://www.statistiques.developpement-durable.gouv.fr/lempreinte-carbone-de-la-france",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Hans Jonas (Le Principe responsabilité) et Dominique Bourg ont théorisé la nécessité d'inscrire la préservation des conditions d'habitabilité de la planète au sommet de l'ordre juridique pour protéger les générations futures. Kate Raworth (économie du donut) et Éloi Laurent insistent sur le couplage entre limites planétaires — dont le seuil des 2 tonnes de CO2 — et plancher social garantissant la satisfaction des besoins fondamentaux.",
+        "empiricalStudies": "Les données du SDES et de l'ADEME indiquent que l'empreinte carbone française stagne autour de 9 t éqCO2/hab car la baisse des émissions territoriales est partiellement compensée par les émissions importées. Les travaux de Lucas Chancel (World Inequality Lab) montrent en outre que les 10 % les plus riches émettent près de la moitié des émissions individuelles totales, rendant indispensable la justice climatique dans l'effort vers les 2 tonnes.",
+        "normativeAssessment": "Inscrire la neutralité carbone et la cible des 2 tonnes par habitant dans la Constitution constitue une avancée majeure pour la justice intergénérationnelle et la soutenabilité écologique. En intégrant l'empreinte carbone (et donc les émissions importées), la proposition évite l'illusion d'une décarbonation par désindustrialisation et fournit un socle juridique puissant pour aligner les politiques publiques sur l'intérêt général écologique.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-09",
+      "theme": "Écologie",
+      "title": "En produisant une électricité abondante, bon marché, souveraine et décarbonée. Ne nous trompons pas de combat. Ce n’est pas nucléaire ou renouvelable. C’est nucléaire et renouvelable contre les énergies fossiles. Il faudra poursuivre le programme des six EPR2 mais prendre en compte l’ensemble des coûts et options avant de lancer les tranches suivantes.",
+      "summary": "Dominique de Villepin défend une stratégie électrique combinant le développement des énergies renouvelables et la poursuite du programme des six premiers réacteurs nucléaires EPR2, tout en conditionnant le lancement de tranches nucléaires supplémentaires à une évaluation complète des coûts et des alternatives.",
+      "searchQuery": "nuclear renewable energy decarbonization electricity France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Le programme des 6 EPR2 est estimé par la Cour des comptes et EDF entre 67 et 80 milliards d'euros (en euros courants/financement inclus), nécessitant un montage financier public-privé massif et des prêts bonifiés de l'État. Le développement parallèle des renouvelables (éolien, solaire) et du réseau RTE représente également plusieurs dizaines de milliards d'euros d'investissements d'ici 2035.",
+        "legalAndEU": "Le financement public des EPR2 et les contrats pour différence (CfD) doivent être validés par la Commission européenne au titre des aides d'État, conformément à la réforme du marché européen de l'électricité (2024).",
+        "timeline": "Déploiement des renouvelables dès 2027-2032 ; mise en service des premiers EPR2 au plus tôt vers 2035-2038 selon les prévisions d'EDF et de la Cour des comptes.",
+        "concreteReality": "Les retards et surcoûts de Flamanville 3 montrent les défis industriels et de compétences de la filière nucléaire. Conditionner les tranches suivantes à un audit rigoureux est réaliste, tandis que le réseau de transport et le stockage devront être massivement adaptés à la part croissante des renouvelables."
+      },
+      "evidenceSummary": "Les scénarios de référence de RTE (Futurs énergétiques 2050) confirment qu'une combinaison de nucléaire et d'énergies renouvelables permet d'atteindre la neutralité carbone à moindre risque technique et économique.",
+      "supportingEvidence": "Selon RTE (2021, actualisé 2023), maintenir un socle nucléaire existant complété par quelques nouveaux réacteurs et un essor rapide des énergies renouvelables réduit les besoins en flexibilité et limite le coût complet du système.",
+      "contradictingEvidence": "La Cour des comptes (rapport 2025 sur la filière EPR2) alerte sur l'absence de devis définitif, les risques de dérive financière et de retards industriels, tandis que certains scénarios de l'ADEME et de négaWatt soutiennent qu'un mix 100 % renouvelable est compétitif sans recourir au nouveau nucléaire.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Écologie)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Futurs énergétiques 2050 : principaux résultats",
+          "publisherOrJournal": "RTE (Réseau de Transport d'Électricité)",
+          "year": 2022,
+          "url": "https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques",
+          "kind": "institution"
+        },
+        {
+          "title": "La filière EPR : une dynamique nouvelle, des risques persistants",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2025,
+          "url": "https://www.ccomptes.fr/fr/publications/la-filiere-epr",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jean Tirole et Christian Gollier analysent les choix de mix électrique sous l'angle de la gestion du risque et du coût du capital dans la décarbonation. À l'inverse, les travaux d'Amory Lovins et des chercheurs de l'écologie politique soulignent les enjeux démocratiques et environnementaux de long terme liés aux déchets radioactifs et à la concentration technologique du nucléaire, appelant à une sobriété énergétique structurelle.",
+        "empiricalStudies": "Les modélisations de RTE montrent que l'électrification des usages (transports, industrie, bâtiment) fera passer la consommation électrique française d'environ 460 TWh à plus de 640 TWh en 2050, rendant indispensable le développement accéléré des renouvelables à court terme (le nucléaire nouveau n'intervenant qu'après 2035). La Cour des comptes documente toutefois un dérapage historique des coûts du programme EPR.",
+        "normativeAssessment": "La sortie de la fausse opposition entre nucléaire et renouvelables au profit de la sortie rapide des énergies fossiles est pragmatique, et la clause de prudence sur les tranches EPR2 au-delà des six premières est saine. Cependant, la stratégie privilégie l'offre abondante (« électricité abondante, bon marché ») sans intégrer suffisamment l'impératif de sobriété énergétique ni garantir la maîtrise publique des tarifs pour protéger les ménages modestes contre la précarité énergétique.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-10",
+      "theme": "Europe",
+      "title": "Conclure un Pacte de souveraineté européen pour créer un conseil de sécurité européen avec les États membres volontaires et en principe l’Allemagne, l’Espagne, l’Italie et la Pologne, cinq pays réunissant 2/3 de la population de l’UE et composant 2/3 de son PIB. Ces cinq membres du conseil de sécurité s’engageront à voter en commun sur les enjeux de souveraineté européenne, à opposer leur veto (minorité de blocage) si deux d’entre eux en font la demande, et disposeront ainsi en commun d’une voix prépondérante pour orienter l’action européenne.",
+      "summary": "Dominique de Villepin propose un Pacte de souveraineté européen instituant un « conseil de sécurité européen » réunissant cinq grands États (France, Allemagne, Espagne, Italie, Pologne), qui représenteraient deux tiers de la population et du PIB de l'UE et s'engageraient à voter de manière coordonnée ou à opposer un veto commun.",
+      "searchQuery": "European Union fiscal rules Stability Growth Pact",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût administratif négligeable, mais le pacte vise à orienter des centaines de milliards d'euros de budgets européens et nationaux (défense, industrie, recherche).",
+        "legalAndEU": "Sur le plan juridique, les traités européens (TUE/TFUE) interdisent la création d'un directoire formel marginalisant les autres États membres, mais rien n'empêche une coopération politique informelle ou une coordination des votes au Conseil de l'UE (où la minorité de blocage requiert au moins 4 États représentant plus de 35 % de la population).",
+        "timeline": "Négociable dès 2027 par accord intergouvernemental politique entre les cinq capitales, sans révision des traités.",
+        "concreteReality": "Une telle initiative risque de susciter une forte hostilité des vingt-deux autres États membres (notamment les pays nordiques, baltes et du Benelux), qui y verront un « directoire des grands pays » contraire à l'esprit communautaire et susceptible de bloquer l'intégration européenne."
+      },
+      "evidenceSummary": "La science politique européenne montre que les coopérations renforcées entre grands États accélèrent parfois les décisions stratégiques, mais fragilisent la légitimité et la cohésion de l'Union à 27.",
+      "supportingEvidence": "Les rapports Letta et Draghi (2024) soulignent que la règle de l'unanimité et la fragmentation paralysent la souveraineté européenne, plaidant pour des mécanismes de décision plus agiles entre États volontaires.",
+      "contradictingEvidence": "Les chercheurs du Jacques Delors Institute et du CERIS rappellent que les tentatives de directoire à 5 ou 6 (comme le format E5 ou les projets franco-allemands fermés) provoquent systématiquement des contre-coalitions des petits et moyens États membres.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "The future of European competitiveness (Draghi Report)",
+          "publisherOrJournal": "Commission européenne",
+          "year": 2024,
+          "url": "https://commission.europa.eu/topics/strengthening-european-competitiveness/eu-competitiveness-looking-ahead_en",
+          "kind": "institution"
+        },
+        {
+          "title": "Les coopérations différenciées dans l'Union européenne : levier d'intégration ou risque de fragmentation ?",
+          "publisherOrJournal": "Institut Jacques Delors",
+          "year": 2023,
+          "url": "https://institutdelors.eu/publications/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas et Ulrich Beck ont théorisé la construction européenne comme un dépassement post-national fondé sur l'égalité juridique des États et la solidarité démocratique des citoyens européens. À l'inverse, les approches réalistes des relations internationales (Hans Morgenthau, John Mearsheimer) privilégient les rapports de puissance entre grands États, au risque de recréer des hiérarchies interétatiques.",
+        "empiricalStudies": "Les analyses empiriques des votes au Conseil de l'UE (VoteWatch Europe) montrent que l'Allemagne, la France, l'Italie, l'Espagne et la Pologne ont des intérêts industriels, énergétiques et fiscaux fréquemment divergents (par exemple sur le Mercosur, le nucléaire ou les règles budgétaires), rendant un vote commun contraignant difficilement tenable dans la durée.",
+        "normativeAssessment": "L'ambition de doter l'Europe d'une capacité de décision stratégique face aux puissances américaine et chinoise est légitime. Toutefois, instituer un directoire de cinq grands États exerçant un veto collectif rompt avec le principe d'égalité démocratique entre peuples européens et marginalise le Parlement européen. Une souveraineté européenne émancipatrice passerait plutôt par le passage à la majorité qualifiée, le renforcement des pouvoirs du Parlement européen et une harmonisation fiscale et sociale par le haut.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-11",
+      "theme": "Europe",
+      "title": "Réformer l’Organisation du Traité de l’Atlantique Nord pour y inscrire un pilier de défense européen, membre immédiat de l’Alliance, au sein duquel les États membres assureraient leur coordination, dans le cadre d’un état-major européen et assurer une interopérabilité de maîtrise strictement européenne pour toute mission sur le sol européen pour casser les chaines de dépendance actuelles.",
+      "summary": "La proposition vise à réformer l'OTAN pour y inscrire un « pilier de défense européen » autonome doté d'un état-major européen et d'une interopérabilité maîtrisée par les Européens pour toute opération sur le sol européen, afin de réduire la dépendance militaire vis-à-vis des États-Unis.",
+      "searchQuery": "direct democracy citizens assembly proportional representation",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "La construction d'une autonomie opérationnelle européenne (capacités de commandement, renseignement spatial, ravitaillement, défense aérienne) représente plusieurs dizaines de milliards d'euros d'investissements supplémentaires à l'échelle européenne.",
+        "legalAndEU": "Une réforme formelle du Traité de l'Atlantique Nord requiert l'unanimité des 32 alliés, y compris les États-Unis, ce qui est diplomatiquement très difficile. En revanche, le renforcement du pilier européen au sein des structures de commandement et via l'article 42.7 du TUE est juridiquement possible.",
+        "timeline": "Moyen à long terme (5 à 10 ans) pour acquérir les capacités industrielles et opérationnelles nécessaires (les « enablers » stratégiques aujourd'hui fournis par Washington).",
+        "concreteReality": "La majorité des États d'Europe centrale, orientale et nordique privilégient les achats d'armements américains et la garantie nucléaire américaine, ce qui rend la rupture de la chaîne de dépendance technologique lente et complexe."
+      },
+      "evidenceSummary": "Les études stratégiques montrent que l'Europe dépend encore fortement des États-Unis pour le commandement C4ISR, la logistique lourde et la défense antimissile, malgré la hausse récente des budgets nationaux.",
+      "supportingEvidence": "Les rapports de l'IISS et du SIPRI (2024) confirment que la fragmentation des programmes d'armement européens (plus de 170 systèmes d'armes contre une trentaine aux États-Unis) engendre des surcoûts majeurs qu'un état-major et une planification européens réduiraient.",
+      "contradictingEvidence": "Les analystes de l'IFRI et du Bruegel soulignent que l'opposition américaine traditionnelle à tout « caucus européen » dans l'OTAN et le choix de nombreux alliés européens d'acheter du matériel américain (F-35, Patriot) limitent la portée d'un pilier strictement européen.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Trends in World Military Expenditure and European Defence Procurement",
+          "publisherOrJournal": "SIPRI",
+          "year": 2024,
+          "url": "https://www.sipri.org/publications/2024/sipri-fact-sheets/trends-world-military-expenditure-2023",
+          "kind": "institution"
+        },
+        {
+          "title": "L'autonomie stratégique européenne à l'épreuve de la guerre en Ukraine",
+          "publisherOrJournal": "IFRI (Institut français des relations internationales)",
+          "year": 2024,
+          "url": "https://www.ifri.org/fr/etudes",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Raymond Aron analysait la tension permanente de l'Alliance atlantique entre protection américaine et autonomie européenne. Dans une perspective critique de la sécurité collective, Mary Kaldor défend une « sécurité humaine » européenne axée sur la prévention des conflits, la maîtrise des armements et le contrôle démocratique plutôt que la seule course capacitaire.",
+        "empiricalStudies": "Les données de l'Agence européenne de défense (AED) et de Bruegel (2024) montrent que près de 78 % des acquisitions militaires européennes entre 2022 et 2023 ont été effectuées hors de l'UE (principalement aux États-Unis), illustrant l'ampleur de la dépendance industrielle actuelle.",
+        "normativeAssessment": "Réduire la dépendance militaire européenne vis-à-vis des États-Unis peut favoriser une diplomatie européenne plus autonome, capable de promouvoir la désescalade et le droit international. Toutefois, la proposition reste cantonnée à l'architecture de l'OTAN et risque d'alimenter une logique de militarisation accrue des budgets publics au détriment des dépenses sociales et écologiques si elle ne s'accompagne pas d'une doctrine de sécurité coopérative et de contrôle parlementaire strict.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-12",
+      "theme": "Europe",
+      "title": "Déployer une DARPA européenne avec un pilotage pluriannuel autonome à partir des dispositifs limités existants pour faire de l’Europe un territoire d’innovation duale articulant les différents domaines de rupture (Intelligence Artificielle, drones, quantique, spatial, biotech, nanotech).",
+      "summary": "Le programme propose de créer une « DARPA européenne » dotée d'un pilotage pluriannuel autonome, à partir des dispositifs existants (comme le Conseil européen de l'innovation), pour financer l'innovation de rupture duale (IA, drones, quantique, spatial, biotechnologies, nanotechnologies).",
+      "searchQuery": "social housing supply rent control France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Pour atteindre une masse critique comparable à la DARPA américaine (~4 milliards de dollars/an), il faudrait mobiliser 3 à 5 milliards d'euros par an au niveau européen, soit une réallocation d'Horizon Europe ou de nouvelles ressources propres européennes.",
+        "legalAndEU": "Juridiquement faisable dans le cadre des articles 179 et suivants du TFUE (recherche et développement technologique), ou par le biais d'une coopération renforcée / agence dédiée si certains États refusent le caractère dual (civil et militaire).",
+        "timeline": "3 à 5 ans pour négocier le mandat, le budget pluriannuel (prochain Cadre financier pluriannuel 2028-2034) et recruter des directeurs de programmes autonomes.",
+        "concreteReality": "Les appels à projets européens actuels sont souvent jugés trop bureaucratiques et lents. Le succès d'une DARPA européenne suppose une réelle tolérance à l'échec et une commande publique européenne garantissant des débouchés."
+      },
+      "evidenceSummary": "Les économistes de l'innovation reconnaissent le rôle déterminant de l'investissement public à haut risque (type DARPA) dans l'émergence des technologies de rupture, sous réserve d'une gouvernance agile et d'une captation équitable des retombées.",
+      "supportingEvidence": "Mariana Mazzucato (L'État entrepreneur) et Philippe Aghion soulignent que l'État financeur en amont (recherche fondamentale et projets à haut risque) est à l'origine d'Internet, du GPS et des biotechnologies, comblant les défaillances du capital-risque privé européen.",
+      "contradictingEvidence": "Des évaluations de la Cour des comptes européenne sur l'EIC (Conseil européen de l'innovation) montrent que l'absence de marché unique des capitaux et de commande publique coordonnée en aval pousse les start-ups européennes à être rachetées par des groupes américains.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Europe)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "The Entrepreneurial State: Debunking Public vs. Private Sector Myths",
+          "publisherOrJournal": "Anthem Press / UCL IIPP",
+          "year": 2013,
+          "url": "https://www.ucl.ac.uk/bartlett/public-purpose/",
+          "kind": "study"
+        },
+        {
+          "title": "Aligning the European Innovation Council with breakthrough innovation",
+          "publisherOrJournal": "Bruegel",
+          "year": 2024,
+          "url": "https://www.bruegel.org/policy-brief",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Mariana Mazzucato démontre le rôle moteur de la puissance publique orientée par des missions d'intérêt général, mais insiste sur le fait que l'État doit aussi récupérer une part des bénéfices (brevets ouverts, redevances, conditionnalités sociales) au lieu de privatiser les gains. Philippe Aghion met en avant la nécessité de combiner financement public de l'innovation de rupture et concurrence ouverte.",
+        "empiricalStudies": "Les études du NBER (Azoulay et al., 2019) montrent que les programmes à haut risque et haute tolérance à l'échec de type ARPA/DARPA génèrent significativement plus de brevets de rupture que les subventions académiques classiques. Le rapport Draghi (2024) chiffre le déficit d'investissement européen dans la R&D privée et publique à plusieurs centaines de milliards par rapport aux États-Unis.",
+        "normativeAssessment": "Réhabiliter l'investissement public européen de long terme dans la recherche et les technologies d'avenir est positif pour l'émancipation technologique et la souveraineté collective. Cependant, l'orientation prioritairement « duale » (militaire et sécuritaire : drones, IA) appelle une vigilance démocratique forte : sans conditionnalités écologiques, éthiques et de retour social sur les brevets financés par l'argent public, le dispositif risque de subventionner des intérêts privés ou militaires plutôt que la transition écologique et le bien commun.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-13",
+      "theme": "Santé & social",
+      "title": "Garantir à chacun un accès rapide et simple à un professionnel de santé grâce à un maillage renforcé de structures de soins sur le territoire (maisons de santé pluriprofessionnelles…), le recours accru aux nouvelles technologies (téléconsultations, téléexpertise, plateformes, accompagnement IA) et la réorganisation des urgences pour assurer un tri et une orientation systématiques et efficients des patients.",
+      "summary": "La proposition vise à garantir un accès rapide aux soins via un maillage territorial renforcé de maisons de santé pluriprofessionnelles, le déploiement encadré d'outils numériques (téléconsultation, téléexpertise, IA) et une réorganisation des urgences fondée sur un tri et une orientation systématiques des patients.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Investissement initial de l'ordre de 1 à 2 milliards d'euros sur le quinquennat pour équiper les maisons de santé et les systèmes d'information, partiellement compensé à moyen terme par la réduction des passages évitables aux urgences hospitalières.",
+        "legalAndEU": "Relève du Code de la santé publique et des lois de financement de la Sécurité sociale (LFSS), ainsi que du règlement européen sur l'IA (AI Act) et du RGPD pour les outils d'aide au diagnostic et au tri.",
+        "timeline": "Déploiement progressif sur 2 à 5 ans, mais la levée des déserts médicaux dépend aussi du temps long de formation des médecins (10 ans).",
+        "concreteReality": "La France compte déjà plus de 2 500 maisons de santé pluriprofessionnelles, mais 87 % du territoire est classé en zone sous-dense pour au moins une spécialité. La télémédecine et l'IA peuvent soulager les professionnels sans toutefois remplacer l'examen clinique ni créer ex nihilo des praticiens en zone rurale."
+      },
+      "evidenceSummary": "Les données de santé publique montrent que l'exercice coordonné en maison de santé améliore l'attractivité pour les jeunes médecins et la continuité des soins, tandis que le tri en amont désengorge les urgences.",
+      "supportingEvidence": "Les évaluations de l'IRDES et de la DREES confirment que les maisons de santé pluriprofessionnelles améliorent la qualité de suivi des patients et attirent davantage de praticiens salariés ou libéraux dans les territoires fragiles.",
+      "contradictingEvidence": "La Cour des comptes et le Défenseur des droits soulignent que le recours accru au numérique et aux plateformes creuse les inégalités d'accès aux soins pour les personnes âgées, précaires ou en situation d'illectronisme, et que la régulation par le tri aux urgences échoue s'il n'existe pas d'offre de ville disponible en aval.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Les maisons de santé pluriprofessionnelles : un levier d'attractivité et de coordination",
+          "publisherOrJournal": "IRDES (Institut de recherche et documentation en économie de la santé)",
+          "year": 2023,
+          "url": "https://www.irdes.fr/recherche/questions-d-economie-de-la-sante.html",
+          "kind": "study"
+        },
+        {
+          "title": "Les déserts médicaux et l'accès aux soins de premier recours",
+          "publisherOrJournal": "DREES",
+          "year": 2024,
+          "url": "https://drees.solidarites-sante.gouv.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Amartya Sen place la santé au cœur des capabilités fondamentales sans lesquelles l'égalité des chances est illusoire. Didier Fassin et Pierre Bourdieu ont montré comment les inégalités sociales et territoriales s'incarnent dans les corps et dans l'accès différencié au système de soins.",
+        "empiricalStudies": "Selon la DREES (2024), près de 6 millions de Français n'ont pas de médecin traitant, et les urgences ont enregistré plus de 20 millions de passages annuels, dont une part importante relève des soins non programmés de ville. L'IRDES montre un gain net de continuité des soins dans les territoires dotés de structures coordonnées.",
+        "normativeAssessment": "Garantir un accès territorial équitable aux soins par le maillage de structures pluriprofessionnelles répond directement à un impératif de justice sociale et d'égalité républicaine. L'outil numérique et la réorganisation des urgences sont utiles en appui, mais devront impérativement s'accompagner d'un accompagnement humain pour ne pas exclure les publics vulnérables, et gagneraient à être complétés par une régulation de l'installation des médecins.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-14",
+      "theme": "Santé & social",
+      "title": "Fournir un accompagnement personnalisé des patients, afin de créer des parcours coordonnés de soins pour les principales maladies chroniques et un référent personnel pour les personnes en Affection Longue Durée pour leur accompagnement social.",
+      "summary": "Dominique de Villepin propose d'instaurer un accompagnement personnalisé et des parcours coordonnés de soins pour les principales maladies chroniques, incluant la désignation d'un référent personnel chargé de l'accompagnement social des patients en Affection de Longue Durée (ALD).",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût estimé entre 500 millions et 1,2 milliard d'euros par an pour financer les postes de référents sociaux et coordinateurs de parcours (infirmiers de pratique avancée, assistants sociaux), partiellement compensé par la baisse des réhospitalisations évitables.",
+        "legalAndEU": "Mise en œuvre par décret et via les conventions de l'Assurance maladie (LFSS), dans le cadre du parcours de soins coordonné déjà prévu par le Code de la sécurité sociale.",
+        "timeline": "Expérimentation et généralisation réalisables en 18 à 36 mois en s'appuyant sur les Communautés professionnelles territoriales de santé (CPTS) et les caisses primaires d'assurance maladie.",
+        "concreteReality": "Plus de 13 millions d'assurés bénéficient aujourd'hui du régime des ALD. Assurer un référent individuel effectif suppose de recruter et former plusieurs milliers de travailleurs sociaux et coordinateurs dans un secteur déjà en tension."
+      },
+      "evidenceSummary": "Les études internationales et françaises montrent que la coordination médico-sociale des maladies chroniques réduit les ruptures de soins, les inégalités sociales de mortalité et les hospitalisations en urgence.",
+      "supportingEvidence": "Les évaluations des dispositifs de gestion de cas (case management) par l'IRDES et la Haute Autorité de santé (HAS) démontrent une amélioration significative de la qualité de vie et du maintien à domicile des patients atteints de pathologies chroniques complexes.",
+      "contradictingEvidence": "Les rapports de la Cour des comptes sur la gestion des ALD pointent le risque d'empilement des dispositifs de coordination existants (DAC, CPTS, assistants médicaux) si les rôles ne sont pas clairement unifiés.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Charges et produits pour 2025 : améliorer les parcours des patients en ALD",
+          "publisherOrJournal": "Assurance Maladie (CNAM)",
+          "year": 2024,
+          "url": "https://www.assurance-maladie.ameli.fr/etudes-et-donnees/rapport-charges-produits-2025",
+          "kind": "institution"
+        },
+        {
+          "title": "Inégalités sociales de santé et parcours de soins des maladies chroniques",
+          "publisherOrJournal": "Haute Autorité de santé (HAS)",
+          "year": 2023,
+          "url": "https://www.has-sante.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Joan Tronto, théoricienne de l'éthique du care, souligne que le soin ne se réduit pas à l'acte technique mais englobe l'attention sociale, la continuité et le soutien dans la vulnérabilité. Michael Marmot a démontré le rôle déterminant des conditions sociales (logement, revenu, isolement) dans l'évolution des maladies chroniques.",
+        "empiricalStudies": "Selon la CNAM et la DREES, les dépenses liées aux ALD représentent environ 60 % des remboursements de l'Assurance maladie, avec des écarts marqués d'espérance de vie sans incapacité selon la catégorie socioprofessionnelle (6 ans d'écart d'espérance de vie entre ouvriers et cadres chez les hommes selon l'INSEE).",
+        "normativeAssessment": "L'association d'un suivi médical coordonné et d'un référent social personnel pour les patients en ALD incarne une approche solidaire et globale de la santé. Elle reconnaît que la maladie chronique produit des vulnérabilités administratives, professionnelles et familiales qui appellent un accompagnement émancipateur et non une responsabilisation culpabilisante des malades.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-15",
+      "theme": "Santé & social",
+      "title": "Placer la prévention au cœur du système de santé en accroissant de 50 % le montant des dépenses qui y sont consacrées au cours du quinquennat, en instaurant des rendez-vous de prévention selon les âges et les situations, en organisant de grandes campagnes d’information sur le tabac, l’alcool, les addictions, les maladies cardiovasculaires, les cancers, les maladies neurodégénératives, la santé mentale, la santé maternelle et infantile, les risques liés au froid et à la chaleur, et en renforçant les interdictions de publicité notamment en matière d’alimentation.",
+      "summary": "Le programme prévoit d'augmenter de 50 % les dépenses de prévention en santé sur le quinquennat, via des rendez-vous de prévention par âge, de grandes campagnes d'information (addictions, cancers, santé mentale, risques climatiques) et le renforcement des interdictions de publicité, notamment alimentaire.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "La France consacre environ 2 % à 3 % de sa dépense courante de santé à la prévention institutionnelle (environ 6 à 8 milliards d'euros). Une hausse de 50 % représente 3 à 4 milliards d'euros supplémentaires par an en fin de quinquennat, un investissement très rentable à long terme pour la Sécurité sociale.",
+        "legalAndEU": "Les rendez-vous de prévention s'inscrivent dans la LFSS. L'interdiction ou la restriction de la publicité alimentaire (produits ultra-transformés, ciblant les enfants) est juridiquement possible via la loi Évin élargie, sous réserve de proportionnalité au regard du droit européen de la libre prestation de services.",
+        "timeline": "Montée en charge progressive sur cinq ans ; les effets sanitaires et budgétaires des politiques de prévention se mesurent surtout à moyen et long terme (5 à 15 ans).",
+        "concreteReality": "La France souffre d'un biais curatif historique. Réussir ce virage exige d'aller vers les publics les plus éloignés du soin (médecine scolaire, PMI, santé au travail) plutôt que de multiplier des campagnes d'information qui profitent d'abord aux classes favorisées."
+      },
+      "evidenceSummary": "L'OCDE et l'OMS établissent qu'un euro investi dans la prévention primaire et la régulation de l'environnement alimentaire génère plusieurs euros d'économies de santé et d'années de vie en bonne santé.",
+      "supportingEvidence": "Les études de Santé publique France et de l'INSERM démontrent que l'encadrement strict de la publicité pour les produits sucrés, le tabac et l'alcool est l'un des leviers les plus efficaces et coût-efficaces pour réduire l'obésité infantile et les maladies chroniques.",
+      "contradictingEvidence": "La littérature sociologique montre que les campagnes d'information seules creusent parfois les inégalités sociales de santé, les ménages diplômés adoptant plus vite les messages préventifs que les ménages précaires soumis aux environnements obésogènes.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Santé & social)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Investing in Prevention: Cost-Effectiveness of Public Health Interventions",
+          "publisherOrJournal": "OCDE",
+          "year": 2023,
+          "url": "https://www.oecd.org/health/",
+          "kind": "institution"
+        },
+        {
+          "title": "Marketing alimentaire et obésité infantile : expertise collective",
+          "publisherOrJournal": "Santé publique France / INSERM",
+          "year": 2022,
+          "url": "https://www.santepubliquefrance.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michael Marmot et Didier Fassin montrent que la prévention efficace doit agir sur les déterminants sociaux et commerciaux de la santé (régulation des industriels, conditions de vie) et pas seulement sur les comportements individuels. Richard Thaler et Cass Sunstein (économie comportementale) soulignent également l'importance de modifier l'architecture des choix par la régulation.",
+        "empiricalStudies": "Selon l'OCDE et la DREES, la France consacre une part de ses dépenses de santé à la prévention inférieure à la moyenne européenne, alors que le tabac, l'alcool et la malbouffe causent plus de 100 000 décès évitables par an. L'INRAE et l'INSERM confirment l'impact direct de l'interdiction de la publicité ciblant les mineurs sur la réduction de la consommation de produits ultra-transformés.",
+        "normativeAssessment": "Accroître de 50 % le budget de la prévention tout en s'attaquant à la publicité alimentaire et aux risques environnementaux (chaleur, froid) constitue une politique de santé publique particulièrement juste et protectrice. Elle déplace la charge de l'adaptation individuelle vers la régulation collective des déterminants de santé, ce qui bénéficie prioritairement aux enfants et aux ménages populaires.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-16",
+      "theme": "Éducation",
+      "title": "Renforcer l’école inclusive par le pilotage de la mission d’inclusion des établissements scolaires par un enseignant référent formé, structurant le projet d’établissement et assurant le déploiement des AESH selon les activités et moments de la journée.",
+      "summary": "La proposition renforce l'école inclusive en confiant le pilotage de la mission d'inclusion dans chaque établissement à un enseignant référent formé, chargé de structurer le projet d'établissement et de coordonner le déploiement des AESH tout au long de la journée scolaire.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût modéré à moyen : décharges horaires et primes pour les enseignants référents, formation continue, et revalorisation nécessaire des quelque 135 000 AESH (accompagnants d'élèves en situation de handicap) pour stabiliser les équipes (plusieurs centaines de millions d'euros par an).",
+        "legalAndEU": "S'inscrit directement dans le cadre de la loi de 2005 pour l'égalité des droits et des chances et du Code de l'éducation ; ne nécessite qu'une modification réglementaire et budgétaire.",
+        "timeline": "Déploiement possible dès la rentrée scolaire suivant l'adoption budgétaire (1 à 2 ans pour la formation des référents).",
+        "concreteReality": "Le nombre d'élèves en situation de handicap scolarisés a dépassé 470 000. La principale difficulté sur le terrain est la précarité des AESH (temps partiels imposés, faibles salaires) qui entraîne un fort turnover et des heures d'accompagnement non pourvues."
+      },
+      "evidenceSummary": "Les recherches en sciences de l'éducation montrent que l'inclusion scolaire réussie repose sur la coordination pédagogique interne à l'établissement et la professionnalisation des accompagnants.",
+      "supportingEvidence": "Les rapports de l'IGESR et de la Cour des comptes (2024) confirment que la fragmentation entre MDPH, PIAL/PAS et équipes pédagogiques nuit au suivi des élèves, et recommandent un pilotage pédagogique unifié au sein des établissements.",
+      "contradictingEvidence": "Les syndicats enseignants et associations (APF France handicap) rappellent qu'un référent d'établissement ne suffit pas si le manque de places en instituts médico-éducatifs (IME) et la précarité statutaire des AESH persistent.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accompagnement des élèves en situation de handicap : bilan et perspectives",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications/linclusion-scolaire-des-eleves-en-situation-de-handicap",
+          "kind": "institution"
+        },
+        {
+          "title": "Repères et références statistiques : scolarisation des élèves en situation de handicap",
+          "publisherOrJournal": "DEPP - Ministère de l'Éducation nationale",
+          "year": 2024,
+          "url": "https://www.education.gouv.fr/reperes-et-references-statistiques",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Martha Nussbaum (Les Capabilités) et Axel Honneth (La Lutte pour la reconnaissance) montrent que l'inclusion effective des personnes en situation de handicap est un test décisif de justice sociale, exigeant une adaptation des institutions plutôt que l'exclusion ou la relégation. Serge Ebersold a documenté les tensions entre injonction à l'école inclusive et manque de ressources pédagogiques.",
+        "empiricalStudies": "Les données de la DEPP montrent une augmentation de plus de 100 % du nombre d'élèves en situation de handicap scolarisés en milieu ordinaire en dix ans, mais les rapports parlementaires et de la Cour des comptes (2024) constatent que près d'un tiers des AESH quittent leur poste en cours de contrat faute de temps plein et de reconnaissance.",
+        "normativeAssessment": "Structurer l'inclusion au cœur du projet d'établissement avec un enseignant référent formé répond à un objectif clair d'égalité des droits et d'émancipation des enfants en situation de handicap. La mesure est normativement positive, même si son efficacité réelle exigera de s'attaquer aussi au statut et à la rémunération des AESH.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-17",
+      "theme": "Éducation",
+      "title": "Formaliser le cadre d’un service public territorial de la petite enfance, avec planification nationale et régionale des besoins d’ouvertures et de fermetures de place, revalorisation et formation des assistantes maternelles.",
+      "summary": "Le programme propose de formaliser un service public territorial de la petite enfance, incluant une planification nationale et régionale des ouvertures et fermetures de places ainsi que la revalorisation et la formation des assistantes maternelles.",
+      "searchQuery": "public hospital healthcare access medical deserts France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Investissement public conséquent estimé entre 2 et 4 milliards d'euros par an (création de places en crèche, revalorisation salariale et formation des professionnelles, compensation aux communes), compensé à moyen terme par une hausse du taux d'emploi des parents (notamment des mères) et des recettes fiscales induites.",
+        "legalAndEU": "Prolonge et renforce la loi Plein Emploi de décembre 2023 qui a confié aux communes le rôle d'autorité organisatrice de l'accueil du jeune enfant à compter de 2025, en y ajoutant une planification régionale.",
+        "timeline": "Déploiement sur le quinquennat (3 à 5 ans), compte tenu du temps nécessaire pour former les professionnels et construire ou réhabiliter les structures d'accueil.",
+        "concreteReality": "Le secteur fait face à une pénurie critique de plus de 10 000 professionnels en crèche et à un vieillissement massif des assistantes maternelles (dont les départs à la retraite d'ici 2030 menacent des dizaines de milliers de places). Sans hausse nette des rémunérations et amélioration des conditions de travail, les objectifs d'ouverture resteront théoriques."
+      },
+      "evidenceSummary": "Les recherches économiques et pédagogiques montrent que l'accueil collectif et qualifié de la petite enfance est l'un des investissements publics les plus rentables pour réduire les inégalités de destin.",
+      "supportingEvidence": "Les travaux de James Heckman (prix Nobel d'économie) et de l'IPP démontrent que l'accès universel à un accueil de qualité avant 3 ans améliore le développement cognitif et langagier des enfants de milieux populaires et accroît l'égalité professionnelle femmes-hommes.",
+      "contradictingEvidence": "Les rapports de l'IGAS (2023) sur les crèches privées à but lucratif montrent les dérives d'une extension de l'offre confiée au secteur lucratif lorsque l'encadrement et la tarification publique ne sont pas strictement régulés.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Qualité de l'accueil et prévention des maltraitances dans les crèches",
+          "publisherOrJournal": "IGAS (Inspection générale des affaires sociales)",
+          "year": 2023,
+          "url": "https://www.igas.gouv.fr/Qualite-de-l-accueil-et-prevention-des-maltraitances-dans-les-creches",
+          "kind": "institution"
+        },
+        {
+          "title": "The Economics of Early Childhood Investments",
+          "publisherOrJournal": "NBER / Heckman Equation",
+          "year": 2019,
+          "url": "https://www.nber.org/papers/w25780",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "James Heckman a établi empiriquement que les investissements publics dans la petite enfance offrent le rendement social le plus élevé de tout le cycle éducatif. Nancy Fraser et Joan Tronto soulignent quant à elles que la reconnaissance et la revalorisation des métiers du care (majoritairement féminins et sous-payés) sont indissociables de la justice de genre et de la solidarité sociale.",
+        "empiricalStudies": "Selon l'ONAPE (Observatoire national de la petite enfance) et la DREES, moins de 60 % des enfants de moins de 3 ans disposent d'une place d'accueil formel, avec de fortes inégalités territoriales et sociales (les enfants de cadres accédant beaucoup plus souvent aux crèches que les enfants d'ouvriers).",
+        "normativeAssessment": "Faire de la petite enfance un véritable service public territorial planifié, tout en revalorisant et formant les assistantes maternelles, sert simultanément trois objectifs majeurs de justice sociale : l'égalité des chances dès le plus jeune âge, l'émancipation professionnelle des femmes et la dignité des travailleuses du soin.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-18",
+      "theme": "Éducation",
+      "title": "Fixer un taux d’encadrement plancher dans le périscolaire interdisant la présence d’un seul adulte avec un enfant de moins de 12 ans, vérification systématique des antécédents judiciaires des intervenants.",
+      "summary": "La proposition impose un taux d'encadrement plancher dans le périscolaire interdisant qu'un seul adulte se retrouve isolé avec un enfant de moins de 12 ans, accompagné d'une vérification systématique des antécédents judiciaires de tous les intervenants.",
+      "searchQuery": "fixer taux encadrement plancher périscolaire",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "L'obligation de présence systématique d'au moins deux adultes dès qu'un enfant de moins de 12 ans est accueilli (notamment en début et fin de journée dans les petites communes) entraîne un surcoût de masse salariale significatif pour les collectivités territoriales (estimé à plusieurs centaines de millions d'euros/an), nécessitant une compensation de l'État.",
+        "legalAndEU": "Relève du Code de l'action sociale et des familles (CASF) pour les accueils collectifs de mineurs ; le contrôle systématique du bulletin n° 2 du casier judiciaire et du FIJAISV est déjà prévu par la loi mais peut être rendu automatique et périodique par décret.",
+        "timeline": "Application réglementaire rapide (6 à 12 mois) pour le contrôle des antécédents ; délai d'adaptation de 1 à 2 ans pour le recrutement des animateurs supplémentaires dans les petites communes.",
+        "concreteReality": "La mesure renforce considérablement la protection des mineurs contre les violences. Toutefois, dans les écoles rurales accueillant parfois 3 ou 4 enfants à 7 h 30 ou 18 h, l'interdiction absolue du « un adulte seul » risque de provoquer des fermetures de créneaux périscolaires faute de personnel disponible."
+      },
+      "evidenceSummary": "Les travaux de la Ciivise et les enquêtes de protection de l'enfance soulignent l'importance du contrôle systématique des antécédents et de la réduction des situations d'isolement adulte-enfant.",
+      "supportingEvidence": "Le rapport de la Ciivise (2023) documente les failles de vérification des antécédents judiciaires dans certains accueils collectifs et recommande un contrôle automatisé continu ainsi qu'une vigilance accrue sur les temps périscolaires.",
+      "contradictingEvidence": "Les associations de maires (AMF) alertent sur les difficultés chroniques de recrutement dans l'animation périscolaire (emplois fractionnés, faible rémunération) qui rendent l'application rigide du binôme difficile sans financement dédié.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Violences sexuelles faites aux enfants : « Je te crois » — Rapport final",
+          "publisherOrJournal": "CIIVISE (Commission indépendante sur l'inceste et les violences sexuelles faites aux enfants)",
+          "year": 2023,
+          "url": "https://www.ciivise.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'accueil périscolaire et extrascolaire dans les communes",
+          "publisherOrJournal": "Cour des comptes / AMF",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Axel Honneth et Martha Nussbaum placent l'intégrité physique et psychique de l'enfant au rang des conditions absolues du développement humain. Les travaux sociologiques sur les violences institutionnelles (Dorothée Dussy, Georges Vigarello) montrent l'importance de dispositifs organisationnels préventifs plutôt que la seule confiance interpersonnelle.",
+        "empiricalStudies": "Les données de la CIIVISE estiment qu'environ 160 000 enfants sont victimes de violences sexuelles chaque année en France, et plusieurs rapports d'inspection (IGAS, IGEN) ont relevé des défauts de croisement entre fichiers judiciaires (FIJAISV) et employeurs périscolaires.",
+        "normativeAssessment": "La protection des enfants contre toute forme de violence ou d'abus dans les espaces publics éducatifs est un impératif moral supérieur. La vérification systématique des antécédents et le renforcement de l'encadrement sont pleinement justifiés, à condition que l'État finance les collectivités locales pour éviter que le coût du binôme ne réduise l'accès au périscolaire des familles populaires en zone rurale.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-19",
+      "theme": "Éducation",
+      "title": "Viser 50 % de filles dans les nouvelles formations d’ingénieurs et du numérique ouvertes d’ici 2035.",
+      "summary": "Dominique de Villepin fixe l'objectif d'atteindre 50 % de femmes dans les nouvelles formations d'ingénieurs et du numérique ouvertes d'ici 2035.",
+      "searchQuery": "viser filles nouvelles formations ingénieurs",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût faible à modéré (quelques dizaines de millions d'euros par an pour des bourses incitatives, campagnes d'orientation dès le collège/lycée, tutorat et adaptation des critères d'accréditation CTI).",
+        "legalAndEU": "Des objectifs chiffrés de mixité dans l'ouverture de nouvelles places ou le financement public sont compatibles avec le droit constitutionnel (principe d'égal accès à l'instruction) s'ils reposent sur des incitations, des bourses et des places réservées en classes préparatoires/filières sans instaurer de quotas discriminatoires illégaux à l'examen.",
+        "timeline": "Horizon 2035 (8 ans), réaliste à condition d'agir en amont dès le lycée (réforme des spécialités scientifiques en Première et Terminale).",
+        "concreteReality": "Les femmes ne représentent aujourd'hui qu'environ 29 % des effectifs des écoles d'ingénieurs et moins de 20 % dans les filières strictement numériques/informatiques. Atteindre 50 % dans les nouvelles formations exige de lever les biais d'orientation dès le secondaire et de transformer la culture sexiste parfois présente dans ces filières."
+      },
+      "evidenceSummary": "Les études montrent que la sous-représentation des femmes en ingénierie et numérique s'est aggravée depuis la réforme du lycée de 2019 et résulte de stéréotypes de genre et de mécanismes d'auto-censure, non d'écarts de compétences.",
+      "supportingEvidence": "Les travaux de la DEPP, de l'IPP (Thomas Breda) et de l'association Femmes & Sciences montrent que le mentorat, les modèles féminins et les dispositifs de places dédiées augmentent significativement l'accès des filles aux filières STEM.",
+      "contradictingEvidence": "Limiter l'objectif aux « nouvelles formations ouvertes » plutôt qu'à l'ensemble des formations d'ingénieurs existantes risque de cantonner la parité à un périmètre marginal tout en laissant intactes les grandes écoles historiques très masculines.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Filles et garçons sur le chemin de l'égalité, de l'école à l'enseignement supérieur",
+          "publisherOrJournal": "DEPP - Ministère de l'Éducation nationale",
+          "year": 2024,
+          "url": "https://www.education.gouv.fr/filles-et-garcons-sur-le-chemin-de-l-egalite-de-l-ecole-l-enseignement-superieur",
+          "kind": "institution"
+        },
+        {
+          "title": "Gender stereotypes and the STEM gap in France",
+          "publisherOrJournal": "Institut des politiques publiques (IPP)",
+          "year": 2023,
+          "url": "https://www.ipp.eu/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu (La Domination masculine) et Marie Duru-Bellat ont analysé comment la socialisation scolaire et familiale oriente différemment filles et garçons vers les filières littéraires ou scientifiques. Nancy Fraser souligne que l'égalité exige à la fois une redistribution des ressources éducatives et une reconnaissance symbolique brisant les stéréotypes.",
+        "empiricalStudies": "Selon la DEPP et la Conférence des directeurs des écoles françaises d'ingénieurs (CDEFI), la part des filles suivant l'enseignement de spécialité mathématiques en Terminale a chuté après 2019, réduisant le vivier féminin en classes préparatoires scientifiques. Les expériences randomisées évaluées par Thomas Breda (PSE/IPP) montrent que des interventions de femmes scientifiques dans les lycées augmentent de 30 % l'inscription des filles en prépa scientifique.",
+        "normativeAssessment": "Promouvoir la parité dans les métiers d'avenir (ingénierie, numérique, IA) est essentiel pour l'égalité économique et l'émancipation professionnelle des femmes, mais aussi pour éviter que les technologies de demain ne soient conçues uniquement par un entre-soi masculin. L'objectif est louable, bien qu'il gagne à être étendu à l'ensemble des formations existantes et couplé à une réforme des spécialités au lycée.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-20",
+      "theme": "Éducation",
+      "title": "Dans le cadre de la baisse de la démographie scolaire, sanctuariser le budget de l’éducation en termes réels jusqu’à l’équilibrage des comptes publics puis affirmer un principe de stabilisation de la part de la dépense d’éducation dans le PIB. Cela doit permettre d’augmenter la dépense par élève de l’ordre de 20 % à l’horizon de dix ans.",
+      "summary": "Profitant de la baisse démographique scolaire, la proposition sanctuarise le budget de l'Éducation nationale en termes réels jusqu'à l'équilibrage des comptes publics, puis stabilise sa part dans le PIB afin d'augmenter la dépense par élève d'environ 20 % en dix ans.",
+      "searchQuery": "public education class size teacher pay inequality France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Le budget de l'Éducation nationale représente environ 63 milliards d'euros (hors pensions, environ 85 milliards pensions incluses) et la dépense intérieure d'éducation avoisine 5,2 % du PIB. Maintenir le budget en volume réel malgré la baisse des effectifs permet mécaniquement d'investir dans la qualité (taux d'encadrement, revalorisation salariale) sans creuser le déficit par rapport à la trajectoire tendancielle.",
+        "legalAndEU": "Engagement budgétaire de programmation pluriannuelle, pleinement compatible avec le droit national et européen s'il s'inscrit dans la trajectoire globale des finances publiques.",
+        "timeline": "Horizon de 10 ans (2027-2037) parfaitement aligné avec les projections démographiques de l'INSEE et de la DEPP (baisse attendue de près de 500 000 élèves dans le premier degré entre 2020 et 2030).",
+        "concreteReality": "L'idée de ne pas fermer de postes au prorata de la baisse démographique pour améliorer le taux d'encadrement et les salaires enseignants est opérationnellement très pertinente, mais exige une résistance politique forte face aux arbitrages budgétaires annuels de Bercy."
+      },
+      "evidenceSummary": "Les comparaisons internationales (OCDE) montrent que la France sous-investit dans le premier degré par élève et rémunère moins ses enseignants que la moyenne de l'OCDE, alors que la réduction de la taille des classes améliore les résultats des élèves défavorisés.",
+      "supportingEvidence": "Les études de Thomas Piketty et Mathieu Valdenaire (PSE), ainsi que l'évaluation du dédoublement des CP-CE1 en REP/REP+ par la DEPP, prouvent qu'une hausse de la dépense par élève ciblée sur la réduction des effectifs par classe réduit fortement les inégalités scolaires.",
+      "contradictingEvidence": "Certains économistes de l'éducation (Eric Hanushek) soutiennent que la dépense par élève ne garantit pas à elle seule la progression des acquis si elle n'est pas accompagnée de formation continue et d'autonomie pédagogique.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Éducation)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Regards sur l'éducation 2024 : les indicateurs de l'OCDE (France)",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/fr/publications/regards-sur-l-education-2024_8e44b6d8-fr.html",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation du dédoublement des classes de CP et CE1 en éducation prioritaire",
+          "publisherOrJournal": "DEPP / IPP",
+          "year": 2022,
+          "url": "https://www.education.gouv.fr/evaluation-du-dedoublement-des-classes",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Pierre Bourdieu et Jean-Claude Passeron ont montré comment l'école reproduit les inégalités sociales lorsqu'elle traite formellement à l'identique des élèves socialement inégaux sans moyens compensatoires massifs. Amartya Sen et Thomas Piketty soulignent que l'investissement éducatif public est le socle premier de l'égalité réelle des chances et de l'émancipation démocratique.",
+        "empiricalStudies": "Selon l'OCDE (Regards sur l'éducation 2024), la dépense par élève en école primaire en France reste inférieure d'environ 15 % à la moyenne de l'OCDE et de l'UE, et la France figure parmi les pays ayant les classes les plus chargées en primaire. Parallèlement, la DEPP projette une baisse continue de la démographie scolaire d'ici 2035, offrant une fenêtre historique pour relever de 20 % les moyens par élève.",
+        "normativeAssessment": "Transformer la baisse démographique en dividende éducatif plutôt qu'en prétexte à des suppressions de postes est une orientation particulièrement juste et émancipatrice. Augmenter de 20 % la dépense par élève permet d'améliorer la mixité, le taux d'encadrement et l'attractivité du métier enseignant, bénéficiant en priorité aux élèves des territoires populaires et ruraux.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-21",
+      "theme": "Sécurité",
+      "title": "Décupler des capacités de traitement des tribunaux par l’accélération du programme de recrutement de magistrats, en sous-effectif chronique, pour viser en dix ans le rattrapage de la moyenne européenne de magistrats par nombre d’habitants ; par le développement de juges de paix bénévoles, sur liste d’honorabilité et titulaires de formations juridiques universitaires, pour le traitement de litiges de proximité ou de masse.",
+      "summary": "La proposition vise à rattraper en dix ans la moyenne européenne de magistrats par habitant grâce à une accélération des recrutements, tout en développant des « juges de paix bénévoles » diplômés en droit pour traiter les litiges de proximité ou de masse.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Passer d'environ 9 000 magistrats à la moyenne européenne (environ 17 à 20 pour 100 000 habitants, soit près du double) représente un coût budgétaire élevé de plusieurs milliards d'euros sur dix ans (salaires, greffiers, locaux, École nationale de la magistrature), même si les juges bénévoles coûtent peu.",
+        "legalAndEU": "Le recrutement accéléré relève des lois de finances et du statut de la magistrature. L'institution de juges de paix bénévoles suppose une réforme du Code de l'organisation judiciaire et une garantie constitutionnelle d'indépendance et d'impartialité (article 64 de la Constitution et article 6 de la CEDH).",
+        "timeline": "Horizon de 10 ans réaliste pour le rattrapage des effectifs de magistrats professionnels compte tenu des capacités de formation de l'ENM ; déploiement plus rapide (2 à 3 ans) pour des juges de paix.",
+        "concreteReality": "Les tribunaux français souffrent d'un sous-effectif chronique et de délais d'audiencement excessifs. Toutefois, le recours à des juges bénévoles (sur le modèle des anciens juges de proximité supprimés en 2017) comporte des risques d'hétérogénéité de la jurisprudence et de justice à deux vitesses pour les petits litiges."
+      },
+      "evidenceSummary": "Les données comparatives de la CEPEJ (Conseil de l'Europe) confirment le sous-financement et le sous-effectif chroniques de la justice française, tandis que le bilan des juges non professionnels reste mitigé.",
+      "supportingEvidence": "Selon la CEPEJ (2024), la France dispose de 11,2 juges professionnels pour 100 000 habitants contre une moyenne européenne de 17,6 (et 24 en Allemagne), justifiant un plan massif de recrutement de magistrats et de greffiers.",
+      "contradictingEvidence": "Les rapports d'évaluation sur les anciens juges de proximité (supprimés en 2017) et les syndicats de magistrats soulignent que la justice bénévole ou non professionnelle manque souvent de formation pratique et risque de reléguer les litiges du quotidien des citoyens modestes à une justice de seconde zone.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Systèmes judiciaires européens : Rapport d'évaluation de la CEPEJ (cycle 2024)",
+          "publisherOrJournal": "Conseil de l'Europe (CEPEJ)",
+          "year": 2024,
+          "url": "https://www.coe.int/fr/web/cepej/cepej-work/evaluation-of-judicial-systems",
+          "kind": "institution"
+        },
+        {
+          "title": "États généraux de la justice : rendre la justice aux citoyens",
+          "publisherOrJournal": "Ministère de la Justice",
+          "year": 2022,
+          "url": "https://www.justice.gouv.fr/etats-generaux-justice",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Rawls et Ronald Dworkin considèrent l'accès effectif et égal à un tribunal impartial comme un pilier de l'État de droit. Antoine Garapon a analysé comment la pénurie de moyens judiciaires et la déjudiciarisation fragilisent le lien civique et la confiance des citoyens dans l'institution judiciaire.",
+        "empiricalStudies": "Les statistiques de la CEPEJ (2024) montrent que la France consacre environ 77 € par habitant à son système judiciaire (hors aide juridictionnelle et pénitentiaire), bien en deçà de l'Allemagne (145 €), expliquant l'allongement des délais civils et pénaux.",
+        "normativeAssessment": "L'engagement de rattraper la moyenne européenne de magistrats professionnels en dix ans est une nécessité démocratique et sociale majeure pour garantir le droit au juge dans un délai raisonnable. En revanche, le recours à des « juges de paix bénévoles » pour les litiges de proximité suscite une réserve : il risque d'instaurer une justice à deux vitesses entre les litiges économiques importants (jugés par des professionnels) et les conflits du quotidien des citoyens modestes (confiés à des bénévoles).",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-22",
+      "theme": "Sécurité",
+      "title": "Réviser et simplifier le code de procédure pénale par un comité de juristes de haut niveau pour qu’il redevienne une garantie d’impartialité, de procédure contradictoire et de respect des droits de la défense et non un labyrinthe ouvert seulement aux plus savants.",
+      "summary": "Le programme propose de confier à un comité de juristes de haut niveau la révision et la simplification du Code de procédure pénale, afin d'en restaurer la lisibilité, l'impartialité, le principe du contradictoire et les droits de la défense.",
+      "searchQuery": "NATO European defense strategic autonomy security",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût négligeable (fonctionnement d'une commission de codification et d'experts), avec des gains d'efficience potentiels dans le fonctionnement des juridictions en réduisant les nullités de pure forme.",
+        "legalAndEU": "La refonte du Code de procédure pénale relève du domaine législatif (article 34 de la Constitution) et doit respecter la jurisprudence du Conseil constitutionnel et de la Cour européenne des droits de l'homme (article 5 et 6 CEDH).",
+        "timeline": "Travaux de codification estimés à 18 à 24 mois, suivis d'un examen parlementaire de 6 à 12 mois (soit 2 à 3 ans).",
+        "concreteReality": "Le Code de procédure pénale a subi plus de 100 réformes depuis 1958, devenant illisible même pour les praticiens. Cependant, la simplification technique est souvent bloquée par des arbitrages politiques sensibles entre pouvoirs d'enquête et garanties des libertés individuelles."
+      },
+      "evidenceSummary": "La doctrine juridique s'accorde sur l'obsolescence et la complexité excessive du Code de procédure pénale actuel, source d'insécurité juridique tant pour les justiciables que pour les enquêteurs.",
+      "supportingEvidence": "Les États généraux de la justice (2022) et la Cour de cassation ont appelé à une recodification complète à droit constant puis réformée pour restaurer la clarté de la procédure pénale.",
+      "contradictingEvidence": "Plusieurs juristes et avocats craignent que la « simplification » ne serve parfois à réduire les voies de recours ou les garanties procédurales au nom de la célérité, et critiquent le fait de confier la réécriture à un comité restreint plutôt qu'à un débat démocratique pluraliste.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La réécriture du Code de procédure pénale : enjeux et méthode",
+          "publisherOrJournal": "Cour de cassation / Mission d'information parlementaire",
+          "year": 2023,
+          "url": "https://www.courdecassation.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "L'inflation législative en matière pénale : diagnostic et conséquences",
+          "publisherOrJournal": "Conseil d'État",
+          "year": 2021,
+          "url": "https://www.conseil-etat.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Cesare Beccaria (Des délits et des peines) et Mireille Delmas-Marty ont souligné que la clarté et la prévisibilité de la loi pénale sont une condition fondamentale de la liberté et de l'égalité des citoyens devant la justice. Michel Foucault montrait à l'inverse comment l'opacité des procédures renforce le pouvoir discrétionnaire des appareils judiciaires.",
+        "empiricalStudies": "Les études du ministère de la Justice et du CNRS (CESDIP) montrent que le volume du Code de procédure pénale a plus que triplé en trente ans, allongeant les procédures d'instruction et multipliant les contentieux incidentiels qui pénalisent les justiciables les moins dotés en défense juridique.",
+        "normativeAssessment": "Rendre la procédure pénale intelligible pour tous les citoyens et réaffirmer le principe du contradictoire et les droits de la défense répond à un impératif d'égalité devant la loi. Toutefois, confier cette refonte exclusivement à un « comité de juristes de haut niveau » mériterait d'être équilibré par une large association des avocats, des associations de défense des libertés publiques et du Parlement, afin que la simplification ne se traduise pas par un recul des garanties fondamentales.",
+        "normativeVerdict": "Nuancé"
+      }
+    },
+    {
+      "id": "villepin-23",
+      "theme": "Sécurité",
+      "title": "Renforcer l’égalité d’accès à la justice et l’égalité des justiciables en élargissant l’accès à l’aide juridictionnelle en relevant les plafonds de ressources et le barème pour garantir la qualité des services juridiques.",
+      "summary": "La proposition renforce l'égalité d'accès à la justice en élargissant l'aide juridictionnelle via le relèvement des plafonds de ressources et la revalorisation des barèmes rétribuant les avocats.",
+      "searchQuery": "renforcer égalité accès justice égalité",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Le budget actuel de l'aide juridictionnelle est d'environ 650 à 700 millions d'euros par an. Relever significativement les plafonds de ressources (actuellement autour du seuil de pauvreté pour l'aide totale) et les barèmes d'indemnisation coûterait entre 300 et 600 millions d'euros supplémentaires par an.",
+        "legalAndEU": "Relève de la loi de finances et de modifications de la loi n° 91-647 du 10 juillet 1991 relative à l'aide juridique ; conforme au droit européen (directive 2016/1919 sur l'aide juridictionnelle).",
+        "timeline": "Mise en œuvre rapide dès la première loi de finances (6 à 12 mois).",
+        "concreteReality": "De nombreux ménages de la classe moyenne inférieure ou travailleurs pauvres dépassent de peu le plafond actuel et renoncent à faire valoir leurs droits. Parallèlement, la faiblesse de l'unité de valeur décourage certains cabinets d'accepter des dossiers à l'aide juridictionnelle."
+      },
+      "evidenceSummary": "Les études comparatives montrent que la France investit nettement moins dans l'aide juridictionnelle par habitant que plusieurs grands pays européens (Royaume-Uni, Allemagne, Pays-Bas), générant un fort taux de renoncement au droit.",
+      "supportingEvidence": "Les rapports du Conseil national des barreaux (CNB) et de la Cour des comptes (2023) documentent l'érosion des barèmes en termes réels et le décrochage entre les plafonds d'éligibilité et le SMIC.",
+      "contradictingEvidence": "Les objections portent essentiellement sur le coût budgétaire et le risque d'augmentation du volume de contentieux dans des tribunaux déjà engorgés si les effectifs judiciaires ne suivent pas.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'aide juridictionnelle : une réforme nécessaire pour garantir l'accès au droit",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2023,
+          "url": "https://www.ccomptes.fr/fr/publications/laide-juridictionnelle",
+          "kind": "institution"
+        },
+        {
+          "title": "Accès au droit et inégalités sociales en France",
+          "publisherOrJournal": "Défenseur des droits",
+          "year": 2023,
+          "url": "https://www.defenseurdesdroits.fr/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "John Rawls (Théorie de la justice) inclut les libertés fondamentales et leur « juste valeur » — c'est-à-dire la capacité matérielle d'en user — au cœur du premier principe de justice. Marc Galanter a montré dans ses travaux de sociologie du droit que les asymétries financières entre plaideurs (« haves » vs « have-nots ») faussent l'égalité formelle devant les tribunaux.",
+        "empiricalStudies": "Selon la CEPEJ et le ministère de la Justice, la dépense d'aide juridictionnelle par habitant en France reste d'environ 10 € par an, contre plus de 25 € aux Pays-Bas ou au Royaume-Uni. Les enquêtes du Défenseur des droits révèlent un renoncement massif aux recours juridiques chez les ménages modestes face aux litiges du travail, du logement ou de la consommation.",
+        "normativeAssessment": "Élargir les plafonds et revaloriser les barèmes de l'aide juridictionnelle est une mesure exemplaire de justice sociale et d'égalité réelle devant la loi. Elle garantit que l'accès à une défense de qualité ne soit pas un privilège de classe et permet aux travailleurs, locataires et citoyens modestes de faire valoir effectivement leurs droits.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-24",
+      "theme": "Sécurité",
+      "title": "Réattribuer les affaires de viols aux cours d’assises comprenant des jurés populaires, en supprimant les ordonnances sur requête rendues sans que le défendeur soit appelé ou entendu.",
+      "summary": "La proposition réattribue systématiquement le jugement des affaires de viols aux cours d'assises composées de jurés populaires (en revenant sur la généralisation des cours criminelles départementales) et supprime les ordonnances sur requête rendues sans que le défendeur soit appelé ou entendu.",
+      "searchQuery": "réattribuer affaires viols cours assises",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Le rétablissement des cours d'assises pour tous les viols augmente les coûts de fonctionnement des procès (indemnités des jurés, durée plus longue des audiences) et exige davantage de magistrats et de salles d'audience, soit un surcoût estimé à plusieurs dizaines de millions d'euros par an.",
+        "legalAndEU": "Modification législative simple du Code de procédure pénale (suppression ou restriction des cours criminelles départementales créées en 2023) et du Code de procédure civile pour encadrer les ordonnances sur requête (articles 493 et suivants).",
+        "timeline": "Applicable législativement en 12 à 18 mois, mais nécessitant une montée en charge préalable des effectifs judiciaires pour éviter l'allongement des délais d'audiencement.",
+        "concreteReality": "Les cours criminelles départementales avaient été créées pour résorber les stocks et éviter la « correctionnalisation » des viols (jugés en correctionnelle comme agressions sexuelles). Le retour aux assises avec jurés populaires répond à une demande de légitimité démocratique mais risque, sans moyens massifs, de rallonger les délais de jugement de 2 à 4 ans."
+      },
+      "evidenceSummary": "Le débat juridique et féministe est partagé entre l'attachement au jury populaire comme expression de la souveraineté démocratique et la crainte que l'engorgement des assises n'encourage la correctionnalisation.",
+      "supportingEvidence": "Les travaux de chercheurs en droit pénal et d'associations montrent que la participation des jurés populaires renforce la légitimité sociale des peines et évite l'entre-soi professionnel des magistrats, tandis que l'extension des procédures non contradictoires fragilise les droits de la défense.",
+      "contradictingEvidence": "Les évaluations du ministère de la Justice (2022) sur l'expérimentation des cours criminelles départementales indiquaient une réduction des délais de jugement et une baisse de la correctionnalisation des viols par rapport aux assises classiques.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Évaluation de l'expérimentation des cours criminelles départementales",
+          "publisherOrJournal": "Ministère de la Justice (Comité d'évaluation)",
+          "year": 2022,
+          "url": "https://www.justice.gouv.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "La place du jury populaire dans la justice pénale contemporaine",
+          "publisherOrJournal": "Archives de politique criminelle",
+          "year": 2023,
+          "url": "https://www.cairn.info/revue-archives-de-politique-criminelle.htm",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Alexis de Tocqueville voyait dans le jury populaire une « institution politique » formant les citoyens au jugement civique et garantissant le lien entre justice et société. Dans le champ des études sur les violences sexistes et sexuelles, Geneviève Fraisse et Catherine MacKinnon rappellent l'importance de la reconnaissance solennelle de la gravité du viol par la collectivité, tout en exigeant que la procédure ne revictimise pas les plaignantes par des délais interminables.",
+        "empiricalStudies": "Selon le SSMSI (Service statistique ministériel de la sécurité intérieure) et l'IPP, moins de 1 % des viols déclarés aboutissent à une condamnation, et les délais moyens devant les cours d'assises dépassent souvent 3 à 4 ans, ce qui pousse de nombreuses victimes à renoncer ou à accepter la correctionnalisation.",
+        "normativeAssessment": "Rétablir le jury populaire pour les crimes les plus graves, dont le viol, et garantir le principe du contradictoire contre les décisions non contradictoires sert l'idéal démocratique de justice rendue au nom du peuple. Cette orientation est globalement positive sur le plan des droits et de la reconnaissance des victimes, à condition impérative qu'elle s'accompagne des moyens humains promis par ailleurs pour ne pas allonger les délais d'attente des victimes.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-25",
+      "theme": "Sécurité",
+      "title": "Faire un grand pas vers l’indépendance de la justice : élection d’un Procureur Général de la Nation au suffrage universel indirect pour un mandat de 6 ans, indépendant de l’exécutif et en charge de la conduite de la politique pénale, en alignant le mode de nomination des procureurs sur celui des juges.",
+      "summary": "Dominique de Villepin propose une réforme majeure de l'indépendance judiciaire : l'élection d'un Procureur Général de la Nation au suffrage universel indirect pour un mandat de six ans, indépendant de l'exécutif et chargé de la politique pénale, avec alignement du mode de nomination des procureurs sur celui des juges.",
+      "searchQuery": "decarbonization climate policy rail transport ecological transition",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût administratif très limité (création du bureau du Procureur Général de la Nation et élargissement des compétences du Conseil supérieur de la magistrature).",
+        "legalAndEU": "Nécessite une révision constitutionnelle (article 65 de la Constitution relatif au CSM et à la nomination des magistrats du parquet) ainsi qu'une loi organique. Aligner le parquet sur le siège répond directement aux exigences répétées de la Cour européenne des droits de l'homme (arrêts Medvedyev, Moulin) qui refuse de reconnaître au parquet français la qualité d'« autorité judiciaire » indépendante.",
+        "timeline": "Révision constitutionnelle nécessitant 1 à 2 ans si un consensus parlementaire est trouvé.",
+        "concreteReality": "L'indépendance statutaire du parquet vis-à-vis de la Chancellerie est réclamée de longue date par les magistrats. Toutefois, la création d'un Procureur Général de la Nation élu au suffrage indirect pose la question de la définition de la politique pénale (qui relève aujourd'hui du Gouvernement responsable devant le Parlement selon l'article 20 de la Constitution)."
+      },
+      "evidenceSummary": "La jurisprudence européenne et les comparaisons internationales montrent que l'indépendance du parquet renforce la lutte contre la corruption et la confiance civique, tout en soulevant la question de sa légitimité démocratique.",
+      "supportingEvidence": "La Commission de Venise (Conseil de l'Europe) et le GRECO recommandent depuis plus de dix ans à la France de couper le lien hiérarchique entre le ministre de la Justice et le parquet et d'aligner les avis du CSM sur ceux des magistrats du siège.",
+      "contradictingEvidence": "Certains constitutionnalistes soulignent le risque d'un « gouvernement des juges » ou d'une déconnexion de la politique pénale vis-à-vis du suffrage universel direct si le Procureur Général devient un pouvoir autonome irresponsable devant l'Assemblée nationale.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Sécurité)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Cinquième cycle d'évaluation : Prévention de la corruption — France",
+          "publisherOrJournal": "GRECO (Conseil de l'Europe)",
+          "year": 2023,
+          "url": "https://www.coe.int/fr/web/greco/evaluations/france",
+          "kind": "institution"
+        },
+        {
+          "title": "L'indépendance du ministère public : regards comparés en Europe",
+          "publisherOrJournal": "Commission de Venise / Conseil de l'Europe",
+          "year": 2022,
+          "url": "https://www.venice.coe.int/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Montesquieu (De l'esprit des lois) fonde la liberté politique sur la séparation effective du pouvoir judiciaire et du pouvoir exécutif. Luigi Ferrajoli (garantisme pénal) insiste sur l'autonomie stricte du ministère public pour éviter toute instrumentalisation politique des poursuites contre les opposants ou protection des puissants.",
+        "empiricalStudies": "Les évaluations du GRECO et de Transparency International montrent que la dépendance statutaire du parquet français envers l'exécutif (nominations, avancement) fragilise la perception d'impartialité dans les affaires politico-financières, alors que les pays ayant un parquet autonome (Italie, Espagne ou modèles mixtes) affichent une plus grande capacité d'investigation sur la délinquance en col blanc.",
+        "normativeAssessment": "Rompre le cordon ombilical entre le pouvoir politique et le parquet constitue un progrès décisif pour l'État de droit, l'égalité des citoyens devant la loi pénale (y compris des dirigeants politiques et économiques) et la mise en conformité avec la Convention européenne des droits de l'homme. Le mandat unique ou limité de 6 ans au suffrage indirect offre un compromis intéressant entre légitimité démocratique et indépendance.",
+        "normativeVerdict": "Favorable"
+      }
+    },
+    {
+      "id": "villepin-26",
+      "theme": "Immigration",
+      "title": "Conduire une diplomatie migratoire ambitieuse visant à augmenter fortement la réadmission de personnes sous OQTF par les pays d’origine à travers la conclusion de traités bilatéraux d’équilibre, articulant la délivrance réciproque de visas et de laissez-passer consulaires, en priorisant l’expulsion des personnes sous OQTF considérées comme représentant un Trouble à l’Ordre Public et organisant l’investissement dans les politiques de retour volontaire, en lien avec les pays d’accueil, sous forme d’aides à l’investissement local de ceux qui reviennent.",
+      "summary": "Le projet promeut une diplomatie migratoire conditionnant la délivrance de visas à l'octroi de laissez-passer consulaires pour exécuter les OQTF (en ciblant prioritairement les personnes considérées comme un trouble à l'ordre public), tout en finançant des aides au retour volontaire et à l'investissement local dans les pays d'origine.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Le financement d'aides au retour volontaire et à l'investissement local représente plusieurs centaines de millions d'euros, compensant en partie le coût élevé des éloignements forcés (estimé entre 15 000 et 25 000 € par éloignement par la Cour des comptes).",
+        "legalAndEU": "Le levier des visas Schengen relève largement de la compétence européenne (article 25 bis du Code des visas de l'UE permettant déjà des restrictions en cas de faible coopération sur les réadmissions). Les accords bilatéraux de réadmission doivent respecter le principe de non-refoulement (Convention de Genève, article 3 CEDH).",
+        "timeline": "Négociations diplomatiques longues et incertaines (2 à 5 ans) soumises aux rapports de force géopolitiques avec les pays du Maghreb et d'Afrique subsaharienne.",
+        "concreteReality": "L'expérience récente de la France (réduction des visas imposée au Maroc, à l'Algérie et à la Tunisie en 2021-2022) a montré des résultats très limités sur le taux d'exécution des OQTF tout en dégradant fortement les relations diplomatiques, économiques et universitaires."
+      },
+      "evidenceSummary": "Les bilans empiriques montrent que la conditionnalité stricte des visas produit des effets diplomatiques contre-productifs et n'augmente que marginalement le taux d'exécution des OQTF.",
+      "supportingEvidence": "L'Union européenne a intégré un mécanisme de levier sur les visas dans le Code des visas (2019) et le Pacte sur la migration et l'asile (2024) pour inciter les pays tiers à délivrer des laissez-passer consulaires.",
+      "contradictingEvidence": "Les rapports du Sénat et de la Cour des comptes (2024) montrent que les restrictions de visas pénalisent d'abord les étudiants, chercheurs, entrepreneurs et familles régulières, sans résoudre les blocages consulaires des pays d'origine.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "La politique de lutte contre l'immigration irrégulière : un bilan contrasté",
+          "publisherOrJournal": "Cour des comptes",
+          "year": 2024,
+          "url": "https://www.ccomptes.fr/fr/publications/la-politique-de-lutte-contre-limmigration-irreguliere",
+          "kind": "institution"
+        },
+        {
+          "title": "Visa leverage and readmission agreements in the European Union",
+          "publisherOrJournal": "CEPII / European Policy Centre",
+          "year": 2023,
+          "url": "https://www.cepii.fr/",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Seyla Benhabib et Étienne Balibar interrogent la tension entre souveraineté étatique et droits humains universels dans les politiques de frontières. François Héran (Collège de France) a montré empiriquement comment la rhétorique du « chantage aux visas » méconnaît les dynamiques réelles des migrations et des relations postcoloniales.",
+        "empiricalStudies": "Selon la Cour des comptes (2024), moins de 10 % des OQTF prononcées sont effectivement exécutées par éloignement forcé, et la crise des visas de 2021-2022 avec le Maghreb a provoqué un effondrement de la mobilité académique et familiale sans hausse durable des réadmissions.",
+        "normativeAssessment": "Si l'appui au retour volontaire et au codéveloppement local relève d'une approche coopérative préférable à la coercition pure, le conditionnement réciproque des visas aux expulsions (OQTF) soulève de sérieuses objections éthiques et politiques. Il punit collectivement des citoyens ordinaires (étudiants, familles, acteurs économiques) des pays du Sud pour des décisions consulaires de leurs gouvernements et perpétue une logique asymétrique et sécuritaire des relations Nord-Sud.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "villepin-27",
+      "theme": "Immigration",
+      "title": "Spécialiser la moitié des Centres de Rétention Administrative dans l’accueil de personnes sous OQTF considérés Trouble à l’Ordre Public, avec sécurité renforcée et cellule de suivi psychologique et communication des profils entre services.",
+      "summary": "La proposition spécialise la moitié des Centres de Rétention Administrative (CRA) pour y placer les personnes sous OQTF considérées comme un trouble à l'ordre public, avec une sécurité renforcée, un suivi psychologique et un partage d'informations entre services.",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût important de réaménagement sécuritaire de la moitié du parc des CRA (environ 1 800 à 2 000 places actuellement, en cours d'extension à 3 000 places) et de recrutement de personnels de sécurité et de psychologues (plusieurs dizaines de millions d'euros).",
+        "legalAndEU": "La rétention administrative (article L. 741-1 du CESEDA) est strictement encadrée par la directive européenne Retour (2008/115/CE) et la jurisprudence du Conseil constitutionnel : elle ne peut constituer une peine privative de liberté mais uniquement le temps strictement nécessaire à l'éloignement (90 jours maximum, sauf terrorisme). Créer des régimes quasi carcéraux en CRA risque la censure juridique.",
+        "timeline": "Réorganisation administrative et travaux réalisables en 1 à 3 ans.",
+        "concreteReality": "Les rapports du Contrôleur général des lieux de privation de liberté (CGLPL) et des associations (Cimade) documentent déjà une surpopulation, des violences et une dégradation grave de la santé mentale dans les CRA, qui ne sont pas adaptés à une fonction carcérale."
+      },
+      "evidenceSummary": "Les évaluations indépendantes montrent que la rétention administrative prolongée et sécurisée n'augmente pas proportionnellement les éloignements mais aggrave les troubles psychiques et les incidents.",
+      "supportingEvidence": "Le ministère de l'Intérieur souligne que la concentration de profils sortant de prison dans les CRA génère des tensions de sécurité nécessitant une séparation des publics et un suivi psychologique.",
+      "contradictingEvidence": "Le CGLPL, le Défenseur des droits et la Cour des comptes (2024) rappellent que la rétention administrative n'est pas une prison et qu'enfermer des personnes pour des motifs d'ordre public lorsque l'éloignement est impossible viole les principes de l'État de droit.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Rapport annuel d'activité : les centres de rétention administrative",
+          "publisherOrJournal": "Contrôleur général des lieux de privation de liberté (CGLPL)",
+          "year": 2024,
+          "url": "https://www.cglpl.fr/",
+          "kind": "institution"
+        },
+        {
+          "title": "Centres et locaux de rétention administrative : rapport annuel",
+          "publisherOrJournal": "La Cimade / Observatoire de l'enfermement",
+          "year": 2024,
+          "url": "https://www.lacimade.org/publication/",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Didier Fassin (La Force de l'ordre) et Loïc Wacquant ont analysé le basculement de la gestion sociale vers l'enfermement sécuritaire des populations précaires et étrangères. Giorgio Agamben décrit les centres de rétention comme des espaces d'exception juridique où s'érode la distinction entre mesure administrative et sanction pénale.",
+        "empiricalStudies": "Les statistiques du ministère de l'Intérieur et de la Cimade montrent que plus de 40 % des personnes placées en CRA sont finalement libérées par le juge ou à l'issue du délai légal sans avoir été expulsées, prouvant l'inefficacité de l'enfermement administratif lorsque les obstacles consulaires demeurent.",
+        "normativeAssessment": "Transformer la moitié des CRA en structures à sécurité renforcée dédiées au « trouble à l'ordre public » brouille dangereusement la frontière entre détention pénale (décidée par un juge après procès) et rétention administrative. Si la cellule de suivi psychologique répond à un besoin réel, la logique d'enfermement sécuritaire prolongé porte atteinte aux libertés fondamentales et à la dignité humaine.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "villepin-28",
+      "theme": "Immigration",
+      "title": "Créer un statut d’enregistrement biométrique obligatoire pour connaître et accompagner les étrangers présents sur le territoire sans titre de séjour. Si aujourd’hui près de la moitié sont enregistrées dans le cadre de l’AME, une moitié, sans doute, échappe à toute connaissance de l’administration.",
+      "summary": "La proposition crée un statut d'enregistrement biométrique obligatoire pour connaître et accompagner les étrangers présents sur le territoire sans titre de séjour, partant du constat qu'environ la moitié échappe actuellement à tout recensement administratif (hors bénéficiaires de l'AME).",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût estimé à plusieurs centaines de millions d'euros (déploiement d'un système biométrique sécurisé conforme au RGPD, guichets d'enregistrement en préfecture ou mairies, accompagnement social associé).",
+        "legalAndEU": "Le fichage biométrique généralisé et obligatoire d'une catégorie de population (personnes sans titre de séjour) se heurte aux exigences strictes de proportionnalité de la CNIL, du RGPD (article 9 sur les données biométriques), de la Charte des droits fondamentaux de l'UE et du Conseil constitutionnel.",
+        "timeline": "Développement technique et validation CNIL/parlementaire nécessitant au moins 2 à 3 ans.",
+        "concreteReality": "Un enregistrement biométrique obligatoire perçu comme un outil de repérage policier en vue d'expulsion dissuadera les personnes sans papiers de se présenter aux guichets, provoquant l'effet inverse : un recul du recours aux soins (AME) et une invisibilisation accrue."
+      },
+      "evidenceSummary": "Les recherches en santé publique et sociologie des migrations montrent que la création de fichiers biométriques policiers ou administratifs contraignants décourage le recours aux droits sociaux et sanitaires.",
+      "supportingEvidence": "Certains démographes soulignent que la méconnaissance statistique des populations sans titre de séjour complique la planification des politiques d'hébergement d'urgence et de santé publique.",
+      "contradictingEvidence": "Les travaux sur l'Aide médicale d'État (rapport Évin-Stefanini, 2023) et les avis de la CNIL et du Défenseur des droits mettent en garde contre l'interconnexion des fichiers sociaux et policiers, qui crée un risque sanitaire majeur et porte atteinte à la vie privée.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "L'Aide médicale de l'État : diagnostic et propositions (Rapport Évin-Stefanini)",
+          "publisherOrJournal": "Inspection générale des affaires sociales / IGF",
+          "year": 2023,
+          "url": "https://www.igas.gouv.fr/L-aide-medicale-d-Etat-diagnostic-et-propositions",
+          "kind": "institution"
+        },
+        {
+          "title": "Biométrie et protection des données personnelles : cadre juridique et libertés",
+          "publisherOrJournal": "CNIL",
+          "year": 2023,
+          "url": "https://www.cnil.fr/fr/biometrie",
+          "kind": "institution"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Michel Foucault (Surveiller et punir) et Shoshana Zuboff analysent comment les dispositifs d'identification biométrique étendent le contrôle panoptique sur les populations vulnérables. Didier Fassin souligne que l'accès inconditionnel aux soins et à la dignité ne doit jamais être subordonné à une mise en fiche policière.",
+        "empiricalStudies": "Selon le rapport Évin-Stefanini (2023), environ 400 000 personnes bénéficient de l'AME (sur une population sans titre de séjour estimée entre 600 000 et 800 000), et les professionnels de santé attestent que toute crainte de transmission de données aux préfectures entraîne un renoncement aux soins aggravant les risques épidémiques.",
+        "normativeAssessment": "Sous couvert d'accompagnement, imposer un enregistrement biométrique obligatoire aux personnes sans titre de séjour constitue une atteinte disproportionnée aux libertés individuelles et à la protection des données. Ce dispositif risque d'institutionnaliser un fichage de masse d'une population précaire, de dissuader l'accès aux soins (AME) et à l'école, et d'aggraver l'exclusion sociale plutôt que de favoriser l'inclusion.",
+        "normativeVerdict": "Critique"
+      }
+    },
+    {
+      "id": "villepin-29",
+      "theme": "Immigration",
+      "title": "Décider d’une politique migratoire informée et durable grâce à un Livre Blanc de l’immigration résultat d’une conférence de consentement d’un an, enchaînant une conférence d’experts, une conférence sociale des partenaires sociaux, une convention citoyenne et un débat parlementaire pour déboucher ensuite sur une loi de programmation pluriannuelle de l’immigration visant à la prévision des besoins par grandes catégories et à l’anticipation des besoins sur les demandes d’asile, avec des objectifs annuels glissants par catégorie (travail, regroupement familial, étudiants) publiés et évalués.",
+      "summary": "La proposition organise un Livre Blanc de l'immigration issu d'une « conférence de consentement » d'un an (associant experts, partenaires sociaux, convention citoyenne et Parlement) afin d'aboutir à une loi de programmation pluriannuelle fixant des objectifs annuels glissants par catégorie (travail, famille, études, asile).",
+      "searchQuery": "immigration fiscal impact crime CEPII France",
+      "officialSourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+      "feasibility": {
+        "budget": "Coût modéré de quelques millions d'euros pour organiser la convention citoyenne et les travaux d'expertise (comparable à la Convention citoyenne pour le climat ou sur la fin de vie).",
+        "legalAndEU": "Le Parlement peut voter une loi de programmation ou fixer des orientations annuelles, mais le Conseil constitutionnel (décision du 13 août 1993) et la CEDH (article 8) interdisent les quotas chiffrés rigides qui empêcheraient l'exercice effectif du droit au regroupement familial ou du droit d'asile, lesquels relèvent de droits fondamentaux.",
+        "timeline": "Un an de conférence de consentement suivi de 6 à 12 mois de processus législatif (soit 18 à 24 mois au total).",
+        "concreteReality": "Associer partenaires sociaux, chercheurs et citoyens peut dépassionner un débat souvent polarisé et aligner les besoins de main-d'œuvre (bâtiment, santé, hôtellerie) avec les capacités d'accueil et d'intégration (logement, apprentissage du français)."
+      },
+      "evidenceSummary": "Les économistes et démographes soulignent que la planification transparente des besoins sectoriels et des capacités d'accueil est plus rationnelle que les lois d'urgence successives, à condition de respecter les droits fondamentaux.",
+      "supportingEvidence": "Les travaux du CEPII et de l'OCDE montrent que l'immigration de travail ciblée et bien intégrée répond à des pénuries structurelles dans les économies vieillissantes et contribue positivement aux finances publiques.",
+      "contradictingEvidence": "Les juristes rappellent que l'immigration familiale et l'asile constituent plus de la moitié des titres délivrés et ne peuvent être soumis à des « objectifs » plafonnés sans violer la Constitution et les traités européens.",
+      "sources": [
+        {
+          "title": "Source officielle — Dominique de Villepin (La France humaniste)",
+          "publisherOrJournal": "La France humaniste",
+          "year": null,
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+          "kind": "official"
+        },
+        {
+          "title": "Votons 2027 — Programme de Dominique de Villepin (Immigration)",
+          "publisherOrJournal": "Votons 2027",
+          "year": 2027,
+          "url": "https://votons-2027.fr/candidats/villepin/programme",
+          "kind": "institution"
+        },
+        {
+          "title": "Perspectives des migrations internationales 2024",
+          "publisherOrJournal": "OCDE",
+          "year": 2024,
+          "url": "https://www.oecd.org/fr/publications/perspectives-des-migrations-internationales-2024_5a9a7d9d-fr.html",
+          "kind": "institution"
+        },
+        {
+          "title": "Immigration et finances publiques : une synthèse des travaux empiriques",
+          "publisherOrJournal": "CEPII",
+          "year": 2023,
+          "url": "https://www.cepii.fr/CEPII/fr/publications/lettre/abstract.asp?NoDoc=14321",
+          "kind": "study"
+        }
+      ],
+      "academicAnalysis": {
+        "authorsAndThinkers": "Jürgen Habermas (éthique de la discussion) et Hélène Landemore (démocratie ouverte) montrent que les conventions citoyennes délibératives permettent de traiter des sujets complexes et polarisés de manière rationnelle et apaisée. François Héran rappelle toutefois que les flux familiaux et humanitaires relèvent de droits subjectifs protégés, non d'un pilotage économique pur.",
+        "empiricalStudies": "Les études du CEPII et de l'OCDE (2024) confirment que l'impact fiscal net de l'immigration en France est proche de zéro à légèrement positif selon le taux d'emploi des immigrés, et que la France fait face à des tensions démographiques majeures dans les métiers du soin, du bâtiment et de l'agriculture.",
+        "normativeAssessment": "Instaurer une conférence citoyenne et sociale d'un an pour sortir de la surenchère sécuritaire et planifier dignement l'accueil (logement, langue, emploi) constitue une démarche démocratique constructive. Néanmoins, l'introduction d'« objectifs annuels glissants » appliqués indifféremment au regroupement familial et à l'asile appelle une vigilance : ces deux catégories relèvent de droits humains fondamentaux qui ne sauraient être subordonnés à des plafonds quantitatifs.",
+        "normativeVerdict": "Nuancé"
+      }
+    }
+  ]
+}
