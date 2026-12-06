@@ -53,7 +53,9 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .siftReplayOnboardingTour)) { _ in
             showingWhatsNew = false
-            showingOnboarding = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                showingOnboarding = true
+            }
         }
         .onChange(of: store.deepLinkedStory) { _, newValue in
             if newValue != nil {

@@ -59,11 +59,22 @@ struct ProposalDetailView: View {
     @EnvironmentObject private var politicsStore: PoliticsStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    private enum ActiveSheet: Identifiable {
+        case safari(URL)
+        case feedback
+
+        var id: String {
+            switch self {
+            case .safari(let url): return "safari-\(url.absoluteString)"
+            case .feedback: return "feedback"
+            }
+        }
+    }
+
     let party: PoliticalParty
     let proposal: PolicyProposal
 
-    @State private var activeURL: ProposalIdentifiableURL?
-    @State private var showingFeedback = false
+    @State private var activeSheet: ActiveSheet?
     @State private var liveStudies: [PolicySource] = []
     @State private var isLoadingLiveStudies = false
     @State private var hasCheckedLiveStudies = false
@@ -92,7 +103,7 @@ struct ProposalDetailView: View {
                     sectionDivider
 
                     Button {
-                        showingFeedback = true
+                        activeSheet = .feedback
                     } label: {
                         HStack(spacing: 8) {
                             Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
@@ -103,6 +114,7 @@ struct ProposalDetailView: View {
                         .foregroundStyle(EditorialTheme.secondaryInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 6)
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
             }
@@ -125,12 +137,14 @@ struct ProposalDetailView: View {
                 .accessibilityLabel(politicsStore.isSaved(proposal) ? "Remove bookmark" : "Save proposal")
             }
         }
-        .sheet(item: $activeURL) { item in
-            SafariView(url: item.url, entersReaderIfAvailable: false)
-                .ignoresSafeArea()
-        }
-        .sheet(isPresented: $showingFeedback) {
-            FeedbackSheet(context: FeedbackContext(id: proposal.id, type: "proposal", title: "\(party.shortName): \(proposal.title)"))
+        .sheet(item: $activeSheet) { sheet in
+            switch sheet {
+            case .safari(let url):
+                SafariView(url: url, entersReaderIfAvailable: false)
+                    .ignoresSafeArea()
+            case .feedback:
+                FeedbackSheet(context: FeedbackContext(id: proposal.id, type: "proposal", title: "\(party.shortName): \(proposal.title)"))
+            }
         }
     }
 
@@ -207,7 +221,7 @@ struct ProposalDetailView: View {
             let sourceURLString = proposal.officialSourceUrl.isEmpty ? party.officialProgramUrl : proposal.officialSourceUrl
             if let url = URL(string: sourceURLString) {
                 Button {
-                    activeURL = ProposalIdentifiableURL(url: url)
+                    activeSheet = .safari(url)
                 } label: {
                     HStack(spacing: 10) {
                         Image(systemName: "doc.text")
@@ -870,7 +884,7 @@ struct ProposalDetailView: View {
         return VStack(alignment: .leading, spacing: 8) {
             Button {
                 if let url = validURL {
-                    activeURL = ProposalIdentifiableURL(url: url)
+                    activeSheet = .safari(url)
                 }
             } label: {
                 HStack(alignment: .top, spacing: 12) {

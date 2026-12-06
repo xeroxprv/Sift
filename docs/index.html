@@ -281,17 +281,17 @@
               <span class="chevron">›</span>
             </button>
             <div class="hairline-divider"></div>
-            <button id="replay-onboarding-btn" class="sheet-row action-row">
+            <button id="replay-onboarding-btn" type="button" class="sheet-row action-row">
               <span>Replay Welcome Tour</span>
               <span class="chevron">›</span>
             </button>
             <div class="hairline-divider"></div>
-            <button id="open-history-from-settings" class="sheet-row action-row">
+            <button id="open-history-from-settings" type="button" class="sheet-row action-row">
               <span data-i18n-en="Update History · V1.5" data-i18n-fr="Historique des mises à jour · V1.5">Update History · V1.5</span>
               <span class="chevron">›</span>
             </button>
             <div class="hairline-divider"></div>
-            <button id="open-feedback-from-settings" class="sheet-row action-row">
+            <button id="open-feedback-from-settings" type="button" class="sheet-row action-row">
               <span data-i18n-en="Send Feedback / Report an Issue" data-i18n-fr="Donner mon avis / Signaler un bug">Send Feedback / Report an Issue</span>
               <span class="chevron">›</span>
             </button>
@@ -436,13 +436,13 @@
     </section>
 
     <!-- FEEDBACK & TICKET MODAL -->
-    <div id="feedback-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Send Feedback">
-      <div class="modal-sheet">
-        <header class="modal-header">
-          <h2 class="modal-title" data-i18n-en="Feedback &amp; Ticket" data-i18n-fr="Avis &amp; Ticket">Feedback &amp; Ticket</h2>
-          <button id="feedback-close" class="text-btn">Close</button>
+    <div id="feedback-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Send Feedback">
+      <div class="sheet-panel">
+        <header class="sheet-header">
+          <h2 data-i18n-en="Feedback &amp; Ticket" data-i18n-fr="Avis &amp; Ticket">Feedback &amp; Ticket</h2>
+          <button id="feedback-close" type="button" class="done-btn" data-i18n-en="Close" data-i18n-fr="Fermer">Close</button>
         </header>
-        <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="sheet-body" style="display:flex;flex-direction:column;gap:14px;">
           <div id="feedback-context-box" class="surface-card hidden" style="padding:10px 12px;font-size:12px;"></div>
           <div>
             <div class="sheet-group-label" style="margin-top:0;">CATEGORY</div>
@@ -699,8 +699,8 @@
           <button class="onboarding-dot" data-dot="6" aria-label="Step 7 of 7"></button>
         </div>
         <div class="onboarding-actions">
-          <button id="onboarding-prev" class="onboarding-prev-btn" style="visibility:hidden;">Back</button>
-          <button id="onboarding-next" class="onboarding-next-btn">Next</button>
+          <button id="onboarding-prev" type="button" class="onboarding-prev-btn" style="visibility:hidden;">Back</button>
+          <button id="onboarding-next" type="button" class="onboarding-next-btn">Next</button>
         </div>
       </footer>
     </section>

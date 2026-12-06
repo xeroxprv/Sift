@@ -116,6 +116,11 @@ struct MorningBriefView: View {
                         }
                 }
             }
+            .onReceive(NotificationCenter.default.publisher(for: .siftReplayOnboardingTour)) { _ in
+                showingSettings = false
+                detailStory = nil
+                dismiss()
+            }
         }
     }
 

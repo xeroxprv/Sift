@@ -11,9 +11,25 @@ struct StoryDetailView: View {
     @Namespace private var disciplineNamespace
     let story: StoryItem
 
-    @State private var activeArticle: ArticleItem?
-    @State private var activeFreeArticleURL: IdentifiableURL?
-    @State private var activePrimaryURL: IdentifiableURL?
+    private enum ActiveSheet: Identifiable {
+        case article(ArticleItem)
+        case freeArticle(URL)
+        case primaryURL(URL)
+        case visionGuide
+        case feedback
+
+        var id: String {
+            switch self {
+            case .article(let item): return "article-\(item.id)"
+            case .freeArticle(let url): return "free-\(url.absoluteString)"
+            case .primaryURL(let url): return "primary-\(url.absoluteString)"
+            case .visionGuide: return "visionGuide"
+            case .feedback: return "feedback"
+            }
+        }
+    }
+
+    @State private var activeSheet: ActiveSheet?
     @State private var resumeParagraphs: [String] = []
     @State private var briefSourceName: String?
     @State private var briefIsFullText: Bool?
@@ -23,8 +39,6 @@ struct StoryDetailView: View {
     @State private var isLoadingBrief = false
     @State private var visionComparison: VisionComparison?
     @State private var isLoadingVision = false
-    @State private var showingFeedback = false
-    @State private var showingVisionGuide = false
     @State private var researchReport: ResearchConfrontationReport?
     @State private var isLoadingResearch = false
     @State private var researchError: String?
@@ -134,7 +148,7 @@ struct StoryDetailView: View {
 
                     sectionDivider
                     Button {
-                        showingFeedback = true
+                        activeSheet = .feedback
                     } label: {
                         HStack(spacing: 8) {
                             Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
@@ -145,6 +159,7 @@ struct StoryDetailView: View {
                         .foregroundStyle(EditorialTheme.secondaryInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 6)
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
             }
@@ -177,26 +192,25 @@ struct StoryDetailView: View {
                 }
             }
         }
-        .sheet(item: $activeArticle) { article in
-            if let url = URL(string: article.url) {
-                SafariView(url: url, entersReaderIfAvailable: store.openInReaderMode)
+        .sheet(item: $activeSheet) { sheet in
+            switch sheet {
+            case .article(let article):
+                if let url = URL(string: article.url) {
+                    SafariView(url: url, entersReaderIfAvailable: store.openInReaderMode)
+                        .ignoresSafeArea()
+                }
+            case .freeArticle(let url):
+                SafariView(url: url, entersReaderIfAvailable: true)
                     .ignoresSafeArea()
+            case .primaryURL(let url):
+                SafariView(url: url, entersReaderIfAvailable: false)
+                    .ignoresSafeArea()
+            case .visionGuide:
+                VisionGuideSheet(story: story)
+            case .feedback:
+                FeedbackSheet(context: FeedbackContext(id: story.id, type: "story", title: story.title))
+                    .environmentObject(store)
             }
-        }
-        .sheet(item: $activeFreeArticleURL) { target in
-            SafariView(url: target.url, entersReaderIfAvailable: true)
-                .ignoresSafeArea()
-        }
-        .sheet(item: $activePrimaryURL) { target in
-            SafariView(url: target.url, entersReaderIfAvailable: false)
-                .ignoresSafeArea()
-        }
-        .sheet(isPresented: $showingVisionGuide) {
-            VisionGuideSheet(story: story)
-        }
-        .sheet(isPresented: $showingFeedback) {
-            FeedbackSheet(context: FeedbackContext(id: story.id, type: "story", title: story.title))
-                .environmentObject(store)
         }
         .onAppear {
             store.markAsRead(story)
@@ -444,7 +458,7 @@ struct StoryDetailView: View {
                         if let matched = freeAlt.article {
                             store.recordArticleRead(matched)
                         }
-                        activeFreeArticleURL = IdentifiableURL(url: freeAlt.url)
+                        activeSheet = .freeArticle(freeAlt.url)
                     } label: {
                         HStack(spacing: 8) {
                             Text("Read Free Full Article at \(freeAlt.sourceName)")
@@ -547,7 +561,7 @@ struct StoryDetailView: View {
                 Spacer()
 
                 Button {
-                    showingVisionGuide = true
+                    activeSheet = .visionGuide
                 } label: {
                     HStack(spacing: 4) {
                         Image(systemName: "info.circle")
@@ -957,7 +971,7 @@ struct StoryDetailView: View {
                 ForEach(Array(items.enumerated()), id: \.element.id) { idx, item in
                     Button {
                         if let url = URL(string: item.url) {
-                            activePrimaryURL = IdentifiableURL(url: url)
+                            activeSheet = .primaryURL(url)
                         }
                     } label: {
                         HStack(alignment: .center, spacing: 11) {
@@ -1509,7 +1523,7 @@ struct StoryDetailView: View {
                             HStack(spacing: 8) {
                                 Button {
                                     if let url = URL(string: work.url) {
-                                        activePrimaryURL = IdentifiableURL(url: url)
+                                        activeSheet = .primaryURL(url)
                                     }
                                 } label: {
                                     HStack(spacing: 4) {
@@ -1529,7 +1543,7 @@ struct StoryDetailView: View {
 
                                 if let pdf = work.pdfURL, let pdfURL = URL(string: pdf) {
                                     Button {
-                                        activePrimaryURL = IdentifiableURL(url: pdfURL)
+                                        activeSheet = .primaryURL(pdfURL)
                                     } label: {
                                         HStack(spacing: 4) {
                                             Text("Open PDF")
@@ -1593,7 +1607,7 @@ struct StoryDetailView: View {
 
     private func open(article: ArticleItem) {
         store.recordArticleRead(article)
-        activeArticle = article
+        activeSheet = .article(article)
     }
 }
 

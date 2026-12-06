@@ -145,6 +145,12 @@ struct FeedView: View {
                         .ignoresSafeArea()
                 }
             }
+            .onReceive(NotificationCenter.default.publisher(for: .siftReplayOnboardingTour)) { _ in
+                showingSettings = false
+                showingMorningBrief = false
+                store.showMorningBriefFromLink = false
+                store.deepLinkedStory = nil
+            }
         }
     }
 

@@ -6,9 +6,21 @@ struct SettingsSheet: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var languageNamespace
 
-    @State private var showingVisionGuide = false
+    private enum ActiveSettingsSheet: Identifiable {
+        case visionGuide
+        case feedback
+
+        var id: Int {
+            switch self {
+            case .visionGuide: return 0
+            case .feedback: return 1
+            }
+        }
+    }
+
+    @State private var activeSheet: ActiveSettingsSheet?
     @State private var showingUpdateHistory = false
-    @State private var showingFeedback = false
+    @State private var pendingReplayTour = false
     @State private var newFollowedKeyword = ""
     @State private var newMutedKeyword = ""
 
@@ -151,7 +163,7 @@ struct SettingsSheet: View {
                         .listRowSeparatorTint(EditorialTheme.hairline)
 
                     Button {
-                        showingVisionGuide = true
+                        activeSheet = .visionGuide
                     } label: {
                         HStack {
                             Label(
@@ -165,15 +177,14 @@ struct SettingsSheet: View {
                                 .font(.system(size: 11.5, weight: .semibold))
                                 .foregroundStyle(EditorialTheme.tertiaryInk)
                         }
+                        .contentShape(Rectangle())
                     }
                     .listRowBackground(EditorialTheme.elevatedSurface)
                     .listRowSeparatorTint(EditorialTheme.hairline)
 
                     Button {
+                        pendingReplayTour = true
                         dismiss()
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                            NotificationCenter.default.post(name: .siftReplayOnboardingTour, object: nil)
-                        }
                     } label: {
                         HStack {
                             Label(
@@ -187,6 +198,7 @@ struct SettingsSheet: View {
                                 .font(.system(size: 11.5, weight: .semibold))
                                 .foregroundStyle(EditorialTheme.tertiaryInk)
                         }
+                        .contentShape(Rectangle())
                     }
                     .listRowBackground(EditorialTheme.elevatedSurface)
                     .listRowSeparatorTint(EditorialTheme.hairline)
@@ -206,6 +218,7 @@ struct SettingsSheet: View {
                                 .font(.system(size: 11.5, weight: .semibold))
                                 .foregroundStyle(EditorialTheme.tertiaryInk)
                         }
+                        .contentShape(Rectangle())
                     }
                     .listRowBackground(EditorialTheme.elevatedSurface)
                     .listRowSeparatorTint(EditorialTheme.hairline)
@@ -298,7 +311,7 @@ struct SettingsSheet: View {
                 // MARK: Feedback & Support
                 Section {
                     Button {
-                        showingFeedback = true
+                        activeSheet = .feedback
                     } label: {
                         HStack(spacing: 10) {
                             Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
@@ -311,6 +324,7 @@ struct SettingsSheet: View {
                                 .foregroundStyle(EditorialTheme.tertiaryInk)
                         }
                         .foregroundStyle(EditorialTheme.ink)
+                        .contentShape(Rectangle())
                     }
                     .listRowBackground(EditorialTheme.elevatedSurface)
                     .listRowSeparatorTint(EditorialTheme.hairline)
@@ -333,16 +347,26 @@ struct SettingsSheet: View {
                     .foregroundStyle(EditorialTheme.ink)
                 }
             }
-            .sheet(isPresented: $showingVisionGuide) {
-                VisionGuideSheet()
-            }
-            .sheet(isPresented: $showingFeedback) {
-                FeedbackSheet()
-                    .environmentObject(store)
+            .sheet(item: $activeSheet) { sheet in
+                switch sheet {
+                case .visionGuide:
+                    VisionGuideSheet()
+                case .feedback:
+                    FeedbackSheet()
+                        .environmentObject(store)
+                }
             }
             .fullScreenCover(isPresented: $showingUpdateHistory) {
                 UpdateHistorySheet()
                     .environmentObject(store)
+            }
+            .onDisappear {
+                if pendingReplayTour {
+                    pendingReplayTour = false
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                        NotificationCenter.default.post(name: .siftReplayOnboardingTour, object: nil)
+                    }
+                }
             }
         }
     }

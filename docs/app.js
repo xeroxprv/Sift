@@ -22,7 +22,7 @@
 
   // Set to your deployed Cloudflare Worker URL (e.g. "https://sift-telemetry.<subdomain>.workers.dev")
   const SIFT_TELEMETRY_URL = "";
-  const SIFT_GITHUB_ISSUES_URL = "https://github.com/orlanloison/sift-news/issues/new";
+  const SIFT_GITHUB_ISSUES_URL = "https://github.com/xeroxprv/Sift/issues/new";
 
   const POLITICS_THEMES = [
     "All",
@@ -4881,14 +4881,20 @@
   function openOnboarding(startIndex = 0) {
     const overlay = document.getElementById("onboarding-overlay");
     if (!overlay) return;
-    document.querySelectorAll(".onboarding-slide").forEach((el) => el.classList.remove("is-active"));
+    const maxIndex = Math.max(0, document.querySelectorAll("#onboarding-track .onboarding-slide").length - 1);
+    onboardingIndex = Math.max(0, Math.min(maxIndex, Number(startIndex) || 0));
+    const track = document.getElementById("onboarding-track");
+    if (track) {
+      track.style.transform = `translate3d(-${onboardingIndex * 100}%, 0, 0)`;
+    }
+    document.querySelectorAll("#onboarding-track .onboarding-slide").forEach((el) => el.classList.remove("is-active"));
     showAnimatedLayer(overlay);
     if (prefersReducedMotion()) {
-      goToOnboardingSlide(startIndex);
+      goToOnboardingSlide(onboardingIndex);
     } else {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          goToOnboardingSlide(startIndex);
+          goToOnboardingSlide(onboardingIndex);
         });
       });
     }
@@ -5383,7 +5389,10 @@
     if (message.length < 5) {
       if (statusBox) {
         statusBox.classList.remove("hidden");
-        statusBox.textContent = "Please write at least 5 characters.";
+        statusBox.textContent = tr(
+          "Please write at least 5 characters.",
+          "Merci d’écrire au moins 5 caractères."
+        );
       }
       return;
     }
@@ -5415,12 +5424,15 @@
           if (msgEl) msgEl.value = "";
           if (statusBox) {
             statusBox.classList.remove("hidden");
-            statusBox.innerHTML = `Ticket #${escapeHTML(String(data.issueNumber || ""))} created. Thank you!`;
+            statusBox.innerHTML = tr(
+              `Ticket #${escapeHTML(String(data.issueNumber || ""))} created. Thank you!`,
+              `Ticket #${escapeHTML(String(data.issueNumber || ""))} créé. Merci !`
+            );
           }
         }
       } catch {}
     }
-    if (!delivered && statusBox) {
+    if (!delivered) {
       const prefix = `[${feedbackState.category.toUpperCase()}]`;
       const issueTitle = title ? `${prefix} ${title}` : `${prefix} ${message.slice(0, 64)}`;
       const bodyLines = [message, "", "---", "Platform: PWA 1.5"];
@@ -5429,8 +5441,21 @@
       }
       if (contact) bodyLines.push(`Contact: ${contact}`);
       const url = `${SIFT_GITHUB_ISSUES_URL}?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(bodyLines.join("\n"))}&labels=${encodeURIComponent(`feedback,pwa,${feedbackState.category}`)}`;
-      statusBox.classList.remove("hidden");
-      statusBox.innerHTML = `<a href="${escapeHTML(url)}" target="_blank" rel="noopener" style="font-weight:600;color:var(--ink);">Open pre-filled GitHub ticket ↗</a>`;
+      if (!base) {
+        try {
+          window.open(url, "_blank", "noopener");
+        } catch {}
+      }
+      if (statusBox) {
+        statusBox.classList.remove("hidden");
+        statusBox.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;"><span>${escapeHTML(tr(
+          "Your ticket is ready to submit on GitHub:",
+          "Votre ticket est prêt à être envoyé sur GitHub :"
+        ))}</span><a href="${escapeHTML(url)}" target="_blank" rel="noopener" class="pill-cta" style="justify-content:center;text-decoration:none;">${escapeHTML(tr(
+          "Open pre-filled GitHub ticket ↗",
+          "Ouvrir le ticket pré-rempli sur GitHub ↗"
+        ))}</a></div>`;
+      }
     }
     if (submitBtn) submitBtn.disabled = false;
   }

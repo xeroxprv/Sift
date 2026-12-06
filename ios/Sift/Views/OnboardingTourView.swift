@@ -27,7 +27,6 @@ struct OnboardingTourView: View {
                     }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
-                .animation(reduceMotion ? .none : EditorialMotion.spring, value: currentPage)
 
                 bottomControls
             }
@@ -50,6 +49,9 @@ struct OnboardingTourView: View {
             }
             .font(.system(size: 14, weight: .medium))
             .foregroundStyle(EditorialTheme.secondaryInk)
+            .padding(.vertical, 6)
+            .padding(.horizontal, 8)
+            .contentShape(Rectangle())
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 24)
@@ -64,6 +66,8 @@ struct OnboardingTourView: View {
                     Capsule()
                         .fill(index == currentPage ? EditorialTheme.ink : EditorialTheme.hairline)
                         .frame(width: index == currentPage ? 22 : 6, height: 6)
+                        .padding(.vertical, 6)
+                        .contentShape(Rectangle())
                         .animation(reduceMotion ? .none : EditorialMotion.spring, value: currentPage)
                         .onTapGesture {
                             if reduceMotion {

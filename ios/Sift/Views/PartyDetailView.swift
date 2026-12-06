@@ -10,10 +10,21 @@ struct PartyDetailView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var themeNamespace
 
+    private enum ActiveSheet: Identifiable {
+        case safari(URL)
+        case feedback
+
+        var id: String {
+            switch self {
+            case .safari(let url): return "safari-\(url.absoluteString)"
+            case .feedback: return "feedback"
+            }
+        }
+    }
+
     let party: PoliticalParty
     @State private var selectedTheme: PoliticsTheme
-    @State private var activeSafariURL: PartyIdentifiableURL?
-    @State private var showingFeedback = false
+    @State private var activeSheet: ActiveSheet?
 
     init(party: PoliticalParty, initialTheme: PoliticsTheme = .all) {
         self.party = party
@@ -47,7 +58,7 @@ struct PartyDetailView: View {
                 }
 
                 Button {
-                    showingFeedback = true
+                    activeSheet = .feedback
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
@@ -59,6 +70,8 @@ struct PartyDetailView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20)
                     .padding(.top, 16)
+                    .padding(.bottom, 6)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
@@ -67,12 +80,14 @@ struct PartyDetailView: View {
         .background(EditorialTheme.canvas.ignoresSafeArea())
         .navigationTitle(party.shortName)
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $activeSafariURL) { item in
-            SafariView(url: item.url, entersReaderIfAvailable: false)
-                .ignoresSafeArea()
-        }
-        .sheet(isPresented: $showingFeedback) {
-            FeedbackSheet(context: FeedbackContext(id: party.id, type: "party", title: party.name))
+        .sheet(item: $activeSheet) { sheet in
+            switch sheet {
+            case .safari(let url):
+                SafariView(url: url, entersReaderIfAvailable: false)
+                    .ignoresSafeArea()
+            case .feedback:
+                FeedbackSheet(context: FeedbackContext(id: party.id, type: "party", title: party.name))
+            }
         }
     }
 
@@ -127,7 +142,7 @@ struct PartyDetailView: View {
 
             if let url = URL(string: party.officialProgramUrl) {
                 Button {
-                    activeSafariURL = PartyIdentifiableURL(url: url)
+                    activeSheet = .safari(url)
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: "doc.text")

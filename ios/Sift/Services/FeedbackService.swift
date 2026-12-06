@@ -31,7 +31,7 @@ enum TelemetryConfig {
     /// Set this to your deployed Cloudflare Worker URL (e.g. "https://sift-telemetry.your-subdomain.workers.dev").
     /// Leave empty or unreachable to fall back gracefully to GitHub Issues for tickets.
     static let workerBaseURL = ""
-    static let githubIssuesNewURL = "https://github.com/orlanloison/sift-news/issues/new"
+    static let githubIssuesNewURL = "https://github.com/xeroxprv/Sift/issues/new"
 }
 
 enum TelemetryService {
@@ -301,6 +301,7 @@ struct FeedbackSheet: View {
                                         .padding(.vertical, 11)
                                         .background(EditorialTheme.ink)
                                         .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                                        .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -325,11 +326,12 @@ struct FeedbackSheet: View {
                         .foregroundStyle(EditorialTheme.canvas)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 13)
-                        .background(message.trimmingCharacters(in: .whitespacesAndNewlines).count < 5 ? EditorialTheme.tertiaryInk : EditorialTheme.ink)
+                        .background(isSubmitting ? EditorialTheme.tertiaryInk : EditorialTheme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
                     .buttonStyle(.plain)
-                    .disabled(isSubmitting || message.trimmingCharacters(in: .whitespacesAndNewlines).count < 5)
+                    .disabled(isSubmitting)
                 }
                 .padding(20)
             }
@@ -347,14 +349,32 @@ struct FeedbackSheet: View {
     }
 
     private func submit() {
+        let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedMessage.isEmpty || !trimmedTitle.isEmpty else {
+            errorMessage = store.t(
+                "Please write a short message before sending.",
+                "Veuillez écrire un court message avant d’envoyer."
+            )
+            return
+        }
+        guard trimmedMessage.count >= 3 || !trimmedTitle.isEmpty else {
+            errorMessage = store.t(
+                "Please add a bit more detail (at least 3 characters).",
+                "Veuillez préciser votre message (au moins 3 caractères)."
+            )
+            return
+        }
+
         isSubmitting = true
         errorMessage = nil
-        Task {
+        submittedResult = nil
+        Task { @MainActor in
             do {
                 let res = try await FeedbackService.submitTicket(
                     category: category,
-                    title: title,
-                    message: message,
+                    title: trimmedTitle,
+                    message: trimmedMessage.isEmpty ? trimmedTitle : trimmedMessage,
                     contact: contact,
                     language: store.appLanguage.rawValue,
                     context: context
@@ -363,6 +383,8 @@ struct FeedbackSheet: View {
                 if res.issueNumber != nil {
                     title = ""
                     message = ""
+                } else if let fallback = res.usedFallbackURL {
+                    openURL(fallback)
                 }
             } catch {
                 errorMessage = error.localizedDescription
