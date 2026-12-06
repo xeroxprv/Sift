@@ -23,6 +23,7 @@ struct StoryDetailView: View {
     @State private var isLoadingBrief = false
     @State private var visionComparison: VisionComparison?
     @State private var isLoadingVision = false
+    @State private var showingFeedback = false
     @State private var showingVisionGuide = false
     @State private var researchReport: ResearchConfrontationReport?
     @State private var isLoadingResearch = false
@@ -130,6 +131,22 @@ struct StoryDetailView: View {
                     if story.articles.count > 1 {
                         allSourcesSection
                     }
+
+                    sectionDivider
+                    Button {
+                        showingFeedback = true
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
+                                .font(.system(size: 13))
+                            Text(store.t("Report an issue or send feedback on this story", "Signaler une erreur ou donner un avis sur cet article"))
+                                .font(EditorialTheme.caption())
+                        }
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 6)
+                    }
+                    .buttonStyle(.plain)
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)
@@ -176,6 +193,10 @@ struct StoryDetailView: View {
         }
         .sheet(isPresented: $showingVisionGuide) {
             VisionGuideSheet(story: story)
+        }
+        .sheet(isPresented: $showingFeedback) {
+            FeedbackSheet(context: FeedbackContext(id: story.id, type: "story", title: story.title))
+                .environmentObject(store)
         }
         .onAppear {
             store.markAsRead(story)

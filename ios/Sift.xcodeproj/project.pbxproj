@@ -31,6 +31,7 @@
 		9B5A8111DF3DB5D94DA2347F /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 133F91C891C6AE2C4424F646 /* NotificationService.swift */; };
 		9E840F4DDB7F32CBE446B4EF /* PartyDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C09F5570A9F49F9470548C3 /* PartyDetailView.swift */; };
 		A0FC284DCF36BD527AEC85FA /* PoliticsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F60B1E8B398D530F49AA1A /* PoliticsStore.swift */; };
+		F1EDB4C01111222233334444 /* FeedbackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1EDB4C01111222233335555 /* FeedbackService.swift */; };
 		A46772F7AD65BAC05E40E5EA /* BiasMicroViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7170CF530607BDBE0F1617CC /* BiasMicroViews.swift */; };
 		B582DE392F7CF7CFF2C82891 /* NewsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A42FD2002051E11C12D8E3B0 /* NewsModels.swift */; };
 		B93F6B4054752A44935D14D7 /* SafariView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB16EF6A3E6FD2859D40FD0F /* SafariView.swift */; };
@@ -102,6 +103,7 @@
 		A96C2AF4EE27F675995DF619 /* VisionAnalysisService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionAnalysisService.swift; sourceTree = "<group>"; };
 		AB16EF6A3E6FD2859D40FD0F /* SafariView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariView.swift; sourceTree = "<group>"; };
 		B3F60B1E8B398D530F49AA1A /* PoliticsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoliticsStore.swift; sourceTree = "<group>"; };
+		F1EDB4C01111222233335555 /* FeedbackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackService.swift; sourceTree = "<group>"; };
 		BEB91CEC9581DBFF90A4B1B8 /* ProposalDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProposalDetailView.swift; sourceTree = "<group>"; };
 		BF7FCE262EA406D778A07149 /* SiftWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiftWidget.swift; sourceTree = "<group>"; };
 		C500888A6085BCD2AF0E9972 /* SiftApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiftApp.swift; sourceTree = "<group>"; };
@@ -184,6 +186,7 @@
 				133F91C891C6AE2C4424F646 /* NotificationService.swift */,
 				542C8C8C1D1DE605BF1E0D9B /* OnDeviceRSSService.swift */,
 				B3F60B1E8B398D530F49AA1A /* PoliticsStore.swift */,
+				F1EDB4C01111222233335555 /* FeedbackService.swift */,
 				6D051473BAAAB66C7261B100 /* StoryBriefService.swift */,
 				FDCF80295C2EF30C7E06EAA8 /* StoryEnrichmentAnalyzer.swift */,
 				A96C2AF4EE27F675995DF619 /* VisionAnalysisService.swift */,
@@ -355,6 +358,7 @@
 				9E840F4DDB7F32CBE446B4EF /* PartyDetailView.swift in Sources */,
 				822D2EA1782DB16FF9BE64E8 /* PoliticsModels.swift in Sources */,
 				A0FC284DCF36BD527AEC85FA /* PoliticsStore.swift in Sources */,
+				F1EDB4C01111222233334444 /* FeedbackService.swift in Sources */,
 				51B0C6DAA225916B54D815FC /* PoliticsView.swift in Sources */,
 				3CD4F538729E4AE842A2358A /* ProposalDetailView.swift in Sources */,
 				76DBCC3CAE5A366EC4F46355 /* RootView.swift in Sources */,

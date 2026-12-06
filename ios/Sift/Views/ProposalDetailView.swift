@@ -63,6 +63,7 @@ struct ProposalDetailView: View {
     let proposal: PolicyProposal
 
     @State private var activeURL: ProposalIdentifiableURL?
+    @State private var showingFeedback = false
     @State private var liveStudies: [PolicySource] = []
     @State private var isLoadingLiveStudies = false
     @State private var hasCheckedLiveStudies = false
@@ -87,6 +88,23 @@ struct ProposalDetailView: View {
                     sectionDivider
 
                     liveStudiesSection
+
+                    sectionDivider
+
+                    Button {
+                        showingFeedback = true
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
+                                .font(.system(size: 13))
+                            Text("Signaler une erreur ou donner un avis sur cette mesure")
+                                .font(EditorialTheme.caption())
+                        }
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 6)
+                    }
+                    .buttonStyle(.plain)
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)
@@ -110,6 +128,9 @@ struct ProposalDetailView: View {
         .sheet(item: $activeURL) { item in
             SafariView(url: item.url, entersReaderIfAvailable: false)
                 .ignoresSafeArea()
+        }
+        .sheet(isPresented: $showingFeedback) {
+            FeedbackSheet(context: FeedbackContext(id: proposal.id, type: "proposal", title: "\(party.shortName): \(proposal.title)"))
         }
     }
 

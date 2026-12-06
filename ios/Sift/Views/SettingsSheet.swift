@@ -8,6 +8,7 @@ struct SettingsSheet: View {
 
     @State private var showingVisionGuide = false
     @State private var showingUpdateHistory = false
+    @State private var showingFeedback = false
     @State private var newFollowedKeyword = ""
     @State private var newMutedKeyword = ""
 
@@ -293,6 +294,29 @@ struct SettingsSheet: View {
                 } header: {
                     editorialSectionHeader(store.t("Feed Status", "État du flux"))
                 }
+
+                // MARK: Feedback & Support
+                Section {
+                    Button {
+                        showingFeedback = true
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
+                                .font(.system(size: 14, weight: .semibold))
+                            Text(store.t("Send Feedback / Report an Issue", "Donner mon avis / Signaler un bug"))
+                                .font(.system(size: 14.5, weight: .semibold))
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 11.5, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                        }
+                        .foregroundStyle(EditorialTheme.ink)
+                    }
+                    .listRowBackground(EditorialTheme.elevatedSurface)
+                    .listRowSeparatorTint(EditorialTheme.hairline)
+                } header: {
+                    editorialSectionHeader(store.t("Feedback & Support", "Avis & Support"))
+                }
             }
             .scrollContentBackground(.hidden)
             .background(EditorialTheme.canvas.ignoresSafeArea())
@@ -311,6 +335,10 @@ struct SettingsSheet: View {
             }
             .sheet(isPresented: $showingVisionGuide) {
                 VisionGuideSheet()
+            }
+            .sheet(isPresented: $showingFeedback) {
+                FeedbackSheet()
+                    .environmentObject(store)
             }
             .fullScreenCover(isPresented: $showingUpdateHistory) {
                 UpdateHistorySheet()

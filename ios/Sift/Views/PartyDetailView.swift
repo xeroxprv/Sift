@@ -13,6 +13,7 @@ struct PartyDetailView: View {
     let party: PoliticalParty
     @State private var selectedTheme: PoliticsTheme
     @State private var activeSafariURL: PartyIdentifiableURL?
+    @State private var showingFeedback = false
 
     init(party: PoliticalParty, initialTheme: PoliticsTheme = .all) {
         self.party = party
@@ -44,6 +45,22 @@ struct PartyDetailView: View {
                 } else {
                     proposalsListSection
                 }
+
+                Button {
+                    showingFeedback = true
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
+                            .font(.system(size: 13))
+                        Text("Signaler une erreur ou donner un avis sur \(party.shortName)")
+                            .font(EditorialTheme.caption())
+                    }
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 16)
+                }
+                .buttonStyle(.plain)
             }
             .padding(.bottom, 32)
         }
@@ -53,6 +70,9 @@ struct PartyDetailView: View {
         .sheet(item: $activeSafariURL) { item in
             SafariView(url: item.url, entersReaderIfAvailable: false)
                 .ignoresSafeArea()
+        }
+        .sheet(isPresented: $showingFeedback) {
+            FeedbackSheet(context: FeedbackContext(id: party.id, type: "party", title: party.name))
         }
     }
 

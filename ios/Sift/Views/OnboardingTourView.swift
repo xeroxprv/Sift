@@ -9,7 +9,7 @@ struct OnboardingTourView: View {
     let onFinish: () -> Void
 
     @State private var currentPage: Int = 0
-    private let totalPages = 5
+    private let totalPages = 7
 
     var body: some View {
         GeometryReader { proxy in
@@ -126,35 +126,49 @@ private struct OnboardingSlideView: View {
         switch index {
         case 0:
             return (
+                "00 · WELCOME TO SIFT",
+                "News & Politics, Clarified",
+                "Sift is an independent news and French politics aggregator. Read verbatim journalism without ads, compare media framing, and explore 2027 party platforms backed by academic research.",
+                "newspaper.fill"
+            )
+        case 1:
+            return (
                 "01 · REAL JOURNALISM",
                 "Real Full-Text Briefs",
                 "Read verbatim reporting from open-access outlets like The Conversation, Rest of World, Carbon Brief & Reporterre—zero ads, zero AI filler.",
                 "doc.plaintext"
             )
-        case 1:
+        case 2:
             return (
                 "02 · BALANCED COVERAGE",
                 "Every Perspective",
                 "See how Left, Center, and Right outlets cover the same story, compare How Words Shift, and explore the International Lens.",
                 "chart.bar.xaxis"
             )
-        case 2:
+        case 3:
             return (
                 "03 · OPEN ACCESS ROUTING",
                 "Never Hit a Dead End",
                 "Spot Free vs. Paywall sources at a glance and jump straight to a free full-text sibling article in one tap.",
                 "arrow.triangle.branch"
             )
-        case 3:
+        case 4:
             return (
                 "04 · EVIDENCE CHECK",
                 "Confront with Research",
                 "Test media framing against peer-reviewed studies, meta-analyses, and academic books with direct DOI and PDF links.",
                 "books.vertical.fill"
             )
+        case 5:
+            return (
+                "05 · FRENCH POLITICS",
+                "2027 Parties & Platforms",
+                "Compare 15 French parties across 8 policy themes, explore the interactive hemicycle, and read academic & normative analyses on 509 measures.",
+                "building.columns.fill"
+            )
         default:
             return (
-                "05 · DAILY BRIEF & SEARCH",
+                "06 · DAILY BRIEF & SEARCH",
                 "5-Min Brief & Live Search",
                 "Catch up fast with your 5-story Morning Brief or build an instant multi-source dossier on any topic.",
                 "sparkles"
@@ -263,13 +277,17 @@ private struct OnboardingSlideView: View {
         VStack(alignment: .leading, spacing: 12) {
             switch index {
             case 0:
-                RealTextPreview(isRevealed: previewActive)
+                AppOverviewPreview(isRevealed: previewActive)
             case 1:
-                PerspectiveSpectrumPreview(isRevealed: previewActive)
+                RealTextPreview(isRevealed: previewActive)
             case 2:
-                FreeRoutingPreview(isRevealed: previewActive)
+                PerspectiveSpectrumPreview(isRevealed: previewActive)
             case 3:
+                FreeRoutingPreview(isRevealed: previewActive)
+            case 4:
                 ResearchConfrontPreview(isRevealed: previewActive)
+            case 5:
+                PoliticsOverviewPreview(isRevealed: previewActive)
             default:
                 BriefAndSearchPreview(isRevealed: previewActive)
             }
@@ -634,6 +652,111 @@ private struct BriefAndSearchPreview: View {
                     filledCount = step
                 }
             }
+        }
+    }
+}
+
+private struct AppOverviewPreview: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let isRevealed: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                Image(systemName: "newspaper")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.ink)
+                Text("NEWS AGGREGATOR")
+                    .font(.system(size: 10, weight: .bold))
+                    .tracking(0.8)
+                    .foregroundStyle(EditorialTheme.ink)
+                Spacer()
+                Text("Multi-source · Zero ads")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+            }
+            .padding(10)
+            .background(EditorialTheme.canvas)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
+            .opacity(isRevealed ? 1.0 : 0.0)
+            .offset(y: isRevealed ? 0 : 6)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.08), value: isRevealed)
+
+            HStack(spacing: 8) {
+                Image(systemName: "building.columns")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.ink)
+                Text("POLITICS & 2027")
+                    .font(.system(size: 10, weight: .bold))
+                    .tracking(0.8)
+                    .foregroundStyle(EditorialTheme.ink)
+                Spacer()
+                Text("15 parties · 509 measures")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+            }
+            .padding(10)
+            .background(EditorialTheme.canvas)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
+            .opacity(isRevealed ? 1.0 : 0.0)
+            .offset(y: isRevealed ? 0 : 6)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.16), value: isRevealed)
+        }
+    }
+}
+
+private struct PoliticsOverviewPreview: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let isRevealed: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 6) {
+                ForEach(["NFP", "Ensemble", "RN"], id: \.self) { label in
+                    Text(label)
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.ink)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(EditorialTheme.canvas)
+                        .clipShape(Capsule())
+                        .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.5))
+                }
+                Spacer()
+                Text("8 themes")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
+            }
+            .opacity(isRevealed ? 1.0 : 0.0)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.08), value: isRevealed)
+
+            HStack(spacing: 8) {
+                Image(systemName: "graduationcap.fill")
+                    .font(.system(size: 11))
+                    .foregroundStyle(EditorialTheme.ink)
+                Text("Academic & Normative Analysis · 509/509")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(EditorialTheme.canvas)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+            )
+            .opacity(isRevealed ? 1.0 : 0.0)
+            .offset(y: isRevealed ? 0 : 6)
+            .animation(reduceMotion ? .none : EditorialMotion.spring.delay(0.16), value: isRevealed)
         }
     }
 }

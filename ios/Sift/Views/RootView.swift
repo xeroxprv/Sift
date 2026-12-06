@@ -43,6 +43,7 @@ struct RootView: View {
         }
         .tint(EditorialTheme.ink)
         .onAppear {
+            TelemetryService.recordDailyActivePingIfNeeded()
             guard !store.showMorningBriefFromLink && store.deepLinkedStory == nil else { return }
             if !hasCompletedOnboarding {
                 showingOnboarding = true

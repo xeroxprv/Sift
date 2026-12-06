@@ -15,8 +15,14 @@
     whatsNewV15: "sift.pwa.seenUpdate.1.5.1",
     onboardingDone: "sift.pwa.onboardingDone.v1",
     politicsFr: "sift.pwa.politicsFr.v14",
-    savedProposals: "sift.pwa.savedProposals.v1"
+    savedProposals: "sift.pwa.savedProposals.v1",
+    anonId: "sift.pwa.anonInstallId.v1",
+    lastPingDate: "sift.pwa.lastPingDate.v1"
   };
+
+  // Set to your deployed Cloudflare Worker URL (e.g. "https://sift-telemetry.<subdomain>.workers.dev")
+  const SIFT_TELEMETRY_URL = "";
+  const SIFT_GITHUB_ISSUES_URL = "https://github.com/orlanloison/sift-news/issues/new";
 
   const POLITICS_THEMES = [
     "All",
@@ -2886,7 +2892,21 @@
       </div>
 
       ${allSourcesHTML}
+
+      <div class="hairline-divider"></div>
+      <div style="padding:8px 0 18px;">
+        <button id="story-feedback-btn" type="button" class="text-link-btn" style="color:var(--secondary);font-size:12.5px;">
+          💬 Report an issue or send feedback on this story
+        </button>
+      </div>
     `;
+
+    const storyFbBtn = document.getElementById("story-feedback-btn");
+    if (storyFbBtn) {
+      storyFbBtn.addEventListener("click", () => {
+        openFeedbackModal({ type: "story", id: story.id, title: story.title });
+      });
+    }
 
     revealLoadedHeroImages(container);
     showAnimatedLayer(overlay);
@@ -4415,10 +4435,39 @@
         openUpdateHistory(0, true);
       });
     }
+    const openFeedbackBtn = document.getElementById("open-feedback-from-settings");
+    if (openFeedbackBtn) {
+      openFeedbackBtn.addEventListener("click", () => {
+        closeModal("settings-modal");
+        openFeedbackModal(null);
+      });
+    }
+    const fbClose = document.getElementById("feedback-close");
+    if (fbClose) fbClose.addEventListener("click", () => closeModal("feedback-modal"));
+    const fbModal = document.getElementById("feedback-modal");
+    if (fbModal) {
+      fbModal.addEventListener("click", (e) => {
+        if (e.target === fbModal) closeModal("feedback-modal");
+      });
+    }
+    const fbCatPills = document.getElementById("feedback-cat-pills");
+    if (fbCatPills) {
+      fbCatPills.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-fb-cat]");
+        if (!btn) return;
+        feedbackState.category = btn.dataset.fbCat || "feature";
+        fbCatPills.querySelectorAll("[data-fb-cat]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+      });
+    }
+    const fbSubmit = document.getElementById("feedback-submit-btn");
+    if (fbSubmit) fbSubmit.addEventListener("click", submitFeedbackTicket);
     document.getElementById("onboarding-skip").addEventListener("click", completeOnboarding);
     document.getElementById("onboarding-prev").addEventListener("click", () => goToOnboardingSlide(onboardingIndex - 1));
     document.getElementById("onboarding-next").addEventListener("click", () => {
-      if (onboardingIndex >= 4) completeOnboarding();
+      const maxIndex = Math.max(0, document.querySelectorAll("#onboarding-track .onboarding-slide").length - 1);
+      if (onboardingIndex >= maxIndex) completeOnboarding();
       else goToOnboardingSlide(onboardingIndex + 1);
     });
     document.getElementById("onboarding-dots").addEventListener("click", (e) => {
@@ -4439,7 +4488,8 @@
       const dx = e.changedTouches[0].clientX - obTouchStartX;
       const dy = e.changedTouches[0].clientY - obTouchStartY;
       if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        if (dx < 0 && onboardingIndex < 4) goToOnboardingSlide(onboardingIndex + 1);
+        const maxIndex = Math.max(0, document.querySelectorAll("#onboarding-track .onboarding-slide").length - 1);
+        if (dx < 0 && onboardingIndex < maxIndex) goToOnboardingSlide(onboardingIndex + 1);
         else if (dx > 0 && onboardingIndex > 0) goToOnboardingSlide(onboardingIndex - 1);
       }
     }, { passive: true });
@@ -4810,21 +4860,22 @@
   let onboardingIndex = 0;
 
   function goToOnboardingSlide(idx) {
-    onboardingIndex = Math.max(0, Math.min(4, Number(idx) || 0));
+    const maxIndex = Math.max(0, document.querySelectorAll("#onboarding-track .onboarding-slide").length - 1);
+    onboardingIndex = Math.max(0, Math.min(maxIndex, Number(idx) || 0));
     const track = document.getElementById("onboarding-track");
     if (track) {
       track.style.transform = `translate3d(-${onboardingIndex * 100}%, 0, 0)`;
     }
-    document.querySelectorAll(".onboarding-slide").forEach((el, i) => {
+    document.querySelectorAll("#onboarding-track .onboarding-slide").forEach((el, i) => {
       el.classList.toggle("is-active", i === onboardingIndex);
     });
-    document.querySelectorAll(".onboarding-dot").forEach((dot, i) => {
+    document.querySelectorAll("#onboarding-dots .onboarding-dot").forEach((dot, i) => {
       dot.classList.toggle("active", i === onboardingIndex);
     });
     const prevBtn = document.getElementById("onboarding-prev");
     const nextBtn = document.getElementById("onboarding-next");
     if (prevBtn) prevBtn.style.visibility = onboardingIndex > 0 ? "visible" : "hidden";
-    if (nextBtn) nextBtn.textContent = onboardingIndex >= 4 ? "Start Reading" : "Next";
+    if (nextBtn) nextBtn.textContent = onboardingIndex >= maxIndex ? "Start Reading" : "Next";
   }
 
   function openOnboarding(startIndex = 0) {
@@ -5265,9 +5316,129 @@
     } catch {}
   }
 
+  let feedbackState = { category: "feature", context: null };
+
+  function getAnonInstallId() {
+    try {
+      let id = localStorage.getItem(STORAGE_KEYS.anonId);
+      if (!id) {
+        id = (crypto && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : `pwa-${Math.random().toString(36).slice(2)}-${Date.now()}`;
+        localStorage.setItem(STORAGE_KEYS.anonId, id);
+      }
+      return id;
+    } catch {
+      return `pwa-ephemeral-${Date.now()}`;
+    }
+  }
+
+  function recordDailyActivePing() {
+    const base = String(SIFT_TELEMETRY_URL || "").trim().replace(/\/+$/, "");
+    if (!base) return;
+    const todayUTC = new Date().toISOString().slice(0, 10);
+    try {
+      if (localStorage.getItem(STORAGE_KEYS.lastPingDate) === todayUTC) return;
+    } catch {}
+    fetch(`${base}/ping`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ anonId: getAnonInstallId(), platform: "pwa", appVersion: "1.5" })
+    }).then((res) => {
+      if (res.ok) {
+        try { localStorage.setItem(STORAGE_KEYS.lastPingDate, todayUTC); } catch {}
+      }
+    }).catch(() => {});
+  }
+
+  function openFeedbackModal(context = null) {
+    feedbackState.context = context || null;
+    const ctxBox = document.getElementById("feedback-context-box");
+    const statusBox = document.getElementById("feedback-status");
+    if (statusBox) {
+      statusBox.classList.add("hidden");
+      statusBox.innerHTML = "";
+    }
+    if (ctxBox) {
+      if (context && context.title) {
+        ctxBox.classList.remove("hidden");
+        ctxBox.textContent = `${String(context.type || "item").toUpperCase()} · ${context.title}`;
+      } else {
+        ctxBox.classList.add("hidden");
+        ctxBox.textContent = "";
+      }
+    }
+    openModal("feedback-modal");
+  }
+
+  async function submitFeedbackTicket() {
+    const titleEl = document.getElementById("feedback-title");
+    const msgEl = document.getElementById("feedback-message");
+    const contactEl = document.getElementById("feedback-contact");
+    const statusBox = document.getElementById("feedback-status");
+    const submitBtn = document.getElementById("feedback-submit-btn");
+    const message = (msgEl?.value || "").trim();
+    const title = (titleEl?.value || "").trim();
+    const contact = (contactEl?.value || "").trim();
+    if (message.length < 5) {
+      if (statusBox) {
+        statusBox.classList.remove("hidden");
+        statusBox.textContent = "Please write at least 5 characters.";
+      }
+      return;
+    }
+    if (submitBtn) submitBtn.disabled = true;
+    const base = String(SIFT_TELEMETRY_URL || "").trim().replace(/\/+$/, "");
+    let delivered = false;
+    if (base) {
+      try {
+        const res = await fetch(`${base}/ticket`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            category: feedbackState.category,
+            title,
+            message,
+            contact,
+            platform: "pwa",
+            appVersion: "1.5",
+            language: state.settings?.language || "en",
+            contextType: feedbackState.context?.type || "",
+            contextTitle: feedbackState.context?.title || "",
+            contextId: feedbackState.context?.id || ""
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          delivered = true;
+          if (titleEl) titleEl.value = "";
+          if (msgEl) msgEl.value = "";
+          if (statusBox) {
+            statusBox.classList.remove("hidden");
+            statusBox.innerHTML = `Ticket #${escapeHTML(String(data.issueNumber || ""))} created. Thank you!`;
+          }
+        }
+      } catch {}
+    }
+    if (!delivered && statusBox) {
+      const prefix = `[${feedbackState.category.toUpperCase()}]`;
+      const issueTitle = title ? `${prefix} ${title}` : `${prefix} ${message.slice(0, 64)}`;
+      const bodyLines = [message, "", "---", "Platform: PWA 1.5"];
+      if (feedbackState.context) {
+        bodyLines.push(`Context: ${feedbackState.context.type} — ${feedbackState.context.title} (${feedbackState.context.id})`);
+      }
+      if (contact) bodyLines.push(`Contact: ${contact}`);
+      const url = `${SIFT_GITHUB_ISSUES_URL}?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(bodyLines.join("\n"))}&labels=${encodeURIComponent(`feedback,pwa,${feedbackState.category}`)}`;
+      statusBox.classList.remove("hidden");
+      statusBox.innerHTML = `<a href="${escapeHTML(url)}" target="_blank" rel="noopener" style="font-weight:600;color:var(--ink);">Open pre-filled GitHub ticket ↗</a>`;
+    }
+    if (submitBtn) submitBtn.disabled = false;
+  }
+
   applyTheme();
   setupInstallBanner();
   wireEvents();
+  recordDailyActivePing();
   registerSW();
   renderAll();
   try {

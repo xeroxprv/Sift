@@ -290,6 +290,11 @@
               <span data-i18n-en="Update History · V1.5" data-i18n-fr="Historique des mises à jour · V1.5">Update History · V1.5</span>
               <span class="chevron">›</span>
             </button>
+            <div class="hairline-divider"></div>
+            <button id="open-feedback-from-settings" class="sheet-row action-row">
+              <span data-i18n-en="Send Feedback / Report an Issue" data-i18n-fr="Donner mon avis / Signaler un bug">Send Feedback / Report an Issue</span>
+              <span class="chevron">›</span>
+            </button>
           </div>
 
           <div id="settings-customize-section" class="sheet-group-label">FEED &amp; MORNING BRIEF</div>
@@ -430,6 +435,43 @@
       </footer>
     </section>
 
+    <!-- FEEDBACK & TICKET MODAL -->
+    <div id="feedback-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Send Feedback">
+      <div class="modal-sheet">
+        <header class="modal-header">
+          <h2 class="modal-title" data-i18n-en="Feedback &amp; Ticket" data-i18n-fr="Avis &amp; Ticket">Feedback &amp; Ticket</h2>
+          <button id="feedback-close" class="text-btn">Close</button>
+        </header>
+        <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+          <div id="feedback-context-box" class="surface-card hidden" style="padding:10px 12px;font-size:12px;"></div>
+          <div>
+            <div class="sheet-group-label" style="margin-top:0;">CATEGORY</div>
+            <div id="feedback-cat-pills" style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="filter-chip active" data-fb-cat="feature">Feature Idea</button>
+              <button type="button" class="filter-chip" data-fb-cat="bug">Bug</button>
+              <button type="button" class="filter-chip" data-fb-cat="content">Content / Bias</button>
+              <button type="button" class="filter-chip" data-fb-cat="ux">UX / UI</button>
+              <button type="button" class="filter-chip" data-fb-cat="other">Other</button>
+            </div>
+          </div>
+          <div>
+            <div class="sheet-group-label" style="margin-top:0;">SUBJECT (OPTIONAL)</div>
+            <input id="feedback-title" type="text" placeholder="Short summary…" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink);font:inherit;" />
+          </div>
+          <div>
+            <div class="sheet-group-label" style="margin-top:0;">YOUR FEEDBACK</div>
+            <textarea id="feedback-message" rows="5" placeholder="Describe your idea, bug, or correction…" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink);font:inherit;resize:vertical;"></textarea>
+          </div>
+          <div>
+            <div class="sheet-group-label" style="margin-top:0;">CONTACT (OPTIONAL)</div>
+            <input id="feedback-contact" type="text" placeholder="Email or @handle for a reply" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink);font:inherit;" />
+          </div>
+          <div id="feedback-status" class="hidden" style="font-size:13px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--hairline);"></div>
+          <button id="feedback-submit-btn" type="button" class="pill-cta" style="width:100%;justify-content:center;">Send Ticket</button>
+        </div>
+      </div>
+    </div>
+
     <!-- WELCOME ONBOARDING TOUR OVERLAY -->
     <section id="onboarding-overlay" class="onboarding-overlay hidden" aria-hidden="true" aria-label="Welcome to Sift">
       <header class="onboarding-topbar">
@@ -439,8 +481,32 @@
 
       <div class="onboarding-viewport">
         <div id="onboarding-track" class="onboarding-track">
-          <!-- Slide 1: Real Full-Text Briefs -->
+          <!-- Slide 0: Welcome / News & Politics Aggregator -->
           <article class="onboarding-slide is-active" data-slide="0">
+            <div class="onboarding-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                <path d="M12 7h6" />
+                <path d="M12 11h6" />
+                <path d="M12 15h4" />
+              </svg>
+            </div>
+            <h2 class="onboarding-title">News &amp; Politics, Clarified</h2>
+            <p class="onboarding-desc">Sift is an independent news and French politics aggregator. Read verbatim journalism without ads, compare media framing, and explore 2027 party platforms backed by academic research.</p>
+            <div class="onboarding-preview">
+              <div class="ob-route-row">
+                <span class="ob-outlet-name">Today · News Aggregator</span>
+                <span class="ob-tag">Multi-source</span>
+              </div>
+              <div class="ob-route-row" style="margin-top:8px;">
+                <span class="ob-outlet-name">Politics · 2027 Platforms</span>
+                <span class="ob-tag">15 parties · 509 measures</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 1: Real Full-Text Briefs -->
+          <article class="onboarding-slide" data-slide="1">
             <div class="onboarding-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
@@ -468,7 +534,7 @@
           </article>
 
           <!-- Slide 2: Every Perspective -->
-          <article class="onboarding-slide" data-slide="1">
+          <article class="onboarding-slide" data-slide="2">
             <div class="onboarding-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="12" y1="3" x2="12" y2="21" />
@@ -503,7 +569,7 @@
           </article>
 
           <!-- Slide 3: Never Hit a Dead End -->
-          <article class="onboarding-slide" data-slide="2">
+          <article class="onboarding-slide" data-slide="3">
             <div class="onboarding-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2" />
@@ -526,7 +592,7 @@
           </article>
 
           <!-- Slide 4: Confront with Research -->
-          <article class="onboarding-slide" data-slide="3">
+          <article class="onboarding-slide" data-slide="4">
             <div class="onboarding-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
@@ -554,8 +620,36 @@
             </div>
           </article>
 
-          <!-- Slide 5: 5-Min Brief & Live Search -->
-          <article class="onboarding-slide" data-slide="4">
+          <!-- Slide 5: 2027 Parties & Platforms -->
+          <article class="onboarding-slide" data-slide="5">
+            <div class="onboarding-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 22h18" />
+                <path d="M6 18v-7" />
+                <path d="M10 18v-7" />
+                <path d="M14 18v-7" />
+                <path d="M18 18v-7" />
+                <path d="M12 2 2 7h20L12 2Z" />
+              </svg>
+            </div>
+            <h2 class="onboarding-title">2027 Parties &amp; Platforms</h2>
+            <p class="onboarding-desc">Compare 15 French parties across 8 policy themes, inspect the interactive hemicycle, and read academic &amp; normative analyses on 509 measures.</p>
+            <div class="onboarding-preview">
+              <div class="ob-preview-tags">
+                <span class="ob-tag">NFP</span>
+                <span class="ob-tag">Ensemble</span>
+                <span class="ob-tag">RN</span>
+                <span class="ob-tag">8 themes</span>
+              </div>
+              <div class="ob-verdict-pill" style="margin-top:10px;">
+                <span class="bias-dot" style="background:currentColor;"></span>
+                <span>Academic &amp; Normative Analysis · 509/509</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 6: 5-Min Brief & Live Search -->
+          <article class="onboarding-slide" data-slide="6">
             <div class="onboarding-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="4" />
@@ -596,11 +690,13 @@
 
       <footer class="onboarding-footer">
         <div id="onboarding-dots" class="onboarding-dots" role="tablist" aria-label="Onboarding steps">
-          <button class="onboarding-dot active" data-dot="0" aria-label="Step 1 of 5"></button>
-          <button class="onboarding-dot" data-dot="1" aria-label="Step 2 of 5"></button>
-          <button class="onboarding-dot" data-dot="2" aria-label="Step 3 of 5"></button>
-          <button class="onboarding-dot" data-dot="3" aria-label="Step 4 of 5"></button>
-          <button class="onboarding-dot" data-dot="4" aria-label="Step 5 of 5"></button>
+          <button class="onboarding-dot active" data-dot="0" aria-label="Step 1 of 7"></button>
+          <button class="onboarding-dot" data-dot="1" aria-label="Step 2 of 7"></button>
+          <button class="onboarding-dot" data-dot="2" aria-label="Step 3 of 7"></button>
+          <button class="onboarding-dot" data-dot="3" aria-label="Step 4 of 7"></button>
+          <button class="onboarding-dot" data-dot="4" aria-label="Step 5 of 7"></button>
+          <button class="onboarding-dot" data-dot="5" aria-label="Step 6 of 7"></button>
+          <button class="onboarding-dot" data-dot="6" aria-label="Step 7 of 7"></button>
         </div>
         <div class="onboarding-actions">
           <button id="onboarding-prev" class="onboarding-prev-btn" style="visibility:hidden;">Back</button>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sift · Live Telemetry &amp; Stats</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #f2f0eb;
+      --ink: #121214;
+      --muted: #5c5b57;
+      --line: #e4e1da;
+      --ios: #56739c;
+      --pwa: #b5695b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0c0e;
+        --surface: #16161a;
+        --ink: #f3f2ee;
+        --muted: #9e9d99;
+        --line: #242429;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 28px 20px 60px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .kicker { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    h1 { font-family: Georgia, serif; font-size: 32px; margin: 6px 0 8px; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+    .card-val { font-family: Georgia, serif; font-size: 28px; font-weight: 700; margin: 6px 0 4px; }
+    .card-split { font-size: 12px; color: var(--muted); }
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .chart-box img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .links { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--ink); text-decoration: none; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="kicker">SIFT · TELEMETRY DASHBOARD</div>
+    <h1>Active Users &amp; Feedback</h1>
+    <p class="sub" id="updated-label">Loading latest stats…</p>
+
+    <section class="grid" id="kpi-grid"></section>
+
+    <section class="chart-box">
+      <img src="./assets/stats-timeline.svg" alt="30-day active users chart" />
+    </section>
+
+    <div class="links">
+      <a class="btn" href="./index.html">← Back to Sift</a>
+      <a class="btn" href="https://github.com/orlanloison/sift-news/issues?q=label%3Afeedback" target="_blank" rel="noopener">View Feedback Tickets ↗</a>
+    </div>
+  </main>
+
+  <script>
+    (async () => {
+      try {
+        const res = await fetch("./stats.json", { cache: "no-store" });
+        const data = await res.json();
+        const tl = data.timelines || {};
+        const rows = [
+          ["24 Hours", tl.last24h],
+          ["7 Days", tl.last7d],
+          ["30 Days", tl.last30d],
+          ["90 Days", tl.last90d],
+          ["All-Time", tl.allTime],
+        ];
+        document.getElementById("updated-label").textContent =
+          `Updated ${String(data.generatedAt || "").slice(0, 19).replace("T", " ")} UTC · Tickets: ${data.ticketsOpen ?? 0} open, ${data.ticketsClosed ?? 0} closed`;
+        document.getElementById("kpi-grid").innerHTML = rows
+          .map(([label, item]) => {
+            const v = item || { total: 0, ios: 0, pwa: 0 };
+            return `<div class="card">
+              <div class="card-label">${label}</div>
+              <div class="card-val">${v.total}</div>
+              <div class="card-split">iOS ${v.ios} · PWA ${v.pwa}</div>
+            </div>`;
+          })
+          .join("");
+      } catch (e) {
+        document.getElementById("updated-label").textContent = "Stats not yet generated.";
+      }
+    })();
+  </script>
+</body>
+</html>
