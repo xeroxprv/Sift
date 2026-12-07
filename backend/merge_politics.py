@@ -47,6 +47,24 @@ EXPECTED_SPECTRUM_LABELS = {
     "zemmour": "Extrême droite",
 }
 
+VOTONS_2027_LEANING = {
+    "arthaud": -95,
+    "melenchon": -85,
+    "roussel": -70,
+    "tondelier": -55,
+    "glucksmann": -35,
+    "cazeneuve": -30,
+    "villepin": 10,
+    "attal": 15,
+    "philippe": 25,
+    "bertrand": 45,
+    "retailleau": 55,
+    "lisnard": 64,
+    "dupont-aignan": 72,
+    "le-pen": 85,
+    "zemmour": 90,
+}
+
 ALLOWED_THEMES = {
     "Économie",
     "Institutions & société",
@@ -78,7 +96,11 @@ def merge() -> dict:
     for slug in PARTY_ORDER:
         shard_path = SHARDS_DIR / f"{slug}.json"
         with shard_path.open("r", encoding="utf-8") as f:
-            parties.append(json.load(f))
+            party = json.load(f)
+            party["leaning"] = VOTONS_2027_LEANING[slug]
+            parties.append(party)
+
+    parties.sort(key=lambda p: p["leaning"])
 
     merged = {
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

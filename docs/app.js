@@ -14,7 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV15: "sift.pwa.seenUpdate.1.5.1",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v14",
+    politicsFr: "sift.pwa.politicsFr.v15",
     savedProposals: "sift.pwa.savedProposals.v1",
     anonId: "sift.pwa.anonInstallId.v1",
     lastPingDate: "sift.pwa.lastPingDate.v1"
@@ -3274,8 +3274,63 @@
     `;
   }
 
+  const VOTONS_2027_LEANING = {
+    arthaud: -95,
+    melenchon: -85,
+    roussel: -70,
+    tondelier: -55,
+    glucksmann: -35,
+    cazeneuve: -30,
+    villepin: 10,
+    attal: 15,
+    philippe: 25,
+    bertrand: 45,
+    retailleau: 55,
+    lisnard: 64,
+    "dupont-aignan": 72,
+    "le-pen": 85,
+    zemmour: 90
+  };
+
+  function partyLeaning(party) {
+    if (typeof party?.leaning === "number") return party.leaning;
+    return VOTONS_2027_LEANING[party?.id] ?? 0;
+  }
+
+  function buildMiniHemicycleSVG(party, width = 46) {
+    const leaning = partyLeaning(party);
+    const color = hemicyclePartyColor(party);
+    const cx = width / 2;
+    const outerR = width / 2 - 3;
+    const height = Math.round(outerR + 8);
+    const baseY = height - 3;
+    const targetDeg = 180 - ((leaning + 100) / 200) * 180;
+    const dotR = Math.max(1.35, width * 0.022).toFixed(2);
+    const dots = [];
+    for (let row = 0; row < 4; row++) {
+      const r = outerR * (0.42 + (0.58 * row) / 3);
+      const seats = 11 + 4 * row;
+      for (let i = 0; i < seats; i++) {
+        const deg = 180 - (i / (seats - 1)) * 180;
+        const rad = (deg * Math.PI) / 180;
+        const x = (cx + r * Math.cos(rad)).toFixed(2);
+        const y = (baseY - r * Math.sin(rad)).toFixed(2);
+        const inGroup = Math.abs(deg - targetDeg) <= 16;
+        const fill = inGroup ? color : "currentColor";
+        const opacity = inGroup ? "1" : "0.22";
+        dots.push(`<circle cx="${x}" cy="${y}" r="${dotR}" fill="${fill}" fill-opacity="${opacity}"/>`);
+      }
+    }
+    return `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true" style="display:block;flex-shrink:0;color:var(--tertiary);">
+      <line x1="${(cx - outerR - 1).toFixed(1)}" y1="${(baseY + 0.5).toFixed(1)}" x2="${(cx + outerR + 1).toFixed(1)}" y2="${(baseY + 0.5).toFixed(1)}" stroke="var(--hairline)" stroke-width="0.8" stroke-linecap="round"/>
+      <rect x="${(cx - 3).toFixed(1)}" y="${(baseY - 1).toFixed(1)}" width="6" height="1.5" rx="0.75" fill="var(--hairline)"/>
+      ${dots.join("")}
+    </svg>`;
+  }
+
   function buildHemicycleHTML(parties) {
     if (!parties || !parties.length) return "";
+    parties = [...parties].sort((a, b) => partyLeaning(a) - partyLeaning(b));
     const count = parties.length;
     const selectedId = state.politicsHemicyclePartyId;
     const selectedParty = selectedId ? parties.find((p) => p.id === selectedId) : null;
@@ -3516,7 +3571,10 @@
                 </div>
                 <div class="ios-party-leader">${escapeHTML(party.leader || "")}</div>
               </div>
-              <svg class="ios-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                ${buildMiniHemicycleSVG(party, 46)}
+                <svg class="ios-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
             </div>
           </button>
         `;
@@ -3776,7 +3834,10 @@
           </span>
           <span class="ios-party-count">${allProposals.length} ${tr("proposals", "mesures")}</span>
         </div>
-        <h1 class="detail-headline" style="margin:6px 0 4px;">${escapeHTML(party.name || "")}</h1>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 4px;">
+          <h1 class="detail-headline" style="margin:0;">${escapeHTML(party.name || "")}</h1>
+          ${buildMiniHemicycleSVG(party, 56)}
+        </div>
         ${party.leader ? `<div style="font-size:15px;font-weight:500;color:var(--secondary);margin-bottom:14px;">${escapeHTML(party.leader)}</div>` : ""}
         ${programLink}
         ${themeStripHTML}

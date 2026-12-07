@@ -12,7 +12,7 @@ final class PoliticsStore: ObservableObject {
     @Published var savedProposalIDs: Set<String> = []
 
     private static let remoteURL = URL(string: "https://xeroxprv.github.io/Sift/politics_fr.json")!
-    private static let cacheFileName = "politics_fr_cache_v14.json"
+    private static let cacheFileName = "politics_fr_cache_v15.json"
     private static let savedProposalsKey = "sift_saved_politics_proposals_v1"
 
     init() {
@@ -138,7 +138,7 @@ final class PoliticsStore: ObservableObject {
     }
 
     private func apply(dataset: PoliticsDataset) {
-        self.parties = dataset.parties
+        self.parties = dataset.parties.sorted { $0.resolvedLeaning < $1.resolvedLeaning }
         self.thinkers = dataset.thinkers ?? []
         self.generatedAt = dataset.generatedAt
         self.country = dataset.country

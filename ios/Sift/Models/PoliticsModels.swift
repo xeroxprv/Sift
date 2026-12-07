@@ -107,8 +107,31 @@ struct PoliticalParty: Codable, Identifiable, Hashable {
     let shortName: String
     let leader: String
     let spectrumLabel: String
+    let leaning: Double?
     let officialProgramUrl: String
     let proposals: [PolicyProposal]
+
+    var resolvedLeaning: Double {
+        if let leaning { return leaning }
+        switch id {
+        case "arthaud": return -95
+        case "melenchon": return -85
+        case "roussel": return -70
+        case "tondelier": return -55
+        case "glucksmann": return -35
+        case "cazeneuve": return -30
+        case "villepin": return 10
+        case "attal": return 15
+        case "philippe": return 25
+        case "bertrand": return 45
+        case "retailleau": return 55
+        case "lisnard": return 64
+        case "dupont-aignan": return 72
+        case "le-pen": return 85
+        case "zemmour": return 90
+        default: return 0
+        }
+    }
 }
 
 struct AcademicAnalysis: Codable, Hashable {

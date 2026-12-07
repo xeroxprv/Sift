@@ -479,7 +479,7 @@ struct PoliticsView: View {
             VStack(alignment: .leading, spacing: 10) {
                 if selectedTheme == .all && searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !showSavedOnly && !politicsStore.parties.isEmpty {
                     AssembleeHemicycleCard(
-                        parties: politicsStore.parties,
+                        parties: politicsStore.parties.sorted { $0.resolvedLeaning < $1.resolvedLeaning },
                         selectedPartyId: $selectedHemicyclePartyId,
                         colorProvider: { party in hemicycleColor(for: party) }
                     )
@@ -569,6 +569,12 @@ struct PoliticsView: View {
                     }
 
                     Spacer(minLength: 6)
+
+                    MiniHemicyclePictogram(
+                        leaning: party.resolvedLeaning,
+                        accentColor: hemicycleColor(for: party),
+                        width: 46
+                    )
 
                     Image(systemName: "chevron.right")
                         .font(.system(size: 11.5, weight: .semibold))
@@ -1121,6 +1127,51 @@ struct PoliticsView: View {
         if normalized.contains("extreme droite") { return "Ext. droite" }
         if normalized.contains("droite") { return "Droite" }
         return label
+    }
+}
+
+struct MiniHemicyclePictogram: View {
+    let leaning: Double
+    let accentColor: Color
+    var width: CGFloat = 46
+
+    var body: some View {
+        let centerX = width / 2
+        let outerR = width / 2 - 3
+        let height = round(outerR + 8)
+        let baseY = height - 3
+        let targetDeg = 180.0 - (leaning + 100.0) / 200.0 * 180.0
+        let dotRadius = max(1.35, width * 0.022)
+
+        Canvas { context, _ in
+            // Baseline + center podium tick (matching Votons 2027)
+            var baseline = Path()
+            baseline.move(to: CGPoint(x: centerX - outerR - 1, y: baseY + 0.5))
+            baseline.addLine(to: CGPoint(x: centerX + outerR + 1, y: baseY + 0.5))
+            context.stroke(baseline, with: .color(EditorialTheme.hairline), lineWidth: 0.75)
+
+            let podium = Path(roundedRect: CGRect(x: centerX - 3, y: baseY - 1, width: 6, height: 1.5), cornerRadius: 0.75)
+            context.fill(podium, with: .color(EditorialTheme.hairline))
+
+            for row in 0..<4 {
+                let r = outerR * (0.42 + 0.58 * Double(row) / 3.0)
+                let seats = 11 + 4 * row
+                for i in 0..<seats {
+                    let deg = 180.0 - Double(i) / Double(seats - 1) * 180.0
+                    let rad = deg * .pi / 180.0
+                    let x = centerX + r * cos(rad)
+                    let y = baseY - r * sin(rad)
+                    let inGroup = abs(deg - targetDeg) <= 16.0
+                    let dotRect = CGRect(x: x - dotRadius, y: y - dotRadius, width: dotRadius * 2, height: dotRadius * 2)
+                    context.fill(
+                        Path(ellipseIn: dotRect),
+                        with: .color(inGroup ? accentColor : EditorialTheme.tertiaryInk.opacity(0.28))
+                    )
+                }
+            }
+        }
+        .frame(width: width, height: height)
+        .accessibilityHidden(true)
     }
 }
 

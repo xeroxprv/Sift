@@ -109,6 +109,14 @@ struct PartyDetailView: View {
                     .foregroundStyle(EditorialTheme.secondaryInk)
                     .lineLimit(1)
 
+                Spacer(minLength: 8)
+
+                MiniHemicyclePictogram(
+                    leaning: party.resolvedLeaning,
+                    accentColor: spectrumColor(for: party.spectrumLabel),
+                    width: 52
+                )
+
                 if showsDistinctShortName {
                     Text("·")
                         .font(.system(size: 10.5, weight: .semibold))

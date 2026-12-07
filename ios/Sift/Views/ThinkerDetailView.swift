@@ -27,6 +27,7 @@ struct ThinkerDetailView: View {
             shortName: thinker.name,
             leader: thinker.role,
             spectrumLabel: "Research",
+            leaning: nil,
             officialProgramUrl: thinker.videos.first?.url ?? thinker.studies.first?.url ?? "",
             proposals: thinker.coreIdeas
         )
