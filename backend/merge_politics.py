@@ -31,7 +31,7 @@ PARTY_ORDER = [
 
 EXPECTED_SPECTRUM_LABELS = {
     "arthaud": "Extrême gauche",
-    "melenchon": "Extrême gauche",
+    "melenchon": "Gauche radicale",
     "roussel": "Gauche radicale",
     "tondelier": "Écologiste",
     "glucksmann": "Centre gauche",

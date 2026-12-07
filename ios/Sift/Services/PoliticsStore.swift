@@ -12,7 +12,7 @@ final class PoliticsStore: ObservableObject {
     @Published var savedProposalIDs: Set<String> = []
 
     private static let remoteURL = URL(string: "https://xeroxprv.github.io/Sift/politics_fr.json")!
-    private static let cacheFileName = "politics_fr_cache_v15.json"
+    private static let cacheFileName = "politics_fr_cache_v16.json"
     private static let savedProposalsKey = "sift_saved_politics_proposals_v1"
 
     init() {

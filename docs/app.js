@@ -14,7 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV15: "sift.pwa.seenUpdate.1.5.1",
     onboardingDone: "sift.pwa.onboardingDone.v1",
-    politicsFr: "sift.pwa.politicsFr.v15",
+    politicsFr: "sift.pwa.politicsFr.v16",
     savedProposals: "sift.pwa.savedProposals.v1",
     anonId: "sift.pwa.anonInstallId.v1",
     lastPingDate: "sift.pwa.lastPingDate.v1"
