@@ -63,8 +63,6 @@ function handlePing(body) {
 
 function handleTicket(body) {
   const token = PropertiesService.getScriptProperties().getProperty("GITHUB_TOKEN");
-  if (!token) return jsonOut({ ok: false, error: "Missing GITHUB_TOKEN" });
-
   const category = String(body.category || "other").toLowerCase();
   const platform = String(body.platform || "pwa").toLowerCase();
   const message = String(body.message || "").trim().slice(0, 4000);
@@ -75,50 +73,59 @@ function handleTicket(body) {
     ? `[${category.toUpperCase()}] ${titleInput}`
     : `[${category.toUpperCase()}] ${message.split("\n")[0].slice(0, 72)}`;
 
-  const issueBody = [
-    `### User Feedback (${platform.toUpperCase()})`,
-    "",
-    message,
-    "",
-    "---",
-    `- **Category:** \`${category}\``,
-    `- **Platform:** \`${platform}\``,
-    `- **Version:** \`${body.appVersion || "1.5"}\``,
-    body.contextTitle ? `- **Context:** ${body.contextType || "item"} — ${body.contextTitle}` : "",
-    body.contact ? `- **Contact:** ${body.contact}` : "",
-  ].filter(Boolean).join("\n");
+  let issueNumber = "";
+  let issueUrl = "";
 
-  const res = UrlFetchApp.fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/issues`, {
-    method: "post",
-    contentType: "application/json",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-    },
-    payload: JSON.stringify({
-      title: issueTitle,
-      body: issueBody,
-      labels: ["feedback", platform, category],
-    }),
-    muteHttpExceptions: true,
-  });
+  if (token) {
+    const issueBody = [
+      `### User Feedback (${platform.toUpperCase()})`,
+      "",
+      message,
+      "",
+      "---",
+      `- **Category:** \`${category}\``,
+      `- **Platform:** \`${platform}\``,
+      `- **Version:** \`${body.appVersion || "1.5"}\``,
+      body.contextTitle ? `- **Context:** ${body.contextType || "item"} — ${body.contextTitle}` : "",
+      body.contact ? `- **Contact:** ${body.contact}` : "",
+    ].filter(Boolean).join("\n");
 
-  const code = res.getResponseCode();
-  const data = JSON.parse(res.getContentText() || "{}");
-  if (code >= 200 && code < 300) {
-    const ticketsSheet = getOrCreateSheet("Tickets", ["timestamp", "category", "platform", "title", "issueNumber", "issueUrl", "context"]);
-    ticketsSheet.appendRow([
-      new Date().toISOString(),
-      category,
-      platform,
-      issueTitle,
-      data.number || "",
-      data.html_url || "",
-      body.contextTitle || "",
-    ]);
-    return jsonOut({ ok: true, issueNumber: data.number, issueUrl: data.html_url });
+    const res = UrlFetchApp.fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/issues`, {
+      method: "post",
+      contentType: "application/json",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+      },
+      payload: JSON.stringify({
+        title: issueTitle,
+        body: issueBody,
+        labels: ["feedback", platform, category],
+      }),
+      muteHttpExceptions: true,
+    });
+    const code = res.getResponseCode();
+    if (code >= 200 && code < 300) {
+      const data = JSON.parse(res.getContentText() || "{}");
+      issueNumber = data.number || "";
+      issueUrl = data.html_url || "";
+    }
   }
-  return jsonOut({ ok: false, error: "GitHub API error", status: code });
+
+  const ticketsSheet = getOrCreateSheet("Tickets", ["timestamp", "category", "platform", "title", "message", "contact", "issueNumber", "issueUrl", "context"]);
+  ticketsSheet.appendRow([
+    new Date().toISOString(),
+    category,
+    platform,
+    issueTitle,
+    message,
+    body.contact || "",
+    issueNumber,
+    issueUrl,
+    body.contextTitle || "",
+  ]);
+
+  return jsonOut({ ok: true, savedToSheet: true, issueNumber, issueUrl });
 }
 
 function doGet() {
