@@ -50,7 +50,24 @@ _load_local_env()
 USER_AGENT = "SiftPoliticsPipeline/1.1 (https://xeroxprv.github.io/Sift/; mailto:contact@siftnews.app)"
 MAILTO = "contact@siftnews.app"
 HTTP_TIMEOUT_SECONDS = 15
-GEMINI_MODELS = ("gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash")
+DEFAULT_GEMINI_MODEL = (
+    os.environ.get("SIFT_GEMINI_MODEL", "gemini-2.5-flash-lite").strip()
+    or "gemini-2.5-flash-lite"
+)
+GEMINI_MODELS: tuple[str, ...] = tuple(
+    dict.fromkeys(
+        [
+            DEFAULT_GEMINI_MODEL,
+            "gemini-2.5-flash-lite",
+            "gemini-3.1-flash-lite",
+            "gemini-3.5-flash-lite",
+        ]
+    )
+)
+_FALLBACK_TIMELINE = (
+    "Déploiement progressif sur le quinquennat par voie législative ordinaire, "
+    "décrets d'application ou négociation européenne."
+)
 VOTONS_ROOT_URL = "https://votons-2027.fr/"
 
 CANDIDATE_SLUGS = [
@@ -719,6 +736,7 @@ def analyze_party_with_gemini(
     studies_by_proposal: dict[str, list[dict[str, Any]]],
     client: Any | None,
     types_mod: Any | None,
+    prev_proposals_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Synthesize feasibility & 3-part cited evidence analysis for all proposals of a candidate."""
     fallback_map = {
@@ -728,19 +746,47 @@ def analyze_party_with_gemini(
     if client is None or types_mod is None:
         return fallback_map
 
-    payload = []
+    prev_map = prev_proposals_by_id or {}
+    cached_results: dict[str, dict[str, Any]] = {}
+    pending_proposals: list[dict[str, Any]] = []
     for p in party["proposals"]:
-        studies = studies_by_proposal.get(p["id"], [])
+        prev = prev_map.get(p["id"])
+        prev_feas = (prev or {}).get("feasibility") if isinstance((prev or {}).get("feasibility"), dict) else {}
+        if (
+            prev
+            and prev.get("title") == p["title"]
+            and prev_feas.get("timeline")
+            and prev_feas.get("timeline") != _FALLBACK_TIMELINE
+            and prev.get("evidenceSummary")
+        ):
+            cached_results[p["id"]] = {
+                "id": p["id"],
+                "summary": prev["summary"],
+                "feasibility": prev_feas,
+                "evidenceSummary": prev["evidenceSummary"],
+                "supportingEvidence": prev.get("supportingEvidence") or fallback_map[p["id"]]["supportingEvidence"],
+                "contradictingEvidence": prev.get("contradictingEvidence") or fallback_map[p["id"]]["contradictingEvidence"],
+            }
+        else:
+            pending_proposals.append(p)
+
+    if not pending_proposals:
+        print(f"[info] Reused cached analyses for all {len(cached_results)} proposals of {party['shortName']}")
+        return cached_results
+
+    payload = []
+    for p in pending_proposals:
+        studies = studies_by_proposal.get(p["id"], [])[:4]
         payload.append(
             {
                 "id": p["id"],
                 "theme": p["theme"],
-                "title": p["title"],
-                "verbatimMeasure": p.get("officialSummary", ""),
+                "title": (p["title"] or "")[:120],
+                "verbatimMeasure": (p.get("officialSummary") or "")[:320],
                 "retrievedStudies": [
                     {
-                        "title": s["title"],
-                        "authors": s.get("authors", []),
+                        "title": (s["title"] or "")[:140],
+                        "authors": (s.get("authors") or [])[:2],
                         "year": s.get("year"),
                         "journal": s["journal"],
                     }
@@ -750,31 +796,27 @@ def analyze_party_with_gemini(
         )
 
     prompt = (
-        "Tu es un analyste de politiques publiques rigoureux, factuel et sourcés.\n"
-        f"Candidat analysé : {party['leader']} — {party['name']} ({party['shortName']}) · {party['spectrumLabel']}.\n\n"
-        "DIRECTIVES STRICTES :\n"
-        "1. Attribue toujours la mesure au candidat/parti (« Dans le programme de... ») et ne classe jamais les candidats entre eux.\n"
-        "2. Appuie chaque champ sur des études, auteurs ou institutions réels issus de `retrievedStudies` ou de la littérature économique/sociale reconnue pour le thème :\n"
-        "   - Richesse / fiscalité : Piketty, Saez, Zucman, WID\n"
-        "   - Travail / salaires / retraites : OFCE, David Card, Michaël Zemmour\n"
-        "   - Immigration / sécurité / délinquance : CEPII (Philippe & Valette, 2023), INSEE, François Héran\n"
-        "   - Énergie / climat : ADEME (Transitions 2050), RTE, GIEC/IPCC (et Jason Hickel uniquement pour décroissance/post-croissance/limites planétaires)\n"
-        "   - Santé / éducation : DREES, Julien Grenet / IPP\n"
-        "3. Ne mets PAS Jason Hickel sur des sujets hors décroissance/limites écologiques.\n"
-        "4. Rédige en français clair, précis et concis, sans inventer de faux chiffres ni de faux liens.\n\n"
-        "Retourne UNIQUEMENT un tableau JSON valide d'objets (un par proposition), avec exactement ces clés :\n"
-        '- "id": identifiant exact de la proposition\n'
-        '- "summary": résumé fidèle de la mesure phare en 1 à 2 phrases\n'
-        '- "feasibility": objet avec 4 chaînes (1-2 phrases chacune) :\n'
-        '    - "budget": chiffrage, financement et incidence redistributive\n'
-        '    - "legalAndEU": contraintes constitutionnelles et compatibilité avec les traités/directives de l\'UE\n'
-        '    - "timeline": horizon réaliste de mise en œuvre\n'
-        '    - "concreteReality": effets pratiques attendus et conditions de réussite\n'
-        '- "evidenceSummary": 1) Recherche & données empiriques — ce que montrent les données et études empiriques sur ce type de mesure (en citant auteurs/institutions de `retrievedStudies`)\n'
-        '- "supportingEvidence": 2) Études & arguments qui appuient la proposition — travaux empiriques (y compris recherches hétérodoxes ou de gauche lorsqu\'elles sont étayées) et arguments favorables sourcés\n'
-        '- "contradictingEvidence": 3) Études & arguments qui contredisent ou nuancent la proposition — contre-études empiriques, limites méthodologiques et risques macroéconomiques ou sociaux sourcés\n\n'
-        f"Propositions à analyser :\n{json.dumps(payload, ensure_ascii=False)}"
+        f"Analyste de politiques publiques rigoureux. Candidat : {party['leader']} — {party['name']} ({party['shortName']}, {party['spectrumLabel']}).\n"
+        "RÈGLES : 1) Attribue toujours au candidat/parti sans classer les candidats. "
+        "2) Cite des études/auteurs/institutions réels de `retrievedStudies` ou reconnus (Piketty/Saez/Zucman/WID fiscalité; "
+        "OFCE/Card/Zemmour travail; CEPII/INSEE/Héran immigration/sécurité; ADEME/RTE/GIEC climat, Hickel uniquement décroissance; DREES/Grenet/IPP santé/éducation). "
+        "3) Français clair et concis, aucun chiffre/lien inventé.\n"
+        "Retourne UNIQUEMENT un tableau JSON valide (1 objet/proposition) avec :\n"
+        'id, summary (1-2 phrases), feasibility:{budget, legalAndEU, timeline, concreteReality} (1-2 phrases chacun), '
+        'evidenceSummary (1. Recherche & données empiriques), supportingEvidence (2. Études & arguments favorables sourcés), '
+        'contradictingEvidence (3. Contre-études & limites sourcées).\n\n'
+        f"Propositions :\n{json.dumps(payload, ensure_ascii=False)}"
     )
+
+    config_kwargs: dict[str, Any] = {
+        "response_mime_type": "application/json",
+        "temperature": 0.1,
+        "max_output_tokens": min(8192, max(1024, len(pending_proposals) * 320)),
+    }
+    thinking_cls = getattr(types_mod, "ThinkingConfig", None)
+    if thinking_cls is not None:
+        config_kwargs["thinking_config"] = thinking_cls(thinking_budget=0)
+    gen_config = types_mod.GenerateContentConfig(**config_kwargs)
 
     response_text: str | None = None
     for attempt, model_name in enumerate(GEMINI_MODELS):
@@ -782,17 +824,19 @@ def analyze_party_with_gemini(
             response = client.models.generate_content(
                 model=model_name,
                 contents=prompt,
-                config=types_mod.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0.1,
-                ),
+                config=gen_config,
             )
             response_text = response.text or "[]"
             break
         except Exception as exc:
             err_str = str(exc).lower()
             if attempt < len(GEMINI_MODELS) - 1 and (
-                "429" in err_str or "quota" in err_str or "rate" in err_str or "503" in err_str or "404" in err_str
+                "429" in err_str
+                or "quota" in err_str
+                or "rate" in err_str
+                or "503" in err_str
+                or "404" in err_str
+                or "not found" in err_str
             ):
                 time.sleep(1.5 * (attempt + 1))
                 continue
@@ -800,15 +844,18 @@ def analyze_party_with_gemini(
             break
 
     if not response_text:
-        return fallback_map
+        return {**fallback_map, **cached_results}
 
     try:
         parsed = json.loads(response_text)
         if not isinstance(parsed, list):
-            return fallback_map
+            return {**fallback_map, **cached_results}
         by_id = {item["id"]: item for item in parsed if isinstance(item, dict) and "id" in item}
         merged: dict[str, dict[str, Any]] = {}
         for pid, fb in fallback_map.items():
+            if pid in cached_results:
+                merged[pid] = cached_results[pid]
+                continue
             item = by_id.get(pid)
             if not item:
                 merged[pid] = fb
@@ -830,7 +877,7 @@ def analyze_party_with_gemini(
         return merged
     except Exception as exc:
         print(f"[warn] Gemini JSON parse failed for {party['shortName']}: {exc}", file=sys.stderr)
-        return fallback_map
+        return {**fallback_map, **cached_results}
 
 
 def build_curated_thinkers() -> list[dict[str, Any]]:
@@ -1050,7 +1097,7 @@ def build_curated_thinkers() -> list[dict[str, Any]]:
     ]
 
 
-def build_politics_dataset() -> dict[str, Any]:
+def build_politics_dataset(prev_dataset_path: Path | None = None) -> dict[str, Any]:
     print(f"[info] Scraping {len(CANDIDATE_SLUGS)} candidates directly from {VOTONS_ROOT_URL}...")
     parties: list[dict[str, Any]] = []
     for slug in CANDIDATE_SLUGS:
@@ -1091,10 +1138,31 @@ def build_politics_dataset() -> dict[str, Any]:
     else:
         print("[info] GEMINI_API_KEY not set — using deterministic study-backed fallback")
 
+    prev_proposals_by_party: dict[str, dict[str, dict[str, Any]]] = {}
+    if prev_dataset_path and prev_dataset_path.exists():
+        try:
+            prev_data = json.loads(prev_dataset_path.read_text(encoding="utf-8"))
+            for prev_party in prev_data.get("parties") or []:
+                pid = prev_party.get("id")
+                if isinstance(pid, str):
+                    prev_proposals_by_party[pid] = {
+                        pr["id"]: pr
+                        for pr in (prev_party.get("proposals") or [])
+                        if isinstance(pr, dict) and isinstance(pr.get("id"), str)
+                    }
+        except Exception:
+            prev_proposals_by_party = {}
+
     output_parties: list[dict[str, Any]] = []
     for party in parties:
         print(f"[info] Synthesizing candidate: {party['leader']} ({party['shortName']})")
-        analyses = analyze_party_with_gemini(party, studies_by_proposal, client, types_mod)
+        analyses = analyze_party_with_gemini(
+            party,
+            studies_by_proposal,
+            client,
+            types_mod,
+            prev_proposals_by_party.get(party["id"]),
+        )
 
         out_proposals: list[dict[str, Any]] = []
         for prop in party.get("proposals", []):
@@ -1181,7 +1249,7 @@ def main() -> None:
     output_path = Path(args.output).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    dataset = build_politics_dataset()
+    dataset = build_politics_dataset(output_path)
     output_path.write_text(json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"[ok] Wrote {output_path} ({len(dataset['parties'])} candidates)")
 

@@ -23,6 +23,7 @@ jobs:
       - name: Run Sift French politics pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SIFT_GEMINI_MODEL: ${{ vars.SIFT_GEMINI_MODEL }}
         run: |
           uv run --project backend python backend/politics_pipeline.py --output docs/politics_fr.json
           cp docs/politics_fr.json ios/Sift/Resources/politics_fr.json
