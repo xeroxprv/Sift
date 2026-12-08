@@ -166,6 +166,18 @@ async function handleTicket(request, env) {
     return jsonResponse({ ok: false, error: "GITHUB_TOKEN secret not configured" }, 500);
   }
 
+  // Basic anti-spam rate limit: max 5 tickets per IP per hour
+  if (env.SIFT_STATS) {
+    const clientIP = request.headers.get("CF-Connecting-IP") || "unknown";
+    const ipHash = await sha256Short(`rl:${clientIP}`);
+    const rlKey = `rl:ticket:${ipHash}`;
+    const current = Number((await env.SIFT_STATS.get(rlKey)) || "0");
+    if (current >= 5) {
+      return jsonResponse({ ok: false, error: "Rate limit exceeded. Try again later." }, 429);
+    }
+    await env.SIFT_STATS.put(rlKey, String(current + 1), { expirationTtl: 3600 });
+  }
+
   let body;
   try {
     body = await request.json();
@@ -221,8 +233,8 @@ async function handleTicket(request, env) {
     lines.push(`- **Contact:** ${contact}`);
   }
 
-  const owner = env.GITHUB_OWNER || "orlanloison";
-  const repo = env.GITHUB_REPO || "sift-news";
+  const owner = env.GITHUB_OWNER || "xeroxprv";
+  const repo = env.GITHUB_REPO || "Sift";
 
   const ghResp = await fetch(`https://api.github.com/repos/${owner}/${repo}/issues`, {
     method: "POST",

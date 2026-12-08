@@ -20,8 +20,8 @@ README_PATH = ROOT / "README.md"
 STATS_JSON_PATH = ROOT / "docs" / "stats.json"
 CHART_SVG_PATH = ROOT / "docs" / "assets" / "stats-timeline.svg"
 
-OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "orlanloison")
-REPO = os.environ.get("GITHUB_REPOSITORY", "orlanloison/sift-news").split("/")[-1]
+OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "xeroxprv")
+REPO = os.environ.get("GITHUB_REPOSITORY", "xeroxprv/Sift").split("/")[-1]
 TELEMETRY_URL = os.environ.get("SIFT_TELEMETRY_URL", "").strip().rstrip("/")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 
@@ -143,7 +143,7 @@ def update_readme(stats: dict, open_tickets: int, closed_tickets: int) -> None:
     block = f"""<!-- SIFT_STATS_START -->
 ## Sift Live Telemetry & Feedback Dashboard
 
-> Updated: **{updated_at}** · [Interactive Stats Page](https://orlanloison.github.io/sift-news/stats.html) · [Feedback Tickets](https://github.com/{OWNER}/{REPO}/issues?q=label%3Afeedback)
+> Updated: **{updated_at}** · [Interactive Stats Page](https://xeroxprv.github.io/Sift/stats.html) · [Feedback Tickets](https://github.com/{OWNER}/{REPO}/issues?q=label%3Afeedback)
 
 | Timeline | Total Active Users | iOS | PWA |
 | :--- | :---: | :---: | :---: |

@@ -1,0 +1,141 @@
+/**
+ * Sift Telemetry & Feedback Relay — Google Apps Script (100% Free, No Billing Card)
+ *
+ * Setup (2 min):
+ * 1. Create a Google Sheet -> Extensions -> Apps Script -> paste this file.
+ * 2. Project Settings -> Script Properties -> add `GITHUB_TOKEN`
+ *    (fine-grained PAT with Issues: Read & Write on xeroxprv/Sift ONLY).
+ * 3. Deploy -> New deployment -> Web app -> Execute as: Me -> Who has access: Anyone.
+ * 4. Copy the Web App URL.
+ */
+
+const GITHUB_OWNER = "xeroxprv";
+const GITHUB_REPO = "Sift";
+
+function getOrCreateSheet(name, headers) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    if (headers && headers.length) sheet.appendRow(headers);
+  }
+  return sheet;
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  let body = {};
+  try {
+    body = JSON.parse(e.postData.contents || "{}");
+  } catch (err) {
+    return jsonOut({ ok: false, error: "Invalid JSON" });
+  }
+
+  // Route by payload: if message exists -> ticket, else -> ping
+  if (body.message) {
+    return handleTicket(body);
+  }
+  return handlePing(body);
+}
+
+function handlePing(body) {
+  const anonId = String(body.anonId || "").trim();
+  const platform = String(body.platform || "pwa").toLowerCase();
+  if (anonId.length < 8) return jsonOut({ ok: false, error: "Invalid anonId" });
+
+  const today = new Date().toISOString().slice(0, 10);
+  const sheet = getOrCreateSheet("Pings", ["date", "platform", "anonId"]);
+  const rows = sheet.getDataRange().getValues();
+  const exists = rows.some((r, idx) => idx > 0 && r[0] === today && r[1] === platform && r[2] === anonId);
+  if (!exists) {
+    sheet.appendRow([today, platform, anonId]);
+  }
+  return jsonOut({ ok: true, date: today, recorded: !exists });
+}
+
+function handleTicket(body) {
+  const token = PropertiesService.getScriptProperties().getProperty("GITHUB_TOKEN");
+  if (!token) return jsonOut({ ok: false, error: "Missing GITHUB_TOKEN" });
+
+  const category = String(body.category || "other").toLowerCase();
+  const platform = String(body.platform || "pwa").toLowerCase();
+  const message = String(body.message || "").trim().slice(0, 4000);
+  if (message.length < 5) return jsonOut({ ok: false, error: "Message too short" });
+
+  const titleInput = String(body.title || "").trim().slice(0, 120);
+  const issueTitle = titleInput
+    ? `[${category.toUpperCase()}] ${titleInput}`
+    : `[${category.toUpperCase()}] ${message.split("\n")[0].slice(0, 72)}`;
+
+  const issueBody = [
+    `### User Feedback (${platform.toUpperCase()})`,
+    "",
+    message,
+    "",
+    "---",
+    `- **Category:** \`${category}\``,
+    `- **Platform:** \`${platform}\``,
+    `- **Version:** \`${body.appVersion || "1.5"}\``,
+    body.contextTitle ? `- **Context:** ${body.contextType || "item"} — ${body.contextTitle}` : "",
+    body.contact ? `- **Contact:** ${body.contact}` : "",
+  ].filter(Boolean).join("\n");
+
+  const res = UrlFetchApp.fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/issues`, {
+    method: "post",
+    contentType: "application/json",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+    },
+    payload: JSON.stringify({
+      title: issueTitle,
+      body: issueBody,
+      labels: ["feedback", platform, category],
+    }),
+    muteHttpExceptions: true,
+  });
+
+  const code = res.getResponseCode();
+  const data = JSON.parse(res.getContentText() || "{}");
+  if (code >= 200 && code < 300) {
+    return jsonOut({ ok: true, issueNumber: data.number, issueUrl: data.html_url });
+  }
+  return jsonOut({ ok: false, error: "GitHub API error", status: code });
+}
+
+function doGet() {
+  const sheet = getOrCreateSheet("Pings", ["date", "platform", "anonId"]);
+  const rows = sheet.getDataRange().getValues().slice(1);
+  const now = Date.now();
+  const dayMs = 86400000;
+
+  function windowStats(days) {
+    const cutoff = new Date(now - days * dayMs).toISOString().slice(0, 10);
+    const ios = new Set();
+    const pwa = new Set();
+    rows.forEach(([d, plat, id]) => {
+      const ds = String(d).slice(0, 10);
+      if (days === 0 || ds >= cutoff) {
+        if (plat === "ios") ios.add(id);
+        else pwa.add(id);
+      }
+    });
+    const total = new Set([...ios, ...pwa]);
+    return { total: total.size, ios: ios.size, pwa: pwa.size };
+  }
+
+  return jsonOut({
+    generatedAt: new Date().toISOString(),
+    timelines: {
+      last24h: windowStats(1),
+      last7d: windowStats(7),
+      last30d: windowStats(30),
+      last90d: windowStats(90),
+      allTime: windowStats(0),
+    },
+  });
+}

@@ -3,8 +3,8 @@ main = "src/index.js"
 compatibility_date = "2026-01-01"
 
 [vars]
-GITHUB_OWNER = "orlanloison"
-GITHUB_REPO = "sift-news"
+GITHUB_OWNER = "xeroxprv"
+GITHUB_REPO = "Sift"
 
 # Create the KV namespace with:
 #   npx wrangler kv namespace create SIFT_STATS

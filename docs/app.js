@@ -5409,7 +5409,7 @@
     } catch {}
     fetch(`${base}/ping`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ anonId: getAnonInstallId(), platform: "pwa", appVersion: "1.5" })
     }).then((res) => {
       if (res.ok) {
@@ -5464,7 +5464,7 @@
       try {
         const res = await fetch(`${base}/ticket`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             category: feedbackState.category,
             title,
