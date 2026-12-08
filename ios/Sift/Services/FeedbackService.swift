@@ -187,6 +187,13 @@ struct FeedbackSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    Text(store.t(
+                        "Report a bug, suggest a feature, or flag a source correction.",
+                        "Signalez un bug, proposez une idée ou corrigez une information."
+                    ))
+                    .font(EditorialTheme.caption())
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+
                     if let context {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(store.t("ATTACHED CONTEXT", "CONTEXTE JOINT"))
@@ -215,19 +222,33 @@ struct FeedbackSheet: View {
                                 ForEach(FeedbackCategory.allCases) { item in
                                     let active = category == item
                                     Button {
-                                        category = item
+                                        withAnimation(EditorialMotion.spring) {
+                                            category = item
+                                        }
                                     } label: {
-                                        Text(item.label(isFrench: isFrench))
-                                            .font(.system(size: 12.5, weight: active ? .semibold : .medium))
-                                            .foregroundStyle(active ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
-                                            .padding(.horizontal, 12)
-                                            .padding(.vertical, 7)
-                                            .background(active ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
-                                            .clipShape(Capsule())
+                                        HStack(spacing: 5) {
+                                            if active {
+                                                Image(systemName: "checkmark")
+                                                    .font(.system(size: 10.5, weight: .bold))
+                                            }
+                                            Text(item.label(isFrench: isFrench))
+                                                .font(.system(size: 12.5, weight: active ? .semibold : .medium))
+                                        }
+                                        .foregroundStyle(active ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
+                                        .padding(.horizontal, 13)
+                                        .padding(.vertical, 7.5)
+                                        .background(active ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
+                                        .clipShape(Capsule())
+                                        .overlay(
+                                            Capsule()
+                                                .stroke(active ? EditorialTheme.ink : EditorialTheme.hairline, lineWidth: 0.7)
+                                        )
+                                        .contentShape(Capsule())
                                     }
-                                    .buttonStyle(.plain)
+                                    .buttonStyle(EditorialPressButtonStyle())
                                 }
                             }
+                            .padding(.vertical, 2)
                         }
                     }
 

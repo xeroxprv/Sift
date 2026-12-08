@@ -442,32 +442,33 @@
           <h2 data-i18n-en="Feedback &amp; Ticket" data-i18n-fr="Avis &amp; Ticket">Feedback &amp; Ticket</h2>
           <button id="feedback-close" type="button" class="done-btn" data-i18n-en="Close" data-i18n-fr="Fermer">Close</button>
         </header>
-        <div class="sheet-body" style="display:flex;flex-direction:column;gap:14px;">
-          <div id="feedback-context-box" class="surface-card hidden" style="padding:10px 12px;font-size:12px;"></div>
+        <div class="sheet-body fb-body">
+          <p class="fb-intro" data-i18n-en="Report a bug, suggest a feature, or flag a source correction." data-i18n-fr="Signalez un bug, proposez une idée ou corrigez une information.">Report a bug, suggest a feature, or flag a source correction.</p>
+          <div id="feedback-context-box" class="fb-context hidden"></div>
           <div>
-            <div class="sheet-group-label" style="margin-top:0;">CATEGORY</div>
-            <div id="feedback-cat-pills" style="display:flex;flex-wrap:wrap;gap:6px;">
-              <button type="button" class="filter-chip active" data-fb-cat="feature">Feature Idea</button>
-              <button type="button" class="filter-chip" data-fb-cat="bug">Bug</button>
-              <button type="button" class="filter-chip" data-fb-cat="content">Content / Bias</button>
-              <button type="button" class="filter-chip" data-fb-cat="ux">UX / UI</button>
-              <button type="button" class="filter-chip" data-fb-cat="other">Other</button>
+            <div class="sheet-group-label" style="margin-top:0;" data-i18n-en="CATEGORY" data-i18n-fr="CATÉGORIE">CATEGORY</div>
+            <div id="feedback-cat-pills" class="fb-cat-grid">
+              <button type="button" class="fb-cat-chip active" data-fb-cat="feature" data-i18n-en="Feature Idea" data-i18n-fr="Idée">Feature Idea</button>
+              <button type="button" class="fb-cat-chip" data-fb-cat="bug" data-i18n-en="Bug" data-i18n-fr="Bug">Bug</button>
+              <button type="button" class="fb-cat-chip" data-fb-cat="content" data-i18n-en="Content / Bias" data-i18n-fr="Contenu / Biais">Content / Bias</button>
+              <button type="button" class="fb-cat-chip" data-fb-cat="ux" data-i18n-en="UX / UI" data-i18n-fr="UX / Design">UX / UI</button>
+              <button type="button" class="fb-cat-chip" data-fb-cat="other" data-i18n-en="Other" data-i18n-fr="Autre">Other</button>
             </div>
           </div>
           <div>
-            <div class="sheet-group-label" style="margin-top:0;">SUBJECT (OPTIONAL)</div>
-            <input id="feedback-title" type="text" placeholder="Short summary…" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink);font:inherit;" />
+            <div class="sheet-group-label" style="margin-top:0;" data-i18n-en="SUBJECT (OPTIONAL)" data-i18n-fr="OBJET (OPTIONNEL)">SUBJECT (OPTIONAL)</div>
+            <input id="feedback-title" class="fb-input" type="text" placeholder="Short summary…" />
           </div>
           <div>
-            <div class="sheet-group-label" style="margin-top:0;">YOUR FEEDBACK</div>
-            <textarea id="feedback-message" rows="5" placeholder="Describe your idea, bug, or correction…" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink);font:inherit;resize:vertical;"></textarea>
+            <div class="sheet-group-label" style="margin-top:0;" data-i18n-en="YOUR FEEDBACK" data-i18n-fr="VOTRE AVIS">YOUR FEEDBACK</div>
+            <textarea id="feedback-message" class="fb-textarea" rows="5" placeholder="Describe your idea, bug, or correction…"></textarea>
           </div>
           <div>
-            <div class="sheet-group-label" style="margin-top:0;">CONTACT (OPTIONAL)</div>
-            <input id="feedback-contact" type="text" placeholder="Email or @handle for a reply" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink);font:inherit;" />
+            <div class="sheet-group-label" style="margin-top:0;" data-i18n-en="CONTACT (OPTIONAL)" data-i18n-fr="CONTACT (OPTIONNEL)">CONTACT (OPTIONAL)</div>
+            <input id="feedback-contact" class="fb-input" type="text" placeholder="Email or @handle for a reply" />
           </div>
-          <div id="feedback-status" class="hidden" style="font-size:13px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--hairline);"></div>
-          <button id="feedback-submit-btn" type="button" class="pill-cta" style="width:100%;justify-content:center;">Send Ticket</button>
+          <div id="feedback-status" class="fb-status hidden"></div>
+          <button id="feedback-submit-btn" type="button" class="fb-submit-btn" data-i18n-en="Send Ticket" data-i18n-fr="Envoyer le ticket">Send Ticket</button>
         </div>
       </div>
     </div>
