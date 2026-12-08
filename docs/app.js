@@ -5407,7 +5407,8 @@
     try {
       if (localStorage.getItem(STORAGE_KEYS.lastPingDate) === todayUTC) return;
     } catch {}
-    fetch(`${base}/ping`, {
+    const pingUrl = base.includes("script.google.com") ? base : `${base}/ping`;
+    fetch(pingUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ anonId: getAnonInstallId(), platform: "pwa", appVersion: "1.5" })
@@ -5462,7 +5463,8 @@
     let delivered = false;
     if (base) {
       try {
-        const res = await fetch(`${base}/ticket`, {
+        const ticketUrl = base.includes("script.google.com") ? base : `${base}/ticket`;
+        const res = await fetch(ticketUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({

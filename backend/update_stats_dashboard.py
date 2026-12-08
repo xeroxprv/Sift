@@ -171,7 +171,8 @@ def update_readme(stats: dict, open_tickets: int, closed_tickets: int) -> None:
 def main() -> None:
     stats = None
     if TELEMETRY_URL:
-        fetched = fetch_json(f"{TELEMETRY_URL}/stats")
+        stats_url = TELEMETRY_URL if "script.google.com" in TELEMETRY_URL else f"{TELEMETRY_URL}/stats"
+        fetched = fetch_json(stats_url)
         if isinstance(fetched, dict) and "timelines" in fetched:
             stats = fetched
             stats["source"] = "worker"

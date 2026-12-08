@@ -49,7 +49,8 @@ enum TelemetryService {
 
     static func recordDailyActivePingIfNeeded() {
         let base = TelemetryConfig.workerBaseURL.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !base.isEmpty, let url = URL(string: "\(base)/ping") else { return }
+        let pingURLString = base.contains("script.google.com") ? base : "\(base)/ping"
+        guard !base.isEmpty, let url = URL(string: pingURLString) else { return }
 
         let formatter = DateFormatter()
         formatter.calendar = Calendar(identifier: .iso8601)
@@ -103,7 +104,8 @@ enum FeedbackService {
         let trimmedBase = TelemetryConfig.workerBaseURL.trimmingCharacters(in: .whitespacesAndNewlines)
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.5"
 
-        if !trimmedBase.isEmpty, let endpoint = URL(string: "\(trimmedBase)/ticket") {
+        let endpointString = trimmedBase.contains("script.google.com") ? trimmedBase : "\(trimmedBase)/ticket"
+        if !trimmedBase.isEmpty, let endpoint = URL(string: endpointString) {
             var req = URLRequest(url: endpoint)
             req.httpMethod = "POST"
             req.timeoutInterval = 12

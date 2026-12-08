@@ -2,11 +2,14 @@
  * Sift Telemetry & Feedback Relay — Google Apps Script (100% Free, No Billing Card)
  *
  * Setup (2 min):
- * 1. Create a Google Sheet -> Extensions -> Apps Script -> paste this file.
+ * 1. Open your "Sift — Telemetry & Stats" Google Sheet -> Extensions -> Apps Script -> paste this file.
  * 2. Project Settings -> Script Properties -> add `GITHUB_TOKEN`
  *    (fine-grained PAT with Issues: Read & Write on xeroxprv/Sift ONLY).
  * 3. Deploy -> New deployment -> Web app -> Execute as: Me -> Who has access: Anyone.
- * 4. Copy the Web App URL.
+ * 4. Copy the Web App URL (`https://script.google.com/macros/s/.../exec`) into:
+ *    - `SIFT_TELEMETRY_URL` in docs/app.js
+ *    - `TelemetryConfig.workerBaseURL` in ios/Sift/Services/FeedbackService.swift
+ *    - GitHub Actions repository variable `SIFT_TELEMETRY_URL`
  */
 
 const GITHUB_OWNER = "xeroxprv";
@@ -30,12 +33,11 @@ function jsonOut(obj) {
 function doPost(e) {
   let body = {};
   try {
-    body = JSON.parse(e.postData.contents || "{}");
+    body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
   } catch (err) {
     return jsonOut({ ok: false, error: "Invalid JSON" });
   }
 
-  // Route by payload: if message exists -> ticket, else -> ping
   if (body.message) {
     return handleTicket(body);
   }
@@ -45,12 +47,14 @@ function doPost(e) {
 function handlePing(body) {
   const anonId = String(body.anonId || "").trim();
   const platform = String(body.platform || "pwa").toLowerCase();
-  if (anonId.length < 8) return jsonOut({ ok: false, error: "Invalid anonId" });
+  if (anonId.length < 8 || (platform !== "ios" && platform !== "pwa")) {
+    return jsonOut({ ok: false, error: "Invalid anonId or platform" });
+  }
 
   const today = new Date().toISOString().slice(0, 10);
   const sheet = getOrCreateSheet("Pings", ["date", "platform", "anonId"]);
   const rows = sheet.getDataRange().getValues();
-  const exists = rows.some((r, idx) => idx > 0 && r[0] === today && r[1] === platform && r[2] === anonId);
+  const exists = rows.some((r, idx) => idx > 0 && String(r[0]).slice(0, 10) === today && r[1] === platform && r[2] === anonId);
   if (!exists) {
     sheet.appendRow([today, platform, anonId]);
   }
@@ -102,6 +106,16 @@ function handleTicket(body) {
   const code = res.getResponseCode();
   const data = JSON.parse(res.getContentText() || "{}");
   if (code >= 200 && code < 300) {
+    const ticketsSheet = getOrCreateSheet("Tickets", ["timestamp", "category", "platform", "title", "issueNumber", "issueUrl", "context"]);
+    ticketsSheet.appendRow([
+      new Date().toISOString(),
+      category,
+      platform,
+      issueTitle,
+      data.number || "",
+      data.html_url || "",
+      body.contextTitle || "",
+    ]);
     return jsonOut({ ok: true, issueNumber: data.number, issueUrl: data.html_url });
   }
   return jsonOut({ ok: false, error: "GitHub API error", status: code });
@@ -110,6 +124,8 @@ function handleTicket(body) {
 function doGet() {
   const sheet = getOrCreateSheet("Pings", ["date", "platform", "anonId"]);
   const rows = sheet.getDataRange().getValues().slice(1);
+  const ticketsSheet = getOrCreateSheet("Tickets", ["timestamp", "category", "platform", "title", "issueNumber", "issueUrl", "context"]);
+  const ticketsTotal = Math.max(0, ticketsSheet.getLastRow() - 1);
   const now = Date.now();
   const dayMs = 86400000;
 
@@ -128,6 +144,26 @@ function doGet() {
     return { total: total.size, ios: ios.size, pwa: pwa.size };
   }
 
+  // Build 30-day daily series for SVG / Sheets / Web charts
+  const byDay = {};
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(now - i * dayMs).toISOString().slice(0, 10);
+    byDay[d] = { ios: new Set(), pwa: new Set() };
+  }
+  rows.forEach(([d, plat, id]) => {
+    const ds = String(d).slice(0, 10);
+    if (byDay[ds]) {
+      if (plat === "ios") byDay[ds].ios.add(id);
+      else byDay[ds].pwa.add(id);
+    }
+  });
+  const dailySeries = Object.keys(byDay).sort().map((date) => {
+    const iosSet = byDay[date].ios;
+    const pwaSet = byDay[date].pwa;
+    const totalSet = new Set([...iosSet, ...pwaSet]);
+    return { date, total: totalSet.size, ios: iosSet.size, pwa: pwaSet.size };
+  });
+
   return jsonOut({
     generatedAt: new Date().toISOString(),
     timelines: {
@@ -137,5 +173,7 @@ function doGet() {
       last90d: windowStats(90),
       allTime: windowStats(0),
     },
+    ticketsTotal,
+    dailySeries,
   });
 }
