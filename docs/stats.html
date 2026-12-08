@@ -82,9 +82,17 @@
 
   <script>
     (async () => {
+      const LIVE_URL = "https://script.google.com/macros/s/AKfycbzcI1yCwDMknFXjF8XY2jwzZIMHOeApxgUVjDDrOqRgXMixL_WAIPHV4qZBTz-FDvzl/exec";
       try {
-        const res = await fetch("./stats.json", { cache: "no-store" });
-        const data = await res.json();
+        let data = null;
+        try {
+          const liveRes = await fetch(LIVE_URL, { cache: "no-store" });
+          if (liveRes.ok) data = await liveRes.json();
+        } catch {}
+        if (!data || !data.timelines) {
+          const res = await fetch("./stats.json", { cache: "no-store" });
+          data = await res.json();
+        }
         const tl = data.timelines || {};
         const rows = [
           ["24 Hours", tl.last24h],

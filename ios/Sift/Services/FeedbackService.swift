@@ -30,7 +30,7 @@ struct FeedbackContext: Identifiable, Equatable {
 enum TelemetryConfig {
     /// Set this to your deployed Cloudflare Worker URL (e.g. "https://sift-telemetry.your-subdomain.workers.dev").
     /// Leave empty or unreachable to fall back gracefully to GitHub Issues for tickets.
-    static let workerBaseURL = ""
+    static let workerBaseURL = "https://script.google.com/macros/s/AKfycbzcI1yCwDMknFXjF8XY2jwzZIMHOeApxgUVjDDrOqRgXMixL_WAIPHV4qZBTz-FDvzl/exec"
     static let githubIssuesNewURL = "https://github.com/xeroxprv/Sift/issues/new"
 }
 

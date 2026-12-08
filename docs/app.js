@@ -21,7 +21,7 @@
   };
 
   // Set to your deployed Cloudflare Worker URL (e.g. "https://sift-telemetry.<subdomain>.workers.dev")
-  const SIFT_TELEMETRY_URL = "";
+  const SIFT_TELEMETRY_URL = "https://script.google.com/macros/s/AKfycbzcI1yCwDMknFXjF8XY2jwzZIMHOeApxgUVjDDrOqRgXMixL_WAIPHV4qZBTz-FDvzl/exec";
   const SIFT_GITHUB_ISSUES_URL = "https://github.com/xeroxprv/Sift/issues/new";
 
   const POLITICS_THEMES = [

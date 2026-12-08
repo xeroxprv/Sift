@@ -1,6 +1,5 @@
 {
-  "generatedAt": "2026-12-06T15:03:46.644240+00:00",
-  "source": "baseline",
+  "generatedAt": "2026-12-08T12:25:11.296Z",
   "timelines": {
     "last24h": {
       "total": 0,
@@ -30,18 +29,6 @@
   },
   "ticketsTotal": 0,
   "dailySeries": [
-    {
-      "date": "2026-11-07",
-      "total": 0,
-      "ios": 0,
-      "pwa": 0
-    },
-    {
-      "date": "2026-11-08",
-      "total": 0,
-      "ios": 0,
-      "pwa": 0
-    },
     {
       "date": "2026-11-09",
       "total": 0,
@@ -209,8 +196,21 @@
       "total": 0,
       "ios": 0,
       "pwa": 0
+    },
+    {
+      "date": "2026-12-07",
+      "total": 0,
+      "ios": 0,
+      "pwa": 0
+    },
+    {
+      "date": "2026-12-08",
+      "total": 0,
+      "ios": 0,
+      "pwa": 0
     }
   ],
+  "source": "worker",
   "ticketsOpen": 0,
   "ticketsClosed": 0
 }
