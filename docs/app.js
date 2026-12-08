@@ -5466,6 +5466,7 @@
         const ticketUrl = base.includes("script.google.com") ? base : `${base}/ticket`;
         const res = await fetch(ticketUrl, {
           method: "POST",
+          redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             category: feedbackState.category,
@@ -5487,10 +5488,15 @@
           if (msgEl) msgEl.value = "";
           if (statusBox) {
             statusBox.classList.remove("hidden");
-            statusBox.innerHTML = tr(
-              `Ticket #${escapeHTML(String(data.issueNumber || ""))} created. Thank you!`,
-              `Ticket #${escapeHTML(String(data.issueNumber || ""))} créé. Merci !`
-            );
+            statusBox.innerHTML = data.issueNumber
+              ? tr(
+                  `Ticket #${escapeHTML(String(data.issueNumber))} created. Thank you!`,
+                  `Ticket #${escapeHTML(String(data.issueNumber))} créé. Merci !`
+                )
+              : tr(
+                  "Ticket sent! Thank you for your feedback.",
+                  "Ticket envoyé ! Merci pour votre retour."
+                );
           }
         }
       } catch {}

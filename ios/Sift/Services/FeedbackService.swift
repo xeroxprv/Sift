@@ -90,6 +90,7 @@ enum FeedbackService {
     struct TicketResult {
         let issueNumber: Int?
         let issueURL: String?
+        let savedToSheet: Bool
         let usedFallbackURL: URL?
     }
 
@@ -133,6 +134,7 @@ enum FeedbackService {
                 return TicketResult(
                     issueNumber: decoded["issueNumber"] as? Int,
                     issueURL: decoded["issueUrl"] as? String,
+                    savedToSheet: (decoded["savedToSheet"] as? Bool) ?? (decoded["ok"] as? Bool ?? false),
                     usedFallbackURL: nil
                 )
             }
@@ -156,7 +158,7 @@ enum FeedbackService {
             URLQueryItem(name: "body", value: bodyLines.joined(separator: "\n")),
             URLQueryItem(name: "labels", value: "feedback,ios,\(category.rawValue)")
         ]
-        return TicketResult(issueNumber: nil, issueURL: nil, usedFallbackURL: comps?.url)
+        return TicketResult(issueNumber: nil, issueURL: nil, savedToSheet: false, usedFallbackURL: comps?.url)
     }
 }
 
@@ -286,7 +288,9 @@ struct FeedbackSheet: View {
                             Text(
                                 result.issueNumber != nil
                                     ? store.t("Ticket #\(result.issueNumber!) created. Thank you!", "Ticket #\(result.issueNumber!) créé. Merci !")
-                                    : store.t("Ready to submit on GitHub!", "Prêt à être envoyé sur GitHub !")
+                                    : (result.savedToSheet
+                                        ? store.t("Ticket sent! Thank you for your feedback.", "Ticket envoyé ! Merci pour votre retour.")
+                                        : store.t("Ready to submit on GitHub!", "Prêt à être envoyé sur GitHub !"))
                             )
                             .font(EditorialTheme.caption())
                             .fontWeight(.semibold)
@@ -382,7 +386,7 @@ struct FeedbackSheet: View {
                     context: context
                 )
                 submittedResult = res
-                if res.issueNumber != nil {
+                if res.issueNumber != nil || res.savedToSheet {
                     title = ""
                     message = ""
                 } else if let fallback = res.usedFallbackURL {
