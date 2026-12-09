@@ -1219,18 +1219,37 @@ def verify_story_resumes_with_gemini(
 
     Never rewrites or invents news text: only returns paragraph indices to drop.
     """
+    import hashlib
+    import time
+
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("[info] GEMINI_API_KEY not set — skipping Gemini brief verification (deterministic guard active)")
         return
 
+    now_ts = int(time.time())
+    qc_cache = _load_qc_cache(now_ts)
     prev_map = prev_stories_by_id or {}
-    pending_items: list[tuple[dict[str, Any], list[dict[str, Any]]]] = []
+    pending_items: list[tuple[dict[str, Any], list[dict[str, Any]], str]] = []
     skipped_cached = 0
+    dropped_paras = 0
+    affected_stories = 0
+
     for s in stories:
         paras = s.get("resume") or []
         if not paras:
             continue
+        qc_key = hashlib.sha256("\n".join(paras).encode("utf-8")).hexdigest()[:20]
+        cached_entry = qc_cache.get(qc_key)
+        if cached_entry is not None:
+            bad_indices = {int(i) for i in (cached_entry.get("dropIndices") or []) if isinstance(i, int)}
+            removed = _apply_qc_drops(s, bad_indices, all_paragraphs_by_story)
+            if removed > 0:
+                dropped_paras += removed
+                affected_stories += 1
+            skipped_cached += 1
+            continue
+
         prev_paras = set((prev_map.get(s["id"]) or {}).get("resume") or [])
         unverified = [
             {"i": idx, "text": para[:220]}
@@ -1238,13 +1257,15 @@ def verify_story_resumes_with_gemini(
             if para not in prev_paras
         ]
         if not unverified:
+            qc_cache[qc_key] = {"ts": now_ts, "dropIndices": []}
             skipped_cached += 1
             continue
-        pending_items.append((s, unverified))
+        pending_items.append((s, unverified, qc_key))
 
     if not pending_items:
+        _save_qc_cache(qc_cache)
         if skipped_cached:
-            print(f"[info] Gemini resume verification skipped {skipped_cached} cached stories (0 new paragraphs)")
+            print(f"[info] Gemini resume verification skipped {skipped_cached} cached stories (dropped {dropped_paras} cached junk paragraphs)")
         return
 
     try:
@@ -1257,8 +1278,6 @@ def verify_story_resumes_with_gemini(
     client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=25_000))
     batch_size = 15
     checked = 0
-    dropped_paras = 0
-    affected_stories = 0
 
     for start in range(0, len(pending_items), batch_size):
         batch = pending_items[start:start + batch_size]
@@ -1268,7 +1287,7 @@ def verify_story_resumes_with_gemini(
                 "title": (s["title"] or "")[:120],
                 "paragraphs": unverified,
             }
-            for s, unverified in batch
+            for s, unverified, _ in batch
         ]
         prompt = (
             "Strict journalism QC gate. Return ONLY a JSON array of {\"id\": str, \"dropIndices\": int[]}.\n"
@@ -1308,44 +1327,80 @@ def verify_story_resumes_with_gemini(
             if isinstance(sid, str) and isinstance(raw_indices, list):
                 drops_by_id[sid] = {int(i) for i in raw_indices if isinstance(i, int)}
 
-        for s, _ in batch:
+        for s, _, qc_key in batch:
             checked += 1
             bad_indices = drops_by_id.get(s["id"], set())
-            orig = s.get("resume") or []
-            if not bad_indices:
-                continue
+            qc_cache[qc_key] = {"ts": now_ts, "dropIndices": sorted(bad_indices)}
+            removed_count = _apply_qc_drops(s, bad_indices, all_paragraphs_by_story)
+            if removed_count > 0:
+                dropped_paras += removed_count
+                affected_stories += 1
 
-            dropped_texts = {orig[i] for i in bad_indices if 0 <= i < len(orig)}
-            cleaned = [p for idx, p in enumerate(orig) if idx not in bad_indices]
-            removed_count = len(orig) - len(cleaned)
-            if removed_count <= 0:
-                continue
-
-            dropped_paras += removed_count
-            affected_stories += 1
-
-            if all_paragraphs_by_story is not None and s["id"] in all_paragraphs_by_story:
-                all_paragraphs_by_story[s["id"]] = [
-                    p for p in all_paragraphs_by_story[s["id"]] if p not in dropped_texts
-                ]
-
-            if cleaned:
-                s["resume"] = cleaned
-                if len(cleaned) < 2 or sum(len(p) for p in cleaned) < 220:
-                    s["briefIsFullText"] = False
-            else:
-                fallback = (s.get("summary") or "").strip()
-                if fallback and not has_paywall_cue(fallback) and not _BOILERPLATE_RE.search(fallback):
-                    s["resume"] = [fallback]
-                else:
-                    s["resume"] = []
-                s["briefIsFullText"] = False
-            s["estimatedReadMinutes"] = _compute_estimated_read_minutes(s)
-
+    _save_qc_cache(qc_cache)
     print(
         f"[info] Gemini resume verification checked {checked} stories (skipped {skipped_cached} cached), "
         f"dropped {dropped_paras} junk paragraphs across {affected_stories} stories"
     )
+
+
+def _qc_cache_path() -> Path:
+    return Path(__file__).resolve().parent / "gemini_qc_cache.json"
+
+
+def _load_qc_cache(now_ts: int) -> dict[str, dict[str, Any]]:
+    path = _qc_cache_path()
+    if not path.exists():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            return {}
+        cutoff = now_ts - 72 * 3600
+        return {
+            k: v for k, v in raw.items()
+            if isinstance(v, dict) and isinstance(v.get("ts"), (int, float)) and v["ts"] >= cutoff
+        }
+    except Exception:
+        return {}
+
+
+def _save_qc_cache(cache: dict[str, dict[str, Any]]) -> None:
+    try:
+        _qc_cache_path().write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    except Exception as exc:
+        print(f"[warn] Could not save gemini_qc_cache.json: {exc}", file=sys.stderr)
+
+
+def _apply_qc_drops(
+    s: dict[str, Any],
+    bad_indices: set[int],
+    all_paragraphs_by_story: dict[str, list[str]] | None,
+) -> int:
+    orig = s.get("resume") or []
+    if not bad_indices:
+        return 0
+    dropped_texts = {orig[i] for i in bad_indices if 0 <= i < len(orig)}
+    cleaned = [p for idx, p in enumerate(orig) if idx not in bad_indices]
+    removed_count = len(orig) - len(cleaned)
+    if removed_count <= 0:
+        return 0
+    if all_paragraphs_by_story is not None and s["id"] in all_paragraphs_by_story:
+        all_paragraphs_by_story[s["id"]] = [
+            p for p in all_paragraphs_by_story[s["id"]] if p not in dropped_texts
+        ]
+    if cleaned:
+        s["resume"] = cleaned
+        if len(cleaned) < 2 or sum(len(p) for p in cleaned) < 220:
+            s["briefIsFullText"] = False
+    else:
+        fallback = (s.get("summary") or "").strip()
+        if fallback and not has_paywall_cue(fallback) and not _BOILERPLATE_RE.search(fallback):
+            s["resume"] = [fallback]
+        else:
+            s["resume"] = []
+        s["briefIsFullText"] = False
+    s["estimatedReadMinutes"] = _compute_estimated_read_minutes(s)
+    return removed_count
 
 
 def _cluster_article_urls(story: dict[str, Any]) -> tuple[str, ...]:
@@ -1365,15 +1420,29 @@ def enrich_top_stories_with_gemini(
         return
 
     prev_map = prev_stories_by_id or {}
+    prev_by_url: dict[str, dict[str, Any]] = {}
+    for ps in prev_map.values():
+        if ((ps.get("visionComparison") or {}).get("isAIGenerated")) is True:
+            for u in _cluster_article_urls(ps):
+                if u:
+                    prev_by_url[u] = ps
+
     to_enrich: list[dict[str, Any]] = []
     reused_count = 0
     for story in multi_source:
+        curr_urls = {u for u in _cluster_article_urls(story) if u}
         prev = prev_map.get(story["id"])
+        if not prev or not ((prev.get("visionComparison") or {}).get("isAIGenerated") is True):
+            for u in curr_urls:
+                if u in prev_by_url:
+                    prev = prev_by_url[u]
+                    break
         prev_vc = (prev or {}).get("visionComparison") or {}
+        prev_urls = {u for u in _cluster_article_urls(prev or {}) if u}
         if (
             prev
             and prev_vc.get("isAIGenerated") is True
-            and _cluster_article_urls(prev) == _cluster_article_urls(story)
+            and len(curr_urls - prev_urls) < 2
         ):
             if prev.get("title"):
                 story["title"] = prev["title"]
