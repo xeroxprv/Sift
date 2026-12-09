@@ -1,40 +1,34 @@
 {
-  "generatedAt": "2026-12-08T18:50:06.525Z",
+  "generatedAt": "2026-12-09T00:59:59.932Z",
   "timelines": {
     "last24h": {
-      "total": 51,
+      "total": 63,
       "ios": 0,
-      "pwa": 51
+      "pwa": 63
     },
     "last7d": {
-      "total": 51,
+      "total": 63,
       "ios": 0,
-      "pwa": 51
+      "pwa": 63
     },
     "last30d": {
-      "total": 51,
+      "total": 63,
       "ios": 0,
-      "pwa": 51
+      "pwa": 63
     },
     "last90d": {
-      "total": 51,
+      "total": 63,
       "ios": 0,
-      "pwa": 51
+      "pwa": 63
     },
     "allTime": {
-      "total": 51,
+      "total": 63,
       "ios": 0,
-      "pwa": 51
+      "pwa": 63
     }
   },
   "ticketsTotal": 3,
   "dailySeries": [
-    {
-      "date": "2026-11-09",
-      "total": 0,
-      "ios": 0,
-      "pwa": 0
-    },
     {
       "date": "2026-11-10",
       "total": 0,
@@ -205,6 +199,12 @@
     },
     {
       "date": "2026-12-08",
+      "total": 0,
+      "ios": 0,
+      "pwa": 0
+    },
+    {
+      "date": "2026-12-09",
       "total": 0,
       "ios": 0,
       "pwa": 0
