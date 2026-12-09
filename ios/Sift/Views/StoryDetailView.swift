@@ -103,16 +103,47 @@ struct StoryDetailView: View {
         return candidate.flatMap { ImageURLUpgrader.upgrade($0) }.flatMap(URL.init)
     }
 
+    private func jumpPill(_ title: String, targetId: String, proxy: ScrollViewProxy) -> some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.25)) {
+                proxy.scrollTo(targetId, anchor: .top)
+            }
+        } label: {
+            Text(title)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(EditorialTheme.secondaryInk)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(EditorialTheme.elevatedSurface)
+                .clipShape(Capsule())
+                .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.6))
+        }
+        .buttonStyle(.plain)
+    }
+
     var body: some View {
+        ScrollViewReader { scrollProxy in
         ScrollView(.vertical, showsIndicators: true) {
             VStack(alignment: .leading, spacing: 22) {
                     headerSection
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            jumpPill(store.t("Brief", "Résumé"), targetId: "sec-brief", proxy: scrollProxy)
+                            jumpPill(store.t("Perspectives", "Perspectives"), targetId: "sec-perspectives", proxy: scrollProxy)
+                            jumpPill(store.t("Research", "Recherche"), targetId: "sec-research", proxy: scrollProxy)
+                            if story.articles.count > 1 {
+                                jumpPill(store.t("Sources", "Sources"), targetId: "sec-sources", proxy: scrollProxy)
+                            }
+                        }
+                    }
 
                     if let url = effectiveImageURL {
                         StoryHeroImage(url: url)
                     }
 
                     storyResumeSection
+                        .id("sec-brief")
 
                     if !effectivePrimarySources.isEmpty {
                         primarySourcesSection(items: effectivePrimarySources)
@@ -125,6 +156,7 @@ struct StoryDetailView: View {
 
                     sectionDivider
                     visionComparisonSection
+                        .id("sec-perspectives")
 
                     if let framing = effectiveFraming, !framing.items.isEmpty {
                         sectionDivider
@@ -138,12 +170,14 @@ struct StoryDetailView: View {
 
                     sectionDivider
                     researchConfrontationSection
+                        .id("sec-research")
 
                     sectionDivider
                     coverageSection
 
                     if story.articles.count > 1 {
                         allSourcesSection
+                            .id("sec-sources")
                     }
 
                     sectionDivider
@@ -167,6 +201,7 @@ struct StoryDetailView: View {
             .padding(.top, 12)
             .padding(.bottom, 40)
             .frame(maxWidth: .infinity, alignment: .leading)
+        }
         }
         .background(EditorialTheme.canvas.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)

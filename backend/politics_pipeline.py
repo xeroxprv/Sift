@@ -378,6 +378,21 @@ def scrape_votons_candidate(slug: str) -> dict[str, Any]:
     }
 
 
+def _infer_study_methodology(text: str) -> str | None:
+    low = (text or "").lower()
+    if any(k in low for k in ("meta-analysis", "méta-analyse", "systematic review", "revue systématique")):
+        return "Meta-analysis"
+    if any(k in low for k in ("randomized", "randomised", "rct", "controlled trial", "essai contrôlé", "essai randomisé")):
+        return "RCT"
+    if any(k in low for k in ("difference-in-differences", "diff-in-diff", "quasi-experimental", "quasi-expérimental", "natural experiment", "regression discontinuity", "instrumental variable")):
+        return "Quasi-exp / DiD"
+    if any(k in low for k in ("panel data", "longitudinal", "cohort", "survey", "enquête", "donnees de panel", "données de panel")):
+        return "Panel / Survey"
+    if any(k in low for k in ("simulation", "microsimulation", "computable general equilibrium", "modèle", "policy brief", "rapport", "working paper")):
+        return "Policy / Model"
+    return None
+
+
 def fetch_openalex_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
     """Query OpenAlex works API for relevant peer-reviewed or institutional studies."""
     global _OPENALEX_RATE_LIMITED
@@ -438,6 +453,15 @@ def fetch_openalex_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
             if (a.get("author") or {}).get("display_name")
         ]
 
+        raw_doi = work.get("doi")
+        doi_str = None
+        if isinstance(raw_doi, str) and raw_doi.strip():
+            doi_str = raw_doi.strip().replace("https://doi.org/", "").replace("http://doi.org/", "")
+        abstract_terms = " ".join((work.get("abstract_inverted_index") or {}).keys())
+        methodology = _infer_study_methodology(f"{title} {abstract_terms}")
+        cited_by = work.get("cited_by_count")
+        is_oa = (work.get("open_access") or {}).get("is_oa")
+
         results.append(
             {
                 "title": title,
@@ -445,6 +469,10 @@ def fetch_openalex_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
                 "year": int(year) if isinstance(year, int) else None,
                 "journal": journal,
                 "url": final_url,
+                "doi": doi_str,
+                "citedByCount": int(cited_by) if isinstance(cited_by, int) else None,
+                "isOpenAccess": bool(is_oa) if isinstance(is_oa, bool) else None,
+                "methodology": methodology,
                 "provider": "OpenAlex",
             }
         )
@@ -500,6 +528,11 @@ def fetch_crossref_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
             if full:
                 authors.append(full)
 
+        raw_doi = item.get("DOI")
+        doi_str = str(raw_doi).strip() if isinstance(raw_doi, str) and raw_doi.strip() else None
+        cited_by = item.get("is-referenced-by-count")
+        methodology = _infer_study_methodology(title)
+
         results.append(
             {
                 "title": title,
@@ -507,6 +540,9 @@ def fetch_crossref_studies(query: str, limit: int = 3) -> list[dict[str, Any]]:
                 "year": year,
                 "journal": journal,
                 "url": str(final_url),
+                "doi": doi_str,
+                "citedByCount": int(cited_by) if isinstance(cited_by, int) else None,
+                "methodology": methodology,
                 "provider": "Crossref",
             }
         )
@@ -1191,15 +1227,24 @@ def build_politics_dataset(prev_dataset_path: Path | None = None) -> dict[str, A
                 }
             )
             for s in studies:
-                sources_list.append(
-                    {
-                        "title": s["title"],
-                        "publisherOrJournal": s["journal"],
-                        "year": s.get("year"),
-                        "url": s["url"],
-                        "kind": "study",
-                    }
-                )
+                study_entry: dict[str, Any] = {
+                    "title": s["title"],
+                    "publisherOrJournal": s["journal"],
+                    "year": s.get("year"),
+                    "url": s["url"],
+                    "kind": "study",
+                }
+                if s.get("authors"):
+                    study_entry["authors"] = s["authors"]
+                if s.get("doi"):
+                    study_entry["doi"] = s["doi"]
+                if s.get("citedByCount") is not None:
+                    study_entry["citedByCount"] = s["citedByCount"]
+                if s.get("isOpenAccess") is not None:
+                    study_entry["isOpenAccess"] = s["isOpenAccess"]
+                if s.get("methodology"):
+                    study_entry["methodology"] = s["methodology"]
+                sources_list.append(study_entry)
 
             out_proposals.append(
                 {

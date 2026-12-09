@@ -1415,7 +1415,7 @@ def enrich_top_stories_with_gemini(
     if not api_key:
         return
 
-    multi_source = [s for s in stories if s["biasBreakdown"]["totalSources"] >= 3][:20]
+    multi_source = [s for s in stories if s["biasBreakdown"]["totalSources"] >= 3][:40]
     if not multi_source:
         return
 
@@ -1448,6 +1448,8 @@ def enrich_top_stories_with_gemini(
                 story["title"] = prev["title"]
             if prev.get("summary"):
                 story["summary"] = prev["summary"]
+            if isinstance(prev.get("tldr"), list) and prev["tldr"]:
+                story["tldr"] = prev["tldr"]
             story["visionComparison"] = prev_vc
             reused_count += 1
         else:
@@ -1490,6 +1492,7 @@ def enrich_top_stories_with_gemini(
         "- id: exact cluster id\n"
         "- neutralTitle: concise factual headline\n"
         "- neutralOverview: 2 crisp neutral sentences of consensus facts\n"
+        "- tldr: array of 2 to 3 ultra-concise factual takeaway bullets (<=16 words each)\n"
         "- visionComparison: {placedBias: one of left|lean_left|center|lean_right|right for lead article, "
         "placementReason: 1 crisp sentence on why lead article sits at placedBias (tone/framing/vocab), "
         "keyDifference: 1-2 sentences on lead stand vs cluster emphasis differences, "
@@ -1523,6 +1526,11 @@ def enrich_top_stories_with_gemini(
                 story["title"] = str(enriched["neutralTitle"]).strip()
             if enriched.get("neutralOverview"):
                 story["summary"] = str(enriched["neutralOverview"]).strip()
+            raw_tldr = enriched.get("tldr")
+            if isinstance(raw_tldr, list):
+                cleaned_tldr = [str(x).strip() for x in raw_tldr if str(x).strip()][:3]
+                if cleaned_tldr:
+                    story["tldr"] = cleaned_tldr
             # Keep story["resume"] 100% real verbatim journalist sentences (never overwrite with AI text).
             vc = enriched.get("visionComparison")
             if isinstance(vc, dict) and vc.get("keyDifference"):

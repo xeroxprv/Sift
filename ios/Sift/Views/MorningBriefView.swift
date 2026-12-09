@@ -9,6 +9,7 @@ struct MorningBriefView: View {
     @State private var stepDirection: Int = 1
     @State private var detailStory: StoryItem?
     @State private var showingSettings = false
+    @State private var showingFeedback = false
     @State private var cachedStories: [StoryItem] = []
 
     private var stories: [StoryItem] {
@@ -122,6 +123,9 @@ struct MorningBriefView: View {
                 dismiss()
             }
         }
+        .sheet(isPresented: $showingFeedback) {
+            FeedbackSheet(context: FeedbackContext(id: "brief", type: "brief", title: store.briefEditionTitle))
+        }
     }
 
     private var topProgressHeader: some View {
@@ -134,8 +138,8 @@ struct MorningBriefView: View {
                         .foregroundStyle(EditorialTheme.secondaryInk)
 
                     Text(currentIndex < stories.count
-                         ? "Story \(currentIndex + 1) of \(stories.count)"
-                         : "Edition Complete")
+                         ? store.t("Story \(currentIndex + 1) of \(stories.count)", "Sujet \(currentIndex + 1) sur \(stories.count)")
+                         : store.t("Edition Complete", "Édition terminée"))
                         .font(.system(size: 13, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(EditorialTheme.secondaryInk)
@@ -228,11 +232,14 @@ struct MorningBriefView: View {
                     .tracking(1.4)
                     .foregroundStyle(EditorialTheme.tertiaryInk)
 
-                Text("You’re all caught up")
+                Text(store.t("You’re all caught up", "Vous êtes à jour"))
                     .font(EditorialTheme.heroHeadline())
                     .foregroundStyle(EditorialTheme.ink)
 
-                Text("You’ve read today’s \(stories.count) essential stories—with full context across perspectives.")
+                Text(store.t(
+                    "You’ve read today’s \(stories.count) essential stories—with full context across perspectives.",
+                    "Vous avez lu les \(stories.count) sujets essentiels du jour avec le contexte complet."
+                ))
                     .font(EditorialTheme.bodyCopy())
                     .foregroundStyle(EditorialTheme.secondaryInk)
                     .multilineTextAlignment(.center)
@@ -242,7 +249,7 @@ struct MorningBriefView: View {
                 Button {
                     dismiss()
                 } label: {
-                    Text("Back to Today")
+                    Text(store.t("Back to Today", "Retour à la une"))
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(EditorialTheme.canvas)
                         .padding(.horizontal, 28)
@@ -252,6 +259,16 @@ struct MorningBriefView: View {
                 }
                 .buttonStyle(EditorialPressButtonStyle())
                 .padding(.top, 10)
+
+                Button {
+                    showingFeedback = true
+                } label: {
+                    Label(store.t("Send feedback on today’s brief", "Donner votre avis sur ce brief"), systemImage: "bubble.left.and.text.bubble.right")
+                        .font(EditorialTheme.caption())
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 6)
 
                 Spacer()
             }
@@ -274,7 +291,7 @@ struct MorningBriefView: View {
                 HStack(spacing: 5) {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 12, weight: .semibold))
-                    Text("Previous")
+                    Text(store.t("Previous", "Précédent"))
                         .font(.system(size: 14, weight: .medium))
                 }
                 .foregroundStyle(currentIndex > 0 ? EditorialTheme.ink : EditorialTheme.tertiaryInk)
@@ -292,7 +309,7 @@ struct MorningBriefView: View {
                     navigate(to: currentIndex + 1)
                 } label: {
                     HStack(spacing: 5) {
-                        Text("Next Story")
+                        Text(store.t("Next Story", "Suivant"))
                             .font(.system(size: 14, weight: .semibold))
                         Image(systemName: "chevron.right")
                             .font(.system(size: 12, weight: .semibold))
@@ -309,7 +326,7 @@ struct MorningBriefView: View {
                     navigate(to: stories.count)
                 } label: {
                     HStack(spacing: 5) {
-                        Text("Finish Brief")
+                        Text(store.t("Finish Brief", "Terminer"))
                             .font(.system(size: 14, weight: .semibold))
                         Image(systemName: "checkmark")
                             .font(.system(size: 12, weight: .semibold))

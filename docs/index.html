@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -35,9 +35,10 @@
     <!-- Install Tip Banner (shown only in mobile browser before Add to Home Screen) -->
     <div id="install-banner" class="install-banner hidden" role="region" aria-label="Install app">
       <div class="install-banner-text">
-        <strong>Install Sift on your phone</strong>
-        <span id="install-banner-hint">Tap Share, then "Add to Home Screen" for full-screen reading.</span>
+        <strong id="install-banner-title" data-i18n-en="Install Sift on your phone" data-i18n-fr="Installer Sift sur votre téléphone">Install Sift on your phone</strong>
+        <span id="install-banner-hint" data-i18n-en="Tap Share, then &quot;Add to Home Screen&quot; for full-screen reading." data-i18n-fr="Touchez Partager puis « Sur l’écran d’accueil » pour lire en plein écran.">Tap Share, then "Add to Home Screen" for full-screen reading.</span>
       </div>
+      <button id="install-action-btn" class="install-action-btn hidden" type="button" data-i18n-en="Install" data-i18n-fr="Installer">Install</button>
       <button id="dismiss-install" class="icon-close-btn" aria-label="Dismiss install tip">×</button>
     </div>
 
@@ -114,7 +115,7 @@
     <!-- SAVED VIEW -->
     <main id="view-saved" class="tab-view">
       <header class="page-header">
-        <h1 class="masthead-title">Saved</h1>
+        <h1 class="masthead-title" data-i18n-en="Saved" data-i18n-fr="Enregistrés">Saved</h1>
       </header>
       <section id="reading-balance-card" class="balance-card-wrap"></section>
       <div class="hairline-divider"></div>
@@ -124,13 +125,13 @@
     <!-- SEARCH VIEW -->
     <main id="view-search" class="tab-view">
       <header class="page-header search-header">
-        <h1 class="masthead-title">Search</h1>
+        <h1 class="masthead-title" data-i18n-en="Search" data-i18n-fr="Recherche">Search</h1>
         <div class="search-input-wrap">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <circle cx="11" cy="11" r="7" />
             <line x1="16.5" y1="16.5" x2="21" y2="21" />
           </svg>
-          <input id="search-input" type="search" placeholder="Topics, headlines, or outlets" autocomplete="off" />
+          <input id="search-input" type="search" placeholder="Topics, headlines, or outlets" data-i18n-placeholder-en="Topics, headlines, or outlets" data-i18n-placeholder-fr="Sujets, titres ou médias…" autocomplete="off" />
           <button id="search-clear" class="search-clear hidden" aria-label="Clear search">×</button>
         </div>
         <div id="search-pills" class="pill-strip"></div>
@@ -148,7 +149,7 @@
           <path d="M15 18h-5" />
           <path d="M10 6h8v4h-8V6Z" />
         </svg>
-        <span>Today</span>
+        <span data-i18n-en="Today" data-i18n-fr="À la une">Today</span>
       </button>
       <button class="tab-btn" data-tab="politics">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -159,20 +160,20 @@
           <path d="M18 18v-7" />
           <path d="M12 2 2 7h20L12 2Z" />
         </svg>
-        <span>Politics</span>
+        <span data-i18n-en="Politics" data-i18n-fr="Politique">Politics</span>
       </button>
       <button class="tab-btn" data-tab="saved">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
         </svg>
-        <span>Saved</span>
+        <span data-i18n-en="Saved" data-i18n-fr="Enregistrés">Saved</span>
       </button>
       <button class="tab-btn" data-tab="search">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
           <circle cx="11" cy="11" r="7" />
           <line x1="16.5" y1="16.5" x2="21" y2="21" />
         </svg>
-        <span>Search</span>
+        <span data-i18n-en="Search" data-i18n-fr="Recherche">Search</span>
       </button>
     </nav>
 
@@ -185,7 +186,7 @@
             <div id="brief-step-label" class="brief-step-sub">Story 1 of 5</div>
           </div>
           <div class="brief-topbar-actions">
-            <button id="brief-customize-btn" class="brief-customize-btn" type="button">Customize</button>
+            <button id="brief-customize-btn" class="brief-customize-btn" type="button" data-i18n-en="Customize" data-i18n-fr="Personnaliser">Customize</button>
             <button id="brief-close" class="circle-btn" aria-label="Close brief">×</button>
           </div>
         </div>
@@ -193,8 +194,8 @@
       </header>
       <div id="brief-body" class="detail-scroll"></div>
       <footer class="brief-footer">
-        <button id="brief-prev" class="nav-text-btn">‹ Previous</button>
-        <button id="brief-next" class="pill-cta">Next Story ›</button>
+        <button id="brief-prev" class="nav-text-btn" data-i18n-en="‹ Previous" data-i18n-fr="‹ Précédent">‹ Previous</button>
+        <button id="brief-next" class="pill-cta" data-i18n-en="Next Story ›" data-i18n-fr="Suivant ›">Next Story ›</button>
       </footer>
     </section>
 
@@ -205,9 +206,16 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6" />
           </svg>
-          <span>Back</span>
+          <span data-i18n-en="Back" data-i18n-fr="Retour">Back</span>
         </button>
         <div class="detail-topbar-actions">
+          <button id="detail-card-share" class="icon-btn" aria-label="Share visual card" title="Share visual card">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+          </button>
           <button id="detail-share" class="icon-btn" aria-label="Share story">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
@@ -232,9 +240,25 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6" />
           </svg>
-          <span>Back</span>
+          <span data-i18n-en="Back" data-i18n-fr="Retour">Back</span>
         </button>
-        <span class="meta-label tracked">POLICY ANALYSIS</span>
+        <span class="meta-label tracked" data-i18n-en="POLICY ANALYSIS" data-i18n-fr="ANALYSE DE MESURE">POLICY ANALYSIS</span>
+        <div class="detail-topbar-actions">
+          <button id="proposal-card-share" class="icon-btn" aria-label="Share visual card" title="Share visual card">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+          </button>
+          <button id="proposal-share" class="icon-btn" aria-label="Share proposal" title="Share proposal">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+              <polyline points="16 6 12 2 8 6" />
+              <line x1="12" y1="2" x2="12" y2="15" />
+            </svg>
+          </button>
+        </div>
       </header>
       <div id="proposal-detail-scroll" class="detail-scroll"></div>
     </section>
@@ -243,19 +267,19 @@
     <div id="settings-modal" class="sheet-backdrop hidden" aria-hidden="true">
       <div class="sheet-panel">
         <header class="sheet-header">
-          <h2>Settings</h2>
-          <button id="settings-close" class="done-btn">Done</button>
+          <h2 data-i18n-en="Settings" data-i18n-fr="Réglages">Settings</h2>
+          <button id="settings-close" class="done-btn" data-i18n-en="Done" data-i18n-fr="OK">Done</button>
         </header>
         <div class="sheet-body">
-          <div class="sheet-group-label">READING EXPERIENCE</div>
+          <div class="sheet-group-label" data-i18n-en="READING EXPERIENCE" data-i18n-fr="EXPÉRIENCE DE LECTURE">READING EXPERIENCE</div>
           <div class="sheet-card">
             <label class="sheet-row toggle-row">
-              <span>Subtle bias indicator in feed</span>
+              <span data-i18n-en="Subtle bias indicator in feed" data-i18n-fr="Indicateur de biais discret dans le fil">Subtle bias indicator in feed</span>
               <input id="toggle-bias" type="checkbox" />
             </label>
             <div class="hairline-divider"></div>
             <label class="sheet-row toggle-row">
-              <span>Include French sources</span>
+              <span data-i18n-en="Include French sources" data-i18n-fr="Inclure les sources françaises">Include French sources</span>
               <input id="toggle-french" type="checkbox" />
             </label>
             <div class="hairline-divider"></div>

@@ -1,13 +1,30 @@
 {
+  "id": "./",
   "name": "Sift",
   "short_name": "Sift",
-  "description": "Minimalist editorial news reader with article-grounded Left, Center, and Right perspectives.",
+  "description": "Agrégateur d'actualités multi-sources sans pub et comparateur Politique 2027 avec études académiques.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FAF9F6",
   "theme_color": "#FAF9F6",
+  "shortcuts": [
+    {
+      "name": "Morning Brief",
+      "short_name": "Brief",
+      "description": "Les 5 sujets essentiels du jour",
+      "url": "./#brief",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Politique 2027",
+      "short_name": "Politique",
+      "description": "Comparer les programmes et études",
+      "url": "./#politics",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
   "icons": [
     {
       "src": "./icon-192.png",

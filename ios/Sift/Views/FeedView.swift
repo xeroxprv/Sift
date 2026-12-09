@@ -354,15 +354,29 @@ struct FeedView: View {
                 .foregroundStyle(EditorialTheme.tertiaryInk)
                 .padding(.bottom, 2)
 
-            Text("No stories in this section yet")
+            Text(store.t("No stories in this section yet", "Aucun article dans cette section"))
                 .font(EditorialTheme.cardHeadline())
                 .foregroundStyle(EditorialTheme.ink)
                 .multilineTextAlignment(.center)
 
-            Text("Pull down to refresh live sources.")
+            Text(store.t("Pull down or tap below to refresh live sources.", "Tirez vers le bas ou touchez ci-dessous pour actualiser."))
                 .font(EditorialTheme.summaryCopy())
                 .foregroundStyle(EditorialTheme.secondaryInk)
                 .multilineTextAlignment(.center)
+
+            Button {
+                Task { await store.refresh() }
+            } label: {
+                Label(store.t("Refresh", "Actualiser"), systemImage: "arrow.clockwise")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.canvas)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+                    .background(EditorialTheme.ink)
+                    .clipShape(Capsule())
+            }
+            .buttonStyle(EditorialPressButtonStyle())
+            .padding(.top, 6)
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 32)

@@ -122,6 +122,12 @@
       const val = lang === "fr" ? el.getAttribute("data-i18n-fr") : el.getAttribute("data-i18n-en");
       if (val) el.textContent = val;
     });
+    document.querySelectorAll("[data-i18n-placeholder-en]").forEach((el) => {
+      const val = lang === "fr" ? el.getAttribute("data-i18n-placeholder-fr") : el.getAttribute("data-i18n-placeholder-en");
+      if (val) el.setAttribute("placeholder", val);
+    });
+    const filterStrip = document.getElementById("filter-strip");
+    if (filterStrip) filterStrip.dataset.filtersKey = "";
     const tabMap = {
       today: tr("Today", "À la une"),
       politics: tr("Politics", "Politique"),
@@ -1860,19 +1866,276 @@
     }).toUpperCase();
   }
 
+  let deferredInstallPrompt = null;
+  let initialHashHandled = false;
+
+  const GLOSSARY_TERMS = [
+    { key: "49.3", pattern: /\b49\.3\b/g, en: "Article 49.3: French constitutional tool allowing the government to pass a bill without a vote unless a no-confidence motion passes.", fr: "Article 49.3 : outil constitutionnel permettant d’adopter un texte sans vote, sauf adoption d’une motion de censure." },
+    { key: "CSG", pattern: /\bCSG\b/g, en: "Contribution Sociale Généralisée: broad French social tax on wages, pensions, and capital income.", fr: "Contribution Sociale Généralisée : impôt prélevé sur les revenus d’activité, de remplacement et du capital pour financer la protection sociale." },
+    { key: "OQTF", pattern: /\bOQTF\b/g, en: "Obligation de Quitter le Territoire Français: administrative order requiring a foreign national to leave France.", fr: "Obligation de Quitter le Territoire Français : mesure administrative enjoignant à un étranger en situation irrégulière de quitter la France." },
+    { key: "PLF", pattern: /\bPLF\b/g, en: "Projet de Loi de Finances: France’s annual national budget bill.", fr: "Projet de Loi de Finances : budget annuel de l’État français débattu chaque automne au Parlement." },
+    { key: "PLFSS", pattern: /\bPLFSS\b/g, en: "Projet de Loi de Financement de la Sécurité Sociale: annual French social security budget.", fr: "Projet de Loi de Financement de la Sécurité Sociale : budget annuel des branches maladie, retraite et famille." },
+    { key: "BCE", pattern: /\b(BCE|ECB)\b/g, en: "European Central Bank: sets eurozone interest rates and monetary policy.", fr: "Banque Centrale Européenne : fixe les taux directeurs et la politique monétaire de la zone euro." },
+    { key: "Fed", pattern: /\bFed\b/g, en: "Federal Reserve: the US central bank setting benchmark dollar interest rates.", fr: "Réserve fédérale américaine : banque centrale des États-Unis pilotant les taux directeurs du dollar." },
+    { key: "PIB", pattern: /\b(PIB|GDP)\b/g, en: "Gross Domestic Product: total value of goods and services produced in an economy.", fr: "Produit Intérieur Brut : richesse totale produite par un pays sur une période donnée." },
+    { key: "SMIC", pattern: /\bSMIC\b/g, en: "Salaire Minimum Interprofessionnel de Croissance: France’s statutory minimum wage.", fr: "Salaire Minimum Interprofessionnel de Croissance : salaire horaire minimum légal en France." },
+    { key: "TVA", pattern: /\b(TVA|VAT)\b/g, en: "Value-Added Tax: consumption tax applied at each stage of production and sale.", fr: "Taxe sur la Valeur Ajoutée : impôt indirect sur la consommation collecté par les entreprises." },
+    { key: "IFI", pattern: /\bIFI\b/g, en: "Impôt sur la Fortune Immobilière: French wealth tax on real estate assets above €1.3M.", fr: "Impôt sur la Fortune Immobilière : impôt français sur le patrimoine immobilier net supérieur à 1,3 M€." },
+    { key: "ISF", pattern: /\bISF\b/g, en: "Impôt de Solidarité sur la Fortune: former French wealth tax covering all assets, replaced by IFI in 2018.", fr: "Impôt de Solidarité sur la Fortune : ancien impôt sur l’ensemble du patrimoine, remplacé par l’IFI en 2018." },
+    { key: "RIC", pattern: /\bRIC\b/g, en: "Référendum d’Initiative Citoyenne: citizen-triggered referendum mechanism.", fr: "Référendum d’Initiative Citoyenne : mécanisme permettant aux citoyens de déclencher un vote populaire sur une loi ou révision." },
+    { key: "RSA", pattern: /\bRSA\b/g, en: "Revenu de Solidarité Active: French minimum income benefit for low- or zero-income households.", fr: "Revenu de Solidarité Active : allocation garantissant un revenu minimum aux foyers sans ou avec faibles ressources." },
+    { key: "OAT", pattern: /\bOAT\b/g, en: "Obligations Assimilables du Trésor: French sovereign government bonds.", fr: "Obligations Assimilables du Trésor : titres de dette émis par l’État français sur les marchés." },
+    { key: "ZFE", pattern: /\bZFE\b/g, en: "Zone à Faibles Émissions: urban low-emission zone restricting older, higher-polluting vehicles.", fr: "Zone à Faibles Émissions : périmètre urbain restreignant la circulation des véhicules les plus polluants." },
+    { key: "DPE", pattern: /\bDPE\b/g, en: "Diagnostic de Performance Énergétique: mandatory French home energy-efficiency rating (A to G).", fr: "Diagnostic de Performance Énergétique : étiquette évaluant la consommation énergétique et les émissions d’un logement (A à G)." },
+    { key: "Mercosur", pattern: /\bMercosur\b/g, en: "South American trade bloc (Brazil, Argentina, Uruguay, Paraguay) negotiating an EU trade agreement.", fr: "Marché commun du Sud (Brésil, Argentine, Uruguay, Paraguay) au cœur d’un accord commercial débattu avec l’UE." },
+    { key: "Schengen", pattern: /\bSchengen\b/g, en: "European border-free travel area of 29 countries.", fr: "Espace européen de libre circulation sans contrôles aux frontières intérieures." },
+    { key: "OTAN", pattern: /\b(OTAN|NATO)\b/g, en: "North Atlantic Treaty Organization: collective defense alliance of 32 member states.", fr: "Organisation du Traité de l’Atlantique Nord : alliance militaire de défense collective de 32 États." },
+    { key: "tariffs", pattern: /\btariffs?\b/gi, en: "Customs duties imposed on imported goods, raising import prices to protect domestic producers or retaliate.", fr: "Droits de douane appliqués aux importations, renchérissant les produits étrangers." },
+    { key: "inflation", pattern: /\binflation\b/gi, en: "Sustained rise in general consumer prices, reducing purchasing power over time.", fr: "Hausse durable et générale des prix à la consommation, réduisant le pouvoir d’achat." }
+  ];
+
+  function annotateGlossaryHTML(rawText) {
+    const escaped = escapeHTML(rawText || "");
+    let result = escaped;
+    const seen = new Set();
+    for (const entry of GLOSSARY_TERMS) {
+      if (seen.has(entry.key)) continue;
+      let matched = false;
+      result = result.replace(entry.pattern, (m) => {
+        if (matched) return m;
+        matched = true;
+        seen.add(entry.key);
+        return `<button type="button" class="glossary-term" data-glossary-key="${escapeHTML(entry.key)}">${m}</button>`;
+      });
+    }
+    return result;
+  }
+
+  function showToast(msg) {
+    let toast = document.getElementById("sift-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "sift-toast";
+      toast.className = "sift-toast";
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+
+  function formatAPACitation(s) {
+    const authors = Array.isArray(s.authors) && s.authors.length ? s.authors.join(", ") : (s.publisherOrJournal || "Author");
+    const year = s.year ? `(${s.year})` : "(n.d.)";
+    const title = s.title || "";
+    const journal = s.publisherOrJournal || "";
+    const doi = s.doi ? ` https://doi.org/${s.doi}` : (s.url ? ` ${s.url}` : "");
+    return `${authors} ${year}. ${title}. ${journal}.${doi}`.replace(/\s+/g, " ").trim();
+  }
+
+  function formatBibTeXCitation(s) {
+    const firstAuthor = (Array.isArray(s.authors) && s.authors[0] ? s.authors[0] : (s.publisherOrJournal || "source"))
+      .toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const key = `${firstAuthor || "ref"}${s.year || "2027"}`;
+    const authors = Array.isArray(s.authors) && s.authors.length ? s.authors.join(" and ") : (s.publisherOrJournal || "");
+    const lines = [
+      `@article{${key},`,
+      `  title = {${s.title || ""}},`,
+      authors ? `  author = {${authors}},` : null,
+      s.publisherOrJournal ? `  journal = {${s.publisherOrJournal}},` : null,
+      s.year ? `  year = {${s.year}},` : null,
+      s.doi ? `  doi = {${s.doi}},` : null,
+      s.url ? `  url = {${s.url}}` : null,
+      `}`
+    ].filter(Boolean);
+    return lines.join("\n");
+  }
+
+  async function generateVisualShareCard(opts) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1200;
+    canvas.height = 630;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    ctx.fillStyle = "#FAF9F6";
+    ctx.fillRect(0, 0, 1200, 630);
+    ctx.strokeStyle = "#E5E2DC";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(24, 24, 1152, 582);
+
+    ctx.fillStyle = "#121212";
+    ctx.font = "700 34px Georgia, serif";
+    ctx.fillText("Sift", 68, 86);
+
+    ctx.fillStyle = "#6E6B64";
+    ctx.font = "600 18px -apple-system, sans-serif";
+    ctx.fillText(String(opts.eyebrow || "").toUpperCase(), 68, 134);
+
+    ctx.fillStyle = "#121212";
+    ctx.font = "700 44px Georgia, serif";
+    const words = String(opts.title || "").split(/\s+/);
+    let line = "";
+    let y = 205;
+    let linesDrawn = 0;
+    for (const w of words) {
+      const test = line ? `${line} ${w}` : w;
+      if (ctx.measureText(test).width > 1060 && line) {
+        ctx.fillText(line, 68, y);
+        line = w;
+        y += 56;
+        linesDrawn += 1;
+        if (linesDrawn >= 4) break;
+      } else {
+        line = test;
+      }
+    }
+    if (line && linesDrawn < 4) ctx.fillText(line, 68, y);
+
+    if (opts.kind === "story" && opts.bd) {
+      const barY = 470;
+      const barW = 1060;
+      const lW = Math.round(barW * (opts.bd.leftShare || 0));
+      const cW = Math.round(barW * (opts.bd.centerShare || 0));
+      const rW = Math.max(0, barW - lW - cW);
+      ctx.fillStyle = "#3B6FD8";
+      ctx.fillRect(68, barY, lW, 18);
+      ctx.fillStyle = "#8B8880";
+      ctx.fillRect(68 + lW, barY, cW, 18);
+      ctx.fillStyle = "#C94A4A";
+      ctx.fillRect(68 + lW + cW, barY, rW, 18);
+      ctx.fillStyle = "#52504B";
+      ctx.font = "500 20px -apple-system, sans-serif";
+      ctx.fillText(opts.footerLeft || "", 68, 524);
+    } else if (opts.subtitle) {
+      ctx.fillStyle = "#52504B";
+      ctx.font = "400 24px -apple-system, sans-serif";
+      ctx.fillText(String(opts.subtitle).slice(0, 92), 68, 496);
+    }
+
+    ctx.fillStyle = "#8B8880";
+    ctx.font = "500 18px -apple-system, sans-serif";
+    ctx.fillText("xeroxprv.github.io/Sift", 68, 574);
+
+    return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  }
+
+  async function shareVisualCard(opts) {
+    const blob = await generateVisualShareCard(opts);
+    if (!blob) return;
+    const file = new File([blob], opts.filename || "sift-card.png", { type: "image/png" });
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ title: opts.title, text: opts.title, url: opts.url, files: [file] });
+        return;
+      } catch {}
+    }
+    const dlUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = dlUrl;
+    a.download = opts.filename || "sift-card.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
+    showToast(tr("Card image downloaded!", "Carte PNG téléchargée !"));
+  }
+
+  function handleInitialHash() {
+    if (initialHashHandled) return;
+    const h = location.hash || "";
+    if (!h || h === "#") return;
+    if (h.startsWith("#story-")) {
+      const sid = decodeURIComponent(h.slice("#story-".length));
+      if (findStory(sid)) {
+        initialHashHandled = true;
+        openStory(sid, false);
+      }
+    } else if (h.startsWith("#proposal-")) {
+      const rest = h.slice("#proposal-".length);
+      const parts = rest.split("--");
+      if (parts.length >= 2) {
+        const partyId = decodeURIComponent(parts[0]);
+        const proposalId = decodeURIComponent(parts.slice(1).join("--"));
+        if (state.politicsData) {
+          const { party, proposal } = findPartyAndProposal(partyId, proposalId);
+          if (party && proposal) {
+            initialHashHandled = true;
+            switchTab("politics");
+            openProposal(partyId, proposalId, false);
+          }
+        }
+      }
+    } else if (h === "#brief") {
+      if (state.stories.length > 0) {
+        initialHashHandled = true;
+        openBrief(0);
+      }
+    } else if (h === "#politics") {
+      initialHashHandled = true;
+      switchTab("politics");
+    } else if (h === "#saved") {
+      initialHashHandled = true;
+      switchTab("saved");
+    } else if (h === "#search") {
+      initialHashHandled = true;
+      switchTab("search");
+    }
+  }
+
   function setupInstallBanner() {
     const banner = document.getElementById("install-banner");
+    const titleEl = document.getElementById("install-banner-title");
+    const hint = document.getElementById("install-banner-hint");
+    const actionBtn = document.getElementById("install-action-btn");
     const isStandalone = window.navigator.standalone === true ||
       window.matchMedia("(display-mode: standalone)").matches;
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    const ua = navigator.userAgent || "";
+    const isInAppBrowser = /Telegram|Instagram|FBAN|FBAV|Line|MicroMessenger/i.test(ua);
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(ua);
     const dismissed = localStorage.getItem(STORAGE_KEYS.installDismissed) === "1";
 
-    if (!isStandalone && isMobile && !dismissed) {
-      const hint = document.getElementById("install-banner-hint");
-      if (/Android/i.test(navigator.userAgent)) {
-        hint.textContent = 'Tap menu (⋮), then "Install app" for full-screen reading.';
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandalone && !dismissed && !isInAppBrowser) {
+        if (actionBtn) actionBtn.classList.remove("hidden");
+        banner.classList.remove("hidden");
       }
-      banner.classList.remove("hidden");
+    });
+
+    if (actionBtn) {
+      actionBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch {}
+        deferredInstallPrompt = null;
+        banner.classList.add("hidden");
+      });
+    }
+
+    if (!isStandalone && isMobile && !dismissed) {
+      if (isInAppBrowser) {
+        if (titleEl) titleEl.textContent = tr("Open in Safari or Chrome", "Ouvrir dans Safari ou Chrome");
+        if (hint) {
+          hint.textContent = tr(
+            "You are in an in-app browser. Open in Safari/Chrome for full reading & Home Screen install.",
+            "Vous êtes dans le navigateur intégré. Ouvrez dans Safari/Chrome pour installer l’app."
+          );
+        }
+        banner.classList.remove("hidden");
+      } else if (/Android/i.test(ua)) {
+        if (hint) {
+          hint.textContent = tr(
+            'Tap menu (⋮), then "Install app" for full-screen reading.',
+            'Touchez le menu (⋮) puis « Installer l’application ».'
+          );
+        }
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.remove("hidden");
+      }
     }
 
     document.getElementById("dismiss-install").addEventListener("click", () => {
@@ -1889,7 +2152,11 @@
     if (cached && Array.isArray(cached.stories) && state.stories.length === 0) {
       state.stories = cached.stories;
       state.generatedAt = cached.generatedAt || "";
+      state.isFeedLoading = false;
       renderAll();
+      handleInitialHash();
+    } else if (state.stories.length === 0) {
+      state.isFeedLoading = true;
     }
 
     const fetchFeedFrom = async (url) => {
@@ -1916,11 +2183,13 @@
         state.stories = newest.stories;
         state.generatedAt = newest.generatedAt || "";
         saveJSON(STORAGE_KEYS.feedCache, newest);
-        renderAll();
       }
     } catch {
       // stay on cached feed offline
     } finally {
+      state.isFeedLoading = false;
+      renderAll();
+      handleInitialHash();
       refreshBtn.classList.remove("spinning");
     }
   }
@@ -2027,7 +2296,7 @@
           <span>${escapeHTML(cat)}</span>
           <span class="dot-sep">·</span>
           <span class="time">${escapeHTML(rel)}</span>
-          ${isRead ? `<span class="read-badge">✓ Read</span>` : ""}
+          ${isRead ? `<span class="read-badge">${escapeHTML(tr("✓ Read", "✓ Lu"))}</span>` : ""}
           ${blindspotTag}
         </div>
         <h2 class="story-headline">${escapeHTML(story.title)}</h2>
@@ -2042,10 +2311,22 @@
 
   function renderStoryList(container, stories, allowHero = false, animateStagger = false) {
     if (!stories.length) {
+      if (state.isFeedLoading && container && container.id === "today-list") {
+        container.innerHTML = Array.from({ length: 4 }, (_, i) => `
+          <div class="skeleton-card${i === 0 ? " hero" : ""}" aria-hidden="true">
+            ${i === 0 ? `<div class="skeleton-line skeleton-hero-img"></div>` : ""}
+            <div class="skeleton-line skeleton-meta"></div>
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-line skeleton-title short"></div>
+            <div class="skeleton-line skeleton-sub"></div>
+          </div>
+        `).join("");
+        return;
+      }
       container.innerHTML = `
         <div class="empty-state">
-          <h3>No stories yet</h3>
-          <p>Tap refresh to pull the latest edition.</p>
+          <h3>${escapeHTML(tr("No stories yet", "Aucun article pour l’instant"))}</h3>
+          <p>${escapeHTML(tr("Tap refresh to pull the latest edition.", "Touchez actualiser pour charger la dernière édition."))}</p>
         </div>
       `;
       return;
@@ -2115,13 +2396,21 @@
     document.getElementById("today-date").textContent = formatTodayHeader();
     const strip = document.getElementById("filter-strip");
     const filters = availableFilters();
-    const filtersKey = filters.join("|");
+    const filterLabelMap = {
+      All: tr("All", "Tout"),
+      Perspectives: tr("Perspectives", "Perspectives"),
+      World: tr("World", "Monde"),
+      Business: tr("Business", "Éco"),
+      Tech: tr("Tech", "Tech"),
+      France: tr("France", "France")
+    };
+    const filtersKey = `${filters.join("|")}:${state.settings.language || "en"}`;
     if (strip.dataset.filtersKey !== filtersKey) {
       strip.dataset.filtersKey = filtersKey;
       strip.innerHTML = `
-        <button id="for-you-pill" class="for-you-pill ${state.settings.forYouOnly ? "active" : ""}" type="button" aria-pressed="${state.settings.forYouOnly ? "true" : "false"}">✦ For You</button>
+        <button id="for-you-pill" class="for-you-pill ${state.settings.forYouOnly ? "active" : ""}" type="button" aria-pressed="${state.settings.forYouOnly ? "true" : "false"}">${escapeHTML(tr("✦ For You", "✦ Pour vous"))}</button>
         ${filters.map((f) => `
-          <button class="filter-tab ${state.filter === f ? "active" : ""}" data-filter="${escapeHTML(f)}">${escapeHTML(f)}</button>
+          <button class="filter-tab ${state.filter === f ? "active" : ""}" data-filter="${escapeHTML(f)}">${escapeHTML(filterLabelMap[f] || f)}</button>
         `).join("")}
       `;
     } else {
@@ -2137,11 +2426,31 @@
 
     const briefWrap = document.getElementById("brief-banner-wrap");
     const briefList = getBriefStories();
+    const welcomeHTML = state.showWelcomeBanner
+      ? `
+        <div id="inline-welcome-card" class="inline-welcome-card">
+          <div style="flex:1;min-width:0;">
+            <div class="meta-label tracked" style="color:var(--secondary);margin-bottom:4px;">${escapeHTML(tr("WELCOME TO SIFT", "BIENVENUE SUR SIFT"))}</div>
+            <div style="font-size:13.5px;line-height:1.45;color:var(--ink);">
+              ${escapeHTML(tr(
+                "Ad-free multi-source news & 2027 French election comparator backed by academic studies.",
+                "Agrégateur d’actualités sans pub & comparateur Politique 2027 adossé aux études académiques."
+              ))}
+            </div>
+            <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
+              <button id="welcome-start-tour" type="button" class="inline-welcome-cta">${escapeHTML(tr("Take quick tour (7 slides)", "Visite rapide (7 étapes)"))}</button>
+              <button id="welcome-dismiss-btn" type="button" class="text-link-btn" style="font-size:12px;color:var(--secondary);">${escapeHTML(tr("Dismiss", "Masquer"))}</button>
+            </div>
+          </div>
+        </div>
+      `
+      : "";
     if (state.filter === "All" && briefList.length > 0) {
       const doneCount = briefList.filter((s) => state.briefReadIds.includes(s.id)).length;
       const caughtUp = doneCount >= briefList.length;
       briefWrap.classList.remove("hidden");
       briefWrap.innerHTML = `
+        ${welcomeHTML}
         <button id="open-brief-btn" class="brief-banner-card">
           <div class="brief-banner-top">
             <span>${caughtUp ? "✓" : "☀"} ${escapeHTML(getBriefEditionTitle().toUpperCase())}</span>
@@ -2650,7 +2959,7 @@
     const framingHTML = (framing && framing.items && framing.items.length)
       ? `
         <div class="hairline-divider"></div>
-        <div class="section-block">
+        <div id="sec-framing" class="section-block">
           <div class="section-header">
             <span class="section-title">HOW WORDS SHIFT</span>
           </div>
@@ -2765,7 +3074,7 @@
 
     const allSourcesHTML = articles.length > 1
       ? `
-        <div class="section-block">
+        <div id="sec-sources" class="section-block">
           <div class="section-header">
             <span class="section-title">ALL SOURCES (${articles.length})</span>
           </div>
@@ -2803,6 +3112,32 @@
       `
       : "";
 
+    const tldrItems = Array.isArray(story.tldr) ? story.tldr.filter((x) => String(x || "").trim()) : [];
+    const tldrHTML = tldrItems.length
+      ? `
+        <div class="tldr-card">
+          <div class="meta-label tracked" style="color:var(--secondary);margin-bottom:6px;">TL;DR</div>
+          <ul class="tldr-list">
+            ${tldrItems.map((item) => `<li>${annotateGlossaryHTML(item)}</li>`).join("")}
+          </ul>
+        </div>
+      `
+      : "";
+
+    const jumpLinks = [
+      { id: "sec-brief", label: tr("Brief", "Résumé") },
+      { id: "sec-perspectives", label: tr("Perspectives", "Perspectives") },
+      framingHTML ? { id: "sec-framing", label: tr("Framing", "Cadrage") } : null,
+      { id: "research-section", label: tr("Research", "Recherche") },
+      articles.length > 1 ? { id: "sec-sources", label: tr("Sources", "Sources") } : null
+    ].filter(Boolean);
+
+    const jumpNavHTML = `
+      <nav class="detail-jump-nav" aria-label="Section jump links">
+        ${jumpLinks.map((j) => `<button type="button" class="detail-jump-pill" data-jump-target="${j.id}">${escapeHTML(j.label)}</button>`).join("")}
+      </nav>
+    `;
+
     container.innerHTML = `
       <div class="story-meta">
         ${story.isLiveSearch ? `<span class="live-badge">LIVE DOSSIER</span>` : ""}
@@ -2814,17 +3149,21 @@
       </div>
       <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
 
+      ${jumpNavHTML}
+
       ${renderHeroImageHTML(story.imageUrl)}
 
-      <div class="section-header" style="margin-top:4px;">
-        <span class="section-title">STORY BRIEF</span>
+      ${tldrHTML}
+
+      <div id="sec-brief" class="section-header" style="margin-top:4px;">
+        <span class="section-title">${escapeHTML(tr("STORY BRIEF", "L’ESSENTIEL"))}</span>
       </div>
       ${briefAttributionHTML}
       <div class="brief-paragraphs">
-        ${paragraphs.slice(0, 4).map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
+        ${paragraphs.slice(0, 4).map((p) => `<p>${annotateGlossaryHTML(p)}</p>`).join("")}
         ${paragraphs.length > 4 ? `
           <div id="brief-extra" hidden>
-            ${paragraphs.slice(4).map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
+            ${paragraphs.slice(4).map((p) => `<p>${annotateGlossaryHTML(p)}</p>`).join("")}
           </div>
           <button id="brief-expand-btn" class="text-link-btn" data-extra-count="${paragraphs.length - 4}" style="display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:600;color:var(--accent-green,#1d8348);">
             <span>Read full article (${paragraphs.length - 4} more paragraphs)</span>
@@ -2841,7 +3180,7 @@
 
       <div class="hairline-divider"></div>
 
-      <div class="section-block">
+      <div id="sec-perspectives" class="section-block">
         <div class="section-header">
           <span class="section-title">ARTICLE STAND &amp; PERSPECTIVES</span>
           <button id="detail-guide-btn" class="text-link-btn" style="color:var(--secondary);">ⓘ Guide</button>
@@ -2935,7 +3274,9 @@
     state.briefIndex = idx;
 
     document.getElementById("brief-edition-label").textContent = getBriefEditionTitle().toUpperCase();
-    document.getElementById("brief-step-label").textContent = idx < total ? `Story ${idx + 1} of ${total}` : "Edition Complete";
+    document.getElementById("brief-step-label").textContent = idx < total
+      ? tr(`Story ${idx + 1} of ${total}`, `Sujet ${idx + 1} sur ${total}`)
+      : tr("Edition Complete", "Édition terminée");
     const barsEl = document.getElementById("brief-progress-bars");
     if (barsEl.children.length !== total) {
       barsEl.innerHTML = briefList.map((_, i) =>
@@ -2962,9 +3303,15 @@
         <div class="brief-page-content ${dirClass}">
           <div class="empty-state" style="padding:80px 24px;">
             <div style="font-size:36px;margin-bottom:12px;">✓</div>
-            <h3 style="font-size:24px;font-weight:600;margin-bottom:10px;">You’re all caught up</h3>
-            <p style="margin-bottom:24px;">You’ve read today’s ${total} essential stories—with full context across perspectives.</p>
-            <button id="brief-done-cta" class="pill-cta">Back to Today</button>
+            <h3 style="font-size:24px;font-weight:600;margin-bottom:10px;">${escapeHTML(tr("You’re all caught up", "Vous êtes à jour"))}</h3>
+            <p style="margin-bottom:24px;">${escapeHTML(tr(
+              `You’ve read today’s ${total} essential stories—with full context across perspectives.`,
+              `Vous avez lu les ${total} sujets essentiels du jour avec le contexte complet.`
+            ))}</p>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <button id="brief-done-cta" class="pill-cta">${escapeHTML(tr("Back to Today", "Retour à la une"))}</button>
+              <button id="brief-feedback-cta" type="button" class="text-link-btn" style="font-size:12.5px;color:var(--secondary);">${escapeHTML(tr("💬 Send feedback on today’s brief", "💬 Donner votre avis sur ce brief"))}</button>
+            </div>
           </div>
         </div>
       `;
@@ -2976,7 +3323,7 @@
     markBriefRead(story.id);
     markStoryRead(story.id);
     nextBtn.style.display = "inline-block";
-    nextBtn.textContent = idx === total - 1 ? "Finish Brief ✓" : "Next Story ›";
+    nextBtn.textContent = idx === total - 1 ? tr("Finish Brief ✓", "Terminer ✓") : tr("Next Story ›", "Suivant ›");
 
     const paragraphs = (story.resume && story.resume.length) ? story.resume : (story.summary ? [story.summary] : []);
     const placedBias = story.visionComparison?.placedBias || story.leadSource?.bias || "center";
@@ -3004,7 +3351,7 @@
             <button type="button" class="brief-guide-btn" data-brief-guide="${escapeHTML(story.id)}" aria-label="Classification details">i</button>
             ${bd.totalSources >= 2 ? `<span style="font-size:12px;color:var(--tertiary);">${bd.totalSources} sources</span>` : ""}
           </div>
-          <button class="text-link-btn" style="color:var(--ink);font-weight:600;font-size:13px;" data-open-full-from-brief="${escapeHTML(story.id)}">Full Analysis →</button>
+          <button class="text-link-btn" style="color:var(--ink);font-weight:600;font-size:13px;" data-open-full-from-brief="${escapeHTML(story.id)}">${escapeHTML(tr("Full Analysis →", "Analyse complète →"))}</button>
         </div>
       </div>
     `;
@@ -3059,6 +3406,7 @@
         if (state.activeProposal) {
           renderProposalDetail(state.activeProposal.partyId, state.activeProposal.proposalId);
         }
+        handleInitialHash();
       }
     } catch {}
   }
@@ -4045,16 +4393,32 @@
     const liveState = state.liveProposalStudies[liveKey] || { loading: false, error: "", items: null };
 
     const sourcesHTML = sources.length
-      ? sources.map((s) => `
-        <a class="politics-source-link" href="${escapeHTML(s.url || "#")}" target="_blank" rel="noopener noreferrer">
-          <div class="politics-source-head">
-            <span class="politics-source-kind">${escapeHTML(s.kind || "source")}</span>
-            ${s.year ? `<span class="politics-source-year">${escapeHTML(String(s.year))}</span>` : ""}
-          </div>
-          <div class="politics-source-title">${escapeHTML(s.title || s.url || "")}</div>
-          ${s.publisherOrJournal ? `<div class="politics-source-pub">${escapeHTML(s.publisherOrJournal)}</div>` : ""}
-        </a>
-      `).join("")
+      ? sources.map((s, sIdx) => {
+          const isStudy = s.kind === "study";
+          const authorsLine = Array.isArray(s.authors) && s.authors.length ? s.authors.join(", ") : "";
+          return `
+            <div class="politics-source-card-wrap">
+              <a class="politics-source-link" href="${escapeHTML(s.url || "#")}" target="_blank" rel="noopener noreferrer">
+                <div class="politics-source-head">
+                  <span class="politics-source-kind">${escapeHTML(s.kind || "source")}</span>
+                  ${s.methodology ? `<span class="study-method-badge">${escapeHTML(s.methodology)}</span>` : ""}
+                  ${s.isOpenAccess ? `<span class="study-oa-badge">OA</span>` : ""}
+                  ${typeof s.citedByCount === "number" && s.citedByCount > 0 ? `<span class="politics-source-year">${s.citedByCount} cit.</span>` : ""}
+                  ${s.year ? `<span class="politics-source-year">${escapeHTML(String(s.year))}</span>` : ""}
+                </div>
+                <div class="politics-source-title">${escapeHTML(s.title || s.url || "")}</div>
+                ${authorsLine ? `<div class="politics-source-pub">${escapeHTML(authorsLine)}</div>` : ""}
+                ${s.publisherOrJournal ? `<div class="politics-source-pub">${escapeHTML(s.publisherOrJournal)}</div>` : ""}
+              </a>
+              ${isStudy ? `
+                <div class="citation-copy-row">
+                  <button type="button" class="citation-copy-btn" data-copy-citation="apa" data-study-idx="${sIdx}">APA</button>
+                  <button type="button" class="citation-copy-btn" data-copy-citation="bibtex" data-study-idx="${sIdx}">BibTeX</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("")
       : `<p class="politics-muted-copy">No pre-linked sources for this proposal yet.</p>`;
 
     let liveHTML = "";
@@ -4122,7 +4486,7 @@
           <span>${escapeHTML((proposal.theme || "").toUpperCase())}</span>
         </div>
         <h1 class="detail-headline" style="margin:6px 0 10px;">${escapeHTML(proposal.title || "")}</h1>
-        <p class="politics-detail-summary">${escapeHTML(proposal.summary || "")}</p>
+        <p class="politics-detail-summary">${annotateGlossaryHTML(proposal.summary || "")}</p>
 
         ${officialUrl ? `
           <a class="ios-source-banner" href="${escapeHTML(officialUrl)}" target="_blank" rel="noopener noreferrer">
@@ -4431,13 +4795,68 @@
     document.getElementById("detail-share").addEventListener("click", async () => {
       const story = findStory(state.activeStoryId);
       if (!story) return;
-      const url = (story.articles && story.articles[0]?.url) || location.href;
+      const siftUrl = `${location.origin}${location.pathname}#story-${encodeURIComponent(story.id)}`;
       if (navigator.share) {
-        try { await navigator.share({ title: story.title, url }); } catch {}
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(url);
+        try { await navigator.share({ title: story.title, url: siftUrl }); return; } catch {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(siftUrl);
+        showToast(tr("Sift link copied!", "Lien Sift copié !"));
       }
     });
+    const detailCardShareBtn = document.getElementById("detail-card-share");
+    if (detailCardShareBtn) {
+      detailCardShareBtn.addEventListener("click", () => {
+        const story = findStory(state.activeStoryId);
+        if (!story) return;
+        const siftUrl = `${location.origin}${location.pathname}#story-${encodeURIComponent(story.id)}`;
+        const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
+        shareVisualCard({
+          kind: "story",
+          eyebrow: `${(story.category || "world").toUpperCase()} · ${story.leadSource?.name || "Sift"}`,
+          title: story.title,
+          bd,
+          footerLeft: `${bd.totalSources || 1} sources · L ${Math.round((bd.leftShare || 0) * 100)}% / C ${Math.round((bd.centerShare || 0) * 100)}% / R ${Math.round((bd.rightShare || 0) * 100)}%`,
+          url: siftUrl,
+          filename: `sift-${story.id}.png`
+        });
+      });
+    }
+    const proposalShareBtn = document.getElementById("proposal-share");
+    if (proposalShareBtn) {
+      proposalShareBtn.addEventListener("click", async () => {
+        if (!state.activeProposal) return;
+        const { party, proposal } = findPartyAndProposal(state.activeProposal.partyId, state.activeProposal.proposalId);
+        if (!party || !proposal) return;
+        const siftUrl = `${location.origin}${location.pathname}#proposal-${encodeURIComponent(party.id)}--${encodeURIComponent(proposal.id)}`;
+        const title = `${party.shortName} · ${proposal.title}`;
+        if (navigator.share) {
+          try { await navigator.share({ title, url: siftUrl }); return; } catch {}
+        }
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(siftUrl);
+          showToast(tr("Proposal link copied!", "Lien de la proposition copié !"));
+        }
+      });
+    }
+    const proposalCardShareBtn = document.getElementById("proposal-card-share");
+    if (proposalCardShareBtn) {
+      proposalCardShareBtn.addEventListener("click", () => {
+        if (!state.activeProposal) return;
+        const { party, proposal } = findPartyAndProposal(state.activeProposal.partyId, state.activeProposal.proposalId);
+        if (!party || !proposal) return;
+        const siftUrl = `${location.origin}${location.pathname}#proposal-${encodeURIComponent(party.id)}--${encodeURIComponent(proposal.id)}`;
+        const verdict = proposal.academicAnalysis?.normativeVerdict || party.spectrumLabel || "";
+        shareVisualCard({
+          kind: "proposal",
+          eyebrow: `${party.shortName} · ${party.leader || ""} · ${(proposal.theme || "").toUpperCase()}`,
+          title: proposal.title,
+          subtitle: verdict ? `Verdict académique : ${verdict}` : (proposal.summary || ""),
+          url: siftUrl,
+          filename: `sift-${party.id}-${proposal.id}.png`
+        });
+      });
+    }
 
     document.getElementById("refresh-btn").addEventListener("click", () => loadFeed(true));
     document.getElementById("settings-btn").addEventListener("click", () => openModal("settings-modal"));
@@ -4758,11 +5177,86 @@
     });
 
     document.body.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const openModalIds = ["feedback-modal", "settings-modal", "guide-modal", "whats-new-modal", "onboarding-modal"];
+        for (const mid of openModalIds) {
+          const el = document.getElementById(mid);
+          if (el && !el.classList.contains("hidden")) {
+            if (mid === "whats-new-modal") closeUpdateHistory();
+            else closeModal(mid);
+            return;
+          }
+        }
+        const briefOverlay = document.getElementById("brief-overlay");
+        if (briefOverlay && !briefOverlay.classList.contains("hidden")) {
+          closeBrief();
+          return;
+        }
+        if (state.activeProposal) { closeProposal(false); return; }
+        if (state.activeStoryId) { closeStory(false); return; }
+      }
       if (e.key === "Enter" && e.target && e.target.id === "research-query-input") {
         e.preventDefault();
         state.customResearchQuery = e.target.value;
         state.editingResearchQuery = false;
         if (state.activeStoryId) runResearchConfrontation(state.activeStoryId, state.customResearchQuery);
+      }
+    });
+
+    ["story-detail", "proposal-detail", "brief-overlay"].forEach((oid) => {
+      const overlay = document.getElementById(oid);
+      if (overlay) {
+        overlay.addEventListener("click", (e) => {
+          if (e.target !== overlay) return;
+          if (oid === "story-detail") closeStory(false);
+          else if (oid === "proposal-detail") closeProposal(false);
+          else if (oid === "brief-overlay") closeBrief();
+        });
+      }
+    });
+
+    document.body.addEventListener("click", async (e) => {
+      const startTour = e.target.closest("#welcome-start-tour");
+      if (startTour) {
+        state.showWelcomeBanner = false;
+        renderToday();
+        openOnboarding(0);
+        return;
+      }
+      const dismissWelcome = e.target.closest("#welcome-dismiss-btn");
+      if (dismissWelcome) {
+        state.showWelcomeBanner = false;
+        try { localStorage.setItem(STORAGE_KEYS.onboardingDone, "1"); } catch {}
+        renderToday();
+        return;
+      }
+      const briefFb = e.target.closest("#brief-feedback-cta");
+      if (briefFb) {
+        openFeedbackModal("feature", `[Brief] ${getBriefEditionTitle()}`);
+        return;
+      }
+      const jumpBtn = e.target.closest("[data-jump-target]");
+      if (jumpBtn) {
+        const target = document.getElementById(jumpBtn.dataset.jumpTarget);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const glossBtn = e.target.closest("[data-glossary-key]");
+      if (glossBtn) {
+        const entry = GLOSSARY_TERMS.find((g) => g.key === glossBtn.dataset.glossaryKey);
+        if (entry) showToast(state.settings.language === "fr" ? entry.fr : entry.en);
+        return;
+      }
+      const citBtn = e.target.closest("[data-copy-citation]");
+      if (citBtn && state.activeProposal) {
+        const { proposal } = findPartyAndProposal(state.activeProposal.partyId, state.activeProposal.proposalId);
+        const idx = Number(citBtn.dataset.studyIdx);
+        const s = proposal && Array.isArray(proposal.sources) ? proposal.sources[idx] : null;
+        if (s && navigator.clipboard) {
+          const text = citBtn.dataset.copyCitation === "bibtex" ? formatBibTeXCitation(s) : formatAPACitation(s);
+          await navigator.clipboard.writeText(text);
+          showToast(citBtn.dataset.copyCitation === "bibtex" ? "BibTeX copié !" : "Citation APA copiée !");
+        }
       }
     });
 
@@ -5535,10 +6029,12 @@
   recordDailyActivePing();
   registerSW();
   renderAll();
+  handleInitialHash();
   try {
     if (localStorage.getItem(STORAGE_KEYS.onboardingDone) !== "1") {
       localStorage.setItem(STORAGE_KEYS.whatsNewV15, "1");
-      openOnboarding(0);
+      state.showWelcomeBanner = true;
+      renderToday();
     } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV15) !== "1") {
       localStorage.setItem(STORAGE_KEYS.whatsNewV15, "1");
       openUpdateHistory(0);

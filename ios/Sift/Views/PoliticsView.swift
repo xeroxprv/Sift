@@ -11,6 +11,7 @@ private struct ProposalRoute: Hashable {
 }
 
 struct PoliticsView: View {
+    @EnvironmentObject private var store: NewsStore
     @StateObject private var politicsStore = PoliticsStore()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var modeNamespace
@@ -24,6 +25,7 @@ struct PoliticsView: View {
     @State private var partyAId: String = ""
     @State private var partyBId: String = ""
     @State private var activeSafariURL: PoliticsIdentifiableURL?
+    @State private var showingFeedback = false
 
     enum ViewMode: String, CaseIterable, Identifiable {
         case byParty = "Par Parti"
@@ -87,6 +89,22 @@ struct PoliticsView: View {
                             case .compare:
                                 compareContent
                             }
+
+                            Button {
+                                showingFeedback = true
+                            } label: {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
+                                        .font(.system(size: 13))
+                                    Text(store.t("Notice an error or missing study? Send feedback", "Une erreur ou une étude manquante ? Envoyer un retour"))
+                                        .font(EditorialTheme.caption())
+                                }
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.horizontal, 20)
+                                .padding(.top, 16)
+                            }
+                            .buttonStyle(.plain)
                         }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -112,6 +130,9 @@ struct PoliticsView: View {
             .sheet(item: $activeSafariURL) { item in
                 SafariView(url: item.url, entersReaderIfAvailable: false)
                     .ignoresSafeArea()
+            }
+            .sheet(isPresented: $showingFeedback) {
+                FeedbackSheet(context: FeedbackContext(id: "politics", type: "politics", title: "Politique 2027"))
             }
         }
         .environmentObject(politicsStore)

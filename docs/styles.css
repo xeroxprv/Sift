@@ -4893,3 +4893,226 @@ html, body {
     transform: none !important;
   }
 }
+
+
+/* ==================== SKELETON, WELCOME CARD, JUMP-NAV, TL;DR, GLOSSARY & CITATIONS ==================== */
+
+@keyframes siftPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.skeleton-card {
+  padding: 18px 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.skeleton-line {
+  background: var(--border);
+  border-radius: 6px;
+  animation: siftPulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-hero-img {
+  width: 100%;
+  height: 185px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.skeleton-meta {
+  width: 110px;
+  height: 10px;
+  margin-bottom: 10px;
+}
+
+.skeleton-title {
+  width: 94%;
+  height: 18px;
+  margin-bottom: 8px;
+}
+
+.skeleton-title.short {
+  width: 68%;
+}
+
+.skeleton-sub {
+  width: 82%;
+  height: 12px;
+  margin-top: 10px;
+}
+
+.inline-welcome-card {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+}
+
+.inline-welcome-cta {
+  border: none;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.install-action-btn {
+  border: none;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.detail-jump-nav {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 0 10px;
+  margin: 0 0 10px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+
+.detail-jump-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.detail-jump-pill {
+  border: 1px solid var(--border);
+  background: var(--elevated);
+  color: var(--secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.detail-jump-pill:hover {
+  color: var(--ink);
+  border-color: var(--secondary);
+}
+
+.tldr-card {
+  padding: 12px 14px;
+  margin: 4px 0 14px;
+  border-radius: 12px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+}
+
+.tldr-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.glossary-term {
+  display: inline;
+  padding: 0 2px;
+  margin: 0;
+  border: none;
+  border-bottom: 1px dashed var(--secondary);
+  background: color-mix(in srgb, var(--secondary) 9%, transparent);
+  color: inherit;
+  font: inherit;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.sift-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 16px) + 72px);
+  transform: translate(-50%, 16px);
+  max-width: min(92vw, 440px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12.5px;
+  line-height: 1.4;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 9999;
+}
+
+.sift-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.politics-source-card-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.study-method-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--bias-left) 14%, transparent);
+  color: var(--bias-left);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.study-oa-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, #3D8561 15%, transparent);
+  color: #3D8561;
+}
+
+.citation-copy-row {
+  display: flex;
+  gap: 6px;
+  padding-left: 2px;
+  margin-top: -2px;
+}
+
+.citation-copy-btn {
+  border: 1px solid var(--border);
+  background: var(--elevated);
+  color: var(--secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.citation-copy-btn:hover {
+  color: var(--ink);
+  border-color: var(--secondary);
+}
