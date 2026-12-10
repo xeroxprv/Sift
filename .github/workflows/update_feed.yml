@@ -25,6 +25,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SIFT_GEMINI_MODEL: ${{ vars.SIFT_GEMINI_MODEL }}
+          SIFT_FORCE_ENRICH: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: |
           uv run --project backend python backend/pipeline.py --output docs/feed.json
           cp docs/feed.json ios/Sift/Resources/seed_feed.json

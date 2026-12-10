@@ -62,10 +62,18 @@ MAX_ARTICLE_AGE_HOURS = 48
 MAX_OUTPUT_STORIES = 50
 
 DEFAULT_GEMINI_MODEL = (
-    os.environ.get("SIFT_GEMINI_MODEL", "gemini-2.5-flash-lite").strip()
-    or "gemini-2.5-flash-lite"
+    os.environ.get("SIFT_GEMINI_MODEL", "gemini-3.1-flash-lite").strip()
+    or "gemini-3.1-flash-lite"
 )
-GEMINI_FALLBACK_MODELS: tuple[str, ...] = (DEFAULT_GEMINI_MODEL,)
+GEMINI_FALLBACK_MODELS: tuple[str, ...] = tuple(
+    dict.fromkeys([DEFAULT_GEMINI_MODEL, "gemini-3.5-flash-lite"])
+)
+ENRICH_UTC_HOURS: set[int] = {5, 6, 11, 12, 17, 18, 21, 22}
+_GEMINI_PRICING_PER_1M: dict[str, tuple[float, float]] = {
+    "2.5": (0.10, 0.40),
+    "3.1": (0.25, 1.50),
+    "3.5": (0.30, 2.50),
+}
 
 GEMINI_USAGE: dict[str, Any] = {
     "calls": 0,
@@ -1592,7 +1600,7 @@ def enrich_top_stories_with_gemini(
             1 for k in ("leftShare", "centerShare", "rightShare")
             if ((s.get("biasBreakdown") or {}).get(k, 0) or 0) > 0
         ) >= 2
-    ][:15]
+    ][:10]
     if not multi_source:
         return
 
@@ -1701,6 +1709,16 @@ def enrich_top_stories_with_gemini(
         print(
             f"[info] Story enrichment ({DEFAULT_GEMINI_MODEL}): enriched=0, "
             f"reused_prev={reused_prev}, reused_cache={reused_cache}, failed=0."
+        )
+        return
+
+    utc_hour = datetime.now(timezone.utc).hour
+    if os.environ.get("SIFT_FORCE_ENRICH") != "1" and utc_hour not in ENRICH_UTC_HOURS:
+        if reused_prev or reused_cache:
+            _save_enrich_cache(enrich_cache)
+        print(
+            f"[info] Story enrichment deferred outside 4x/day UTC windows (05/11/17/21 UTC, now {utc_hour:02d}h): "
+            f"reused_prev={reused_prev}, reused_cache={reused_cache}, deferred={len(to_enrich)}."
         )
         return
 
@@ -3024,15 +3042,20 @@ def main() -> int:
     enrich_top_stories_with_gemini(stories, prev_stories_by_id)
 
     models_used = ", ".join(GEMINI_USAGE["models"]) or DEFAULT_GEMINI_MODEL
+    rate_in, rate_out = 0.25, 1.50
+    for key, rates in _GEMINI_PRICING_PER_1M.items():
+        if key in (GEMINI_USAGE["last_model"] or DEFAULT_GEMINI_MODEL):
+            rate_in, rate_out = rates
+            break
     est_usd = (
-        GEMINI_USAGE["prompt_tokens"] * 0.10
-        + (GEMINI_USAGE["candidates_tokens"] + GEMINI_USAGE["thoughts_tokens"]) * 0.40
+        GEMINI_USAGE["prompt_tokens"] * rate_in
+        + (GEMINI_USAGE["candidates_tokens"] + GEMINI_USAGE["thoughts_tokens"]) * rate_out
     ) / 1_000_000.0
     print(
         f"[info] Gemini usage: {GEMINI_USAGE['prompt_tokens']} in / "
         f"{GEMINI_USAGE['candidates_tokens']} out / {GEMINI_USAGE['thoughts_tokens']} thinking "
         f"tokens across {GEMINI_USAGE['calls']} calls "
-        f"(~${est_usd:.4f} USD at $0.10/$0.40 per 1M; model={models_used})"
+        f"(~${est_usd:.4f} USD at ${rate_in:.2f}/${rate_out:.2f} per 1M; model={models_used})"
     )
 
     multi_count = sum(1 for s in stories if s["biasBreakdown"]["totalSources"] >= 2)

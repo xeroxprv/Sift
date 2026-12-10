@@ -51,10 +51,12 @@ USER_AGENT = "SiftPoliticsPipeline/1.1 (https://xeroxprv.github.io/Sift/; mailto
 MAILTO = "contact@siftnews.app"
 HTTP_TIMEOUT_SECONDS = 15
 DEFAULT_GEMINI_MODEL = (
-    os.environ.get("SIFT_GEMINI_MODEL", "gemini-2.5-flash-lite").strip()
-    or "gemini-2.5-flash-lite"
+    os.environ.get("SIFT_GEMINI_MODEL", "gemini-3.1-flash-lite").strip()
+    or "gemini-3.1-flash-lite"
 )
-GEMINI_MODELS: tuple[str, ...] = (DEFAULT_GEMINI_MODEL,)
+GEMINI_MODELS: tuple[str, ...] = tuple(
+    dict.fromkeys([DEFAULT_GEMINI_MODEL, "gemini-3.5-flash-lite"])
+)
 _GEMINI_PRICING_PER_1M: dict[str, tuple[float, float]] = {
     "2.5": (0.10, 0.40),
     "3.1": (0.25, 1.50),
