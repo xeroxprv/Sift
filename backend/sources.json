@@ -507,17 +507,17 @@
     "access": "metered"
   },
   {
-    "id": "business-insider",
-    "name": "Business Insider",
-    "domain": "businessinsider.com",
-    "rssUrl": "https://markets.businessinsider.com/rss/news",
+    "id": "quartz",
+    "name": "Quartz",
+    "domain": "qz.com",
+    "rssUrl": "https://qz.com/rss",
     "category": "business",
     "region": "global",
-    "bias": "lean_left",
-    "factuality": "mostly_factual",
-    "ownership": "Axel Springer",
+    "bias": "center",
+    "factuality": "high",
+    "ownership": "G/O Media",
     "country": "US",
-    "access": "paywall"
+    "access": "free"
   },
   {
     "id": "fox-business",
@@ -598,17 +598,17 @@
     "access": "free"
   },
   {
-    "id": "venturebeat",
-    "name": "VentureBeat",
-    "domain": "venturebeat.com",
-    "rssUrl": "https://venturebeat.com/feed/",
+    "id": "mit-tech-review",
+    "name": "MIT Technology Review",
+    "domain": "technologyreview.com",
+    "rssUrl": "https://www.technologyreview.com/feed/",
     "category": "tech",
     "region": "global",
     "bias": "center",
     "factuality": "high",
-    "ownership": "Independent tech media",
+    "ownership": "Massachusetts Institute of Technology",
     "country": "US",
-    "access": "free"
+    "access": "metered"
   },
   {
     "id": "hacker-news",

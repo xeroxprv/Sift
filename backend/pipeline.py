@@ -77,6 +77,7 @@ _GEMINI_PRICING_PER_1M: dict[str, tuple[float, float]] = {
 
 GEMINI_USAGE: dict[str, Any] = {
     "calls": 0,
+    "batch_calls": 0,
     "prompt_tokens": 0,
     "candidates_tokens": 0,
     "thoughts_tokens": 0,
@@ -87,6 +88,7 @@ GEMINI_USAGE: dict[str, Any] = {
 
 def _reset_gemini_usage() -> None:
     GEMINI_USAGE["calls"] = 0
+    GEMINI_USAGE["batch_calls"] = 0
     GEMINI_USAGE["prompt_tokens"] = 0
     GEMINI_USAGE["candidates_tokens"] = 0
     GEMINI_USAGE["thoughts_tokens"] = 0
@@ -152,12 +154,18 @@ BOILERPLATE_TOKENS = (
     "désactivez votre bloqueur", "share this article", "partager cet article",
     "comments are closed", "leave a comment", "recommended for you",
     "most popular", "you may also like", "sponsored content", "contenu sponsorisé",
+    "inscrivez-vous à notre newsletter", "recevez notre newsletter",
+    "suivez-nous sur", "téléchargez notre application", "tous droits réservés",
+    "all rights reserved", "sign up for our newsletter", "subscribe to our newsletter",
 )
 
 _BOILERPLATE_RE = re.compile(
     r"(?:"
     r"^(?:please\s+refresh|want\s+to\s+bookmark|click\s+here|tap\s+here|subscribe\s+now|"
-    r"sign\s+in|log\s+in|join\s+now|get\s+unlimited|veuillez\s+rafraîchir|vous\s+souhaitez)"
+    r"sign\s+in|log\s+in|join\s+now|get\s+unlimited|veuillez\s+rafraîchir|vous\s+souhaitez|"
+    r"à\s+lire\s+aussi|lire\s+aussi|sur\s+le\s+même\s+sujet|voir\s+aussi|read\s+more\s*:|"
+    r"related\s*:|more\s+from\s+|crédits?\s+photo|par\s+la\s+rédaction|publié\s+le\s+\d|"
+    r"mis\s+à\s+jour\s+le\s+\d)"
     r"|start\s+your\s+\w+\s+membership"
     r"|navigate\s+to\s+another\s+page\s+on\s+the\s+site"
     r"|to\s+read\s+or\s+reference\s+later"
@@ -1182,6 +1190,60 @@ def build_article_vision_comparison(
     }
 
 
+ENRICH_RESPONSE_SCHEMA: dict[str, Any] = {
+    "type": "ARRAY",
+    "items": {
+        "type": "OBJECT",
+        "properties": {
+            "id": {"type": "STRING"},
+            "neutralTitle": {"type": "STRING"},
+            "neutralOverview": {"type": "STRING"},
+            "tldr": {"type": "ARRAY", "items": {"type": "STRING"}},
+            "visionComparison": {
+                "type": "OBJECT",
+                "properties": {
+                    "placedBias": {
+                        "type": "STRING",
+                        "enum": ["left", "lean_left", "center", "lean_right", "right"],
+                    },
+                    "placementReason": {"type": "STRING"},
+                    "keyDifference": {"type": "STRING"},
+                    "leftVision": {"type": "STRING", "nullable": True},
+                    "centerVision": {"type": "STRING", "nullable": True},
+                    "rightVision": {"type": "STRING", "nullable": True},
+                },
+                "required": ["placedBias", "placementReason", "keyDifference"],
+            },
+        },
+        "required": ["id", "neutralTitle", "neutralOverview", "tldr", "visionComparison"],
+    },
+}
+
+
+def _build_gemini_config(
+    types_mod: Any,
+    model_name: str,
+    *,
+    temperature: float,
+    max_output_tokens: int,
+    response_schema: dict[str, Any] | None = None,
+) -> Any:
+    config_kwargs: dict[str, Any] = {
+        "response_mime_type": "application/json",
+        "temperature": temperature,
+        "max_output_tokens": max_output_tokens,
+    }
+    if response_schema is not None:
+        config_kwargs["response_schema"] = response_schema
+    thinking_cls = getattr(types_mod, "ThinkingConfig", None)
+    if thinking_cls is not None:
+        if "2.5" in model_name:
+            config_kwargs["thinking_config"] = thinking_cls(thinking_budget=0)
+        elif "3." in model_name:
+            config_kwargs["thinking_config"] = thinking_cls(thinking_level="minimal")
+    return types_mod.GenerateContentConfig(**config_kwargs)
+
+
 def _call_gemini_json(
     client: Any,
     types_mod: Any,
@@ -1190,22 +1252,17 @@ def _call_gemini_json(
     temperature: float,
     max_output_tokens: int,
     label: str,
+    response_schema: dict[str, Any] | None = None,
 ) -> str | None:
-    """Call Gemini with pinned model, strict output cap, model-aware ThinkingConfig, and usage telemetry."""
-    thinking_cls = getattr(types_mod, "ThinkingConfig", None)
+    """Call Gemini with pinned model, strict output cap, schema, model-aware ThinkingConfig, and usage telemetry."""
     for attempt, model_name in enumerate(GEMINI_FALLBACK_MODELS):
-        config_kwargs: dict[str, Any] = {
-            "response_mime_type": "application/json",
-            "temperature": temperature,
-            "max_output_tokens": max_output_tokens,
-        }
-        if thinking_cls is not None:
-            if "2.5" in model_name:
-                config_kwargs["thinking_config"] = thinking_cls(thinking_budget=0)
-            elif "3." in model_name:
-                config_kwargs["thinking_config"] = thinking_cls(thinking_level="minimal")
-
-        config = types_mod.GenerateContentConfig(**config_kwargs)
+        config = _build_gemini_config(
+            types_mod,
+            model_name,
+            temperature=temperature,
+            max_output_tokens=max_output_tokens,
+            response_schema=response_schema,
+        )
         try:
             response = client.models.generate_content(
                 model=model_name,
@@ -1589,10 +1646,178 @@ def _select_representative_articles(articles: list[dict[str, Any]], max_articles
     return selected
 
 
+def _batch_state_path() -> Path:
+    return Path(__file__).resolve().parent / "gemini_batch_state.json"
+
+
+def _load_batch_state() -> dict[str, Any]:
+    path = _batch_state_path()
+    if not path.exists():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_batch_state(state: dict[str, Any]) -> None:
+    try:
+        _batch_state_path().write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    except Exception as exc:
+        print(f"[warn] Could not save gemini_batch_state.json: {exc}", file=sys.stderr)
+
+
+def _build_enrichment_prompt(batch: list[dict[str, Any]]) -> str:
+    payload = []
+    for s in batch:
+        rep_articles = _select_representative_articles(s.get("articles") or [], max_articles=5)
+        excerpts = s.get("_articleExcerpts") or {}
+        compact_articles = []
+        for a in rep_articles:
+            art_obj: dict[str, Any] = {
+                "outlet": a["source"]["name"],
+                "bias": a["source"]["bias"],
+                "title": (a.get("title") or "")[:140],
+            }
+            art_excerpt = (excerpts.get(a.get("id")) or a.get("summary") or "").strip()[:240]
+            if art_excerpt:
+                art_obj["excerpt"] = art_excerpt
+            compact_articles.append(art_obj)
+        payload.append(
+            {
+                "id": s["id"],
+                "leadOutlet": s["leadSource"]["name"],
+                "leadBrief": (" ".join((s.get("resume") or [s["summary"]])[:2]))[:220],
+                "articles": compact_articles,
+            }
+        )
+    return (
+        "Neutral news editor. Base analysis STRICTLY on provided articles and excerpts—never invent generic ideology. "
+        "Preserve story language (FR or EN). Cite concrete facts, figures, or distinct editorial framing per outlet "
+        "(e.g. fiscal cost vs social impact)—never just paraphrase headlines.\n"
+        "Return ONLY a JSON array matching the schema for each cluster:\n"
+        "- id: exact cluster id\n"
+        "- neutralTitle: concise factual headline\n"
+        "- neutralOverview: 2 crisp neutral sentences of consensus facts\n"
+        "- tldr: array of max 2 concise factual takeaway bullets (<=14 words each)\n"
+        "- visionComparison: {placedBias: left|lean_left|center|lean_right|right for lead article, "
+        "placementReason: 1 crisp sentence citing specific tone/framing/vocab from lead article, "
+        "keyDifference: 1-2 sentences contrasting concrete angles/facts across outlets, "
+        "leftVision: 1-2 concrete sentences from Left/Lean-Left excerpts or null, "
+        "centerVision: 1-2 concrete sentences from Center excerpts or null, "
+        "rightVision: 1-2 concrete sentences from Right/Lean-Right excerpts or null}\n\n"
+        f"Clusters:\n{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}"
+    )
+
+
+def _collect_pending_batch_into_cache(
+    client: Any,
+    enrich_cache: dict[str, dict[str, Any]],
+    now_ts: int,
+) -> bool:
+    """Poll any pending Gemini Batch API job; ingest completed items into enrich_cache.
+    Returns True if a batch job is still actively running/pending.
+    """
+    bstate = _load_batch_state()
+    job_name = bstate.get("jobName")
+    if not isinstance(job_name, str) or not job_name:
+        return False
+
+    try:
+        job = client.batches.get(name=job_name)
+    except Exception as exc:
+        print(f"[warn] Could not poll Gemini batch job {job_name}: {exc}", file=sys.stderr)
+        # Clear stale jobs older than 24h so we don't stay stuck
+        if now_ts - int(bstate.get("submittedAt") or 0) > 24 * 3600:
+            _save_batch_state({})
+            return False
+        return True
+
+    state_str = str(getattr(job, "state", "") or "").upper()
+    if "PENDING" in state_str or "RUNNING" in state_str or "QUEUED" in state_str:
+        print(f"[info] Gemini batch job {job_name} still in progress ({state_str}); will collect next run.")
+        return True
+
+    if "SUCCEEDED" not in state_str:
+        print(f"[warn] Gemini batch job {job_name} ended with state {state_str}; clearing batch state.", file=sys.stderr)
+        _save_batch_state({})
+        return False
+
+    story_meta: dict[str, dict[str, Any]] = bstate.get("storyMeta") or {}
+    dest = getattr(job, "dest", None)
+    responses = getattr(dest, "inlined_responses", None) or []
+    valid_biases = {"left", "lean_left", "center", "lean_right", "right"}
+    collected = 0
+    for resp_wrap in responses:
+        resp = getattr(resp_wrap, "response", None)
+        if resp is None:
+            continue
+        usage = getattr(resp, "usage_metadata", None)
+        if usage is not None:
+            GEMINI_USAGE["calls"] += 1
+            GEMINI_USAGE["batch_calls"] = GEMINI_USAGE.get("batch_calls", 0) + 1
+            GEMINI_USAGE["prompt_tokens"] += int(getattr(usage, "prompt_token_count", 0) or 0)
+            GEMINI_USAGE["candidates_tokens"] += int(getattr(usage, "candidates_token_count", 0) or 0)
+            GEMINI_USAGE["thoughts_tokens"] += int(getattr(usage, "thoughts_token_count", 0) or 0)
+            bmodel = str(bstate.get("model") or DEFAULT_GEMINI_MODEL)
+            GEMINI_USAGE["last_model"] = bmodel
+            if bmodel not in GEMINI_USAGE["models"]:
+                GEMINI_USAGE["models"].append(bmodel)
+        raw_text = getattr(resp, "text", None)
+        if not raw_text:
+            continue
+        try:
+            items = json.loads(raw_text)
+        except Exception:
+            continue
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict) or not item.get("id"):
+                continue
+            sid = str(item["id"])
+            meta = story_meta.get(sid)
+            vc = item.get("visionComparison")
+            if not meta or not isinstance(vc, dict) or not vc.get("keyDifference"):
+                continue
+            placed = str(vc.get("placedBias") or meta.get("leadBias") or "center").strip()
+            if placed not in valid_biases:
+                placed = str(meta.get("leadBias") or "center")
+            cleaned_tldr = [str(x).strip() for x in (item.get("tldr") or []) if str(x).strip()][:2]
+            enrich_cache[meta["cacheKey"]] = {
+                "ts": now_ts,
+                "id": sid,
+                "leadUrl": meta.get("leadUrl") or "",
+                "urls": meta.get("urls") or [],
+                "buckets": meta.get("buckets") or [False, True, False],
+                "title": str(item.get("neutralTitle") or "").strip(),
+                "summary": str(item.get("neutralOverview") or "").strip(),
+                "tldr": cleaned_tldr,
+                "visionComparison": {
+                    "placedBias": placed,
+                    "placementReason": str(vc.get("placementReason") or "").strip(),
+                    "keyDifference": str(vc["keyDifference"]).strip(),
+                    "leftVision": str(vc["leftVision"]).strip() if vc.get("leftVision") else None,
+                    "centerVision": str(vc["centerVision"]).strip() if vc.get("centerVision") else None,
+                    "rightVision": str(vc["rightVision"]).strip() if vc.get("rightVision") else None,
+                    "isAIGenerated": True,
+                },
+            }
+            collected += 1
+
+    _save_enrich_cache(enrich_cache)
+    _save_batch_state({})
+    print(f"[info] Collected {collected} enriched stories from Gemini Batch API job {job_name} (50% batch pricing).")
+    return False
+
+
 def enrich_top_stories_with_gemini(
     stories: list[dict[str, Any]],
     prev_stories_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> None:
+    use_batch = os.environ.get("SIFT_USE_BATCH_API") == "1"
+    max_enriched_stories = 20 if use_batch else 10
     multi_source = [
         s for s in stories
         if (s.get("biasBreakdown") or {}).get("totalSources", 0) >= 3
@@ -1600,12 +1825,23 @@ def enrich_top_stories_with_gemini(
             1 for k in ("leftShare", "centerShare", "rightShare")
             if ((s.get("biasBreakdown") or {}).get(k, 0) or 0) > 0
         ) >= 2
-    ][:10]
+    ][:max_enriched_stories]
     if not multi_source:
         return
 
     now_ts = int(time.time())
     enrich_cache = _load_enrich_cache(now_ts)
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    batch_still_running = False
+    if api_key and _load_batch_state().get("jobName"):
+        try:
+            from google import genai
+            from google.genai import types
+            poll_client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=20_000))
+            batch_still_running = _collect_pending_batch_into_cache(poll_client, enrich_cache, now_ts)
+        except Exception as exc:
+            print(f"[warn] Batch collection skipped: {exc}", file=sys.stderr)
 
     prev_map = prev_stories_by_id or {}
     prev_by_url: dict[str, list[dict[str, Any]]] = {}
@@ -1740,6 +1976,71 @@ def enrich_top_stories_with_gemini(
         return
 
     client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=25_000))
+
+    if use_batch and not batch_still_running:
+        inlined_reqs = []
+        story_meta: dict[str, dict[str, Any]] = {}
+        for start in range(0, len(to_enrich), 6):
+            batch = to_enrich[start:start + 6]
+            prompt = _build_enrichment_prompt(batch)
+            for s in batch:
+                story_meta[s["id"]] = {
+                    "cacheKey": _enrich_cache_key(s),
+                    "leadUrl": _story_lead_url(s),
+                    "leadBias": (s.get("leadSource") or {}).get("bias", "center"),
+                    "urls": _story_non_gnews_urls(s),
+                    "buckets": list(_populated_bias_buckets(s)),
+                }
+            inlined_reqs.append(prompt)
+
+        submitted = False
+        for model_name in GEMINI_FALLBACK_MODELS:
+            try:
+                cfg = _build_gemini_config(
+                    types,
+                    model_name,
+                    temperature=0.2,
+                    max_output_tokens=4096,
+                    response_schema=ENRICH_RESPONSE_SCHEMA,
+                )
+                req_objs = [
+                    types.InlinedRequest(model=model_name, contents=p, config=cfg)
+                    for p in inlined_reqs
+                ]
+                job = client.batches.create(
+                    model=model_name,
+                    src=req_objs,
+                    config=types.CreateBatchJobConfig(display_name=f"sift-enrich-{now_ts}"),
+                )
+                _save_batch_state(
+                    {
+                        "jobName": job.name,
+                        "model": model_name,
+                        "submittedAt": now_ts,
+                        "storyMeta": story_meta,
+                    }
+                )
+                _save_enrich_cache(enrich_cache)
+                print(
+                    f"[info] Submitted Gemini Batch API job {job.name} ({model_name}, 50% off): "
+                    f"{len(to_enrich)} stories in {len(req_objs)} batch requests "
+                    f"(reused_prev={reused_prev}, reused_cache={reused_cache})."
+                )
+                submitted = True
+                break
+            except Exception as exc:
+                err_str = str(exc).lower()
+                if "404" in err_str or "not found" in err_str:
+                    continue
+                print(f"[warn] Gemini Batch API submission failed ({model_name}): {exc} — falling back to sync Top 10.", file=sys.stderr)
+                break
+        if submitted:
+            return
+        to_enrich = to_enrich[:10]
+    elif use_batch and batch_still_running:
+        _save_enrich_cache(enrich_cache)
+        return
+
     enriched = 0
     failed = 0
     batch_models: list[str] = []
@@ -1747,45 +2048,7 @@ def enrich_top_stories_with_gemini(
 
     for start in range(0, len(to_enrich), 6):
         batch = to_enrich[start:start + 6]
-        payload = []
-        for s in batch:
-            rep_articles = _select_representative_articles(s.get("articles") or [], max_articles=5)
-            compact_articles = []
-            for a in rep_articles:
-                art_obj: dict[str, Any] = {
-                    "outlet": a["source"]["name"],
-                    "bias": a["source"]["bias"],
-                    "title": (a.get("title") or "")[:140],
-                }
-                art_summary = (a.get("summary") or "").strip()[:200]
-                if art_summary:
-                    art_obj["summary"] = art_summary
-                compact_articles.append(art_obj)
-            payload.append(
-                {
-                    "id": s["id"],
-                    "leadOutlet": s["leadSource"]["name"],
-                    "leadBrief": (" ".join((s.get("resume") or [s["summary"]])[:2]))[:200],
-                    "articles": compact_articles,
-                }
-            )
-
-        prompt = (
-            "Neutral news editor. Base analysis STRICTLY on provided articles—never invent generic ideology. "
-            "Preserve story language (FR or EN).\n"
-            "Return ONLY a JSON array of objects per cluster:\n"
-            "- id: exact cluster id\n"
-            "- neutralTitle: concise factual headline\n"
-            "- neutralOverview: 2 crisp neutral sentences of consensus facts\n"
-            "- tldr: array of max 2 concise factual takeaway bullets (<=14 words each)\n"
-            "- visionComparison: {placedBias: one of left|lean_left|center|lean_right|right for lead article, "
-            "placementReason: 1 crisp sentence on why lead article sits at placedBias (tone/framing/vocab), "
-            "keyDifference: 1-2 sentences on lead stand vs cluster emphasis differences, "
-            "leftVision: 1-2 sentences from Left/Lean-Left articles or null, "
-            "centerVision: 1-2 sentences from Center articles or null, "
-            "rightVision: 1-2 sentences from Right/Lean-Right articles or null}\n\n"
-            f"Clusters:\n{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}"
-        )
+        prompt = _build_enrichment_prompt(batch)
 
         response_text = _call_gemini_json(
             client,
@@ -1794,6 +2057,7 @@ def enrich_top_stories_with_gemini(
             temperature=0.2,
             max_output_tokens=4096,
             label=f"Gemini story enrichment batch {start // 6 + 1}",
+            response_schema=ENRICH_RESPONSE_SCHEMA,
         )
         used_model = GEMINI_USAGE.get("last_model")
         if response_text is not None and isinstance(used_model, str) and used_model and used_model not in batch_models:
@@ -2333,6 +2597,8 @@ def populate_story_resumes(
                 chosen_paras = rss_selected or html_selected
 
             paras_by_article_id[art["id"]] = chosen_paras
+            if chosen_paras:
+                story.setdefault("_articleExcerpts", {})[art["id"]] = " ".join(chosen_paras[:2])[:260]
             all_story_paras.extend(chosen_paras)
 
         if hd_images and _looks_low_res_url(story.get("imageUrl")):
@@ -3040,6 +3306,8 @@ def main() -> int:
         )
 
     enrich_top_stories_with_gemini(stories, prev_stories_by_id)
+    for story in stories:
+        story.pop("_articleExcerpts", None)
 
     models_used = ", ".join(GEMINI_USAGE["models"]) or DEFAULT_GEMINI_MODEL
     rate_in, rate_out = 0.25, 1.50
@@ -3047,15 +3315,17 @@ def main() -> int:
         if key in (GEMINI_USAGE["last_model"] or DEFAULT_GEMINI_MODEL):
             rate_in, rate_out = rates
             break
+    discount = 0.5 if GEMINI_USAGE.get("batch_calls", 0) == GEMINI_USAGE["calls"] and GEMINI_USAGE["calls"] > 0 else 1.0
     est_usd = (
-        GEMINI_USAGE["prompt_tokens"] * rate_in
-        + (GEMINI_USAGE["candidates_tokens"] + GEMINI_USAGE["thoughts_tokens"]) * rate_out
+        GEMINI_USAGE["prompt_tokens"] * rate_in * discount
+        + (GEMINI_USAGE["candidates_tokens"] + GEMINI_USAGE["thoughts_tokens"]) * rate_out * discount
     ) / 1_000_000.0
+    pricing_note = " (50% Batch API)" if discount < 1.0 else ""
     print(
         f"[info] Gemini usage: {GEMINI_USAGE['prompt_tokens']} in / "
         f"{GEMINI_USAGE['candidates_tokens']} out / {GEMINI_USAGE['thoughts_tokens']} thinking "
         f"tokens across {GEMINI_USAGE['calls']} calls "
-        f"(~${est_usd:.4f} USD at ${rate_in:.2f}/${rate_out:.2f} per 1M; model={models_used})"
+        f"(~${est_usd:.4f} USD at ${rate_in * discount:.3f}/${rate_out * discount:.2f} per 1M{pricing_note}; model={models_used})"
     )
 
     multi_count = sum(1 for s in stories if s["biasBreakdown"]["totalSources"] >= 2)
