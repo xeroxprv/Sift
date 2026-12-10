@@ -1,31 +1,17 @@
 [
   {
-    "id": "5fa29da6223e5878",
+    "id": "60110c067a33be7d",
+    "title": "Vladimir Putin holds annual televised news conference – Europe live",
+    "publishedAt": "2026-12-10T10:43:59Z",
+    "outlet": "The Guardian",
+    "region": "global"
+  },
+  {
+    "id": "86d4c3bbdfa51e42",
     "title": "Eisenkot's incoming government vows major break from Netanyahu's policies",
     "publishedAt": "2026-12-10T10:15:05Z",
     "outlet": "Axios",
     "region": "global"
-  },
-  {
-    "id": "f9962433bf9588a8",
-    "title": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
-    "publishedAt": "2026-12-10T10:10:25Z",
-    "outlet": "BBC News",
-    "region": "global"
-  },
-  {
-    "id": "d4eebed5f15fd780",
-    "title": "Feu vert à la création de l'euro numérique en 2029, une alternative européenne à Visa et Mastercard",
-    "publishedAt": "2026-12-10T07:47:15Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "9201d00be2787c99",
-    "title": "Ginette Kolinka, survivante d’Auschwitz-Birkenau, est morte à 101 ans",
-    "publishedAt": "2026-12-10T08:06:32Z",
-    "outlet": "Public Sénat",
-    "region": "fr"
   },
   {
     "id": "d2585c4e999a574d",
@@ -35,10 +21,10 @@
     "region": "global"
   },
   {
-    "id": "887e3b39f893f889",
-    "title": "Messages antisémites sur Facebook: l'équipe de Mélenchon évoque des «erreurs» après des révélations de Mediapart",
-    "publishedAt": "2026-12-10T10:33:15Z",
-    "outlet": "RFI",
+    "id": "dbd30ac2728d772a",
+    "title": "Présidentielle 2027 : suivez les intentions de vote au premier et au second tour, jour après jour",
+    "publishedAt": "2026-12-10T10:50:32Z",
+    "outlet": "Franceinfo",
     "region": "fr"
   },
   {
@@ -46,6 +32,13 @@
     "title": "Inflation : Le prix de référence du gaz va encore augmenter en janvier, 12 euros en plus sur la facture en moyenne",
     "publishedAt": "2026-12-10T10:18:52Z",
     "outlet": "20 Minutes",
+    "region": "fr"
+  },
+  {
+    "id": "b2a4fe051abd6607",
+    "title": "Messages antisémites sur Facebook: l'équipe de Mélenchon évoque des «erreurs» après des révélations de Mediapart",
+    "publishedAt": "2026-12-10T10:33:15Z",
+    "outlet": "RFI",
     "region": "fr"
   },
   {
@@ -63,24 +56,24 @@
     "region": "fr"
   },
   {
-    "id": "40847dbd251ed19a",
-    "title": "La Cnil met en demeure le ministère de l'Action et des Comptes publics pour \"manquements\" après le piratage du fisc cet été",
-    "publishedAt": "2026-12-10T09:23:45Z",
+    "id": "3428e1d0b8d687f2",
+    "title": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
+    "publishedAt": "2026-12-10T10:10:25Z",
+    "outlet": "BBC News",
+    "region": "global"
+  },
+  {
+    "id": "e23579ba808af778",
+    "title": "Jensen Huang réduit son salaire à 1 dollar par an après son retour chez Nvidia",
+    "publishedAt": "2026-12-10T05:28:13Z",
     "outlet": "Franceinfo",
     "region": "fr"
   },
   {
-    "id": "743ddb88bb33b13e",
-    "title": "Gold is heading for its worst year since 2013 with market looking for a bottom",
-    "publishedAt": "2026-12-10T09:51:53Z",
-    "outlet": "CNBC",
-    "region": "global"
-  },
-  {
-    "id": "989d696c864d4766",
-    "title": "L'administration Trump reconnaît que le directeur du FBI Kash Patel s'est rendu à Moscou",
-    "publishedAt": "2026-12-10T09:17:52Z",
-    "outlet": "France 24",
+    "id": "b77e2eb242427c5a",
+    "title": "Ginette Kolinka, survivante d’Auschwitz-Birkenau, est morte à 101 ans",
+    "publishedAt": "2026-12-10T08:06:32Z",
+    "outlet": "Public Sénat",
     "region": "fr"
   },
   {
@@ -98,6 +91,34 @@
     "region": "global"
   },
   {
+    "id": "e4d001724982161d",
+    "title": "« Il est temps de changer la gouvernance du football français » : un dirigeant du Paris FC tacle la LFP après l’attribution des droits TV",
+    "publishedAt": "2026-12-10T10:39:43Z",
+    "outlet": "Ouest-France",
+    "region": "fr"
+  },
+  {
+    "id": "7b0c7ef6f8891833",
+    "title": "Piratage du fisc : la Cnil met en demeure la Direction générale des finances publiques pour « manquements »",
+    "publishedAt": "2026-12-10T10:36:29Z",
+    "outlet": "Ouest-France",
+    "region": "fr"
+  },
+  {
+    "id": "2746e10d8cd3c8bf",
+    "title": "Emmanuel Macron appelle à un «effort existentiel de transformation des armées» face à la «révolution technologique»",
+    "publishedAt": "2026-12-10T10:29:48Z",
+    "outlet": "Le Figaro",
+    "region": "fr"
+  },
+  {
+    "id": "af5f39929310fba1",
+    "title": "L'administration Trump reconnaît que le directeur du FBI Kash Patel s'est rendu à Moscou",
+    "publishedAt": "2026-12-10T09:17:52Z",
+    "outlet": "France 24",
+    "region": "fr"
+  },
+  {
     "id": "8e6bd41a271ea4ff",
     "title": "\"Je ne regrette rien\" : Michel Bosio s'explique sur sa gifle à Vincent Bolloré et invite le milliardaire à \"porter plainte\"",
     "publishedAt": "2026-12-10T08:40:55Z",
@@ -112,28 +133,28 @@
     "region": "global"
   },
   {
-    "id": "c690f3e6d29e1209",
-    "title": "EU states agree deal to fast-track military movement across Europe",
-    "publishedAt": "2026-12-10T10:33:35Z",
-    "outlet": "Al Jazeera",
-    "region": "global"
-  },
-  {
-    "id": "5b30eb02038b3ca8",
-    "title": "Emmanuel Macron appelle à un «effort existentiel de transformation des armées» face à la «révolution technologique»",
-    "publishedAt": "2026-12-10T10:29:48Z",
-    "outlet": "Le Figaro",
-    "region": "fr"
-  },
-  {
-    "id": "d1c53e0fbdac680b",
+    "id": "81644466972f9f69",
     "title": "\"Il a régalé tout le monde\" : pour le premier concert de ses quinze concerts parisiens, Orelsan enchante son public",
     "publishedAt": "2026-12-10T08:47:43Z",
     "outlet": "Franceinfo",
     "region": "fr"
   },
   {
-    "id": "0f131b8f7746168a",
+    "id": "2b90c1e49923c830",
+    "title": "La Bourse de Paris en baisse avant l'inflation américaine",
+    "publishedAt": "2026-12-10T10:21:52Z",
+    "outlet": "Boursorama",
+    "region": "fr"
+  },
+  {
+    "id": "ec5e08ce9e3d3ebd",
+    "title": "Vincent Jeanbrun se défend d'avoir mis \"un gros coup de frein\" à MaPrimeRénov', rappelant qu'il existe \"plusieurs outils pour financer cette rénovation\"",
+    "publishedAt": "2026-12-10T07:28:53Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "2ea24dd558f05f05",
     "title": "North Korea performs ballistic missile tests for 2nd consecutive day",
     "publishedAt": "2026-12-10T09:11:33Z",
     "outlet": "ABC News",
@@ -154,10 +175,10 @@
     "region": "fr"
   },
   {
-    "id": "fc138d3d59da1449",
-    "title": "Live: Russia's Putin set to answer hours of questions on live TV with Ukraine in focus",
-    "publishedAt": "2026-12-10T09:58:00Z",
-    "outlet": "Reuters",
+    "id": "6015844eae2970a3",
+    "title": "Nvidia finally releases Reflex 2 to reduce latency on all GeForce RTX GPUs",
+    "publishedAt": "2026-12-10T10:00:00Z",
+    "outlet": "The Verge",
     "region": "global"
   },
   {
@@ -168,9 +189,9 @@
     "region": "fr"
   },
   {
-    "id": "ac9e20379c9e959c",
-    "title": "Vincent Jeanbrun se défend d'avoir mis \"un gros coup de frein\" à MaPrimeRénov', rappelant qu'il existe \"plusieurs outils pour financer cette rénovation\"",
-    "publishedAt": "2026-12-10T07:28:53Z",
+    "id": "b9b6316d385bba5f",
+    "title": "Grippe, Covid-19, bronchiolite... Visualisez la reprise des épidémies en France à l'approche des fêtes de fin d'année",
+    "publishedAt": "2026-12-10T09:39:57Z",
     "outlet": "Franceinfo",
     "region": "fr"
   },
@@ -182,13 +203,6 @@
     "region": "global"
   },
   {
-    "id": "ddd416b4c9c44583",
-    "title": "TF1 relance les grandes manœuvres pour racheter M6 et créer un géant de l’audiovisuel face aux plateformes de streaming",
-    "publishedAt": "2026-12-10T09:38:30Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
     "id": "9804f4f79f602672",
     "title": "Nipah virus kills five in India, puts nearly 700 in quarantine — what makes it so deadly?",
     "publishedAt": "2026-12-10T07:55:47Z",
@@ -196,10 +210,24 @@
     "region": "global"
   },
   {
-    "id": "858f3b2262bc5b30",
+    "id": "975a30b667950382",
     "title": "Dow tumbles 300 points, Nasdaq loses 1% as Nvidia and Tesla sell off: Live updates",
     "publishedAt": "2026-12-10T09:36:02Z",
     "outlet": "CNBC",
+    "region": "global"
+  },
+  {
+    "id": "64a8ab6f454c878b",
+    "title": "L’Europe choquée par Kylian Mbappé, les 3 coupables de la faillite du PSG sont connus",
+    "publishedAt": "2026-12-10T09:30:35Z",
+    "outlet": "Foot Mercato",
+    "region": "fr"
+  },
+  {
+    "id": "ce95435e76c1d537",
+    "title": "Democratic advisers to 2028 hopefuls meet Labour officials in London",
+    "publishedAt": "2026-12-10T10:55:00Z",
+    "outlet": "Politico",
     "region": "global"
   },
   {
@@ -210,24 +238,10 @@
     "region": "fr"
   },
   {
-    "id": "4a45b2528756c28c",
-    "title": "La Corée du Nord tire des missiles balistiques pour le deuxième jour de suite, annonce l’armée sud-coréenne",
-    "publishedAt": "2026-12-10T09:25:20Z",
-    "outlet": "Le Monde",
-    "region": "fr"
-  },
-  {
     "id": "c7f79b9db6b992f7",
     "title": "Behind the Curtain: Unsafe AI houses",
     "publishedAt": "2026-12-10T10:45:33Z",
     "outlet": "Axios",
-    "region": "global"
-  },
-  {
-    "id": "e9aefb133a89dee7",
-    "title": "Gold falls from 3-week peak as Fed's hawkish outlook dents appeal",
-    "publishedAt": "2026-12-10T10:00:23Z",
-    "outlet": "Reuters",
     "region": "global"
   },
   {
@@ -259,7 +273,7 @@
     "region": "fr"
   },
   {
-    "id": "14dccf65af801e5c",
+    "id": "e2b71869c4cb70a3",
     "title": "Israël: Eisenkot soumet son gouvernement au vote de la Knesset et espère tourner la page Netanyahu",
     "publishedAt": "2026-12-10T07:22:37Z",
     "outlet": "RFI",
@@ -280,11 +294,11 @@
     "region": "global"
   },
   {
-    "id": "3f5bfd9bbdde0c7c",
-    "title": "Why the power struggle between Lebanon's government and Hezbollah is intensifying",
-    "publishedAt": "2026-12-10T07:13:28Z",
-    "outlet": "ABC News",
-    "region": "global"
+    "id": "0996e01581e221aa",
+    "title": "Pourquoi les chaussures portées par Zendaya à l’avant-première de « Dune » sont-elles cultes",
+    "publishedAt": "2026-12-10T09:38:40Z",
+    "outlet": "DW News",
+    "region": "fr"
   },
   {
     "id": "28d2f07d9194643c",
@@ -308,6 +322,48 @@
     "region": "global"
   },
   {
+    "id": "e9414402d01cac05",
+    "title": "Feu vert à la création de l'euro numérique en 2029, une alternative européenne à Visa et Mastercard",
+    "publishedAt": "2026-12-10T07:47:15Z",
+    "outlet": "Franceinfo",
+    "region": "fr"
+  },
+  {
+    "id": "20f6a897024335b8",
+    "title": "E-tailer tied 2FA to an employee’s phone - then lost access to accounts after they quit",
+    "publishedAt": "2026-12-10T10:01:00Z",
+    "outlet": "The Register",
+    "region": "global"
+  },
+  {
+    "id": "a4f044e465aaa000",
+    "title": "HUGH HEWITT: JD Vance is fighting for young voters before AOC locks them down",
+    "publishedAt": "2026-12-10T10:00:50Z",
+    "outlet": "Fox News",
+    "region": "global"
+  },
+  {
+    "id": "8723bfac95aacc4e",
+    "title": "I escaped communism in East Germany. We can’t ignore the danger we face here in America",
+    "publishedAt": "2026-12-10T10:00:45Z",
+    "outlet": "Fox News",
+    "region": "global"
+  },
+  {
+    "id": "2d33084479a743a2",
+    "title": "Les entreprises se préparent à l’IA. Sont-elles prêtes pour les procès ?",
+    "publishedAt": "2027-12-08T09:00:00Z",
+    "outlet": "Challenges",
+    "region": "fr"
+  },
+  {
+    "id": "c690f3e6d29e1209",
+    "title": "EU states agree deal to fast-track military movement across Europe",
+    "publishedAt": "2026-12-10T10:33:35Z",
+    "outlet": "Al Jazeera",
+    "region": "global"
+  },
+  {
     "id": "d256c0111f6551f3",
     "title": "Extrême droite : C’est quoi l’UDJ, le groupuscule qui prône « la défense de la jeunesse blanche » ?",
     "publishedAt": "2026-12-10T10:05:45Z",
@@ -319,6 +375,48 @@
     "title": "Ce que lire 3 664 articles de presse sur l’éco-anxiété m’a appris",
     "publishedAt": "2026-12-10T10:04:56Z",
     "outlet": "The Conversation",
+    "region": "fr"
+  },
+  {
+    "id": "e9aefb133a89dee7",
+    "title": "Gold falls from 3-week peak as Fed's hawkish outlook dents appeal",
+    "publishedAt": "2026-12-10T10:00:23Z",
+    "outlet": "Reuters",
+    "region": "global"
+  },
+  {
+    "id": "fc138d3d59da1449",
+    "title": "Live: Russia's Putin set to answer hours of questions on live TV with Ukraine in focus",
+    "publishedAt": "2026-12-10T09:58:00Z",
+    "outlet": "Reuters",
+    "region": "global"
+  },
+  {
+    "id": "743ddb88bb33b13e",
+    "title": "Gold is heading for its worst year since 2013 with market looking for a bottom",
+    "publishedAt": "2026-12-10T09:51:53Z",
+    "outlet": "CNBC",
+    "region": "global"
+  },
+  {
+    "id": "ddd416b4c9c44583",
+    "title": "TF1 relance les grandes manœuvres pour racheter M6 et créer un géant de l’audiovisuel face aux plateformes de streaming",
+    "publishedAt": "2026-12-10T09:38:30Z",
+    "outlet": "Le Monde",
+    "region": "fr"
+  },
+  {
+    "id": "4a45b2528756c28c",
+    "title": "La Corée du Nord tire des missiles balistiques pour le deuxième jour de suite, annonce l’armée sud-coréenne",
+    "publishedAt": "2026-12-10T09:25:20Z",
+    "outlet": "Le Monde",
+    "region": "fr"
+  },
+  {
+    "id": "40847dbd251ed19a",
+    "title": "La Cnil met en demeure le ministère de l'Action et des Comptes publics pour \"manquements\" après le piratage du fisc cet été",
+    "publishedAt": "2026-12-10T09:23:45Z",
+    "outlet": "Franceinfo",
     "region": "fr"
   },
   {
@@ -343,18 +441,11 @@
     "region": "fr"
   },
   {
-    "id": "20f6a897024335b8",
-    "title": "E-tailer tied 2FA to an employee’s phone - then lost access to accounts after they quit",
-    "publishedAt": "2026-12-10T10:01:00Z",
-    "outlet": "The Register",
+    "id": "3f5bfd9bbdde0c7c",
+    "title": "Why the power struggle between Lebanon's government and Hezbollah is intensifying",
+    "publishedAt": "2026-12-10T07:13:28Z",
+    "outlet": "ABC News",
     "region": "global"
-  },
-  {
-    "id": "2d33084479a743a2",
-    "title": "Les entreprises se préparent à l’IA. Sont-elles prêtes pour les procès ?",
-    "publishedAt": "2027-12-08T09:00:00Z",
-    "outlet": "Challenges",
-    "region": "fr"
   },
   {
     "id": "56f2ea817147dc6e",
@@ -714,13 +805,6 @@
     "region": "fr"
   },
   {
-    "id": "025ebc3d21780964",
-    "title": "Jensen Huang réduit son salaire à 1 dollar par an après son retour chez Nvidia",
-    "publishedAt": "2026-12-10T05:28:13Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
     "id": "d1e9cbd162680162",
     "title": "Jensen Huang kissed $189 million goodbye when he quit as CEO, embraced $1 salary to return",
     "publishedAt": "2026-12-10T05:27:52Z",
@@ -819,13 +903,6 @@
     "region": "global"
   },
   {
-    "id": "639575c89943ac26",
-    "title": "Présidentielle 2027 : suivez les intentions de vote au premier et au second tour, jour après jour",
-    "publishedAt": "2026-12-10T05:00:50Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
     "id": "2e6f1c3ff7f728d7",
     "title": "How the plan to topple Iran’s regime fell apart",
     "publishedAt": "2026-12-10T05:00:12Z",
@@ -837,13 +914,6 @@
     "title": "EN DIRECT Présidentielle 2027 : Les yeux vers LFI, les Écologistes votent sur la stratégie pour l’élection…",
     "publishedAt": "2026-12-10T04:58:35Z",
     "outlet": "20 Minutes",
-    "region": "fr"
-  },
-  {
-    "id": "01c9a48048aa0862",
-    "title": "Grippe, Covid-19, bronchiolite... Visualisez la reprise des épidémies en France à l'approche des fêtes de fin d'année",
-    "publishedAt": "2026-12-10T04:58:17Z",
-    "outlet": "Franceinfo",
     "region": "fr"
   },
   {
@@ -3426,76 +3496,6 @@
     "id": "aaf4dce7338e164d",
     "title": "Six-seven, les lunettes de soleil d'Emmanuel Macron, GTA VI... Google dévoile les recherches ayant connu la plus forte progression en 2026",
     "publishedAt": "2026-12-09T08:38:32Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "293d9e85b17086de",
-    "title": "Baisse du budget des campagnes de prévention : \"On est complètement à côté de la plaque\", déplore Jean-François Delfraissy",
-    "publishedAt": "2026-12-09T08:37:48Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "eb53774f2bb1f90f",
-    "title": "Deux réacteurs EPR2 dans le Sud-Ouest : le Blayais bénéficiaire du testament nucléaire d’Emmanuel Macron",
-    "publishedAt": "2026-12-09T08:34:27Z",
-    "outlet": "Sud Ouest",
-    "region": "fr"
-  },
-  {
-    "id": "e4624588a082b420",
-    "title": "Un hack permet désormais de faire tourner les jeux Switch 2 sur la première Switch",
-    "publishedAt": "2026-12-09T08:33:14Z",
-    "outlet": "Numerama",
-    "region": "fr"
-  },
-  {
-    "id": "20fb8024f3259d4f",
-    "title": "LFI veut construire 400 000 logements par an, dont 200 000 logements publics",
-    "publishedAt": "2026-12-09T08:31:29Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "3320d076b3cec049",
-    "title": "Video shows damage to Riyadh’s landmark Kingdom Tower after Houthi strike",
-    "publishedAt": "2026-12-09T08:30:17Z",
-    "outlet": "Euronews",
-    "region": "global"
-  },
-  {
-    "id": "9726cc68e499d205",
-    "title": "Une gestion nouvelle pour Mbappé, au bord de la surutilisation et de la blessure : «Nous avons forcé avec Kylian»",
-    "publishedAt": "2026-12-09T08:25:02Z",
-    "outlet": "L'Équipe",
-    "region": "fr"
-  },
-  {
-    "id": "3665501e087635fe",
-    "title": "Il y a \"une méchanceté politique vis-à-vis du secteur non-marchand\", dénonce Céline Nieuwenhuys, secrétaire générale de la Fédération des services sociaux",
-    "publishedAt": "2026-12-09T08:24:12Z",
-    "outlet": "RTBF Info",
-    "region": "fr"
-  },
-  {
-    "id": "d0407685881fc83b",
-    "title": "Présidentielle 2027 : l'écologiste Marine Tondelier se dit \"fière de l'alliance avec LFI\"",
-    "publishedAt": "2026-12-09T08:24:06Z",
-    "outlet": "Franceinfo",
-    "region": "fr"
-  },
-  {
-    "id": "83092755e612e5ff",
-    "title": "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say",
-    "publishedAt": "2026-12-09T08:23:34Z",
-    "outlet": "BBC News",
-    "region": "global"
-  },
-  {
-    "id": "a0a962f02d4bf473",
-    "title": "Le chauffage au bois dégrade l'air des logements, alerte l'association Respire",
-    "publishedAt": "2026-12-09T08:21:18Z",
     "outlet": "Franceinfo",
     "region": "fr"
   }
