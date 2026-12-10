@@ -2075,6 +2075,14 @@
     } else if (h === "#politics") {
       initialHashHandled = true;
       switchTab("politics");
+    } else if (h === "#quiz") {
+      initialHashHandled = true;
+      state.politicsMode = "quiz";
+      switchTab("politics");
+    } else if (h === "#blindspots") {
+      initialHashHandled = true;
+      state.filter = "Blindspots";
+      renderToday();
     } else if (h === "#saved") {
       initialHashHandled = true;
       switchTab("saved");
@@ -2195,7 +2203,7 @@
   }
 
   function availableFilters() {
-    const base = ["All", "Perspectives", "World", "Business", "Tech"];
+    const base = ["All", "Perspectives", "Blindspots", "World", "Business", "Tech"];
     if (state.settings.includeFrenchNews) base.push("France");
     if (!state.settings.includeFrenchNews && state.filter === "France") {
       state.filter = "All";
@@ -2232,6 +2240,11 @@
     switch (state.filter) {
       case "Perspectives":
         return regional.filter((s) => (s.biasBreakdown?.totalSources || 1) >= 2);
+      case "Blindspots":
+        return regional.filter((s) => {
+          const bd = s.biasBreakdown || {};
+          return Boolean(bd.isBlindspot) || ((bd.totalSources || 1) >= 3 && ((bd.leftShare || 0) === 0 || (bd.rightShare || 0) === 0));
+        });
       case "World":
       case "Business":
       case "Tech":
@@ -2399,6 +2412,7 @@
     const filterLabelMap = {
       All: tr("All", "Tout"),
       Perspectives: tr("Perspectives", "Perspectives"),
+      Blindspots: tr("Blindspots", "Angles morts"),
       World: tr("World", "Monde"),
       Business: tr("Business", "Éco"),
       Tech: tr("Tech", "Tech"),
@@ -2445,12 +2459,42 @@
         </div>
       `
       : "";
+    let dietNudgeHTML = "";
+    if (!state.dietNudgeDismissed && state.filter === "All") {
+      const rb = state.readingBalance || {};
+      const rbTotal = (rb.left || 0) + (rb.center || 0) + (rb.right || 0);
+      if (rbTotal >= 5) {
+        const lPct = Math.round(((rb.left || 0) / rbTotal) * 100);
+        const cPct = Math.round(((rb.center || 0) / rbTotal) * 100);
+        const rPct = Math.max(0, 100 - lPct - cPct);
+        if ((lPct < 15 && rPct >= 45) || (rPct < 15 && lPct >= 45)) {
+          const missingSide = lPct < 15 ? tr("Left", "Gauche") : tr("Right", "Droite");
+          dietNudgeHTML = `
+            <div class="diet-nudge-card">
+              <div style="min-width:0;flex:1;">
+                <div class="meta-label tracked" style="color:var(--tertiary);margin-bottom:3px;">${escapeHTML(tr("YOUR READING BALANCE", "VOTRE DIÈTE MÉDIA"))}</div>
+                <div style="font-size:12.5px;color:var(--ink);line-height:1.4;">
+                  ${escapeHTML(tr(
+                    `${lPct}% Left · ${cPct}% Center · ${rPct}% Right — very few ${missingSide} perspectives.`,
+                    `${lPct}% Gauche · ${cPct}% Centre · ${rPct}% Droite — peu d’angles ${missingSide}.`
+                  ))}
+                </div>
+              </div>
+              <button id="diet-nudge-open" type="button" class="diet-nudge-cta">${escapeHTML(tr("See Blindspots →", "Angles morts →"))}</button>
+              <button id="diet-nudge-dismiss" type="button" class="icon-close-btn" aria-label="Dismiss" style="font-size:16px;">×</button>
+            </div>
+          `;
+        }
+      }
+    }
+
     if (state.filter === "All" && briefList.length > 0) {
       const doneCount = briefList.filter((s) => state.briefReadIds.includes(s.id)).length;
       const caughtUp = doneCount >= briefList.length;
       briefWrap.classList.remove("hidden");
       briefWrap.innerHTML = `
         ${welcomeHTML}
+        ${dietNudgeHTML}
         <button id="open-brief-btn" class="brief-banner-card">
           <div class="brief-banner-top">
             <span>${caughtUp ? "✓" : "☀"} ${escapeHTML(getBriefEditionTitle().toUpperCase())}</span>
@@ -2606,7 +2650,39 @@
       html += results.map((s, idx) => renderStoryCardHTML(s, false) + (idx < results.length - 1 ? `<div class="story-divider"></div>` : "")).join("");
     }
 
-    list.innerHTML = html;
+    let archiveHTML = "";
+    if (trimmedQ.length >= 2 && Array.isArray(state.archiveStories) && state.archiveStories.length > 0) {
+      const activeIds = new Set(results.map((s) => s.id));
+      const activeTitles = new Set(results.map((s) => String(s.title || "").toLowerCase()));
+      const archMatches = state.archiveStories.filter((a) => {
+        if (!a || !a.title) return false;
+        if ( !state.settings.includeFrenchNews && a.region === "fr") return false;
+        if (activeIds.has(a.id) || activeTitles.has(String(a.title).toLowerCase())) return false;
+        return (`${a.title} ${a.outlet || ""}`).toLowerCase().includes(q);
+      }).slice(0, 12);
+      if (archMatches.length > 0) {
+        archiveHTML = `
+          <div class="live-subhead" style="margin-top:18px;">${escapeHTML(tr(`14-DAY ARCHIVE (${archMatches.length})`, `ARCHIVES 14 JOURS (${archMatches.length})`))}</div>
+          <div>
+            ${archMatches.map((a) => `
+              <button type="button" class="archive-result-row" data-archive-title="${escapeHTML(a.title)}" data-archive-url="${escapeHTML(a.url || "")}">
+                <div style="min-width:0;flex:1;">
+                  <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px;color:var(--secondary);">
+                    <span class="archive-badge">ARCHIVE</span>
+                    ${a.outlet ? `<span>${escapeHTML(a.outlet)}</span><span>·</span>` : ""}
+                    <span>${escapeHTML(relativeTime(a.publishedAt))}</span>
+                  </div>
+                  <div style="font-size:14px;font-weight:600;line-height:1.35;color:var(--ink);">${escapeHTML(a.title)}</div>
+                </div>
+                <span style="color:var(--tertiary);font-size:13px;">${a.url ? "↗" : "→"}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    list.innerHTML = html + archiveHTML;
     revealLoadedHeroImages(list);
   }
 
@@ -3103,7 +3179,7 @@
                   ${art.source?.ownership ? `<div class="ownership-label">🏛 ${escapeHTML(art.source.ownership)}</div>` : ""}
                   <p class="source-row-title">${escapeHTML(art.title)}</p>
                 </div>
-                <span style="color:var(--tertiary);font-size:12px;padding-top:2px;">↗</span>
+                <span role="button" tabindex="0" class="outlet-info-trigger" data-outlet-info="${escapeHTML(art.source?.name || "")}" title="${escapeHTML(tr("Media ownership & transparency", "Actionnariat & transparence"))}" style="align-self:flex-start;">ⓘ</span>
               </a>
             `;
             }).join("")}
@@ -3145,7 +3221,7 @@
         <span class="dot-sep">·</span>
         <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
         <span class="dot-sep">·</span>
-        <span class="time">${escapeHTML(story.leadSource?.name || "")}</span>
+        <button type="button" class="outlet-info-trigger" data-outlet-info="${escapeHTML(story.leadSource?.name || "")}">🏛 ${escapeHTML(story.leadSource?.name || "")} ⓘ</button>
       </div>
       <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
 
@@ -3210,6 +3286,8 @@
         </div>
       </div>
 
+      <section id="related-2027-section">${renderStoryRelatedProposalsHTML(story)}</section>
+
       ${framingHTML}
 
       ${countryLensHTML}
@@ -3251,6 +3329,7 @@
     showAnimatedLayer(overlay);
     container.scrollTop = 0;
     updateDetailBookmarkIcon();
+    if (!state.politicsData) loadPolitics();
   }
 
   function openBrief(index = 0) {
@@ -3380,7 +3459,10 @@
       if (!state.politicsData) loadPolitics();
     }
     if (tab === "saved") renderSaved();
-    if (tab === "search") renderSearch();
+    if (tab === "search") {
+      renderSearch();
+      if (!state.archiveStories) loadArchive();
+    }
   }
 
   function renderAll() {
@@ -3392,23 +3474,472 @@
     document.getElementById("status-updated").textContent = state.generatedAt ? relativeTime(state.generatedAt) : "—";
   }
 
+  // ==================== ARCHIVE, NEWS <-> 2027 BRIDGE, OUTLET SHEET & BLIND-TEST ====================
+
+  let archiveLoadingPromise = null;
+  async function loadArchive() {
+    if (state.archiveStories || archiveLoadingPromise) return archiveLoadingPromise;
+    archiveLoadingPromise = (async () => {
+      try {
+        const res = await fetch(`./archive.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          state.archiveStories = data;
+          if (state.activeTab === "search") renderSearch();
+        }
+      } catch {} finally {
+        archiveLoadingPromise = null;
+      }
+    })();
+    return archiveLoadingPromise;
+  }
+
+  const BRIDGE_STOPWORDS = new Set([
+    "avec", "dans", "pour", "plus", "sous", "vers", "sans", "entre", "cette", "leur", "leurs",
+    "tout", "tous", "toute", "toutes", "apres", "avant", "contre", "etre", "avoir", "faire",
+    "comme", "mais", "donc", "alors", "aussi", "meme", "france", "francais", "francaise",
+    "pays", "etat", "gouvernement", "projet", "mesure", "programme", "candidat", "parti",
+    "with", "from", "that", "this", "have", "will", "into", "over", "after", "before", "about",
+    "their", "they", "them", "been", "more", "most", "some", "what", "when", "where", "which",
+    "french", "government", "policy", "minister", "president", "year", "years", "new"
+  ]);
+  const HIGH_SIGNAL_POLICY_TERMS = new Set([
+    "smic", "retraite", "retraites", "nucleaire", "oqtf", "immigration", "asile", "frontiere",
+    "frontieres", "impot", "impots", "ifi", "isf", "csg", "tva", "plf", "budget", "deficit",
+    "dette", "mercosur", "agriculteurs", "agriculture", "ecole", "enseignants", "hopital",
+    "sante", "logement", "loyers", "dpe", "zfe", "climat", "carbone", "police", "prison",
+    "justice", "ric", "referendum", "otan", "defense", "armee", "ukraine", "europe", "bce",
+    "inflation", "salaires", "pouvoir", "rsa", "chomage", "energie", "electricite"
+  ]);
+
+  function tokenizeForBridge(text) {
+    const norm = String(text || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ");
+    const out = new Set();
+    for (const w of norm.split(/\s+/)) {
+      if (!w) continue;
+      if ((w.length >= 5 && !BRIDGE_STOPWORDS.has(w)) || HIGH_SIGNAL_POLICY_TERMS.has(w)) {
+        out.add(w);
+      }
+    }
+    return out;
+  }
+
+  function findRelatedProposalsForStory(story, limit = 4) {
+    const parties = state.politicsData?.parties || [];
+    if (!story || !parties.length) return [];
+    const storyText = `${story.title || ""} ${story.summary || ""} ${(story.resume || []).slice(0, 2).join(" ")}`;
+    const storyTokens = tokenizeForBridge(storyText);
+    if (storyTokens.size < 2) return [];
+
+    const scored = [];
+    for (const party of parties) {
+      for (const pr of party.proposals || []) {
+        const prTokens = tokenizeForBridge(`${pr.title || ""} ${pr.summary || ""} ${pr.theme || ""}`);
+        let score = 0;
+        let highHits = 0;
+        for (const tok of storyTokens) {
+          if (prTokens.has(tok)) {
+            const isHigh = HIGH_SIGNAL_POLICY_TERMS.has(tok);
+            score += isHigh ? 3 : 1;
+            if (isHigh) highHits += 1;
+          }
+        }
+        if (score >= 4 || (score >= 3 && (highHits >= 1 || story.region === "fr"))) {
+          scored.push({ party, proposal: pr, score });
+        }
+      }
+    }
+    scored.sort((a, b) => b.score - a.score);
+
+    const picked = [];
+    const seenParties = new Set();
+    for (const item of scored) {
+      if (seenParties.has(item.party.id)) continue;
+      seenParties.add(item.party.id);
+      picked.push(item);
+      if (picked.length >= limit) break;
+    }
+    return picked;
+  }
+
+  function renderStoryRelatedProposalsHTML(story) {
+    const matches = findRelatedProposalsForStory(story, 4);
+    if (!matches.length) return "";
+    return `
+      <div class="hairline-divider"></div>
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-title">${escapeHTML(tr("WHAT 2027 CANDIDATES PROPOSE", "CE QUE PROPOSENT LES CANDIDATS 2027"))}</span>
+          <span style="font-size:11.5px;color:var(--tertiary);">${matches.length} ${escapeHTML(tr("programs", "programmes"))}</span>
+        </div>
+        <div class="crosslink-card-list">
+          ${matches.map(({ party, proposal }) => `
+            <button type="button" class="crosslink-card" data-open-proposal-party="${escapeHTML(party.id)}" data-open-proposal-id="${escapeHTML(proposal.id)}">
+              <div class="crosslink-card-top">
+                <span class="crosslink-party-badge">
+                  <span class="bias-dot" style="background:${hemicyclePartyColor(party)};width:6px;height:6px;"></span>
+                  <span>${escapeHTML(party.shortName || party.name)} · ${escapeHTML(party.leader || "")}</span>
+                </span>
+                <span>${escapeHTML(proposal.theme || "")} →</span>
+              </div>
+              <div class="crosslink-title">${escapeHTML(proposal.title || "")}</div>
+              <div class="crosslink-sub">${escapeHTML(proposal.summary || "")}</div>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function findRelatedStoriesForProposal(proposal, limit = 3) {
+    if (!proposal || !Array.isArray(state.stories) || !state.stories.length) return [];
+    const prTokens = tokenizeForBridge(`${proposal.title || ""} ${proposal.summary || ""} ${proposal.searchQuery || ""}`);
+    if (prTokens.size < 2) return [];
+    const scored = [];
+    for (const s of state.stories) {
+      const sTokens = tokenizeForBridge(`${s.title || ""} ${s.summary || ""} ${(s.resume || []).slice(0, 2).join(" ")}`);
+      let score = 0;
+      let highHits = 0;
+      for (const tok of prTokens) {
+        if (sTokens.has(tok)) {
+          const isHigh = HIGH_SIGNAL_POLICY_TERMS.has(tok);
+          score += isHigh ? 3 : 1;
+          if (isHigh) highHits += 1;
+        }
+      }
+      if (score >= 4 || (score >= 3 && highHits >= 1)) {
+        scored.push({ story: s, score });
+      }
+    }
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, limit).map((x) => x.story);
+  }
+
+  function renderProposalRelatedStoriesHTML(proposal) {
+    const stories = findRelatedStoriesForProposal(proposal, 3);
+    if (!stories.length) return "";
+    return `
+      <div class="hairline-divider" style="margin:20px 0;"></div>
+      <section class="detail-section" style="margin-top:0;">
+        <h2 class="section-kicker" style="margin-bottom:10px;">${escapeHTML(tr("IN THE NEWS RIGHT NOW", "DANS L’ACTUALITÉ EN CE MOMENT"))}</h2>
+        <div class="crosslink-card-list">
+          ${stories.map((s) => `
+            <button type="button" class="crosslink-card" data-open-related-story="${escapeHTML(s.id)}">
+              <div class="crosslink-card-top">
+                <span class="crosslink-party-badge">${escapeHTML(s.leadSource?.name || "Sift")}</span>
+                <span>${escapeHTML(relativeTime(s.publishedAt))} · ${(s.biasBreakdown?.totalSources || 1)} sources →</span>
+              </div>
+              <div class="crosslink-title">${escapeHTML(s.title || "")}</div>
+            </button>
+          `).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function openOutletModal(outletName) {
+    if (!outletName) return;
+    const dirEntry = lookupOutletInDirectory(outletName, "") || {};
+    let sampleSource = null;
+    const outletStories = [];
+    for (const s of state.stories) {
+      const matchArt = (s.articles || []).find((a) => (a.source?.name || "").toLowerCase() === outletName.toLowerCase());
+      if (matchArt) {
+        if (!sampleSource) sampleSource = matchArt.source;
+        outletStories.push(s);
+      } else if ((s.leadSource?.name || "").toLowerCase() === outletName.toLowerCase()) {
+        if (!sampleSource) sampleSource = s.leadSource;
+        outletStories.push(s);
+      }
+    }
+    const merged = Object.assign({}, dirEntry, sampleSource || {});
+    const ownership = merged.ownership || dirEntry.ownership || tr("Independent / Unlisted", "Indépendant / Non renseigné");
+    const bias = merged.bias || "center";
+    const factuality = FACTUALITY_LABELS[merged.factuality] || "High Factuality";
+    const access = (merged.access || "free").toUpperCase();
+    const country = merged.country || "Global";
+
+    const sameOwnerStories = ownership && !/independent|indépendant|non-profit/i.test(ownership)
+      ? state.stories.filter((s) =>
+          !outletStories.includes(s) &&
+          (s.articles || []).some((a) => (a.source?.ownership || "").toLowerCase() === ownership.toLowerCase())
+        ).slice(0, 4)
+      : [];
+
+    const titleEl = document.getElementById("outlet-modal-title");
+    if (titleEl) titleEl.textContent = `${countryFlag(country)} ${merged.name || outletName}`;
+
+    const bodyEl = document.getElementById("outlet-modal-body");
+    if (bodyEl) {
+      bodyEl.innerHTML = `
+        <div class="surface-card" style="margin-bottom:14px;">
+          <div class="meta-label tracked" style="color:var(--tertiary);margin-bottom:4px;">${escapeHTML(tr("OWNERSHIP & SHAREHOLDERS", "ACTIONNARIAT & PROPRIÉTAIRE"))}</div>
+          <div style="font-size:15px;font-weight:600;color:var(--ink);">🏛 ${escapeHTML(ownership)}</div>
+          ${merged.domain ? `<div style="font-size:12px;color:var(--secondary);margin-top:4px;">${escapeHTML(merged.domain)}</div>` : ""}
+        </div>
+        <div class="outlet-meta-grid">
+          <div class="outlet-meta-box">
+            <div class="outlet-meta-label">${escapeHTML(tr("Editorial Stand", "Positionnement"))}</div>
+            <div class="outlet-meta-val"><span class="bias-dot" style="background:${biasColorVar(bias)};margin-right:6px;"></span>${escapeHTML(BIAS_LABELS[bias] || "Center")}</div>
+          </div>
+          <div class="outlet-meta-box">
+            <div class="outlet-meta-label">${escapeHTML(tr("Factuality", "Fiabilité factuelle"))}</div>
+            <div class="outlet-meta-val">${escapeHTML(factuality)}</div>
+          </div>
+          <div class="outlet-meta-box">
+            <div class="outlet-meta-label">${escapeHTML(tr("Access Model", "Accès"))}</div>
+            <div class="outlet-meta-val">${escapeHTML(access)}</div>
+          </div>
+          <div class="outlet-meta-box">
+            <div class="outlet-meta-label">${escapeHTML(tr("Country", "Pays"))}</div>
+            <div class="outlet-meta-val">${escapeHTML(countryFlag(country))} ${escapeHTML(country)}</div>
+          </div>
+        </div>
+        ${outletStories.length ? `
+          <div class="sheet-group-label">${escapeHTML(tr(`COVERED BY ${(merged.name || outletName).toUpperCase()} TODAY (${outletStories.length})`, `COUVERT PAR ${(merged.name || outletName).toUpperCase()} AUJOURD’HUI (${outletStories.length})`))}</div>
+          <div class="crosslink-card-list" style="margin-bottom:14px;">
+            ${outletStories.slice(0, 5).map((s) => `
+              <button type="button" class="crosslink-card" data-open-related-story="${escapeHTML(s.id)}">
+                <div class="crosslink-title">${escapeHTML(s.title)}</div>
+                <div class="crosslink-card-top"><span>${escapeHTML(relativeTime(s.publishedAt))}</span><span>${s.biasBreakdown?.totalSources || 1} sources →</span></div>
+              </button>
+            `).join("")}
+          </div>
+        ` : ""}
+        ${sameOwnerStories.length ? `
+          <div class="sheet-group-label">${escapeHTML(tr(`OTHER STORIES FROM ${ownership.toUpperCase()}`, `AUTRES SUJETS DU GROUPE ${ownership.toUpperCase()}`))}</div>
+          <div class="crosslink-card-list">
+            ${sameOwnerStories.map((s) => `
+              <button type="button" class="crosslink-card" data-open-related-story="${escapeHTML(s.id)}">
+                <div class="crosslink-title">${escapeHTML(s.title)}</div>
+                <div class="crosslink-card-top"><span>${escapeHTML(s.leadSource?.name || "")}</span><span>→</span></div>
+              </button>
+            `).join("")}
+          </div>
+        ` : ""}
+      `;
+    }
+    openModal("outlet-modal");
+  }
+
+  const quizState = {
+    questions: [],
+    index: 0,
+    answers: []
+  };
+
+  function anonymizeQuizText(text, party) {
+    let out = String(text || "");
+    const terms = [party.shortName, party.name, party.leader]
+      .filter((x) => x && String(x).trim().length >= 3);
+    for (const term of terms) {
+      const escaped = String(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      out = out.replace(new RegExp(escaped, "gi"), tr("the candidate", "le candidat"));
+    }
+    return out;
+  }
+
+  function initBlindQuiz(parties) {
+    if (!Array.isArray(parties) || !parties.length) return;
+    const pool = [];
+    for (const party of parties) {
+      for (const pr of party.proposals || []) {
+        if (pr.title && pr.summary && pr.summary.length >= 50) {
+          pool.push({ party, proposal: pr });
+        }
+      }
+    }
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const picked = [];
+    const partyCounts = {};
+    const themeCounts = {};
+    for (const item of pool) {
+      const pCount = partyCounts[item.party.id] || 0;
+      const tCount = themeCounts[item.proposal.theme] || 0;
+      if (pCount >= 1 || tCount >= 2) continue;
+      partyCounts[item.party.id] = pCount + 1;
+      themeCounts[item.proposal.theme] = tCount + 1;
+      picked.push(item);
+      if (picked.length >= 10) break;
+    }
+    if (picked.length < 10) {
+      for (const item of pool) {
+        if (!picked.includes(item)) picked.push(item);
+        if (picked.length >= 10) break;
+      }
+    }
+    quizState.questions = picked;
+    quizState.index = 0;
+    quizState.answers = [];
+  }
+
+  function renderBlindQuizHTML(parties) {
+    if (!quizState.questions.length) {
+      initBlindQuiz(parties);
+    }
+    const total = quizState.questions.length;
+    if (!total) return "";
+
+    if (quizState.index >= total) {
+      const partyScores = {};
+      for (const p of parties) {
+        partyScores[p.id] = { party: p, points: 0, maxPoints: 0 };
+      }
+      quizState.questions.forEach((q, idx) => {
+        const vote = quizState.answers[idx] || 0;
+        const qPos = hemicyclePosition(q.party);
+        for (const p of parties) {
+          const pPos = hemicyclePosition(p);
+          const dist = Math.abs(pPos - qPos);
+          const weight = p.id === q.party.id ? 1.0 : Math.max(0, 1 - dist / 95);
+          if (weight > 0.15 && vote !== 0) {
+            partyScores[p.id].maxPoints += weight;
+            if (vote > 0) partyScores[p.id].points += weight;
+            else partyScores[p.id].points -= weight * 0.5;
+          }
+        }
+      });
+
+      const ranked = Object.values(partyScores)
+        .map((entry) => {
+          const pct = entry.maxPoints > 0
+            ? Math.max(0, Math.min(100, Math.round(((entry.points + entry.maxPoints * 0.5) / (entry.maxPoints * 1.5)) * 100)))
+            : 50;
+          return { party: entry.party, pct };
+        })
+        .sort((a, b) => b.pct - a.pct);
+
+      const topMatch = ranked[0];
+      quizState.lastTopMatch = topMatch;
+      quizState.lastTopThree = ranked.slice(0, 3);
+
+      return `
+        <div class="quiz-shell">
+          <div class="quiz-card">
+            <span class="quiz-blind-badge">🎯 ${escapeHTML(tr("BLIND-TEST COMPLETE", "RÉSULTAT DU BLIND-TEST 2027"))}</span>
+            <h2 class="quiz-question-title">${escapeHTML(tr("Your closest policy match:", "Votre affinité sur les mesures à l’aveugle :"))} ${escapeHTML(topMatch.party.leader || topMatch.party.name)} (${topMatch.pct}%)</h2>
+            <p class="quiz-question-summary">${escapeHTML(tr(
+              "Ranked strictly from your blind votes on 10 concrete 2027 proposals, without party labels.",
+              "Calculé uniquement à partir de vos votes à l’aveugle sur 10 mesures concrètes, sans étiquette partisane."
+            ))}</p>
+
+            <div style="margin:14px 0 18px;">
+              ${ranked.slice(0, 5).map(({ party, pct }) => `
+                <div class="quiz-match-row">
+                  <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
+                    <span><span class="bias-dot" style="background:${hemicyclePartyColor(party)};margin-right:6px;"></span>${escapeHTML(party.leader || party.name)} (${escapeHTML(party.shortName)})</span>
+                    <span>${pct}%</span>
+                  </div>
+                  <div class="quiz-match-bar">
+                    <div class="quiz-match-fill" style="width:${pct}%;background:${hemicyclePartyColor(party)};"></div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+              <button id="quiz-share-btn" type="button" class="pill-cta">${escapeHTML(tr("Share Result Card (PNG)", "Partager ma carte résultat"))}</button>
+              <button id="quiz-restart-btn" type="button" class="diet-nudge-cta">${escapeHTML(tr("New 10-question Blind-Test", "Refaire avec 10 autres mesures"))}</button>
+            </div>
+
+            <div class="meta-label tracked" style="color:var(--tertiary);margin-bottom:8px;">${escapeHTML(tr("REVEAL: WHO PROPOSED EACH MEASURE", "RÉVÉLATION DES 10 MESURES VOTÉES"))}</div>
+            <div class="crosslink-card-list">
+              ${quizState.questions.map((q, idx) => {
+                const v = quizState.answers[idx];
+                const vLabel = v > 0 ? tr("👍 Voted For", "👍 Voté Pour") : (v < 0 ? tr("👎 Voted Against", "👎 Voté Contre") : tr("➖ Neutral", "➖ Neutre"));
+                return `
+                  <button type="button" class="crosslink-card" data-open-proposal-party="${escapeHTML(q.party.id)}" data-open-proposal-id="${escapeHTML(q.proposal.id)}">
+                    <div class="crosslink-card-top">
+                      <span class="crosslink-party-badge">
+                        <span class="bias-dot" style="background:${hemicyclePartyColor(q.party)};width:6px;height:6px;"></span>
+                        <span>${escapeHTML(q.party.shortName)} · ${escapeHTML(q.party.leader || "")}</span>
+                      </span>
+                      <span>${escapeHTML(vLabel)} →</span>
+                    </div>
+                    <div class="crosslink-title">${escapeHTML(q.proposal.title)}</div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const current = quizState.questions[quizState.index];
+    const cleanTitle = anonymizeQuizText(current.proposal.title, current.party);
+    const cleanSummary = anonymizeQuizText(current.proposal.summary, current.party);
+    const verdict = current.proposal.academicAnalysis?.normativeVerdict || "";
+    const studyCount = (current.proposal.sources || []).filter((s) => s.kind === "study").length;
+    const progressPct = Math.round(((quizState.index) / total) * 100);
+
+    return `
+      <div class="quiz-shell">
+        <div class="quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="quiz-blind-badge">🕶 ${escapeHTML(tr("PARTY HIDDEN", "CANDIDAT MASQUÉ"))} · ${escapeHTML(current.proposal.theme || "")}</span>
+            <span style="font-size:12px;font-weight:600;color:var(--secondary);">${quizState.index + 1} / ${total}</span>
+          </div>
+          <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${progressPct}%;"></div></div>
+
+          <h2 class="quiz-question-title">${escapeHTML(cleanTitle)}</h2>
+          <p class="quiz-question-summary">${escapeHTML(cleanSummary)}</p>
+
+          ${(verdict || studyCount > 0) ? `
+            <div class="quiz-verdict-note">
+              📚 <strong>${escapeHTML(tr("Academic context:", "Repère académique :"))}</strong>
+              ${verdict ? `${escapeHTML(verdict)}` : ""}
+              ${studyCount > 0 ? ` (${studyCount} ${escapeHTML(tr("linked studies", "études liées"))})` : ""}
+            </div>
+          ` : ""}
+
+          <div class="quiz-vote-row">
+            <button type="button" class="quiz-vote-btn disagree" data-quiz-vote="-1">👎 ${escapeHTML(tr("Against", "Contre"))}</button>
+            <button type="button" class="quiz-vote-btn neutral" data-quiz-vote="0">➖ ${escapeHTML(tr("Neutral", "Neutre"))}</button>
+            <button type="button" class="quiz-vote-btn agree" data-quiz-vote="1">👍 ${escapeHTML(tr("For", "Pour"))}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   // ==================== POLITICS (FRANCE) ====================
 
+  let politicsLoadingPromise = null;
   async function loadPolitics() {
-    try {
-      const res = await fetch(`./politics_fr.json?t=${Date.now()}`);
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data && Array.isArray(data.parties)) {
-        state.politicsData = data;
-        saveJSON(STORAGE_KEYS.politicsFr, data);
-        if (state.activeTab === "politics") renderPolitics();
-        if (state.activeProposal) {
-          renderProposalDetail(state.activeProposal.partyId, state.activeProposal.proposalId);
+    if (politicsLoadingPromise) return politicsLoadingPromise;
+    politicsLoadingPromise = (async () => {
+      try {
+        const res = await fetch(`./politics_fr.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.parties)) {
+          state.politicsData = data;
+          saveJSON(STORAGE_KEYS.politicsFr, data);
+          if (state.activeTab === "politics") renderPolitics();
+          if (state.activeProposal) {
+            renderProposalDetail(state.activeProposal.partyId, state.activeProposal.proposalId);
+          }
+          if (state.activeStoryId) {
+            const relSec = document.getElementById("related-2027-section");
+            const st = findStory(state.activeStoryId);
+            if (relSec && st) relSec.innerHTML = renderStoryRelatedProposalsHTML(st);
+          }
+          handleInitialHash();
         }
-        handleInitialHash();
+      } catch {} finally {
+        politicsLoadingPromise = null;
       }
-    } catch {}
+    })();
+    return politicsLoadingPromise;
   }
 
   function findPartyAndProposal(partyId, proposalId) {
@@ -3872,6 +4403,12 @@
         </div>
       </div>
     `;
+
+    // MODE 0: BLIND-TEST QUIZ
+    if (state.politicsMode === "quiz") {
+      container.innerHTML = renderBlindQuizHTML(parties) + feedbackFooter;
+      return;
+    }
 
     // MODE 1: BY PARTY
     if (state.politicsMode === "party") {
@@ -4500,6 +5037,8 @@
             <span class="ios-source-arrow" aria-hidden="true">↗</span>
           </a>
         ` : ""}
+
+        ${renderProposalRelatedStoriesHTML(proposal)}
 
         <div class="hairline-divider" style="margin:20px 0;"></div>
 
@@ -5176,9 +5715,12 @@
       });
     });
 
+    const outletCloseBtn = document.getElementById("outlet-close");
+    if (outletCloseBtn) outletCloseBtn.addEventListener("click", () => closeModal("outlet-modal"));
+
     document.body.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        const openModalIds = ["feedback-modal", "settings-modal", "guide-modal", "whats-new-modal", "onboarding-modal"];
+        const openModalIds = ["outlet-modal", "feedback-modal", "settings-modal", "guide-modal", "whats-new-modal", "onboarding-modal"];
         for (const mid of openModalIds) {
           const el = document.getElementById(mid);
           if (el && !el.classList.contains("hidden")) {
@@ -5257,6 +5799,84 @@
           await navigator.clipboard.writeText(text);
           showToast(citBtn.dataset.copyCitation === "bibtex" ? "BibTeX copié !" : "Citation APA copiée !");
         }
+        return;
+      }
+      const outletTrigger = e.target.closest("[data-outlet-info]");
+      if (outletTrigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        openOutletModal(outletTrigger.dataset.outletInfo);
+        return;
+      }
+      const openPropBtn = e.target.closest("[data-open-proposal-party]");
+      if (openPropBtn) {
+        const pId = openPropBtn.dataset.openProposalParty;
+        const prId = openPropBtn.dataset.openProposalId;
+        if (state.activeStoryId) closeStory(true);
+        switchTab("politics");
+        openProposal(pId, prId, true);
+        return;
+      }
+      const openRelStoryBtn = e.target.closest("[data-open-related-story]");
+      if (openRelStoryBtn) {
+        const sid = openRelStoryBtn.dataset.openRelatedStory;
+        closeModal("outlet-modal");
+        if (state.activeProposal) closeProposal(true);
+        openStory(sid, true);
+        return;
+      }
+      const dietOpen = e.target.closest("#diet-nudge-open");
+      if (dietOpen) {
+        state.filter = "Blindspots";
+        renderToday();
+        return;
+      }
+      const dietDismiss = e.target.closest("#diet-nudge-dismiss");
+      if (dietDismiss) {
+        state.dietNudgeDismissed = true;
+        renderToday();
+        return;
+      }
+      const archBtn = e.target.closest("[data-archive-title]");
+      if (archBtn) {
+        const url = archBtn.dataset.archiveUrl;
+        const title = archBtn.dataset.archiveTitle;
+        if (url) {
+          window.open(url, "_blank", "noopener");
+        } else if (title) {
+          state.searchQuery = title;
+          const inp = document.getElementById("search-input");
+          if (inp) inp.value = title;
+          generateLiveTopicDossier(title);
+        }
+        return;
+      }
+      const quizVoteBtn = e.target.closest("[data-quiz-vote]");
+      if (quizVoteBtn) {
+        quizState.answers[quizState.index] = Number(quizVoteBtn.dataset.quizVote) || 0;
+        quizState.index += 1;
+        renderPolitics();
+        return;
+      }
+      if (e.target.closest("#quiz-restart-btn")) {
+        initBlindQuiz(state.politicsData?.parties || []);
+        renderPolitics();
+        return;
+      }
+      if (e.target.closest("#quiz-share-btn") && quizState.lastTopMatch) {
+        const top = quizState.lastTopMatch;
+        const podium = (quizState.lastTopThree || [])
+          .map((x, i) => `#${i + 1} ${x.party.shortName} (${x.pct}%)`)
+          .join("  ·  ");
+        shareVisualCard({
+          kind: "proposal",
+          eyebrow: "BLIND-TEST POLITIQUE 2027 · 10 MESURES À L’AVEUGLE",
+          title: `Mon affinité n°1 : ${top.party.leader || top.party.name} (${top.pct}%)`,
+          subtitle: podium,
+          url: `${location.origin}${location.pathname}#quiz`,
+          filename: "sift-blind-test-2027.png"
+        });
+        return;
       }
     });
 
@@ -6042,7 +6662,13 @@
   } catch {}
   loadOutletDirectory();
   loadFeed(false);
-  loadPolitics();
+  if (location.hash.startsWith("#politics") || location.hash.startsWith("#proposal-") || location.hash === "#quiz") {
+    loadPolitics();
+  } else {
+    setTimeout(() => {
+      if (!state.politicsData) loadPolitics();
+    }, 3500);
+  }
 
   setInterval(() => loadFeed(false), 15 * 60 * 1000);
   document.addEventListener("visibilitychange", () => {

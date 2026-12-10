@@ -3056,6 +3056,7 @@ def build_story_timelines(
                 "publishedAt": story["publishedAt"],
                 "outlet": story["leadSource"]["name"],
                 "region": story["region"],
+                "url": (story["articles"][0]["url"] if story.get("articles") else ""),
             })
 
     for arch in sorted(fresh_archive, key=lambda e: e["_dt"], reverse=True):
@@ -3068,6 +3069,7 @@ def build_story_timelines(
                 "publishedAt": arch["publishedAt"],
                 "outlet": arch.get("outlet"),
                 "region": arch.get("region", "global"),
+                "url": arch.get("url", ""),
             })
         if len(updated_archive) >= 500:
             break

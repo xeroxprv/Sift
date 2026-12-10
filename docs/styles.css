@@ -5116,3 +5116,290 @@ html, body {
   color: var(--ink);
   border-color: var(--secondary);
 }
+
+
+/* ==================== NEWS <-> 2027 BRIDGE, BLIND-TEST QUIZ, OUTLET SHEET, DIET NUDGE & ARCHIVE ==================== */
+
+.crosslink-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.crosslink-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.crosslink-card:hover {
+  border-color: var(--secondary);
+}
+
+.crosslink-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--secondary);
+}
+
+.crosslink-party-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.crosslink-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.crosslink-sub {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Media Diet Nudge */
+.diet-nudge-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+}
+
+.diet-nudge-cta {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Clickable Outlet Transparency Pill */
+.outlet-info-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--elevated);
+  color: var(--secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.outlet-info-trigger:hover {
+  color: var(--ink);
+  border-color: var(--secondary);
+}
+
+.outlet-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.outlet-meta-box {
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+}
+
+.outlet-meta-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin-bottom: 4px;
+}
+
+.outlet-meta-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* 2027 Blind-Test Quiz */
+.quiz-shell {
+  padding: 6px 0 24px;
+}
+
+.quiz-card {
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+}
+
+.quiz-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin: 10px 0 18px;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.25s ease;
+}
+
+.quiz-blind-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--secondary);
+  margin-bottom: 10px;
+}
+
+.quiz-question-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.32;
+  margin: 6px 0 10px;
+  color: var(--ink);
+}
+
+.quiz-question-summary {
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--secondary);
+  margin: 0 0 14px;
+}
+
+.quiz-verdict-note {
+  font-size: 12px;
+  line-height: 1.42;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--secondary);
+  margin-bottom: 18px;
+}
+
+.quiz-vote-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.quiz-vote-btn {
+  padding: 12px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.quiz-vote-btn.agree:hover {
+  border-color: #3D8561;
+  background: color-mix(in srgb, #3D8561 12%, var(--bg));
+}
+
+.quiz-vote-btn.disagree:hover {
+  border-color: var(--bias-right);
+  background: color-mix(in srgb, var(--bias-right) 12%, var(--bg));
+}
+
+.quiz-vote-btn.neutral:hover {
+  border-color: var(--secondary);
+}
+
+.quiz-match-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.quiz-match-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.quiz-match-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Archive Search Row */
+.archive-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 2px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.archive-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  color: var(--secondary);
+}

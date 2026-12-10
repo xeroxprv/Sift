@@ -90,6 +90,7 @@
           <button class="politics-mode-btn active" data-mode="party" type="button" data-i18n-en="By Party" data-i18n-fr="Par Parti">By Party</button>
           <button class="politics-mode-btn" data-mode="theme" type="button" data-i18n-en="By Theme" data-i18n-fr="Par Thème">By Theme</button>
           <button class="politics-mode-btn" data-mode="compare" type="button" data-i18n-en="Compare" data-i18n-fr="Comparer">Compare</button>
+          <button class="politics-mode-btn" data-mode="quiz" type="button" data-i18n-en="Blind-Test" data-i18n-fr="Blind-Test">Blind-Test</button>
         </div>
         <div class="politics-search-row">
           <div class="search-input-wrap politics-search-wrap">
@@ -386,6 +387,17 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- OUTLET TRANSPARENCY MODAL -->
+    <div id="outlet-modal" class="sheet-backdrop hidden" aria-hidden="true">
+      <div class="sheet-panel">
+        <header class="sheet-header">
+          <h2 id="outlet-modal-title" data-i18n-en="Media Transparency" data-i18n-fr="Transparence Média">Media Transparency</h2>
+          <button id="outlet-close" class="done-btn" data-i18n-en="Done" data-i18n-fr="OK">Done</button>
+        </header>
+        <div id="outlet-modal-body" class="sheet-body"></div>
       </div>
     </div>
 

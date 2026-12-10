@@ -1,4 +1,4 @@
-const SHELL_CACHE = "sift-shell-v49";
+const SHELL_CACHE = "sift-shell-v50";
 const DATA_CACHE = "sift-data-v1";
 const SHELL_ASSETS = [
   "./",
@@ -12,7 +12,7 @@ const SHELL_ASSETS = [
   "./icon-512.png"
 ];
 
-const DATA_PATHS = ["/feed.json", "/politics_fr.json", "/stats.json"];
+const DATA_PATHS = ["/feed.json", "/politics_fr.json", "/stats.json", "/archive.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

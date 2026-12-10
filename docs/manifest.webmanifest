@@ -23,6 +23,13 @@
       "description": "Comparer les programmes et études",
       "url": "./#politics",
       "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Blind-Test 2027",
+      "short_name": "Blind-Test",
+      "description": "10 mesures à l'aveugle sans étiquette",
+      "url": "./#quiz",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ],
   "icons": [
