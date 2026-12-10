@@ -1,8 +1,8 @@
 name: Update Sift French Politics Dataset
 
 on:
-  schedule:
-    - cron: "0 6 * * 1"
+  # Manual-only: protects the curated 15-party / 509-proposal docs/politics_fr.json
+  # from being overwritten and avoids unnecessary weekly Gemini token spend.
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
           git add docs/politics_fr.json ios/Sift/Resources/politics_fr.json
           if ! git diff --cached --quiet; then
             git commit -m "Update Sift French politics dataset ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git pull --rebase -X ours origin main
+            git pull --rebase -X theirs origin main
             git push origin main
           else
             echo "No changes to politics dataset"

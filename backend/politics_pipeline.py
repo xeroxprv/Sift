@@ -54,16 +54,14 @@ DEFAULT_GEMINI_MODEL = (
     os.environ.get("SIFT_GEMINI_MODEL", "gemini-2.5-flash-lite").strip()
     or "gemini-2.5-flash-lite"
 )
-GEMINI_MODELS: tuple[str, ...] = tuple(
-    dict.fromkeys(
-        [
-            DEFAULT_GEMINI_MODEL,
-            "gemini-2.5-flash-lite",
-            "gemini-3.1-flash-lite",
-            "gemini-3.5-flash-lite",
-        ]
-    )
-)
+GEMINI_MODELS: tuple[str, ...] = (DEFAULT_GEMINI_MODEL,)
+_GEMINI_PRICING_PER_1M: dict[str, tuple[float, float]] = {
+    "2.5": (0.10, 0.40),
+    "3.1": (0.25, 1.50),
+    "3.5": (0.30, 2.50),
+}
+_POLITICS_BATCH_SIZE = 5
+_POLITICS_MAX_OUTPUT_TOKENS = 4096
 _FALLBACK_TIMELINE = (
     "Déploiement progressif sur le quinquennat par voie législative ordinaire, "
     "décrets d'application ou négociation européenne."
@@ -767,12 +765,51 @@ def _build_fallback_analysis(
     }
 
 
+def _estimate_gemini_cost_usd(
+    model_name: str,
+    prompt_tokens: int,
+    output_tokens: int,
+    thoughts_tokens: int = 0,
+) -> float:
+    """Estimate USD cost for a Gemini call from Paid Tier per-1M token rates."""
+    in_rate, out_rate = 0.10, 0.40
+    for prefix, rates in _GEMINI_PRICING_PER_1M.items():
+        if prefix in model_name:
+            in_rate, out_rate = rates
+            break
+    billable_out = output_tokens + thoughts_tokens
+    return (prompt_tokens * in_rate + billable_out * out_rate) / 1_000_000.0
+
+
+def _build_gemini_config(
+    types_mod: Any,
+    model_name: str,
+    *,
+    temperature: float = 0.1,
+    max_output_tokens: int = _POLITICS_MAX_OUTPUT_TOKENS,
+) -> Any:
+    """Build GenerateContentConfig with model-appropriate ThinkingConfig guard."""
+    config_kwargs: dict[str, Any] = {
+        "response_mime_type": "application/json",
+        "temperature": temperature,
+        "max_output_tokens": max_output_tokens,
+    }
+    thinking_cls = getattr(types_mod, "ThinkingConfig", None)
+    if thinking_cls is not None:
+        if "2.5" in model_name:
+            config_kwargs["thinking_config"] = thinking_cls(thinking_budget=0)
+        elif "3." in model_name:
+            config_kwargs["thinking_config"] = thinking_cls(thinking_level="minimal")
+    return types_mod.GenerateContentConfig(**config_kwargs)
+
+
 def analyze_party_with_gemini(
     party: dict[str, Any],
     studies_by_proposal: dict[str, list[dict[str, Any]]],
     client: Any | None,
     types_mod: Any | None,
     prev_proposals_by_id: dict[str, dict[str, Any]] | None = None,
+    usage_totals: dict[str, Any] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Synthesize feasibility & 3-part cited evidence analysis for all proposals of a candidate."""
     fallback_map = {
@@ -810,110 +847,161 @@ def analyze_party_with_gemini(
         print(f"[info] Reused cached analyses for all {len(cached_results)} proposals of {party['shortName']}")
         return cached_results
 
-    payload = []
-    for p in pending_proposals:
-        studies = studies_by_proposal.get(p["id"], [])[:4]
-        payload.append(
-            {
-                "id": p["id"],
-                "theme": p["theme"],
-                "title": (p["title"] or "")[:120],
-                "verbatimMeasure": (p.get("officialSummary") or "")[:320],
-                "retrievedStudies": [
-                    {
-                        "title": (s["title"] or "")[:140],
-                        "authors": (s.get("authors") or [])[:2],
-                        "year": s.get("year"),
-                        "journal": s["journal"],
-                    }
-                    for s in studies
-                ],
-            }
+    by_id: dict[str, dict[str, Any]] = {}
+    party_calls = 0
+    party_in_tokens = 0
+    party_out_tokens = 0
+    party_think_tokens = 0
+    party_total_tokens = 0
+    party_cost_usd = 0.0
+    used_model = GEMINI_MODELS[0]
+
+    for batch_start in range(0, len(pending_proposals), _POLITICS_BATCH_SIZE):
+        batch = pending_proposals[batch_start : batch_start + _POLITICS_BATCH_SIZE]
+        batch_num = (batch_start // _POLITICS_BATCH_SIZE) + 1
+        payload = []
+        for p in batch:
+            studies = studies_by_proposal.get(p["id"], [])[:4]
+            payload.append(
+                {
+                    "id": p["id"],
+                    "theme": p["theme"],
+                    "title": (p["title"] or "")[:120],
+                    "verbatimMeasure": (p.get("officialSummary") or "")[:320],
+                    "retrievedStudies": [
+                        {
+                            "title": (s["title"] or "")[:140],
+                            "authors": (s.get("authors") or [])[:2],
+                            "year": s.get("year"),
+                            "journal": s["journal"],
+                        }
+                        for s in studies
+                    ],
+                }
+            )
+
+        prompt = (
+            f"Analyste de politiques publiques rigoureux. Candidat : {party['leader']} — {party['name']} ({party['shortName']}, {party['spectrumLabel']}).\n"
+            "RÈGLES : 1) Attribue toujours au candidat/parti sans classer les candidats. "
+            "2) Cite des études/auteurs/institutions réels de `retrievedStudies` ou reconnus (Piketty/Saez/Zucman/WID fiscalité; "
+            "OFCE/Card/Zemmour travail; CEPII/INSEE/Héran immigration/sécurité; ADEME/RTE/GIEC climat, Hickel uniquement décroissance; DREES/Grenet/IPP santé/éducation). "
+            "3) Français clair et concis, aucun chiffre/lien inventé.\n"
+            "Retourne UNIQUEMENT un tableau JSON valide (1 objet/proposition) avec :\n"
+            'id, summary (1-2 phrases), feasibility:{budget, legalAndEU, timeline, concreteReality} (1-2 phrases chacun), '
+            'evidenceSummary (1. Recherche & données empiriques), supportingEvidence (2. Études & arguments favorables sourcés), '
+            'contradictingEvidence (3. Contre-études & limites sourcées).\n\n'
+            f"Propositions :\n{json.dumps(payload, ensure_ascii=False)}"
         )
 
-    prompt = (
-        f"Analyste de politiques publiques rigoureux. Candidat : {party['leader']} — {party['name']} ({party['shortName']}, {party['spectrumLabel']}).\n"
-        "RÈGLES : 1) Attribue toujours au candidat/parti sans classer les candidats. "
-        "2) Cite des études/auteurs/institutions réels de `retrievedStudies` ou reconnus (Piketty/Saez/Zucman/WID fiscalité; "
-        "OFCE/Card/Zemmour travail; CEPII/INSEE/Héran immigration/sécurité; ADEME/RTE/GIEC climat, Hickel uniquement décroissance; DREES/Grenet/IPP santé/éducation). "
-        "3) Français clair et concis, aucun chiffre/lien inventé.\n"
-        "Retourne UNIQUEMENT un tableau JSON valide (1 objet/proposition) avec :\n"
-        'id, summary (1-2 phrases), feasibility:{budget, legalAndEU, timeline, concreteReality} (1-2 phrases chacun), '
-        'evidenceSummary (1. Recherche & données empiriques), supportingEvidence (2. Études & arguments favorables sourcés), '
-        'contradictingEvidence (3. Contre-études & limites sourcées).\n\n'
-        f"Propositions :\n{json.dumps(payload, ensure_ascii=False)}"
-    )
-
-    config_kwargs: dict[str, Any] = {
-        "response_mime_type": "application/json",
-        "temperature": 0.1,
-        "max_output_tokens": min(8192, max(1024, len(pending_proposals) * 320)),
-    }
-    thinking_cls = getattr(types_mod, "ThinkingConfig", None)
-    if thinking_cls is not None:
-        config_kwargs["thinking_config"] = thinking_cls(thinking_budget=0)
-    gen_config = types_mod.GenerateContentConfig(**config_kwargs)
-
-    response_text: str | None = None
-    for attempt, model_name in enumerate(GEMINI_MODELS):
-        try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=gen_config,
+        response_text: str | None = None
+        for attempt, model_name in enumerate(GEMINI_MODELS):
+            gen_config = _build_gemini_config(
+                types_mod,
+                model_name,
+                temperature=0.1,
+                max_output_tokens=_POLITICS_MAX_OUTPUT_TOKENS,
             )
-            response_text = response.text or "[]"
-            break
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=gen_config,
+                )
+                used_model = model_name
+                response_text = response.text or "[]"
+                usage = getattr(response, "usage_metadata", None)
+                in_tok = int(getattr(usage, "prompt_token_count", 0) or 0)
+                out_tok = int(getattr(usage, "candidates_token_count", 0) or 0)
+                think_tok = int(getattr(usage, "thoughts_token_count", 0) or 0)
+                total_tok = int(getattr(usage, "total_token_count", 0) or (in_tok + out_tok + think_tok))
+                call_cost = _estimate_gemini_cost_usd(model_name, in_tok, out_tok, think_tok)
+                party_calls += 1
+                party_in_tokens += in_tok
+                party_out_tokens += out_tok
+                party_think_tokens += think_tok
+                party_total_tokens += total_tok
+                party_cost_usd += call_cost
+                if usage_totals is not None:
+                    usage_totals["calls"] = int(usage_totals.get("calls", 0)) + 1
+                    usage_totals["prompt_tokens"] = int(usage_totals.get("prompt_tokens", 0)) + in_tok
+                    usage_totals["output_tokens"] = int(usage_totals.get("output_tokens", 0)) + out_tok
+                    usage_totals["thoughts_tokens"] = int(usage_totals.get("thoughts_tokens", 0)) + think_tok
+                    usage_totals["total_tokens"] = int(usage_totals.get("total_tokens", 0)) + total_tok
+                    usage_totals["cost_usd"] = float(usage_totals.get("cost_usd", 0.0)) + call_cost
+                    usage_totals["model"] = model_name
+                break
+            except Exception as exc:
+                err_str = str(exc).lower()
+                if attempt < len(GEMINI_MODELS) - 1 and (
+                    "429" in err_str
+                    or "quota" in err_str
+                    or "rate" in err_str
+                    or "503" in err_str
+                    or "404" in err_str
+                    or "not found" in err_str
+                ):
+                    time.sleep(1.5 * (attempt + 1))
+                    continue
+                print(
+                    f"[warn] Gemini call failed for {party['shortName']} batch {batch_num} ({model_name}): {exc}",
+                    file=sys.stderr,
+                )
+                break
+
+        if not response_text:
+            continue
+
+        try:
+            parsed = json.loads(response_text)
+            if not isinstance(parsed, list):
+                print(
+                    f"[warn] Gemini returned non-list JSON for {party['shortName']} batch {batch_num}",
+                    file=sys.stderr,
+                )
+                continue
+            for item in parsed:
+                if isinstance(item, dict) and isinstance(item.get("id"), str):
+                    by_id[item["id"]] = item
         except Exception as exc:
-            err_str = str(exc).lower()
-            if attempt < len(GEMINI_MODELS) - 1 and (
-                "429" in err_str
-                or "quota" in err_str
-                or "rate" in err_str
-                or "503" in err_str
-                or "404" in err_str
-                or "not found" in err_str
-            ):
-                time.sleep(1.5 * (attempt + 1))
-                continue
-            print(f"[warn] Gemini call failed for {party['shortName']} ({model_name}): {exc}", file=sys.stderr)
-            break
+            print(
+                f"[warn] Gemini JSON parse failed for {party['shortName']} batch {batch_num}: {exc}",
+                file=sys.stderr,
+            )
 
-    if not response_text:
+    if party_calls > 0:
+        print(
+            f"[info] Gemini usage ({party['shortName']}, {used_model}, {party_calls} calls): "
+            f"in={party_in_tokens} out={party_out_tokens} think={party_think_tokens} "
+            f"total={party_total_tokens} est=${party_cost_usd:.5f}"
+        )
+
+    if not by_id:
         return {**fallback_map, **cached_results}
 
-    try:
-        parsed = json.loads(response_text)
-        if not isinstance(parsed, list):
-            return {**fallback_map, **cached_results}
-        by_id = {item["id"]: item for item in parsed if isinstance(item, dict) and "id" in item}
-        merged: dict[str, dict[str, Any]] = {}
-        for pid, fb in fallback_map.items():
-            if pid in cached_results:
-                merged[pid] = cached_results[pid]
-                continue
-            item = by_id.get(pid)
-            if not item:
-                merged[pid] = fb
-                continue
-            feas = item.get("feasibility") if isinstance(item.get("feasibility"), dict) else {}
-            merged[pid] = {
-                "id": pid,
-                "summary": _clean_text(item.get("summary")) or fb["summary"],
-                "feasibility": {
-                    "budget": _clean_text(feas.get("budget")) or fb["feasibility"]["budget"],
-                    "legalAndEU": _clean_text(feas.get("legalAndEU")) or fb["feasibility"]["legalAndEU"],
-                    "timeline": _clean_text(feas.get("timeline")) or fb["feasibility"]["timeline"],
-                    "concreteReality": _clean_text(feas.get("concreteReality")) or fb["feasibility"]["concreteReality"],
-                },
-                "evidenceSummary": _clean_text(item.get("evidenceSummary")) or fb["evidenceSummary"],
-                "supportingEvidence": _clean_text(item.get("supportingEvidence")) or fb["supportingEvidence"],
-                "contradictingEvidence": _clean_text(item.get("contradictingEvidence")) or fb["contradictingEvidence"],
-            }
-        return merged
-    except Exception as exc:
-        print(f"[warn] Gemini JSON parse failed for {party['shortName']}: {exc}", file=sys.stderr)
-        return {**fallback_map, **cached_results}
+    merged: dict[str, dict[str, Any]] = {}
+    for pid, fb in fallback_map.items():
+        if pid in cached_results:
+            merged[pid] = cached_results[pid]
+            continue
+        item = by_id.get(pid)
+        if not item:
+            merged[pid] = fb
+            continue
+        feas = item.get("feasibility") if isinstance(item.get("feasibility"), dict) else {}
+        merged[pid] = {
+            "id": pid,
+            "summary": _clean_text(item.get("summary")) or fb["summary"],
+            "feasibility": {
+                "budget": _clean_text(feas.get("budget")) or fb["feasibility"]["budget"],
+                "legalAndEU": _clean_text(feas.get("legalAndEU")) or fb["feasibility"]["legalAndEU"],
+                "timeline": _clean_text(feas.get("timeline")) or fb["feasibility"]["timeline"],
+                "concreteReality": _clean_text(feas.get("concreteReality")) or fb["feasibility"]["concreteReality"],
+            },
+            "evidenceSummary": _clean_text(item.get("evidenceSummary")) or fb["evidenceSummary"],
+            "supportingEvidence": _clean_text(item.get("supportingEvidence")) or fb["supportingEvidence"],
+            "contradictingEvidence": _clean_text(item.get("contradictingEvidence")) or fb["contradictingEvidence"],
+        }
+    return merged
 
 
 def build_curated_thinkers() -> list[dict[str, Any]]:
@@ -1167,7 +1255,10 @@ def build_politics_dataset(prev_dataset_path: Path | None = None) -> dict[str, A
             from google import genai
             from google.genai import types
 
-            client = genai.Client(api_key=api_key)
+            client = genai.Client(
+                api_key=api_key,
+                http_options=types.HttpOptions(timeout=30_000),
+            )
             types_mod = types
         except Exception as exc:
             print(f"[warn] Failed to initialize google.genai client: {exc}", file=sys.stderr)
@@ -1189,6 +1280,15 @@ def build_politics_dataset(prev_dataset_path: Path | None = None) -> dict[str, A
         except Exception:
             prev_proposals_by_party = {}
 
+    usage_totals: dict[str, Any] = {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "output_tokens": 0,
+        "thoughts_tokens": 0,
+        "total_tokens": 0,
+        "cost_usd": 0.0,
+        "model": GEMINI_MODELS[0],
+    }
     output_parties: list[dict[str, Any]] = []
     for party in parties:
         print(f"[info] Synthesizing candidate: {party['leader']} ({party['shortName']})")
@@ -1198,6 +1298,7 @@ def build_politics_dataset(prev_dataset_path: Path | None = None) -> dict[str, A
             client,
             types_mod,
             prev_proposals_by_party.get(party["id"]),
+            usage_totals=usage_totals,
         )
 
         out_proposals: list[dict[str, Any]] = []
@@ -1272,6 +1373,14 @@ def build_politics_dataset(prev_dataset_path: Path | None = None) -> dict[str, A
                 "officialProgramUrl": party["officialProgramUrl"],
                 "proposals": out_proposals,
             }
+        )
+
+    if client is not None:
+        print(
+            f"[info] Gemini total usage ({usage_totals['calls']} calls, model={usage_totals['model']}): "
+            f"in={usage_totals['prompt_tokens']} out={usage_totals['output_tokens']} "
+            f"think={usage_totals['thoughts_tokens']} total={usage_totals['total_tokens']} "
+            f"est=${usage_totals['cost_usd']:.5f}"
         )
 
     return {

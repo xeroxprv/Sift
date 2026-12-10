@@ -33,10 +33,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/feed.json docs/archive.json ios/Sift/Resources/seed_feed.json backend/gemini_qc_cache.json
+          git add docs/feed.json docs/archive.json ios/Sift/Resources/seed_feed.json
+          for cache_file in backend/gemini_qc_cache.json backend/gemini_enrich_cache.json; do
+            if [ -f "$cache_file" ]; then
+              git add "$cache_file"
+            fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "Update Sift news feed ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git pull --rebase -X ours origin main
+            git pull --rebase -X theirs origin main
             git push origin main
           else
             echo "No changes to feed"

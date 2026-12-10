@@ -59,22 +59,31 @@ _load_local_env()
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 FEED_TIMEOUT_SECONDS = 8
 MAX_ARTICLE_AGE_HOURS = 48
-MAX_OUTPUT_STORIES = 130
+MAX_OUTPUT_STORIES = 50
 
 DEFAULT_GEMINI_MODEL = (
     os.environ.get("SIFT_GEMINI_MODEL", "gemini-2.5-flash-lite").strip()
     or "gemini-2.5-flash-lite"
 )
-GEMINI_FALLBACK_MODELS: tuple[str, ...] = tuple(
-    dict.fromkeys(
-        [
-            DEFAULT_GEMINI_MODEL,
-            "gemini-2.5-flash-lite",
-            "gemini-3.1-flash-lite",
-            "gemini-3.5-flash-lite",
-        ]
-    )
-)
+GEMINI_FALLBACK_MODELS: tuple[str, ...] = (DEFAULT_GEMINI_MODEL,)
+
+GEMINI_USAGE: dict[str, Any] = {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "candidates_tokens": 0,
+    "thoughts_tokens": 0,
+    "models": [],
+    "last_model": None,
+}
+
+
+def _reset_gemini_usage() -> None:
+    GEMINI_USAGE["calls"] = 0
+    GEMINI_USAGE["prompt_tokens"] = 0
+    GEMINI_USAGE["candidates_tokens"] = 0
+    GEMINI_USAGE["thoughts_tokens"] = 0
+    GEMINI_USAGE["models"] = []
+    GEMINI_USAGE["last_model"] = None
 
 GOOGLE_NEWS_CLUSTER_FEEDS = [
     ("global", "world", "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en"),
@@ -1174,24 +1183,36 @@ def _call_gemini_json(
     max_output_tokens: int,
     label: str,
 ) -> str | None:
-    """Call Gemini with model fallback, strict output cap, and zero thinking budget."""
-    config_kwargs: dict[str, Any] = {
-        "response_mime_type": "application/json",
-        "temperature": temperature,
-        "max_output_tokens": max_output_tokens,
-    }
+    """Call Gemini with pinned model, strict output cap, model-aware ThinkingConfig, and usage telemetry."""
     thinking_cls = getattr(types_mod, "ThinkingConfig", None)
-    if thinking_cls is not None:
-        config_kwargs["thinking_config"] = thinking_cls(thinking_budget=0)
-
-    config = types_mod.GenerateContentConfig(**config_kwargs)
     for attempt, model_name in enumerate(GEMINI_FALLBACK_MODELS):
+        config_kwargs: dict[str, Any] = {
+            "response_mime_type": "application/json",
+            "temperature": temperature,
+            "max_output_tokens": max_output_tokens,
+        }
+        if thinking_cls is not None:
+            if "2.5" in model_name:
+                config_kwargs["thinking_config"] = thinking_cls(thinking_budget=0)
+            elif "3." in model_name:
+                config_kwargs["thinking_config"] = thinking_cls(thinking_level="minimal")
+
+        config = types_mod.GenerateContentConfig(**config_kwargs)
         try:
             response = client.models.generate_content(
                 model=model_name,
                 contents=prompt,
                 config=config,
             )
+            GEMINI_USAGE["calls"] += 1
+            GEMINI_USAGE["last_model"] = model_name
+            if model_name not in GEMINI_USAGE["models"]:
+                GEMINI_USAGE["models"].append(model_name)
+            usage = getattr(response, "usage_metadata", None)
+            if usage is not None:
+                GEMINI_USAGE["prompt_tokens"] += int(getattr(usage, "prompt_token_count", 0) or 0)
+                GEMINI_USAGE["candidates_tokens"] += int(getattr(usage, "candidates_token_count", 0) or 0)
+                GEMINI_USAGE["thoughts_tokens"] += int(getattr(usage, "thoughts_token_count", 0) or 0)
             return response.text or "[]"
         except Exception as exc:
             err_str = str(exc).lower()
@@ -1218,7 +1239,12 @@ def verify_story_resumes_with_gemini(
     """Inspect story brief paragraphs with Gemini Flash-Lite and drop any non-article junk.
 
     Never rewrites or invents news text: only returns paragraph indices to drop.
+    Opt-in only via SIFT_ENABLE_LLM_QC=1.
     """
+    if os.environ.get("SIFT_ENABLE_LLM_QC") != "1":
+        print("[info] LLM resume QC disabled (using deterministic boilerplate/paywall cleaner; saves ~85% input tokens)")
+        return
+
     import hashlib
     import time
 
@@ -1403,60 +1429,289 @@ def _apply_qc_drops(
     return removed_count
 
 
-def _cluster_article_urls(story: dict[str, Any]) -> tuple[str, ...]:
-    return tuple(sorted(str(a.get("url") or "") for a in (story.get("articles") or [])[:8]))
+def _enrich_cache_path() -> Path:
+    return Path(__file__).resolve().parent / "gemini_enrich_cache.json"
+
+
+def _load_enrich_cache(now_ts: int) -> dict[str, dict[str, Any]]:
+    path = _enrich_cache_path()
+    if not path.exists():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            return {}
+        cutoff = now_ts - 72 * 3600
+        return {
+            k: v for k, v in raw.items()
+            if isinstance(v, dict) and isinstance(v.get("ts"), (int, float)) and v["ts"] >= cutoff
+        }
+    except Exception:
+        return {}
+
+
+def _save_enrich_cache(cache: dict[str, dict[str, Any]]) -> None:
+    try:
+        _enrich_cache_path().write_text(
+            json.dumps(cache, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+    except Exception as exc:
+        print(f"[warn] Could not save gemini_enrich_cache.json: {exc}", file=sys.stderr)
+
+
+def _story_lead_url(story: dict[str, Any]) -> str:
+    direct_lead = str(story.get("leadUrl") or "").strip()
+    if direct_lead:
+        return normalize_url(direct_lead)
+    articles = story.get("articles") or []
+    lead_name = (story.get("leadSource") or {}).get("name")
+    lead_art = next((a for a in articles if (a.get("source") or {}).get("name") == lead_name), None)
+    if lead_art is None and articles:
+        lead_art = articles[0]
+    raw = str((lead_art or {}).get("url") or "").strip()
+    return normalize_url(raw) if raw else ""
+
+
+def _story_non_gnews_urls(story: dict[str, Any]) -> list[str]:
+    urls: list[str] = []
+    seen: set[str] = set()
+    for a in story.get("articles") or []:
+        u = str(a.get("url") or "").strip()
+        if not u or "news.google.com" in u.lower():
+            continue
+        nu = normalize_url(u)
+        if nu and nu not in seen:
+            seen.add(nu)
+            urls.append(nu)
+    return urls
+
+
+def _populated_bias_buckets(story: dict[str, Any]) -> tuple[bool, bool, bool]:
+    bd = story.get("biasBreakdown") or {}
+    return (
+        bool((bd.get("leftShare", 0) or 0) > 0),
+        bool((bd.get("centerShare", 0) or 0) > 0),
+        bool((bd.get("rightShare", 0) or 0) > 0),
+    )
+
+
+def _enrich_cache_key(story: dict[str, Any]) -> str:
+    non_gnews = sorted(_story_non_gnews_urls(story))
+    lead_url = _story_lead_url(story)
+    if lead_url and "news.google.com" not in lead_url.lower():
+        return lead_url
+    if non_gnews:
+        return non_gnews[0]
+    return lead_url or str(story["id"])
+
+
+def _can_reuse_enrichment(
+    story: dict[str, Any],
+    cand_id: str,
+    cand_lead_url: str,
+    cand_urls: set[str],
+    cand_buckets: tuple[bool, bool, bool],
+    cand_vc: dict[str, Any] | None,
+) -> bool:
+    if not isinstance(cand_vc, dict) or cand_vc.get("isAIGenerated") is not True:
+        return False
+    curr_urls = set(_story_non_gnews_urls(story))
+    if story["id"] != cand_id and not (curr_urls & cand_urls):
+        return False
+    if _story_lead_url(story) != cand_lead_url:
+        return False
+    curr_buckets = _populated_bias_buckets(story)
+    if any(curr and not prev for curr, prev in zip(curr_buckets, cand_buckets)):
+        return False
+    return True
+
+
+def _apply_cached_enrichment(story: dict[str, Any], cached: dict[str, Any]) -> None:
+    if cached.get("title"):
+        story["title"] = cached["title"]
+    if cached.get("summary"):
+        story["summary"] = cached["summary"]
+    raw_tldr = cached.get("tldr")
+    if isinstance(raw_tldr, list):
+        cleaned_tldr = [str(x).strip() for x in raw_tldr if str(x).strip()]
+        if cleaned_tldr:
+            story["tldr"] = cleaned_tldr
+    if not story.get("tldr"):
+        fallback_tldr = [
+            truncate_summary(p, 140)
+            for p in (story.get("resume") or [])[:2]
+            if isinstance(p, str) and p.strip()
+        ]
+        if fallback_tldr:
+            story["tldr"] = fallback_tldr
+    story["visionComparison"] = cached["visionComparison"]
+
+
+def _select_representative_articles(articles: list[dict[str, Any]], max_articles: int = 5) -> list[dict[str, Any]]:
+    if len(articles) <= max_articles:
+        return articles
+    by_bucket: dict[str, list[dict[str, Any]]] = {"left": [], "center": [], "right": []}
+    for art in articles:
+        bucket = bias_bucket((art.get("source") or {}).get("bias", "center"))
+        by_bucket[bucket].append(art)
+    for bucket in by_bucket:
+        by_bucket[bucket].sort(
+            key=lambda a: (
+                0 if "news.google.com" not in str(a.get("url") or "") else 1,
+                0 if (a.get("summary") or "").strip() else 1,
+            )
+        )
+    selected: list[dict[str, Any]] = []
+    seen_ids: set[int] = set()
+    while len(selected) < max_articles:
+        added_in_round = False
+        for bucket in ("left", "center", "right"):
+            while by_bucket[bucket]:
+                cand = by_bucket[bucket].pop(0)
+                if id(cand) not in seen_ids:
+                    selected.append(cand)
+                    seen_ids.add(id(cand))
+                    added_in_round = True
+                    break
+            if len(selected) >= max_articles:
+                break
+        if not added_in_round:
+            break
+    return selected
 
 
 def enrich_top_stories_with_gemini(
     stories: list[dict[str, Any]],
     prev_stories_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> None:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        return
-
-    multi_source = [s for s in stories if s["biasBreakdown"]["totalSources"] >= 3][:40]
+    multi_source = [
+        s for s in stories
+        if (s.get("biasBreakdown") or {}).get("totalSources", 0) >= 3
+        and sum(
+            1 for k in ("leftShare", "centerShare", "rightShare")
+            if ((s.get("biasBreakdown") or {}).get(k, 0) or 0) > 0
+        ) >= 2
+    ][:15]
     if not multi_source:
         return
 
+    now_ts = int(time.time())
+    enrich_cache = _load_enrich_cache(now_ts)
+
     prev_map = prev_stories_by_id or {}
-    prev_by_url: dict[str, dict[str, Any]] = {}
+    prev_by_url: dict[str, list[dict[str, Any]]] = {}
     for ps in prev_map.values():
         if ((ps.get("visionComparison") or {}).get("isAIGenerated")) is True:
-            for u in _cluster_article_urls(ps):
-                if u:
-                    prev_by_url[u] = ps
+            for u in _story_non_gnews_urls(ps):
+                prev_by_url.setdefault(u, []).append(ps)
+
+    cache_by_id: dict[str, dict[str, Any]] = {}
+    cache_by_url: dict[str, list[dict[str, Any]]] = {}
+    for entry in sorted(enrich_cache.values(), key=lambda e: float(e.get("ts") or 0), reverse=True):
+        eid = entry.get("id")
+        if isinstance(eid, str) and eid and eid not in cache_by_id:
+            cache_by_id[eid] = entry
+        for u in entry.get("urls") or []:
+            if isinstance(u, str) and u:
+                cache_by_url.setdefault(u, []).append(entry)
 
     to_enrich: list[dict[str, Any]] = []
-    reused_count = 0
+    reused_prev = 0
+    reused_cache = 0
     for story in multi_source:
-        curr_urls = {u for u in _cluster_article_urls(story) if u}
-        prev = prev_map.get(story["id"])
-        if not prev or not ((prev.get("visionComparison") or {}).get("isAIGenerated") is True):
-            for u in curr_urls:
-                if u in prev_by_url:
-                    prev = prev_by_url[u]
-                    break
-        prev_vc = (prev or {}).get("visionComparison") or {}
-        prev_urls = {u for u in _cluster_article_urls(prev or {}) if u}
-        if (
-            prev
-            and prev_vc.get("isAIGenerated") is True
-            and len(curr_urls - prev_urls) < 2
-        ):
-            if prev.get("title"):
-                story["title"] = prev["title"]
-            if prev.get("summary"):
-                story["summary"] = prev["summary"]
-            if isinstance(prev.get("tldr"), list) and prev["tldr"]:
-                story["tldr"] = prev["tldr"]
-            story["visionComparison"] = prev_vc
-            reused_count += 1
-        else:
+        curr_urls = _story_non_gnews_urls(story)
+
+        prev_candidates: list[dict[str, Any]] = []
+        seen_prev_objs: set[int] = set()
+        if story["id"] in prev_map:
+            ps = prev_map[story["id"]]
+            prev_candidates.append(ps)
+            seen_prev_objs.add(id(ps))
+        for u in curr_urls:
+            for ps in prev_by_url.get(u, []):
+                if id(ps) not in seen_prev_objs:
+                    prev_candidates.append(ps)
+                    seen_prev_objs.add(id(ps))
+
+        reused = False
+        for ps in prev_candidates:
+            if _can_reuse_enrichment(
+                story,
+                str(ps.get("id") or ""),
+                _story_lead_url(ps),
+                set(_story_non_gnews_urls(ps)),
+                _populated_bias_buckets(ps),
+                ps.get("visionComparison"),
+            ):
+                _apply_cached_enrichment(story, ps)
+                enrich_cache[_enrich_cache_key(story)] = {
+                    "ts": now_ts,
+                    "id": story["id"],
+                    "leadUrl": _story_lead_url(story),
+                    "urls": curr_urls,
+                    "buckets": list(_populated_bias_buckets(story)),
+                    "title": story["title"],
+                    "summary": story["summary"],
+                    "tldr": story.get("tldr") or [],
+                    "visionComparison": story["visionComparison"],
+                }
+                reused_prev += 1
+                reused = True
+                break
+        if reused:
+            continue
+
+        cache_candidates: list[dict[str, Any]] = []
+        seen_cache_objs: set[int] = set()
+        if story["id"] in cache_by_id:
+            ce = cache_by_id[story["id"]]
+            cache_candidates.append(ce)
+            seen_cache_objs.add(id(ce))
+        for u in curr_urls:
+            for ce in cache_by_url.get(u, []):
+                if id(ce) not in seen_cache_objs:
+                    cache_candidates.append(ce)
+                    seen_cache_objs.add(id(ce))
+
+        for ce in cache_candidates:
+            raw_buckets = ce.get("buckets") or [False, False, False]
+            cand_buckets = (
+                (bool(raw_buckets[0]), bool(raw_buckets[1]), bool(raw_buckets[2]))
+                if isinstance(raw_buckets, list) and len(raw_buckets) == 3
+                else (False, False, False)
+            )
+            if _can_reuse_enrichment(
+                story,
+                str(ce.get("id") or ""),
+                str(ce.get("leadUrl") or ""),
+                {str(u) for u in (ce.get("urls") or []) if u},
+                cand_buckets,
+                ce.get("visionComparison"),
+            ):
+                _apply_cached_enrichment(story, ce)
+                reused_cache += 1
+                reused = True
+                break
+        if not reused:
             to_enrich.append(story)
 
     if not to_enrich:
-        print(f"[info] Reused cached Gemini enrichment for all {reused_count} multi-source stories.")
+        _save_enrich_cache(enrich_cache)
+        print(
+            f"[info] Story enrichment ({DEFAULT_GEMINI_MODEL}): enriched=0, "
+            f"reused_prev={reused_prev}, reused_cache={reused_cache}, failed=0."
+        )
+        return
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        if reused_prev or reused_cache:
+            _save_enrich_cache(enrich_cache)
+        print(
+            f"[info] GEMINI_API_KEY not set — skipping Gemini enrichment "
+            f"(enriched=0, reused_prev={reused_prev}, reused_cache={reused_cache}, failed=0)."
+        )
         return
 
     try:
@@ -1467,72 +1722,95 @@ def enrich_top_stories_with_gemini(
         return
 
     client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=25_000))
-    payload = [
-        {
-            "id": s["id"],
-            "leadOutlet": s["leadSource"]["name"],
-            "leadBrief": (" ".join((s.get("resume") or [s["summary"]])[:2]))[:350],
-            "articles": [
-                {
+    enriched = 0
+    failed = 0
+    batch_models: list[str] = []
+    valid_biases = {"left", "lean_left", "center", "lean_right", "right"}
+
+    for start in range(0, len(to_enrich), 6):
+        batch = to_enrich[start:start + 6]
+        payload = []
+        for s in batch:
+            rep_articles = _select_representative_articles(s.get("articles") or [], max_articles=5)
+            compact_articles = []
+            for a in rep_articles:
+                art_obj: dict[str, Any] = {
                     "outlet": a["source"]["name"],
                     "bias": a["source"]["bias"],
                     "title": (a.get("title") or "")[:140],
-                    "summary": (a.get("summary") or "")[:200],
                 }
-                for a in s["articles"][:8]
-            ],
-        }
-        for s in to_enrich
-    ]
+                art_summary = (a.get("summary") or "").strip()[:200]
+                if art_summary:
+                    art_obj["summary"] = art_summary
+                compact_articles.append(art_obj)
+            payload.append(
+                {
+                    "id": s["id"],
+                    "leadOutlet": s["leadSource"]["name"],
+                    "leadBrief": (" ".join((s.get("resume") or [s["summary"]])[:2]))[:200],
+                    "articles": compact_articles,
+                }
+            )
 
-    prompt = (
-        "Neutral news editor. Base analysis STRICTLY on provided articles—never invent generic ideology. "
-        "Preserve story language (FR or EN).\n"
-        "Return ONLY a JSON array of objects per cluster:\n"
-        "- id: exact cluster id\n"
-        "- neutralTitle: concise factual headline\n"
-        "- neutralOverview: 2 crisp neutral sentences of consensus facts\n"
-        "- tldr: array of 2 to 3 ultra-concise factual takeaway bullets (<=16 words each)\n"
-        "- visionComparison: {placedBias: one of left|lean_left|center|lean_right|right for lead article, "
-        "placementReason: 1 crisp sentence on why lead article sits at placedBias (tone/framing/vocab), "
-        "keyDifference: 1-2 sentences on lead stand vs cluster emphasis differences, "
-        "leftVision: 1-2 sentences from Left/Lean-Left articles or null, "
-        "centerVision: 1-2 sentences from Center articles or null, "
-        "rightVision: 1-2 sentences from Right/Lean-Right articles or null}\n\n"
-        f"Clusters:\n{json.dumps(payload, ensure_ascii=False)}"
-    )
+        prompt = (
+            "Neutral news editor. Base analysis STRICTLY on provided articles—never invent generic ideology. "
+            "Preserve story language (FR or EN).\n"
+            "Return ONLY a JSON array of objects per cluster:\n"
+            "- id: exact cluster id\n"
+            "- neutralTitle: concise factual headline\n"
+            "- neutralOverview: 2 crisp neutral sentences of consensus facts\n"
+            "- tldr: array of max 2 concise factual takeaway bullets (<=14 words each)\n"
+            "- visionComparison: {placedBias: one of left|lean_left|center|lean_right|right for lead article, "
+            "placementReason: 1 crisp sentence on why lead article sits at placedBias (tone/framing/vocab), "
+            "keyDifference: 1-2 sentences on lead stand vs cluster emphasis differences, "
+            "leftVision: 1-2 sentences from Left/Lean-Left articles or null, "
+            "centerVision: 1-2 sentences from Center articles or null, "
+            "rightVision: 1-2 sentences from Right/Lean-Right articles or null}\n\n"
+            f"Clusters:\n{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}"
+        )
 
-    max_tokens = min(6144, max(1024, len(to_enrich) * 350))
-    response_text = _call_gemini_json(
-        client,
-        types,
-        prompt,
-        temperature=0.2,
-        max_output_tokens=max_tokens,
-        label="Gemini story enrichment",
-    )
-    if not response_text:
-        return
+        response_text = _call_gemini_json(
+            client,
+            types,
+            prompt,
+            temperature=0.2,
+            max_output_tokens=4096,
+            label=f"Gemini story enrichment batch {start // 6 + 1}",
+        )
+        used_model = GEMINI_USAGE.get("last_model")
+        if response_text is not None and isinstance(used_model, str) and used_model and used_model not in batch_models:
+            batch_models.append(used_model)
 
-    try:
-        items = json.loads(response_text)
+        if not response_text:
+            failed += len(batch)
+            continue
+
+        try:
+            items = json.loads(response_text)
+            if not isinstance(items, list):
+                raise ValueError("Expected JSON array from Gemini enrichment")
+        except Exception as exc:
+            print(f"[warn] Gemini synthesis batch {start // 6 + 1} failed, using article-grounded fallback: {exc}", file=sys.stderr)
+            failed += len(batch)
+            continue
+
         by_id = {item["id"]: item for item in items if isinstance(item, dict) and "id" in item}
-        valid_biases = {"left", "lean_left", "center", "lean_right", "right"}
-        for story in to_enrich:
-            enriched = by_id.get(story["id"])
-            if not enriched:
+        for story in batch:
+            item = by_id.get(story["id"])
+            if not item:
+                failed += 1
                 continue
-            if enriched.get("neutralTitle"):
-                story["title"] = str(enriched["neutralTitle"]).strip()
-            if enriched.get("neutralOverview"):
-                story["summary"] = str(enriched["neutralOverview"]).strip()
-            raw_tldr = enriched.get("tldr")
+            if item.get("neutralTitle"):
+                story["title"] = str(item["neutralTitle"]).strip()
+            if item.get("neutralOverview"):
+                story["summary"] = str(item["neutralOverview"]).strip()
+            raw_tldr = item.get("tldr")
             if isinstance(raw_tldr, list):
-                cleaned_tldr = [str(x).strip() for x in raw_tldr if str(x).strip()][:3]
+                cleaned_tldr = [str(x).strip() for x in raw_tldr if str(x).strip()][:2]
                 if cleaned_tldr:
                     story["tldr"] = cleaned_tldr
             # Keep story["resume"] 100% real verbatim journalist sentences (never overwrite with AI text).
-            vc = enriched.get("visionComparison")
+            vc = item.get("visionComparison")
             if isinstance(vc, dict) and vc.get("keyDifference"):
                 placed = str(vc.get("placedBias") or story["leadSource"]["bias"]).strip()
                 if placed not in valid_biases:
@@ -1549,12 +1827,27 @@ def enrich_top_stories_with_gemini(
                     "rightVision": str(vc["rightVision"]).strip() if vc.get("rightVision") else None,
                     "isAIGenerated": True,
                 }
-        print(
-            f"[info] Enriched {len(by_id)} multi-source stories with {DEFAULT_GEMINI_MODEL} "
-            f"(reused {reused_count} cached)."
-        )
-    except Exception as exc:
-        print(f"[warn] Gemini synthesis failed, using article-grounded fallback: {exc}", file=sys.stderr)
+                enrich_cache[_enrich_cache_key(story)] = {
+                    "ts": now_ts,
+                    "id": story["id"],
+                    "leadUrl": _story_lead_url(story),
+                    "urls": _story_non_gnews_urls(story),
+                    "buckets": list(_populated_bias_buckets(story)),
+                    "title": story["title"],
+                    "summary": story["summary"],
+                    "tldr": story.get("tldr") or [],
+                    "visionComparison": story["visionComparison"],
+                }
+                enriched += 1
+            else:
+                failed += 1
+
+    _save_enrich_cache(enrich_cache)
+    models_label = ", ".join(batch_models) if batch_models else DEFAULT_GEMINI_MODEL
+    print(
+        f"[info] Story enrichment ({models_label}): enriched={enriched}, "
+        f"reused_prev={reused_prev}, reused_cache={reused_cache}, failed={failed}."
+    )
 
 
 def _is_substantive_paragraph(text: str) -> bool:
@@ -1837,8 +2130,8 @@ def _select_resume_paragraphs(
     candidates: list[str],
     title: str,
     lead_summary: str,
-    max_paragraphs: int = 28,
-    max_chars: int = 10000,
+    max_paragraphs: int = 8,
+    max_chars: int = 2800,
 ) -> list[str]:
     unique: list[str] = []
     seen_sigs: set[str] = set()
@@ -2602,7 +2895,7 @@ def build_stories(
     single_outlet_counts: Counter[tuple[str, str]] = Counter()
     region_counts: Counter[str] = Counter()
     deferred: list[dict[str, Any]] = []
-    max_per_region = MAX_OUTPUT_STORIES // 2 + 8
+    max_per_region = MAX_OUTPUT_STORIES // 2 + 5
 
     for s in stories:
         if len(trimmed) >= MAX_OUTPUT_STORIES:
@@ -2633,6 +2926,7 @@ def build_stories(
 
 
 def main() -> int:
+    _reset_gemini_usage()
     parser = argparse.ArgumentParser(description="Build Sift news feed.json from RSS sources.")
     parser.add_argument(
         "--sources",
@@ -2725,6 +3019,18 @@ def main() -> int:
         )
 
     enrich_top_stories_with_gemini(stories, prev_stories_by_id)
+
+    models_used = ", ".join(GEMINI_USAGE["models"]) or DEFAULT_GEMINI_MODEL
+    est_usd = (
+        GEMINI_USAGE["prompt_tokens"] * 0.10
+        + (GEMINI_USAGE["candidates_tokens"] + GEMINI_USAGE["thoughts_tokens"]) * 0.40
+    ) / 1_000_000.0
+    print(
+        f"[info] Gemini usage: {GEMINI_USAGE['prompt_tokens']} in / "
+        f"{GEMINI_USAGE['candidates_tokens']} out / {GEMINI_USAGE['thoughts_tokens']} thinking "
+        f"tokens across {GEMINI_USAGE['calls']} calls "
+        f"(~${est_usd:.4f} USD at $0.10/$0.40 per 1M; model={models_used})"
+    )
 
     multi_count = sum(1 for s in stories if s["biasBreakdown"]["totalSources"] >= 2)
     max_sources = max((s["biasBreakdown"]["totalSources"] for s in stories), default=0)
