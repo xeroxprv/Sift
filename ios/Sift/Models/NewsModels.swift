@@ -39,22 +39,24 @@ enum BiasRating: String, Codable, Hashable, CaseIterable {
     }
 
     var label: String {
+        let isFr = UserDefaults.standard.string(forKey: "sift.appLanguage") == "fr"
         switch self {
-        case .left: return "Left"
-        case .leanLeft: return "Lean Left"
-        case .center: return "Center"
-        case .leanRight: return "Lean Right"
-        case .right: return "Right"
+        case .left: return isFr ? "Gauche" : "Left"
+        case .leanLeft: return isFr ? "Centre-gauche" : "Lean Left"
+        case .center: return isFr ? "Centre" : "Center"
+        case .leanRight: return isFr ? "Centre-droit" : "Lean Right"
+        case .right: return isFr ? "Droite" : "Right"
         }
     }
 
     var shortCode: String {
+        let isFr = UserDefaults.standard.string(forKey: "sift.appLanguage") == "fr"
         switch self {
-        case .left: return "L"
-        case .leanLeft: return "L−"
+        case .left: return isFr ? "G" : "L"
+        case .leanLeft: return isFr ? "G−" : "L−"
         case .center: return "C"
-        case .leanRight: return "R−"
-        case .right: return "R"
+        case .leanRight: return isFr ? "D−" : "R−"
+        case .right: return isFr ? "D" : "R"
         }
     }
 
@@ -69,10 +71,11 @@ enum FactualityRating: String, Codable, Hashable {
     case mixed
 
     var label: String {
+        let isFr = UserDefaults.standard.string(forKey: "sift.appLanguage") == "fr"
         switch self {
-        case .high: return "High Factuality"
-        case .mostlyFactual: return "Mostly Factual"
-        case .mixed: return "Mixed Factuality"
+        case .high: return isFr ? "Haute fiabilité" : "High Factuality"
+        case .mostlyFactual: return isFr ? "Plutôt factuel" : "Mostly Factual"
+        case .mixed: return isFr ? "Fiabilité mixte" : "Mixed Factuality"
         }
     }
 }
@@ -97,9 +100,10 @@ enum NewsCategory: String, Codable, CaseIterable, Identifiable, Hashable {
     var id: String { rawValue }
 
     var displayName: String {
+        let isFr = UserDefaults.standard.string(forKey: "sift.appLanguage") == "fr"
         switch self {
-        case .world: return "World"
-        case .business: return "Business"
+        case .world: return isFr ? "Monde" : "World"
+        case .business: return isFr ? "Éco" : "Business"
         case .tech: return "Tech"
         case .france: return "France"
         }

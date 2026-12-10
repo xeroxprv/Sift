@@ -361,7 +361,7 @@ struct StoryDetailView: View {
         return VStack(alignment: .leading, spacing: 15) {
             VStack(alignment: .leading, spacing: 7) {
                 HStack(spacing: 8) {
-                    Text("STORY BRIEF")
+                    Text(store.t("STORY BRIEF", "L’ESSENTIEL"))
                         .font(EditorialTheme.metaLabel())
                         .tracking(1.2)
                         .foregroundStyle(EditorialTheme.secondaryInk)
@@ -382,8 +382,8 @@ struct StoryDetailView: View {
 
                     Text(
                         effectiveBriefIsFullText
-                            ? "Real text · \(effectiveBriefSourceName)"
-                            : "Public excerpt · \(effectiveBriefSourceName) · Paywall"
+                            ? store.t("Real text · \(effectiveBriefSourceName)", "Texte intégral · \(effectiveBriefSourceName)")
+                            : store.t("Public excerpt · \(effectiveBriefSourceName) · Paywall", "Extrait public · \(effectiveBriefSourceName) · Abonnés")
                     )
                     .font(.system(size: 11.5, weight: .medium))
                     .foregroundStyle(EditorialTheme.secondaryInk)
@@ -582,7 +582,7 @@ struct StoryDetailView: View {
 
         return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
-                Text("ARTICLE STAND & PERSPECTIVES")
+                Text(store.t("ARTICLE STAND & PERSPECTIVES", "POSITIONNEMENT & PERSPECTIVES"))
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.2)
                     .foregroundStyle(EditorialTheme.secondaryInk)
@@ -634,11 +634,11 @@ struct StoryDetailView: View {
                     .overlay(EditorialTheme.hairline)
 
                 visionBlock(
-                    label: "LEFT",
+                    label: store.t("LEFT", "GAUCHE"),
                     outlets: leftOutlets,
                     color: EditorialTheme.biasLeft,
                     text: vision.leftVision,
-                    emptyNote: "No Left-leaning source in this cluster yet.",
+                    emptyNote: store.t("No Left-leaning source in this cluster yet.", "Aucune source de gauche dans ce regroupement."),
                     isPlacedHere: vision.placedBias.bucket == .left
                 )
 
@@ -646,11 +646,11 @@ struct StoryDetailView: View {
                     .overlay(EditorialTheme.hairline.opacity(0.7))
 
                 visionBlock(
-                    label: "CENTER",
+                    label: store.t("CENTER", "CENTRE"),
                     outlets: centerOutlets,
                     color: EditorialTheme.biasCenter,
                     text: vision.centerVision,
-                    emptyNote: "No Center source in this cluster yet.",
+                    emptyNote: store.t("No Center source in this cluster yet.", "Aucune source du centre dans ce regroupement."),
                     isPlacedHere: vision.placedBias.bucket == .center
                 )
 
@@ -658,11 +658,11 @@ struct StoryDetailView: View {
                     .overlay(EditorialTheme.hairline.opacity(0.7))
 
                 visionBlock(
-                    label: "RIGHT",
+                    label: store.t("RIGHT", "DROITE"),
                     outlets: rightOutlets,
                     color: EditorialTheme.biasRight,
                     text: vision.rightVision,
-                    emptyNote: "No Right-leaning source in this cluster yet.",
+                    emptyNote: store.t("No Right-leaning source in this cluster yet.", "Aucune source de droite dans ce regroupement."),
                     isPlacedHere: vision.placedBias.bucket == .right
                 )
             }
@@ -748,7 +748,7 @@ struct StoryDetailView: View {
     private var coverageSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("COVERAGE")
+                Text(store.t("COVERAGE", "COUVERTURE"))
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.2)
                     .foregroundStyle(EditorialTheme.secondaryInk)
@@ -756,7 +756,7 @@ struct StoryDetailView: View {
                 Spacer()
 
                 if story.biasBreakdown.totalSources >= 2 {
-                    Text("\(story.biasBreakdown.totalSources) outlets")
+                    Text("\(story.biasBreakdown.totalSources) \(store.t("outlets", "médias"))")
                         .font(EditorialTheme.caption())
                         .foregroundStyle(EditorialTheme.tertiaryInk)
                         .monospacedDigit()
@@ -776,7 +776,7 @@ struct StoryDetailView: View {
                             Image(systemName: "eye.slash")
                                 .font(.system(size: 11))
                                 .foregroundStyle(EditorialTheme.secondaryInk)
-                            Text("Coverage note: \(label)")
+                            Text("\(store.t("Coverage note:", "Note de couverture :")) \(label)")
                                 .font(EditorialTheme.caption())
                                 .foregroundStyle(EditorialTheme.secondaryInk)
                         }
@@ -809,7 +809,7 @@ struct StoryDetailView: View {
 
     private var allSourcesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("ALL SOURCES (\(story.articles.count))")
+            Text(store.t("ALL SOURCES (\(story.articles.count))", "TOUTES LES SOURCES (\(story.articles.count))"))
                 .font(EditorialTheme.metaLabel())
                 .tracking(1.2)
                 .foregroundStyle(EditorialTheme.secondaryInk)
@@ -917,7 +917,7 @@ struct StoryDetailView: View {
 
     private func storySoFarSection(timeline: [TimelineMilestone]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("STORY SO FAR")
+            Text(store.t("STORY SO FAR", "CHRONOLOGIE"))
                 .font(EditorialTheme.metaLabel())
                 .tracking(1.2)
                 .foregroundStyle(EditorialTheme.secondaryInk)
@@ -997,7 +997,7 @@ struct StoryDetailView: View {
 
     private func primarySourcesSection(items: [PrimarySourceItem]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("PRIMARY SOURCES & DOCUMENTS")
+            Text(store.t("PRIMARY SOURCES & DOCUMENTS", "SOURCES PRIMAIRES & DOCUMENTS"))
                 .font(EditorialTheme.metaLabel())
                 .tracking(1.2)
                 .foregroundStyle(EditorialTheme.secondaryInk)
@@ -1071,7 +1071,7 @@ struct StoryDetailView: View {
 
     private func framingComparisonSection(framing: FramingComparison) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("HOW WORDS SHIFT")
+            Text(store.t("HOW WORDS SHIFT", "GLISSEMENT DE VOCABULAIRE"))
                 .font(EditorialTheme.metaLabel())
                 .tracking(1.2)
                 .foregroundStyle(EditorialTheme.secondaryInk)
@@ -1121,7 +1121,7 @@ struct StoryDetailView: View {
                         if !item.highlightedTerms.isEmpty {
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 6) {
-                                    Text("Framing words:")
+                                    Text(store.t("Framing words:", "Mots de cadrage :"))
                                         .font(.system(size: 11))
                                         .foregroundStyle(EditorialTheme.tertiaryInk)
                                     ForEach(item.highlightedTerms, id: \.self) { term in
@@ -1157,12 +1157,12 @@ struct StoryDetailView: View {
     private func internationalLensSection(countries: [CountryPerspectiveItem]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("INTERNATIONAL LENS")
+                Text(store.t("INTERNATIONAL LENS", "REGARD INTERNATIONAL"))
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.2)
                     .foregroundStyle(EditorialTheme.secondaryInk)
                 Spacer()
-                Text("\(countries.count) countries")
+                Text("\(countries.count) \(store.t("countries", "pays"))")
                     .font(EditorialTheme.caption())
                     .foregroundStyle(EditorialTheme.tertiaryInk)
                     .monospacedDigit()
@@ -1648,6 +1648,7 @@ struct StoryDetailView: View {
 
 private struct ArticlePlacementTrack: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("sift.appLanguage") private var appLang: String = "en"
     let placedBias: BiasRating
     let leadOutletName: String
 
@@ -1658,7 +1659,7 @@ private struct ArticlePlacementTrack: View {
         let revealed = hasAppeared || reduceMotion
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("\(leadOutletName) Stand")
+                Text(appLang == "fr" ? "Position · \(leadOutletName)" : "\(leadOutletName) Stand")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(EditorialTheme.secondaryInk)
                 Spacer()
@@ -1692,11 +1693,11 @@ private struct ArticlePlacementTrack: View {
             }
 
             HStack {
-                Text("Left")
+                Text(appLang == "fr" ? "Gauche" : "Left")
                 Spacer()
-                Text("Center")
+                Text(appLang == "fr" ? "Centre" : "Center")
                 Spacer()
-                Text("Right")
+                Text(appLang == "fr" ? "Droite" : "Right")
             }
             .font(.system(size: 10, weight: .medium))
             .foregroundStyle(EditorialTheme.tertiaryInk)

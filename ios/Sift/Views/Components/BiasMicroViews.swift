@@ -54,6 +54,7 @@ struct MicroSpectrumBar: View {
 
 struct CoverageSpectrumBar: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("sift.appLanguage") private var appLang: String = "en"
     let leftShare: Double
     let centerShare: Double
     let rightShare: Double
@@ -109,11 +110,11 @@ struct CoverageSpectrumBar: View {
             }
 
             HStack {
-                SpectrumLegendItem(label: "Left", percent: leftShare, color: EditorialTheme.biasLeft)
+                SpectrumLegendItem(label: appLang == "fr" ? "Gauche" : "Left", percent: leftShare, color: EditorialTheme.biasLeft)
                 Spacer()
-                SpectrumLegendItem(label: "Center", percent: centerShare, color: EditorialTheme.biasCenter)
+                SpectrumLegendItem(label: appLang == "fr" ? "Centre" : "Center", percent: centerShare, color: EditorialTheme.biasCenter)
                 Spacer()
-                SpectrumLegendItem(label: "Right", percent: rightShare, color: EditorialTheme.biasRight)
+                SpectrumLegendItem(label: appLang == "fr" ? "Droite" : "Right", percent: rightShare, color: EditorialTheme.biasRight)
             }
         }
     }
@@ -137,6 +138,7 @@ private struct SpectrumLegendItem: View {
 }
 
 struct SubtleBiasTag: View {
+    @AppStorage("sift.appLanguage") private var appLang: String = "en"
     let bias: BiasRating
 
     var body: some View {
@@ -159,6 +161,7 @@ struct SubtleBiasTag: View {
 }
 
 struct FactualityBadge: View {
+    @AppStorage("sift.appLanguage") private var appLang: String = "en"
     let factuality: FactualityRating
 
     var body: some View {

@@ -98,13 +98,13 @@
               <circle cx="11" cy="11" r="7" />
               <line x1="16.5" y1="16.5" x2="21" y2="21" />
             </svg>
-            <input id="politics-search-input" type="search" placeholder="Search candidates or proposals…" autocomplete="off" />
+            <input id="politics-search-input" type="search" placeholder="Search candidates or proposals…" data-i18n-placeholder-en="Search candidates or proposals…" data-i18n-placeholder-fr="Chercher un candidat ou une mesure…" autocomplete="off" />
           </div>
           <button id="politics-saved-pill" class="politics-saved-pill" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
             </svg>
-            <span id="politics-saved-label">Saved</span>
+            <span id="politics-saved-label" data-i18n-en="Saved" data-i18n-fr="Enregistrés">Saved</span>
           </button>
         </div>
       </div>
@@ -295,24 +295,24 @@
             <div class="sheet-row">
               <span data-i18n-en="Appearance" data-i18n-fr="Apparence">Appearance</span>
               <select id="theme-select" class="theme-select">
-                <option value="auto">Auto</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
+                <option value="auto" data-i18n-en="Auto" data-i18n-fr="Auto">Auto</option>
+                <option value="light" data-i18n-en="Light" data-i18n-fr="Clair">Light</option>
+                <option value="dark" data-i18n-en="Dark" data-i18n-fr="Sombre">Dark</option>
               </select>
             </div>
             <div class="hairline-divider"></div>
             <button id="open-guide-from-settings" class="sheet-row action-row">
-              <span>Left, Center &amp; Right Guide</span>
+              <span data-i18n-en="Left, Center &amp; Right Guide" data-i18n-fr="Guide Gauche, Centre &amp; Droite">Left, Center &amp; Right Guide</span>
               <span class="chevron">›</span>
             </button>
             <div class="hairline-divider"></div>
             <button id="replay-onboarding-btn" type="button" class="sheet-row action-row">
-              <span>Replay Welcome Tour</span>
+              <span data-i18n-en="Replay Welcome Tour" data-i18n-fr="Revoir la présentation">Replay Welcome Tour</span>
               <span class="chevron">›</span>
             </button>
             <div class="hairline-divider"></div>
             <button id="open-history-from-settings" type="button" class="sheet-row action-row">
-              <span data-i18n-en="Update History · V1.5" data-i18n-fr="Historique des mises à jour · V1.5">Update History · V1.5</span>
+              <span data-i18n-en="Update History · V1.6" data-i18n-fr="Historique des mises à jour · V1.6">Update History · V1.6</span>
               <span class="chevron">›</span>
             </button>
             <div class="hairline-divider"></div>
@@ -322,15 +322,15 @@
             </button>
           </div>
 
-          <div id="settings-customize-section" class="sheet-group-label">FEED &amp; MORNING BRIEF</div>
+          <div id="settings-customize-section" class="sheet-group-label" data-i18n-en="FEED &amp; MORNING BRIEF" data-i18n-fr="FIL &amp; BRIEF DU MATIN">FEED &amp; MORNING BRIEF</div>
           <div class="sheet-card">
             <label class="sheet-row toggle-row">
-              <span>“For You” feed mode</span>
+              <span data-i18n-en="“For You” feed mode" data-i18n-fr="Mode « Pour vous »">“For You” feed mode</span>
               <input id="toggle-for-you" type="checkbox" />
             </label>
             <div class="hairline-divider"></div>
             <div class="sheet-row">
-              <span>Morning Brief length</span>
+              <span data-i18n-en="Morning Brief length" data-i18n-fr="Longueur du brief">Morning Brief length</span>
               <div class="stepper-control" aria-label="Morning Brief length">
                 <button id="brief-length-dec" class="stepper-btn" type="button" aria-label="Decrease brief length">−</button>
                 <span id="brief-length-val" class="stepper-val">5</span>
@@ -339,50 +339,50 @@
             </div>
             <div class="hairline-divider"></div>
             <div class="sheet-block">
-              <div class="sheet-block-label">Preferred topics</div>
+              <div class="sheet-block-label" data-i18n-en="Preferred topics" data-i18n-fr="Sujets favoris">Preferred topics</div>
               <div id="preferred-topics-chips" class="pref-chips-wrap"></div>
             </div>
             <div class="hairline-divider"></div>
             <div class="sheet-block">
-              <div class="sheet-block-label">Followed keywords</div>
+              <div class="sheet-block-label" data-i18n-en="Followed keywords" data-i18n-fr="Mots-clés suivis">Followed keywords</div>
               <div class="keyword-input-row">
-                <input id="followed-keyword-input" class="keyword-input" type="text" placeholder="e.g. AI, climate, EU" autocomplete="off" />
-                <button id="followed-keyword-add" class="keyword-add-btn" type="button">Add</button>
+                <input id="followed-keyword-input" class="keyword-input" type="text" placeholder="e.g. AI, climate, EU" data-i18n-placeholder-en="e.g. AI, climate, EU" data-i18n-placeholder-fr="ex. IA, climat, UE" autocomplete="off" />
+                <button id="followed-keyword-add" class="keyword-add-btn" type="button" data-i18n-en="Add" data-i18n-fr="Ajouter">Add</button>
               </div>
               <div id="followed-keywords-list" class="keyword-pills-wrap"></div>
             </div>
             <div class="hairline-divider"></div>
             <div class="sheet-block">
-              <div class="sheet-block-label">Muted keywords</div>
+              <div class="sheet-block-label" data-i18n-en="Muted keywords" data-i18n-fr="Mots-clés masqués">Muted keywords</div>
               <div class="keyword-input-row">
-                <input id="muted-keyword-input" class="keyword-input" type="text" placeholder="Hide stories matching…" autocomplete="off" />
-                <button id="muted-keyword-add" class="keyword-add-btn" type="button">Add</button>
+                <input id="muted-keyword-input" class="keyword-input" type="text" placeholder="Hide stories matching…" data-i18n-placeholder-en="Hide stories matching…" data-i18n-placeholder-fr="Masquer les articles contenant…" autocomplete="off" />
+                <button id="muted-keyword-add" class="keyword-add-btn" type="button" data-i18n-en="Add" data-i18n-fr="Ajouter">Add</button>
               </div>
               <div id="muted-keywords-list" class="keyword-pills-wrap"></div>
             </div>
           </div>
 
-          <div class="sheet-group-label">SHARE &amp; INSTALL</div>
+          <div class="sheet-group-label" data-i18n-en="SHARE &amp; INSTALL" data-i18n-fr="PARTAGER &amp; INSTALLER">SHARE &amp; INSTALL</div>
           <div class="sheet-card">
             <button id="share-app-btn" class="sheet-row action-row">
-              <span>Share Sift link with a friend</span>
+              <span data-i18n-en="Share Sift link with a friend" data-i18n-fr="Partager le lien Sift à un ami">Share Sift link with a friend</span>
               <span class="chevron">↗</span>
             </button>
             <div class="hairline-divider"></div>
-            <div class="sheet-note">
+            <div class="sheet-note" data-i18n-en="On iPhone Safari: tap Share → Add to Home Screen. On Android Chrome: tap ⋮ → Install app." data-i18n-fr="Sur iPhone Safari : touchez Partager → Sur l’écran d’accueil. Sur Android Chrome : touchez ⋮ → Installer l’application.">
               On iPhone Safari: tap <strong>Share</strong> → <strong>Add to Home Screen</strong>. On Android Chrome: tap <strong>⋮</strong> → <strong>Install app</strong>.
             </div>
           </div>
 
-          <div class="sheet-group-label">FEED STATUS</div>
+          <div class="sheet-group-label" data-i18n-en="FEED STATUS" data-i18n-fr="ÉTAT DU FIL">FEED STATUS</div>
           <div class="sheet-card">
             <div class="sheet-row">
-              <span>Stories loaded</span>
+              <span data-i18n-en="Stories loaded" data-i18n-fr="Articles chargés">Stories loaded</span>
               <span id="status-count" class="muted-val">0</span>
             </div>
             <div class="hairline-divider"></div>
             <div class="sheet-row">
-              <span>Last updated</span>
+              <span data-i18n-en="Last updated" data-i18n-fr="Dernière mise à jour">Last updated</span>
               <span id="status-updated" class="muted-val">—</span>
             </div>
           </div>
@@ -405,47 +405,47 @@
     <div id="guide-modal" class="sheet-backdrop hidden" aria-hidden="true">
       <div class="sheet-panel">
         <header class="sheet-header">
-          <h2>Editorial Lenses</h2>
-          <button id="guide-close" class="done-btn">Done</button>
+          <h2 data-i18n-en="Editorial Lenses" data-i18n-fr="Grilles de lecture">Editorial Lenses</h2>
+          <button id="guide-close" class="done-btn" data-i18n-en="Done" data-i18n-fr="OK">Done</button>
         </header>
         <div class="sheet-body guide-body">
           <div id="guide-story-context" class="guide-story-context hidden"></div>
           <div id="guide-methodology" class="lens-card guide-method-card"></div>
-          <h3 class="detail-headline">How Left, Center &amp; Right See the News</h3>
-          <p class="guide-intro">
+          <h3 class="detail-headline" data-i18n-en="How Left, Center &amp; Right See the News" data-i18n-fr="Comment la Gauche, le Centre et la Droite lisent l’actualité">How Left, Center &amp; Right See the News</h3>
+          <p class="guide-intro" data-i18n-en="News outlets rarely invent facts out of thin air—more often, they choose which facts to lead with, which values to prioritize, and which trade-offs matter most." data-i18n-fr="Les médias inventent rarement les faits : le plus souvent, ils choisissent quels faits mettre en avant, quelles valeurs prioriser et quels arbitrages souligner.">
             News outlets rarely invent facts out of thin air—more often, they choose which facts to lead with, which values to prioritize, and which trade-offs matter most.
           </p>
 
           <div class="lens-card">
             <div class="lens-bar left"></div>
             <div>
-              <h4>The Left</h4>
-              <div class="micro-head">CORE PRIORITIES</div>
-              <p>Social equality, public services, collective rights, consumer &amp; worker protections, environmental regulation.</p>
-              <div class="micro-head">TYPICAL FOCUS</div>
-              <p>Asks how a policy or event affects vulnerable groups, wages, civil liberties, or long-term systemic fairness.</p>
+              <h4 data-i18n-en="The Left" data-i18n-fr="La Gauche">The Left</h4>
+              <div class="micro-head" data-i18n-en="CORE PRIORITIES" data-i18n-fr="PRIORITÉS CLÉS">CORE PRIORITIES</div>
+              <p data-i18n-en="Social equality, public services, collective rights, consumer &amp; worker protections, environmental regulation." data-i18n-fr="Égalité sociale, services publics, droits collectifs, protection des salariés et régulation environnementale.">Social equality, public services, collective rights, consumer &amp; worker protections, environmental regulation.</p>
+              <div class="micro-head" data-i18n-en="TYPICAL FOCUS" data-i18n-fr="ANGLE TYPIQUE">TYPICAL FOCUS</div>
+              <p data-i18n-en="Asks how a policy or event affects vulnerable groups, wages, civil liberties, or long-term systemic fairness." data-i18n-fr="Examine l’impact d’une mesure sur les ménages modestes, les salaires, les libertés publiques ou la justice sociale.">Asks how a policy or event affects vulnerable groups, wages, civil liberties, or long-term systemic fairness.</p>
             </div>
           </div>
 
           <div class="lens-card">
             <div class="lens-bar center"></div>
             <div>
-              <h4>The Center</h4>
-              <div class="micro-head">CORE PRIORITIES</div>
-              <p>Institutional stability, rule of law, consensus facts, measurable trade-offs, diplomatic balance.</p>
-              <div class="micro-head">TYPICAL FOCUS</div>
-              <p>Emphasizes legal procedure, expert consensus, economic feasibility, and bridging competing viewpoints.</p>
+              <h4 data-i18n-en="The Center" data-i18n-fr="Le Centre">The Center</h4>
+              <div class="micro-head" data-i18n-en="CORE PRIORITIES" data-i18n-fr="PRIORITÉS CLÉS">CORE PRIORITIES</div>
+              <p data-i18n-en="Institutional stability, rule of law, consensus facts, measurable trade-offs, diplomatic balance." data-i18n-fr="Stabilité institutionnelle, État de droit, faits de consensus, arbitrages mesurables et équilibre diplomatique.">Institutional stability, rule of law, consensus facts, measurable trade-offs, diplomatic balance.</p>
+              <div class="micro-head" data-i18n-en="TYPICAL FOCUS" data-i18n-fr="ANGLE TYPIQUE">TYPICAL FOCUS</div>
+              <p data-i18n-en="Emphasizes legal procedure, expert consensus, economic feasibility, and bridging competing viewpoints." data-i18n-fr="Met l’accent sur le cadre légal, le consensus d’experts, la faisabilité économique et la synthèse des points de vue.">Emphasizes legal procedure, expert consensus, economic feasibility, and bridging competing viewpoints.</p>
             </div>
           </div>
 
           <div class="lens-card">
             <div class="lens-bar right"></div>
             <div>
-              <h4>The Right</h4>
-              <div class="micro-head">CORE PRIORITIES</div>
-              <p>Individual responsibility, fiscal discipline, free markets, public order, national sovereignty.</p>
-              <div class="micro-head">TYPICAL FOCUS</div>
-              <p>Asks whether a measure respects taxpayers, rewards initiative, preserves order, or expands state reach too far.</p>
+              <h4 data-i18n-en="The Right" data-i18n-fr="La Droite">The Right</h4>
+              <div class="micro-head" data-i18n-en="CORE PRIORITIES" data-i18n-fr="PRIORITÉS CLÉS">CORE PRIORITIES</div>
+              <p data-i18n-en="Individual responsibility, fiscal discipline, free markets, public order, national sovereignty." data-i18n-fr="Responsabilité individuelle, rigueur budgétaire, liberté d’entreprendre, ordre public et souveraineté nationale.">Individual responsibility, fiscal discipline, free markets, public order, national sovereignty.</p>
+              <div class="micro-head" data-i18n-en="TYPICAL FOCUS" data-i18n-fr="ANGLE TYPIQUE">TYPICAL FOCUS</div>
+              <p data-i18n-en="Asks whether a measure respects taxpayers, rewards initiative, preserves order, or expands state reach too far." data-i18n-fr="Interroge le coût pour le contribuable, l’incitation à l’initiative, le maintien de l’ordre ou le poids de l’État.">Asks whether a measure respects taxpayers, rewards initiative, preserves order, or expands state reach too far.</p>
             </div>
           </div>
         </div>
@@ -513,7 +513,7 @@
     <section id="onboarding-overlay" class="onboarding-overlay hidden" aria-hidden="true" aria-label="Welcome to Sift">
       <header class="onboarding-topbar">
         <span class="onboarding-wordmark">SIFT</span>
-        <button id="onboarding-skip" class="onboarding-skip-btn">Skip</button>
+        <button id="onboarding-skip" class="onboarding-skip-btn" data-i18n-en="Skip" data-i18n-fr="Passer">Skip</button>
       </header>
 
       <div class="onboarding-viewport">
@@ -528,8 +528,8 @@
                 <path d="M12 15h4" />
               </svg>
             </div>
-            <h2 class="onboarding-title">News &amp; Politics, Clarified</h2>
-            <p class="onboarding-desc">Sift is an independent news and French politics aggregator. Read verbatim journalism without ads, compare media framing, and explore 2027 party platforms backed by academic research.</p>
+            <h2 class="onboarding-title" data-i18n-en="News &amp; Politics, Clarified" data-i18n-fr="L’Actualité &amp; la Politique, Clarifiées">News &amp; Politics, Clarified</h2>
+            <p class="onboarding-desc" data-i18n-en="Sift is an independent news and French politics aggregator. Read verbatim journalism without ads, compare media framing, and explore 2027 party platforms backed by academic research." data-i18n-fr="Sift est un agrégateur indépendant d’actualités et de politique française. Lisez des articles complets sans pub, comparez le cadrage médiatique et explorez les programmes 2027 appuyés par la recherche académique.">Sift is an independent news and French politics aggregator. Read verbatim journalism without ads, compare media framing, and explore 2027 party platforms backed by academic research.</p>
             <div class="onboarding-preview">
               <div class="ob-route-row">
                 <span class="ob-outlet-name">Today · News Aggregator</span>
@@ -552,8 +552,8 @@
                 <path d="M10 6h8v4h-8V6Z" />
               </svg>
             </div>
-            <h2 class="onboarding-title">Real Full-Text Briefs</h2>
-            <p class="onboarding-desc">Verbatim journalist reporting from open-access sources—zero ads, zero AI filler.</p>
+            <h2 class="onboarding-title" data-i18n-en="Real Full-Text Briefs" data-i18n-fr="Articles Complets Sans Pub">Real Full-Text Briefs</h2>
+            <p class="onboarding-desc" data-i18n-en="Verbatim journalist reporting from open-access sources—zero ads, zero AI filler." data-i18n-fr="Le texte original des journalistes issu de sources ouvertes — zéro pub, zéro remplissage IA.">Verbatim journalist reporting from open-access sources—zero ads, zero AI filler.</p>
             <div class="onboarding-preview">
               <div class="ob-preview-pill free">✓ Real full text · The Conversation</div>
               <div class="ob-preview-headline">How European grids are adapting to record solar output</div>
@@ -581,8 +581,8 @@
                 <line x1="8" y1="21" x2="16" y2="21" />
               </svg>
             </div>
-            <h2 class="onboarding-title">Every Perspective</h2>
-            <p class="onboarding-desc">See where coverage sits across Left, Center &amp; Right, plus how language and national lenses shift.</p>
+            <h2 class="onboarding-title" data-i18n-en="Every Perspective" data-i18n-fr="Toutes les Perspectives">Every Perspective</h2>
+            <p class="onboarding-desc" data-i18n-en="See where coverage sits across Left, Center &amp; Right, plus how language and national lenses shift." data-i18n-fr="Visualisez l’équilibre Gauche, Centre &amp; Droite, ainsi que les différences de vocabulaire et d’angle international.">See where coverage sits across Left, Center &amp; Right, plus how language and national lenses shift.</p>
             <div class="onboarding-preview">
               <div class="ob-spectrum-head">
                 <span>COVERAGE SPECTRUM</span>
@@ -613,8 +613,8 @@
                 <path d="M7 11V7a5 5 0 0 1 9.9-1" />
               </svg>
             </div>
-            <h2 class="onboarding-title">Never Hit a Dead End</h2>
-            <p class="onboarding-desc">Clear Free &amp; Paywall badges route you in one tap to an open full-text sibling when available.</p>
+            <h2 class="onboarding-title" data-i18n-en="Never Hit a Dead End" data-i18n-fr="Contournez les Impasses Paywall">Never Hit a Dead End</h2>
+            <p class="onboarding-desc" data-i18n-en="Clear Free &amp; Paywall badges route you in one tap to an open full-text sibling when available." data-i18n-fr="Les badges Gratuit et Abonnés vous redirigent en un clic vers un article complet en accès libre sur le même sujet.">Clear Free &amp; Paywall badges route you in one tap to an open full-text sibling when available.</p>
             <div class="onboarding-preview">
               <div class="ob-route-row">
                 <span class="ob-outlet-name">Financial Times</span>
@@ -636,8 +636,8 @@
                 <path d="m9 9.5 2 2 4-4" />
               </svg>
             </div>
-            <h2 class="onboarding-title">Confront with Research</h2>
-            <p class="onboarding-desc">Test media claims on demand against peer-reviewed studies, meta-analyses &amp; scholarly books.</p>
+            <h2 class="onboarding-title" data-i18n-en="Confront with Research" data-i18n-fr="Confrontation à la Recherche">Confront with Research</h2>
+            <p class="onboarding-desc" data-i18n-en="Test media claims on demand against peer-reviewed studies, meta-analyses &amp; scholarly books." data-i18n-fr="Confrontez chaque sujet aux études évaluées par les pairs, méta-analyses et ouvrages académiques.">Test media claims on demand against peer-reviewed studies, meta-analyses &amp; scholarly books.</p>
             <div class="onboarding-preview">
               <div class="ob-verdict-pill">
                 <span class="bias-dot" style="background:currentColor;"></span>
@@ -669,8 +669,8 @@
                 <path d="M12 2 2 7h20L12 2Z" />
               </svg>
             </div>
-            <h2 class="onboarding-title">2027 Parties &amp; Platforms</h2>
-            <p class="onboarding-desc">Compare 15 French parties across 8 policy themes, inspect the interactive hemicycle, and read academic &amp; normative analyses on 509 measures.</p>
+            <h2 class="onboarding-title" data-i18n-en="2027 Parties &amp; Platforms" data-i18n-fr="Programmes &amp; Blind-Test 2027">2027 Parties &amp; Platforms</h2>
+            <p class="onboarding-desc" data-i18n-en="Compare 15 French parties across 8 policy themes, test your affinities blind, and read academic analyses on 509 measures." data-i18n-fr="Comparez 15 partis sur 8 thèmes, testez vos affinités à l’aveugle (Blind-Test) et lisez l’analyse académique de 509 mesures.">Compare 15 French parties across 8 policy themes, test your affinities blind, and read academic analyses on 509 measures.</p>
             <div class="onboarding-preview">
               <div class="ob-preview-tags">
                 <span class="ob-tag">NFP</span>
@@ -700,8 +700,8 @@
                 <path d="m19.07 4.93-1.41 1.41" />
               </svg>
             </div>
-            <h2 class="onboarding-title">5-Min Brief &amp; Live Search</h2>
-            <p class="onboarding-desc">Catch up on today’s 5 essential stories, or search any topic to build an instant live dossier.</p>
+            <h2 class="onboarding-title" data-i18n-en="5-Min Brief &amp; Live Search" data-i18n-fr="Brief 5 Min &amp; Recherche Directe">5-Min Brief &amp; Live Search</h2>
+            <p class="onboarding-desc" data-i18n-en="Catch up on today’s 5 essential stories, or search any topic to build an instant live dossier." data-i18n-fr="Lisez les 5 sujets essentiels du jour ou cherchez n’importe quel thème pour générer un dossier en direct.">Catch up on today’s 5 essential stories, or search any topic to build an instant live dossier.</p>
             <div class="onboarding-preview">
               <div class="ob-brief-mock">
                 <div class="ob-brief-top">
@@ -736,8 +736,8 @@
           <button class="onboarding-dot" data-dot="6" aria-label="Step 7 of 7"></button>
         </div>
         <div class="onboarding-actions">
-          <button id="onboarding-prev" type="button" class="onboarding-prev-btn" style="visibility:hidden;">Back</button>
-          <button id="onboarding-next" type="button" class="onboarding-next-btn">Next</button>
+          <button id="onboarding-prev" type="button" class="onboarding-prev-btn" style="visibility:hidden;" data-i18n-en="Back" data-i18n-fr="Retour">Back</button>
+          <button id="onboarding-next" type="button" class="onboarding-next-btn" data-i18n-en="Next" data-i18n-fr="Suivant">Next</button>
         </div>
       </footer>
     </section>

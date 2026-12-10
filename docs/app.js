@@ -12,7 +12,7 @@
     briefDate: "sift.pwa.briefDate.v1",
     briefReadIds: "sift.pwa.briefReadIds.v1",
     readIds: "sift.pwa.readStoryIds.v1",
-    whatsNewV15: "sift.pwa.seenUpdate.1.5.1",
+    whatsNewV15: "sift.pwa.seenUpdate.1.6.0",
     onboardingDone: "sift.pwa.onboardingDone.v1",
     politicsFr: "sift.pwa.politicsFr.v16",
     savedProposals: "sift.pwa.savedProposals.v1",
@@ -45,18 +45,55 @@
   };
 
   const BIAS_ORDER = ["left", "lean_left", "center", "lean_right", "right"];
-  const BIAS_LABELS = {
+  const BIAS_LABELS_EN = {
     left: "Left",
     lean_left: "Lean Left",
     center: "Center",
     lean_right: "Lean Right",
     right: "Right"
   };
-  const FACTUALITY_LABELS = {
+  const BIAS_LABELS_FR = {
+    left: "Gauche",
+    lean_left: "Centre-gauche",
+    center: "Centre",
+    lean_right: "Centre-droit",
+    right: "Droite"
+  };
+  const FACTUALITY_LABELS_EN = {
     high: "High Factuality",
     mostly_factual: "Mostly Factual",
     mixed: "Mixed Factuality"
   };
+  const FACTUALITY_LABELS_FR = {
+    high: "Haute fiabilité",
+    mostly_factual: "Plutôt factuel",
+    mixed: "Fiabilité mixte"
+  };
+  const BIAS_LABELS = new Proxy(BIAS_LABELS_EN, {
+    get(target, prop) {
+      const map = (typeof state !== "undefined" && state.settings?.language === "fr") ? BIAS_LABELS_FR : BIAS_LABELS_EN;
+      return prop in map ? map[prop] : target[prop];
+    }
+  });
+  const FACTUALITY_LABELS = new Proxy(FACTUALITY_LABELS_EN, {
+    get(target, prop) {
+      const map = (typeof state !== "undefined" && state.settings?.language === "fr") ? FACTUALITY_LABELS_FR : FACTUALITY_LABELS_EN;
+      return prop in map ? map[prop] : target[prop];
+    }
+  });
+
+  function localizeBlindspotLabel(lbl) {
+    if (!lbl) return "";
+    const s = String(lbl);
+    if (state.settings?.language !== "fr") return s;
+    return s
+      .replace(/Low Left Coverage/gi, "Faible couverture à gauche")
+      .replace(/Low Right Coverage/gi, "Faible couverture à droite")
+      .replace(/No Left Coverage/gi, "Aucune couverture à gauche")
+      .replace(/No Right Coverage/gi, "Aucune couverture à droite")
+      .replace(/Left Blindspot/gi, "Angle mort à gauche")
+      .replace(/Right Blindspot/gi, "Angle mort à droite");
+  }
 
   const state = {
     stories: [],
@@ -1838,10 +1875,11 @@
 
   function formatPublishedDate(iso) {
     const t = Date.parse(iso);
-    if (Number.isNaN(t)) return "Published recently";
+    if (Number.isNaN(t)) return tr("Published recently", "Publié récemment");
     const d = new Date(t);
-    const datePart = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-    const timePart = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    const loc = state.settings.language === "fr" ? "fr-FR" : "en-GB";
+    const datePart = d.toLocaleDateString(loc, { day: "numeric", month: "short", year: "numeric" });
+    const timePart = d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" });
     return `${datePart} · ${timePart}`;
   }
 
@@ -1859,7 +1897,8 @@
   }
 
   function formatTodayHeader() {
-    return new Date().toLocaleDateString("en-US", {
+    const loc = state.settings.language === "fr" ? "fr-FR" : "en-US";
+    return new Date().toLocaleDateString(loc, {
       weekday: "long",
       month: "short",
       day: "numeric"
@@ -2267,15 +2306,23 @@
     `;
   }
 
+  function localizeCategoryUpper(cat) {
+    const raw = String(cat || "world").toLowerCase();
+    if (state.settings?.language !== "fr") return raw.toUpperCase();
+    if (raw === "world") return "MONDE";
+    if (raw === "business") return "ÉCO";
+    return raw.toUpperCase();
+  }
+
   function renderStoryCardHTML(story, isHero = false, staggerIdx = -1) {
     const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
     const leadBias = story.leadSource?.bias || "center";
-    const cat = (story.category || "world").toUpperCase();
+    const cat = localizeCategoryUpper(story.category);
     const rel = relativeTime(story.publishedAt);
     const readMins = estimateReadMinutes(story);
     const isRead = isStoryRead(story.id);
     const blindspotTag = state.settings.showBiasInFeed && bd.isBlindspot
-      ? `<span class="dot-sep">·</span><span>BLINDSPOT</span>`
+      ? `<span class="dot-sep">·</span><span>${escapeHTML(tr("BLINDSPOT", "ANGLE MORT"))}</span>`
       : "";
 
     let biasIndicator = "";
@@ -2355,9 +2402,9 @@
 
   function getBriefEditionTitle() {
     const hr = new Date().getHours();
-    if (hr < 12) return "Morning Brief";
-    if (hr < 18) return "Afternoon Brief";
-    return "Evening Brief";
+    if (hr < 12) return tr("Morning Brief", "Brief du matin");
+    if (hr < 18) return tr("Afternoon Brief", "Brief de l’après-midi");
+    return tr("Evening Brief", "Brief du soir");
   }
 
   function getBriefStories() {
@@ -2533,12 +2580,15 @@
     document.getElementById("reading-balance-card").innerHTML = `
       <div class="surface-card">
         <div class="card-head-row">
-          <span class="section-title">YOUR READING BALANCE</span>
-          ${total > 0 ? `<button id="reset-balance-btn" class="text-link-btn">Reset</button>` : ""}
+          <span class="section-title">${escapeHTML(tr("YOUR READING BALANCE", "VOTRE DIÈTE MÉDIA"))}</span>
+          ${total > 0 ? `<button id="reset-balance-btn" class="text-link-btn">${escapeHTML(tr("Reset", "Réinitialiser"))}</button>` : ""}
         </div>
         ${total === 0 ? `
           <p style="margin:0;font-size:12.5px;color:var(--tertiary);">
-            Articles you open will quietly build your personal media spectrum here.
+            ${escapeHTML(tr(
+              "Articles you open will quietly build your personal media spectrum here.",
+              "Les articles que vous consultez construisent ici votre équilibre de lecture."
+            ))}
           </p>
         ` : `
           <div class="full-spectrum-bar" style="height:4px;">
@@ -2547,11 +2597,14 @@
             ${rb.right > 0 ? `<span class="bg-right" style="width:${rShare}%"></span>` : ""}
           </div>
           <div class="spectrum-legend">
-            <span class="legend-item"><span class="bias-dot bg-left"></span>Left ${lShare}%</span>
-            <span class="legend-item"><span class="bias-dot bg-center"></span>Center ${cShare}%</span>
-            <span class="legend-item"><span class="bias-dot bg-right"></span>Right ${rShare}%</span>
+            <span class="legend-item"><span class="bias-dot bg-left"></span>${escapeHTML(tr("Left", "Gauche"))} ${lShare}%</span>
+            <span class="legend-item"><span class="bias-dot bg-center"></span>${escapeHTML(tr("Center", "Centre"))} ${cShare}%</span>
+            <span class="legend-item"><span class="bias-dot bg-right"></span>${escapeHTML(tr("Right", "Droite"))} ${rShare}%</span>
           </div>
-          <div style="margin-top:8px;font-size:11px;color:var(--tertiary);">${total} ${total === 1 ? "article" : "articles"} read</div>
+          <div style="margin-top:8px;font-size:11px;color:var(--tertiary);">${escapeHTML(tr(
+            `${total} ${total === 1 ? "article" : "articles"} read`,
+            `${total} ${total === 1 ? "article lu" : "articles lus"}`
+          ))}</div>
         `}
       </div>
     `;
@@ -2560,8 +2613,8 @@
     if (!state.savedStories.length) {
       savedContainer.innerHTML = `
         <div class="empty-state">
-          <h3>No saved stories</h3>
-          <p>Bookmark stories from Today or Search to read them later.</p>
+          <h3>${escapeHTML(tr("No saved stories", "Aucun article enregistré"))}</h3>
+          <p>${escapeHTML(tr("Bookmark stories from Today or Search to read them later.", "Enregistrez des articles depuis À la une ou Recherche pour les lire plus tard."))}</p>
         </div>
       `;
     } else {
@@ -2570,17 +2623,16 @@
   }
 
   function renderSearch() {
-    const angles = ["All", "Left", "Center", "Right"];
+    const angles = [
+      { key: "All", label: tr("All", "Tout") },
+      { key: "Left", label: tr("Left", "Gauche") },
+      { key: "Center", label: tr("Center", "Centre") },
+      { key: "Right", label: tr("Right", "Droite") }
+    ];
     const searchPills = document.getElementById("search-pills");
-    if (!searchPills.children.length) {
-      searchPills.innerHTML = angles.map((a) => `
-        <button class="pill-btn ${state.searchAngle === a ? "active" : ""}" data-angle="${a}">${a}</button>
-      `).join("");
-    } else {
-      searchPills.querySelectorAll(".pill-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.angle === state.searchAngle);
-      });
-    }
+    searchPills.innerHTML = angles.map((a) => `
+      <button class="pill-btn ${state.searchAngle === a.key ? "active" : ""}" data-angle="${a.key}">${escapeHTML(a.label)}</button>
+    `).join("");
 
     const trimmedQ = state.searchQuery.trim();
     const q = trimmedQ.toLowerCase();
@@ -2613,14 +2665,17 @@
       html += `
         <div class="live-dossier-cta-card">
           <div class="live-dossier-cta-top">
-            <span>✦ ON-DEMAND WEB DOSSIER</span>
-            <span>${state.isGeneratingLive ? "Scanning press…" : "Instant"}</span>
+            <span>${escapeHTML(tr("✦ ON-DEMAND WEB DOSSIER", "✦ DOSSIER WEB À LA DEMANDE"))}</span>
+            <span>${escapeHTML(state.isGeneratingLive ? tr("Scanning press…", "Analyse en cours…") : tr("Instant", "Instantané"))}</span>
           </div>
-          <h3 class="live-dossier-title">Build Live Sift Brief for “${escapeHTML(trimmedQ)}”</h3>
-          <p class="live-dossier-sub">Scans global &amp; French press in real time to assemble the summary, Left/Center/Right stand, loaded-word framing, country lens &amp; primary sources.</p>
+          <h3 class="live-dossier-title">${escapeHTML(tr(`Build Live Sift Brief for “${trimmedQ}”`, `Créer un dossier Sift en direct sur « ${trimmedQ} »`))}</h3>
+          <p class="live-dossier-sub">${escapeHTML(tr(
+            "Scans global & French press in real time to assemble the summary, Left/Center/Right stand, loaded-word framing, country lens & primary sources.",
+            "Parcourt la presse française et internationale en direct pour assembler le résumé, l’équilibre Gauche/Centre/Droite, le cadrage et les sources primaires."
+          ))}</p>
           ${state.liveSearchError ? `<p class="live-dossier-err">${escapeHTML(state.liveSearchError)}</p>` : ""}
           <button id="live-search-trigger-btn" class="live-dossier-btn" ${state.isGeneratingLive ? "disabled" : ""}>
-            <span>${state.isGeneratingLive ? "Assembling live brief…" : "Generate Live Brief"}</span>
+            <span>${escapeHTML(state.isGeneratingLive ? tr("Assembling live brief…", "Création du dossier…") : tr("Generate Live Brief", "Générer le dossier en direct"))}</span>
             <span>→</span>
           </button>
         </div>
@@ -2628,22 +2683,28 @@
     }
 
     if (liveMatches.length) {
-      html += `<div class="live-subhead">RECENT LIVE DOSSIERS</div>`;
+      html += `<div class="live-subhead">${escapeHTML(tr("RECENT LIVE DOSSIERS", "DOSSIERS EN DIRECT RÉCENTS"))}</div>`;
       html += liveMatches.map((s) => renderStoryCardHTML(s, false) + `<div class="story-divider"></div>`).join("");
     }
 
     if (!results.length && !liveMatches.length && trimmedQ.length < 2) {
       html += `
         <div class="empty-state">
-          <h3>Search any topic</h3>
-          <p>Type any subject—even if it isn’t in today’s feed—to build a live Sift brief with bias, framing, and sources.</p>
+          <h3>${escapeHTML(tr("Search any topic", "Cherchez n’importe quel sujet"))}</h3>
+          <p>${escapeHTML(tr(
+            "Type any subject—even if it isn’t in today’s feed—to build a live Sift brief with bias, framing, and sources.",
+            "Saisissez un thème — même absent du fil du jour — pour consulter les archives ou générer un dossier en direct."
+          ))}</p>
         </div>
       `;
     } else if (!results.length && trimmedQ.length >= 2) {
       html += `
         <div class="empty-state" style="padding:36px 24px;">
-          <h3>Not in today’s edition</h3>
-          <p>Tap above to pull live press coverage and build an instant brief for “${escapeHTML(trimmedQ)}”.</p>
+          <h3>${escapeHTML(tr("Not in today’s edition", "Absent de l’édition du jour"))}</h3>
+          <p>${escapeHTML(tr(
+            `Tap above to pull live press coverage and build an instant brief for “${trimmedQ}”.`,
+            `Touchez le bouton ci-dessus pour analyser la presse en direct sur « ${trimmedQ} ».`
+          ))}</p>
         </div>
       `;
     } else {
@@ -2740,57 +2801,77 @@
     overstated: { en: "Media Claim Outpaces Evidence", fr: "Affirmation médiatique au-delà des preuves" }
   };
 
-  const TIER_BADGES = {
+  const TIER_BADGES_EN = {
     meta_analysis: "META-ANALYSIS",
     empirical_study: "PEER-REVIEWED STUDY",
     policy_report: "WORKING PAPER / REPORT",
     scholarly_book: "BOOK"
   };
+  const TIER_BADGES_FR = {
+    meta_analysis: "MÉTA-ANALYSE",
+    empirical_study: "ÉTUDE ÉVALUÉE PAR LES PAIRS",
+    policy_report: "RAPPORT / WORKING PAPER",
+    scholarly_book: "OUVRAGE"
+  };
+  const TIER_BADGES = new Proxy(TIER_BADGES_EN, {
+    get(target, prop) {
+      const map = (typeof state !== "undefined" && state.settings?.language === "fr") ? TIER_BADGES_FR : TIER_BADGES_EN;
+      return prop in map ? map[prop] : target[prop];
+    }
+  });
 
   function renderResearchInnerHTML(story, animateReport = false) {
     const report = state.researchCache[story.id] || null;
     const isLoading = state.researchLoadingId === story.id;
     const activeQuery = state.customResearchQuery || report?.researchQuery || buildAcademicQuery(story);
-    const isFr = story.region === "fr";
+    const uiFr = state.settings.language === "fr";
 
     const queryBarHTML = state.editingResearchQuery
       ? `
         <div class="research-query-edit">
-          <input id="research-query-input" class="research-query-input" type="text" value="${escapeHTML(activeQuery)}" placeholder="Academic topic keywords" />
-          <button id="research-run-btn" class="research-query-run" ${isLoading ? "disabled" : ""}>${isLoading ? "…" : "Run"}</button>
+          <input id="research-query-input" class="research-query-input" type="text" value="${escapeHTML(activeQuery)}" placeholder="${escapeHTML(tr("Academic topic keywords", "Mots-clés académiques"))}" />
+          <button id="research-run-btn" class="research-query-run" ${isLoading ? "disabled" : ""}>${isLoading ? "…" : escapeHTML(tr("Run", "Lancer"))}</button>
         </div>
       `
       : `
         <div class="research-query-bar">
-          <span class="research-query-text">Query: “${escapeHTML(activeQuery)}”</span>
-          <button id="research-refine-btn" class="text-link-btn" style="color:var(--secondary);">Refine query</button>
+          <span class="research-query-text">${escapeHTML(tr("Query:", "Requête :"))} “${escapeHTML(activeQuery)}”</span>
+          <button id="research-refine-btn" class="text-link-btn" style="color:var(--secondary);">${escapeHTML(tr("Refine query", "Affiner"))}</button>
         </div>
       `;
 
     if (!report) {
       return `
         <div class="section-header">
-          <span class="section-title">ACADEMIC &amp; EXPERT CONFRONTATION</span>
-          ${isLoading ? `<span style="font-size:11.5px;color:var(--tertiary);">Searching…</span>` : ""}
+          <span class="section-title">${escapeHTML(tr("ACADEMIC & EXPERT CONFRONTATION", "CONFRONTATION ACADÉMIQUE & EXPERTE"))}</span>
+          ${isLoading ? `<span style="font-size:11.5px;color:var(--tertiary);">${escapeHTML(tr("Searching…", "Recherche…"))}</span>` : ""}
         </div>
         <div class="surface-card">
-          <h3 class="research-card-title">Confront Media Stance with Research &amp; Books</h3>
-          <p class="research-card-sub">Searches peer-reviewed studies, meta-analyses, working papers &amp; books from economists, sociologists, and scientists—then compares their findings against this media coverage.</p>
+          <h3 class="research-card-title">${escapeHTML(tr("Confront Media Stance with Research & Books", "Confronter l’angle médiatique aux études & ouvrages"))}</h3>
+          <p class="research-card-sub">${escapeHTML(tr(
+            "Searches peer-reviewed studies, meta-analyses, working papers & books from economists, sociologists, and scientists—then compares their findings against this media coverage.",
+            "Interroge les études évaluées par les pairs, méta-analyses, rapports et ouvrages d’économistes, sociologues et chercheurs pour les confronter au traitement médiatique."
+          ))}</p>
           ${queryBarHTML}
           ${state.researchError ? `<p class="live-dossier-err" style="margin-bottom:8px;">${escapeHTML(state.researchError)}</p>` : ""}
           <button id="research-trigger-btn" class="live-dossier-btn" ${isLoading ? "disabled" : ""}>
-            <span>${isLoading ? "Searching OpenAlex &amp; Open Library…" : "Build Research Confrontation"}</span>
+            <span>${escapeHTML(isLoading ? tr("Searching OpenAlex & Open Library…", "Recherche OpenAlex & Open Library…") : tr("Build Research Confrontation", "Lancer la confrontation académique"))}</span>
             <span>→</span>
           </button>
         </div>
       `;
     }
 
-    const vLabel = VERDICT_LABELS[report.verdict]?.[isFr ? "fr" : "en"] || VERDICT_LABELS.nuanced.en;
+    const vLabel = VERDICT_LABELS[report.verdict]?.[uiFr ? "fr" : "en"] || VERDICT_LABELS.nuanced.en;
     const opts = ["All"];
     if (report.works.some((w) => w.tier === "meta_analysis")) opts.push("Meta-Analyses");
     for (const w of report.works) if (!opts.includes(w.discipline)) opts.push(w.discipline);
     if (report.works.some((w) => w.tier === "scholarly_book")) opts.push("Books");
+    const optLabels = {
+      All: tr("All", "Tout"),
+      "Meta-Analyses": tr("Meta-Analyses", "Méta-analyses"),
+      Books: tr("Books", "Ouvrages")
+    };
 
     const displayed = report.works.filter((w) => {
       if (state.researchFilter === "All") return true;
@@ -2801,8 +2882,8 @@
 
     return `
       <div class="section-header">
-        <span class="section-title">ACADEMIC &amp; EXPERT CONFRONTATION</span>
-        ${isLoading ? `<span style="font-size:11.5px;color:var(--tertiary);">Updating…</span>` : ""}
+        <span class="section-title">${escapeHTML(tr("ACADEMIC & EXPERT CONFRONTATION", "CONFRONTATION ACADÉMIQUE & EXPERTE"))}</span>
+        ${isLoading ? `<span style="font-size:11.5px;color:var(--tertiary);">${escapeHTML(tr("Updating…", "Mise à jour…"))}</span>` : ""}
       </div>
       <div class="surface-card${animateReport ? " research-report-enter" : ""}">
         <div class="research-verdict-row">
@@ -2810,11 +2891,11 @@
             <span class="bias-dot" style="background:currentColor;"></span>
             <span>${escapeHTML(vLabel)}</span>
           </span>
-          <span style="font-size:11.5px;color:var(--tertiary);">${report.works.length} works</span>
+          <span style="font-size:11.5px;color:var(--tertiary);">${report.works.length} ${escapeHTML(tr("works", "travaux"))}</span>
         </div>
         ${report.subjectLabel || report.coreQuestion ? `
           <div class="research-subject-block">
-            ${report.subjectLabel ? `<div class="research-subject-kicker">SUBJECT ANALYZED · ${escapeHTML(report.subjectLabel)}</div>` : ""}
+            ${report.subjectLabel ? `<div class="research-subject-kicker">${escapeHTML(tr("SUBJECT ANALYZED", "SUJET ANALYSÉ"))} · ${escapeHTML(report.subjectLabel)}</div>` : ""}
             ${report.coreQuestion ? `<p class="research-core-question">${escapeHTML(report.coreQuestion)}</p>` : ""}
           </div>
         ` : ""}
@@ -2822,18 +2903,18 @@
         ${state.researchError ? `<p class="live-dossier-err" style="margin-bottom:8px;">${escapeHTML(state.researchError)}</p>` : ""}
 
         <div class="confrontation-block">
-          <h4>MEDIA STANCE &amp; FRAMING</h4>
+          <h4>${escapeHTML(tr("MEDIA STANCE & FRAMING", "ANGLE & CADRAGE MÉDIATIQUE"))}</h4>
           <p>${escapeHTML(report.mediaStanceSummary)}</p>
         </div>
 
         <div class="confrontation-block">
-          <h4>WHAT STUDIES, REPORTS &amp; SCHOLARS SHOW</h4>
+          <h4>${escapeHTML(tr("WHAT STUDIES, REPORTS & SCHOLARS SHOW", "CE QUE MONTRENT LES ÉTUDES & CHERCHEURS"))}</h4>
           <p>${escapeHTML(report.researchConsensusSummary)}</p>
         </div>
 
         ${report.nuancesAndOmissions?.length ? `
           <div class="confrontation-block">
-            <h4>KEY NUANCES &amp; OMISSIONS</h4>
+            <h4>${escapeHTML(tr("KEY NUANCES & OMISSIONS", "NUANCES CLÉS & ANGLES MORTS"))}</h4>
             <ul class="nuance-list">
               ${report.nuancesAndOmissions.map((b) => `<li>${escapeHTML(b)}</li>`).join("")}
             </ul>
@@ -2843,7 +2924,7 @@
 
       <div class="pill-strip" style="padding:12px 0 4px;">
         ${opts.map((opt) => `
-          <button class="pill-btn ${state.researchFilter === opt ? "active" : ""}" data-research-filter="${escapeHTML(opt)}">${escapeHTML(opt)}</button>
+          <button class="pill-btn ${state.researchFilter === opt ? "active" : ""}" data-research-filter="${escapeHTML(opt)}">${escapeHTML(optLabels[opt] || opt)}</button>
         `).join("")}
       </div>
 
@@ -2851,21 +2932,21 @@
         ${displayed.map((w) => `
           <article class="study-card">
             <div class="study-badges">
-              <span class="study-tier-pill">${escapeHTML(TIER_BADGES[w.tier] || "STUDY")}</span>
+              <span class="study-tier-pill">${escapeHTML(TIER_BADGES[w.tier] || tr("STUDY", "ÉTUDE"))}</span>
               <span>${escapeHTML((w.discipline || "").toUpperCase())}</span>
-              ${w.citationCount > 0 ? `<span class="study-cites">Cited by ${w.citationCount}</span>` : ""}
+              ${w.citationCount > 0 ? `<span class="study-cites">${escapeHTML(tr(`Cited by ${w.citationCount}`, `Cité ${w.citationCount} fois`))}</span>` : ""}
             </div>
             <h4 class="study-title">${escapeHTML(w.title)}</h4>
             <div class="study-meta">${escapeHTML(w.authors)}${w.institution ? ` · ${escapeHTML(w.institution)}` : ""}${w.year ? ` · ${w.year}` : ""}</div>
             <p class="study-finding">${escapeHTML(w.keyFinding)}</p>
             <div class="study-actions">
               <a class="study-link-btn" href="${escapeHTML(w.url)}" target="_blank" rel="noopener">
-                <span>${w.tier === "scholarly_book" ? "Book Page" : "Original Study"}</span>
+                <span>${escapeHTML(w.tier === "scholarly_book" ? tr("Book Page", "Voir l’ouvrage") : tr("Original Study", "Étude originale"))}</span>
                 <span>↗</span>
               </a>
               ${w.pdfURL ? `
                 <a class="study-link-btn pdf" href="${escapeHTML(w.pdfURL)}" target="_blank" rel="noopener">
-                  <span>Open PDF</span>
+                  <span>${escapeHTML(tr("Open PDF", "Ouvrir le PDF"))}</span>
                   <span>↗</span>
                 </a>
               ` : ""}
@@ -2922,7 +3003,7 @@
         ? `· ${outlets.slice(0, 2).join(", ")}${outlets.length > 2 ? ` +${outlets.length - 2}` : ""}`
         : "";
       const leadTag = placedBucket === bucket
-        ? `<span class="lead-stand-tag" style="color:${color};background:color-mix(in srgb, ${color} 14%, transparent);">LEAD STAND</span>`
+        ? `<span class="lead-stand-tag" style="color:${color};background:color-mix(in srgb, ${color} 14%, transparent);">${escapeHTML(tr("LEAD STAND", "POSITION PRINCIPALE"))}</span>`
         : "";
 
       return `
@@ -2951,11 +3032,11 @@
           ${bd.rightShare > 0 ? `<span class="bg-right" style="width:${Math.max(4, Math.round(bd.rightShare * 100))}%"></span>` : ""}
         </div>
         <div class="spectrum-legend">
-          <span class="legend-item"><span class="bias-dot bg-left"></span>Left ${Math.round(bd.leftShare * 100)}%</span>
-          <span class="legend-item"><span class="bias-dot bg-center"></span>Center ${Math.round(bd.centerShare * 100)}%</span>
-          <span class="legend-item"><span class="bias-dot bg-right"></span>Right ${Math.round(bd.rightShare * 100)}%</span>
+          <span class="legend-item"><span class="bias-dot bg-left"></span>${escapeHTML(tr("Left", "Gauche"))} ${Math.round(bd.leftShare * 100)}%</span>
+          <span class="legend-item"><span class="bias-dot bg-center"></span>${escapeHTML(tr("Center", "Centre"))} ${Math.round(bd.centerShare * 100)}%</span>
+          <span class="legend-item"><span class="bias-dot bg-right"></span>${escapeHTML(tr("Right", "Droite"))} ${Math.round(bd.rightShare * 100)}%</span>
         </div>
-        ${bd.blindspotLabel ? `<div style="margin-top:10px;font-size:12px;color:var(--secondary);">Coverage note: ${escapeHTML(bd.blindspotLabel)}</div>` : ""}
+        ${bd.blindspotLabel ? `<div style="margin-top:10px;font-size:12px;color:var(--secondary);">${escapeHTML(tr("Coverage note:", "Note de couverture :"))} ${escapeHTML(localizeBlindspotLabel(bd.blindspotLabel))}</div>` : ""}
       `
       : `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -2973,7 +3054,7 @@
         <div class="hairline-divider"></div>
         <div class="section-block">
           <div class="section-header">
-            <span class="section-title">STORY SO FAR</span>
+            <span class="section-title">${escapeHTML(tr("STORY SO FAR", "CHRONOLOGIE"))}</span>
           </div>
           <div class="surface-card">
             <div class="timeline-list">
@@ -3008,7 +3089,7 @@
       ? `
         <div class="section-block" style="margin-top:8px;">
           <div class="section-header">
-            <span class="section-title">PRIMARY SOURCES &amp; DOCUMENTS</span>
+            <span class="section-title">${escapeHTML(tr("PRIMARY SOURCES & DOCUMENTS", "SOURCES PRIMAIRES & DOCUMENTS"))}</span>
           </div>
           <div class="surface-card" style="padding:4px 14px;">
             <div class="primary-source-list">
@@ -3037,7 +3118,7 @@
         <div class="hairline-divider"></div>
         <div id="sec-framing" class="section-block">
           <div class="section-header">
-            <span class="section-title">HOW WORDS SHIFT</span>
+            <span class="section-title">${escapeHTML(tr("HOW WORDS SHIFT", "GLISSEMENT DE VOCABULAIRE"))}</span>
           </div>
           <div class="surface-card">
             <p class="key-difference">${escapeHTML(framing.overview)}</p>
@@ -3055,7 +3136,7 @@
                   <p class="framing-quote">“${escapeHTML(it.quote)}”</p>
                   ${it.highlightedTerms && it.highlightedTerms.length ? `
                     <div class="framing-terms">
-                      <span>Framing words:</span>
+                      <span>${escapeHTML(tr("Framing words:", "Mots de cadrage :"))}</span>
                       ${it.highlightedTerms.map((term) => `
                         <span class="framing-term-pill" style="color:${biasColorVar(it.bias)};background:color-mix(in srgb, ${biasColorVar(it.bias)} 12%, transparent);">${escapeHTML(term)}</span>
                       `).join("")}
@@ -3077,8 +3158,8 @@
         <div class="hairline-divider"></div>
         <div class="section-block">
           <div class="section-header">
-            <span class="section-title">INTERNATIONAL LENS</span>
-            <span style="font-size:12px;color:var(--tertiary);">${countries.length} countries</span>
+            <span class="section-title">${escapeHTML(tr("INTERNATIONAL LENS", "REGARD INTERNATIONAL"))}</span>
+            <span style="font-size:12px;color:var(--tertiary);">${countries.length} ${escapeHTML(tr("countries", "pays"))}</span>
           </div>
           <div class="surface-card">
             <div class="country-lens-list">
@@ -3086,7 +3167,7 @@
                 <div class="country-lens-item">
                   <div class="country-head">
                     <span>${escapeHTML(c.flag)}</span>
-                    <span>${escapeHTML(c.country)} Press</span>
+                    <span>${escapeHTML(tr(`${c.country} Press`, `Presse · ${c.country}`))}</span>
                     <span class="country-outlets">· ${escapeHTML(c.outlets.slice(0, 2).join(", "))}${c.outlets.length > 2 ? ` +${c.outlets.length - 2}` : ""}</span>
                   </div>
                   <p class="country-summary">${escapeHTML(c.angleSummary)}</p>
@@ -3113,36 +3194,38 @@
     if (story.briefIsFullText === true) {
       briefAttributionHTML = `
         <div class="brief-attribution full-text">
-          <span>✓ Real full text${briefSource ? ` · ${escapeHTML(briefSource)}` : ""}</span>
+          <span>${escapeHTML(tr("✓ Real full text", "✓ Texte intégral"))}${briefSource ? ` · ${escapeHTML(briefSource)}` : ""}</span>
         </div>
       `;
     } else if (story.briefIsFullText === false || briefSourcePaywalled) {
-      const paywallSuffix = briefSourcePaywalled ? " (Paywall)" : "";
+      const paywallSuffix = briefSourcePaywalled ? tr(" (Paywall)", " (Abonnés)") : "";
       briefAttributionHTML = `
         <div class="brief-attribution excerpt${briefSourcePaywalled ? " paywalled" : ""}">
-          <span>Public excerpt${briefSource ? ` · ${escapeHTML(briefSource)}` : ""}${paywallSuffix}</span>
+          <span>${escapeHTML(tr("Public excerpt", "Extrait public"))}${briefSource ? ` · ${escapeHTML(briefSource)}` : ""}${escapeHTML(paywallSuffix)}</span>
         </div>
       `;
     }
 
     let readActionsHTML = "";
     if (leadIsPaywalled && hasDistinctFreeSibling) {
+      const freeOutletLabel = freeSourceName || tr("Free Outlet", "Source gratuite");
       readActionsHTML = `
         <a class="free-article-btn" href="${escapeHTML(freeUrl)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(freeBias)}">
-          <span>Read Free Full Article at ${escapeHTML(freeSourceName || "Free Outlet")}</span>
+          <span>${escapeHTML(tr(`Read Free Full Article at ${freeOutletLabel}`, `Lire l’article complet gratuit sur ${freeOutletLabel}`))}</span>
           <span>↗</span>
         </a>
         ${lead ? `
           <a class="read-original-btn" href="${escapeHTML(lead.url)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(lead.source?.bias || "center")}">
-            <span>Original at ${escapeHTML(lead.source?.name || "")} (Subscriber)</span>
+            <span>${escapeHTML(tr(`Original at ${lead.source?.name || ""} (Subscriber)`, `Article original sur ${lead.source?.name || ""} (Abonnés)`))}</span>
             <span>↗</span>
           </a>
         ` : ""}
       `;
     } else if (lead) {
+      const leadName = lead.source?.name || "";
       readActionsHTML = `
         <a class="read-original-btn" href="${escapeHTML(lead.url)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(lead.source?.bias || "center")}">
-          <span>${leadIsPaywalled ? `Original at ${escapeHTML(lead.source?.name || "")} (Subscriber)` : `Read full original at ${escapeHTML(lead.source?.name || "")}`}</span>
+          <span>${escapeHTML(leadIsPaywalled ? tr(`Original at ${leadName} (Subscriber)`, `Article original sur ${leadName} (Abonnés)`) : tr(`Read full original at ${leadName}`, `Lire l’original complet sur ${leadName}`))}</span>
           <span>↗</span>
         </a>
       `;
@@ -3152,7 +3235,7 @@
       ? `
         <div id="sec-sources" class="section-block">
           <div class="section-header">
-            <span class="section-title">ALL SOURCES (${articles.length})</span>
+            <span class="section-title">${escapeHTML(tr(`ALL SOURCES (${articles.length})`, `TOUTES LES SOURCES (${articles.length})`))}</span>
           </div>
           <div>
             ${articles.map((art) => {
@@ -3160,10 +3243,10 @@
               const artPaywalled = isArticlePaywalled(art);
               const artAccess = getArticleAccess(art);
               const accessPillHTML = artPaywalled
-                ? `<span class="access-pill paywall">PAYWALL</span>`
+                ? `<span class="access-pill paywall">${escapeHTML(tr("PAYWALL", "ABONNÉS"))}</span>`
                 : (artAccess === "metered"
-                  ? `<span class="access-pill metered">METERED</span>`
-                  : `<span class="access-pill free">FREE</span>`);
+                  ? `<span class="access-pill metered">${escapeHTML(tr("METERED", "LIMITÉ"))}</span>`
+                  : `<span class="access-pill free">${escapeHTML(tr("FREE", "GRATUIT"))}</span>`);
               return `
               <a class="source-row" href="${escapeHTML(art.url)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(art.source?.bias || "center")}">
                 <div style="min-width:0;flex:1;">
@@ -3216,8 +3299,8 @@
 
     container.innerHTML = `
       <div class="story-meta">
-        ${story.isLiveSearch ? `<span class="live-badge">LIVE DOSSIER</span>` : ""}
-        <span>${escapeHTML((story.category || "world").toUpperCase())}</span>
+        ${story.isLiveSearch ? `<span class="live-badge">${escapeHTML(tr("LIVE DOSSIER", "DOSSIER DIRECT"))}</span>` : ""}
+        <span>${escapeHTML(localizeCategoryUpper(story.category))}</span>
         <span class="dot-sep">·</span>
         <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
         <span class="dot-sep">·</span>
@@ -3242,7 +3325,7 @@
             ${paragraphs.slice(4).map((p) => `<p>${annotateGlossaryHTML(p)}</p>`).join("")}
           </div>
           <button id="brief-expand-btn" class="text-link-btn" data-extra-count="${paragraphs.length - 4}" style="display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:600;color:var(--accent-green,#1d8348);">
-            <span>Read full article (${paragraphs.length - 4} more paragraphs)</span>
+            <span>${escapeHTML(tr(`Read full article (${paragraphs.length - 4} more paragraphs)`, `Lire tout l’article (${paragraphs.length - 4} paragraphes de plus)`))}</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.25s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
         ` : ""}
@@ -3258,12 +3341,12 @@
 
       <div id="sec-perspectives" class="section-block">
         <div class="section-header">
-          <span class="section-title">ARTICLE STAND &amp; PERSPECTIVES</span>
-          <button id="detail-guide-btn" class="text-link-btn" style="color:var(--secondary);">ⓘ Guide</button>
+          <span class="section-title">${escapeHTML(tr("ARTICLE STAND & PERSPECTIVES", "POSITIONNEMENT & PERSPECTIVES"))}</span>
+          <button id="detail-guide-btn" class="text-link-btn" style="color:var(--secondary);">ⓘ ${escapeHTML(tr("Guide", "Guide"))}</button>
         </div>
         <div class="surface-card">
           <div class="placement-header">
-            <span>${escapeHTML(story.leadSource?.name || "")} Stand</span>
+            <span>${escapeHTML(tr(`${story.leadSource?.name || ""} Stand`, `Position · ${story.leadSource?.name || ""}`))}</span>
             <span class="subtle-pill"><span class="bias-dot" style="background:${biasColorVar(placedBias)}"></span>${escapeHTML(BIAS_LABELS[placedBias] || "Center")}</span>
           </div>
           <div class="placement-track">
@@ -3273,15 +3356,15 @@
             }).join("")}
           </div>
           <div class="placement-labels">
-            <span>Left</span><span>Center</span><span>Right</span>
+            <span>${escapeHTML(tr("Left", "Gauche"))}</span><span>${escapeHTML(tr("Center", "Centre"))}</span><span>${escapeHTML(tr("Right", "Droite"))}</span>
           </div>
 
           <p class="key-difference">${escapeHTML(vc.keyDifference || "")}</p>
 
           <div class="vision-blocks">
-            ${renderVisionBlock("LEFT", "left", vc.leftVision, "No Left-leaning source in this cluster yet.")}
-            ${renderVisionBlock("CENTER", "center", vc.centerVision, "No Center source in this cluster yet.")}
-            ${renderVisionBlock("RIGHT", "right", vc.rightVision, "No Right-leaning source in this cluster yet.")}
+            ${renderVisionBlock(tr("LEFT", "GAUCHE"), "left", vc.leftVision, tr("No Left-leaning source in this cluster yet.", "Aucune source de gauche dans ce regroupement."))}
+            ${renderVisionBlock(tr("CENTER", "CENTRE"), "center", vc.centerVision, tr("No Center source in this cluster yet.", "Aucune source du centre dans ce regroupement."))}
+            ${renderVisionBlock(tr("RIGHT", "DROITE"), "right", vc.rightVision, tr("No Right-leaning source in this cluster yet.", "Aucune source de droite dans ce regroupement."))}
           </div>
         </div>
       </div>
@@ -3302,8 +3385,8 @@
 
       <div class="section-block">
         <div class="section-header">
-          <span class="section-title">COVERAGE</span>
-          ${bd.totalSources >= 2 ? `<span style="font-size:12px;color:var(--tertiary);">${bd.totalSources} outlets</span>` : ""}
+          <span class="section-title">${escapeHTML(tr("COVERAGE", "COUVERTURE"))}</span>
+          ${bd.totalSources >= 2 ? `<span style="font-size:12px;color:var(--tertiary);">${bd.totalSources} ${escapeHTML(tr("outlets", "médias"))}</span>` : ""}
         </div>
         <div class="surface-card">${coverageHTML}</div>
       </div>
@@ -3313,7 +3396,7 @@
       <div class="hairline-divider"></div>
       <div style="padding:8px 0 18px;">
         <button id="story-feedback-btn" type="button" class="text-link-btn" style="color:var(--secondary);font-size:12.5px;">
-          💬 Report an issue or send feedback on this story
+          ${escapeHTML(tr("💬 Report an issue or send feedback on this story", "💬 Signaler une erreur ou donner un avis sur cet article"))}
         </button>
       </div>
     `;
@@ -3411,7 +3494,7 @@
     body.innerHTML = `
       <div class="brief-page-content ${dirClass}">
         <div class="story-meta">
-          <span>${escapeHTML((story.category || "world").toUpperCase())}</span>
+          <span>${escapeHTML(localizeCategoryUpper(story.category))}</span>
           <span class="dot-sep">·</span>
           <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
         </div>
@@ -5255,7 +5338,7 @@
           const label = expandBtn.querySelector("span");
           const icon = expandBtn.querySelector("svg");
           const count = expandBtn.dataset.extraCount || "";
-          if (label) label.textContent = opening ? "Show less" : `Read full article (${count} more paragraphs)`;
+          if (label) label.textContent = opening ? tr("Show less", "Réduire") : tr(`Read full article (${count} more paragraphs)`, `Lire tout l’article (${count} paragraphes de plus)`);
           if (icon) icon.style.transform = opening ? "rotate(180deg)" : "rotate(0deg)";
         }
       }
@@ -5539,10 +5622,10 @@
     const mutedList = document.getElementById("muted-keywords-list");
 
     const TOPIC_OPTIONS = [
-      { key: "world", label: "World" },
-      { key: "business", label: "Business" },
-      { key: "tech", label: "Tech" },
-      { key: "france", label: "France" }
+      { key: "world", en: "World", fr: "Monde" },
+      { key: "business", en: "Business", fr: "Éco" },
+      { key: "tech", en: "Tech", fr: "Tech" },
+      { key: "france", en: "France", fr: "France" }
     ];
 
     function renderCustomizationSettings() {
@@ -5560,7 +5643,7 @@
       if (prefTopicsWrap) {
         prefTopicsWrap.innerHTML = TOPIC_OPTIONS.map((t) => {
           const active = prefs.includes(t.key);
-          return `<button class="pref-chip ${active ? "active" : ""}" type="button" data-pref-topic="${t.key}">${escapeHTML(t.label)}</button>`;
+          return `<button class="pref-chip ${active ? "active" : ""}" type="button" data-pref-topic="${t.key}">${escapeHTML(tr(t.en, t.fr))}</button>`;
         }).join("");
       }
       if (followedList) {
@@ -5621,7 +5704,10 @@
         state.settings.language = languageSelect.value === "fr" ? "fr" : "en";
         saveJSON(STORAGE_KEYS.settings, state.settings);
         applyLanguage();
+        renderCustomizationSettings();
         renderAll();
+        if (state.activeStoryId) openStory(state.activeStoryId, false);
+        if (state.activeProposal) renderProposalDetail(state.activeProposal.partyId, state.activeProposal.proposalId);
       });
     }
     applyLanguage();
@@ -6089,9 +6175,41 @@
   let historyIndex = 0;
   const UPDATE_RELEASES = [
     {
+      version: "V1.6",
+      kickerEn: "V1.6 · LATEST UPDATE",
+      kickerFr: "V1.6 · DERNIÈRE MISE À JOUR",
+      titleEn: "News ↔ 2027 Politics Bridge & Blind-Test",
+      titleFr: "Pont Actualités ↔ Politique 2027 & Blind-Test",
+      subtitleEn: "Live news stories now connect directly to 2027 candidate proposals, alongside a blind policy quiz, media ownership cards, and full French UI.",
+      subtitleFr: "Chaque sujet d’actualité est désormais relié aux propositions 2027 des candidats, avec un Blind-Test à l’aveugle, des fiches actionnariat média et une interface 100 % en français.",
+      items: [
+        {
+          badge: "01",
+          titleEn: "Live News ↔ 2027 Proposals",
+          titleFr: "Lien direct Actualités ↔ Programmes 2027",
+          descEn: "Policy news stories automatically surface contrasting 2027 measures across parties—and proposals link back to live news.",
+          descFr: "Les articles politiques et économiques affichent les mesures 2027 des candidats sur le même thème — et inversement."
+        },
+        {
+          badge: "02",
+          titleEn: "Blind-Test Quiz & Media Transparency",
+          titleFr: "Blind-Test 2027 & Actionnariat Média",
+          descEn: "Vote blind on 10 concrete 2027 measures without party labels, and tap any outlet to inspect its shareholders and coverage.",
+          descFr: "Votez à l’aveugle sur 10 mesures 2027 sans étiquette partisane, et touchez un média pour voir son actionnaire et ses sujets."
+        },
+        {
+          badge: "03",
+          titleEn: "Blindspots, Archive Search & Harmonized FR UI",
+          titleFr: "Angles morts, Archives 14j & Interface FR complète",
+          descEn: "Dedicated Blindspots filter, reading-balance nudge, 14-day archive search, and complete French/English UI parity.",
+          descFr: "Filtre Angles morts, bilan de diète média, recherche dans les archives 14 jours et interface entièrement traduite."
+        }
+      ]
+    },
+    {
       version: "V1.5",
-      kickerEn: "V1.5 · LATEST UPDATE",
-      kickerFr: "V1.5 · DERNIÈRE MISE À JOUR",
+      kickerEn: "V1.5 · UPDATE",
+      kickerFr: "V1.5 · MISE À JOUR",
       titleEn: "Votons 2027 & Academic Analysis",
       titleFr: "Votons 2027 & Analyse Académique",
       subtitleEn: "15 parties, 509 full measures across 8 exact categories, with pre-computed academic & normative analysis.",
@@ -6618,7 +6736,7 @@
     if (!delivered) {
       const prefix = `[${feedbackState.category.toUpperCase()}]`;
       const issueTitle = title ? `${prefix} ${title}` : `${prefix} ${message.slice(0, 64)}`;
-      const bodyLines = [message, "", "---", "Platform: PWA 1.5"];
+      const bodyLines = [message, "", "---", "Platform: PWA 1.6"];
       if (feedbackState.context) {
         bodyLines.push(`Context: ${feedbackState.context.type} — ${feedbackState.context.title} (${feedbackState.context.id})`);
       }
