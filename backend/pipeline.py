@@ -2130,8 +2130,8 @@ def _select_resume_paragraphs(
     candidates: list[str],
     title: str,
     lead_summary: str,
-    max_paragraphs: int = 8,
-    max_chars: int = 2800,
+    max_paragraphs: int = 28,
+    max_chars: int = 10000,
 ) -> list[str]:
     unique: list[str] = []
     seen_sigs: set[str] = set()
@@ -2225,7 +2225,7 @@ def populate_story_resumes(
         needs_hd_image = _looks_low_res_url(story.get("imageUrl"))
 
         if not has_rich_free_rss:
-            for art in direct_candidates[:2]:
+            for art in direct_candidates[:3]:
                 planned.append((art["url"], art["source"].get("access", "free")))
                 seen_urls.add(art["url"])
         elif needs_hd_image and direct_candidates:
@@ -2344,9 +2344,12 @@ def populate_story_resumes(
 
         if open_full_candidates:
             best_art = min(open_full_candidates, key=brief_candidate_rank)
-            story["resume"] = paras_by_article_id[best_art["id"]]
+            chosen_resume = paras_by_article_id[best_art["id"]]
+            story["resume"] = chosen_resume
             story["briefSourceName"] = best_art["source"]["name"]
-            story["briefIsFullText"] = True
+            story["briefIsFullText"] = (
+                len(chosen_resume) >= 3 and sum(len(p) for p in chosen_resume) >= 600
+            )
         else:
             # Paywalled preview or short public excerpt only (never bypass paywalls)
             excerpt_candidates = sorted(
