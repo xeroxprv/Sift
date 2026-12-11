@@ -2,8 +2,13 @@ name: Update Sift News Feed
 
 on:
   schedule:
-    # 6x/day Paris time (~07:17, 10:17, 12:17, 15:17, 18:17, 20:17 CET; off-minute :17 avoids :00 congestion)
-    - cron: "17 6,9,11,14,17,19 * * *"
+    # 6x/day Paris time (~07:23, 10:23, 12:23, 15:23, 18:23, 20:23 CET) as explicit entries for GitHub cron reliability
+    - cron: "23 6 * * *"
+    - cron: "23 9 * * *"
+    - cron: "23 11 * * *"
+    - cron: "23 14 * * *"
+    - cron: "23 17 * * *"
+    - cron: "23 19 * * *"
   workflow_dispatch:
 
 permissions:

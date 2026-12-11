@@ -1,5 +1,5 @@
-const SHELL_CACHE = "sift-shell-v51";
-const DATA_CACHE = "sift-data-v1";
+const SHELL_CACHE = "sift-shell-v52";
+const DATA_CACHE = "sift-data-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -39,18 +39,17 @@ self.addEventListener("fetch", (event) => {
 
   const isDataAsset = DATA_PATHS.some((p) => url.pathname.endsWith(p));
   if (isDataAsset) {
+    const cleanKey = new Request(url.origin + url.pathname);
     event.respondWith(
-      caches.open(DATA_CACHE).then((cache) =>
-        cache.match(event.request).then((cached) => {
-          const networkPromise = fetch(event.request)
-            .then((res) => {
-              if (res && res.ok) cache.put(event.request, res.clone());
-              return res;
-            })
-            .catch(() => cached);
-          return cached || networkPromise;
+      fetch(event.request)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(DATA_CACHE).then((cache) => cache.put(cleanKey, copy));
+          }
+          return res;
         })
-      )
+        .catch(() => caches.open(DATA_CACHE).then((cache) => cache.match(cleanKey)))
     );
     return;
   }
