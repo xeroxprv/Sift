@@ -10,6 +10,15 @@ on:
     - cron: "23 17 * * *"
     - cron: "23 19 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Force run even if feed was updated < 75 min ago"
+        required: false
+        default: "false"
+
+concurrency:
+  group: update-feed
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -21,12 +30,48 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check feed freshness (prevent duplicate spend)
+        id: freshness
+        env:
+          FORCE_RUN: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          out = os.environ["GITHUB_OUTPUT"]
+          if os.environ.get("FORCE_RUN") == "true":
+              Path(out).write_text("should_run=true\n", encoding="utf-8")
+              print("[info] Forced run requested.")
+              raise SystemExit(0)
+
+          p = Path("docs/feed.json")
+          should_run = True
+          if p.exists():
+              try:
+                  gen = json.loads(p.read_text(encoding="utf-8")).get("generatedAt", "")
+                  dt = datetime.strptime(gen, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                  age_min = (datetime.now(timezone.utc) - dt).total_seconds() / 60.0
+                  if age_min < 75:
+                      should_run = False
+                      print(f"[info] Feed already updated {age_min:.1f} min ago (< 75 min); skipping duplicate run.")
+                  else:
+                      print(f"[info] Feed is {age_min:.1f} min old; proceeding with update.")
+              except Exception as exc:
+                  print(f"[warn] Could not parse generatedAt ({exc}); proceeding.")
+          with open(out, "a", encoding="utf-8") as fh:
+              fh.write(f"should_run={'true' if should_run else 'false'}\n")
+          PY
+
       - name: Set up uv
+        if: steps.freshness.outputs.should_run == 'true'
         uses: astral-sh/setup-uv@v4
         with:
           python-version: "3.12"
 
       - name: Run Sift news pipeline
+        if: steps.freshness.outputs.should_run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SIFT_GEMINI_MODEL: ${{ vars.SIFT_GEMINI_MODEL }}
@@ -37,6 +82,7 @@ jobs:
           cp docs/feed.json ios/Sift/Resources/seed_feed.json
 
       - name: Commit updated feed
+        if: steps.freshness.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -184,3 +184,51 @@ function doGet() {
     dailySeries,
   });
 }
+
+
+// ==================== 24/7 RELIABLE GITHUB FEED TRIGGERS ($0 GOOGLE CLOUD) ====================
+// Optional setup (works 24/7 even when your Mac is off):
+// 1. In Apps Script -> Project Settings -> Script Properties, add:
+//      GITHUB_PAT = <fine-grained GitHub PAT with Actions: Read & Write on xeroxprv/Sift>
+// 2. Run installFeedTriggers() once from the Apps Script editor.
+
+function triggerSiftFeed() {
+  const token = PropertiesService.getScriptProperties().getProperty("GITHUB_PAT");
+  if (!token) {
+    Logger.log("GITHUB_PAT not set in Script Properties; skipping dispatch.");
+    return;
+  }
+  const url = "https://api.github.com/repos/xeroxprv/Sift/actions/workflows/update_feed.yml/dispatches";
+  const res = UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    headers: {
+      Authorization: "Bearer " + token,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+    },
+    payload: JSON.stringify({ ref: "main", inputs: { force: "false" } }),
+    muteHttpExceptions: true,
+  });
+  Logger.log("GitHub dispatch status: " + res.getResponseCode());
+}
+
+function installFeedTriggers() {
+  // Remove previous triggerSiftFeed triggers to avoid duplicates
+  ScriptApp.getProjectTriggers().forEach((t) => {
+    if (t.getHandlerFunction() === "triggerSiftFeed") {
+      ScriptApp.deleteTrigger(t);
+    }
+  });
+  // 6 daily triggers in script timezone (Europe/Paris: 07h, 10h, 12h, 15h, 18h, 20h)
+  const hours = [7, 10, 12, 15, 18, 20];
+  hours.forEach((h) => {
+    ScriptApp.newTrigger("triggerSiftFeed")
+      .timeBased()
+      .everyDays(1)
+      .atHour(h)
+      .nearMinute(23)
+      .create();
+  });
+  Logger.log("Installed 6 daily Sift feed triggers at hours: " + hours.join(", "));
+}
