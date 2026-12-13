@@ -2607,10 +2607,13 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
         tag.decompose()
 
     for tag in list(soup.find_all(True)):
+        if getattr(tag, "decomposed", False) or getattr(tag, "attrs", None) is None:
+            continue
         if tag.name in ("html", "body", "main", "article"):
             continue
-        cls = " ".join(tag.get("class") or []) if isinstance(tag.get("class"), list) else str(tag.get("class") or "")
-        tid = str(tag.get("id") or "")
+        cls_val = tag.attrs.get("class")
+        cls = " ".join(cls_val) if isinstance(cls_val, list) else str(cls_val or "")
+        tid = str(tag.attrs.get("id") or "")
         if (cls and _NOISY_NODE_RE.search(cls)) or (tid and _NOISY_NODE_RE.search(tid)):
             tag.decompose()
 
