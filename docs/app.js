@@ -3546,57 +3546,167 @@
     "avec", "dans", "pour", "plus", "sous", "vers", "sans", "entre", "cette", "leur", "leurs",
     "tout", "tous", "toute", "toutes", "apres", "avant", "contre", "etre", "avoir", "faire",
     "comme", "mais", "donc", "alors", "aussi", "meme", "france", "francais", "francaise",
-    "pays", "etat", "gouvernement", "projet", "mesure", "programme", "candidat", "parti",
+    "pays", "etat", "gouvernement", "projet", "mesure", "mesures", "programme", "candidat", "parti",
+    "place", "mettre", "mise", "points", "point", "maitrise", "maitriser", "premier", "premiere",
+    "nouvelle", "nouveau", "nouveaux", "grand", "grande", "grands", "partout", "former",
+    "publique", "public", "publics", "publiques", "nationale", "national", "conseil",
+    "pouvoir", "achat", "societe", "environ", "actuellement", "trois", "rendre", "adopter",
+    "secteur", "secteurs", "prive", "accord", "ministre", "notre", "moyens", "aucune",
+    "choisi", "porter", "passant", "facilitant", "davantage", "confiance", "global", "zones",
+    "enquete", "controle", "identite", "interdiction", "interdire", "suspendu", "administration",
+    "ouverte", "politique", "republique", "presidentielle", "campagne", "sondage", "sondages",
+    "meeting", "militants", "annee", "annees", "depuis", "selon", "autres", "autre",
     "with", "from", "that", "this", "have", "will", "into", "over", "after", "before", "about",
     "their", "they", "them", "been", "more", "most", "some", "what", "when", "where", "which",
     "french", "government", "policy", "minister", "president", "year", "years", "new"
   ]);
-  const HIGH_SIGNAL_POLICY_TERMS = new Set([
-    "smic", "retraite", "retraites", "nucleaire", "oqtf", "immigration", "asile", "frontiere",
-    "frontieres", "impot", "impots", "ifi", "isf", "csg", "tva", "plf", "budget", "deficit",
-    "dette", "mercosur", "agriculteurs", "agriculture", "ecole", "enseignants", "hopital",
-    "sante", "logement", "loyers", "dpe", "zfe", "climat", "carbone", "police", "prison",
-    "justice", "ric", "referendum", "otan", "defense", "armee", "ukraine", "europe", "bce",
-    "inflation", "salaires", "pouvoir", "rsa", "chomage", "energie", "electricite"
-  ]);
 
-  function tokenizeForBridge(text) {
-    const norm = String(text || "")
+  const NON_POLICY_STORY_RE = /\b(ligue [12]|champions league|premier league|bundesliga|serie a|liga|top 14|roland-garros|tour de france|grand prix|formule 1|nba|nfl|nhl|mlb|mercato|stade rennais|psg|olympique|fc [a-z]+|championnat|coupe de france|coupe d'europe|victoire .{0,30} face a|defaite .{0,30} face a|match nul|buteur|entraineur|ballon d'or|drummer|guitarist|singer|actor|actress|acteur|actrice|chanteur|chanteuse|rappeur|box-office|festival de cannes|bande-annonce|sur france [2345]|serie documentaire|dies at \d+|dead at \d+|decede a (?:l'age de )?\d+|meurt a \d+|mort de l'acteur|mort du chanteur|disparition de [a-z]+ [a-z]+|evasion .{0,35} prison de|embarque clandestinement)\b/;
+  const POLICY_BILL_EXCEPTION_RE = /\b(projet de loi|proposition de loi|assemblee nationale|ministre des sports)\b/;
+  const FR_EU_SCOPE_RE = /\b(france|francais|francaise|paris|gouvernement|assemblee nationale|senat|matignon|elysee|macron|attal|le pen|bardella|melenchon|glucksmann|retailleau|philippe|lisnard|ruffin|tondelier|roussel|zemmour|bertrand|villepin|cazeneuve|union europeenne|europeen|europeenne|bruxelles|commission europeenne|zone euro|bce|schengen|49\.3|mayotte)\b/;
+  const PARTY_LEADER_STRIP_RE = /dans le programme de [^,]+,|nouvelle energie|place publique|lutte ouvriere|france insoumise|rassemblement national|debout la france|nous france|la convention|france humaniste|les ecologistes|renaissance|horizons|reconquete|gabriel attal|david lisnard|marine le pen|jordan bardella|jean-luc melenchon|raphael glucksmann|xavier bertrand|edouard philippe|bruno retailleau|laurent wauquiez|marine tondelier|fabien roussel|nathalie arthaud|eric zemmour|nicolas dupont-aignan|francois ruffin|dominique de villepin|bernard cazeneuve/g;
+
+  const POLICY_TOPIC_RULES = [
+    { id: "budget_fiscalite", allowGlobal: false, themes: new Set(["Économie"]), regex: /\b(budget|plf|plfss|deficit public|dette publique|impots?|fiscalite|isf|ifi|csg|tva|flat tax|cotisations|finances publiques)\b/g },
+    { id: "art_49_3_parlement", allowGlobal: false, themes: new Set(["Institutions & société"]), regex: /\b(49\.3|article 49|motion de censure|votes? forces?)\b/g },
+    { id: "retraites", allowGlobal: false, themes: new Set(["Santé & social", "Économie"]), regex: /\b(retraites?|64 ans|62 ans|60 ans|annuites|pensions? de retraite)\b/g },
+    { id: "pouvoir_achat_salaires", allowGlobal: false, themes: new Set(["Économie", "Santé & social"]), regex: /\b(smic|pouvoir d'achat|hausse des salaires|indexation des salaires|prix des carburants|blocage des prix)\b/g },
+    { id: "emploi_travail", allowGlobal: false, themes: new Set(["Économie", "Santé & social"]), regex: /\b(assurance[- ]chomage|chomage|rsa|licenciements?|code du travail|35 heures|32 heures|semaine de 4 jours)\b/g },
+    { id: "immigration_asile", allowGlobal: false, themes: new Set(["Immigration"]), regex: /\b(immigration|immigres?|politique migratoire|oqtf|droit d'asile|demandeurs? d'asile|titres? de sejour|regularisation|droit du sol|regroupement familial)\b/g },
+    { id: "securite_penal", allowGlobal: false, themes: new Set(["Sécurité"]), regex: /\b(police municipale|police de proximite|narcotrafic|trafic de drogue|delinquance|insecurite|majorite penale|surpopulation carcerale|places de prison|comparution immediate|recidive|peines? planchers?)\b/g },
+    { id: "education_jeunesse", allowGlobal: false, themes: new Set(["Éducation"]), regex: /\b(education nationale|enseignants?|professeurs?|lycees?|colleges?|universites?|parcoursup|programmes? scolaires|uniforme a l'ecole|harcelement scolaire)\b/g },
+    { id: "sante_social", allowGlobal: false, themes: new Set(["Santé & social"]), regex: /\b(hopital public|hopitaux|urgences hospitalieres|deserts? medicaux|soignants?|securite sociale|assurance maladie|sante publique|fertilite|natalite|fin de vie|aide active a mourir)\b/g },
+    { id: "logement", allowGlobal: false, themes: new Set(["Santé & social", "Économie"]), regex: /\b(logement social|crise du logement|encadrement des loyers|hlm|dpe|renovation thermique)\b/g },
+    { id: "energie_nucleaire", allowGlobal: false, themes: new Set(["Écologie", "Économie"]), regex: /\b(nucleaire|epr|edf|energies? renouvelables?|eolien|solaire|prix de l'electricite|transition energetique)\b/g },
+    { id: "ecologie_agri", allowGlobal: false, themes: new Set(["Écologie", "Économie", "Europe"]), regex: /\b(rechauffement climatique|changement climatique|climate change|emissions? de carbone|gaz a effet de serre|pesticides|pfas|polluants eternels|zfe|agriculteurs?|agriculture)\b/g },
+    { id: "institutions_democratie", allowGlobal: false, themes: new Set(["Institutions & société"]), regex: /\b(referendum|ric|proportionnelle|6e republique|sixieme republique|decentralisation)\b/g },
+    { id: "ia_numerique", allowGlobal: false, themes: new Set(["Économie", "Institutions & société", "Europe"]), regex: /\b(intelligence artificielle|regulation numerique|cybersecurite|souverainete numerique)\b/g },
+    { id: "ukraine_defense", allowGlobal: true, themes: new Set(["Europe", "Institutions & société"]), regex: /\b(ukraine|zelensky|zelenskyy|guerre en ukraine|missile russe|otan|nato|defense europeenne|rearmement militaire|armee europeenne)\b/g },
+    { id: "proche_orient", allowGlobal: true, themes: new Set(["Europe", "Institutions & société"]), regex: /\b(gaza|cisjordanie|palestine|netanyahou|netanyahu|tirs israeliens|relations avec israel|diplomatie israelienne|etat palestinien)\b/g },
+    { id: "commerce_ue", allowGlobal: true, themes: new Set(["Europe", "Économie"]), regex: /\b(mercosur|droits de douane|customs tariffs|protectionnisme|accord de libre[- ]echange|elargissement de l'union|traites europeens)\b/g }
+  ];
+
+  function foldForBridge(text) {
+    return String(text || "")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
-      .replace(/[^a-z0-9\s]/g, " ");
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function canonicalBridgeAnchor(term, topicId) {
+    if (topicId === "ukraine_defense") {
+      if (term === "zelensky" || term === "zelenskyy" || term === "guerre en ukraine") return "ukraine";
+      if (term === "nato") return "otan";
+    }
+    if (topicId === "proche_orient") {
+      if (term === "netanyahu") return "netanyahou";
+      if (term === "tirs israeliens" || term === "relations avec israel" || term === "diplomatie israelienne") return "israel_palestine";
+      if (term === "gaza" || term === "cisjordanie" || term === "palestine" || term === "etat palestinien") return "israel_palestine";
+    }
+    if (topicId === "commerce_ue") {
+      if (term === "customs tariffs") return "droits de douane";
+    }
+    return term;
+  }
+
+  function tokenizeForBridge(text) {
+    const cleaned = foldForBridge(text).replace(PARTY_LEADER_STRIP_RE, " ").replace(/[^a-z0-9\s.]/g, " ");
     const out = new Set();
-    for (const w of norm.split(/\s+/)) {
-      if (!w) continue;
-      if ((w.length >= 5 && !BRIDGE_STOPWORDS.has(w)) || HIGH_SIGNAL_POLICY_TERMS.has(w)) {
+    for (const raw of cleaned.split(/\s+/)) {
+      const w = raw.replace(/^\.+|\.+$/g, "");
+      if (w.length >= 5 && !BRIDGE_STOPWORDS.has(w)) {
         out.add(w);
       }
     }
     return out;
   }
 
+  function extractStoryBridgeProfile(story) {
+    if (!story) return null;
+    const core = foldForBridge(`${story.title || ""} ${story.summary || ""}`);
+    if (!core) return null;
+    if (story.category === "sports" || (NON_POLICY_STORY_RE.test(core) && !POLICY_BILL_EXCEPTION_RE.test(core))) {
+      return null;
+    }
+    const hasFrEuScope =
+      (story.region === "fr" && ["france", "business", "tech", "science"].includes(story.category)) ||
+      FR_EU_SCOPE_RE.test(core);
+
+    const matchedTopics = new Map();
+    for (const rule of POLICY_TOPIC_RULES) {
+      if (!hasFrEuScope && !rule.allowGlobal) continue;
+      if (rule.id === "commerce_ue" && !hasFrEuScope && !/\b(mercosur|europe|eu|union europeenne|france)\b/.test(core)) {
+        continue;
+      }
+      const hits = core.match(rule.regex);
+      if (hits && hits.length) {
+        matchedTopics.set(
+          rule.id,
+          new Set(hits.map((h) => canonicalBridgeAnchor(h, rule.id)))
+        );
+      }
+    }
+    if (!matchedTopics.size) return null;
+    return {
+      core,
+      tokens: tokenizeForBridge(core),
+      matchedTopics
+    };
+  }
+
+  function scoreStoryProposalMatch(profile, proposal) {
+    if (!profile || !proposal) return 0;
+    const theme = proposal.theme || "";
+    const pTitle = foldForBridge(proposal.title || "").replace(PARTY_LEADER_STRIP_RE, " ");
+    const pSummary = foldForBridge(proposal.summary || "").replace(PARTY_LEADER_STRIP_RE, " ");
+    const pCore = `${pTitle} ${pSummary}`.trim();
+
+    let bestAnchorBonus = 0;
+    let anchorInTitle = false;
+
+    for (const rule of POLICY_TOPIC_RULES) {
+      const storyAnchors = profile.matchedTopics.get(rule.id);
+      if (!storyAnchors || !rule.themes.has(theme)) continue;
+
+      const titleHits = (pTitle.match(rule.regex) || []).map((h) => canonicalBridgeAnchor(h, rule.id));
+      const allHits = (pCore.match(rule.regex) || []).map((h) => canonicalBridgeAnchor(h, rule.id));
+      const sharedAll = allHits.filter((h) => storyAnchors.has(h));
+      const sharedTitle = titleHits.filter((h) => storyAnchors.has(h));
+
+      if (sharedTitle.length > 0 || (rule.id !== "proche_orient" && titleHits.length > 0)) {
+        anchorInTitle = true;
+        bestAnchorBonus = Math.max(bestAnchorBonus, sharedTitle.length > 0 ? 5 : 4);
+      } else if (sharedAll.length > 0) {
+        bestAnchorBonus = Math.max(bestAnchorBonus, 3);
+      }
+    }
+
+    if (bestAnchorBonus === 0) return 0;
+
+    const pTokens = tokenizeForBridge(pCore);
+    let sharedTokCount = 0;
+    for (const tok of profile.tokens) {
+      if (pTokens.has(tok)) sharedTokCount += 1;
+    }
+
+    if (!anchorInTitle && sharedTokCount < 2) return 0;
+    const totalScore = bestAnchorBonus + sharedTokCount;
+    return totalScore >= 6 ? totalScore : 0;
+  }
+
   function findRelatedProposalsForStory(story, limit = 4) {
     const parties = state.politicsData?.parties || [];
     if (!story || !parties.length) return [];
-    const storyText = `${story.title || ""} ${story.summary || ""} ${(story.resume || []).slice(0, 2).join(" ")}`;
-    const storyTokens = tokenizeForBridge(storyText);
-    if (storyTokens.size < 2) return [];
+    const profile = extractStoryBridgeProfile(story);
+    if (!profile) return [];
 
     const scored = [];
     for (const party of parties) {
       for (const pr of party.proposals || []) {
-        const prTokens = tokenizeForBridge(`${pr.title || ""} ${pr.summary || ""} ${pr.theme || ""}`);
-        let score = 0;
-        let highHits = 0;
-        for (const tok of storyTokens) {
-          if (prTokens.has(tok)) {
-            const isHigh = HIGH_SIGNAL_POLICY_TERMS.has(tok);
-            score += isHigh ? 3 : 1;
-            if (isHigh) highHits += 1;
-          }
-        }
-        if (score >= 4 || (score >= 3 && (highHits >= 1 || story.region === "fr"))) {
+        const score = scoreStoryProposalMatch(profile, pr);
+        if (score >= 6) {
           scored.push({ party, proposal: pr, score });
         }
       }
@@ -3645,21 +3755,12 @@
 
   function findRelatedStoriesForProposal(proposal, limit = 3) {
     if (!proposal || !Array.isArray(state.stories) || !state.stories.length) return [];
-    const prTokens = tokenizeForBridge(`${proposal.title || ""} ${proposal.summary || ""} ${proposal.searchQuery || ""}`);
-    if (prTokens.size < 2) return [];
     const scored = [];
     for (const s of state.stories) {
-      const sTokens = tokenizeForBridge(`${s.title || ""} ${s.summary || ""} ${(s.resume || []).slice(0, 2).join(" ")}`);
-      let score = 0;
-      let highHits = 0;
-      for (const tok of prTokens) {
-        if (sTokens.has(tok)) {
-          const isHigh = HIGH_SIGNAL_POLICY_TERMS.has(tok);
-          score += isHigh ? 3 : 1;
-          if (isHigh) highHits += 1;
-        }
-      }
-      if (score >= 4 || (score >= 3 && highHits >= 1)) {
+      const profile = extractStoryBridgeProfile(s);
+      if (!profile) continue;
+      const score = scoreStoryProposalMatch(profile, proposal);
+      if (score >= 6) {
         scored.push({ story: s, score });
       }
     }
