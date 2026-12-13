@@ -175,7 +175,7 @@ private struct OnboardingSlideView: View {
                 "06 · DAILY BRIEF & SEARCH",
                 "5-Min Brief & Live Search",
                 "Catch up fast with your 5-story Morning Brief or build an instant multi-source dossier on any topic.",
-                "sparkles"
+                "newspaper"
             )
         }
     }

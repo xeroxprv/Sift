@@ -4975,60 +4975,91 @@ html, body {
   flex-shrink: 0;
 }
 
-.detail-jump-nav {
-  position: sticky;
-  top: 0;
-  z-index: 6;
+.editorial-chapo {
+  margin: 6px 0 18px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--ink);
   display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 8px 0 10px;
-  margin: 0 0 10px;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-  scrollbar-width: none;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.detail-jump-nav::-webkit-scrollbar {
+.editorial-chapo p {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.newsroom-comparison {
+  display: flex;
+  flex-direction: column;
+}
+
+.newsroom-spectrum-strip {
+  padding: 10px 0 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.newsroom-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.editorial-drawers {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.editorial-drawer {
+  border-bottom: 1px solid var(--border);
+}
+
+.editorial-drawer-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 2px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  user-select: none;
+}
+
+.editorial-drawer-summary::-webkit-details-marker {
   display: none;
 }
 
-.detail-jump-pill {
-  border: 1px solid var(--border);
-  background: var(--elevated);
+.editorial-drawer-summary::after {
+  content: "+";
+  font-size: 16px;
+  font-weight: 400;
   color: var(--secondary);
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
+  line-height: 1;
 }
 
-.detail-jump-pill:hover {
-  color: var(--ink);
-  border-color: var(--secondary);
+.editorial-drawer[open] > .editorial-drawer-summary::after {
+  content: "−";
 }
 
-.tldr-card {
-  padding: 12px 14px;
-  margin: 4px 0 14px;
-  border-radius: 12px;
-  background: var(--elevated);
-  border: 1px solid var(--border);
+.drawer-meta {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tertiary);
+  margin-left: auto;
+  margin-right: 10px;
 }
 
-.tldr-list {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--ink);
+.editorial-drawer-body {
+  padding: 2px 0 16px;
 }
 
 .glossary-term {

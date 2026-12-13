@@ -18,6 +18,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 import warnings
@@ -59,7 +60,7 @@ _load_local_env()
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 FEED_TIMEOUT_SECONDS = 8
 MAX_ARTICLE_AGE_HOURS = 48
-MAX_OUTPUT_STORIES = 50
+MAX_OUTPUT_STORIES = 80
 
 DEFAULT_GEMINI_MODEL = (
     os.environ.get("SIFT_GEMINI_MODEL", "gemini-3.1-flash-lite").strip()
@@ -78,6 +79,10 @@ _GEMINI_PRICING_PER_1M: dict[str, tuple[float, float]] = {
 GEMINI_USAGE: dict[str, Any] = {
     "calls": 0,
     "batch_calls": 0,
+    "github_models_calls": 0,
+    "openrouter_calls": 0,
+    "cache_hits": 0,
+    "enriched_total": 0,
     "prompt_tokens": 0,
     "candidates_tokens": 0,
     "thoughts_tokens": 0,
@@ -89,6 +94,10 @@ GEMINI_USAGE: dict[str, Any] = {
 def _reset_gemini_usage() -> None:
     GEMINI_USAGE["calls"] = 0
     GEMINI_USAGE["batch_calls"] = 0
+    GEMINI_USAGE["github_models_calls"] = 0
+    GEMINI_USAGE["openrouter_calls"] = 0
+    GEMINI_USAGE["cache_hits"] = 0
+    GEMINI_USAGE["enriched_total"] = 0
     GEMINI_USAGE["prompt_tokens"] = 0
     GEMINI_USAGE["candidates_tokens"] = 0
     GEMINI_USAGE["thoughts_tokens"] = 0
@@ -243,17 +252,28 @@ PROMO_URL_SUBSTRINGS = (
     "/guide-achat/", "/guides-d-achat/", "/comparatif/", "/sponsored/",
     "/partner/", "/affiliat", "/black-friday", "/cyber-monday",
     "/prime-day", "/horoscope", "/loterie", "/euromillions", "/quinte",
+    "/outkick-betting/", "/outkick-", "/betting/", "/odds/", "/sportsbook/",
+    "/casino/", "/pari-sportif", "/paris-sportifs", "/pronostic",
+    "/select/", "/underscored/", "/wirecutter/", "/strategist/",
+    "/verge-deals/", "/commerce/", "/buy/", "/gift-guide",
+    "/people/", "/gossip/", "/celebrity/", "/astro", "/quiz/",
+    "/direct-", "/en-direct-", "/live-score", "/liveblog/",
 )
+
+_AFFILIATE_QUERY_RE = re.compile(r"(?:^|[?&])(aff_id|awc|ranmid|tag)=", re.IGNORECASE)
 
 PROMO_TEXT_REGEX = re.compile(
     r"black friday|cyber monday|prime day|french days|\bbons?\s+plans?\b|"
     r"ventes?\s+flash|codes?\s+promo|gift guide|buying guide|"
-    r"guide d['’]achat|sélection shopping|steeply discounted|\bon sale\b|"
+    r"guide d['’]achat|sélection shopping|notre sélection shopping|steeply discounted|\bon sale\b|"
     r"save \$\d|\d+%\s*off\b|lowest price|price drop|best .* deals|"
     r"apple deals|official .* offer|à saisir|prix cassé|à petit prix|"
     r"à moins de \d+\s*€|à \d+\s*€|en promotion|profite d['’]une remise|"
     r"\bsoldé|\bsponsored\b|sponsorisé|partenariat|contenu partenaire|"
-    r"advertorial|\bhoroscope\b|euromillions|\bloto\b|\bquinté\b",
+    r"advertorial|\bhoroscope\b|euromillions|\bloto\b|\bquinté\b|"
+    r"\b(?:betting odds|point spread|moneyline|parlay|prop bets?|best bets|sportsbook|paris sportifs|cote[s]? boostée[s]?|pronostic[s]? du jour)\b|"
+    r"\b(?:best .{2,35} to buy|where to buy|meilleurs? .{2,30} comparatif)\b|"
+    r"\b(?:ce qu['’]il faut retenir de l['’]actualité|récap['’]? de l['’]actu|morning mail|evening briefing|watch live:|suivez en direct)\b",
     re.IGNORECASE,
 )
 
@@ -264,6 +284,8 @@ def is_promotional_or_junk(title: str, summary: str, url: str, outlet_name: str)
         return True
     url_l = url.lower()
     if any(sub in url_l for sub in PROMO_URL_SUBSTRINGS):
+        return True
+    if _AFFILIATE_QUERY_RE.search(url_l):
         return True
     if PROMO_TEXT_REGEX.search(f"{title} {summary}"):
         return True
@@ -827,7 +849,14 @@ def _extract_headline_signals(title: str, stop_words: set[str]) -> tuple[set[str
     content_tokens = {w for w in raw_words if len(w) >= 3 and w not in excluded}
 
     cap_words = re.findall(r"\b[A-ZÀ-Ÿ][a-zA-ZÀ-ÿ0-9'-]{1,}\b", title)
-    entity_tokens = {w.lower() for w in cap_words if w.lower() not in excluded}
+    entity_tokens: set[str] = set()
+    for w in cap_words:
+        wl = w.lower()
+        if wl not in excluded:
+            entity_tokens.add(wl)
+            folded = unicodedata.normalize("NFKD", wl).encode("ascii", "ignore").decode("ascii")
+            if folded:
+                entity_tokens.add(folded)
     entity_tokens.update(re.findall(r"\b\d+(?:[.,]\d+)?\b", title))
     return content_tokens, entity_tokens
 
@@ -848,12 +877,56 @@ def _has_strong_headline_overlap(
     return False
 
 
+_EMBEDDING_MODEL: Any | None = None
+_EMBEDDING_INIT_FAILED = False
+
+
+def _get_embedding_model() -> Any | None:
+    global _EMBEDDING_MODEL, _EMBEDDING_INIT_FAILED
+    if _EMBEDDING_MODEL is not None:
+        return _EMBEDDING_MODEL
+    if _EMBEDDING_INIT_FAILED:
+        return None
+    try:
+        os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+        from fastembed import TextEmbedding
+        cache_dir = os.environ.get("FASTEMBED_CACHE_PATH")
+        kwargs = {"cache_dir": os.path.expanduser(cache_dir)} if cache_dir else {}
+        _EMBEDDING_MODEL = TextEmbedding(
+            model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            **kwargs,
+        )
+        return _EMBEDDING_MODEL
+    except Exception as exc:
+        _EMBEDDING_INIT_FAILED = True
+        print(f"[warn] fastembed unavailable, using TF-IDF fallback: {exc}", file=sys.stderr)
+        return None
+
+
+def _embed_texts(texts: list[str]) -> np.ndarray | None:
+    if not texts:
+        return None
+    model = _get_embedding_model()
+    if model is None:
+        return None
+    try:
+        vecs = np.asarray(list(model.embed(texts)), dtype=np.float32)
+        if vecs.ndim != 2 or vecs.shape[0] != len(texts):
+            return None
+        norms = np.linalg.norm(vecs, axis=1, keepdims=True)
+        norms = np.where(norms == 0, 1.0, norms)
+        return vecs / norms
+    except Exception as exc:
+        print(f"[warn] Embedding computation failed, using TF-IDF fallback: {exc}", file=sys.stderr)
+        return None
+
+
 def cluster_region_articles(articles: list[RawArticle], region: str) -> list[list[RawArticle]]:
     if not articles:
         return []
 
-    # Cluster direct RSS + Google News lead articles via TF-IDF cosine similarity
-    # gated by headline/entity overlap, then attach Google News sibling articles.
+    # Cluster direct RSS + Google News lead articles via multilingual semantic embeddings
+    # (fastembed MiniLM-L12-v2) + TF-IDF/entity overlap gating, then attach Google News siblings.
     clusterables = [a for a in articles if a.gnews_cluster_id is None or a.gnews_is_lead]
     siblings_by_gid: dict[str, list[RawArticle]] = {}
     for art in articles:
@@ -877,23 +950,51 @@ def cluster_region_articles(articles: list[RawArticle], region: str) -> list[lis
         )
         matrix = vectorizer.fit_transform(corpus)
         sim_matrix = (matrix @ matrix.T).toarray()
-        dist_matrix = 1.0 - sim_matrix
-        np.fill_diagonal(dist_matrix, 0.0)
-
         signals = [_extract_headline_signals(art.title, stop_words_set) for art in clusterables]
         n = len(clusterables)
-        for i in range(n):
-            tok_i, ent_i = signals[i]
-            for j in range(i + 1, n):
-                tok_j, ent_j = signals[j]
-                if sim_matrix[i, j] < 0.36 or not _has_strong_headline_overlap(tok_i, ent_i, tok_j, ent_j):
-                    dist_matrix[i, j] = 1.0
-                    dist_matrix[j, i] = 1.0
+
+        emb_inputs = [
+            f"{art.title}. {art.summary[:200]}".strip() if art.summary else art.title
+            for art in clusterables
+        ]
+        emb_matrix = _embed_texts(emb_inputs)
+        if emb_matrix is not None:
+            emb_sim = np.clip(emb_matrix @ emb_matrix.T, 0.0, 1.0)
+            dist_matrix = np.ones((n, n), dtype=np.float64)
+            np.fill_diagonal(dist_matrix, 0.0)
+            stems_list = [{t[:5] for t in tok if len(t) >= 5} for tok, _ in signals]
+            for i in range(n):
+                tok_i, ent_i = signals[i]
+                stems_i = stems_list[i]
+                for j in range(i + 1, n):
+                    tok_j, ent_j = signals[j]
+                    es = float(emb_sim[i, j])
+                    ts = float(sim_matrix[i, j])
+                    has_anchor = bool(ent_i & ent_j) or bool(stems_i & stems_list[j])
+                    allow_semantic = es >= 0.78 or (es >= 0.62 and has_anchor)
+                    allow_lexical = ts >= 0.36 and _has_strong_headline_overlap(tok_i, ent_i, tok_j, ent_j)
+                    if allow_semantic or allow_lexical:
+                        eff_sim = max(es, ts if allow_lexical else 0.0)
+                        d = max(0.0, min(1.0, 1.0 - eff_sim))
+                        dist_matrix[i, j] = d
+                        dist_matrix[j, i] = d
+            threshold = 0.36
+        else:
+            dist_matrix = 1.0 - sim_matrix
+            np.fill_diagonal(dist_matrix, 0.0)
+            for i in range(n):
+                tok_i, ent_i = signals[i]
+                for j in range(i + 1, n):
+                    tok_j, ent_j = signals[j]
+                    if sim_matrix[i, j] < 0.36 or not _has_strong_headline_overlap(tok_i, ent_i, tok_j, ent_j):
+                        dist_matrix[i, j] = 1.0
+                        dist_matrix[j, i] = 1.0
+            threshold = 0.64
 
         dist_matrix = np.clip(dist_matrix, 0.0, 1.0)
         clustering = AgglomerativeClustering(
             n_clusters=None,
-            distance_threshold=0.64,
+            distance_threshold=threshold,
             metric="precomputed",
             linkage="average",
         )
@@ -1571,6 +1672,24 @@ def _enrich_cache_key(story: dict[str, Any]) -> str:
     return lead_url or str(story["id"])
 
 
+_EN_CHECK_RE = re.compile(
+    r"\b(?:the|announces|announced|government|says|said|after|with|from|over|amid|new|their|this|are|is|for|to|of|in|on)\b",
+    re.IGNORECASE,
+)
+_FR_CHECK_RE = re.compile(
+    r"\b(?:le|la|les|des|un|une|dans|pour|sur|avec|est|sont|par|au|aux|qui|que|contre|selon)\b|[ldqu]['’]",
+    re.IGNORECASE,
+)
+
+
+def _looks_english_for_fr_story(text: str) -> bool:
+    if not text or len(text.strip()) < 12:
+        return False
+    en_hits = len(_EN_CHECK_RE.findall(text))
+    fr_hits = len(_FR_CHECK_RE.findall(text))
+    return (en_hits >= 2 and fr_hits == 0) or (en_hits >= 3 and en_hits > fr_hits)
+
+
 def _can_reuse_enrichment(
     story: dict[str, Any],
     cand_id: str,
@@ -1578,8 +1697,11 @@ def _can_reuse_enrichment(
     cand_urls: set[str],
     cand_buckets: tuple[bool, bool, bool],
     cand_vc: dict[str, Any] | None,
+    cand_title: str = "",
 ) -> bool:
     if not isinstance(cand_vc, dict) or cand_vc.get("isAIGenerated") is not True:
+        return False
+    if story.get("region") == "fr" and _looks_english_for_fr_story(cand_title):
         return False
     curr_urls = set(_story_non_gnews_urls(story))
     if story["id"] != cand_id and not (curr_urls & cand_urls):
@@ -1668,10 +1790,10 @@ def _save_batch_state(state: dict[str, Any]) -> None:
         print(f"[warn] Could not save gemini_batch_state.json: {exc}", file=sys.stderr)
 
 
-def _build_enrichment_prompt(batch: list[dict[str, Any]]) -> str:
+def _build_enrichment_prompt(batch: list[dict[str, Any]], lang: str = "en", wrap_object: bool = False) -> str:
     payload = []
     for s in batch:
-        rep_articles = _select_representative_articles(s.get("articles") or [], max_articles=5)
+        rep_articles = _select_representative_articles(s.get("articles") or [], max_articles=6)
         excerpts = s.get("_articleExcerpts") or {}
         compact_articles = []
         for a in rep_articles:
@@ -1692,23 +1814,109 @@ def _build_enrichment_prompt(batch: list[dict[str, Any]]) -> str:
                 "articles": compact_articles,
             }
         )
+
+    lang_rule = (
+        "LANGUE OBLIGATOIRE : Écris TOUS les champs (neutralTitle, neutralOverview, tldr, "
+        "placementReason, keyDifference, leftVision, centerVision, rightVision) EXCLUSIVEMENT en FRANÇAIS "
+        "naturel, journalistique et précis (style Le Monde / Courrier international). Ne traduis JAMAIS en anglais."
+        if lang == "fr"
+        else "MANDATORY LANGUAGE: Write ALL fields strictly in crisp, natural journalistic ENGLISH (FT / Economist register)."
+    )
+    format_rule = (
+        'Return ONLY a JSON object {"items": [...]} matching the schema below for each cluster.'
+        if wrap_object
+        else "Return ONLY a JSON array matching the schema below for each cluster."
+    )
     return (
-        "Neutral news editor. Base analysis STRICTLY on provided articles and excerpts—never invent generic ideology. "
-        "Preserve story language (FR or EN). Cite concrete facts, figures, or distinct editorial framing per outlet "
-        "(e.g. fiscal cost vs social impact)—never just paraphrase headlines.\n"
-        "Return ONLY a JSON array matching the schema for each cluster:\n"
+        f"{lang_rule}\n"
+        "Senior human news editor. Base analysis STRICTLY on provided articles and excerpts—never invent generic ideology "
+        "and never use AI clichés ('delves into', 'underscores', 'amidst', 'highlights', 'Dans un contexte de', 'met en lumière', 'souligne l’importance'). "
+        "Name concrete outlets, numbers, angles, or omissions.\n"
+        f"{format_rule}\n"
         "- id: exact cluster id\n"
-        "- neutralTitle: concise factual headline\n"
-        "- neutralOverview: 2 crisp neutral sentences of consensus facts\n"
-        "- tldr: array of max 2 concise factual takeaway bullets (<=14 words each)\n"
+        "- neutralTitle: factual newspaper headline (max 14 words, no clickbait)\n"
+        "- neutralOverview: 2 crisp sentences stating the shared factual core confirmed across outlets\n"
+        "- tldr: array of max 2 short chapô sentences (<=18 words each, no bullet prefixes)\n"
         "- visionComparison: {placedBias: left|lean_left|center|lean_right|right for lead article, "
         "placementReason: 1 crisp sentence citing specific tone/framing/vocab from lead article, "
-        "keyDifference: 1-2 sentences contrasting concrete angles/facts across outlets, "
-        "leftVision: 1-2 concrete sentences from Left/Lean-Left excerpts or null, "
-        "centerVision: 1-2 concrete sentences from Center excerpts or null, "
-        "rightVision: 1-2 concrete sentences from Right/Lean-Right excerpts or null}\n\n"
-        f"Clusters:\n{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}"
+        "keyDifference: 2 concrete sentences naming specific outlets in this cluster and contrasting what each emphasizes or omits, "
+        "leftVision: 1-2 grounded sentences citing Left/Lean-Left outlets present (or null if none), "
+        "centerVision: 1-2 grounded sentences citing Center outlets present (or null if none), "
+        "rightVision: 1-2 grounded sentences citing Right/Lean-Right outlets present (or null if none)}\n\n"
+        f"Clusters:\n{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}\n\n{lang_rule}"
     )
+
+
+def _extract_json_items(raw_text: str) -> list[dict[str, Any]] | None:
+    if not raw_text:
+        return None
+    txt = raw_text.strip()
+    if txt.startswith("```"):
+        txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.I | re.S).strip()
+    try:
+        parsed = json.loads(txt)
+    except Exception:
+        return None
+    if isinstance(parsed, list):
+        return [x for x in parsed if isinstance(x, dict)]
+    if isinstance(parsed, dict):
+        for key in ("items", "stories", "clusters", "results", "data"):
+            val = parsed.get(key)
+            if isinstance(val, list):
+                return [x for x in val if isinstance(x, dict)]
+    return None
+
+
+def _call_openai_compat_json(
+    endpoint: str,
+    api_key: str,
+    model_name: str,
+    prompt: str,
+    *,
+    extra_headers: dict[str, str] | None = None,
+    timeout: int = 25,
+) -> tuple[list[dict[str, Any]] | None, bool]:
+    """Call an OpenAI-compatible JSON endpoint. Returns (items, should_trip_circuit_breaker)."""
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+    body = json.dumps(
+        {
+            "model": model_name,
+            "temperature": 0.2,
+            "max_tokens": 3600,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {
+                    "role": "system",
+                    "content": 'You are a neutral newspaper editor. Respond strictly with valid JSON matching {"items": [...]}.',
+                },
+                {"role": "user", "content": prompt},
+            ],
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(endpoint, data=body, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            ctype = str(resp.headers.get("Content-Type") or "").lower()
+            raw = resp.read().decode("utf-8", errors="ignore")
+            if resp.status != 200 or "json" not in ctype:
+                return None, True
+            data = json.loads(raw)
+            content = (((data.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
+            items = _extract_json_items(content)
+            if not items:
+                return None, False
+            return items, False
+    except urllib.error.HTTPError as exc:
+        trip = exc.code in (401, 402, 403, 404, 429)
+        return None, trip
+    except Exception:
+        return None, True
 
 
 def _collect_pending_batch_into_cache(
@@ -1817,14 +2025,17 @@ def enrich_top_stories_with_gemini(
     prev_stories_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> None:
     use_batch = os.environ.get("SIFT_USE_BATCH_API") == "1"
-    max_enriched_stories = 20 if use_batch else 10
+    max_enriched_stories = 48
     multi_source = [
         s for s in stories
-        if (s.get("biasBreakdown") or {}).get("totalSources", 0) >= 3
-        and sum(
-            1 for k in ("leftShare", "centerShare", "rightShare")
-            if ((s.get("biasBreakdown") or {}).get(k, 0) or 0) > 0
-        ) >= 2
+        if (s.get("biasBreakdown") or {}).get("totalSources", 0) >= 4
+        or (
+            (s.get("biasBreakdown") or {}).get("totalSources", 0) >= 3
+            and sum(
+                1 for k in ("leftShare", "centerShare", "rightShare")
+                if ((s.get("biasBreakdown") or {}).get(k, 0) or 0) > 0
+            ) >= 2
+        )
     ][:max_enriched_stories]
     if not multi_source:
         return
@@ -1887,6 +2098,7 @@ def enrich_top_stories_with_gemini(
                 set(_story_non_gnews_urls(ps)),
                 _populated_bias_buckets(ps),
                 ps.get("visionComparison"),
+                str(ps.get("title") or ""),
             ):
                 _apply_cached_enrichment(story, ps)
                 enrich_cache[_enrich_cache_key(story)] = {
@@ -1932,6 +2144,7 @@ def enrich_top_stories_with_gemini(
                 {str(u) for u in (ce.get("urls") or []) if u},
                 cand_buckets,
                 ce.get("visionComparison"),
+                str(ce.get("title") or ""),
             ):
                 _apply_cached_enrichment(story, ce)
                 reused_cache += 1
@@ -1940,6 +2153,7 @@ def enrich_top_stories_with_gemini(
         if not reused:
             to_enrich.append(story)
 
+    GEMINI_USAGE["cache_hits"] = reused_prev + reused_cache
     if not to_enrich:
         _save_enrich_cache(enrich_cache)
         print(
@@ -1953,139 +2167,136 @@ def enrich_top_stories_with_gemini(
         if reused_prev or reused_cache:
             _save_enrich_cache(enrich_cache)
         print(
-            f"[info] Story enrichment deferred outside 4x/day UTC windows (05/11/17/21 UTC, now {utc_hour:02d}h): "
+            f"[info] Story enrichment deferred outside UTC windows (now {utc_hour:02d}h): "
             f"reused_prev={reused_prev}, reused_cache={reused_cache}, deferred={len(to_enrich)}."
         )
         return
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
+    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
+    gh_disabled = os.environ.get("SIFT_DISABLE_GITHUB_MODELS") == "1" or not gh_token
+    gh_model = os.environ.get("SIFT_GITHUB_MODEL", "openai/gpt-4.1-mini").strip() or "openai/gpt-4.1-mini"
+
+    or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    or_disabled = not or_key
+    or_model = os.environ.get("SIFT_OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free").strip() or "meta-llama/llama-3.3-70b-instruct:free"
+
+    gemini_client = None
+    gemini_types = None
+    if api_key:
+        try:
+            from google import genai
+            from google.genai import types as g_types
+            gemini_client = genai.Client(api_key=api_key, http_options=g_types.HttpOptions(timeout=25_000))
+            gemini_types = g_types
+        except Exception as exc:
+            print(f"[warn] google-genai unavailable: {exc}", file=sys.stderr)
+
+    if gh_disabled and or_disabled and gemini_client is None:
         if reused_prev or reused_cache:
             _save_enrich_cache(enrich_cache)
         print(
-            f"[info] GEMINI_API_KEY not set — skipping Gemini enrichment "
-            f"(enriched=0, reused_prev={reused_prev}, reused_cache={reused_cache}, failed=0)."
+            f"[info] No AI provider credentials available — skipping enrichment "
+            f"(enriched=0, reused_prev={reused_prev}, reused_cache={reused_cache})."
         )
         return
 
-    try:
-        from google import genai
-        from google.genai import types
-    except Exception as exc:
-        print(f"[warn] google-genai unavailable, skipping LLM synthesis: {exc}", file=sys.stderr)
-        return
-
-    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=25_000))
-
-    if use_batch and not batch_still_running:
-        inlined_reqs = []
-        story_meta: dict[str, dict[str, Any]] = {}
-        for start in range(0, len(to_enrich), 6):
-            batch = to_enrich[start:start + 6]
-            prompt = _build_enrichment_prompt(batch)
-            for s in batch:
-                story_meta[s["id"]] = {
-                    "cacheKey": _enrich_cache_key(s),
-                    "leadUrl": _story_lead_url(s),
-                    "leadBias": (s.get("leadSource") or {}).get("bias", "center"),
-                    "urls": _story_non_gnews_urls(s),
-                    "buckets": list(_populated_bias_buckets(s)),
-                }
-            inlined_reqs.append(prompt)
-
-        submitted = False
-        for model_name in GEMINI_FALLBACK_MODELS:
-            try:
-                cfg = _build_gemini_config(
-                    types,
-                    model_name,
-                    temperature=0.2,
-                    max_output_tokens=4096,
-                    response_schema=ENRICH_RESPONSE_SCHEMA,
-                )
-                req_objs = [
-                    types.InlinedRequest(model=model_name, contents=p, config=cfg)
-                    for p in inlined_reqs
-                ]
-                job = client.batches.create(
-                    model=model_name,
-                    src=req_objs,
-                    config=types.CreateBatchJobConfig(display_name=f"sift-enrich-{now_ts}"),
-                )
-                _save_batch_state(
-                    {
-                        "jobName": job.name,
-                        "model": model_name,
-                        "submittedAt": now_ts,
-                        "storyMeta": story_meta,
-                    }
-                )
-                _save_enrich_cache(enrich_cache)
-                print(
-                    f"[info] Submitted Gemini Batch API job {job.name} ({model_name}, 50% off): "
-                    f"{len(to_enrich)} stories in {len(req_objs)} batch requests "
-                    f"(reused_prev={reused_prev}, reused_cache={reused_cache})."
-                )
-                submitted = True
-                break
-            except Exception as exc:
-                err_str = str(exc).lower()
-                if "404" in err_str or "not found" in err_str:
-                    continue
-                print(f"[warn] Gemini Batch API submission failed ({model_name}): {exc} — falling back to sync Top 10.", file=sys.stderr)
-                break
-        if submitted:
-            return
-        to_enrich = to_enrich[:10]
-    elif use_batch and batch_still_running:
-        _save_enrich_cache(enrich_cache)
-        return
+    # Strict FR / EN batch separation so French stories are never mixed with English ones
+    fr_targets = [s for s in to_enrich if s.get("region") == "fr"]
+    en_targets = [s for s in to_enrich if s.get("region") != "fr"]
+    lang_batches: list[tuple[str, list[dict[str, Any]]]] = []
+    for start in range(0, len(fr_targets), 6):
+        lang_batches.append(("fr", fr_targets[start:start + 6]))
+    for start in range(0, len(en_targets), 6):
+        lang_batches.append(("en", en_targets[start:start + 6]))
 
     enriched = 0
     failed = 0
     batch_models: list[str] = []
     valid_biases = {"left", "lean_left", "center", "lean_right", "right"}
 
-    for start in range(0, len(to_enrich), 6):
-        batch = to_enrich[start:start + 6]
-        prompt = _build_enrichment_prompt(batch)
+    for batch_idx, (lang, batch) in enumerate(lang_batches, start=1):
+        items: list[dict[str, Any]] | None = None
 
-        response_text = _call_gemini_json(
-            client,
-            types,
-            prompt,
-            temperature=0.2,
-            max_output_tokens=4096,
-            label=f"Gemini story enrichment batch {start // 6 + 1}",
-            response_schema=ENRICH_RESPONSE_SCHEMA,
-        )
-        used_model = GEMINI_USAGE.get("last_model")
-        if response_text is not None and isinstance(used_model, str) and used_model and used_model not in batch_models:
-            batch_models.append(used_model)
+        # Tier 1: GitHub Models ($0, built-in GITHUB_TOKEN)
+        if not gh_disabled:
+            prompt_obj = _build_enrichment_prompt(batch, lang=lang, wrap_object=True)
+            items, trip = _call_openai_compat_json(
+                "https://models.github.ai/inference/chat/completions",
+                gh_token,
+                gh_model,
+                prompt_obj,
+                extra_headers={
+                    "Accept": "application/vnd.github+json",
+                    "X-GitHub-Api-Version": "2022-11-28",
+                },
+                timeout=22,
+            )
+            if items:
+                GEMINI_USAGE["github_models_calls"] += 1
+                if gh_model not in batch_models:
+                    batch_models.append(gh_model)
+            elif trip:
+                gh_disabled = True
+                print("[info] GitHub Models unavailable; falling back to next tier.")
 
-        if not response_text:
+        # Tier 2: OpenRouter Free ($0, optional)
+        if items is None and not or_disabled:
+            prompt_obj = _build_enrichment_prompt(batch, lang=lang, wrap_object=True)
+            items, trip = _call_openai_compat_json(
+                "https://openrouter.ai/api/v1/chat/completions",
+                or_key,
+                or_model,
+                prompt_obj,
+                extra_headers={"HTTP-Referer": "https://xeroxprv.github.io/Sift/", "X-Title": "Sift News"},
+                timeout=25,
+            )
+            if items:
+                GEMINI_USAGE["openrouter_calls"] += 1
+                if or_model not in batch_models:
+                    batch_models.append(or_model)
+            elif trip:
+                or_disabled = True
+                print("[info] OpenRouter unavailable; falling back to Gemini.")
+
+        # Tier 3: Gemini Fallback (gemini-3.1-flash-lite minimal thinking)
+        if items is None and gemini_client is not None and gemini_types is not None:
+            prompt_arr = _build_enrichment_prompt(batch, lang=lang, wrap_object=False)
+            response_text = _call_gemini_json(
+                gemini_client,
+                gemini_types,
+                prompt_arr,
+                temperature=0.2,
+                max_output_tokens=4096,
+                label=f"Gemini {lang.upper()} enrichment batch {batch_idx}",
+                response_schema=ENRICH_RESPONSE_SCHEMA,
+            )
+            used_model = GEMINI_USAGE.get("last_model")
+            if response_text is not None and isinstance(used_model, str) and used_model and used_model not in batch_models:
+                batch_models.append(used_model)
+            if response_text:
+                items = _extract_json_items(response_text)
+
+        if not items:
             failed += len(batch)
             continue
 
-        try:
-            items = json.loads(response_text)
-            if not isinstance(items, list):
-                raise ValueError("Expected JSON array from Gemini enrichment")
-        except Exception as exc:
-            print(f"[warn] Gemini synthesis batch {start // 6 + 1} failed, using article-grounded fallback: {exc}", file=sys.stderr)
-            failed += len(batch)
-            continue
-
-        by_id = {item["id"]: item for item in items if isinstance(item, dict) and "id" in item}
+        by_id = {str(item["id"]): item for item in items if isinstance(item, dict) and item.get("id")}
         for story in batch:
             item = by_id.get(story["id"])
             if not item:
                 failed += 1
                 continue
-            if item.get("neutralTitle"):
-                story["title"] = str(item["neutralTitle"]).strip()
-            if item.get("neutralOverview"):
-                story["summary"] = str(item["neutralOverview"]).strip()
+            cand_title = str(item.get("neutralTitle") or "").strip()
+            cand_overview = str(item.get("neutralOverview") or "").strip()
+            if story.get("region") == "fr" and (
+                _looks_english_for_fr_story(cand_title) or _looks_english_for_fr_story(cand_overview)
+            ):
+                failed += 1
+                continue
+            if cand_title:
+                story["title"] = cand_title
+            if cand_overview:
+                story["summary"] = cand_overview
             raw_tldr = item.get("tldr")
             if isinstance(raw_tldr, list):
                 cleaned_tldr = [str(x).strip() for x in raw_tldr if str(x).strip()][:2]
@@ -2124,6 +2335,7 @@ def enrich_top_stories_with_gemini(
             else:
                 failed += 1
 
+    GEMINI_USAGE["enriched_total"] = enriched
     _save_enrich_cache(enrich_cache)
     models_label = ", ".join(batch_models) if batch_models else DEFAULT_GEMINI_MODEL
     print(
@@ -2132,11 +2344,27 @@ def enrich_top_stories_with_gemini(
     )
 
 
+_INLINE_PROMO_CTA_RE = re.compile(
+    r"\b(?:download .{0,30} podcast|listen to .{0,30} podcast|écoutez notre podcast|"
+    r"retrouvez notre (?:podcast|émission)|suivez notre direct|téléchargez l['’]application|"
+    r"inscrivez-vous à la newsletter|sign up for .{0,25} newsletter|click here to|cliquez ici pour|"
+    r"affiliate commission|earn a commission|independently selected by our editors|"
+    r"liens affiliés|percevoir une commission|partenariat rémunéré)\b|"
+    r"^(?:lire aussi|à lire aussi|sur le même sujet|en savoir plus|read more|related:|also read|voir aussi)\b",
+    re.IGNORECASE,
+)
+
+
 def _is_substantive_paragraph(text: str) -> bool:
     if len(text) < 60 or len(text) > 950:
         return False
     lower = text.lower().strip()
     if lower.startswith(("photo:", "photo :", "image:", "image :", "credit:", "crédit:", "caption:", "illustration:")):
+        return False
+    alpha_chars = [c for c in text if c.isalpha()]
+    if len(alpha_chars) >= 35 and (sum(1 for c in alpha_chars if c.isupper()) / len(alpha_chars)) > 0.52:
+        return False
+    if _INLINE_PROMO_CTA_RE.search(text):
         return False
     if any(tok in lower for tok in BOILERPLATE_TOKENS):
         return False
@@ -2250,6 +2478,7 @@ class ExtractedArticle:
     primary_links: list[dict[str, Any]]
     is_paywalled: bool
     meta_description: str
+    is_promo: bool = False
 
 
 def _iter_jsonld_nodes(obj: Any) -> list[dict[str, Any]]:
@@ -2278,6 +2507,20 @@ def _jsonld_marks_paywalled(node: dict[str, Any]) -> bool:
             if pval is False or (isinstance(pval, str) and pval.strip().lower() == "false"):
                 return True
     return False
+
+
+_AFFILIATE_LINK_RE = re.compile(
+    r"(amazon\.|amzn\.to|fnac\.com|cdiscount\.|darty\.com|boulanger\.com|"
+    r"awin1\.com|rakuten\.|skimresources\.|[?&](?:tag|aff_id|ranmid|awc)=)",
+    re.IGNORECASE,
+)
+_NOISY_NODE_RE = re.compile(
+    r"(?:^|[-_\s])(promo|sponsor|advert|ad|ads|adslot|newsletter|subscribe|"
+    r"related|read-more|lire-aussi|a-lire-aussi|outbrain|taboola|podcast|"
+    r"callout|sidebar|widget|social|share|cookie|paywall|author-bio|"
+    r"disclaimer|affiliate|shopping|betting)(?:$|[-_\s])",
+    re.IGNORECASE,
+)
 
 
 def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArticle:
@@ -2339,20 +2582,37 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
     primary_links: list[dict[str, Any]] = []
     seen_primary_urls: set[str] = set()
     link_root = soup.find("article") or soup.find("main") or soup
-    if not is_paywalled:
-        for a_tag in link_root.find_all("a", href=True):
-            href = urllib.parse.urljoin(url, str(a_tag.get("href") or "").strip())
-            if href in seen_primary_urls:
-                continue
+    affiliate_links = 0
+    for a_tag in link_root.find_all("a", href=True):
+        href = urllib.parse.urljoin(url, str(a_tag.get("href") or "").strip())
+        if _AFFILIATE_LINK_RE.search(href):
+            affiliate_links += 1
+        if not is_paywalled and href not in seen_primary_urls and len(primary_links) < 4:
             item = _classify_primary_link(href, a_tag.get_text(" ", strip=True))
             if item:
                 seen_primary_urls.add(href)
                 primary_links.append(item)
-                if len(primary_links) >= 4:
-                    break
 
-    for tag in soup(["script", "style", "nav", "footer", "header", "aside", "form", "figcaption", "button", "noscript"]):
+    if affiliate_links >= 3:
+        return ExtractedArticle(
+            paragraphs=[],
+            hd_image=hd_image,
+            primary_links=[],
+            is_paywalled=False,
+            meta_description="",
+            is_promo=True,
+        )
+
+    for tag in soup(["script", "style", "nav", "footer", "header", "aside", "form", "figure", "figcaption", "button", "noscript", "iframe", "svg"]):
         tag.decompose()
+
+    for tag in list(soup.find_all(True)):
+        if tag.name in ("html", "body", "main", "article"):
+            continue
+        cls = " ".join(tag.get("class") or []) if isinstance(tag.get("class"), list) else str(tag.get("class") or "")
+        tid = str(tag.get("id") or "")
+        if (cls and _NOISY_NODE_RE.search(cls)) or (tid and _NOISY_NODE_RE.search(tid)):
+            tag.decompose()
 
     container = soup.find("article") or soup.find("main") or soup
     visible_text = container.get_text(" ", strip=True)
@@ -2370,17 +2630,39 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
         )
 
     paragraphs: list[str] = []
-    for p in container.find_all("p"):
-        txt = clean_html(p.get_text(" ", strip=True))
-        if _is_substantive_paragraph(txt):
-            paragraphs.append(txt)
-        if len(paragraphs) >= 18:
-            break
+    try:
+        import trafilatura
+        trafi_text = trafilatura.extract(
+            str(soup),
+            include_comments=False,
+            include_tables=False,
+            include_links=False,
+            favor_precision=True,
+            no_fallback=False,
+        )
+        if trafi_text:
+            for block in re.split(r"\n+", trafi_text):
+                txt = clean_html(block.strip())
+                if _is_substantive_paragraph(txt):
+                    paragraphs.append(txt)
+                if len(paragraphs) >= 18:
+                    break
+    except Exception:
+        pass
+
+    if len(paragraphs) < 2:
+        paragraphs = []
+        for p in container.find_all("p"):
+            txt = clean_html(p.get_text(" ", strip=True))
+            if _is_substantive_paragraph(txt):
+                paragraphs.append(txt)
+            if len(paragraphs) >= 18:
+                break
 
     if len(paragraphs) < 3 and container is not soup:
         for p in soup.find_all("p"):
             txt = clean_html(p.get_text(" ", strip=True))
-            if _is_substantive_paragraph(txt):
+            if _is_substantive_paragraph(txt) and txt not in paragraphs:
                 paragraphs.append(txt)
             if len(paragraphs) >= 18:
                 break
@@ -2389,7 +2671,9 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
         for body in jsonld_bodies:
             if has_paywall_cue(body):
                 continue
-            paragraphs.extend(p for p in _split_into_paragraphs(body) if _is_substantive_paragraph(p))
+            for p in _split_into_paragraphs(body):
+                if _is_substantive_paragraph(p) and p not in paragraphs:
+                    paragraphs.append(p)
             if len(paragraphs) >= 18:
                 break
 
@@ -2561,6 +2845,10 @@ def populate_story_resumes(
         for art in articles:
             fetched = fetched_by_url.get(art["url"])
             if fetched:
+                if fetched.is_promo:
+                    art["_isPromo"] = True
+                    paras_by_article_id[art["id"]] = []
+                    continue
                 if fetched.is_paywalled:
                     art["isPaywalled"] = True
                 if fetched.hd_image:
@@ -2622,6 +2910,7 @@ def populate_story_resumes(
         open_full_candidates = [
             a for a in articles
             if not a.get("isPaywalled")
+            and not a.get("_isPromo")
             and len(paras_by_article_id.get(a["id"], [])) >= 2
             and sum(len(p) for p in paras_by_article_id.get(a["id"], [])) >= 220
         ]
@@ -2682,6 +2971,18 @@ def populate_story_resumes(
         else:
             story["freeArticleUrl"] = None
             story["freeArticleSourceName"] = None
+
+    # Drop single-source stories that turned out to be affiliate/promo pages, and clean internal flag
+    stories[:] = [
+        s for s in stories
+        if not (
+            len(s.get("articles") or []) == 1
+            and bool((s.get("articles") or [{}])[0].get("_isPromo"))
+        )
+    ]
+    for s in stories:
+        for a in s.get("articles") or []:
+            a.pop("_isPromo", None)
 
     return all_paragraphs_by_story, primary_links_by_story
 
@@ -3178,13 +3479,43 @@ def build_stories(
         )
 
     stories.sort(key=lambda s: s["_score"], reverse=True)
+
+    # Suppress intra-region & trivial cross-region semantic duplicates (e.g. Lee Majors x3)
+    if len(stories) > 1:
+        emb_matrix = _embed_texts([f"{s['title']}. {(s.get('summary') or '')[:180]}" for s in stories])
+        if emb_matrix is not None:
+            emb_sim = emb_matrix @ emb_matrix.T
+            stop_all = FR_STOP_WORDS | EN_STOP_WORDS
+            ent_list = [_extract_headline_signals(s["title"], stop_all)[1] for s in stories]
+            suppressed: set[int] = set()
+            for i in range(len(stories)):
+                if i in suppressed:
+                    continue
+                for j in range(i + 1, len(stories)):
+                    if j in suppressed:
+                        continue
+                    sim = float(emb_sim[i, j])
+                    shared_ents = ent_list[i] & ent_list[j]
+                    same_reg = stories[i]["region"] == stories[j]["region"]
+                    if same_reg and (sim >= 0.78 or (sim >= 0.70 and len(shared_ents) >= 2)):
+                        suppressed.add(j)
+                    elif not same_reg and sim >= 0.80 and len(shared_ents) >= 2:
+                        both_major = (
+                            stories[i]["biasBreakdown"]["totalSources"] >= 5
+                            and stories[j]["biasBreakdown"]["totalSources"] >= 5
+                        )
+                        if not both_major:
+                            suppressed.add(j)
+            if suppressed:
+                stories = [s for idx, s in enumerate(stories) if idx not in suppressed]
+
     # Apply gentle per-outlet diversity caps on single-source stories so wire/tabloid feeds
     # do not crowd out in-depth open-access journalism (The Conversation, Public Sénat, Carbon Brief, etc.).
     trimmed: list[dict[str, Any]] = []
     single_outlet_counts: Counter[tuple[str, str]] = Counter()
     region_counts: Counter[str] = Counter()
     deferred: list[dict[str, Any]] = []
-    max_per_region = MAX_OUTPUT_STORIES // 2 + 5
+    max_per_region = MAX_OUTPUT_STORIES // 2 + 2
 
     for s in stories:
         if len(trimmed) >= MAX_OUTPUT_STORIES:
@@ -3337,6 +3668,16 @@ def main() -> int:
     payload = {
         "generatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "storyCount": len(stories),
+        "meta": {
+            "aiTelemetry": {
+                "githubModelsCalls": GEMINI_USAGE["github_models_calls"],
+                "openrouterCalls": GEMINI_USAGE["openrouter_calls"],
+                "geminiCalls": GEMINI_USAGE["calls"],
+                "cacheHits": GEMINI_USAGE["cache_hits"],
+                "enrichedStories": GEMINI_USAGE["enriched_total"],
+                "estimatedGeminiCostUsd": round(est_usd, 5),
+            }
+        },
         "stories": stories,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

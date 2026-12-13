@@ -189,7 +189,7 @@ struct SettingsSheet: View {
                         HStack {
                             Label(
                                 store.t("Replay Welcome Tour", "Revoir la présentation"),
-                                systemImage: "sparkles"
+                                systemImage: "newspaper"
                             )
                             .font(.system(size: 14.5, weight: .medium))
                             .foregroundStyle(EditorialTheme.ink)
@@ -808,7 +808,7 @@ private struct UpdateHistorySheet: View {
             ),
             HistoryRelease(
                 id: "v1.2",
-                icon: "sparkles",
+                icon: "newspaper",
                 versionLabel: "V1.2",
                 kicker: store.t("V1.2 · UPDATE", "V1.2 · MISE À JOUR"),
                 title: store.t("Personalization & Clean Reader", "Personnalisation & Lecture Épurée"),

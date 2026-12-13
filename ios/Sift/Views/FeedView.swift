@@ -208,12 +208,8 @@ struct FeedView: View {
                         }
                     }
                 } label: {
-                    HStack(spacing: 4.5) {
-                        Image(systemName: "sparkles")
-                            .font(.system(size: 10.5, weight: .semibold))
-                        Text(store.t("For You", "Pour vous"))
-                            .font(.system(size: 13, weight: store.forYouOnly ? .semibold : .medium))
-                    }
+                    Text(store.t("For You", "Pour vous"))
+                        .font(.system(size: 13, weight: store.forYouOnly ? .semibold : .medium))
                     .foregroundStyle(store.forYouOnly ? EditorialTheme.canvas : EditorialTheme.ink)
                     .padding(.horizontal, 12)
                     .frame(height: 31)

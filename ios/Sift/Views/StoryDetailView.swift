@@ -46,6 +46,11 @@ struct StoryDetailView: View {
     @State private var isEditingResearchQuery = false
     @State private var selectedDisciplineFilter = "All"
     @State private var timelineRevealed = false
+    @State private var showFramingDrawer = false
+    @State private var showCountriesDrawer = false
+    @State private var showTimelineDrawer = false
+    @State private var showPrimaryDrawer = false
+    @State private var showResearchDrawer = false
 
     private var effectivePrimarySources: [PrimarySourceItem] {
         if let prebuilt = story.primarySources, !prebuilt.isEmpty {
@@ -103,81 +108,105 @@ struct StoryDetailView: View {
         return candidate.flatMap { ImageURLUpgrader.upgrade($0) }.flatMap(URL.init)
     }
 
-    private func jumpPill(_ title: String, targetId: String, proxy: ScrollViewProxy) -> some View {
-        Button {
-            withAnimation(.easeInOut(duration: 0.25)) {
-                proxy.scrollTo(targetId, anchor: .top)
-            }
-        } label: {
-            Text(title)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(EditorialTheme.secondaryInk)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(EditorialTheme.elevatedSurface)
-                .clipShape(Capsule())
-                .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.6))
-        }
-        .buttonStyle(.plain)
-    }
-
     var body: some View {
-        ScrollViewReader { scrollProxy in
         ScrollView(.vertical, showsIndicators: true) {
             VStack(alignment: .leading, spacing: 22) {
                     headerSection
-
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            jumpPill(store.t("Brief", "Résumé"), targetId: "sec-brief", proxy: scrollProxy)
-                            jumpPill(store.t("Perspectives", "Perspectives"), targetId: "sec-perspectives", proxy: scrollProxy)
-                            jumpPill(store.t("Research", "Recherche"), targetId: "sec-research", proxy: scrollProxy)
-                            if story.articles.count > 1 {
-                                jumpPill(store.t("Sources", "Sources"), targetId: "sec-sources", proxy: scrollProxy)
-                            }
-                        }
-                    }
 
                     if let url = effectiveImageURL {
                         StoryHeroImage(url: url)
                     }
 
+                    if !story.summary.isEmpty, displayedParagraphs.count >= 2, displayedParagraphs.first != story.summary {
+                        HStack(alignment: .top, spacing: 12) {
+                            Rectangle()
+                                .fill(EditorialTheme.ink)
+                                .frame(width: 2)
+                            Text(story.summary)
+                                .font(.system(size: 16, weight: .regular, design: .serif))
+                                .foregroundStyle(EditorialTheme.ink)
+                                .lineSpacing(4)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(.vertical, 2)
+                    }
+
                     storyResumeSection
                         .id("sec-brief")
-
-                    if !effectivePrimarySources.isEmpty {
-                        primarySourcesSection(items: effectivePrimarySources)
-                    }
-
-                    if let timeline = story.timeline, timeline.count >= 2 {
-                        sectionDivider
-                        storySoFarSection(timeline: timeline)
-                    }
 
                     sectionDivider
                     visionComparisonSection
                         .id("sec-perspectives")
 
-                    if let framing = effectiveFraming, !framing.items.isEmpty {
-                        sectionDivider
-                        framingComparisonSection(framing: framing)
-                    }
-
-                    if let countries = effectiveCountries, countries.count >= 2 {
-                        sectionDivider
-                        internationalLensSection(countries: countries)
-                    }
-
-                    sectionDivider
-                    researchConfrontationSection
-                        .id("sec-research")
-
-                    sectionDivider
-                    coverageSection
-
                     if story.articles.count > 1 {
+                        sectionDivider
                         allSourcesSection
                             .id("sec-sources")
+                    }
+
+                    sectionDivider
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(store.t("FURTHER CONTEXT", "ANALYSE & CONTEXTE"))
+                            .font(EditorialTheme.metaLabel())
+                            .tracking(1.2)
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+
+                        if let framing = effectiveFraming, !framing.items.isEmpty {
+                            DisclosureGroup(
+                                store.t("How Words Shift", "Glissement de vocabulaire"),
+                                isExpanded: $showFramingDrawer
+                            ) {
+                                framingComparisonSection(framing: framing)
+                                    .padding(.top, 8)
+                            }
+                            .tint(EditorialTheme.ink)
+                            Divider().overlay(EditorialTheme.hairline)
+                        }
+
+                        if let countries = effectiveCountries, countries.count >= 2 {
+                            DisclosureGroup(
+                                store.t("International Lens (\(countries.count))", "Regard international (\(countries.count))"),
+                                isExpanded: $showCountriesDrawer
+                            ) {
+                                internationalLensSection(countries: countries)
+                                    .padding(.top, 8)
+                            }
+                            .tint(EditorialTheme.ink)
+                            Divider().overlay(EditorialTheme.hairline)
+                        }
+
+                        if let timeline = story.timeline, timeline.count >= 2 {
+                            DisclosureGroup(
+                                store.t("Timeline", "Chronologie"),
+                                isExpanded: $showTimelineDrawer
+                            ) {
+                                storySoFarSection(timeline: timeline)
+                                    .padding(.top, 8)
+                            }
+                            .tint(EditorialTheme.ink)
+                            Divider().overlay(EditorialTheme.hairline)
+                        }
+
+                        if !effectivePrimarySources.isEmpty {
+                            DisclosureGroup(
+                                store.t("Primary Sources (\(effectivePrimarySources.count))", "Sources primaires (\(effectivePrimarySources.count))"),
+                                isExpanded: $showPrimaryDrawer
+                            ) {
+                                primarySourcesSection(items: effectivePrimarySources)
+                                    .padding(.top, 8)
+                            }
+                            .tint(EditorialTheme.ink)
+                            Divider().overlay(EditorialTheme.hairline)
+                        }
+
+                        DisclosureGroup(
+                            store.t("Academic Literature", "Travaux de recherche"),
+                            isExpanded: $showResearchDrawer
+                        ) {
+                            researchConfrontationSection
+                                .padding(.top, 8)
+                        }
+                        .tint(EditorialTheme.ink)
                     }
 
                     sectionDivider
@@ -201,7 +230,6 @@ struct StoryDetailView: View {
             .padding(.top, 12)
             .padding(.bottom, 40)
             .frame(maxWidth: .infinity, alignment: .leading)
-        }
         }
         .background(EditorialTheme.canvas.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
@@ -582,7 +610,7 @@ struct StoryDetailView: View {
 
         return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
-                Text(store.t("ARTICLE STAND & PERSPECTIVES", "POSITIONNEMENT & PERSPECTIVES"))
+                Text(store.t("ACROSS NEWSROOMS", "D’UNE RÉDACTION À L’AUTRE"))
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.2)
                     .foregroundStyle(EditorialTheme.secondaryInk)
@@ -618,6 +646,16 @@ struct StoryDetailView: View {
             }
 
             VStack(alignment: .leading, spacing: 14) {
+                if story.biasBreakdown.totalSources >= 2 {
+                    CoverageSpectrumBar(
+                        leftShare: story.biasBreakdown.leftShare,
+                        centerShare: story.biasBreakdown.centerShare,
+                        rightShare: story.biasBreakdown.rightShare
+                    )
+                    Divider()
+                        .overlay(EditorialTheme.hairline)
+                }
+
                 ArticlePlacementTrack(
                     placedBias: vision.placedBias,
                     leadOutletName: story.leadSource.name

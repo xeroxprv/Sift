@@ -22,6 +22,7 @@ concurrency:
 
 permissions:
   contents: write
+  models: read
 
 jobs:
   update-feed:
@@ -70,11 +71,24 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Cache fastembed multilingual model
+        if: steps.freshness.outputs.should_run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/fastembed
+            /tmp/fastembed_cache
+          key: fastembed-multilingual-minilm-v1
+
       - name: Run Sift news pipeline
         if: steps.freshness.outputs.should_run == 'true'
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SIFT_GEMINI_MODEL: ${{ vars.SIFT_GEMINI_MODEL }}
+          FASTEMBED_CACHE_PATH: ~/.cache/fastembed
+          HF_HUB_DISABLE_XET: "1"
           SIFT_FORCE_ENRICH: "1"
           SIFT_USE_BATCH_API: "0"
         run: |

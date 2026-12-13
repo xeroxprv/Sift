@@ -2356,7 +2356,6 @@
           <span>${escapeHTML(cat)}</span>
           <span class="dot-sep">·</span>
           <span class="time">${escapeHTML(rel)}</span>
-          ${isRead ? `<span class="read-badge">${escapeHTML(tr("✓ Read", "✓ Lu"))}</span>` : ""}
           ${blindspotTag}
         </div>
         <h2 class="story-headline">${escapeHTML(story.title)}</h2>
@@ -2469,7 +2468,7 @@
     if (strip.dataset.filtersKey !== filtersKey) {
       strip.dataset.filtersKey = filtersKey;
       strip.innerHTML = `
-        <button id="for-you-pill" class="for-you-pill ${state.settings.forYouOnly ? "active" : ""}" type="button" aria-pressed="${state.settings.forYouOnly ? "true" : "false"}">${escapeHTML(tr("✦ For You", "✦ Pour vous"))}</button>
+        <button id="for-you-pill" class="for-you-pill ${state.settings.forYouOnly ? "active" : ""}" type="button" aria-pressed="${state.settings.forYouOnly ? "true" : "false"}">${escapeHTML(tr("For You", "Pour vous"))}</button>
         ${filters.map((f) => `
           <button class="filter-tab ${state.filter === f ? "active" : ""}" data-filter="${escapeHTML(f)}">${escapeHTML(filterLabelMap[f] || f)}</button>
         `).join("")}
@@ -2544,7 +2543,7 @@
         ${dietNudgeHTML}
         <button id="open-brief-btn" class="brief-banner-card">
           <div class="brief-banner-top">
-            <span>${caughtUp ? "✓" : "☀"} ${escapeHTML(getBriefEditionTitle().toUpperCase())}</span>
+            <span>${caughtUp ? "✓ " : ""}${escapeHTML(getBriefEditionTitle().toUpperCase())}</span>
             <span style="color:var(--tertiary);">${caughtUp ? tr("Caught up", "À jour") : tr(`${doneCount}/${briefList.length} read`, `${doneCount}/${briefList.length} lus`)}</span>
           </div>
           <div class="brief-banner-main">
@@ -2665,7 +2664,7 @@
       html += `
         <div class="live-dossier-cta-card">
           <div class="live-dossier-cta-top">
-            <span>${escapeHTML(tr("✦ ON-DEMAND WEB DOSSIER", "✦ DOSSIER WEB À LA DEMANDE"))}</span>
+            <span>${escapeHTML(tr("PRESS DOSSIER", "DOSSIER PRESSE"))}</span>
             <span>${escapeHTML(state.isGeneratingLive ? tr("Scanning press…", "Analyse en cours…") : tr("Instant", "Instantané"))}</span>
           </div>
           <h3 class="live-dossier-title">${escapeHTML(tr(`Build Live Sift Brief for “${trimmedQ}”`, `Créer un dossier Sift en direct sur « ${trimmedQ} »`))}</h3>
@@ -3046,17 +3045,17 @@
             <span class="subtle-pill">${escapeHTML(FACTUALITY_LABELS[story.leadSource?.factuality] || "Mostly Factual")}</span>
           </div>
         </div>
-        ${story.leadSource?.ownership ? `<div class="ownership-label" style="margin-top:8px;margin-bottom:0;">🏛 ${escapeHTML(story.leadSource.ownership)}</div>` : ""}
+        ${story.leadSource?.ownership ? `<div class="ownership-label" style="margin-top:8px;margin-bottom:0;">${escapeHTML(story.leadSource.ownership)}</div>` : ""}
       `;
 
-    const timelineHTML = (story.timeline && story.timeline.length >= 2)
+    const timelineDrawerHTML = (story.timeline && story.timeline.length >= 2)
       ? `
-        <div class="hairline-divider"></div>
-        <div class="section-block">
-          <div class="section-header">
-            <span class="section-title">${escapeHTML(tr("STORY SO FAR", "CHRONOLOGIE"))}</span>
-          </div>
-          <div class="surface-card">
+        <details class="editorial-drawer">
+          <summary class="editorial-drawer-summary">
+            <span>${escapeHTML(tr("Timeline", "Chronologie"))}</span>
+            <span class="drawer-meta">${story.timeline.length} ${escapeHTML(tr("dates", "repères"))}</span>
+          </summary>
+          <div class="editorial-drawer-body">
             <div class="timeline-list">
               ${story.timeline.map((m, idx) => {
                 const isLatest = idx === story.timeline.length - 1;
@@ -3077,7 +3076,7 @@
               }).join("")}
             </div>
           </div>
-        </div>
+        </details>
       `
       : "";
 
@@ -3085,17 +3084,17 @@
       ? story.primarySources
       : detectReferencedPrimarySources(story);
 
-    const primarySourcesHTML = primaryItems.length
+    const primaryDrawerHTML = primaryItems.length
       ? `
-        <div class="section-block" style="margin-top:8px;">
-          <div class="section-header">
-            <span class="section-title">${escapeHTML(tr("PRIMARY SOURCES & DOCUMENTS", "SOURCES PRIMAIRES & DOCUMENTS"))}</span>
-          </div>
-          <div class="surface-card" style="padding:4px 14px;">
+        <details class="editorial-drawer">
+          <summary class="editorial-drawer-summary">
+            <span>${escapeHTML(tr("Primary Sources & Documents", "Sources primaires & documents"))}</span>
+            <span class="drawer-meta">${primaryItems.length}</span>
+          </summary>
+          <div class="editorial-drawer-body">
             <div class="primary-source-list">
               ${primaryItems.map((item) => `
                 <a class="primary-source-row" href="${escapeHTML(item.url)}" target="_blank" rel="noopener">
-                  <span style="font-size:14px;color:var(--secondary);flex-shrink:0;">${item.isDirectLink ? "📄" : "🏛"}</span>
                   <div style="flex:1;min-width:0;">
                     <div class="primary-source-title">${escapeHTML(item.title)}</div>
                     <div class="primary-source-meta">
@@ -3108,19 +3107,19 @@
               `).join("")}
             </div>
           </div>
-        </div>
+        </details>
       `
       : "";
 
     const framing = story.framingComparison || buildFramingComparison(story);
-    const framingHTML = (framing && framing.items && framing.items.length)
+    const framingDrawerHTML = (framing && framing.items && framing.items.length)
       ? `
-        <div class="hairline-divider"></div>
-        <div id="sec-framing" class="section-block">
-          <div class="section-header">
-            <span class="section-title">${escapeHTML(tr("HOW WORDS SHIFT", "GLISSEMENT DE VOCABULAIRE"))}</span>
-          </div>
-          <div class="surface-card">
+        <details id="sec-framing" class="editorial-drawer">
+          <summary class="editorial-drawer-summary">
+            <span>${escapeHTML(tr("How Words Shift", "Glissement de vocabulaire"))}</span>
+            <span class="drawer-meta">${framing.items.length} ${escapeHTML(tr("outlets", "médias"))}</span>
+          </summary>
+          <div class="editorial-drawer-body">
             <p class="key-difference">${escapeHTML(framing.overview)}</p>
             <div class="framing-list">
               ${framing.items.map((it) => `
@@ -3146,22 +3145,21 @@
               `).join("")}
             </div>
           </div>
-        </div>
+        </details>
       `
       : "";
 
     const countries = (story.countryPerspectives && story.countryPerspectives.length >= 2)
       ? story.countryPerspectives
       : buildCountryPerspectives(story);
-    const countryLensHTML = (countries && countries.length >= 2)
+    const countryDrawerHTML = (countries && countries.length >= 2)
       ? `
-        <div class="hairline-divider"></div>
-        <div class="section-block">
-          <div class="section-header">
-            <span class="section-title">${escapeHTML(tr("INTERNATIONAL LENS", "REGARD INTERNATIONAL"))}</span>
-            <span style="font-size:12px;color:var(--tertiary);">${countries.length} ${escapeHTML(tr("countries", "pays"))}</span>
-          </div>
-          <div class="surface-card">
+        <details class="editorial-drawer">
+          <summary class="editorial-drawer-summary">
+            <span>${escapeHTML(tr("International Lens", "Regard international"))}</span>
+            <span class="drawer-meta">${countries.length} ${escapeHTML(tr("countries", "pays"))}</span>
+          </summary>
+          <div class="editorial-drawer-body">
             <div class="country-lens-list">
               ${countries.map((c) => `
                 <div class="country-lens-item">
@@ -3175,7 +3173,7 @@
               `).join("")}
             </div>
           </div>
-        </div>
+        </details>
       `
       : "";
 
@@ -3259,7 +3257,7 @@
                     ${accessPillHTML}
                     <span style="margin-left:auto;color:var(--tertiary);font-size:11px;">${escapeHTML(relativeTime(art.publishedAt))}</span>
                   </div>
-                  ${art.source?.ownership ? `<div class="ownership-label">🏛 ${escapeHTML(art.source.ownership)}</div>` : ""}
+                  ${art.source?.ownership ? `<div class="ownership-label">${escapeHTML(art.source.ownership)}</div>` : ""}
                   <p class="source-row-title">${escapeHTML(art.title)}</p>
                 </div>
                 <span role="button" tabindex="0" class="outlet-info-trigger" data-outlet-info="${escapeHTML(art.source?.name || "")}" title="${escapeHTML(tr("Media ownership & transparency", "Actionnariat & transparence"))}" style="align-self:flex-start;">ⓘ</span>
@@ -3271,96 +3269,60 @@
       `
       : "";
 
-    const tldrItems = Array.isArray(story.tldr) ? story.tldr.filter((x) => String(x || "").trim()) : [];
-    const tldrHTML = tldrItems.length
+    const chapoItems = Array.isArray(story.tldr) ? story.tldr.filter((x) => String(x || "").trim()) : [];
+    const chapoHTML = chapoItems.length
       ? `
-        <div class="tldr-card">
-          <div class="meta-label tracked" style="color:var(--secondary);margin-bottom:6px;">TL;DR</div>
-          <ul class="tldr-list">
-            ${tldrItems.map((item) => `<li>${annotateGlossaryHTML(item)}</li>`).join("")}
-          </ul>
+        <div class="editorial-chapo">
+          ${chapoItems.map((item) => `<p>${annotateGlossaryHTML(item)}</p>`).join("")}
         </div>
       `
       : "";
 
-    const jumpLinks = [
-      { id: "sec-brief", label: tr("Brief", "Résumé") },
-      { id: "sec-perspectives", label: tr("Perspectives", "Perspectives") },
-      framingHTML ? { id: "sec-framing", label: tr("Framing", "Cadrage") } : null,
-      { id: "research-section", label: tr("Research", "Recherche") },
-      articles.length > 1 ? { id: "sec-sources", label: tr("Sources", "Sources") } : null
-    ].filter(Boolean);
-
-    const jumpNavHTML = `
-      <nav class="detail-jump-nav" aria-label="Section jump links">
-        ${jumpLinks.map((j) => `<button type="button" class="detail-jump-pill" data-jump-target="${j.id}">${escapeHTML(j.label)}</button>`).join("")}
-      </nav>
-    `;
-
     container.innerHTML = `
       <div class="story-meta">
-        ${story.isLiveSearch ? `<span class="live-badge">${escapeHTML(tr("LIVE DOSSIER", "DOSSIER DIRECT"))}</span>` : ""}
+        ${story.isLiveSearch ? `<span class="live-badge">${escapeHTML(tr("PRESS DOSSIER", "DOSSIER PRESSE"))}</span>` : ""}
         <span>${escapeHTML(localizeCategoryUpper(story.category))}</span>
         <span class="dot-sep">·</span>
         <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
         <span class="dot-sep">·</span>
-        <button type="button" class="outlet-info-trigger" data-outlet-info="${escapeHTML(story.leadSource?.name || "")}">🏛 ${escapeHTML(story.leadSource?.name || "")} ⓘ</button>
+        <button type="button" class="outlet-info-trigger" data-outlet-info="${escapeHTML(story.leadSource?.name || "")}">${escapeHTML(story.leadSource?.name || "")}${story.leadSource?.ownership ? ` · ${escapeHTML(story.leadSource.ownership)}` : ""} ⓘ</button>
       </div>
       <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
 
-      ${jumpNavHTML}
-
       ${renderHeroImageHTML(story.imageUrl)}
 
-      ${tldrHTML}
+      ${chapoHTML}
 
-      <div id="sec-brief" class="section-header" style="margin-top:4px;">
-        <span class="section-title">${escapeHTML(tr("STORY BRIEF", "L’ESSENTIEL"))}</span>
-      </div>
-      ${briefAttributionHTML}
-      <div class="brief-paragraphs">
-        ${paragraphs.slice(0, 4).map((p) => `<p>${annotateGlossaryHTML(p)}</p>`).join("")}
-        ${paragraphs.length > 4 ? `
-          <div id="brief-extra" hidden>
-            ${paragraphs.slice(4).map((p) => `<p>${annotateGlossaryHTML(p)}</p>`).join("")}
-          </div>
-          <button id="brief-expand-btn" class="text-link-btn" data-extra-count="${paragraphs.length - 4}" style="display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:600;color:var(--accent-green,#1d8348);">
-            <span>${escapeHTML(tr(`Read full article (${paragraphs.length - 4} more paragraphs)`, `Lire tout l’article (${paragraphs.length - 4} paragraphes de plus)`))}</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.25s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-        ` : ""}
+      <div id="sec-brief" class="brief-section">
+        ${briefAttributionHTML}
+        <div class="brief-paragraphs">
+          ${paragraphs.slice(0, 4).map((p) => `<p>${annotateGlossaryHTML(p)}</p>`).join("")}
+          ${paragraphs.length > 4 ? `
+            <div id="brief-extra" hidden>
+              ${paragraphs.slice(4).map((p) => `<p>${annotateGlossaryHTML(p)}</p>`).join("")}
+            </div>
+            <button id="brief-expand-btn" class="text-link-btn" data-extra-count="${paragraphs.length - 4}" style="display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:600;color:var(--accent-green,#1d8348);">
+              <span>${escapeHTML(tr(`Read full article (${paragraphs.length - 4} more paragraphs)`, `Lire tout l’article (${paragraphs.length - 4} paragraphes de plus)`))}</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.25s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          ` : ""}
+        </div>
       </div>
 
       ${readActionsHTML}
 
-      ${primarySourcesHTML}
-
-      ${timelineHTML}
-
       <div class="hairline-divider"></div>
 
-      <div id="sec-perspectives" class="section-block">
+      <div id="sec-perspectives" class="section-block newsroom-comparison">
         <div class="section-header">
-          <span class="section-title">${escapeHTML(tr("ARTICLE STAND & PERSPECTIVES", "POSITIONNEMENT & PERSPECTIVES"))}</span>
-          <button id="detail-guide-btn" class="text-link-btn" style="color:var(--secondary);">ⓘ ${escapeHTML(tr("Guide", "Guide"))}</button>
+          <span class="section-title">${escapeHTML(tr("ACROSS NEWSROOMS", "D’UNE RÉDACTION À L’AUTRE"))}</span>
+          <button id="detail-guide-btn" class="text-link-btn" style="color:var(--secondary);">${escapeHTML(tr("Method ⓘ", "Méthode ⓘ"))}</button>
         </div>
-        <div class="surface-card">
-          <div class="placement-header">
-            <span>${escapeHTML(tr(`${story.leadSource?.name || ""} Stand`, `Position · ${story.leadSource?.name || ""}`))}</span>
-            <span class="subtle-pill"><span class="bias-dot" style="background:${biasColorVar(placedBias)}"></span>${escapeHTML(BIAS_LABELS[placedBias] || "Center")}</span>
-          </div>
-          <div class="placement-track">
-            ${BIAS_ORDER.map((b) => {
-              const active = b === placedBias;
-              return `<span class="placement-step ${active ? "active" : ""}" style="${active ? `background:${biasColorVar(b)}` : ""}"></span>`;
-            }).join("")}
-          </div>
-          <div class="placement-labels">
-            <span>${escapeHTML(tr("Left", "Gauche"))}</span><span>${escapeHTML(tr("Center", "Centre"))}</span><span>${escapeHTML(tr("Right", "Droite"))}</span>
-          </div>
-
+        <div class="newsroom-spectrum-strip">
+          ${coverageHTML}
+        </div>
+        <div class="newsroom-body">
           <p class="key-difference">${escapeHTML(vc.keyDifference || "")}</p>
-
           <div class="vision-blocks">
             ${renderVisionBlock(tr("LEFT", "GAUCHE"), "left", vc.leftVision, tr("No Left-leaning source in this cluster yet.", "Aucune source de gauche dans ce regroupement."))}
             ${renderVisionBlock(tr("CENTER", "CENTRE"), "center", vc.centerVision, tr("No Center source in this cluster yet.", "Aucune source du centre dans ce regroupement."))}
@@ -3371,32 +3333,34 @@
 
       <section id="related-2027-section">${renderStoryRelatedProposalsHTML(story)}</section>
 
-      ${framingHTML}
-
-      ${countryLensHTML}
+      ${allSourcesHTML ? `<div class="hairline-divider"></div>${allSourcesHTML}` : ""}
 
       <div class="hairline-divider"></div>
-
-      <section id="research-section" class="section-block">
-        ${renderResearchInnerHTML(story)}
-      </section>
-
-      <div class="hairline-divider"></div>
-
       <div class="section-block">
         <div class="section-header">
-          <span class="section-title">${escapeHTML(tr("COVERAGE", "COUVERTURE"))}</span>
-          ${bd.totalSources >= 2 ? `<span style="font-size:12px;color:var(--tertiary);">${bd.totalSources} ${escapeHTML(tr("outlets", "médias"))}</span>` : ""}
+          <span class="section-title">${escapeHTML(tr("FURTHER CONTEXT", "ANALYSE & CONTEXTE"))}</span>
         </div>
-        <div class="surface-card">${coverageHTML}</div>
+        <div class="editorial-drawers">
+          ${framingDrawerHTML}
+          ${countryDrawerHTML}
+          ${timelineDrawerHTML}
+          ${primaryDrawerHTML}
+          <details class="editorial-drawer">
+            <summary class="editorial-drawer-summary">
+              <span>${escapeHTML(tr("Academic Literature", "Travaux de recherche"))}</span>
+              <span class="drawer-meta">${escapeHTML(tr("OpenAlex · Semantic Scholar", "OpenAlex · Semantic Scholar"))}</span>
+            </summary>
+            <div class="editorial-drawer-body">
+              <section id="research-section">${renderResearchInnerHTML(story)}</section>
+            </div>
+          </details>
+        </div>
       </div>
-
-      ${allSourcesHTML}
 
       <div class="hairline-divider"></div>
       <div style="padding:8px 0 18px;">
         <button id="story-feedback-btn" type="button" class="text-link-btn" style="color:var(--secondary);font-size:12.5px;">
-          ${escapeHTML(tr("💬 Report an issue or send feedback on this story", "💬 Signaler une erreur ou donner un avis sur cet article"))}
+          ${escapeHTML(tr("Report an issue or send feedback on this story", "Signaler une erreur ou donner un avis sur cet article"))}
         </button>
       </div>
     `;
@@ -3472,7 +3436,7 @@
             ))}</p>
             <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
               <button id="brief-done-cta" class="pill-cta">${escapeHTML(tr("Back to Today", "Retour à la une"))}</button>
-              <button id="brief-feedback-cta" type="button" class="text-link-btn" style="font-size:12.5px;color:var(--secondary);">${escapeHTML(tr("💬 Send feedback on today’s brief", "💬 Donner votre avis sur ce brief"))}</button>
+              <button id="brief-feedback-cta" type="button" class="text-link-btn" style="font-size:12.5px;color:var(--secondary);">${escapeHTML(tr("Send feedback on today’s brief", "Donner votre avis sur ce brief"))}</button>
             </div>
           </div>
         </div>
@@ -3501,7 +3465,7 @@
         <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 14px;">
           <strong style="font-size:12.5px;color:var(--secondary);">${escapeHTML(story.leadSource?.name || "")}</strong>
-          ${story.leadSource?.ownership ? `<span class="ownership-label" style="margin:0;">🏛 ${escapeHTML(story.leadSource.ownership)}</span>` : ""}
+          ${story.leadSource?.ownership ? `<span class="ownership-label" style="margin:0;">${escapeHTML(story.leadSource.ownership)}</span>` : ""}
         </div>
         ${renderHeroImageHTML(story.imageUrl)}
         <div class="brief-paragraphs">
@@ -3762,7 +3726,7 @@
       bodyEl.innerHTML = `
         <div class="surface-card" style="margin-bottom:14px;">
           <div class="meta-label tracked" style="color:var(--tertiary);margin-bottom:4px;">${escapeHTML(tr("OWNERSHIP & SHAREHOLDERS", "ACTIONNARIAT & PROPRIÉTAIRE"))}</div>
-          <div style="font-size:15px;font-weight:600;color:var(--ink);">🏛 ${escapeHTML(ownership)}</div>
+          <div style="font-size:15px;font-weight:600;color:var(--ink);">${escapeHTML(ownership)}</div>
           ${merged.domain ? `<div style="font-size:12px;color:var(--secondary);margin-top:4px;">${escapeHTML(merged.domain)}</div>` : ""}
         </div>
         <div class="outlet-meta-grid">
@@ -3907,7 +3871,7 @@
       return `
         <div class="quiz-shell">
           <div class="quiz-card">
-            <span class="quiz-blind-badge">🎯 ${escapeHTML(tr("BLIND-TEST COMPLETE", "RÉSULTAT DU BLIND-TEST 2027"))}</span>
+            <span class="quiz-blind-badge">${escapeHTML(tr("BLIND-TEST COMPLETE", "RÉSULTAT DU BLIND-TEST 2027"))}</span>
             <h2 class="quiz-question-title">${escapeHTML(tr("Your closest policy match:", "Votre affinité sur les mesures à l’aveugle :"))} ${escapeHTML(topMatch.party.leader || topMatch.party.name)} (${topMatch.pct}%)</h2>
             <p class="quiz-question-summary">${escapeHTML(tr(
               "Ranked strictly from your blind votes on 10 concrete 2027 proposals, without party labels.",
@@ -3937,7 +3901,7 @@
             <div class="crosslink-card-list">
               ${quizState.questions.map((q, idx) => {
                 const v = quizState.answers[idx];
-                const vLabel = v > 0 ? tr("👍 Voted For", "👍 Voté Pour") : (v < 0 ? tr("👎 Voted Against", "👎 Voté Contre") : tr("➖ Neutral", "➖ Neutre"));
+                const vLabel = v > 0 ? tr("Voted For", "Voté Pour") : (v < 0 ? tr("Voted Against", "Voté Contre") : tr("Neutral", "Neutre"));
                 return `
                   <button type="button" class="crosslink-card" data-open-proposal-party="${escapeHTML(q.party.id)}" data-open-proposal-id="${escapeHTML(q.proposal.id)}">
                     <div class="crosslink-card-top">
@@ -3968,7 +3932,7 @@
       <div class="quiz-shell">
         <div class="quiz-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="quiz-blind-badge">🕶 ${escapeHTML(tr("PARTY HIDDEN", "CANDIDAT MASQUÉ"))} · ${escapeHTML(current.proposal.theme || "")}</span>
+            <span class="quiz-blind-badge">${escapeHTML(tr("PARTY HIDDEN", "CANDIDAT MASQUÉ"))} · ${escapeHTML(current.proposal.theme || "")}</span>
             <span style="font-size:12px;font-weight:600;color:var(--secondary);">${quizState.index + 1} / ${total}</span>
           </div>
           <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${progressPct}%;"></div></div>
@@ -3978,16 +3942,16 @@
 
           ${(verdict || studyCount > 0) ? `
             <div class="quiz-verdict-note">
-              📚 <strong>${escapeHTML(tr("Academic context:", "Repère académique :"))}</strong>
+              <strong>${escapeHTML(tr("Academic context:", "Repère académique :"))}</strong>
               ${verdict ? `${escapeHTML(verdict)}` : ""}
               ${studyCount > 0 ? ` (${studyCount} ${escapeHTML(tr("linked studies", "études liées"))})` : ""}
             </div>
           ` : ""}
 
           <div class="quiz-vote-row">
-            <button type="button" class="quiz-vote-btn disagree" data-quiz-vote="-1">👎 ${escapeHTML(tr("Against", "Contre"))}</button>
-            <button type="button" class="quiz-vote-btn neutral" data-quiz-vote="0">➖ ${escapeHTML(tr("Neutral", "Neutre"))}</button>
-            <button type="button" class="quiz-vote-btn agree" data-quiz-vote="1">👍 ${escapeHTML(tr("For", "Pour"))}</button>
+            <button type="button" class="quiz-vote-btn disagree" data-quiz-vote="-1">${escapeHTML(tr("Against", "Contre"))}</button>
+            <button type="button" class="quiz-vote-btn neutral" data-quiz-vote="0">${escapeHTML(tr("Neutral", "Neutre"))}</button>
+            <button type="button" class="quiz-vote-btn agree" data-quiz-vote="1">${escapeHTML(tr("For", "Pour"))}</button>
           </div>
         </div>
       </div>
@@ -5081,9 +5045,9 @@
     const officialHost = cleanHost(officialUrl);
     const feasibilityRows = [
       { icon: "€", label: tr("Budget", "Budget"), val: f.budget },
-      { icon: "⚖", label: tr("Legal & EU Framework", "Cadre Légal & UE"), val: f.legalAndEU },
+      { icon: "§", label: tr("Legal & EU Framework", "Cadre Légal & UE"), val: f.legalAndEU },
       { icon: "◷", label: tr("Timeline", "Horizon / Délai"), val: f.timeline },
-      { icon: "✦", label: tr("Concrete Reality", "Réalité concrète"), val: f.concreteReality }
+      { icon: "—", label: tr("Concrete Reality", "Réalité concrète"), val: f.concreteReality }
     ].filter((r) => r.val && String(r.val).trim());
 
     container.innerHTML = `

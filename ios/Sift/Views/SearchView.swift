@@ -222,11 +222,11 @@ struct SearchView: View {
     private var liveSearchCTACard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                Image(systemName: "sparkles")
+                Image(systemName: "doc.text.magnifyingglass")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(EditorialTheme.ink)
 
-                Text("ON-DEMAND WEB DOSSIER")
+                Text(store.t("PRESS DOSSIER", "DOSSIER PRESSE"))
                     .font(EditorialTheme.metaLabel())
                     .tracking(1.1)
                     .foregroundStyle(EditorialTheme.secondaryInk)
