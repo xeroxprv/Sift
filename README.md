@@ -3,15 +3,15 @@
 <!-- SIFT_STATS_START -->
 ## Sift Live Telemetry & Feedback Dashboard
 
-> Updated: **2026-12-12 21:30:13 UTC** · [Interactive Stats Page](https://xeroxprv.github.io/Sift/stats.html) · [Feedback Tickets](https://github.com/xeroxprv/Sift/issues?q=label%3Afeedback)
+> Updated: **2026-12-13 11:30:27 UTC** · [Interactive Stats Page](https://xeroxprv.github.io/Sift/stats.html) · [Feedback Tickets](https://github.com/xeroxprv/Sift/issues?q=label%3Afeedback)
 
 | Timeline | Total Active Users | iOS | PWA |
 | :--- | :---: | :---: | :---: |
-| **Last 24h** | 119 | 0 | 119 |
-| **Last 7 days** | 119 | 0 | 119 |
-| **Last 30 days** | 119 | 0 | 119 |
-| **Last 90 days** | 119 | 0 | 119 |
-| **All-time** | 119 | 0 | 119 |
+| **Last 24h** | 120 | 0 | 120 |
+| **Last 7 days** | 120 | 0 | 120 |
+| **Last 30 days** | 120 | 0 | 120 |
+| **Last 90 days** | 120 | 0 | 120 |
+| **All-time** | 120 | 0 | 120 |
 
 - **Feedback Tickets:** 0 open · 0 closed
 
