@@ -1901,40 +1901,60 @@ def _call_openai_compat_json(
     timeout: int = 40,
     max_tokens: int = 2400,
 ) -> tuple[list[dict[str, Any]] | dict[str, Any] | None, bool, str]:
-    """Call an OpenAI-compatible JSON endpoint. Returns (parsed_json, should_disable_model, err_msg)."""
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-    }
-    if extra_headers:
-        headers.update(extra_headers)
+    """Call an OpenAI-compatible JSON endpoint via httpx. Returns (parsed_json, should_disable_model, err_msg)."""
+    import httpx
 
-    for use_json_mode in (True, False):
-        payload_dict: dict[str, Any] = {
-            "model": model_name,
-            "temperature": 0.2,
-            "max_tokens": max_tokens,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": "You are a senior newspaper editor. Respond strictly with valid JSON only (no prose).",
-                },
-                {"role": "user", "content": prompt},
-            ],
+    endpoints_to_try = [(endpoint, model_name)]
+    if "models.github.ai" in endpoint:
+        bare_model = model_name.split("/", 1)[-1]
+        endpoints_to_try.append(("https://models.inference.ai.azure.com/chat/completions", bare_model))
+
+    last_err = ""
+    for ep_url, ep_model in endpoints_to_try:
+        headers = {
+            "User-Agent": "openai-python/1.60.0",
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
         }
-        if use_json_mode:
-            payload_dict["response_format"] = {"type": "json_object"}
-        body = json.dumps(payload_dict).encode("utf-8")
-        req = urllib.request.Request(endpoint, data=body, headers=headers, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                ctype = str(resp.headers.get("Content-Type") or "").lower()
-                raw = resp.read().decode("utf-8", errors="ignore")
-                if resp.status != 200 or not raw.lstrip().startswith(("{", "[")):
+        if extra_headers and "models.github.ai" in ep_url:
+            headers.update(extra_headers)
+
+        for use_json_mode in (True, False):
+            payload_dict: dict[str, Any] = {
+                "model": ep_model,
+                "temperature": 0.2,
+                "max_tokens": max_tokens,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": "You are a senior newspaper editor. Respond strictly with valid JSON only (no prose).",
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+            }
+            if use_json_mode:
+                payload_dict["response_format"] = {"type": "json_object"}
+            try:
+                with httpx.Client(timeout=float(timeout), follow_redirects=False) as hclient:
+                    resp = hclient.post(ep_url, headers=headers, json=payload_dict)
+                    if resp.status_code in (301, 302, 307, 308) and resp.headers.get("location"):
+                        loc = urllib.parse.urljoin(ep_url, resp.headers["location"])
+                        resp = hclient.post(loc, headers=headers, json=payload_dict)
+                ctype = str(resp.headers.get("content-type") or "").lower()
+                raw = resp.text or ""
+                if resp.status_code == 400 and use_json_mode:
+                    continue
+                if resp.status_code != 200:
+                    snippet = raw.strip()[:120].replace("\n", " ")
+                    last_err = f"{ep_url} HTTP {resp.status_code}: {snippet}"
+                    if resp.status_code in (401, 403):
+                        break
+                    break
+                if not raw.lstrip().startswith(("{", "[")):
                     snippet = raw.strip()[:80].replace("\n", " ")
-                    return None, True, f"non-JSON body ({resp.status}, {ctype}, {snippet!r})"
+                    last_err = f"{ep_url} non-JSON ({resp.status_code}, {ctype}, {snippet!r})"
+                    break
                 data = json.loads(raw)
                 content = (((data.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
                 txt = content.strip()
@@ -1942,19 +1962,12 @@ def _call_openai_compat_json(
                     txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.I | re.S).strip()
                 parsed = json.loads(txt)
                 return parsed, False, ""
-        except urllib.error.HTTPError as exc:
-            err_body = ""
-            try:
-                err_body = exc.read().decode("utf-8", errors="ignore")[:180].replace("\n", " ")
-            except Exception:
-                pass
-            if exc.code == 400 and use_json_mode:
-                continue
-            trip = exc.code in (401, 402, 403, 404, 429)
-            return None, trip, f"HTTP {exc.code}: {err_body}"
-        except Exception as exc:
-            return None, False, f"{type(exc).__name__}: {exc}"
-    return None, False, "JSON mode fallback exhausted"
+            except Exception as exc:
+                last_err = f"{ep_url} {type(exc).__name__}: {exc}"
+                break
+
+    trip = any(code in last_err for code in ("HTTP 401", "HTTP 402", "HTTP 403", "HTTP 404", "HTTP 429", "non-JSON"))
+    return None, trip, last_err
 
 
 def declutter_stories_with_free_ai(stories: list[dict[str, Any]]) -> None:
