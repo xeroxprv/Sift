@@ -1,27 +1,59 @@
 [
   {
-    "id": "be0bcafc789bc1d4",
-    "title": "Un séisme fait 61 morts et une centaine de blessés dans le nord-ouest de la Chine",
-    "publishedAt": "2026-12-14T06:44:14Z",
+    "id": "d4b1af46d2446f4a",
+    "title": "Chine : un séisme fait 61 morts dans la province de Gansu (nord-ouest du pays)",
+    "publishedAt": "2026-12-14T08:15:15Z",
+    "outlet": "RTBF Info",
+    "region": "fr",
+    "url": "https://www.rtbf.be/article/chine-un-seisme-fait-61-morts-dans-la-province-de-gansu-nord-ouest-du-pays-11829742"
+  },
+  {
+    "id": "3518ee7a41c243da",
+    "title": "China: Buildings shake violently as deadly earthquake strikes Gansu Province",
+    "publishedAt": "2026-12-14T08:05:48Z",
+    "outlet": "Euronews",
+    "region": "global",
+    "url": "https://www.euronews.com/video/2026/12/14/china-buildings-shake-violently-as-deadly-earthquake-strikes-gansu-province"
+  },
+  {
+    "id": "0f9258e506fe1c43",
+    "title": "Instagram, WhatsApp, Facebook... Plusieurs services du groupe Meta affectés par une panne",
+    "publishedAt": "2026-12-14T07:42:14Z",
     "outlet": "Franceinfo",
     "region": "fr",
-    "url": "https://www.franceinfo.fr/monde/chine/un-seisme-fait-61-morts-et-une-centaine-de-blesses-dans-le-nord-ouest-de-la-chine_8328279.html"
+    "url": "https://www.franceinfo.fr/internet/reseaux-sociaux/facebook/instagram-whatsapp-facebook-plusieurs-services-du-groupe-meta-affectes-par-une-panne_8328318.html"
   },
   {
-    "id": "11e5a3e8f68a2fcf",
-    "title": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
-    "publishedAt": "2026-12-14T05:33:36Z",
-    "outlet": "BBC News",
-    "region": "global",
-    "url": "https://www.npr.org/2026/12/14/nx-s1-6077987/earthquake-northwest-china"
-  },
-  {
-    "id": "d50fa44ca74395b4",
+    "id": "d2b6501fd5e34489",
     "title": "\"Tout s'est mis à voler autour de moi\" : en Serbie, les habitants de Baric sous le choc après les explosions meurtrières dans une usine d'armement",
     "publishedAt": "2026-12-14T06:25:51Z",
     "outlet": "Franceinfo",
     "region": "fr",
-    "url": "https://www.franceinfo.fr/monde/europe/explosion-meurtriere-dans-une-usine-en-serbie/reportage-tout-s-est-mis-a-voler-autour-de-moi-en-serbie-les-habitants-de-baric-sous-le-choc-apres-les-explosions-meurtrieres-dans-une-usine-d-armement_8328243.html"
+    "url": "https://www.bfmtv.com/international/video-explosion-en-serbie-bfmtv-au-plus-proche-de-la-zone-devastee_VN-202612140238.html"
+  },
+  {
+    "id": "bfad800425969565",
+    "title": "Burnham will call out Putin if he joins G20 via video",
+    "publishedAt": "2026-12-14T08:13:56Z",
+    "outlet": "BBC News",
+    "region": "global",
+    "url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "e6694cefe95afe27",
+    "title": "Tarifs des autoroutes : Vinci va appliquer la hausse voulue par l’État mais se dit prêt à batailler en justice",
+    "publishedAt": "2026-12-14T07:31:45Z",
+    "outlet": "Ouest-France",
+    "region": "fr",
+    "url": "https://www.ouest-france.fr/economie/transports/autoroute/tarifs-des-autoroutes-vinci-va-appliquer-la-hausse-voulue-par-letat-mais-se-dit-pret-a-batailler-en-justice-00ee7e32-f78e-11f1-a42a-9e0dd52ecb90"
+  },
+  {
+    "id": "de5f94b1c1b4676b",
+    "title": "Meta outage disrupts Instagram, Facebook and WhatsApp",
+    "publishedAt": "2026-12-14T06:41:02Z",
+    "outlet": "CNBC",
+    "region": "global",
+    "url": "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia"
   },
   {
     "id": "9e490c7cc3c62ae2",
@@ -32,7 +64,15 @@
     "url": "https://www.bbc.co.uk/news/articles/cqn7046m1k77o?at_medium=RSS&at_campaign=rss"
   },
   {
-    "id": "93ff64b3f608e4a1",
+    "id": "37cc7efacdd917db",
+    "title": "Crowds fall silent on Australia's Bondi Beach to remember mass shooting one year on",
+    "publishedAt": "2026-12-14T08:35:35Z",
+    "outlet": "Euronews",
+    "region": "global",
+    "url": "https://www.euronews.com/2026/12/14/crowds-fall-silent-on-australias-bondi-beach-to-remember-mass-shooting-one-year-on"
+  },
+  {
+    "id": "ab223943016c4a25",
     "title": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
     "publishedAt": "2026-12-14T06:45:07Z",
     "outlet": "CNBC",
@@ -40,7 +80,15 @@
     "url": "https://www.cnbc.com/2026/12/14/india-indigo-flights-cancelled-microsoft-outage.html"
   },
   {
-    "id": "1a20bb17e68feb44",
+    "id": "c4c7f800d17df22d",
+    "title": "Le Royaume-Uni accuse la Russie d'une cyberattaque contre son secteur énergétique en juin",
+    "publishedAt": "2026-12-14T08:24:14Z",
+    "outlet": "France 24",
+    "region": "fr",
+    "url": "https://www.france24.com/fr/europe/20261214-royaume-uni-accuse-russie-cyberattaque-contre-secteur-%C3%A9nerg%C3%A9tique-juin"
+  },
+  {
+    "id": "adf4cd6bebabc81a",
     "title": "UK-made munition apparently used in deadly Saudi airstrike on Yemen",
     "publishedAt": "2026-12-14T05:00:25Z",
     "outlet": "The Guardian",
@@ -48,28 +96,68 @@
     "url": "https://www.theguardian.com/world/2026/dec/14/uk-made-munition-apparently-used-in-deadly-saudi-airstrike-on-yemen"
   },
   {
-    "id": "961496f3350c44d4",
-    "title": "Is Meta down? Instagram, Facebook, WhatsApp outage reported by users in US and Australia",
-    "publishedAt": "2026-12-14T06:19:29Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia"
-  },
-  {
-    "id": "8dd8536ada912c43",
-    "title": "Présidentielle en France: en meeting en Martinique, Jean-Luc Mélenchon charge son rival David Lisnard",
-    "publishedAt": "2026-12-14T06:38:39Z",
-    "outlet": "RFI",
-    "region": "fr",
-    "url": "https://www.liberation.fr/politique/ces-reglements-de-comptes-ont-occupe-beaucoup-trop-de-temps-jean-luc-melenchon-en-meeting-en-martinique-devant-partisans-et-curieux-20261214_N2PP467FAFDXVN4FPTSSJNZ7SA"
-  },
-  {
-    "id": "dbc38e7016fe3e9b",
-    "title": "Instagram, WhatsApp, Facebook... Plusieurs services du groupe Meta affectés par une panne",
-    "publishedAt": "2026-12-14T06:47:38Z",
+    "id": "34b6bba5eb374015",
+    "title": "Approximations, biais des panels en ligne, manque de transparence… Pourquoi les sondages électoraux doivent être interprétés avec prudence, à l'approche de la présidentielle 2027",
+    "publishedAt": "2026-12-14T05:03:35Z",
     "outlet": "Franceinfo",
     "region": "fr",
-    "url": "https://www.franceinfo.fr/internet/reseaux-sociaux/facebook/instagram-whatsapp-facebook-plusieurs-services-du-groupe-meta-affectes-par-une-panne_8328318.html"
+    "url": "https://www.franceinfo.fr/elections/sondages/approximations-biais-des-panels-en-ligne-manque-de-transparence-pourquoi-les-sondages-electoraux-doivent-etre-interpretes-avec-prudence-a-l-approche-de-la-presidentielle-2027_8323119.html"
+  },
+  {
+    "id": "7237269e5456bd66",
+    "title": "«Einsenkot ou Netanyahu, la politique contre nous reste la même»: à Gaza sous les bombes, les Palestiniens résignés",
+    "publishedAt": "2026-12-14T04:03:40Z",
+    "outlet": "RFI",
+    "region": "fr",
+    "url": "https://www.humanite.fr/monde/chine/israel-tue-sept-palestiniens-a-gaza-trump-lance-le-sommet-du-g20-a-miami-au-moins-61-morts-dans-un-seisme-en-chine-notre-recap-de-lactualite-internationale"
+  },
+  {
+    "id": "f74e7ab293900c6f",
+    "title": "Le renseignement britannique prévoit une intensification des attaques russes sur l’Ukraine et une hausse des cyberattaques sur l’Europe en 2027",
+    "publishedAt": "2026-12-14T07:23:03Z",
+    "outlet": "RTBF Info",
+    "region": "fr",
+    "url": "https://www.rtbf.be/article/le-renseignement-britannique-prevoit-une-intensification-des-attaques-russes-sur-l-ukraine-et-une-hausse-des-cyberattaques-sur-l-europe-en-2027-11829763"
+  },
+  {
+    "id": "a3fd3ac1b5b44b15",
+    "title": "Donald Trump s'apprête à accueillir les dirigeants du G20 en Floride, Vladimir Poutine participera à distance",
+    "publishedAt": "2026-12-14T07:17:27Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.franceinfo.fr/monde/g20/donald-trump-s-apprete-a-accueillir-les-dirigeants-du-g20-en-floride-vladimir-poutine-participera-a-distance_8328351.html"
+  },
+  {
+    "id": "53fe32296102103d",
+    "title": "\"Cet homme a décidé de tout détruire autour de lui\" : en meeting en Martinique, Jean-Luc Mélenchon cible David Lisnard",
+    "publishedAt": "2026-12-14T07:30:36Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-presidentielle-jean-luc-melenchon-repond-aux-propositions-de-david-lisnard_VN-202612140307.html"
+  },
+  {
+    "id": "994551ba40089905",
+    "title": "Colombie: six militaires tués lors d'une attaque de drones chargés d'explosifs",
+    "publishedAt": "2026-12-14T08:04:15Z",
+    "outlet": "RFI",
+    "region": "fr",
+    "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261214-colombie-six-militaires-tu%C3%A9s-lors-d-une-attaque-de-drones-charg%C3%A9s-d-explosifs"
+  },
+  {
+    "id": "876781d383bb9f4f",
+    "title": "UK says it's ‘almost certain’ Russia was behind energy cyberattack",
+    "publishedAt": "2026-12-14T08:22:43Z",
+    "outlet": "CNBC",
+    "region": "global",
+    "url": "https://www.cbsnews.com/news/russia-uk-britain-energy-cyberattack-hack"
+  },
+  {
+    "id": "3ebc62d6d160f69b",
+    "title": "« Quatre fois moins d’énergie consommé » : La disparition du réseau cuivre est-elle une bonne nouvelle pour la planète ?",
+    "publishedAt": "2026-12-14T07:02:36Z",
+    "outlet": "20 Minutes",
+    "region": "fr",
+    "url": "https://www.challenges.fr/entreprise/green-economie/plusieurs-milliers-de-tonnes-de-cuivre-en-remportant-le-recyclage-des-vieux-cables-telephoniques-dorange-suez-a-touche-le-pactole_647553"
   },
   {
     "id": "8fa817e1ba9c2704",
@@ -80,23 +168,31 @@
     "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion"
   },
   {
-    "id": "7908f0545348b317",
-    "title": "Budget 2027 : Grâce à la « clémence » du RN, Lecornu va passer la semaine à slalomer entre les motions de censure",
-    "publishedAt": "2026-12-14T06:48:32Z",
-    "outlet": "20 Minutes",
+    "id": "560d5998684144ff",
+    "title": "Espagne : décès de Pasqual Maragall, ex-maire de Barcelone, grand artisan de sa transformation urbaine et ancien président de la Catalogne",
+    "publishedAt": "2026-12-14T06:21:40Z",
+    "outlet": "RTBF Info",
     "region": "fr",
-    "url": "https://www.20minutes.fr/politique/4269890-20261214-budget-2027-grace-clemence-rn-lecornu-va-passer-semaine-slalomer-entre-motions-censure?at_medium=display&at_campaign=149"
+    "url": "https://www.lemonde.fr/international/article/2026/12/14/pasqual-maragall-ancien-president-de-la-catalogne-et-maire-de-barcelone-lors-des-jo-de-1992-est-mort_6821524_3210.html"
   },
   {
-    "id": "11c8c5ca72dde288",
-    "title": "Stock futures rise following a losing week for traders: Live updates",
-    "publishedAt": "2026-12-14T06:51:51Z",
-    "outlet": "CNBC",
-    "region": "global",
-    "url": "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html"
+    "id": "3d1584bac68fcc4b",
+    "title": "Au sommet du G20 à Miami, Donald Trump veut parler de la paix en Ukraine mais sans Volodymyr Zelensky",
+    "publishedAt": "2026-12-14T08:01:32Z",
+    "outlet": "Ouest-France",
+    "region": "fr",
+    "url": "https://www.ouest-france.fr/europe/ukraine/au-sommet-du-g20-a-miami-donald-trump-veut-parler-de-la-paix-en-ukraine-mais-sans-volodymyr-zelensky-bfadab10-f6f1-11f1-b219-3f5f3696a494"
   },
   {
-    "id": "2b53f9e57905693d",
+    "id": "5e6fd6441842b58b",
+    "title": "Prix des carburants : voici les tarifs en France ce lundi 14 décembre 2026",
+    "publishedAt": "2026-12-14T06:42:00Z",
+    "outlet": "Roole Média",
+    "region": "fr",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNklrQU1sVUI5M1NwdzNYSWhCNURqU2d2ZGxyN2dmVlFPMnl4R1BlcUxxV1NuRU0zbjVLa09wZU5KY3dLZVdXbTRkc0FzN243TTNpUjJhSTEwV19vZFJGT0RmUWE3TmJsMV9OZkluZ0Fsbm9ESWhlMHpXNnVMUTc3ZEotTTdWaDhRUDFWZUtpX2VsNkxxWHpKNkRfejlzZEtUcjF1LVkxR3lIdFhUT2RZQm1jUjFtUQ?oc=5"
+  },
+  {
+    "id": "b5b06bdc80b8d521",
     "title": "Documents show Vietnamese authorities have approved plans for a $920 million Trump Tower in Hanoi",
     "publishedAt": "2026-12-14T06:42:00Z",
     "outlet": "ABC News",
@@ -104,20 +200,36 @@
     "url": "https://abcnews.com/International/wireStory/documents-show-vietnamese-authorities-approved-plans-920-million-138896585"
   },
   {
-    "id": "1b50a20c2bc2f219",
-    "title": "The Bills’ game, and season, was in trouble. Then came Josh Allen’s comeback.",
-    "publishedAt": "2026-12-14T06:27:26Z",
-    "outlet": "NBC News",
-    "region": "global",
-    "url": "https://www.nbcnews.com/sports/nfl/buffalo-bills-josh-allen-green-bay-packers-nfl-result-rcna614444"
+    "id": "a9d7d2c36f779740",
+    "title": "Ligue 1 : Marseille domine Lyon et consolide sa deuxième place",
+    "publishedAt": "2026-12-14T06:27:01Z",
+    "outlet": "France 24",
+    "region": "fr",
+    "url": "https://www.20minutes.fr/sport/football/ligue-1/4269903-20261214-ol-om-attrape-desequilibre-clement-turpin-explique-penalty-accorde-marseille?at_medium=display&at_campaign=149"
   },
   {
-    "id": "9ff3acd000312fe6",
-    "title": "Canada's former Prime Minister Paul Martin dies aged 88",
-    "publishedAt": "2026-12-14T01:08:02Z",
-    "outlet": "BBC News",
+    "id": "c3b8204bbcebec16",
+    "title": "Guerre en Ukraine : Poutine propose deux cessez-le-feu… Le bilan du vendredi 11 décembre",
+    "publishedAt": "2026-12-14T07:35:16Z",
+    "outlet": "La Croix",
+    "region": "fr",
+    "url": "https://www.la-croix.com/international/ukraine-russie-jour-1752-point-conflit-ukrainien-poutine-aujourdhui-20261211"
+  },
+  {
+    "id": "7ed563a706283e98",
+    "title": "Présidentielle 2027 : à La Réunion, le RN veut croire à un « cyclone Marine »",
+    "publishedAt": "2026-12-14T07:30:04Z",
+    "outlet": "Le Monde",
+    "region": "fr",
+    "url": "https://www.lemonde.fr/politique/article/2026/12/14/presidentielle-2027-a-la-reunion-le-rn-veut-croire-a-un-cyclone-marine_6821530_823448.html"
+  },
+  {
+    "id": "09fd2cd44f192096",
+    "title": "Live: Iran has targeted US drone communication centre in Kuwait, Guards say",
+    "publishedAt": "2026-12-14T06:10:48Z",
+    "outlet": "France 24",
     "region": "global",
-    "url": "https://abcnews.com/International/wireStory/former-canadian-prime-minister-paul-martin-dies-88-138891988"
+    "url": "https://nypost.com/2026/12/14/world-news/iran-claims-drone-attack-on-kuwaits-ali-al-salem-airbase-used-by-the-us-military"
   },
   {
     "id": "113a0e575b950718",
@@ -128,12 +240,36 @@
     "url": "https://www.theguardian.com/us-news/2026/dec/13/bloomington-indiana-shooting-report-mall-police"
   },
   {
-    "id": "5795e6d76ab9dedf",
+    "id": "89218be820fb9fe8",
+    "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
+    "publishedAt": "2026-12-14T07:39:47Z",
+    "outlet": "CNBC",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcFlmTG1pZkViOENRS1BubGd1S1d2RkRFNm5sbFdYRTdhSVI1Q0RwbHJ1SkZVUGJ4T1luZnFVbkdoWUMtdXdIR3kxbndIM1dPMjd3MjFQOFR2LXpBUFRMekFqckxGNUNydGZtRkFrVW1DNHplbHJvOHZGU2VWREtwZDBzY2ZQT2pSdnBmY3JUTWcwQThIZTE4Z0l1WXAyWnBDMkRlZzlrZ3A?oc=5"
+  },
+  {
+    "id": "4e299efd17fd6d96",
+    "title": "\"Réaliser que quelqu'un a brisé ton enfant, c'est impardonnable\" : la colère des parents après de nouvelles accusations de violences sexuelles dans le périscolaire à Paris",
+    "publishedAt": "2026-12-14T05:54:04Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.franceinfo.fr/societe/education/violences-dans-le-periscolaire/temoignages-realiser-que-quelqu-un-a-brise-ton-enfant-c-est-impardonnable-la-colere-des-parents-apres-de-nouvelles-accusations-de-violences-sexuelles-dans-le-periscolaire-a-paris_8327787.html"
+  },
+  {
+    "id": "5bf7318a5c9d21de",
+    "title": "L'Equateur déclare l'état d'urgence face aux fortes pluies et inondations liées à El Niño",
+    "publishedAt": "2026-12-14T07:32:38Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.lefigaro.fr/international/en-une-journee-on-a-failli-atteindre-le-niveau-de-precipitations-en-une-annee-l-equateur-en-etat-d-urgence-face-au-phenomene-el-nino-20261214"
+  },
+  {
+    "id": "eb4109e538c442e6",
     "title": "En Israël, Gadi Eisenkot pourra-t-il se défaire de l’ombre de Benyamin Nétanyahou ?",
     "publishedAt": "2026-12-14T06:28:25Z",
     "outlet": "Franceinfo",
     "region": "fr",
-    "url": "https://www.franceinfo.fr/replay-radio/d-un-monde-a-l-autre/en-israel-gadi-eisenkot-pourra-t-il-se-defaire-de-l-ombre-de-benyamin-netanyahou_8306271.html"
+    "url": "https://www.bfmtv.com/international/moyen-orient/israel/le-nouveau-premier-ministre-israelien-promet-la-destruction-ou-le-desarmement-du-hamas-d-ici-un-an-et-demi_AD-202612140292.html"
   },
   {
     "id": "83923a1b7babcf10",
@@ -144,14 +280,6 @@
     "url": "https://www.franceinfo.fr/societe/education/rattrapages-d-heures-de-cours-il-va-falloir-trouver-des-enseignants-volontaires-pointe-un-syndicat-des-chefs-d-etablissement_8328213.html"
   },
   {
-    "id": "d7aaef116ed009d2",
-    "title": "Approximations, biais des panels en ligne, manque de transparence… Pourquoi les sondages électoraux doivent être interprétés avec prudence, à l'approche de la présidentielle 2027",
-    "publishedAt": "2026-12-14T05:03:35Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.franceinfo.fr/elections/sondages/approximations-biais-des-panels-en-ligne-manque-de-transparence-pourquoi-les-sondages-electoraux-doivent-etre-interpretes-avec-prudence-a-l-approche-de-la-presidentielle-2027_8323119.html"
-  },
-  {
     "id": "b20af52cc092680c",
     "title": "At least seven Palestinians, including one child, killed in Israeli attacks across Gaza, civil defence says",
     "publishedAt": "2026-12-14T05:19:15Z",
@@ -160,55 +288,63 @@
     "url": "https://www.euronews.com/2026/12/14/at-least-seven-palestinians-including-one-child-killed-in-israeli-attacks-across-gaza-civi"
   },
   {
-    "id": "8fdc8f177296e542",
-    "title": "Burnham will call out Putin if he joins G20 via video",
-    "publishedAt": "2026-12-14T01:18:38Z",
+    "id": "c93611d666aaf74c",
+    "title": "South Korea to launch free homegrown AI service taking on foreign rivals",
+    "publishedAt": "2026-12-14T07:07:54Z",
+    "outlet": "Reuters",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQM3RYVl9KbWVWc095ODNZdnNLYUNsSEFNb0Z2Y0FxQnNCektzSjNWUldpUVJzdnRqUURLOW9wZE9KMDh0N09mNkpPYU5yWU83NERYcHk4VEhaU19FRmRiaFZSSUxxTEdGWDYwR3dCNTZTY0ZVM3B2dG9mN1F6WEVSSDI3MzVPZjJ1NGtrQktYZjFSaHYweVp5SWpiOEptR2ZjWGlHcnVsWTFYbi1mQ1Y1Z0NqNFZhUlBQWTR6aG5YenVqOFItZUxN?oc=5"
+  },
+  {
+    "id": "9acce3a638772388",
+    "title": "Somalia's national airline takes off again after 35 years on the ground",
+    "publishedAt": "2026-12-14T05:18:43Z",
     "outlet": "BBC News",
     "region": "global",
-    "url": "https://www.foxnews.com/world/trump-urges-respectful-g20-summit-uk-prime-minister-vows-confront-putin-zoom"
+    "url": "https://www.bbc.co.uk/news/articles/cq39gmrkx92do?at_medium=RSS&at_campaign=rss"
   },
   {
-    "id": "a4128f318c9ce99a",
-    "title": "Prix du gaz sur les marchés ce 14 décembre : le PEG tombe à son plus bas niveau du mois",
-    "publishedAt": "2026-12-14T05:10:00Z",
-    "outlet": "Selectra",
-    "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5FTHF0UF9jWjIyakVDR2J1WnhCTmZBOGJ0d2R2TkRSVEJ2MUhtbGN0UjgtZkM1TnN5Wk5ralJsb3ZZT1NNS2Y3OVo0Ym1XMnlnb0ExZ2ktWmhwUXV5TFkyMWIydzZDNTR4Sk1HLQ?oc=5"
+    "id": "7ade9e26cb0098e4",
+    "title": "Canada's former Prime Minister Paul Martin dies aged 88",
+    "publishedAt": "2026-12-14T01:08:02Z",
+    "outlet": "BBC News",
+    "region": "global",
+    "url": "https://abcnews.com/International/wireStory/former-canadian-prime-minister-paul-martin-dies-88-138891988"
   },
   {
-    "id": "acd083ceea3e392c",
-    "title": "La Russie va intensifier ses attaques hybrides contre l'Otan en 2027, soutient le chef des armées britanniques",
-    "publishedAt": "2026-12-14T05:26:33Z",
-    "outlet": "Le Figaro",
-    "region": "fr",
-    "url": "https://www.lefigaro.fr/international/moscou-va-intensifier-ses-attaques-hybrides-contre-l-otan-20261214"
-  },
-  {
-    "id": "f6ef1003d973638f",
-    "title": "Guerre en Ukraine, régulation de l'IA, trêve commerciale entre la Chine et les Etats-Unis... Quels seront les sujets abordés lors du G20, qui démarre lundi en Floride ?",
-    "publishedAt": "2026-12-14T05:04:16Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.lefigaro.fr/international/macron-dit-avoir-insiste-aupres-de-trump-sur-le-soutien-a-l-ukraine-a-la-veille-du-g20-20261214"
-  },
-  {
-    "id": "82824f14ce1a30fc",
-    "title": "Israël tue sept Palestiniens à Gaza, Trump lance le sommet du G20 à Miami, au moins 61 morts dans un séisme en Chine… Notre récap de l’actualité internationale",
-    "publishedAt": "2026-12-14T06:44:27Z",
-    "outlet": "L'Humanité",
-    "region": "fr",
-    "url": "https://www.humanite.fr/monde/chine/israel-tue-sept-palestiniens-a-gaza-trump-lance-le-sommet-du-g20-a-miami-au-moins-61-morts-dans-un-seisme-en-chine-notre-recap-de-lactualite-internationale"
-  },
-  {
-    "id": "44958d3222da5859",
-    "title": "Etats-Unis : de nombreux chefs d’Etats reçus par Trump dans son golf à Miami pour un sommet du G20 sur fond de tensions avec Poutine",
-    "publishedAt": "2026-12-14T05:44:37Z",
+    "id": "8b5c6b2951acde96",
+    "title": "Canada : décès du libéral Paul Martin, Premier ministre de 2003 à 2006",
+    "publishedAt": "2026-12-14T06:56:14Z",
     "outlet": "RTBF Info",
     "region": "fr",
-    "url": "https://www.rtbf.be/article/etats-unis-de-nombreux-chefs-d-etats-recus-par-trump-dans-son-golf-a-miami-pour-un-sommet-du-g20-sur-fond-de-tensions-avec-poutine-11829721"
+    "url": "https://www.rtbf.be/article/canada-deces-du-liberal-paul-martin-premier-ministre-de-2003-a-2006-11829718"
   },
   {
-    "id": "d24ebee6bdce63b1",
+    "id": "df92366f6f0cec7b",
+    "title": "Thunderstorms to bring heavy downpours, possible tornadoes to parts of Florida and south Georgia",
+    "publishedAt": "2026-12-14T06:38:00Z",
+    "outlet": "AP News",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWWF5WVJLNHlmVkVnNGlPQTZPcHBYclhwNnNtQlozYVU4Z2ZjZ2dIOWZkRGZsNXFfNGMzalRvV3BvNWdUN0hqNFp2Q0szSTl1ZVNMS0F4b1RROXpNek04aUd6V3JUbG5kYlQ4RW8xNlNhQ1ktOGw2eUdOaDRnbmdFNFFNcWo1YWdJVWhNbU9mcUFhZm51?oc=5"
+  },
+  {
+    "id": "536b70c9c609458f",
+    "title": "The life and death of a superteam: the Rams’ Super Bowl hopes are evaporating fast",
+    "publishedAt": "2026-12-14T08:00:29Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/sport/2026/dec/14/los-angeles-rams-nfl"
+  },
+  {
+    "id": "9f40ae086d43ee44",
+    "title": "Vins, fromages, volailles... Près de 100 produits protégés ont obtenu des dérogations pour raisons climatiques en Europe en 2026",
+    "publishedAt": "2026-12-14T08:13:28Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.franceinfo.fr/environnement/crise-climatique/vins-fromages-volailles-pres-de-100-produits-proteges-ont-obtenu-des-derogations-pour-raisons-climatiques-en-europe-en-2026_8328399.html"
+  },
+  {
+    "id": "3a0576a72730f92d",
     "title": "Philadelphia chosen to host 2028 Democratic National Convention",
     "publishedAt": "2026-12-13T23:11:41Z",
     "outlet": "The Hill",
@@ -216,28 +352,52 @@
     "url": "https://www.nytimes.com/2026/12/13/us/politics/democratic-national-convention-philadelphia.html"
   },
   {
-    "id": "720999bc827e889e",
-    "title": "Atlanta Falcons vs. Cleveland Browns Live Score and Stats - December 13, 2026 Gametracker",
-    "publishedAt": "2026-12-14T06:13:22Z",
-    "outlet": "CBS Sports",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA1OGtHdHY5R1BGYU9Rbm8wR1dtUFBzMzNlTUFrd3VEa1ZySjd5NTNiTFNuZWhKaEFvbjRwR01DdHAzRTNSXzRsX0tWLTdpb2RIcFFVbVFhQkNnOGdMRTE0WXZJSEt2djVqUjB0THJZem5hOExhdVdRZQ?oc=5"
-  },
-  {
-    "id": "31d6aeea9a709043",
-    "title": "L'ÉDITO ÉCO - En finir avec les 35 h, pour quoi faire?",
-    "publishedAt": "2026-12-14T05:36:57Z",
-    "outlet": "BFMTV",
+    "id": "2c28a6e0a2cb6709",
+    "title": "Un \"tsunami\" de requêtes : comment l'intelligence artificielle bouscule la justice et inquiète les tribunaux",
+    "publishedAt": "2026-12-14T06:25:17Z",
+    "outlet": "RTL",
     "region": "fr",
-    "url": "https://www.bfmtv.com/replay-emissions/bfm-premiere/video-l-edito-eco-en-finir-avec-les-35-h-pour-quoi-faire_VN-202612140076.html"
+    "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxNTkJXTTRPaW0xaFNaRHZJUi1JeU1kZGJ4S3ViY1ZiZDJEZzYxLThlSUNoajZBVkVncnpsNEV4S1Zaby1WUGZDWkNSZlpWM0tpU2w1emZsWHE4blBYSDZyWU16cGJ5TmFrZy1WcC03Yk5iXzlmd2F4T05DdlhYUmx0d1NSdjlzUkZzc3E1WjNWYW5tTEw5RUg3SjV2ZDU2UjBkUk85MVBmdkwtbkNRQURXMjJtQkhJUWNqV2ZDMXVwUjNYeEpJcnZ2MlNUaVNCMTNDdTVrdmUwTThlMDJjSkEyeTJQLXZPRHlfVnlpclRKYWl2WHJEdjU3SkV3TTZFRXB0ZjZKNEVFRVdSNTFTRWE2eEZPVm9xOTFRengzd0FWd01VbWhhUkJkMU9EdjNnMEYtYWhjelpjWXFXa2NrUUY4enVlbzZrZC1OYmRHMGdSZS1BaEpoelE?oc=5"
   },
   {
-    "id": "eeaa7d839e0b2117",
-    "title": "Live: Iran has targeted US drone communication centre in Kuwait, Guards say",
-    "publishedAt": "2026-12-14T06:10:48Z",
-    "outlet": "France 24",
+    "id": "61fc9dc08f99e93b",
+    "title": "More than 100,000 portable power banks recalled over fire, burn risk",
+    "publishedAt": "2026-12-14T07:40:56Z",
+    "outlet": "Fox Business",
     "region": "global",
-    "url": "https://www.france24.com/en/middle-east/20261214-live-iran-has-targeted-us-drone-communication-centre-in-kuwait-guards-say"
+    "url": "https://www.foxbusiness.com/economy/more-than-100000-portable-power-banks-recalled-over-fire-burn-risk"
+  },
+  {
+    "id": "117d90db0be81a1d",
+    "title": "INFOGRAPHIE. Présidentielle 2027 : gauche, droite… Sous la Ve République, l’union au premier tour est-elle un gage de victoire ?",
+    "publishedAt": "2026-12-14T07:52:45Z",
+    "outlet": "Ouest-France",
+    "region": "fr",
+    "url": "https://www.ouest-france.fr/elections/presidentielle/infographie-presidentielle-2027-gauche-droite-sous-la-ve-republique-lunion-au-premier-tour-est-elle-un-gage-de-victoire-0ecd2e06-efc6-11f1-92a4-d1a3d49e8576"
+  },
+  {
+    "id": "352ea4b04c27fb4c",
+    "title": "«L’Algérie, c’est le cœur, et Paris, c’est l’histoire»: la boxeuse Imane Khelif se confie avant ses débuts professionnels",
+    "publishedAt": "2026-12-14T07:28:05Z",
+    "outlet": "RFI",
+    "region": "fr",
+    "url": "https://www.rfi.fr/fr/sports/20261214-l-alg%C3%A9rie-c-est-le-c%C5%93ur-et-paris-c-est-l-histoire-la-boxeuse-imane-khelif-se-confie-avant-ses-d%C3%A9buts-professionnels"
+  },
+  {
+    "id": "76d62f1b27970eb7",
+    "title": "Stade Toulousain : comment Antoine Dupont et les \"rouge et noir\" ont tracé le cap en Champions Cup en attendant un mois de janvier déterminant",
+    "publishedAt": "2026-12-14T06:01:00Z",
+    "outlet": "ladepeche.fr",
+    "region": "fr",
+    "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQRGpDLW11QUItQUxpM1Nab3pDalhpWEhWSzJqSkdzRlNlRjFZa3FFdXZSVVc4cTNjTzRUaWtsQ3l4T0l6Smt2LV85S2ZMRUM1azRxa1pPcXhjbXlWUXJaa0haQ191N3JqZkRwTXk2anBGSFVRUHNISEFEbEQtcVhlZXNueGtDUFJfbWRqUkd3VVZmOTlzV29od2x3VjFDODAwQ1FJZXd0YkJiaGlHa0NXSDhzOVRud2JpN0VyNjA5b21sSGpRMmJRcEUxLVV0Qm16cjFsWE1jLWRXb2x5YktBX0hqczBUa1R4YXhqYlBQZVMwMmpnV0NXclhGTF9wa09tZkJYa3hrWlZvMDFzcDhVN1dCbkVadw?oc=5"
+  },
+  {
+    "id": "fac59a63ac9e3f13",
+    "title": "J. K. Rowling explique pourquoi elle ne sera pas à l'avant-première de la série Harry Potter",
+    "publishedAt": "2026-12-14T06:00:02Z",
+    "outlet": "Vanity Fair",
+    "region": "fr",
+    "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNMEU0MlZNbVF0TWsycjk5aElZeklKUHdteU8tMk96N1YyUGdDQUpYd1Y1QlFjOG42b1NjajNxTWdvZ3BOaDU1YnB5dDB4QjFoMTVsTE52Y3U0RkJCbklBLWh1eDdkeURCVTFQUTIxRUYtemh4QldJOXo4V2xKRlo2c01ROWxLVWRBYnJHVTlzbUpBclBaOTZ3WTJ5TzFtbDZNVlI1dHA1ZVl2dk5tVlpaYndDSVExSXRYSWRDWUNFdTBHc3l1dGZ3OGlNS0h0SVp5alp1Q3JvRXpQT0xaTmxtWHN1ZVNxRGZZaGd3NEFyMUhaUU5O?oc=5"
   },
   {
     "id": "780b351e8d8c2d55",
@@ -248,68 +408,68 @@
     "url": "https://www.challenges.fr/immobilier/pret-a-taux-zero-dispositif-jeanbrun-location-meublee-pourquoi-le-gouvernement-sort-enfin-le-grand-jeu-pour-tenter-de-redresser-un-marche-immobilier-exsangue_647568"
   },
   {
-    "id": "3ac39f046aa36b7c",
-    "title": "Présidentielle 2027 : à Mayotte, Marine Le Pen répète ses fondamentaux sur l’immigration et la sécurité en terrain conquis",
-    "publishedAt": "2026-12-14T05:20:05Z",
-    "outlet": "Le Monde",
-    "region": "fr",
-    "url": "https://www.lemonde.fr/politique/article/2026/12/14/presidentielle-2027-a-mayotte-marine-le-pen-repete-ses-fondamentaux-sur-l-immigration-et-la-securite-en-terrain-conquis_6821518_823448.html"
+    "id": "669a6e0a684076fa",
+    "title": "Microsoft president warns lack of public trust could hold back AI innovation",
+    "publishedAt": "2026-12-14T07:36:31Z",
+    "outlet": "CNBC",
+    "region": "global",
+    "url": "https://www.cnbc.com/2026/12/14/microsoft-ai-safety-public-trust.html"
   },
   {
-    "id": "be811d577424b188",
-    "title": "« Tickets-resto » : leur utilisation au supermarché en passe d’être pérennisée, sous quelles conditions ?",
+    "id": "1722791af3764f58",
+    "title": "Nacc finds ‘serious corrupt conduct’ by agency head who gave $77,000 contract to friend he had ‘romantic’ feelings for",
+    "publishedAt": "2026-12-14T07:21:16Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/14/nacc-corruption-aged-care-head-gave-77000-dollar-contract-to-friend-ntwnfb"
+  },
+  {
+    "id": "d15384fe08f57295",
+    "title": "Proposition de loi visant à moderniser et rééquilibrer le fonctionnement du titre-restaurant : lecture des conclusions de la commission mixte paritaire",
     "publishedAt": "2026-12-14T05:53:30Z",
-    "outlet": "Sud Ouest",
+    "outlet": "Assemblée nationale",
     "region": "fr",
     "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxQd3ZGSlFVYUdqZmZObUZMTTY4VGU2NDBYa0pwWkdlUnFNSW10UV9IUUZmcEtXTVMzTHlBS2lnYkM2R3A2c19rMjhtNzdGdHAzejhCODBVaDQtQ2ZOVVFnM1QwTHZsbWVUMXp2ZjVWbmttdGJtdHIxTkY5Z0V2cWRpUFhRaFRVbEQ3TmVBa3VzTGw0MndPaTZsV2tLMVN4cW5rYnhkNHdVWHRTdFJGc0dHa0pkSzJDYU9TOFF3ZVFkSzhDWXI2dVd2Z0JLMVNWMThWQU5QeDl5NDVNUnNOU3paMENvaWx2Y3djNGJrclZxbEdfb0g0eHFra2wydHQwdGN5MkNlZkk2cWs2LXZ4SjlQTzdxQVhPSk4tM1ljdm1JNk5mLWNhaXVPWWlDa19kLXFmYUNZakFJLUR6ejZmdnBUcjFWLWNmRFZLUHhxaGNHem9PTnc?oc=5"
   },
   {
-    "id": "9d16ad75ea56b93d",
-    "title": "Les réformes du DPE auront permis de faire sortir 1,15 million de logements de la catégorie des passoires thermiques d'ici 2027",
-    "publishedAt": "2026-12-14T05:38:02Z",
+    "id": "4f55cc581198852d",
+    "title": "Democratic socialist Nithya Raman becomes Los Angeles mayor ahead of 2028 Olympics",
+    "publishedAt": "2026-12-14T00:34:13Z",
+    "outlet": "France 24",
+    "region": "global",
+    "url": "https://www.aljazeera.com/news/2026/12/14/nithya-raman-sworn-in-as-los-angeles-mayor?traffic_source=rss"
+  },
+  {
+    "id": "00ab18de06f86f3a",
+    "title": "Budget : Sébastien Lecornu affronte quatre nouvelles motions de censure",
+    "publishedAt": "2026-12-14T02:17:41Z",
+    "outlet": "France 24",
+    "region": "fr",
+    "url": "https://www.20minutes.fr/politique/4269890-20261214-budget-2027-grace-clemence-rn-lecornu-va-passer-semaine-slalomer-entre-motions-censure?at_medium=display&at_campaign=149"
+  },
+  {
+    "id": "031387a085ba054a",
+    "title": "\"Il fait du bien\" : à Lyon, le pari libéral de David Lisnard séduit les déçus de LR",
+    "publishedAt": "2026-12-13T21:34:44Z",
+    "outlet": "France 24",
+    "region": "fr",
+    "url": "https://www.la-croix.com/politique/david-lisnard-rassemble-une-droite-decomplexee-qui-veut-encore-y-croire-20261214"
+  },
+  {
+    "id": "dc5c0061c0a7997a",
+    "title": "Gina Rinehart pledges to triple donations to Advance ahead of January cap on political gifts",
+    "publishedAt": "2026-12-14T07:07:25Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/14/gina-rinehart-pledges-to-triple-donations-to-advance-before-political-gifts-cap-ntwnfb"
+  },
+  {
+    "id": "f266e412520d766e",
+    "title": "Prêt de l'État à Duralex : \"La pression, on l'a tous les jours\", réagit le président du groupe qui détient l'entreprise",
+    "publishedAt": "2026-12-14T07:20:33Z",
     "outlet": "Franceinfo",
     "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZjE1VktnbzRkd3hqMjZaTmFtMGlHSzRjdFFiUVh5VXFVRXFWSWFfVXFBVnFJRE5UUHpDWGRRQVlVN3ludVFsYjVtRVZiNWdIMkNyUy00Q2x1d2hwM0xvRnNuTlVzTzY3eERRZHVVQmtiRy1icXBUbEdYYzVjQ0QtR0ZaMGdVLU00bkRwazBmYWo0cEN1NzhOY05IMA?oc=5"
-  },
-  {
-    "id": "9dc9407de67464aa",
-    "title": "Présidentielle 2027 : Nuñez va consulter les formations politiques sur les dates du scrutin",
-    "publishedAt": "2026-12-14T03:39:37Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-laurent-nunez-va-recevoir-les-formations-politiques-afin-d-evoquer-les-dates-de-l-election-presidentielle_VN-202612140056.html"
-  },
-  {
-    "id": "cc5ee58a6def0e25",
-    "title": "Toute l’info en 2 minutes : Un G20 chez Trump, gros meeting de Lisnard et bataille du budget",
-    "publishedAt": "2026-12-14T06:59:18Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.20minutes.fr/societe/4269891-20261214-toute-info-2-minutes-g20-chez-trump-gros-meeting-lisnard-bataille-budget?at_medium=display&at_campaign=149"
-  },
-  {
-    "id": "f2a178dfba0b62cb",
-    "title": "Most UK utilities yet to start critical cyber defence work",
-    "publishedAt": "2026-12-14T05:00:10Z",
-    "outlet": "Financial Times",
-    "region": "global",
-    "url": "https://www.ft.com/content/46b416bf-d005-4b75-82b4-b4402f62abb1?syn-25a6b1a6=1"
-  },
-  {
-    "id": "56d546ce86a4915f",
-    "title": "Trotskiste fervent, défenseur ardent des droits des travailleurs, toujours engagé en politique, Gérard Filoche s’est éteint à l’âge de 80 ans",
-    "publishedAt": "2026-12-14T05:00:10Z",
-    "outlet": "Le Monde",
-    "region": "fr",
-    "url": "https://www.lemonde.fr/disparitions/article/2026/12/14/trotskiste-fervent-defenseur-ardent-des-droits-des-travailleurs-toujours-engage-en-politique-gerard-filoche-s-est-eteint-a-l-age-de-80-ans_6821510_3382.html"
-  },
-  {
-    "id": "bb84ac06fe5a94a7",
-    "title": "G20 Miami summit: Who’s attending, who’s not and what’s on the agenda?",
-    "publishedAt": "2026-12-14T05:31:51Z",
-    "outlet": "Al Jazeera",
-    "region": "global",
-    "url": "https://www.aljazeera.com/news/2026/12/14/g20-miami-summit-whos-attending-whos-not-and-whats-on-the-agenda?traffic_source=rss"
+    "url": "https://www.franceinfo.fr/economie/video-pret-de-l-etat-a-duralex-la-pression-on-l-a-tous-les-jours-reagit-le-president-du-groupe-qui-detient-l-entreprise_8328321.html"
   },
   {
     "id": "7e604547b69b6814",
@@ -320,7 +480,15 @@
     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZmxieUpyTEh1UzBKWk9DZnZRMjZlVUhQNTlrTnJiWWpNLWZubmZXeFdLV1gzNlVhQkJiNFMtUDQ0amMtZy1xT3pLT1o3NjVzNGtkaEpYNzF1UmtkU2VLTUdBY1FZMXBmQm1udDVQODhPa2szQ1RSNFludDNRYURtemFURDhZWnhFSGhzRWNSbmItZHhJOXk1cUtqMDBxaVJRa2Y2eTh1Tkx2VTA?oc=5"
   },
   {
-    "id": "b36cef7e6c41d4a9",
+    "id": "5c435d574faf1abf",
+    "title": "“C’est au manager d’évaluer ce qui peut être transféré ou non à l’IA”",
+    "publishedAt": "2026-12-14T05:30:30Z",
+    "outlet": "Syndicalisme Hebdo",
+    "region": "fr",
+    "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQNWdlcHQwRGRWNTRIUW54RWhnV01iejFhaTBjZlVFSlBKSnJvOHpHVlJIVkpFNjdLdzJKdUZSTmhiUWRiVlJQYVpuZmt1Z2F2cmhaY2ptR0x4MzVmU0E3czlrZTJxZEVUZWh5MmRZZGhLWExUX2ZtQTNfV3ozRTFXYVJQZ0NvX2FqYTdHMlpLSTg5QkJWam52dWI0bWZiWklFUWl6cG9pMTRtMzZIcWhlY0x4VXRXb21qNDZDUmhiMF9oekNBOGwyb2FndDMwYmQ5dElldlUxbFJ1a0ZHSXVwaVBvcHQ5TE9GRjRHY2dzR0tXb2lLdVlrMkhDaXJUOTMzbUVhbkd5NTQ1M3RDcU1NXw?oc=5"
+  },
+  {
+    "id": "ea09680a802e06b1",
     "title": "Les pilotes d'Air France lèvent leur préavis de grève de Noël après l'abandon de la fiscalisation des indemnités de fin de carrière",
     "publishedAt": "2026-12-14T05:29:00Z",
     "outlet": "Franceinfo",
@@ -344,20 +512,12 @@
     "url": "https://www.france24.com/en/middle-east/20261214-israel-eisenkot-probe-inquirysecurity-failures-october-7-attacks-hamas-hostages"
   },
   {
-    "id": "94fd469e465689e5",
-    "title": "Bondi anniversary latest updates: Minns tells service antisemitism ‘can never be tolerated’; NSW governor presents Great Synagogue with book of condolences",
-    "publishedAt": "2026-12-14T06:48:01Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/australia-news/live/2026/dec/14/bondi-beach-terror-attack-one-year-anniversary-ntwnfb"
-  },
-  {
-    "id": "ecc777e1836ab2dd",
+    "id": "70ebad13b7c225bc",
     "title": "Dette française: comment la présidentielle 2027 influence déjà les marchés financiers",
     "publishedAt": "2026-12-14T07:02:14Z",
     "outlet": "RFI",
     "region": "fr",
-    "url": "https://www.rfi.fr/fr/podcasts/aujourd-hui-l-%C3%A9conomie/20261214-presidentielle-2027-david-lisnard-marches-financiers-dette-francaise"
+    "url": "https://www.lefigaro.fr/conjoncture/anne-de-guigne-et-si-c-etait-la-dette-qui-faisait-grimper-david-lisnard-et-non-l-inverse-20261214"
   },
   {
     "id": "595412012ef45ced",
@@ -366,6 +526,14 @@
     "outlet": "Yahoo Finance",
     "region": "global",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSm5BOGhJX3ltZ2ZwSW45NENzcjlYTTJnWFBpS3RlQndUV0tEWXNTM2g3cTBXOVVQVUNCMUJkZlJzcHRWMjA5Vm8yQl90TEYwZmVIWkxaNUI4REJfSURieXNpYnZ5aWI5bk13VkxiZm5YRTJyRFBTZFFKc19nMVN0ZFZFSzVUOWJ2Um5heTBIUktwRGg2Wm84N00zRm01LTdJMEstWW5zWEJXN19zdU5Oa2JyLUdxblB0?oc=5"
+  },
+  {
+    "id": "95f10633f2093cce",
+    "title": "Matt LaFleur: \"I wish we would have punted the football\"",
+    "publishedAt": "2026-12-14T05:20:44Z",
+    "outlet": "NBC Sports",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQaGR3X0dPdTEybEJBZVBrckxxaUdmcFFGMkxNNG5vOG5BLWRKeHJTVEpoTTdMS2xJTzVwc0pfd1FKeGs4RXJBWmtuVmllZDR6TXdmS0laQ0tGSm5QcWRJdnNRdXU4RHUyeUJ0X29BbkM5WW9NeGtRNUZub1c4S25PbFhhZ3FQUFp4dXlfMTQ1aks3NkdmUHlwaDRDdkY3SHc4NFpPZDBGQ19DUjlIU2hMRE1mak56dw?oc=5"
   },
   {
     "id": "fbee0d3eeb900fc4",
@@ -384,15 +552,15 @@
     "url": "https://www.euronews.com/2026/12/14/donald-trump-floats-daughter-ivanka-as-next-ambassador-to-the-un-she-declines"
   },
   {
-    "id": "f50870ba94d4c82f",
-    "title": "Le timbre vert prendra 10 % dans la nuit du 31 décembre : les vœux coûtent 15 centimes de moins avec un carnet acheté avant",
-    "publishedAt": "2026-12-14T05:11:00Z",
-    "outlet": "JeChange",
+    "id": "91ecc1574d988577",
+    "title": "En Israël, Gadi Eisenkot sur le point de lancer une commission d'enquête sur le 7-Octobre",
+    "publishedAt": "2026-12-14T06:51:48Z",
+    "outlet": "France 24",
     "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOXR1R1ZVYkRpYk9rYlFtT0ZTSzNiV2ZuX2lkdU9BVTJNTVU5QlV1enNrMVdMclRTNjl6clp3dzFSejRKNDBrZUJuSHRlUjBLTExMOWR2Z0xSaDNVbTg0V2xmb0E2YW9oVzBqazdSUVJVTldrN1Y3RGRtcmRSTkN5TXBYNGlwdENvQXBvY2hfc1U0dncxazl4ZGNRQ3otZjA0UTFEMnoySTlOdmFLRHVN?oc=5"
+    "url": "https://www.liberation.fr/international/moyen-orient/israel-une-commission-denquete-sur-le-7-octobre-en-passe-detre-approuvee-par-le-nouveau-premier-ministre-eisenkot-20261214_WNLKCCVCWJC4PBMX2FE4OPWXNU"
   },
   {
-    "id": "e19a6c578b98d575",
+    "id": "dcef75dd00a75df2",
     "title": "BP agrees $3.6bn deal to exit North Sea after 60 years",
     "publishedAt": "2026-12-14T05:10:00Z",
     "outlet": "BBC News",
@@ -400,20 +568,20 @@
     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcHIwWG9OMldBLVU3bEgzTVkxZWtLTEJiTlBQUDRzTFB5RTN0eVFmT25DYWNvVjhEUDJ6MGdGVWtxSU5nbEdqR0dxS0JNSmlEWWZUanJsZWdHTEJqdnI4X25XRENiRWhrOUVQWTlJT1EzR1ZFVmFpUXJpN1o2X3FFN29JNkk1R3ltTmtWQTJkWmZFOUhnLVVxY0VWMjJOWW0tTWd0dVhQVXZxSEM5WWE4Sw?oc=5"
   },
   {
-    "id": "1cfc780998ebb2b3",
+    "id": "978ada24d346ad6c",
+    "title": "Eviscerate Master at Arms Build Guide for Path of Exile 2 Conquerors of Wraeclast 1.0",
+    "publishedAt": "2026-12-14T05:51:25Z",
+    "outlet": "Maxroll",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE42V2NkVkFzamh5bVlPWk10RGVuMXJndUpuMzdFRTFWN2dxbDVoT19CZDJOSGxmU2RLeUcybEhSbE1icjFsdXd0eTZGMVcwbXdZQXlROElMalhNdUlCMXM5TkVKRDNLOUdMSWNUNnZtNzc3X3I5RC1uVzRXcHloVDg?oc=5"
+  },
+  {
+    "id": "6ad9432a457e738e",
     "title": "« Des centaines d’entreprises en péril » : ce syndicat tire la sonnette d’alarme en Vendée après l’arrêt d’une partie de MaPriméRénov’",
     "publishedAt": "2026-12-14T05:07:02Z",
     "outlet": "Ouest-France",
     "region": "fr",
     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUTZybzhEY1V1Qkd3bmYwQnY2dU5VMm5sV2hBS254UldJTlRNX1ZFVGFidFZWQ2htUE8zVWt1Y0VENkpjUm9VWTc1QVhhSEdSOGJBeURnMlJWVXdnRUxZNW45NEpNMGNMT2xna0JOSHFOeUs5b0pHTWNMT3g1YUVydHVsUU9sd3o1Y2tjMkZWZGVEc1VNUFV0R2J5VEw?oc=5"
-  },
-  {
-    "id": "75645a5d2394a761",
-    "title": "Democratic socialist Nithya Raman becomes Los Angeles mayor ahead of 2028 Olympics",
-    "publishedAt": "2026-12-14T00:34:13Z",
-    "outlet": "France 24",
-    "region": "global",
-    "url": "https://www.aljazeera.com/news/2026/12/14/nithya-raman-sworn-in-as-los-angeles-mayor?traffic_source=rss"
   },
   {
     "id": "1691c8ba316f9a59",
@@ -424,20 +592,44 @@
     "url": "https://www.theregister.com/software/2026/12/14/consultant-replaced-flying-toasters-screensaver-with-flying-password-humiliation/5316010"
   },
   {
-    "id": "f731bea917ca5ffe",
-    "title": "\"Si Gucci ne se redresse pas, il n'y aura pas de redressement\": un an après son arrivée à la tête de Kering, Luca de Meo cherche encore la recette pour relancer le groupe de luxe",
+    "id": "8368a18cb0046142",
+    "title": "Un an après son arrivée chez Kering, Luca de Meo peine à redresser Gucci",
     "publishedAt": "2026-12-14T05:03:39Z",
-    "outlet": "BFMTV",
+    "outlet": "FashionNetwork France",
     "region": "fr",
-    "url": "https://www.bfmtv.com/luxe/si-gucci-ne-se-redresse-pas-il-n-y-aura-pas-de-redressement-un-an-apres-son-arrivee-a-la-tete-de-kering-luca-de-meo-cherche-encore-la-recette-pour-relancer-le-groupe-de-luxe_AV-202612140048.html"
+    "url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxPeWhHa2Y4djNJSkgwanE5TmI1amljVVVQTUxDMEVVRzVqMlFWRGhKWWg3N0hmQ3Ita2QzSDVSMER5blpid3JwdEhZMjloM09DVGhOWGFjUmtXQ2tDYXNtWHh6bmxhMGJhYnNSeWZTY21fNjd6Sk5zOXJBeUNmLWVmNmxwV1BKZHpPMmdEOVBBOVNPZVdZbDNpdlBOWWluQkp2ZWw3OGo2V3JOODUtdDZnSmpkal90RGVRZi1HbnRpUlRzbjRQazcxR0I2TDJYcGZtalVkSW1FdW1OUm82LUVwQVhfSEVrUU4yUlZ3NXNyNHFuc1p2Z25WeUdDaFlCamZQUHFYZl9YbFliVkNFamdEQklDQ2NYdldJanJLdHprUkJubTBReVhZc3h5UGlUbXRVczF3Z0gzRmtaaTVlUWNfRU1vOA?oc=5"
   },
   {
-    "id": "17951310d1cf73bd",
+    "id": "049b6a60f542e6e9",
     "title": "Asian shares mostly gain after Wall Street halts a global sell-off",
     "publishedAt": "2026-12-14T05:03:00Z",
     "outlet": "AP News",
     "region": "global",
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSGJWaFlfSjlQMFEyUGNXM0tjTl9td1BVNUxaem1HUUN3dEt2QzVkbUEzUXRobFc0eUxTeWVYcVNydjdLSkRLWVFEX01NdjgwQXh1SHBqc21iOHlwOHRneWw5UEpfLTVBME15Tnd3dm1Ic1pqaUhmWGpqUU9lQkdiV2hoRWhFS0xVN3RkYjItTGpfamw4?oc=5"
+  },
+  {
+    "id": "f06129d8a7dfc397",
+    "title": "Trotskiste fervent, défenseur ardent des droits des travailleurs, toujours engagé en politique, Gérard Filoche s’est éteint à l’âge de 80 ans",
+    "publishedAt": "2026-12-14T05:00:09Z",
+    "outlet": "Le Monde",
+    "region": "fr",
+    "url": "https://www.lemonde.fr/disparitions/article/2026/12/14/trotskiste-fervent-defenseur-ardent-des-droits-des-travailleurs-toujours-engage-en-politique-gerard-filoche-s-est-eteint-a-l-age-de-80-ans_6821510_3382.html"
+  },
+  {
+    "id": "e3cd62e1fa3ff933",
+    "title": "Lawmakers Push a Novel High-Tech Fix to Keep Nvidia’s AI Chips Out of China",
+    "publishedAt": "2026-12-14T04:59:20Z",
+    "outlet": "Inc.com",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcEVHdU5xNTJhcldqOXBkN3VtMWRENDFCLWNGNGhnb3JDRUtqeGtXREpTSTdmU0FqS3YzSVIwaEhlNGQ4WXVDd01jaHJacXN4SGtjUXdlS3VJaWxwXzRYemVVZXBDNC1ReC1CSTBOR2cwVm1KTnV5dXFOYlJlNGxhbmQ3eHJ3MXNDaFBXelZBb1ZsN1BJd1Fyc1JNZS05UEtHenBod0tyWUFQbWZSRzdWNmNKM1hWXzA?oc=5"
+  },
+  {
+    "id": "b1b31e78ab1e9b5e",
+    "title": "Lee Majors, star of ‘Six Million Dollar Man,’ dies at 87",
+    "publishedAt": "2026-12-13T22:15:01Z",
+    "outlet": "NBC News",
+    "region": "global",
+    "url": "https://www.nytimes.com/2026/12/13/obituaries/lee-majors-dead.html"
   },
   {
     "id": "3ff53a9f70a6d72f",
@@ -448,6 +640,78 @@
     "url": "https://www.theregister.com/on-prem/2026/12/14/ai-tripled-our-hardware-bills-in-a-year-wails-wikimedia-foundation/5316307"
   },
   {
+    "id": "2d33084479a743a2",
+    "title": "Les entreprises se préparent à l’IA. Sont-elles prêtes pour les procès ?",
+    "publishedAt": "2027-12-08T09:00:00Z",
+    "outlet": "Challenges",
+    "region": "fr",
+    "url": "https://www.challenges.fr/partenaires/vision-dexperts/les-entreprises-se-preparent-a-lia-sont-elles-pretes-pour-les-proces_647403"
+  },
+  {
+    "id": "c5137ce9e13e668f",
+    "title": "Astérix. Le 42e album, par Fabcaro et Didier Conrad, paraîtra le 28 octobre 2027 et se passera au village : voici tout ce qu’on en sait déjà",
+    "publishedAt": "2026-12-14T07:05:26Z",
+    "outlet": "Ouest-France",
+    "region": "fr",
+    "url": "https://www.ouest-france.fr/culture/asterix/asterix-le-42e-album-par-fabcaro-et-didier-conrad-paraitra-le-28-octobre-2027-et-se-passera-au-village-voici-tout-ce-quon-en-sait-deja-f6a92634-f616-11f1-a42a-9e0dd52ecb90"
+  },
+  {
+    "id": "cc5ee58a6def0e25",
+    "title": "Toute l’info en 2 minutes : Un G20 chez Trump, gros meeting de Lisnard et bataille du budget",
+    "publishedAt": "2026-12-14T06:59:18Z",
+    "outlet": "20 Minutes",
+    "region": "fr",
+    "url": "https://www.20minutes.fr/societe/4269891-20261214-toute-info-2-minutes-g20-chez-trump-gros-meeting-lisnard-bataille-budget?at_medium=display&at_campaign=149"
+  },
+  {
+    "id": "11c8c5ca72dde288",
+    "title": "Stock futures rise following a losing week for traders: Live updates",
+    "publishedAt": "2026-12-14T06:51:51Z",
+    "outlet": "CNBC",
+    "region": "global",
+    "url": "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html"
+  },
+  {
+    "id": "7908f0545348b317",
+    "title": "Budget 2027 : Grâce à la « clémence » du RN, Lecornu va passer la semaine à slalomer entre les motions de censure",
+    "publishedAt": "2026-12-14T06:48:32Z",
+    "outlet": "20 Minutes",
+    "region": "fr",
+    "url": "https://www.20minutes.fr/politique/4269890-20261214-budget-2027-grace-clemence-rn-lecornu-va-passer-semaine-slalomer-entre-motions-censure?at_medium=display&at_campaign=149"
+  },
+  {
+    "id": "94fd469e465689e5",
+    "title": "Bondi anniversary latest updates: Minns tells service antisemitism ‘can never be tolerated’; NSW governor presents Great Synagogue with book of condolences",
+    "publishedAt": "2026-12-14T06:48:01Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/australia-news/live/2026/dec/14/bondi-beach-terror-attack-one-year-anniversary-ntwnfb"
+  },
+  {
+    "id": "82824f14ce1a30fc",
+    "title": "Israël tue sept Palestiniens à Gaza, Trump lance le sommet du G20 à Miami, au moins 61 morts dans un séisme en Chine… Notre récap de l’actualité internationale",
+    "publishedAt": "2026-12-14T06:44:27Z",
+    "outlet": "L'Humanité",
+    "region": "fr",
+    "url": "https://www.humanite.fr/monde/chine/israel-tue-sept-palestiniens-a-gaza-trump-lance-le-sommet-du-g20-a-miami-au-moins-61-morts-dans-un-seisme-en-chine-notre-recap-de-lactualite-internationale"
+  },
+  {
+    "id": "be0bcafc789bc1d4",
+    "title": "Un séisme fait 61 morts et une centaine de blessés dans le nord-ouest de la Chine",
+    "publishedAt": "2026-12-14T06:44:14Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.franceinfo.fr/monde/chine/un-seisme-fait-61-morts-et-une-centaine-de-blesses-dans-le-nord-ouest-de-la-chine_8328279.html"
+  },
+  {
+    "id": "8dd8536ada912c43",
+    "title": "Présidentielle en France: en meeting en Martinique, Jean-Luc Mélenchon charge son rival David Lisnard",
+    "publishedAt": "2026-12-14T06:38:39Z",
+    "outlet": "RFI",
+    "region": "fr",
+    "url": "https://www.liberation.fr/politique/ces-reglements-de-comptes-ont-occupe-beaucoup-trop-de-temps-jean-luc-melenchon-en-meeting-en-martinique-devant-partisans-et-curieux-20261214_N2PP467FAFDXVN4FPTSSJNZ7SA"
+  },
+  {
     "id": "8485b885b2f47d52",
     "title": "Trump says India-U.S. deal is 'very close' after Modi's Canada, EU trade wins",
     "publishedAt": "2026-12-14T06:27:40Z",
@@ -456,12 +720,28 @@
     "url": "https://www.cnbc.com/2026/12/14/trump-g20-tariffs-india-canada-trade.html"
   },
   {
-    "id": "0304867380a76ec1",
-    "title": "L'Equateur déclare l'état d'urgence face aux fortes pluies et inondations liées à El Niño",
-    "publishedAt": "2026-12-14T06:24:04Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.la-croix.com/international/equateur-etat-d-urgence-provisoire-face-aux-pluies-liees-a-el-nino-20261214"
+    "id": "1b50a20c2bc2f219",
+    "title": "The Bills’ game, and season, was in trouble. Then came Josh Allen’s comeback.",
+    "publishedAt": "2026-12-14T06:27:26Z",
+    "outlet": "NBC News",
+    "region": "global",
+    "url": "https://www.nbcnews.com/sports/nfl/buffalo-bills-josh-allen-green-bay-packers-nfl-result-rcna614444"
+  },
+  {
+    "id": "961496f3350c44d4",
+    "title": "Is Meta down? Instagram, Facebook, WhatsApp outage reported by users in US and Australia",
+    "publishedAt": "2026-12-14T06:19:29Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/technology/2026/dec/14/meta-down-instagram-facebook-whatsapp-outage-reported-us-australia"
+  },
+  {
+    "id": "720999bc827e889e",
+    "title": "Atlanta Falcons vs. Cleveland Browns Live Score and Stats - December 13, 2026 Gametracker",
+    "publishedAt": "2026-12-14T06:13:22Z",
+    "outlet": "CBS Sports",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA1OGtHdHY5R1BGYU9Rbm8wR1dtUFBzMzNlTUFrd3VEa1ZySjd5NTNiTFNuZWhKaEFvbjRwR01DdHAzRTNSXzRsX0tWLTdpb2RIcFFVbVFhQkNnOGdMRTE0WXZJSEt2djVqUjB0THJZem5hOExhdVdRZQ?oc=5"
   },
   {
     "id": "e51594e1cc3bb70f",
@@ -470,30 +750,6 @@
     "outlet": "20 Minutes",
     "region": "fr",
     "url": "https://www.20minutes.fr/societe/4269265-20261214-perte-temps-pourquoi-continue-embeter-enfants-ecriture-cursive?at_medium=display&at_campaign=149"
-  },
-  {
-    "id": "02c847dcc2afe791",
-    "title": "Passkeys vs passwords: How well do they protect you?",
-    "publishedAt": "2026-12-14T04:42:12Z",
-    "outlet": "NewsNation",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcXo2WUFwUWtZVVFlN1M3dlMyeng1SDBGM0publJrSmdNR1BRT2FaZ2hXQW40elZNQS1UZHZhUGJJVHY1NFM0cl93SlBtUW8xRzFEOUpkSndIQldtYWNqTTh1SUtZaVE4bkF4SmlQeDJaMzdLUVhVd0Fnc1Z4a3I3SkJNZzhTbjlvRk9lbTQ4TjVNZS1G0gGaAUFVX3lxTE1hZWx4WmU2ZmFyNFM3VnQ3ajlpV3YzUnhyWURfS3JWakZfZXFydmE2cUZpaUNQRUZvTk5seHhybERPUEtEY005aUpIZjR0NHV0NFNFWlZ4WllGY1R5V0F3SmtvZXI4d0tPZmoxcXpwRE0ycGwtb3RaWUZNVDlwYlFOZGpkeTJIZFdhelllbUFzcmFfdHQtMGwxWmc?oc=5"
-  },
-  {
-    "id": "be43c840ba87b997",
-    "title": "Espagne : décès de Pasqual Maragall, ex-maire de Barcelone, grand artisan de sa transformation urbaine et ancien président de la Catalogne",
-    "publishedAt": "2026-12-14T06:21:40Z",
-    "outlet": "RTBF Info",
-    "region": "fr",
-    "url": "https://www.lemonde.fr/international/article/2026/12/14/pasqual-maragall-ancien-president-de-la-catalogne-et-maire-de-barcelone-lors-des-jo-de-1992-est-mort_6821524_3210.html"
-  },
-  {
-    "id": "d20af6a39574baa9",
-    "title": "Inside Rubio's presidential tease as 2028 looms",
-    "publishedAt": "2026-12-13T22:50:09Z",
-    "outlet": "Axios",
-    "region": "global",
-    "url": "https://www.theamericanconservative.com/is-rubio-running-for-president-or-not"
   },
   {
     "id": "210e557849842d1f",
@@ -528,44 +784,28 @@
     "url": "https://www.publicsenat.fr/actualites/education/un-tiers-seulement-des-etablissements-scolaires-realisent-lensemble-des-seances-deducation-a-la-vie-affective-et-relationnelle-imposees-par-la-loi-de-2001"
   },
   {
-    "id": "b5cc4da361ae8848",
-    "title": "Jake Reiner speaks out 1 year after Rob and Michele Reiner’s deaths",
-    "publishedAt": "2026-12-14T02:16:59Z",
-    "outlet": "NBC News",
-    "region": "global",
-    "url": "https://www.nbcnews.com/nightly-news/video/jake-reiner-speaks-out-1-year-after-rob-and-michele-reiner-s-deaths-275213381553"
-  },
-  {
-    "id": "496893af2330a3c3",
-    "title": "Japan Inc reports most bullish sentiment in three decades",
-    "publishedAt": "2026-12-14T02:50:56Z",
-    "outlet": "Financial Times",
-    "region": "global",
-    "url": "https://www.ft.com/content/2b3bebcf-c6f1-499e-a272-aef47725c4e0?syn-25a6b1a6=1"
-  },
-  {
-    "id": "a41834753dd3a44f",
-    "title": "Azealia Banks’s Show Is Canceled After Her Racist Posts About Liang",
-    "publishedAt": "2026-12-14T04:31:10Z",
-    "outlet": "The New York Times",
-    "region": "global",
-    "url": "https://www.nytimes.com/2026/12/13/nyregion/azealia-banks-liang-canceled.html"
-  },
-  {
-    "id": "89218be820fb9fe8",
-    "title": "Oil falls 6% as political shifts in the U.S. and Israel raise hopes of Iran war de-escalation",
-    "publishedAt": "2026-12-14T04:27:40Z",
-    "outlet": "CNBC",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcFlmTG1pZkViOENRS1BubGd1S1d2RkRFNm5sbFdYRTdhSVI1Q0RwbHJ1SkZVUGJ4T1luZnFVbkdoWUMtdXdIR3kxbndIM1dPMjd3MjFQOFR2LXpBUFRMekFqckxGNUNydGZtRkFrVW1DNHplbHJvOHZGU2VWREtwZDBzY2ZQT2pSdnBmY3JUTWcwQThIZTE4Z0l1WXAyWnBDMkRlZzlrZ3A?oc=5"
-  },
-  {
-    "id": "1a4e59c62da001f1",
-    "title": "OPINION. « ONU : la France ne peut pas se dérober », par Pierre-Henri Guignard, ancien secrétaire général de la COP21",
-    "publishedAt": "2026-12-14T04:17:18Z",
-    "outlet": "La Tribune",
+    "id": "be811d577424b188",
+    "title": "« Tickets-resto » : leur utilisation au supermarché en passe d’être pérennisée, sous quelles conditions ?",
+    "publishedAt": "2026-12-14T05:53:30Z",
+    "outlet": "Sud Ouest",
     "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPRHlIeEJ1RHh3WXM3RVZMNnRkbFp3d3dlZ1RxWC1KMXBoc0I5dWlpX0tpTUh0NVlFYWJVcmM0UV9OMXJqUF9lMktKOEVZTnFTWGo1Z3hqQXRoeDlLTVRiMS1IemdTMWZOMW1pUmFCNi1EM2RvOFpCdWRsNXo0UUJiYlhQX1J4SXFtQ1ZUemR5VUt0TmxrbnlvdDRJX01zcGhET0MtZEtJNkQ0Sm5WdmNaZDNwelh6OEhEY3V1REFFWnNFbDNRN1RwZg?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxQd3ZGSlFVYUdqZmZObUZMTTY4VGU2NDBYa0pwWkdlUnFNSW10UV9IUUZmcEtXTVMzTHlBS2lnYkM2R3A2c19rMjhtNzdGdHAzejhCODBVaDQtQ2ZOVVFnM1QwTHZsbWVUMXp2ZjVWbmttdGJtdHIxTkY5Z0V2cWRpUFhRaFRVbEQ3TmVBa3VzTGw0MndPaTZsV2tLMVN4cW5rYnhkNHdVWHRTdFJGc0dHa0pkSzJDYU9TOFF3ZVFkSzhDWXI2dVd2Z0JLMVNWMThWQU5QeDl5NDVNUnNOU3paMENvaWx2Y3djNGJrclZxbEdfb0g0eHFra2wydHQwdGN5MkNlZkk2cWs2LXZ4SjlQTzdxQVhPSk4tM1ljdm1JNk5mLWNhaXVPWWlDa19kLXFmYUNZakFJLUR6ejZmdnBUcjFWLWNmRFZLUHhxaGNHem9PTnc?oc=5"
+  },
+  {
+    "id": "44958d3222da5859",
+    "title": "Etats-Unis : de nombreux chefs d’Etats reçus par Trump dans son golf à Miami pour un sommet du G20 sur fond de tensions avec Poutine",
+    "publishedAt": "2026-12-14T05:44:37Z",
+    "outlet": "RTBF Info",
+    "region": "fr",
+    "url": "https://www.rtbf.be/article/etats-unis-de-nombreux-chefs-d-etats-recus-par-trump-dans-son-golf-a-miami-pour-un-sommet-du-g20-sur-fond-de-tensions-avec-poutine-11829721"
+  },
+  {
+    "id": "9d16ad75ea56b93d",
+    "title": "Les réformes du DPE auront permis de faire sortir 1,15 million de logements de la catégorie des passoires thermiques d'ici 2027",
+    "publishedAt": "2026-12-14T05:38:02Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZjE1VktnbzRkd3hqMjZaTmFtMGlHSzRjdFFiUVh5VXFVRXFWSWFfVXFBVnFJRE5UUHpDWGRRQVlVN3ludVFsYjVtRVZiNWdIMkNyUy00Q2x1d2hwM0xvRnNuTlVzTzY3eERRZHVVQmtiRy1icXBUbEdYYzVjQ0QtR0ZaMGdVLU00bkRwazBmYWo0cEN1NzhOY05IMA?oc=5"
   },
   {
     "id": "502b75d74215c70e",
@@ -576,28 +816,28 @@
     "url": "https://www.20minutes.fr/sport/football/ligue-1/4269719-20261214-ol-om-comment-juger-marseille-magnifique-solidarite-symbole-faiblesse-ligue-1?at_medium=display&at_campaign=149"
   },
   {
-    "id": "6ba97452659808ae",
-    "title": "Boeing unveils order for up to 20 jets on the eve of U.S.-Vietnam trade pact",
-    "publishedAt": "2026-12-14T03:13:05Z",
-    "outlet": "CNBC",
-    "region": "global",
-    "url": "https://www.cnbc.com/2026/12/14/boeing-777x-jet-order-us-vietnam.html"
-  },
-  {
-    "id": "3e7f9f943ff5d648",
-    "title": "White House counsel clears Grenell of wrongdoing in pay-for-play Kennedy Center case",
-    "publishedAt": "2026-12-14T02:05:29Z",
-    "outlet": "Axios",
-    "region": "global",
-    "url": "https://www.axios.com/2026/12/14/grenell-habba-kennedy-center-case"
-  },
-  {
-    "id": "20113ff945a8428e",
-    "title": "OpenAI fragilisé par les doutes des marchés financiers sur son modèle économique",
-    "publishedAt": "2026-12-14T04:00:34Z",
-    "outlet": "Le Monde",
+    "id": "31d6aeea9a709043",
+    "title": "L'ÉDITO ÉCO - En finir avec les 35 h, pour quoi faire?",
+    "publishedAt": "2026-12-14T05:36:57Z",
+    "outlet": "BFMTV",
     "region": "fr",
-    "url": "https://www.lemonde.fr/economie/article/2026/12/14/openai-fragilise-par-les-doutes-des-marches-financiers-sur-son-modele-economique_6821504_3234.html"
+    "url": "https://www.bfmtv.com/replay-emissions/bfm-premiere/video-l-edito-eco-en-finir-avec-les-35-h-pour-quoi-faire_VN-202612140076.html"
+  },
+  {
+    "id": "11e5a3e8f68a2fcf",
+    "title": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
+    "publishedAt": "2026-12-14T05:33:36Z",
+    "outlet": "BBC News",
+    "region": "global",
+    "url": "https://www.npr.org/2026/12/14/nx-s1-6077987/earthquake-northwest-china"
+  },
+  {
+    "id": "bb84ac06fe5a94a7",
+    "title": "G20 Miami summit: Who’s attending, who’s not and what’s on the agenda?",
+    "publishedAt": "2026-12-14T05:31:51Z",
+    "outlet": "Al Jazeera",
+    "region": "global",
+    "url": "https://www.aljazeera.com/news/2026/12/14/g20-miami-summit-whos-attending-whos-not-and-whats-on-the-agenda?traffic_source=rss"
   },
   {
     "id": "cedf7d7e8700da54",
@@ -608,12 +848,28 @@
     "url": "https://www.rfi.fr/fr/asie-pacifique/20261214-retour-annonc%C3%A9-de-sheikh-hasina-l-ex-premi%C3%A8re-ministre-se-voit-un-peu-en-jeanne-d-arc-du-bangladesh"
   },
   {
-    "id": "56e344bcf0ce5290",
-    "title": "Spiritueux: Sazerac, condamné à honorer des contrats de cognac, accusé de \"jouer la montre\"",
-    "publishedAt": "2026-12-14T04:30:00Z",
-    "outlet": "Boursorama",
+    "id": "acd083ceea3e392c",
+    "title": "La Russie va intensifier ses attaques hybrides contre l'Otan en 2027, soutient le chef des armées britanniques",
+    "publishedAt": "2026-12-14T05:26:33Z",
+    "outlet": "Le Figaro",
     "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQeVgtcTg4RnF4ZXdiX1B6YkJCOFpSTGVzU3ltVTh2Yzk5ZUpqUXFxSkwwQ21OdHZjenoyUF9oODJRYnlVQjY0UDY4TUI1WERWZFdHUjNYUFN2dGVYalRPd2VCa0RxS1J4YjIteU41LWdvcXdrUmxXYU0yQjcyaVRlRFJtb09NQ24xQ0wzV3pMTmloU1hTbEdBVTd1cWRrSUtpOGd0cUUteXVZbkR2eGxEOS1fOHROc2xHd3V4THBBNWJNVmpFUlI4anV3WEZ4WlMxLXdfZWhyX0hXSnBzbkZUb0pXOUE?oc=5"
+    "url": "https://www.lefigaro.fr/international/moscou-va-intensifier-ses-attaques-hybrides-contre-l-otan-20261214"
+  },
+  {
+    "id": "3ac39f046aa36b7c",
+    "title": "Présidentielle 2027 : à Mayotte, Marine Le Pen répète ses fondamentaux sur l’immigration et la sécurité en terrain conquis",
+    "publishedAt": "2026-12-14T05:20:05Z",
+    "outlet": "Le Monde",
+    "region": "fr",
+    "url": "https://www.lemonde.fr/politique/article/2026/12/14/presidentielle-2027-a-mayotte-marine-le-pen-repete-ses-fondamentaux-sur-l-immigration-et-la-securite-en-terrain-conquis_6821518_823448.html"
+  },
+  {
+    "id": "f50870ba94d4c82f",
+    "title": "Le timbre vert prendra 10 % dans la nuit du 31 décembre : les vœux coûtent 15 centimes de moins avec un carnet acheté avant",
+    "publishedAt": "2026-12-14T05:11:00Z",
+    "outlet": "JeChange",
+    "region": "fr",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOXR1R1ZVYkRpYk9rYlFtT0ZTSzNiV2ZuX2lkdU9BVTJNTVU5QlV1enNrMVdMclRTNjl6clp3dzFSejRKNDBrZUJuSHRlUjBLTExMOWR2Z0xSaDNVbTg0V2xmb0E2YW9oVzBqazdSUVJVTldrN1Y3RGRtcmRSTkN5TXBYNGlwdENvQXBvY2hfc1U0dncxazl4ZGNRQ3otZjA0UTFEMnoySTlOdmFLRHVN?oc=5"
   },
   {
     "id": "4ccba151aa3759f5",
@@ -624,28 +880,12 @@
     "url": "https://www.theguardian.com/australia-news/2026/dec/14/artificial-intelligence-david-shoebridge-albanese-cyber-attacks-hacks"
   },
   {
-    "id": "c5137ce9e13e668f",
-    "title": "Astérix. Le 42e album, par Fabcaro et Didier Conrad, paraîtra le 28 octobre 2027 et se passera au village : voici tout ce qu’on en sait déjà",
-    "publishedAt": "2026-12-14T07:05:26Z",
-    "outlet": "Ouest-France",
+    "id": "a4128f318c9ce99a",
+    "title": "Prix du gaz sur les marchés ce 14 décembre : le PEG tombe à son plus bas niveau du mois",
+    "publishedAt": "2026-12-14T05:10:00Z",
+    "outlet": "Selectra",
     "region": "fr",
-    "url": "https://www.ouest-france.fr/culture/asterix/asterix-le-42e-album-par-fabcaro-et-didier-conrad-paraitra-le-28-octobre-2027-et-se-passera-au-village-voici-tout-ce-quon-en-sait-deja-f6a92634-f616-11f1-a42a-9e0dd52ecb90"
-  },
-  {
-    "id": "878477e4b61089d7",
-    "title": "Pourquoi est-il dangereux de se frotter les yeux ?",
-    "publishedAt": "2026-12-14T05:02:36Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.20minutes.fr/sante/4269354-20261214-pourquoi-dangereux-frotter-yeux?at_medium=display&at_campaign=149"
-  },
-  {
-    "id": "2d33084479a743a2",
-    "title": "Les entreprises se préparent à l’IA. Sont-elles prêtes pour les procès ?",
-    "publishedAt": "2027-12-08T09:00:00Z",
-    "outlet": "Challenges",
-    "region": "fr",
-    "url": "https://www.challenges.fr/partenaires/vision-dexperts/les-entreprises-se-preparent-a-lia-sont-elles-pretes-pour-les-proces_647403"
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5FTHF0UF9jWjIyakVDR2J1WnhCTmZBOGJ0d2R2TkRSVEJ2MUhtbGN0UjgtZkM1TnN5Wk5ralJsb3ZZT1NNS2Y3OVo0Ym1XMnlnb0ExZ2ktWmhwUXV5TFkyMWIydzZDNTR4Sk1HLQ?oc=5"
   },
   {
     "id": "adcb63669268b4e7",
@@ -670,6 +910,30 @@
     "outlet": "La Croix",
     "region": "fr",
     "url": "https://www.la-croix.com/a-vif/une-histoire-d-anniversaire-20261213"
+  },
+  {
+    "id": "f6ef1003d973638f",
+    "title": "Guerre en Ukraine, régulation de l'IA, trêve commerciale entre la Chine et les Etats-Unis... Quels seront les sujets abordés lors du G20, qui démarre lundi en Floride ?",
+    "publishedAt": "2026-12-14T05:04:16Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.lefigaro.fr/international/macron-dit-avoir-insiste-aupres-de-trump-sur-le-soutien-a-l-ukraine-a-la-veille-du-g20-20261214"
+  },
+  {
+    "id": "f731bea917ca5ffe",
+    "title": "\"Si Gucci ne se redresse pas, il n'y aura pas de redressement\": un an après son arrivée à la tête de Kering, Luca de Meo cherche encore la recette pour relancer le groupe de luxe",
+    "publishedAt": "2026-12-14T05:03:39Z",
+    "outlet": "BFMTV",
+    "region": "fr",
+    "url": "https://www.bfmtv.com/luxe/si-gucci-ne-se-redresse-pas-il-n-y-aura-pas-de-redressement-un-an-apres-son-arrivee-a-la-tete-de-kering-luca-de-meo-cherche-encore-la-recette-pour-relancer-le-groupe-de-luxe_AV-202612140048.html"
+  },
+  {
+    "id": "878477e4b61089d7",
+    "title": "Pourquoi est-il dangereux de se frotter les yeux ?",
+    "publishedAt": "2026-12-14T05:02:36Z",
+    "outlet": "20 Minutes",
+    "region": "fr",
+    "url": "https://www.20minutes.fr/sante/4269354-20261214-pourquoi-dangereux-frotter-yeux?at_medium=display&at_campaign=149"
   },
   {
     "id": "94fd469e465689e5",
@@ -768,6 +1032,14 @@
     "url": "https://www.ouest-france.fr/mer/peche/quotas-de-peche-pour-2027-voici-ce-quil-faut-savoir-a-propos-du-conseil-de-lunion-europeenne-qui-souvre-ce-lundi-69a30422-ed8c-11f1-a017-cdc15e202018"
   },
   {
+    "id": "f2a178dfba0b62cb",
+    "title": "Most UK utilities yet to start critical cyber defence work",
+    "publishedAt": "2026-12-14T05:00:10Z",
+    "outlet": "Financial Times",
+    "region": "global",
+    "url": "https://www.ft.com/content/46b416bf-d005-4b75-82b4-b4402f62abb1?syn-25a6b1a6=1"
+  },
+  {
     "id": "0416d03ac32fac45",
     "title": "Trump accueille dans son golf un sommet du G20, sur fond de tensions avec Poutine",
     "publishedAt": "2026-12-14T05:00:00Z",
@@ -792,12 +1064,36 @@
     "url": "https://www.theregister.com/networks/2026/12/14/cisco-says-belgian-copyright-law-is-offside-will-pull-opendns-on-dec-17/5316299"
   },
   {
+    "id": "02c847dcc2afe791",
+    "title": "Passkeys vs passwords: How well do they protect you?",
+    "publishedAt": "2026-12-14T04:42:12Z",
+    "outlet": "NewsNation",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcXo2WUFwUWtZVVFlN1M3dlMyeng1SDBGM0publJrSmdNR1BRT2FaZ2hXQW40elZNQS1UZHZhUGJJVHY1NFM0cl93SlBtUW8xRzFEOUpkSndIQldtYWNqTTh1SUtZaVE4bkF4SmlQeDJaMzdLUVhVd0Fnc1Z4a3I3SkJNZzhTbjlvRk9lbTQ4TjVNZS1G0gGaAUFVX3lxTE1hZWx4WmU2ZmFyNFM3VnQ3ajlpV3YzUnhyWURfS3JWakZfZXFydmE2cUZpaUNQRUZvTk5seHhybERPUEtEY005aUpIZjR0NHV0NFNFWlZ4WllGY1R5V0F3SmtvZXI4d0tPZmoxcXpwRE0ycGwtb3RaWUZNVDlwYlFOZGpkeTJIZFdhelllbUFzcmFfdHQtMGwxWmc?oc=5"
+  },
+  {
     "id": "0ee76d4549f8b81b",
     "title": "Robert Pattinson says fiancée Suki Waterhouse told him 'be a man' before landing James Bond role",
     "publishedAt": "2026-12-14T04:41:16Z",
     "outlet": "Fox News",
     "region": "global",
     "url": "https://www.foxnews.com/entertainment/robert-pattinson-fiancee-suki-waterhouse-told-him-be-man-landing-james-bond-role"
+  },
+  {
+    "id": "a41834753dd3a44f",
+    "title": "Azealia Banks’s Show Is Canceled After Her Racist Posts About Liang",
+    "publishedAt": "2026-12-14T04:31:10Z",
+    "outlet": "The New York Times",
+    "region": "global",
+    "url": "https://www.nytimes.com/2026/12/13/nyregion/azealia-banks-liang-canceled.html"
+  },
+  {
+    "id": "56e344bcf0ce5290",
+    "title": "Spiritueux: Sazerac, condamné à honorer des contrats de cognac, accusé de \"jouer la montre\"",
+    "publishedAt": "2026-12-14T04:30:00Z",
+    "outlet": "Boursorama",
+    "region": "fr",
+    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQeVgtcTg4RnF4ZXdiX1B6YkJCOFpSTGVzU3ltVTh2Yzk5ZUpqUXFxSkwwQ21OdHZjenoyUF9oODJRYnlVQjY0UDY4TUI1WERWZFdHUjNYUFN2dGVYalRPd2VCa0RxS1J4YjIteU41LWdvcXdrUmxXYU0yQjcyaVRlRFJtb09NQ24xQ0wzV3pMTmloU1hTbEdBVTd1cWRrSUtpOGd0cUUteXVZbkR2eGxEOS1fOHROc2xHd3V4THBBNWJNVmpFUlI4anV3WEZ4WlMxLXdfZWhyX0hXSnBzbkZUb0pXOUE?oc=5"
   },
   {
     "id": "d2949234bb0a1d1e",
@@ -814,6 +1110,14 @@
     "outlet": "France 24",
     "region": "fr",
     "url": "https://www.france24.com/fr/moyen-orient/20261214-en-direct-iran-cible-koweit-centre-controle-drones-americains-gaza-israel"
+  },
+  {
+    "id": "1a4e59c62da001f1",
+    "title": "OPINION. « ONU : la France ne peut pas se dérober », par Pierre-Henri Guignard, ancien secrétaire général de la COP21",
+    "publishedAt": "2026-12-14T04:17:18Z",
+    "outlet": "La Tribune",
+    "region": "fr",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPRHlIeEJ1RHh3WXM3RVZMNnRkbFp3d3dlZ1RxWC1KMXBoc0I5dWlpX0tpTUh0NVlFYWJVcmM0UV9OMXJqUF9lMktKOEVZTnFTWGo1Z3hqQXRoeDlLTVRiMS1IemdTMWZOMW1pUmFCNi1EM2RvOFpCdWRsNXo0UUJiYlhQX1J4SXFtQ1ZUemR5VUt0TmxrbnlvdDRJX01zcGhET0MtZEtJNkQ0Sm5WdmNaZDNwelh6OEhEY3V1REFFWnNFbDNRN1RwZg?oc=5"
   },
   {
     "id": "77780e0cfc4a6ef2",
@@ -864,6 +1168,14 @@
     "url": "https://www.rfi.fr/fr/afrique/20261214-madagascar-l-ex-pr%C3%A9sident-andry-rajoelina-conteste-les-poursuites-engag%C3%A9es-%C3%A0-son-encontre"
   },
   {
+    "id": "20113ff945a8428e",
+    "title": "OpenAI fragilisé par les doutes des marchés financiers sur son modèle économique",
+    "publishedAt": "2026-12-14T04:00:34Z",
+    "outlet": "Le Monde",
+    "region": "fr",
+    "url": "https://www.lemonde.fr/economie/article/2026/12/14/openai-fragilise-par-les-doutes-des-marches-financiers-sur-son-modele-economique_6821504_3234.html"
+  },
+  {
     "id": "c3a2ea486a2f920e",
     "title": "Trump says he will meet with Saudi defense minister, Italy, France at G20 summit",
     "publishedAt": "2026-12-14T03:59:11Z",
@@ -880,12 +1192,12 @@
     "url": "https://ici.radio-canada.ca/article/info/2307179/deces-paul-martin-ministre-finance"
   },
   {
-    "id": "30f6ef1b34898698",
-    "title": "Microsoft president warns lack of public trust could hold back AI innovation",
-    "publishedAt": "2026-12-14T03:39:23Z",
-    "outlet": "CNBC",
-    "region": "global",
-    "url": "https://www.cnbc.com/2026/12/14/microsoft-ai-safety-public-trust.html"
+    "id": "9dc9407de67464aa",
+    "title": "Présidentielle 2027 : Nuñez va consulter les formations politiques sur les dates du scrutin",
+    "publishedAt": "2026-12-14T03:39:37Z",
+    "outlet": "20 Minutes",
+    "region": "fr",
+    "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-laurent-nunez-va-recevoir-les-formations-politiques-afin-d-evoquer-les-dates-de-l-election-presidentielle_VN-202612140056.html"
   },
   {
     "id": "76ae896931f4373f",
@@ -902,6 +1214,14 @@
     "outlet": "Fox Business",
     "region": "global",
     "url": "https://www.foxbusiness.com/retail/luxury-tea-brand-leave-nyc-over-deadly-jacky-liang-subway-attack"
+  },
+  {
+    "id": "6ba97452659808ae",
+    "title": "Boeing unveils order for up to 20 jets on the eve of U.S.-Vietnam trade pact",
+    "publishedAt": "2026-12-14T03:13:05Z",
+    "outlet": "CNBC",
+    "region": "global",
+    "url": "https://www.cnbc.com/2026/12/14/boeing-777x-jet-order-us-vietnam.html"
   },
   {
     "id": "d931ce2532a3ae41",
@@ -926,6 +1246,14 @@
     "outlet": "SFGATE",
     "region": "global",
     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56Vnh4MGtyVmlORlJ5MjRBZmctTG1SWHNaN2NqNTRCMEFKQU5IVV9SQkVCdldGSWp3RWxlVVNGS3plOWo5ZEgzZUpzcnVCV1Y1bDN0SFo2LVJkc21uSnJMS1ViUHR1S1licXU0dGJqcnZMMHFHbmc?oc=5"
+  },
+  {
+    "id": "496893af2330a3c3",
+    "title": "Japan Inc reports most bullish sentiment in three decades",
+    "publishedAt": "2026-12-14T02:50:56Z",
+    "outlet": "Financial Times",
+    "region": "global",
+    "url": "https://www.ft.com/content/2b3bebcf-c6f1-499e-a272-aef47725c4e0?syn-25a6b1a6=1"
   },
   {
     "id": "f6a9c3786b252e48",
@@ -968,6 +1296,14 @@
     "url": "https://www.foxnews.com/politics/mom-who-lost-son-ai-sextortion-calls-out-congress-child-safety-bill-stalls"
   },
   {
+    "id": "b5cc4da361ae8848",
+    "title": "Jake Reiner speaks out 1 year after Rob and Michele Reiner’s deaths",
+    "publishedAt": "2026-12-14T02:16:59Z",
+    "outlet": "NBC News",
+    "region": "global",
+    "url": "https://www.nbcnews.com/nightly-news/video/jake-reiner-speaks-out-1-year-after-rob-and-michele-reiner-s-deaths-275213381553"
+  },
+  {
     "id": "88621f32922ab902",
     "title": "Violences sexistes et sexuelles : jugement attendu pour le navigateur Kévin Escoffier poursuivi pour agressions sexuelles",
     "publishedAt": "2026-12-14T02:15:15Z",
@@ -982,6 +1318,14 @@
     "outlet": "The Guardian",
     "region": "global",
     "url": "https://www.theguardian.com/australia-news/live/2026/dec/14/bondi-beach-terror-attack-one-year-anniversary-ntwnfb"
+  },
+  {
+    "id": "3e7f9f943ff5d648",
+    "title": "White House counsel clears Grenell of wrongdoing in pay-for-play Kennedy Center case",
+    "publishedAt": "2026-12-14T02:05:29Z",
+    "outlet": "Axios",
+    "region": "global",
+    "url": "https://www.axios.com/2026/12/14/grenell-habba-kennedy-center-case"
   },
   {
     "id": "369a748387b77fde",
@@ -1336,6 +1680,14 @@
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRzNGZ0NyVlpES01pQnpldktkRktHNzR1Tk5QWHduYVgwdXZrUU42LVg1YWxYRFFJdnVfYnlYZXlJVFZSaVZkdjM3UzRmZnQ2RFEwQlFHWGlBNGRPODdEMEJIT2xjdmFnMDU3SXRHUElieTl0SGVQckJybmFFMUtuMjhfdzhYbGE0T2dEcmc5a3FYU19hQU1GM1FVXzRYNUhWQlI0UGNBY2sydWFodmo1NTVEWllmdw?oc=5"
   },
   {
+    "id": "d20af6a39574baa9",
+    "title": "Inside Rubio's presidential tease as 2028 looms",
+    "publishedAt": "2026-12-13T22:50:09Z",
+    "outlet": "Axios",
+    "region": "global",
+    "url": "https://www.theamericanconservative.com/is-rubio-running-for-president-or-not"
+  },
+  {
     "id": "53738b5959ecd622",
     "title": "Fed's Warsh may not be able to avoid the Cook case much longer",
     "publishedAt": "2026-12-13T22:47:31Z",
@@ -1486,14 +1838,6 @@
     "outlet": "20 Minutes",
     "region": "fr",
     "url": "https://www.20minutes.fr/societe/4269716-20261213-nimes-extreme-droite-organise-marche-non-autorisee-valentin-malgre-opposition-famille?at_medium=display&at_campaign=149"
-  },
-  {
-    "id": "30af390e293f87e5",
-    "title": "\"Il fait du bien\" : à Lyon, le pari libéral de David Lisnard séduit les déçus de LR",
-    "publishedAt": "2026-12-13T21:34:44Z",
-    "outlet": "France 24",
-    "region": "fr",
-    "url": "https://www.france24.com/fr/france/20261213-il-se-passe-quelque-chose-lyon-electeurs-de-david-lisnard-veulent-croire-nouvel-espoir-presidentielle-2027-france"
   },
   {
     "id": "c1b5041c76a145d3",
@@ -3654,349 +3998,5 @@
     "outlet": "20 Minutes",
     "region": "fr",
     "url": "https://www.20minutes.fr/societe/4269211-20261213-vitraux-sataniques-dame-paris-theories-complotistes-plus-folles?at_medium=display&at_campaign=149"
-  },
-  {
-    "id": "4575ee7ecfef1287",
-    "title": "Chilling moment killer, 39, drags ‘fiancee, 22, in suitcase’ as he’s jailed after gloating to pals ‘no body, no crime’",
-    "publishedAt": "2026-12-13T07:05:08Z",
-    "outlet": "The Sun",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPa3hCYm1VT3hwX2tPQldLTWFiYzd3bGtucjdyYlUxVmx1dGhPNkVNeTZXN2ZwSFAzSXpWdlk0NDZTU2VsWnhOaFRaNGFsMWxHa1YxWllzalFrRlBSRUZrVlR1NllGNE41UWVLanRFazU4VXVTNnhKV0xFX0ZETEVlaXdBT2FOX2tnSmlXcU9iaUhTNGRRRWd3eFEwRWV2Rk1wSVJiSEtB?oc=5"
-  },
-  {
-    "id": "a33f97c2eed8c999",
-    "title": "Cinq départements du Grand Est placés en vigilance jaune \"neige-verglas\" dimanche 13 décembre",
-    "publishedAt": "2026-12-13T07:01:42Z",
-    "outlet": "France 3 Régions",
-    "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdjJrVy03UGFlbmhBVm9hLVRIelg1STBibFR6TkJDUVRVUS1vRGh6bV9SX0dPc1I4NXoyR0QzUTRBM1Vtb2RrRWhmcXV5MjV6eXBLNGlOWVhFd1l3anRBQWdORU51dFl4Z0lYR1Q0MTA5QXZURWF6WXlHZVlpYVpIeHFBUU9VRUE5bXdIaTN0Q2ljWjRWOXdZdU5VSGJVNWktOHpBTHBMMDVUeGtwY1d1WWJJb0NzQQ?oc=5"
-  },
-  {
-    "id": "a9d7200b70a5854b",
-    "title": "\"Ça peut devenir un bulldozer\" : à Lyon, David Lisnard veut confirmer son envolée à droite",
-    "publishedAt": "2026-12-13T06:58:01Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.lexpress.fr/idees-et-debats/david-lisnard-est-la-meilleure-surprise-de-lannee-par-rainer-zitelmann-YQRN4OKVO5F6FGDJWBC4LA5ATI"
-  },
-  {
-    "id": "cdca711052036d9c",
-    "title": "Présidentielle 2027 : à Lyon, David Lisnard veut consolider sa campagne avant la trêve de Noël",
-    "publishedAt": "2026-12-13T06:47:35Z",
-    "outlet": "France 24",
-    "region": "fr",
-    "url": "https://www.france24.com/fr/france/20261213-en-direct-presidentielle-2027-lyon-david-lisnard-meeting-campagne-avant-treve-noel-france-politique"
-  },
-  {
-    "id": "402859243d1abfa6",
-    "title": "Les dirigeants du G20 arrivent à Miami, Vladimir Poutine participera en visioconférence",
-    "publishedAt": "2026-12-13T06:44:12Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.franceinfo.fr/monde/g20/les-dirigeants-du-g20-arrivent-a-miami-vladimir-poutine-participera-en-visioconference_8327376.html"
-  },
-  {
-    "id": "64555265a6cc4783",
-    "title": "Woolworths warns of pre-Christmas produce ‘gaps’ as fallout from cyber-attacks continues",
-    "publishedAt": "2026-12-13T06:43:25Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/business/2026/dec/13/woolworths-warns-of-pre-christmas-produce-gaps-as-fallout-from-cyber-attacks-continues"
-  },
-  {
-    "id": "da4bef965ba9f302",
-    "title": "Au premier meeting de Natacha Polony, l’inattendue rencontre des déçus de la droite et de la gauche",
-    "publishedAt": "2026-12-13T06:39:11Z",
-    "outlet": "Le Figaro",
-    "region": "fr",
-    "url": "https://www.lefigaro.fr/politique/au-premier-meeting-de-natacha-polony-l-inattendue-rencontre-des-decus-de-la-droite-et-de-la-gauche-20261212"
-  },
-  {
-    "id": "f6104e548891ee51",
-    "title": "Portugal, équitation… Qui est Shana Mendes la nouvelle Miss France ?",
-    "publishedAt": "2026-12-13T06:32:23Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.bfmtv.com/people/laetitia-a-notre-entiere-confiance-miss-reunion-2026-accusee-de-harcelement-son-comite-denonce-des-rumeurs-et-se-dit-pret-a-engager-des-poursuites_AN-202612130196.html"
-  },
-  {
-    "id": "53f9736250c7f6f0",
-    "title": "Liban: la mobilisation du Hezbollah contre le pouvoir s'étend, violents affrontements à Beyrouth",
-    "publishedAt": "2026-12-13T06:30:07Z",
-    "outlet": "RFI",
-    "region": "fr",
-    "url": "https://www.rfi.fr/fr/moyen-orient/20261213-liban-la-mobilisation-du-hezbollah-contre-le-pouvoir-s-%C3%A9tend-violents-affrontements-%C3%A0-beyrouth"
-  },
-  {
-    "id": "965cdbe6dfc9348a",
-    "title": "PSG-Paris FC : à Paris, il n’y a qu’un roi… et le derby fait pschitt",
-    "publishedAt": "2026-12-13T06:30:00Z",
-    "outlet": "Le Figaro",
-    "region": "fr",
-    "url": "https://www.lefigaro.fr/sports/football/ligue-1/psg-paris-fc-a-paris-il-n-y-a-qu-un-roi-et-le-derby-fait-pschitt-20261213"
-  },
-  {
-    "id": "72973356ac366f54",
-    "title": "Shana Mendes, Miss Nord-Pas-de-Calais, devient Miss France 2027 à 19 ans",
-    "publishedAt": "2026-12-13T06:22:41Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.franceinfo.fr/culture/tv/miss-france/shana-mendes-miss-nord-pas-de-calais-devient-miss-france-2027-a-19-ans_8327370.html"
-  },
-  {
-    "id": "58a9d5ed79022079",
-    "title": "«De là où je serai…» : aux Antilles, Emmanuel Macron à la recherche d’un adieu",
-    "publishedAt": "2026-12-13T06:16:49Z",
-    "outlet": "Le Figaro",
-    "region": "fr",
-    "url": "https://www.lefigaro.fr/elections/presidentielles/de-la-ou-je-serai-aux-antilles-emmanuel-macron-a-la-recherche-d-un-adieu-20261213"
-  },
-  {
-    "id": "74c88845b3ba3855",
-    "title": "Nouvelle-Calédonie: les indépendantistes du FLNKS confirment soutenir Jean-Luc Mélenchon pour la présidentielle",
-    "publishedAt": "2026-12-13T06:15:51Z",
-    "outlet": "RFI",
-    "region": "fr",
-    "url": "https://www.rfi.fr/fr/france/20261213-nouvelle-cal%C3%A9donie-les-ind%C3%A9pendantistes-du-flnks-confirment-soutenir-jean-luc-m%C3%A9lenchon-pour-la-pr%C3%A9sidentielle"
-  },
-  {
-    "id": "64698cde2e0d23ae",
-    "title": "Conjonctivites, infections génito-urinaires… Les eaux de la côte basque sous la menace du « péril fécal »",
-    "publishedAt": "2026-12-13T06:02:37Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.20minutes.fr/planete/4248005-20261213-conjonctivites-infections-genito-urinaires-eaux-cote-basque-sous-menace-peril-fecal?at_medium=display&at_campaign=149"
-  },
-  {
-    "id": "bf0322ceeadbb441",
-    "title": "Robert De Niro Jokes About Being a Known Method Actor on ‘SNL’: “I Had to Bring It”",
-    "publishedAt": "2026-12-13T06:02:00Z",
-    "outlet": "The Hollywood Reporter",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNQzJRLXZtNVRzYUNiUW9zejlzNjBTckhNcERfYUd6N3dQMnpUZ1REd2JsSjIzZ1NqU1JJNXcxSTc0Y0p0Q01rSlpBdVMtZG45RTRYZ3Y0NUhWZ210dlVOZjRtQXBibkNyRFR0VmtwSTBQbGZpeHF4LXdFaUVpMmpDVnoxZFNKSEdDMEpJVnRnNTV4TkFBOEJXLXdxOUlZbTRYLXVCdUZQTHI5VTFOaEczNzU3X2lfNDl4eUhiSUJ0Yw?oc=5"
-  },
-  {
-    "id": "3daac9aa25aa014a",
-    "title": "Faites-vous partie des 2,3 millions de foyers qui toucheront la prime de Noël à partir de mardi ?",
-    "publishedAt": "2026-12-13T06:01:49Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.franceinfo.fr/economie/faites-vous-partie-des-2-3-millions-de-foyers-qui-toucheront-la-prime-de-noel-a-partir-de-mardi_8324871.html"
-  },
-  {
-    "id": "228fd3028cbcda76",
-    "title": "\"Un langage que les humains ne comprennent pas\" : pourquoi le \"neuralese\", utilisé par les intelligences artificielles, inquiète les spécialistes",
-    "publishedAt": "2026-12-13T06:01:24Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.franceinfo.fr/internet/intelligence-artificielle/un-langage-que-les-humains-ne-comprennent-pas-pourquoi-le-neuralese-utilise-par-les-intelligences-artificielles-inquiete-les-specialistes_8324838.html"
-  },
-  {
-    "id": "6ff4e04c383f1be3",
-    "title": "«La culture a disparu des débats avant la présidentielle», déplore Jérôme Clément",
-    "publishedAt": "2026-12-13T06:00:12Z",
-    "outlet": "RFI",
-    "region": "fr",
-    "url": "https://www.rfi.fr/fr/culture/20261213-la-culture-a-disparu-des-d%C3%A9bats-avant-la-pr%C3%A9sidentielle-d%C3%A9plore-j%C3%A9r%C3%B4me-cl%C3%A9ment"
-  },
-  {
-    "id": "5140762c68a2c8cb",
-    "title": "Diego Lopes defeats Charles Oliveira with brutal first-round knockout in UFC 335 main event",
-    "publishedAt": "2026-12-13T05:35:03Z",
-    "outlet": "Fox News",
-    "region": "global",
-    "url": "https://www.foxnews.com/outkick-sports/diego-lopes-defeats-charles-oliveira-brutal-first-round-knockout-ufc-335-main-event"
-  },
-  {
-    "id": "e9fa6f0e4010133a",
-    "title": "Christian school worker loses job over Bible verse, says she forgives officials who fired her",
-    "publishedAt": "2026-12-13T05:29:01Z",
-    "outlet": "New York Post",
-    "region": "global",
-    "url": "https://nypost.com/2026/12/13/us-news/denver-school-supervisor-of-the-year-andrea-garcia-fired-over-bible-verse-email"
-  },
-  {
-    "id": "524ff77d0b2f2ea5",
-    "title": "Why did the emu dad and dozens of chicks cross the road in this remote Australian town?",
-    "publishedAt": "2026-12-13T05:28:50Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/environment/2026/dec/13/emu-dad-and-dozens-of-chicks-cross-the-road-remote-western-australia-town"
-  },
-  {
-    "id": "524ff77d0b2f2ea5",
-    "title": "‘Not a kidnapping’: why did the emu dad and dozens of chicks cross the road in this remote Australian town?",
-    "publishedAt": "2026-12-13T05:28:50Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/environment/2026/dec/13/emu-dad-and-dozens-of-chicks-cross-the-road-remote-western-australia-town"
-  },
-  {
-    "id": "08e4d8ee46c9b120",
-    "title": "Budget 2027 : 800 000 chômeurs perdraient 375 € par an en moyenne avec la CSG à 9,2 %, les arrêts maladie aussi visés",
-    "publishedAt": "2026-12-13T05:27:00Z",
-    "outlet": "JeChange",
-    "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPNFJxSUtPejRXQllIYUtGV2RLUTZDUV9jSGNRSUlvTjh5MDlfdkYybkExSEFzaXVPdVhGWDEwcnMzZTZaYjh4a2l5Qkt0QkZoN29sT3JoX3MtN2FFOU1ReVAteHM4dnB0TTZwNGlGNnY5Wl9GZnhTRVE0bHR2OHpJVEs5Q1pUbnd4OU44c1ZnRnNCTm5QUExjRWxHT251OXdYR0dlQWZjZ3pVSlRKcFdDcjJjMnE0TkRMZXhuRmpUM2lydFJvaXVNOHRR?oc=5"
-  },
-  {
-    "id": "4a96ec89bcd8132c",
-    "title": "Main Card Results | UFC 335: Oliveira vs Lopes",
-    "publishedAt": "2026-12-13T05:24:00Z",
-    "outlet": "UFC.com",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcVh1bW9MUEZsV0RINFpIaFc1d2Judk9IVEp5SnNXVF9FYmlFbl8tS3pfTmJWQmJ3WjU5R2dhT0ZyY2JUM0NxdzBxTy1LLUE4ZnNjUlo1UG1PLVdmdER5bDI5NjVRM0NpZGg2VlkwbUpQa1NYWERmTGxDS0ZzZnItWDU4WXM3eVd5eHpmZkNJeXJpWTRiU3RKWUhPSnVzYkJzcG9ZYTFXcWRSMG1RNTZsNTNZbEVHNWI2ZExrc1N1THRWYnZoY2h4cmRDeTktSkxTVXV1SkxuSUxrdw?oc=5"
-  },
-  {
-    "id": "6e35013a56632b74",
-    "title": "Judge indefinitely blocks Trump’s D.C. golf course renovation",
-    "publishedAt": "2026-12-13T05:09:58Z",
-    "outlet": "NBC News",
-    "region": "global",
-    "url": "https://www.nytimes.com/2026/12/13/us/politics/judge-reyes-trump-east-potomac-golf.html"
-  },
-  {
-    "id": "e2017d171d25eb82",
-    "title": "Judge issues order keeping East Potomac golf course open indefinitely",
-    "publishedAt": "2026-12-13T05:09:00Z",
-    "outlet": "NBC News",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQRlpRQ3R5ci1wT3NRdUVMV2lzNGYzbkVPd1lDQTdXS243cHg2dzFFd0VLeEhpSEkzMl9BZnFFaXVzTjhkaVpEWUg1bzhfQ1hNT05UaWtOQmNNM1g0b0RLN1dkUVNZVFRkVE42N0hrM012ekZ4d1pNQ3JMcVdGclcxN2pZYVVLc2xUUVZRb0ZDLWF5TUdpSUV4QWhwNWdpZER0V0ZJc2RpY3c4RWVVd2VXVlh3VDhLOWZuQ3ptckluY3VNY0otakhWS0lMaC1RVG8?oc=5"
-  },
-  {
-    "id": "83ae06b6f8f9c221",
-    "title": "Un Bardella planqué au rayon papier toilette, ou quand les livres politiques se font « pourrir » par des militants",
-    "publishedAt": "2026-12-13T05:07:36Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.20minutes.fr/politique/4269270-20261213-bardella-planque-rayon-papier-toilette-quand-livres-politiques-font-pourrir-militants?at_medium=display&at_campaign=149"
-  },
-  {
-    "id": "f2f30c92b9b253bd",
-    "title": "Lankford’s Christmas Bomb",
-    "publishedAt": "2026-12-13T05:05:00Z",
-    "outlet": "The American Conservative",
-    "region": "global",
-    "url": "https://www.theamericanconservative.com/lankfords-christmas-bomb"
-  },
-  {
-    "id": "887f830fbc43d98f",
-    "title": "EN DIRECT, présidentielle 2027 : s’allier à Jean-Luc Mélenchon ou maintenir une candidature autonome ? Le résultat de la consultation des Ecologistes bientôt dévoilé",
-    "publishedAt": "2026-12-13T05:04:15Z",
-    "outlet": "Le Monde",
-    "region": "fr",
-    "url": "https://www.bfmtv.com/politique/europe-ecologie-les-verts/presidentielle-marine-tondelier-estime-que-jean-luc-melenchon-ne-pourra-pas-s-exonerer-de-mots-tres-forts-sur-l-antisemitisme_AD-202612130075.html"
-  },
-  {
-    "id": "8ee9baa4a4b4ec54",
-    "title": "Who Is Going to Pay for Freedom of Navigation?",
-    "publishedAt": "2026-12-13T05:03:00Z",
-    "outlet": "The American Conservative",
-    "region": "global",
-    "url": "https://www.theamericanconservative.com/who-is-going-to-pay-for-freedom-of-navigation"
-  },
-  {
-    "id": "1311265fd33ed3be",
-    "title": "Robert De Niro Goes Method In 'Taxi Driver'-Coded 'SNL' Monologue",
-    "publishedAt": "2026-12-13T05:01:00Z",
-    "outlet": "Deadline",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPUmhjRjBNSHhxN20yWGxiWnVqMThkS0hkMlRZTXdTVG15aDhveUgzOWxyeFpCM1J6YkxVa0xHUDhNbkQxd3pQSEVmTG1VNVU3QTZwenhKZnN1Q05pbHI0TEFndW9KZk5yNkdfUk9QSjE3SnFNelhYZ09Sd2FUV1dnQWF2TlUtcC1xa0phby1KWGpZQThmMk5NQWFJYVpaUF9JU3d3?oc=5"
-  },
-  {
-    "id": "942f0272da005cdc",
-    "title": "Éviction de William Servat du XV de France : il n'était pas sur la photo avec les membres du staff... Pourquoi l'ancien joueur du Stade Toulousain a été mis à l'écart des Bleus",
-    "publishedAt": "2026-12-13T05:01:00Z",
-    "outlet": "ladepeche.fr",
-    "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNLUxiY3FreVdEWjFWenVTcmdRWWY4VkktWkI5Vnh5UUh2c3lVZ0dnMUZvSXpfeWFsOHUycEtvZ2ttNUZsNjlXY1RNQlN2N2hVd2l3RGxjcWR3SGJOWTJGQ3lVd2lCTGxMd1QtRmZZcjZIb2xnZVMyVTZLS3NFVEpMOTA3Qmx4MnJweWppYm5hQ1JYSngwWmdyWnZUTVRxd0xLMUs5ay1waHhSVmk2dFVNMExhUW5zTlhBYUg5OUdwU1lVWk1GLTNxYWVRS09NWkxzS1pLN3pvWFB4Ylo4SDVUX081SEN0RXZFNzFyZVBJaS1EODEtcndmOTRKS3JBTGJCU3MwcmtHdXhqNWkwTkdqRjdtOGJKcWtER3VRQ2huNHgtek1r?oc=5"
-  },
-  {
-    "id": "1b27d9a587748484",
-    "title": "Mindless Abundance?",
-    "publishedAt": "2026-12-13T05:01:00Z",
-    "outlet": "The American Conservative",
-    "region": "global",
-    "url": "https://www.theamericanconservative.com/mindless-abundance"
-  },
-  {
-    "id": "31793d3a6040daaf",
-    "title": "Transnistrie: le paradoxe d'une élection présidentielle «à la fois importante et non reconnue»",
-    "publishedAt": "2026-12-13T05:00:57Z",
-    "outlet": "RFI",
-    "region": "fr",
-    "url": "https://www.rfi.fr/fr/europe/20261213-transnistrie-le-paradoxe-d-une-%C3%A9lection-pr%C3%A9sidentielle-%C3%A0-la-fois-importante-et-non-reconnue"
-  },
-  {
-    "id": "1298853aa461ed8e",
-    "title": "30 ans de Mars Attacks! : un film anti-Trump avant l'heure",
-    "publishedAt": "2026-12-13T05:00:02Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.franceinfo.fr/culture/cinema/30-ans-de-mars-attacks-un-film-anti-trump-avant-l-heure_8326701.html"
-  },
-  {
-    "id": "2ba6adbc058b39ed",
-    "title": "La Corée du Nord met un gros coup de pression militaire sur le Japon",
-    "publishedAt": "2026-12-13T04:57:27Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.20minutes.fr/monde/coree_du_nord/4269644-20261213-coree-nord-met-gros-coup-pression-militaire-japon?at_medium=display&at_campaign=149"
-  },
-  {
-    "id": "164b4ceb13873129",
-    "title": "À l'Olympique Lyonnais, Bruno Genesio, prophète loin de chez lui",
-    "publishedAt": "2026-12-13T04:49:24Z",
-    "outlet": "La Tribune",
-    "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQeEpPS0s4U2NlTGRlSkVfRDIyRWd1dlduWFZFWUo3dy10ZWV6T1hXdEU4Z2V3ZjMtUmZUZVFUcHd1ZXFKbTl5X1VZbjJCcHgzODU2OFAta190emNmN1hNVExYS1FJb0xsTDduVXFhbkJUek0zd0duQUtYTEdCT2NaUC1WanY0bVB1TFE?oc=5"
-  },
-  {
-    "id": "6b2036a7ebe129f2",
-    "title": "Pourquoi Kaliningrad cristallise à nouveau les tensions entre la Russie et les Européens",
-    "publishedAt": "2026-12-13T04:47:35Z",
-    "outlet": "RFI",
-    "region": "fr",
-    "url": "https://www.rfi.fr/fr/europe/20261213-pourquoi-kaliningrad-cristallise-%C3%A0-nouveau-les-tensions-entre-la-russie-et-les-europ%C3%A9ens"
-  },
-  {
-    "id": "4970e105f54901eb",
-    "title": "Israël : manifestations rivales à Tel-Aviv entre partisans de Gadi Eisenkot et de Benyamin Nétanyahou",
-    "publishedAt": "2026-12-13T04:45:55Z",
-    "outlet": "Le Monde",
-    "region": "fr",
-    "url": "https://www.lemonde.fr/international/article/2026/12/13/israel-manifestations-rivales-a-tel-aviv-entre-partisans-de-gadi-eisenkot-et-de-benyamin-netanyahou_6821341_3210.html"
-  },
-  {
-    "id": "df2ac9e656811b10",
-    "title": "Two dead and three critical after Sydney dance music festival Epik, where pill-testing was available",
-    "publishedAt": "2026-12-13T04:44:09Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/australia-news/2026/dec/13/two-dead-and-three-others-critical-after-music-festival-in-sydney"
-  },
-  {
-    "id": "cd93190ca2448839",
-    "title": "South Carolina's tallest player Alicia Tournebize dunks in rare women's college basketball feat",
-    "publishedAt": "2026-12-13T04:30:38Z",
-    "outlet": "Fox News",
-    "region": "global",
-    "url": "https://www.foxnews.com/outkick-sports/south-carolina-tallest-player-alicia-tournebize-dunks-rare-womens-college-basketball-feat"
-  },
-  {
-    "id": "17e73a607c403d3a",
-    "title": "Republicans stave off Democratic challenges in two Louisiana congressional runoffs",
-    "publishedAt": "2026-12-13T04:22:09Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/us-news/2026/dec/13/louisiana-house-midterm-runoff-elections"
-  },
-  {
-    "id": "abb300adf7e1c69c",
-    "title": "Anna Laura Costa Porsborg Obituary: US Army Reservist Dies Aged 22",
-    "publishedAt": "2026-12-13T04:20:00Z",
-    "outlet": "www.mcgoo.com.au",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPa3hCYm1VT3hwX2tPQldLTWFiYzd3bGtucjdyYlUxVmx1dGhPNkVNeTZXN2ZwSFAzSXpWdlk0NDZTU2VsWnhOaFRaNGFsMWxHa1YxWllzalFrRlBSRUZrVlR1NllGNE41UWVLanRFazU4VXVTNnhKV0xFX0ZETEVlaXdBT2FOX2tnSmlXcU9iaUhTNGRRRWd3eFEwRWV2Rk1wSVJiSEtB?oc=5"
   }
 ]
