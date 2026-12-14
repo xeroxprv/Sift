@@ -1,14 +1,7 @@
 name: Update Sift News Feed
 
 on:
-  schedule:
-    # 6x/day Paris time (~07:23, 10:23, 12:23, 15:23, 18:23, 20:23 CET) as explicit entries for GitHub cron reliability
-    - cron: "23 6 * * *"
-    - cron: "23 9 * * *"
-    - cron: "23 11 * * *"
-    - cron: "23 14 * * *"
-    - cron: "23 17 * * *"
-    - cron: "23 19 * * *"
+  # Triggered reliably 6x/day by Google Apps Script (workflow_dispatch) — no delayed overnight GitHub crons
   workflow_dispatch:
     inputs:
       force:
@@ -22,7 +15,6 @@ concurrency:
 
 permissions:
   contents: write
-  models: read
 
 jobs:
   update-feed:
@@ -83,9 +75,9 @@ jobs:
       - name: Run Sift news pipeline
         if: steps.freshness.outputs.should_run == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_FREE_API_KEY: ${{ secrets.GEMINI_FREE_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SIFT_GEMINI_MODEL: ${{ vars.SIFT_GEMINI_MODEL }}
           FASTEMBED_CACHE_PATH: ~/.cache/fastembed

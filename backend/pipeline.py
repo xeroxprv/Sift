@@ -79,7 +79,8 @@ _GEMINI_PRICING_PER_1M: dict[str, tuple[float, float]] = {
 GEMINI_USAGE: dict[str, Any] = {
     "calls": 0,
     "batch_calls": 0,
-    "github_models_calls": 0,
+    "free_tier_calls": 0,
+    "groq_calls": 0,
     "openrouter_calls": 0,
     "cache_hits": 0,
     "enriched_total": 0,
@@ -94,7 +95,8 @@ GEMINI_USAGE: dict[str, Any] = {
 def _reset_gemini_usage() -> None:
     GEMINI_USAGE["calls"] = 0
     GEMINI_USAGE["batch_calls"] = 0
-    GEMINI_USAGE["github_models_calls"] = 0
+    GEMINI_USAGE["free_tier_calls"] = 0
+    GEMINI_USAGE["groq_calls"] = 0
     GEMINI_USAGE["openrouter_calls"] = 0
     GEMINI_USAGE["cache_hits"] = 0
     GEMINI_USAGE["enriched_total"] = 0
@@ -1371,6 +1373,7 @@ def _call_gemini_json(
     max_output_tokens: int,
     label: str,
     response_schema: dict[str, Any] | None = None,
+    is_free_tier: bool = False,
 ) -> str | None:
     """Call Gemini with pinned model, strict output cap, schema, model-aware ThinkingConfig, and usage telemetry."""
     for attempt, model_name in enumerate(GEMINI_FALLBACK_MODELS):
@@ -1387,15 +1390,18 @@ def _call_gemini_json(
                 contents=prompt,
                 config=config,
             )
-            GEMINI_USAGE["calls"] += 1
-            GEMINI_USAGE["last_model"] = model_name
-            if model_name not in GEMINI_USAGE["models"]:
-                GEMINI_USAGE["models"].append(model_name)
-            usage = getattr(response, "usage_metadata", None)
-            if usage is not None:
-                GEMINI_USAGE["prompt_tokens"] += int(getattr(usage, "prompt_token_count", 0) or 0)
-                GEMINI_USAGE["candidates_tokens"] += int(getattr(usage, "candidates_token_count", 0) or 0)
-                GEMINI_USAGE["thoughts_tokens"] += int(getattr(usage, "thoughts_token_count", 0) or 0)
+            if is_free_tier:
+                GEMINI_USAGE["free_tier_calls"] += 1
+            else:
+                GEMINI_USAGE["calls"] += 1
+                GEMINI_USAGE["last_model"] = model_name
+                if model_name not in GEMINI_USAGE["models"]:
+                    GEMINI_USAGE["models"].append(model_name)
+                usage = getattr(response, "usage_metadata", None)
+                if usage is not None:
+                    GEMINI_USAGE["prompt_tokens"] += int(getattr(usage, "prompt_token_count", 0) or 0)
+                    GEMINI_USAGE["candidates_tokens"] += int(getattr(usage, "candidates_token_count", 0) or 0)
+                    GEMINI_USAGE["thoughts_tokens"] += int(getattr(usage, "thoughts_token_count", 0) or 0)
             return response.text or "[]"
         except Exception as exc:
             err_str = str(exc).lower()
@@ -1723,10 +1729,10 @@ def _can_reuse_enrichment(
     curr_urls = set(_story_non_gnews_urls(story))
     if story["id"] != cand_id and not (curr_urls & cand_urls):
         return False
-    if _story_lead_url(story) != cand_lead_url:
-        return False
+    # Only invalidate on bias-bucket growth when a cluster expands to >=4 sources with a new side
     curr_buckets = _populated_bias_buckets(story)
-    if any(curr and not prev for curr, prev in zip(curr_buckets, cand_buckets)):
+    total_sources = (story.get("biasBreakdown") or {}).get("totalSources", 1)
+    if total_sources >= 4 and any(curr and not prev for curr, prev in zip(curr_buckets, cand_buckets)):
         return False
     return True
 
@@ -1884,10 +1890,10 @@ def _extract_json_items(raw_text: str) -> list[dict[str, Any]] | None:
     return None
 
 
-GITHUB_FREE_MODELS: tuple[str, ...] = (
-    "openai/gpt-4.1-mini",
-    "openai/gpt-4o-mini",
-    "openai/gpt-4.1-nano",
+GROQ_FREE_MODELS: tuple[str, ...] = (
+    "llama-3.3-70b-versatile",
+    "qwen/qwen3-32b",
+    "llama-3.1-8b-instant",
 )
 
 
@@ -1899,88 +1905,87 @@ def _call_openai_compat_json(
     *,
     extra_headers: dict[str, str] | None = None,
     timeout: int = 40,
-    max_tokens: int = 2400,
+    max_tokens: int = 3000,
 ) -> tuple[list[dict[str, Any]] | dict[str, Any] | None, bool, str]:
     """Call an OpenAI-compatible JSON endpoint via httpx. Returns (parsed_json, should_disable_model, err_msg)."""
     import httpx
 
-    endpoints_to_try = [(endpoint, model_name)]
+    headers = {
+        "User-Agent": "openai-python/1.60.0",
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+    }
+    if extra_headers:
+        headers.update(extra_headers)
 
     last_err = ""
-    for ep_url, ep_model in endpoints_to_try:
-        headers = {
-            "User-Agent": "openai-python/1.60.0",
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "Accept": "application/json",
+    for use_json_mode in (True, False):
+        payload_dict: dict[str, Any] = {
+            "model": model_name,
+            "temperature": 0.2,
+            "max_tokens": max_tokens,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "You are a senior newspaper editor. Respond strictly with valid JSON only (no prose).",
+                },
+                {"role": "user", "content": prompt},
+            ],
         }
-        if extra_headers and "models.github.ai" in ep_url:
-            headers.update(extra_headers)
-
-        for use_json_mode in (True, False):
-            payload_dict: dict[str, Any] = {
-                "model": ep_model,
-                "temperature": 0.2,
-                "max_tokens": max_tokens,
-                "messages": [
-                    {
-                        "role": "system",
-                        "content": "You are a senior newspaper editor. Respond strictly with valid JSON only (no prose).",
-                    },
-                    {"role": "user", "content": prompt},
-                ],
-            }
-            if use_json_mode:
-                payload_dict["response_format"] = {"type": "json_object"}
-            try:
-                with httpx.Client(timeout=float(timeout), follow_redirects=False) as hclient:
-                    resp = hclient.post(ep_url, headers=headers, json=payload_dict)
-                    if resp.status_code in (301, 302, 307, 308) and resp.headers.get("location"):
-                        loc = urllib.parse.urljoin(ep_url, resp.headers["location"])
-                        resp = hclient.post(loc, headers=headers, json=payload_dict)
-                ctype = str(resp.headers.get("content-type") or "").lower()
-                raw = resp.text or ""
-                if resp.status_code == 400 and use_json_mode:
-                    continue
-                if resp.status_code != 200:
-                    snippet = raw.strip()[:120].replace("\n", " ")
-                    last_err = f"{ep_url} HTTP {resp.status_code}: {snippet}"
-                    if resp.status_code in (401, 403):
-                        break
-                    break
-                if not raw.lstrip().startswith(("{", "[")):
-                    snippet = raw.strip()[:80].replace("\n", " ")
-                    last_err = f"{ep_url} non-JSON ({resp.status_code}, {ctype}, {snippet!r})"
-                    break
-                data = json.loads(raw)
-                content = (((data.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
-                txt = content.strip()
-                if txt.startswith("```"):
-                    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.I | re.S).strip()
-                parsed = json.loads(txt)
-                return parsed, False, ""
-            except Exception as exc:
-                last_err = f"{ep_url} {type(exc).__name__}: {exc}"
+        if use_json_mode:
+            payload_dict["response_format"] = {"type": "json_object"}
+        try:
+            with httpx.Client(timeout=float(timeout), follow_redirects=True) as hclient:
+                resp = hclient.post(endpoint, headers=headers, json=payload_dict)
+            ctype = str(resp.headers.get("content-type") or "").lower()
+            raw = resp.text or ""
+            if resp.status_code == 400 and use_json_mode:
+                continue
+            if resp.status_code != 200:
+                snippet = raw.strip()[:120].replace("\n", " ")
+                last_err = f"HTTP {resp.status_code}: {snippet}"
                 break
+            if not raw.lstrip().startswith(("{", "[")):
+                snippet = raw.strip()[:80].replace("\n", " ")
+                last_err = f"non-JSON ({resp.status_code}, {ctype}, {snippet!r})"
+                break
+            data = json.loads(raw)
+            content = (((data.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
+            txt = content.strip()
+            if txt.startswith("```"):
+                txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.I | re.S).strip()
+            parsed = json.loads(txt)
+            return parsed, False, ""
+        except Exception as exc:
+            last_err = f"{type(exc).__name__}: {exc}"
+            break
 
     trip = any(code in last_err for code in ("HTTP 401", "HTTP 402", "HTTP 403", "HTTP 404", "HTTP 429", "non-JSON"))
     return None, trip, last_err
 
 
-def declutter_stories_with_free_ai(stories: list[dict[str, Any]]) -> None:
-    """Use zero-cost free models (GitHub Models / OpenRouter :free) to drop remaining clutter before trimming to 80."""
+def declutter_stories_with_free_ai(
+    stories: list[dict[str, Any]],
+    approved_urls: set[str] | None = None,
+) -> None:
+    """Use zero-cost free models to drop remaining clutter on newly seen candidates before trimming to 80."""
     if len(stories) <= 20:
         return
-    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
-    or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     free_gem_key = os.environ.get("GEMINI_FREE_API_KEY", "").strip()
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     paid_gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if (
-        (os.environ.get("SIFT_DISABLE_GITHUB_MODELS") == "1" or not gh_token)
-        and not or_key
-        and not free_gem_key
-        and not paid_gem_key
-    ):
+    if not any((free_gem_key, groq_key, or_key, paid_gem_key)):
+        return
+
+    known = approved_urls or set()
+    unseen_stories = [
+        s for s in stories
+        if not (set(_story_non_gnews_urls(s)) & known)
+    ]
+    if not unseen_stories:
+        print("[info] Free AI declutter: all candidates already verified in cache (0 API calls).")
         return
 
     compact = [
@@ -1990,7 +1995,7 @@ def declutter_stories_with_free_ai(stories: list[dict[str, Any]]) -> None:
             "s": s["biasBreakdown"]["totalSources"],
             "t": (s["title"] or "")[:115],
         }
-        for s in stories
+        for s in unseen_stories
     ]
     prompt = (
         'Declutter a serious international & French newspaper feed (like Le Monde / FT / Economist).\n'
@@ -2005,65 +2010,92 @@ def declutter_stories_with_free_ai(stories: list[dict[str, Any]]) -> None:
 
     parsed: Any = None
     used_provider = ""
-    if gh_token and os.environ.get("SIFT_DISABLE_GITHUB_MODELS") != "1":
-        for m_name in ("openai/gpt-4.1-nano", "openai/gpt-4o-mini", "openai/gpt-4.1-mini"):
-            res, trip, err = _call_openai_compat_json(
-                "https://models.github.ai/inference/chat/completions",
-                gh_token,
-                m_name,
+
+    # Tier 0: Unbilled Google AI Studio Free-Tier Key ($0.00)
+    if free_gem_key:
+        try:
+            from google import genai
+            from google.genai import types as g_types
+            g_client = genai.Client(api_key=free_gem_key, http_options=g_types.HttpOptions(timeout=20_000))
+            raw_txt = _call_gemini_json(
+                g_client,
+                g_types,
                 prompt,
-                extra_headers={"X-GitHub-Api-Version": "2022-11-28"},
+                temperature=0.0,
+                max_output_tokens=600,
+                label="AI feed declutter (gemini-free-tier)",
+                is_free_tier=True,
+            )
+            if raw_txt:
+                cand_obj = json.loads(raw_txt.strip())
+                if isinstance(cand_obj, dict) and isinstance(cand_obj.get("dropIds"), list):
+                    parsed = cand_obj
+                    used_provider = "gemini-free-tier"
+        except Exception as exc:
+            print(f"[info] Free Gemini declutter skipped: {exc}")
+
+    # Tier 1: Groq Free Tier ($0.00)
+    if parsed is None and groq_key:
+        custom_groq = os.environ.get("SIFT_GROQ_MODEL", "").strip()
+        groq_models = list(dict.fromkeys(([custom_groq] if custom_groq else []) + list(GROQ_FREE_MODELS)))
+        for g_mod in groq_models:
+            res, trip, err = _call_openai_compat_json(
+                "https://api.groq.com/openai/v1/chat/completions",
+                groq_key,
+                g_mod,
+                prompt,
                 timeout=30,
-                max_tokens=900,
+                max_tokens=700,
             )
             if isinstance(res, dict) and isinstance(res.get("dropIds"), list):
                 parsed = res
-                used_provider = m_name
-                GEMINI_USAGE["github_models_calls"] += 1
+                used_provider = g_mod
+                GEMINI_USAGE["groq_calls"] += 1
                 break
             if err:
-                print(f"[info] Free AI declutter ({m_name}) skipped: {err}")
-            if trip and ("non-JSON" in err or "HTTP 401" in err or "HTTP 403" in err):
+                print(f"[info] Groq declutter ({g_mod}) skipped: {err}")
+            if trip and ("HTTP 401" in err or "HTTP 403" in err):
                 break
 
+    # Tier 2: OpenRouter Free ($0.00)
     if parsed is None and or_key:
-        or_model = os.environ.get("SIFT_OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free").strip() or "meta-llama/llama-3.3-70b-instruct:free"
-        res, _, _ = _call_openai_compat_json(
+        or_model = os.environ.get("SIFT_OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+        res, _, err = _call_openai_compat_json(
             "https://openrouter.ai/api/v1/chat/completions",
             or_key,
             or_model,
             prompt,
             extra_headers={"HTTP-Referer": "https://xeroxprv.github.io/Sift/", "X-Title": "Sift News"},
             timeout=30,
-            max_tokens=900,
+            max_tokens=700,
         )
         if isinstance(res, dict) and isinstance(res.get("dropIds"), list):
             parsed = res
             used_provider = or_model
             GEMINI_USAGE["openrouter_calls"] += 1
+        elif err:
+            print(f"[info] OpenRouter declutter skipped: {err}")
 
-    if parsed is None and (free_gem_key or paid_gem_key):
+    # Tier 3: Paid Gemini Fallback (only when no free provider succeeded)
+    if parsed is None and paid_gem_key:
         try:
             from google import genai
             from google.genai import types as g_types
-            for g_key, g_label in ((free_gem_key, "gemini-free-tier"), (paid_gem_key, "gemini-flash-lite")):
-                if not g_key:
-                    continue
-                g_client = genai.Client(api_key=g_key, http_options=g_types.HttpOptions(timeout=20_000))
-                raw_txt = _call_gemini_json(
-                    g_client,
-                    g_types,
-                    prompt,
-                    temperature=0.0,
-                    max_output_tokens=600,
-                    label=f"AI feed declutter ({g_label})",
-                )
-                if raw_txt:
-                    cand_obj = json.loads(raw_txt.strip())
-                    if isinstance(cand_obj, dict) and isinstance(cand_obj.get("dropIds"), list):
-                        parsed = cand_obj
-                        used_provider = g_label
-                        break
+            g_client = genai.Client(api_key=paid_gem_key, http_options=g_types.HttpOptions(timeout=20_000))
+            raw_txt = _call_gemini_json(
+                g_client,
+                g_types,
+                prompt,
+                temperature=0.0,
+                max_output_tokens=600,
+                label="AI feed declutter (gemini-flash-lite)",
+                is_free_tier=False,
+            )
+            if raw_txt:
+                cand_obj = json.loads(raw_txt.strip())
+                if isinstance(cand_obj, dict) and isinstance(cand_obj.get("dropIds"), list):
+                    parsed = cand_obj
+                    used_provider = "gemini-flash-lite"
         except Exception as exc:
             print(f"[warn] Gemini declutter skipped: {exc}", file=sys.stderr)
 
@@ -2332,15 +2364,15 @@ def enrich_top_stories_with_gemini(
         )
         return
 
-    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
-    gh_disabled = os.environ.get("SIFT_DISABLE_GITHUB_MODELS") == "1" or not gh_token
-    custom_gh = os.environ.get("SIFT_GITHUB_MODEL", "").strip()
-    gh_pool: list[str] = list(dict.fromkeys(([custom_gh] if custom_gh else []) + list(GITHUB_FREE_MODELS)))
-    gh_dead_models: set[str] = set()
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    groq_disabled = not groq_key
+    custom_groq = os.environ.get("SIFT_GROQ_MODEL", "").strip()
+    groq_pool: list[str] = list(dict.fromkeys(([custom_groq] if custom_groq else []) + list(GROQ_FREE_MODELS)))
+    groq_dead: set[str] = set()
 
     or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     or_disabled = not or_key
-    or_model = os.environ.get("SIFT_OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free").strip() or "meta-llama/llama-3.3-70b-instruct:free"
+    or_model = os.environ.get("SIFT_OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
 
     free_gem_key = os.environ.get("GEMINI_FREE_API_KEY", "").strip()
     free_gemini_client = None
@@ -2358,7 +2390,7 @@ def enrich_top_stories_with_gemini(
         except Exception as exc:
             print(f"[warn] google-genai unavailable: {exc}", file=sys.stderr)
 
-    if gh_disabled and or_disabled and free_gemini_client is None and gemini_client is None:
+    if free_gemini_client is None and groq_disabled and or_disabled and gemini_client is None:
         if reused_prev or reused_cache:
             _save_enrich_cache(enrich_cache)
         print(
@@ -2367,8 +2399,8 @@ def enrich_top_stories_with_gemini(
         )
         return
 
-    # Strict FR / EN batch separation in compact 4-story chunks (fast, zero-timeout for free models)
-    batch_sz = 4
+    # Strict FR / EN batch separation in 6-story chunks to minimize repeated system-prompt tokens
+    batch_sz = 6
     fr_targets = [s for s in to_enrich if s.get("region") == "fr"]
     en_targets = [s for s in to_enrich if s.get("region") != "fr"]
     lang_batches: list[tuple[str, list[dict[str, Any]]]] = []
@@ -2385,8 +2417,10 @@ def enrich_top_stories_with_gemini(
     for batch_idx, (lang, batch) in enumerate(lang_batches, start=1):
         items: list[dict[str, Any]] | None = None
 
-        # Tier 0: Unbilled Google AI Studio Free-Tier Key ($0.00/mo, same Google account, 15 RPM / ~1000 RPD)
+        # Tier 0: Unbilled Google AI Studio Free-Tier Key ($0.00/mo, paced at 15 RPM)
         if items is None and free_gemini_client is not None and gemini_types is not None:
+            if batch_idx > 1:
+                time.sleep(4.2)
             prompt_arr = _build_enrichment_prompt(batch, lang=lang, wrap_object=False)
             response_text = _call_gemini_json(
                 free_gemini_client,
@@ -2396,33 +2430,32 @@ def enrich_top_stories_with_gemini(
                 max_output_tokens=4096,
                 label=f"Gemini Free-Tier {lang.upper()} batch {batch_idx}",
                 response_schema=ENRICH_RESPONSE_SCHEMA,
+                is_free_tier=True,
             )
             if response_text:
                 items = _extract_json_items(response_text)
                 if "gemini-free-tier" not in batch_models:
                     batch_models.append("gemini-free-tier")
             else:
-                # Hit 429/error on free key -> seamlessly fall through to remaining tiers
                 free_gemini_client = None
 
-        # Tier 1: GitHub Models Free Pool ($0, built-in GITHUB_TOKEN — 3 models × 150 RPD = 450 free calls/day)
-        if not gh_disabled:
-            avail_gh = [m for m in gh_pool if m not in gh_dead_models]
-            if not avail_gh:
-                gh_disabled = True
+        # Tier 1: Groq Free Tier ($0.00, fast open-weight models)
+        if items is None and not groq_disabled:
+            avail_groq = [m for m in groq_pool if m not in groq_dead]
+            if not avail_groq:
+                groq_disabled = True
             else:
+                if batch_idx > 1:
+                    time.sleep(2.5)
                 prompt_obj = _build_enrichment_prompt(batch, lang=lang, wrap_object=True)
-                # Round-robin across available free models to spread RPM/RPD load evenly
-                rotated = avail_gh[(batch_idx - 1) % len(avail_gh):] + avail_gh[:(batch_idx - 1) % len(avail_gh)]
-                for cand_gh_model in rotated:
+                for cand_groq in avail_groq:
                     raw_res, trip_model, err_msg = _call_openai_compat_json(
-                        "https://models.github.ai/inference/chat/completions",
-                        gh_token,
-                        cand_gh_model,
+                        "https://api.groq.com/openai/v1/chat/completions",
+                        groq_key,
+                        cand_groq,
                         prompt_obj,
-                        extra_headers={"X-GitHub-Api-Version": "2022-11-28"},
-                        timeout=40,
-                        max_tokens=2400,
+                        timeout=35,
+                        max_tokens=3000,
                     )
                     parsed_items = (
                         [x for x in raw_res if isinstance(x, dict)]
@@ -2431,18 +2464,18 @@ def enrich_top_stories_with_gemini(
                     )
                     if parsed_items:
                         items = parsed_items
-                        GEMINI_USAGE["github_models_calls"] += 1
-                        if cand_gh_model not in batch_models:
-                            batch_models.append(cand_gh_model)
+                        GEMINI_USAGE["groq_calls"] += 1
+                        if cand_groq not in batch_models:
+                            batch_models.append(cand_groq)
                         break
                     if trip_model:
-                        gh_dead_models.add(cand_gh_model)
-                        print(f"[info] GitHub Models {cand_gh_model} skipped ({err_msg}).")
-                        if "non-JSON" in err_msg or "HTTP 401" in err_msg or "HTTP 403" in err_msg:
-                            gh_disabled = True
+                        groq_dead.add(cand_groq)
+                        print(f"[info] Groq {cand_groq} skipped ({err_msg}).")
+                        if "HTTP 401" in err_msg or "HTTP 403" in err_msg:
+                            groq_disabled = True
                             break
 
-        # Tier 2: OpenRouter Free ($0, optional)
+        # Tier 2: OpenRouter Free ($0.00)
         if items is None and not or_disabled:
             prompt_obj = _build_enrichment_prompt(batch, lang=lang, wrap_object=True)
             raw_res, trip, err_msg = _call_openai_compat_json(
@@ -2452,7 +2485,7 @@ def enrich_top_stories_with_gemini(
                 prompt_obj,
                 extra_headers={"HTTP-Referer": "https://xeroxprv.github.io/Sift/", "X-Title": "Sift News"},
                 timeout=35,
-                max_tokens=2400,
+                max_tokens=3000,
             )
             parsed_items = (
                 [x for x in raw_res if isinstance(x, dict)]
@@ -2468,7 +2501,7 @@ def enrich_top_stories_with_gemini(
                 or_disabled = True
                 print(f"[info] OpenRouter unavailable ({err_msg}); falling back to Gemini.")
 
-        # Tier 3: Gemini Fallback (gemini-3.1-flash-lite minimal thinking)
+        # Tier 3: Paid Gemini Fallback (only when no free provider succeeded)
         if items is None and gemini_client is not None and gemini_types is not None:
             prompt_arr = _build_enrichment_prompt(batch, lang=lang, wrap_object=False)
             response_text = _call_gemini_json(
@@ -2479,6 +2512,7 @@ def enrich_top_stories_with_gemini(
                 max_output_tokens=4096,
                 label=f"Gemini {lang.upper()} enrichment batch {batch_idx}",
                 response_schema=ENRICH_RESPONSE_SCHEMA,
+                is_free_tier=False,
             )
             used_model = GEMINI_USAGE.get("last_model")
             if response_text is not None and isinstance(used_model, str) and used_model and used_model not in batch_models:
@@ -3910,8 +3944,16 @@ def main() -> int:
         except Exception:
             prev_stories_by_id = {}
 
+    approved_urls: set[str] = set()
+    for ps in prev_stories_by_id.values():
+        approved_urls.update(_story_non_gnews_urls(ps))
+    for ce in _load_enrich_cache(int(now.timestamp())).values():
+        for u in ce.get("urls") or []:
+            if isinstance(u, str) and u:
+                approved_urls.add(u)
+
     stories, rss_data_by_article_id = build_stories(clusters, now)
-    declutter_stories_with_free_ai(stories)
+    declutter_stories_with_free_ai(stories, approved_urls)
     # Trim cleanly to MAX_OUTPUT_STORIES balanced across FR and Global before scraping HTML
     if len(stories) > MAX_OUTPUT_STORIES:
         balanced: list[dict[str, Any]] = []
@@ -3992,12 +4034,13 @@ def main() -> int:
         "storyCount": len(stories),
         "meta": {
             "aiTelemetry": {
-                "githubModelsCalls": GEMINI_USAGE["github_models_calls"],
+                "freeGeminiCalls": GEMINI_USAGE["free_tier_calls"],
+                "groqCalls": GEMINI_USAGE["groq_calls"],
                 "openrouterCalls": GEMINI_USAGE["openrouter_calls"],
-                "geminiCalls": GEMINI_USAGE["calls"],
+                "paidGeminiCalls": GEMINI_USAGE["calls"],
                 "cacheHits": GEMINI_USAGE["cache_hits"],
                 "enrichedStories": GEMINI_USAGE["enriched_total"],
-                "estimatedGeminiCostUsd": round(est_usd, 5),
+                "estimatedPaidGeminiCostUsd": round(est_usd, 5),
             }
         },
         "stories": stories,
