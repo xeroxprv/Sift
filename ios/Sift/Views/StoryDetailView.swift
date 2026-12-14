@@ -117,16 +117,30 @@ struct StoryDetailView: View {
                         StoryHeroImage(url: url)
                     }
 
-                    if !story.summary.isEmpty, displayedParagraphs.count >= 2, displayedParagraphs.first != story.summary {
+                    let chapoLines: [String] = {
+                        if let t = story.tldr?.map({ $0.trimmingCharacters(in: .whitespacesAndNewlines) }).filter({ !$0.isEmpty }), !t.isEmpty {
+                            return t
+                        }
+                        if !story.summary.isEmpty, displayedParagraphs.count >= 2, displayedParagraphs.first != story.summary {
+                            return [story.summary]
+                        }
+                        return []
+                    }()
+
+                    if !chapoLines.isEmpty {
                         HStack(alignment: .top, spacing: 12) {
                             Rectangle()
                                 .fill(EditorialTheme.ink)
                                 .frame(width: 2)
-                            Text(story.summary)
-                                .font(.system(size: 16, weight: .regular, design: .serif))
-                                .foregroundStyle(EditorialTheme.ink)
-                                .lineSpacing(4)
-                                .fixedSize(horizontal: false, vertical: true)
+                            VStack(alignment: .leading, spacing: 6) {
+                                ForEach(Array(chapoLines.enumerated()), id: \.offset) { _, line in
+                                    Text(line)
+                                        .font(.system(size: 16, weight: .regular, design: .serif))
+                                        .foregroundStyle(EditorialTheme.ink)
+                                        .lineSpacing(4)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
                         }
                         .padding(.vertical, 2)
                     }
@@ -668,41 +682,41 @@ struct StoryDetailView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                Divider()
-                    .overlay(EditorialTheme.hairline)
+                if let lv = vision.leftVision, !lv.isEmpty {
+                    Divider().overlay(EditorialTheme.hairline)
+                    visionBlock(
+                        label: store.t("LEFT", "GAUCHE"),
+                        outlets: leftOutlets,
+                        color: EditorialTheme.biasLeft,
+                        text: lv,
+                        emptyNote: "",
+                        isPlacedHere: false
+                    )
+                }
 
-                visionBlock(
-                    label: store.t("LEFT", "GAUCHE"),
-                    outlets: leftOutlets,
-                    color: EditorialTheme.biasLeft,
-                    text: vision.leftVision,
-                    emptyNote: store.t("No Left-leaning source in this cluster yet.", "Aucune source de gauche dans ce regroupement."),
-                    isPlacedHere: vision.placedBias.bucket == .left
-                )
+                if let cv = vision.centerVision, !cv.isEmpty {
+                    Divider().overlay(EditorialTheme.hairline.opacity(0.7))
+                    visionBlock(
+                        label: store.t("CENTER", "CENTRE"),
+                        outlets: centerOutlets,
+                        color: EditorialTheme.biasCenter,
+                        text: cv,
+                        emptyNote: "",
+                        isPlacedHere: false
+                    )
+                }
 
-                Divider()
-                    .overlay(EditorialTheme.hairline.opacity(0.7))
-
-                visionBlock(
-                    label: store.t("CENTER", "CENTRE"),
-                    outlets: centerOutlets,
-                    color: EditorialTheme.biasCenter,
-                    text: vision.centerVision,
-                    emptyNote: store.t("No Center source in this cluster yet.", "Aucune source du centre dans ce regroupement."),
-                    isPlacedHere: vision.placedBias.bucket == .center
-                )
-
-                Divider()
-                    .overlay(EditorialTheme.hairline.opacity(0.7))
-
-                visionBlock(
-                    label: store.t("RIGHT", "DROITE"),
-                    outlets: rightOutlets,
-                    color: EditorialTheme.biasRight,
-                    text: vision.rightVision,
-                    emptyNote: store.t("No Right-leaning source in this cluster yet.", "Aucune source de droite dans ce regroupement."),
-                    isPlacedHere: vision.placedBias.bucket == .right
-                )
+                if let rv = vision.rightVision, !rv.isEmpty {
+                    Divider().overlay(EditorialTheme.hairline.opacity(0.7))
+                    visionBlock(
+                        label: store.t("RIGHT", "DROITE"),
+                        outlets: rightOutlets,
+                        color: EditorialTheme.biasRight,
+                        text: rv,
+                        emptyNote: "",
+                        isPlacedHere: false
+                    )
+                }
             }
             .padding(16)
             .background(EditorialTheme.elevatedSurface)

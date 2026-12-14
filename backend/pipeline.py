@@ -1185,32 +1185,31 @@ def explain_article_placement(
     region: str,
 ) -> str:
     left_cues, right_cues = _detect_article_cues(title, summary, resume_paras)
-    bias_labels_fr = {
-        "left": "Gauche", "lean_left": "Centre gauche", "center": "Centre",
-        "lean_right": "Centre droit", "right": "Droite",
-    }
-    bias_labels_en = {
-        "left": "Left", "lean_left": "Lean Left", "center": "Center",
-        "lean_right": "Lean Right", "right": "Right",
-    }
-    labels = bias_labels_fr if region == "fr" else bias_labels_en
-    base_label = labels.get(baseline_bias, "Centre" if region == "fr" else "Center")
-    placed_label = labels.get(placed_bias, "Centre" if region == "fr" else "Center")
-
-    cues = left_cues[:3] if len(left_cues) > len(right_cues) else right_cues[:3]
-    if placed_bias != baseline_bias and cues:
-        cue_str = ", ".join(f"« {c} »" if region == "fr" else f"“{c}”" for c in cues)
-        if region == "fr":
-            return f"Décalé de {base_label} vers {placed_label} pour cet article en raison de son angle et des marqueurs ({cue_str})."
-        return f"Shifted from {base_label} to {placed_label} for this piece based on its framing and cues ({cue_str})."
+    cues = left_cues[:2] if len(left_cues) > len(right_cues) else right_cues[:2]
     if cues:
         cue_str = ", ".join(f"« {c} »" if region == "fr" else f"“{c}”" for c in cues)
         if region == "fr":
-            return f"Classé en {placed_label} : cet article reprend la ligne habituelle de {lead_source_name} ({base_label}) avec des marqueurs ({cue_str})."
-        return f"Placed in {placed_label}: this piece aligns with {lead_source_name}’s usual {base_label} line, reinforced by cues ({cue_str})."
+            return f"Le cadrage de {lead_source_name} s’appuie notamment sur les termes {cue_str}."
+        return f"{lead_source_name} frames the story around terms such as {cue_str}."
     if region == "fr":
-        return f"Classé en {placed_label} : traitement factuel conforme à la ligne éditoriale habituelle de {lead_source_name} ({base_label})."
-    return f"Placed in {placed_label}: factual framing consistent with {lead_source_name}’s usual {base_label} editorial line."
+        return f"Dépêche factuelle publiée par {lead_source_name}, centrée sur les éléments rapportés."
+    return f"Factual report by {lead_source_name} focused on the reported events."
+
+
+def build_deterministic_tldr(summary: str, resume_paras: list[str], title: str) -> list[str]:
+    candidates: list[str] = []
+    for block in ([summary] if summary else []) + (resume_paras or []):
+        for sent in re.split(r"(?<=[.!?])\s+", (block or "").strip()):
+            s = re.sub(r"\s+", " ", sent).strip()
+            if len(s) < 35 or s.lower() == title.strip().lower():
+                continue
+            if len(s) > 145:
+                s = s[:142].rsplit(" ", 1)[0] + "…"
+            if not any(s[:40].lower() == ex[:40].lower() for ex in candidates):
+                candidates.append(s)
+            if len(candidates) >= 2:
+                return candidates
+    return candidates
 
 
 def _summarize_bucket_articles(
@@ -1271,27 +1270,28 @@ def build_article_vision_comparison(
     elif placed_bucket == "right" and not right_vision:
         right_vision = f"{lead_source['name']} (« {title} ») : {lead_claim}" if region == "fr" else f"{lead_source['name']} (“{title}”) — {lead_claim}"
 
-    bias_labels_fr = {
-        "left": "Gauche", "lean_left": "Centre gauche", "center": "Centre",
-        "lean_right": "Centre droit", "right": "Droite",
-    }
-    bias_labels_en = {
-        "left": "Left", "lean_left": "Lean Left", "center": "Center",
-        "lean_right": "Lean Right", "right": "Right",
-    }
+    distinct_arts: list[dict[str, Any]] = []
+    seen_outlets: set[str] = set()
+    for a in articles:
+        oname = a["source"]["name"]
+        if oname not in seen_outlets:
+            seen_outlets.add(oname)
+            distinct_arts.append(a)
 
-    if region == "fr":
-        placed_str = bias_labels_fr.get(placed_bias, "Centre")
-        if lead_claim:
-            key_diff = f"Positionné à {placed_str} d’après son propos : {lead_claim}"
+    if len(distinct_arts) >= 2:
+        a1, a2 = distinct_arts[0], distinct_arts[1]
+        if region == "fr":
+            key_diff = (
+                f"{a1['source']['name']} met l’accent sur « {a1['title']} », "
+                f"tandis que {a2['source']['name']} aborde le sujet sous l’angle « {a2['title']} »."
+            )
         else:
-            key_diff = f"Cet article de {lead_source['name']} adopte un angle {placed_str} centré sur « {title} »."
+            key_diff = (
+                f"{a1['source']['name']} leads with “{a1['title']}”, "
+                f"whereas {a2['source']['name']} frames the story around “{a2['title']}”."
+            )
     else:
-        placed_str = bias_labels_en.get(placed_bias, "Center")
-        if lead_claim:
-            key_diff = f"Placed in {placed_str} based on what it states: {lead_claim}"
-        else:
-            key_diff = f"This {lead_source['name']} piece takes a {placed_str} framing centered on “{title}”."
+        key_diff = lead_claim or title
 
     placement_reason = explain_article_placement(
         title, summary, resume_paras, lead_source["name"], lead_source["bias"], placed_bias, region
@@ -1884,6 +1884,13 @@ def _extract_json_items(raw_text: str) -> list[dict[str, Any]] | None:
     return None
 
 
+GITHUB_FREE_MODELS: tuple[str, ...] = (
+    "openai/gpt-4.1-mini",
+    "openai/gpt-4o-mini",
+    "openai/gpt-4.1-nano",
+)
+
+
 def _call_openai_compat_json(
     endpoint: str,
     api_key: str,
@@ -1891,49 +1898,151 @@ def _call_openai_compat_json(
     prompt: str,
     *,
     extra_headers: dict[str, str] | None = None,
-    timeout: int = 25,
-) -> tuple[list[dict[str, Any]] | None, bool]:
-    """Call an OpenAI-compatible JSON endpoint. Returns (items, should_trip_circuit_breaker)."""
+    timeout: int = 40,
+    max_tokens: int = 2400,
+) -> tuple[list[dict[str, Any]] | dict[str, Any] | None, bool, str]:
+    """Call an OpenAI-compatible JSON endpoint. Returns (parsed_json, should_disable_model, err_msg)."""
     headers = {
+        "User-Agent": USER_AGENT,
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
         "Accept": "application/json",
     }
     if extra_headers:
         headers.update(extra_headers)
-    body = json.dumps(
-        {
+
+    for use_json_mode in (True, False):
+        payload_dict: dict[str, Any] = {
             "model": model_name,
             "temperature": 0.2,
-            "max_tokens": 3600,
-            "response_format": {"type": "json_object"},
+            "max_tokens": max_tokens,
             "messages": [
                 {
                     "role": "system",
-                    "content": 'You are a neutral newspaper editor. Respond strictly with valid JSON matching {"items": [...]}.',
+                    "content": "You are a senior newspaper editor. Respond strictly with valid JSON only (no prose).",
                 },
                 {"role": "user", "content": prompt},
             ],
         }
-    ).encode("utf-8")
-    req = urllib.request.Request(endpoint, data=body, headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            ctype = str(resp.headers.get("Content-Type") or "").lower()
-            raw = resp.read().decode("utf-8", errors="ignore")
-            if resp.status != 200 or "json" not in ctype:
-                return None, True
-            data = json.loads(raw)
-            content = (((data.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
-            items = _extract_json_items(content)
-            if not items:
-                return None, False
-            return items, False
-    except urllib.error.HTTPError as exc:
-        trip = exc.code in (401, 402, 403, 404, 429)
-        return None, trip
-    except Exception:
-        return None, True
+        if use_json_mode:
+            payload_dict["response_format"] = {"type": "json_object"}
+        body = json.dumps(payload_dict).encode("utf-8")
+        req = urllib.request.Request(endpoint, data=body, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                ctype = str(resp.headers.get("Content-Type") or "").lower()
+                raw = resp.read().decode("utf-8", errors="ignore")
+                if resp.status != 200 or "json" not in ctype:
+                    return None, True, f"non-JSON response ({resp.status}, {ctype})"
+                data = json.loads(raw)
+                content = (((data.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
+                txt = content.strip()
+                if txt.startswith("```"):
+                    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.I | re.S).strip()
+                parsed = json.loads(txt)
+                return parsed, False, ""
+        except urllib.error.HTTPError as exc:
+            err_body = ""
+            try:
+                err_body = exc.read().decode("utf-8", errors="ignore")[:180].replace("\n", " ")
+            except Exception:
+                pass
+            if exc.code == 400 and use_json_mode:
+                continue
+            trip = exc.code in (401, 402, 403, 404, 429)
+            return None, trip, f"HTTP {exc.code}: {err_body}"
+        except Exception as exc:
+            return None, False, f"{type(exc).__name__}: {exc}"
+    return None, False, "JSON mode fallback exhausted"
+
+
+def declutter_stories_with_free_ai(stories: list[dict[str, Any]]) -> None:
+    """Use zero-cost free models (GitHub Models / OpenRouter :free) to drop remaining clutter before trimming to 80."""
+    if len(stories) <= 20:
+        return
+    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
+    or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if (os.environ.get("SIFT_DISABLE_GITHUB_MODELS") == "1" or not gh_token) and not or_key:
+        return
+
+    compact = [
+        {
+            "id": s["id"],
+            "r": s["region"],
+            "s": s["biasBreakdown"]["totalSources"],
+            "t": (s["title"] or "")[:115],
+        }
+        for s in stories
+    ]
+    prompt = (
+        'Declutter a serious international & French newspaper feed (like Le Monde / FT / Economist).\n'
+        'Return ONLY a JSON object {"dropIds": ["..."]} listing IDs of items that are:\n'
+        '1) Sports match scores/recaps/transfers (NFL, NBA, football, Ligue 1, tennis, F1, etc.)\n'
+        '2) Celebrity/influencer gossip, TV/movie/album promos, horoscopes, quizzes, lotteries\n'
+        '3) Trivial clickbait, lifestyle tips ("why rubbing eyes is bad"), animal oddities, or disguised shopping/price-comparison promos\n'
+        '4) Redundant duplicate of a higher-source (`s`) cluster in the SAME region (`r`) covering the exact same event.\n'
+        'Keep all substantive politics, geopolitics, economy, business, tech, science, society, and major world events.\n\n'
+        f'Candidates:\n{json.dumps(compact, ensure_ascii=False, separators=(",", ":"))}'
+    )
+
+    parsed: Any = None
+    used_provider = ""
+    if gh_token and os.environ.get("SIFT_DISABLE_GITHUB_MODELS") != "1":
+        for m_name in ("openai/gpt-4.1-nano", "openai/gpt-4o-mini", "openai/gpt-4.1-mini"):
+            res, _, err = _call_openai_compat_json(
+                "https://models.github.ai/inference/chat/completions",
+                gh_token,
+                m_name,
+                prompt,
+                extra_headers={"X-GitHub-Api-Version": "2022-11-28"},
+                timeout=30,
+                max_tokens=900,
+            )
+            if isinstance(res, dict) and isinstance(res.get("dropIds"), list):
+                parsed = res
+                used_provider = m_name
+                GEMINI_USAGE["github_models_calls"] += 1
+                break
+            elif err and "non-JSON" in err:
+                break
+
+    if parsed is None and or_key:
+        or_model = os.environ.get("SIFT_OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free").strip() or "meta-llama/llama-3.3-70b-instruct:free"
+        res, _, _ = _call_openai_compat_json(
+            "https://openrouter.ai/api/v1/chat/completions",
+            or_key,
+            or_model,
+            prompt,
+            extra_headers={"HTTP-Referer": "https://xeroxprv.github.io/Sift/", "X-Title": "Sift News"},
+            timeout=30,
+            max_tokens=900,
+        )
+        if isinstance(res, dict) and isinstance(res.get("dropIds"), list):
+            parsed = res
+            used_provider = or_model
+            GEMINI_USAGE["openrouter_calls"] += 1
+
+    if not isinstance(parsed, dict):
+        return
+
+    raw_drops = {str(x) for x in (parsed.get("dropIds") or []) if x}
+    if not raw_drops:
+        print(f"[info] Free AI declutter ({used_provider}): 0 stories flagged.")
+        return
+
+    # Safety floor: never drop below 64 total stories
+    kept: list[dict[str, Any]] = []
+    dropped = 0
+    remaining_total = len(stories)
+    for s in stories:
+        if s["id"] in raw_drops and (len(kept) + (remaining_total - 1)) >= 64:
+            dropped += 1
+        else:
+            kept.append(s)
+        remaining_total -= 1
+
+    stories[:] = kept
+    print(f"[info] Free AI declutter ({used_provider}, $0): removed {dropped} low-value/duplicate clusters ({len(stories)} kept).")
 
 
 def _collect_pending_batch_into_cache(
@@ -2041,19 +2150,8 @@ def enrich_top_stories_with_gemini(
     stories: list[dict[str, Any]],
     prev_stories_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> None:
-    use_batch = os.environ.get("SIFT_USE_BATCH_API") == "1"
-    max_enriched_stories = 48
-    multi_source = [
-        s for s in stories
-        if (s.get("biasBreakdown") or {}).get("totalSources", 0) >= 4
-        or (
-            (s.get("biasBreakdown") or {}).get("totalSources", 0) >= 3
-            and sum(
-                1 for k in ("leftShare", "centerShare", "rightShare")
-                if ((s.get("biasBreakdown") or {}).get(k, 0) or 0) > 0
-            ) >= 2
-        )
-    ][:max_enriched_stories]
+    # Enrich 100% of stories in the feed so every story has a top chapô recap & real newsroom comparison.
+    multi_source = list(stories[:MAX_OUTPUT_STORIES])
     if not multi_source:
         return
 
@@ -2191,7 +2289,9 @@ def enrich_top_stories_with_gemini(
 
     gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
     gh_disabled = os.environ.get("SIFT_DISABLE_GITHUB_MODELS") == "1" or not gh_token
-    gh_model = os.environ.get("SIFT_GITHUB_MODEL", "openai/gpt-4.1-mini").strip() or "openai/gpt-4.1-mini"
+    custom_gh = os.environ.get("SIFT_GITHUB_MODEL", "").strip()
+    gh_pool: list[str] = list(dict.fromkeys(([custom_gh] if custom_gh else []) + list(GITHUB_FREE_MODELS)))
+    gh_dead_models: set[str] = set()
 
     or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     or_disabled = not or_key
@@ -2217,14 +2317,15 @@ def enrich_top_stories_with_gemini(
         )
         return
 
-    # Strict FR / EN batch separation so French stories are never mixed with English ones
+    # Strict FR / EN batch separation in compact 4-story chunks (fast, zero-timeout for free models)
+    batch_sz = 4
     fr_targets = [s for s in to_enrich if s.get("region") == "fr"]
     en_targets = [s for s in to_enrich if s.get("region") != "fr"]
     lang_batches: list[tuple[str, list[dict[str, Any]]]] = []
-    for start in range(0, len(fr_targets), 6):
-        lang_batches.append(("fr", fr_targets[start:start + 6]))
-    for start in range(0, len(en_targets), 6):
-        lang_batches.append(("en", en_targets[start:start + 6]))
+    for start in range(0, len(fr_targets), batch_sz):
+        lang_batches.append(("fr", fr_targets[start:start + batch_sz]))
+    for start in range(0, len(en_targets), batch_sz):
+        lang_batches.append(("en", en_targets[start:start + batch_sz]))
 
     enriched = 0
     failed = 0
@@ -2234,46 +2335,68 @@ def enrich_top_stories_with_gemini(
     for batch_idx, (lang, batch) in enumerate(lang_batches, start=1):
         items: list[dict[str, Any]] | None = None
 
-        # Tier 1: GitHub Models ($0, built-in GITHUB_TOKEN)
+        # Tier 1: GitHub Models Free Pool ($0, built-in GITHUB_TOKEN — 3 models × 150 RPD = 450 free calls/day)
         if not gh_disabled:
-            prompt_obj = _build_enrichment_prompt(batch, lang=lang, wrap_object=True)
-            items, trip = _call_openai_compat_json(
-                "https://models.github.ai/inference/chat/completions",
-                gh_token,
-                gh_model,
-                prompt_obj,
-                extra_headers={
-                    "Accept": "application/vnd.github+json",
-                    "X-GitHub-Api-Version": "2022-11-28",
-                },
-                timeout=22,
-            )
-            if items:
-                GEMINI_USAGE["github_models_calls"] += 1
-                if gh_model not in batch_models:
-                    batch_models.append(gh_model)
-            elif trip:
+            avail_gh = [m for m in gh_pool if m not in gh_dead_models]
+            if not avail_gh:
                 gh_disabled = True
-                print("[info] GitHub Models unavailable; falling back to next tier.")
+            else:
+                prompt_obj = _build_enrichment_prompt(batch, lang=lang, wrap_object=True)
+                # Round-robin across available free models to spread RPM/RPD load evenly
+                rotated = avail_gh[(batch_idx - 1) % len(avail_gh):] + avail_gh[:(batch_idx - 1) % len(avail_gh)]
+                for cand_gh_model in rotated:
+                    raw_res, trip_model, err_msg = _call_openai_compat_json(
+                        "https://models.github.ai/inference/chat/completions",
+                        gh_token,
+                        cand_gh_model,
+                        prompt_obj,
+                        extra_headers={"X-GitHub-Api-Version": "2022-11-28"},
+                        timeout=40,
+                        max_tokens=2400,
+                    )
+                    parsed_items = (
+                        [x for x in raw_res if isinstance(x, dict)]
+                        if isinstance(raw_res, list)
+                        else _extract_json_items(json.dumps(raw_res, ensure_ascii=False)) if isinstance(raw_res, dict) else None
+                    )
+                    if parsed_items:
+                        items = parsed_items
+                        GEMINI_USAGE["github_models_calls"] += 1
+                        if cand_gh_model not in batch_models:
+                            batch_models.append(cand_gh_model)
+                        break
+                    if trip_model:
+                        gh_dead_models.add(cand_gh_model)
+                        print(f"[info] GitHub Models {cand_gh_model} skipped ({err_msg}).")
+                        if "non-JSON" in err_msg or "HTTP 401" in err_msg or "HTTP 403" in err_msg:
+                            gh_disabled = True
+                            break
 
         # Tier 2: OpenRouter Free ($0, optional)
         if items is None and not or_disabled:
             prompt_obj = _build_enrichment_prompt(batch, lang=lang, wrap_object=True)
-            items, trip = _call_openai_compat_json(
+            raw_res, trip, err_msg = _call_openai_compat_json(
                 "https://openrouter.ai/api/v1/chat/completions",
                 or_key,
                 or_model,
                 prompt_obj,
                 extra_headers={"HTTP-Referer": "https://xeroxprv.github.io/Sift/", "X-Title": "Sift News"},
-                timeout=25,
+                timeout=35,
+                max_tokens=2400,
             )
-            if items:
+            parsed_items = (
+                [x for x in raw_res if isinstance(x, dict)]
+                if isinstance(raw_res, list)
+                else _extract_json_items(json.dumps(raw_res, ensure_ascii=False)) if isinstance(raw_res, dict) else None
+            )
+            if parsed_items:
+                items = parsed_items
                 GEMINI_USAGE["openrouter_calls"] += 1
                 if or_model not in batch_models:
                     batch_models.append(or_model)
             elif trip:
                 or_disabled = True
-                print("[info] OpenRouter unavailable; falling back to Gemini.")
+                print(f"[info] OpenRouter unavailable ({err_msg}); falling back to Gemini.")
 
         # Tier 3: Gemini Fallback (gemini-3.1-flash-lite minimal thinking)
         if items is None and gemini_client is not None and gemini_types is not None:
@@ -3466,13 +3589,23 @@ def build_stories(
             and "news.google.com" not in a.url
             for a in sorted_cluster
         )
-        open_boost = 1.55 if has_rich_open_text else (1.15 if has_high_fact_free else 1.0)
-        if len(sorted_cluster) == 1 and "news.google.com" in lead.url:
-            open_boost *= 0.65
+        open_boost = 1.35 if has_rich_open_text else (1.12 if has_high_fact_free else 1.0)
+        pop_buckets = sum(
+            1 for k in ("leftShare", "centerShare", "rightShare")
+            if (breakdown.get(k, 0) or 0) > 0
+        )
+        total_src = breakdown["totalSources"]
+        if total_src >= 3 and pop_buckets >= 2:
+            multi_boost = 4.2
+        elif total_src >= 2:
+            multi_boost = 3.2
+        else:
+            multi_boost = 0.25
         rank_score = (
-            math.exp(-age_hours / 12.0)
-            * (1.0 + 0.32 * math.log2(max(1, len(sorted_cluster))))
+            math.exp(-age_hours / 14.0)
+            * (1.0 + 0.35 * math.log2(max(1, total_src)))
             * open_boost
+            * multi_boost
         )
 
         stories.append(
@@ -3528,34 +3661,30 @@ def build_stories(
             if suppressed:
                 stories = [s for idx, s in enumerate(stories) if idx not in suppressed]
 
-    # Apply gentle per-outlet diversity caps on single-source stories so wire/tabloid feeds
-    # do not crowd out in-depth open-access journalism (The Conversation, Public Sénat, Carbon Brief, etc.).
+    # Prioritize multi-source (>=2 sources) clusters; emit ~104 candidates so free AI declutter can prune noise before trimming to 80.
+    candidate_cap = MAX_OUTPUT_STORIES + 24
     trimmed: list[dict[str, Any]] = []
-    single_outlet_counts: Counter[tuple[str, str]] = Counter()
+    single_fallbacks: list[dict[str, Any]] = []
     region_counts: Counter[str] = Counter()
     deferred: list[dict[str, Any]] = []
-    max_per_region = MAX_OUTPUT_STORIES // 2 + 2
+    max_cand_per_region = candidate_cap // 2 + 2
 
     for s in stories:
-        if len(trimmed) >= MAX_OUTPUT_STORIES:
+        if len(trimmed) >= candidate_cap:
             break
+        if s["biasBreakdown"]["totalSources"] < 2:
+            single_fallbacks.append(s)
+            continue
         reg = s["region"]
-        if region_counts[reg] >= max_per_region:
+        if region_counts[reg] >= max_cand_per_region:
             deferred.append(s)
             continue
-        is_single = s["biasBreakdown"]["totalSources"] == 1
-        key = (reg, s["leadSource"]["name"].lower())
-        if is_single and single_outlet_counts[key] >= 4:
-            deferred.append(s)
-            continue
-        if is_single:
-            single_outlet_counts[key] += 1
         region_counts[reg] += 1
         trimmed.append(s)
 
-    if len(trimmed) < MAX_OUTPUT_STORIES:
-        for s in deferred:
-            if len(trimmed) >= MAX_OUTPUT_STORIES:
+    if len(trimmed) < candidate_cap:
+        for s in deferred + single_fallbacks:
+            if len(trimmed) >= candidate_cap:
                 break
             trimmed.append(s)
 
@@ -3712,12 +3841,38 @@ def main() -> int:
             prev_stories_by_id = {}
 
     stories, rss_data_by_article_id = build_stories(clusters, now)
+    declutter_stories_with_free_ai(stories)
+    # Trim cleanly to MAX_OUTPUT_STORIES balanced across FR and Global before scraping HTML
+    if len(stories) > MAX_OUTPUT_STORIES:
+        balanced: list[dict[str, Any]] = []
+        overflow: list[dict[str, Any]] = []
+        reg_c: Counter[str] = Counter()
+        per_reg_cap = MAX_OUTPUT_STORIES // 2 + 2
+        for s in stories:
+            if len(balanced) >= MAX_OUTPUT_STORIES:
+                break
+            if reg_c[s["region"]] >= per_reg_cap:
+                overflow.append(s)
+                continue
+            reg_c[s["region"]] += 1
+            balanced.append(s)
+        for s in overflow:
+            if len(balanced) >= MAX_OUTPUT_STORIES:
+                break
+            balanced.append(s)
+        stories = balanced
+
     all_paragraphs_by_story, primary_links_by_story = populate_story_resumes(stories, rss_data_by_article_id)
     verify_story_resumes_with_gemini(stories, all_paragraphs_by_story, prev_stories_by_id)
     archive_path = args.output.parent / "archive.json"
     build_story_timelines(stories, all_paragraphs_by_story, archive_path, now)
 
     for story in stories:
+        story["tldr"] = build_deterministic_tldr(
+            story["summary"],
+            story.get("resume") or [],
+            story["title"],
+        )
         story["visionComparison"] = build_article_vision_comparison(
             story["title"],
             story["summary"],

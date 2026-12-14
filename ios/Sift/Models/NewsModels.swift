@@ -373,6 +373,7 @@ struct StoryItem: Codable, Identifiable, Hashable {
     let id: String
     let title: String
     let summary: String
+    let tldr: [String]?
     let resume: [String]?
     let category: String
     let region: String
@@ -399,6 +400,7 @@ struct StoryItem: Codable, Identifiable, Hashable {
         id: String,
         title: String,
         summary: String,
+        tldr: [String]? = nil,
         resume: [String]?,
         category: String,
         region: String,
@@ -424,6 +426,7 @@ struct StoryItem: Codable, Identifiable, Hashable {
         self.id = id
         self.title = title
         self.summary = summary
+        self.tldr = tldr
         self.resume = resume
         self.category = category
         self.region = region

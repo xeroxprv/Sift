@@ -141,18 +141,16 @@ actor VisionAnalysisService {
         }
 
         let keyDifference: String
-        if isFrench {
-            if !shortClaim.isEmpty {
-                keyDifference = "Positionné à \(placed.label) d’après son propos : \(shortClaim)"
+        if story.articles.count >= 2 {
+            let a1 = story.articles[0]
+            let a2 = story.articles[1]
+            if isFrench {
+                keyDifference = "\(a1.source.name) met l’accent sur « \(a1.title) », tandis que \(a2.source.name) aborde le sujet sous l’angle « \(a2.title) »."
             } else {
-                keyDifference = "Cet article de \(story.leadSource.name) adopte un angle \(placed.label) centré sur « \(story.title) »."
+                keyDifference = "\(a1.source.name) leads with “\(a1.title)”, whereas \(a2.source.name) frames the story around “\(a2.title)”."
             }
         } else {
-            if !shortClaim.isEmpty {
-                keyDifference = "Placed in \(placed.label) based on what it states: \(shortClaim)"
-            } else {
-                keyDifference = "This \(story.leadSource.name) article takes a \(placed.label) framing centered on “\(story.title)”."
-            }
+            keyDifference = shortClaim.isEmpty ? story.title : shortClaim
         }
 
         return VisionComparison(

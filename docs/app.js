@@ -3019,32 +3019,49 @@
     const placedBias = vc.placedBias || story.leadSource?.bias || "center";
     const placedBucket = biasBucket(placedBias);
 
-    const renderVisionBlock = (label, bucket, text, emptyMsg) => {
-      const outlets = uniqueOutletsForBucket(story, bucket);
-      const color = bucket === "left" ? "var(--bias-left)" : (bucket === "right" ? "var(--bias-right)" : "var(--bias-center)");
-      const outletText = outlets.length
-        ? `· ${outlets.slice(0, 2).join(", ")}${outlets.length > 2 ? ` +${outlets.length - 2}` : ""}`
-        : "";
-      const leadTag = placedBucket === bucket
-        ? `<span class="lead-stand-tag" style="color:${color};background:color-mix(in srgb, ${color} 14%, transparent);">${escapeHTML(tr("LEAD STAND", "POSITION PRINCIPALE"))}</span>`
-        : "";
+    const cleanKeyDifference = String(vc.keyDifference || "")
+      .replace(/^(?:Positionné à [^:]+ d[’']après son propos\s*:\s*|Placed in [^:]+ based on what it states\s*:\s*)/i, "")
+      .trim();
 
-      return `
-        <div class="vision-block">
-          <div class="vision-accent ${text ? "" : "dim"}" style="background:${color};"></div>
-          <div style="flex:1;min-width:0;">
-            <div class="vision-head">
-              <span class="vision-label">${label}</span>
-              ${leadTag}
-              ${outletText ? `<span class="vision-outlets">${escapeHTML(outletText)}</span>` : ""}
+    const populatedVisionRows = [];
+    const missingBuckets = [];
+    const bucketDefs = [
+      { label: tr("LEFT", "GAUCHE"), short: tr("Left", "gauche"), bucket: "left", text: vc.leftVision },
+      { label: tr("CENTER", "CENTRE"), short: tr("Center", "centre"), bucket: "center", text: vc.centerVision },
+      { label: tr("RIGHT", "DROITE"), short: tr("Right", "droite"), bucket: "right", text: vc.rightVision }
+    ];
+    for (const b of bucketDefs) {
+      const outlets = uniqueOutletsForBucket(story, b.bucket);
+      const cleanTxt = String(b.text || "").trim();
+      if (cleanTxt) {
+        const color = b.bucket === "left" ? "var(--bias-left)" : (b.bucket === "right" ? "var(--bias-right)" : "var(--bias-center)");
+        const outletText = outlets.length
+          ? `· ${outlets.slice(0, 3).join(", ")}${outlets.length > 3 ? ` +${outlets.length - 3}` : ""}`
+          : "";
+        populatedVisionRows.push(`
+          <div class="vision-block">
+            <div class="vision-accent" style="background:${color};"></div>
+            <div style="flex:1;min-width:0;">
+              <div class="vision-head">
+                <span class="vision-label">${b.label}</span>
+                ${outletText ? `<span class="vision-outlets">${escapeHTML(outletText)}</span>` : ""}
+              </div>
+              <p class="vision-text">${escapeHTML(cleanTxt)}</p>
             </div>
-            ${text
-              ? `<p class="vision-text">${escapeHTML(text)}</p>`
-              : `<p class="vision-empty">${escapeHTML(emptyMsg)}</p>`}
           </div>
-        </div>
-      `;
-    };
+        `);
+      } else {
+        missingBuckets.push(b.short);
+      }
+    }
+    const missingBucketsNoteHTML = (missingBuckets.length > 0 && missingBuckets.length < 3)
+      ? `<p class="vision-empty" style="margin:4px 0 0;font-size:12.5px;">${escapeHTML(
+          tr(
+            `Not yet covered by ${missingBuckets.join(" or ")}-leaning outlets in this cluster.`,
+            `Non couvert pour l’instant par les rédactions classées au/à ${missingBuckets.join(" ou ")} dans ce regroupement.`
+          )
+        )}</p>`
+      : "";
 
     const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
     const coverageHTML = bd.totalSources >= 2
@@ -3293,7 +3310,10 @@
       `
       : "";
 
-    const chapoItems = Array.isArray(story.tldr) ? story.tldr.filter((x) => String(x || "").trim()) : [];
+    let chapoItems = Array.isArray(story.tldr) ? story.tldr.map((x) => String(x || "").trim()).filter(Boolean) : [];
+    if (!chapoItems.length && story.summary && String(story.summary).trim() !== String(paragraphs[0] || "").trim()) {
+      chapoItems = [String(story.summary).trim()];
+    }
     const chapoHTML = chapoItems.length
       ? `
         <div class="editorial-chapo">
@@ -3346,12 +3366,11 @@
           ${coverageHTML}
         </div>
         <div class="newsroom-body">
-          <p class="key-difference">${escapeHTML(vc.keyDifference || "")}</p>
+          ${cleanKeyDifference ? `<p class="key-difference">${escapeHTML(cleanKeyDifference)}</p>` : ""}
           <div class="vision-blocks">
-            ${renderVisionBlock(tr("LEFT", "GAUCHE"), "left", vc.leftVision, tr("No Left-leaning source in this cluster yet.", "Aucune source de gauche dans ce regroupement."))}
-            ${renderVisionBlock(tr("CENTER", "CENTRE"), "center", vc.centerVision, tr("No Center source in this cluster yet.", "Aucune source du centre dans ce regroupement."))}
-            ${renderVisionBlock(tr("RIGHT", "DROITE"), "right", vc.rightVision, tr("No Right-leaning source in this cluster yet.", "Aucune source de droite dans ce regroupement."))}
+            ${populatedVisionRows.join("")}
           </div>
+          ${missingBucketsNoteHTML}
         </div>
       </div>
 
