@@ -1932,8 +1932,9 @@ def _call_openai_compat_json(
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 ctype = str(resp.headers.get("Content-Type") or "").lower()
                 raw = resp.read().decode("utf-8", errors="ignore")
-                if resp.status != 200 or "json" not in ctype:
-                    return None, True, f"non-JSON response ({resp.status}, {ctype})"
+                if resp.status != 200 or not raw.lstrip().startswith(("{", "[")):
+                    snippet = raw.strip()[:80].replace("\n", " ")
+                    return None, True, f"non-JSON body ({resp.status}, {ctype}, {snippet!r})"
                 data = json.loads(raw)
                 content = (((data.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
                 txt = content.strip()
@@ -1989,7 +1990,7 @@ def declutter_stories_with_free_ai(stories: list[dict[str, Any]]) -> None:
     used_provider = ""
     if gh_token and os.environ.get("SIFT_DISABLE_GITHUB_MODELS") != "1":
         for m_name in ("openai/gpt-4.1-nano", "openai/gpt-4o-mini", "openai/gpt-4.1-mini"):
-            res, _, err = _call_openai_compat_json(
+            res, trip, err = _call_openai_compat_json(
                 "https://models.github.ai/inference/chat/completions",
                 gh_token,
                 m_name,
@@ -2003,7 +2004,9 @@ def declutter_stories_with_free_ai(stories: list[dict[str, Any]]) -> None:
                 used_provider = m_name
                 GEMINI_USAGE["github_models_calls"] += 1
                 break
-            elif err and "non-JSON" in err:
+            if err:
+                print(f"[info] Free AI declutter ({m_name}) skipped: {err}")
+            if trip and ("non-JSON" in err or "HTTP 401" in err or "HTTP 403" in err):
                 break
 
     if parsed is None and or_key:
