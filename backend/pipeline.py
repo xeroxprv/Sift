@@ -245,6 +245,16 @@ PROMO_OUTLET_BLOCKLIST = {
     "rolling stone", "buzzfeed", "tom's guide", "tomsguide", "macrumors",
     "9to5mac", "9to5toys", "dealabs", "clubic", "journal du geek",
     "les numériques", "01net", "frandroid",
+    # Commercial comparison / SEO / clickbait / gossip sites dragged in via Google News
+    "selectra", "jechange", "kelwatt", "fournisseurs-electricite", "papernest",
+    "planet.fr", "comment ça marche", "commentcamarche", "mce tv", "mcetv",
+    "geeky gadgets", "techbarrista", "journalarta", "aufeminin", "doctissimo",
+    "marmiton", "voici", "gala", "closer", "public.fr", "purepeople", "melty",
+    "jeuxvideo.com",
+    # Pure sports outlets (Sift focuses on news, economy, science, tech & policy)
+    "espn", "cbs sports", "nbc sports", "fox sports", "sky sports", "nfl.com",
+    "nba.com", "mlb.com", "nhl.com", "packers.com", "l'équipe", "lequipe",
+    "rmc sport", "foot mercato", "so foot", "eurosport", "maxifoot",
 }
 
 PROMO_URL_SUBSTRINGS = (
@@ -258,6 +268,11 @@ PROMO_URL_SUBSTRINGS = (
     "/verge-deals/", "/commerce/", "/buy/", "/gift-guide",
     "/people/", "/gossip/", "/celebrity/", "/astro", "/quiz/",
     "/direct-", "/en-direct-", "/live-score", "/liveblog/",
+    "/sport/", "/sports/", "/football/", "/soccer/", "/rugby/", "/tennis/",
+    "/basketball/", "/nfl/", "/nba/", "/mlb/", "/nhl/", "/f1/", "/athletic/",
+    "/mercato/", "/ligue-1/", "/champions-league/",
+    "/lifestyle/", "/lifeandstyle/", "/wellness/", "/bien-etre/",
+    "/insolite/", "/odd-news/", "/weird-news/", "/recipes/", "/recettes/",
 )
 
 _AFFILIATE_QUERY_RE = re.compile(r"(?:^|[?&])(aff_id|awc|ranmid|tag)=", re.IGNORECASE)
@@ -273,7 +288,9 @@ PROMO_TEXT_REGEX = re.compile(
     r"advertorial|\bhoroscope\b|euromillions|\bloto\b|\bquinté\b|"
     r"\b(?:betting odds|point spread|moneyline|parlay|prop bets?|best bets|sportsbook|paris sportifs|cote[s]? boostée[s]?|pronostic[s]? du jour)\b|"
     r"\b(?:best .{2,35} to buy|where to buy|meilleurs? .{2,30} comparatif)\b|"
-    r"\b(?:ce qu['’]il faut retenir de l['’]actualité|récap['’]? de l['’]actu|morning mail|evening briefing|watch live:|suivez en direct)\b",
+    r"\b(?:ce qu['’]il faut retenir de l['’]actualité|récap['’]? de l['’]actu|morning mail|evening briefing|watch live:|suivez en direct)\b|"
+    r"\b(?:touchdowns?|quarterback|playoffs?|super bowl|nfl draft|nba finals|premier league|champions league|ligue [12]|bundesliga|serie a|top 14|ballon d['’]or|mercato|ol\s*-\s*om|psg\s*-\s*om|comeback victory over|leads .{2,28} to victory over)\b|"
+    r"^pourquoi est-il dangereux de\b|\brunaway kangaroo\b",
     re.IGNORECASE,
 )
 
@@ -3390,6 +3407,11 @@ def build_stories(
     rss_data_by_article_id: dict[str, tuple[list[str], str]] = {}
 
     for cluster in clusters:
+        # Skip hollow Google-News-only clusters that have zero direct RSS publisher URLs
+        # (they have no extractable text or summary and frequently pull in SEO comparison sites).
+        if all("news.google.com" in a.url for a in cluster):
+            continue
+
         sorted_cluster = sorted(
             cluster,
             key=lambda a: (0 if "news.google.com" not in a.url else 1, -a.published_at.timestamp()),
@@ -3483,9 +3505,9 @@ def build_stories(
 
     stories.sort(key=lambda s: s["_score"], reverse=True)
 
-    # Suppress intra-region & trivial cross-region semantic duplicates (e.g. Lee Majors x3)
+    # Suppress intra-region semantic duplicates before trimming so both FR & Global get full unique slots
     if len(stories) > 1:
-        emb_matrix = _embed_texts([f"{s['title']}. {(s.get('summary') or '')[:180]}" for s in stories])
+        emb_matrix = _embed_texts([f"{s['title']}. {(s.get('summary') or '')[:180]}".strip() for s in stories])
         if emb_matrix is not None:
             emb_sim = emb_matrix @ emb_matrix.T
             stop_all = FR_STOP_WORDS | EN_STOP_WORDS
@@ -3497,18 +3519,12 @@ def build_stories(
                 for j in range(i + 1, len(stories)):
                     if j in suppressed:
                         continue
+                    if stories[i]["region"] != stories[j]["region"]:
+                        continue
                     sim = float(emb_sim[i, j])
                     shared_ents = ent_list[i] & ent_list[j]
-                    same_reg = stories[i]["region"] == stories[j]["region"]
-                    if same_reg and (sim >= 0.78 or (sim >= 0.70 and len(shared_ents) >= 2)):
+                    if sim >= 0.78 or (sim >= 0.70 and len(shared_ents) >= 2):
                         suppressed.add(j)
-                    elif not same_reg and sim >= 0.80 and len(shared_ents) >= 2:
-                        both_major = (
-                            stories[i]["biasBreakdown"]["totalSources"] >= 5
-                            and stories[j]["biasBreakdown"]["totalSources"] >= 5
-                        )
-                        if not both_major:
-                            suppressed.add(j)
             if suppressed:
                 stories = [s for idx, s in enumerate(stories) if idx not in suppressed]
 
@@ -3546,6 +3562,83 @@ def build_stories(
     for s in trimmed:
         s.pop("_score", None)
     return trimmed, rss_data_by_article_id
+
+
+def finalize_story_resumes_and_twins(stories: list[dict[str, Any]]) -> None:
+    """Guarantee non-empty resumes, suppress post-enrichment same-region twins, and pair cross-region FR/EN twins."""
+    kept: list[dict[str, Any]] = []
+    for s in stories:
+        resume = [p for p in (s.get("resume") or []) if isinstance(p, str) and p.strip()]
+        summary = (s.get("summary") or "").strip()
+        if not resume and summary and not has_paywall_cue(summary):
+            resume = [summary]
+            s["resume"] = resume
+            s["briefIsFullText"] = False
+            s["estimatedReadMinutes"] = _compute_estimated_read_minutes(s)
+        elif not resume and not summary:
+            # Drop completely empty headline-only stubs
+            continue
+        kept.append(s)
+    stories[:] = kept
+
+    if len(stories) <= 1:
+        return
+
+    emb_matrix = _embed_texts([f"{s['title']}. {(s.get('summary') or '')[:180]}".strip() for s in stories])
+    if emb_matrix is None:
+        return
+
+    emb_sim = emb_matrix @ emb_matrix.T
+    stop_all = FR_STOP_WORDS | EN_STOP_WORDS
+
+    def _ent_prefixes(title: str) -> set[str]:
+        _, ents = _extract_headline_signals(title, stop_all)
+        return {(e[:4] if len(e) >= 4 else e) for e in ents if e}
+
+    ep_list = [_ent_prefixes(s["title"]) for s in stories]
+
+    # 1. Remove any post-enrichment same-region duplicates (e.g. two FR G20 Miami/Florida clusters)
+    suppressed: set[int] = set()
+    for i in range(len(stories)):
+        if i in suppressed:
+            continue
+        for j in range(i + 1, len(stories)):
+            if j in suppressed or stories[i]["region"] != stories[j]["region"]:
+                continue
+            sim = float(emb_sim[i, j])
+            if sim >= 0.78 or (sim >= 0.70 and len(ep_list[i] & ep_list[j]) >= 2):
+                suppressed.add(j)
+
+    if suppressed:
+        keep_indices = [idx for idx in range(len(stories)) if idx not in suppressed]
+        stories[:] = [stories[idx] for idx in keep_indices]
+        emb_sim = emb_sim[np.ix_(keep_indices, keep_indices)]
+        ep_list = [ep_list[idx] for idx in keep_indices]
+
+    # 2. Tag 1-to-1 cross-region FR/EN semantic twins with shared crossRegionPairId
+    for s in stories:
+        s.pop("crossRegionPairId", None)
+
+    cand_pairs: list[tuple[float, int, int]] = []
+    for i in range(len(stories)):
+        for j in range(i + 1, len(stories)):
+            if stories[i]["region"] == stories[j]["region"]:
+                continue
+            sim = float(emb_sim[i, j])
+            shared = ep_list[i] & ep_list[j]
+            if sim >= 0.80 or (sim >= 0.74 and len(shared) >= 1):
+                cand_pairs.append((sim, i, j))
+
+    cand_pairs.sort(reverse=True)
+    paired: set[int] = set()
+    for _, i, j in cand_pairs:
+        if i in paired or j in paired:
+            continue
+        pair_id = f"pair-{stories[i]['id'][:10]}"
+        stories[i]["crossRegionPairId"] = pair_id
+        stories[j]["crossRegionPairId"] = pair_id
+        paired.add(i)
+        paired.add(j)
 
 
 def main() -> int:
@@ -3644,6 +3737,7 @@ def main() -> int:
     enrich_top_stories_with_gemini(stories, prev_stories_by_id)
     for story in stories:
         story.pop("_articleExcerpts", None)
+    finalize_story_resumes_and_twins(stories)
 
     models_used = ", ".join(GEMINI_USAGE["models"]) or DEFAULT_GEMINI_MODEL
     rate_in, rate_out = 0.25, 1.50

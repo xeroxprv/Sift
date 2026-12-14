@@ -393,6 +393,7 @@ struct StoryItem: Codable, Identifiable, Hashable {
     let freeArticleUrl: String?
     let freeArticleSourceName: String?
     let estimatedReadMinutes: Int?
+    let crossRegionPairId: String?
 
     init(
         id: String,
@@ -417,7 +418,8 @@ struct StoryItem: Codable, Identifiable, Hashable {
         briefIsFullText: Bool? = nil,
         freeArticleUrl: String? = nil,
         freeArticleSourceName: String? = nil,
-        estimatedReadMinutes: Int? = nil
+        estimatedReadMinutes: Int? = nil,
+        crossRegionPairId: String? = nil
     ) {
         self.id = id
         self.title = title
@@ -442,6 +444,7 @@ struct StoryItem: Codable, Identifiable, Hashable {
         self.freeArticleUrl = freeArticleUrl
         self.freeArticleSourceName = freeArticleSourceName
         self.estimatedReadMinutes = estimatedReadMinutes
+        self.crossRegionPairId = crossRegionPairId
     }
 
     var parsedDate: Date {

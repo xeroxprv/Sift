@@ -265,11 +265,31 @@ final class NewsStore: ObservableObject {
             .map(\.element)
     }
 
+    private func dedupeCrossRegionForLanguage(_ list: [StoryItem]) -> [StoryItem] {
+        guard list.count > 1 else { return list }
+        let prefRegion = appLanguage == .fr ? "fr" : "global"
+        var regionsByPair: [String: Set<String>] = [:]
+        for s in list {
+            if let pid = s.crossRegionPairId, !pid.isEmpty {
+                regionsByPair[pid, default: []].insert(s.region)
+            }
+        }
+        guard !regionsByPair.isEmpty else { return list }
+        return list.filter { s in
+            guard let pid = s.crossRegionPairId, let regs = regionsByPair[pid], regs.count >= 2 else {
+                return true
+            }
+            return s.region == prefRegion
+        }
+    }
+
     func morningBriefStories() -> [StoryItem] {
         let targetCount = min(10, max(5, morningBriefLength))
-        let pool = stories
-            .filter { includeFrenchNews || $0.region != "fr" }
-            .filter { !matchesAnyKeyword($0, keywords: mutedKeywords) }
+        let pool = dedupeCrossRegionForLanguage(
+            stories
+                .filter { includeFrenchNews || $0.region != "fr" }
+                .filter { !matchesAnyKeyword($0, keywords: mutedKeywords) }
+        )
 
         let sorted = pool.sorted { a, b in
             let aPref = personalizationScore(for: a)
@@ -398,15 +418,15 @@ final class NewsStore: ObservableObject {
         let categoryFiltered: [StoryItem]
         switch selectedFilter {
         case .all:
-            categoryFiltered = regionFiltered
+            categoryFiltered = dedupeCrossRegionForLanguage(regionFiltered)
         case .perspectives:
-            categoryFiltered = regionFiltered.filter { $0.biasBreakdown.totalSources >= 2 }
+            categoryFiltered = dedupeCrossRegionForLanguage(regionFiltered.filter { $0.biasBreakdown.totalSources >= 2 })
         case .world:
-            categoryFiltered = regionFiltered.filter { $0.category.lowercased() == "world" }
+            categoryFiltered = dedupeCrossRegionForLanguage(regionFiltered.filter { $0.category.lowercased() == "world" })
         case .business:
-            categoryFiltered = regionFiltered.filter { $0.category.lowercased() == "business" }
+            categoryFiltered = dedupeCrossRegionForLanguage(regionFiltered.filter { $0.category.lowercased() == "business" })
         case .tech:
-            categoryFiltered = regionFiltered.filter { $0.category.lowercased() == "tech" }
+            categoryFiltered = dedupeCrossRegionForLanguage(regionFiltered.filter { $0.category.lowercased() == "tech" })
         case .france:
             categoryFiltered = regionFiltered.filter { $0.category.lowercased() == "france" || $0.region == "fr" }
         }

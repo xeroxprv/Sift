@@ -2250,6 +2250,28 @@
     return base;
   }
 
+  function dedupeCrossRegionForLanguage(list) {
+    if (!Array.isArray(list) || list.length <= 1) return list;
+    const prefRegion = state.settings?.language === "fr" ? "fr" : "global";
+    const regionsByPair = new Map();
+    for (const s of list) {
+      if (!s.crossRegionPairId) continue;
+      let set = regionsByPair.get(s.crossRegionPairId);
+      if (!set) {
+        set = new Set();
+        regionsByPair.set(s.crossRegionPairId, set);
+      }
+      set.add(s.region);
+    }
+    if (!regionsByPair.size) return list;
+    return list.filter((s) => {
+      if (!s.crossRegionPairId) return true;
+      const set = regionsByPair.get(s.crossRegionPairId);
+      if (!set || set.size < 2) return true;
+      return s.region === prefRegion;
+    });
+  }
+
   function visibleStories() {
     let regional = state.stories.filter((s) => (state.settings.includeFrenchNews || s.region !== "fr") && !isStoryMuted(s));
 
@@ -2278,20 +2300,20 @@
 
     switch (state.filter) {
       case "Perspectives":
-        return regional.filter((s) => (s.biasBreakdown?.totalSources || 1) >= 2);
+        return dedupeCrossRegionForLanguage(regional.filter((s) => (s.biasBreakdown?.totalSources || 1) >= 2));
       case "Blindspots":
-        return regional.filter((s) => {
+        return dedupeCrossRegionForLanguage(regional.filter((s) => {
           const bd = s.biasBreakdown || {};
           return Boolean(bd.isBlindspot) || ((bd.totalSources || 1) >= 3 && ((bd.leftShare || 0) === 0 || (bd.rightShare || 0) === 0));
-        });
+        }));
       case "World":
       case "Business":
       case "Tech":
-        return regional.filter((s) => (s.category || "").toLowerCase() === state.filter.toLowerCase());
+        return dedupeCrossRegionForLanguage(regional.filter((s) => (s.category || "").toLowerCase() === state.filter.toLowerCase()));
       case "France":
         return regional.filter((s) => (s.category || "").toLowerCase() === "france" || s.region === "fr");
       default:
-        return regional;
+        return dedupeCrossRegionForLanguage(regional);
     }
   }
 
@@ -2413,7 +2435,9 @@
       : [];
     const followed = Array.isArray(state.settings.followedKeywords) ? state.settings.followedKeywords : [];
 
-    const pool = state.stories.filter((s) => (state.settings.includeFrenchNews || s.region !== "fr") && !isStoryMuted(s));
+    const pool = dedupeCrossRegionForLanguage(
+      state.stories.filter((s) => (state.settings.includeFrenchNews || s.region !== "fr") && !isStoryMuted(s))
+    );
     const sorted = [...pool].sort((a, b) => {
       const aKw = countKeywordMatches(a, followed);
       const bKw = countKeywordMatches(b, followed);
