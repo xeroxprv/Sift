@@ -1905,9 +1905,6 @@ def _call_openai_compat_json(
     import httpx
 
     endpoints_to_try = [(endpoint, model_name)]
-    if "models.github.ai" in endpoint:
-        bare_model = model_name.split("/", 1)[-1]
-        endpoints_to_try.append(("https://models.inference.ai.azure.com/chat/completions", bare_model))
 
     last_err = ""
     for ep_url, ep_model in endpoints_to_try:
@@ -1976,7 +1973,14 @@ def declutter_stories_with_free_ai(stories: list[dict[str, Any]]) -> None:
         return
     gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
     or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if (os.environ.get("SIFT_DISABLE_GITHUB_MODELS") == "1" or not gh_token) and not or_key:
+    free_gem_key = os.environ.get("GEMINI_FREE_API_KEY", "").strip()
+    paid_gem_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if (
+        (os.environ.get("SIFT_DISABLE_GITHUB_MODELS") == "1" or not gh_token)
+        and not or_key
+        and not free_gem_key
+        and not paid_gem_key
+    ):
         return
 
     compact = [
@@ -2037,6 +2041,31 @@ def declutter_stories_with_free_ai(stories: list[dict[str, Any]]) -> None:
             parsed = res
             used_provider = or_model
             GEMINI_USAGE["openrouter_calls"] += 1
+
+    if parsed is None and (free_gem_key or paid_gem_key):
+        try:
+            from google import genai
+            from google.genai import types as g_types
+            for g_key, g_label in ((free_gem_key, "gemini-free-tier"), (paid_gem_key, "gemini-flash-lite")):
+                if not g_key:
+                    continue
+                g_client = genai.Client(api_key=g_key, http_options=g_types.HttpOptions(timeout=20_000))
+                raw_txt = _call_gemini_json(
+                    g_client,
+                    g_types,
+                    prompt,
+                    temperature=0.0,
+                    max_output_tokens=600,
+                    label=f"AI feed declutter ({g_label})",
+                )
+                if raw_txt:
+                    cand_obj = json.loads(raw_txt.strip())
+                    if isinstance(cand_obj, dict) and isinstance(cand_obj.get("dropIds"), list):
+                        parsed = cand_obj
+                        used_provider = g_label
+                        break
+        except Exception as exc:
+            print(f"[warn] Gemini declutter skipped: {exc}", file=sys.stderr)
 
     if not isinstance(parsed, dict):
         return
@@ -2313,18 +2342,23 @@ def enrich_top_stories_with_gemini(
     or_disabled = not or_key
     or_model = os.environ.get("SIFT_OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free").strip() or "meta-llama/llama-3.3-70b-instruct:free"
 
+    free_gem_key = os.environ.get("GEMINI_FREE_API_KEY", "").strip()
+    free_gemini_client = None
     gemini_client = None
     gemini_types = None
-    if api_key:
+    if free_gem_key or api_key:
         try:
             from google import genai
             from google.genai import types as g_types
-            gemini_client = genai.Client(api_key=api_key, http_options=g_types.HttpOptions(timeout=25_000))
             gemini_types = g_types
+            if free_gem_key:
+                free_gemini_client = genai.Client(api_key=free_gem_key, http_options=g_types.HttpOptions(timeout=25_000))
+            if api_key:
+                gemini_client = genai.Client(api_key=api_key, http_options=g_types.HttpOptions(timeout=25_000))
         except Exception as exc:
             print(f"[warn] google-genai unavailable: {exc}", file=sys.stderr)
 
-    if gh_disabled and or_disabled and gemini_client is None:
+    if gh_disabled and or_disabled and free_gemini_client is None and gemini_client is None:
         if reused_prev or reused_cache:
             _save_enrich_cache(enrich_cache)
         print(
@@ -2350,6 +2384,26 @@ def enrich_top_stories_with_gemini(
 
     for batch_idx, (lang, batch) in enumerate(lang_batches, start=1):
         items: list[dict[str, Any]] | None = None
+
+        # Tier 0: Unbilled Google AI Studio Free-Tier Key ($0.00/mo, same Google account, 15 RPM / ~1000 RPD)
+        if items is None and free_gemini_client is not None and gemini_types is not None:
+            prompt_arr = _build_enrichment_prompt(batch, lang=lang, wrap_object=False)
+            response_text = _call_gemini_json(
+                free_gemini_client,
+                gemini_types,
+                prompt_arr,
+                temperature=0.2,
+                max_output_tokens=4096,
+                label=f"Gemini Free-Tier {lang.upper()} batch {batch_idx}",
+                response_schema=ENRICH_RESPONSE_SCHEMA,
+            )
+            if response_text:
+                items = _extract_json_items(response_text)
+                if "gemini-free-tier" not in batch_models:
+                    batch_models.append("gemini-free-tier")
+            else:
+                # Hit 429/error on free key -> seamlessly fall through to remaining tiers
+                free_gemini_client = None
 
         # Tier 1: GitHub Models Free Pool ($0, built-in GITHUB_TOKEN — 3 models × 150 RPD = 450 free calls/day)
         if not gh_disabled:
