@@ -1,46 +1,30 @@
 [
   {
-    "id": "197aa2fc00c41385",
-    "title": "Philadelphia chosen to host 2028 Democratic National Convention",
-    "publishedAt": "2026-12-13T23:11:41Z",
-    "outlet": "The Hill",
-    "region": "global",
-    "url": "https://www.aljazeera.com/news/2026/12/14/democrats-announce-philadelphia-as-pick-for-2028-presidential-convention?traffic_source=rss"
+    "id": "00fdbc1cdbe23f5d",
+    "title": "Présidentielle 2027 : Mélenchon adresse un « 0/20 » à Lisnard, lors de son grand meeting en Martinique",
+    "publishedAt": "2026-12-14T01:25:57Z",
+    "outlet": "Ouest-France",
+    "region": "fr",
+    "url": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-melenchon-adresse-un-0-20-a-lisnard-lors-de-son-grand-meeting-en-martinique-35ee2186-f744-11f1-b219-3f5f3696a494"
   },
   {
-    "id": "45a74fda4c43bcc1",
+    "id": "60627044557ee41b",
+    "title": "One person killed in shooting at Indiana mall, with suspect still at large",
+    "publishedAt": "2026-12-14T01:30:34Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/us-news/2026/dec/13/bloomington-indiana-shooting-report-mall-police"
+  },
+  {
+    "id": "7acda68d8f79fe29",
     "title": "Violent protests in Israel over new government",
     "publishedAt": "2026-12-13T23:43:46Z",
     "outlet": "NBC News",
     "region": "global",
-    "url": "https://www.aljazeera.com/news/2026/12/14/trump-to-host-israeli-prime-minister-gadi-eisenkot-at-mar-a-lago-next-week?traffic_source=rss"
+    "url": "https://www.nbcnews.com/nightly-news/video/violent-protests-in-israel-over-new-government-275204165604"
   },
   {
-    "id": "6082672e7dc07f50",
-    "title": "Democratic socialist Nithya Raman Nithya Raman sworn in as Los Angeles mayor",
-    "publishedAt": "2026-12-14T00:34:13Z",
-    "outlet": "France 24",
-    "region": "global",
-    "url": "https://www.nytimes.com/2026/12/13/us/raman-mayor-los-angeles.html"
-  },
-  {
-    "id": "a6525ff2d7455c94",
-    "title": "Explosions dans une usine en Serbie : les équipes de France Télévisions se sont rendues au cœur de la zone dévastée",
-    "publishedAt": "2026-12-13T22:27:33Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.lefigaro.fr/international/dans-une-serbie-en-pleine-transition-politique-l-explosion-d-une-usine-d-armement-nourrit-les-soupcons-de-sabotage-20261213"
-  },
-  {
-    "id": "59cf392a5c66f89f",
-    "title": "Trump urges ‘respect’ for Putin as UK vows to confront Russian leader at G20",
-    "publishedAt": "2026-12-14T00:20:38Z",
-    "outlet": "France 24",
-    "region": "global",
-    "url": "https://www.france24.com/en/americas/20261214-trump-calls-for-respect-for-putin-as-uk-vows-to-confront-russian-leader-at-g20"
-  },
-  {
-    "id": "6884c27a4245fd4e",
+    "id": "ef46356242a4f038",
     "title": "Poutine, IA, Iran… Le point sur les dossiers sensibles du G20 chez Trump",
     "publishedAt": "2026-12-14T00:51:03Z",
     "outlet": "20 Minutes",
@@ -48,7 +32,55 @@
     "url": "https://www.20minutes.fr/monde/etats-unis/4269722-20261214-poutine-ia-iran-point-dossiers-sensibles-g20-chez-trump?at_medium=display&at_campaign=149"
   },
   {
-    "id": "eab5f2aa62277042",
+    "id": "0ee6d30379f3a9aa",
+    "title": "Philadelphia chosen to host 2028 Democratic National Convention",
+    "publishedAt": "2026-12-13T23:11:41Z",
+    "outlet": "The Hill",
+    "region": "global",
+    "url": "https://www.nytimes.com/2026/12/13/us/politics/democratic-national-convention-philadelphia.html"
+  },
+  {
+    "id": "3a58f8fa76ecb63e",
+    "title": "Canada's former Prime Minister Paul Martin dies aged 88",
+    "publishedAt": "2026-12-14T01:08:02Z",
+    "outlet": "BBC News",
+    "region": "global",
+    "url": "https://www.aljazeera.com/news/2026/12/14/former-canadian-prime-minister-and-g20-pioneer-paul-martin-dies-at-88?traffic_source=rss"
+  },
+  {
+    "id": "099dd1bcc730b1fe",
+    "title": "Trump urges ‘respect’ for Putin as UK vows to confront Russian leader at G20",
+    "publishedAt": "2026-12-14T00:20:38Z",
+    "outlet": "France 24",
+    "region": "global",
+    "url": "https://www.france24.com/en/americas/20261214-trump-calls-for-respect-for-putin-as-uk-vows-to-confront-russian-leader-at-g20"
+  },
+  {
+    "id": "c7f7c42d03d61150",
+    "title": "Burnham will call out Putin if he joins G20 via video",
+    "publishedAt": "2026-12-14T01:18:38Z",
+    "outlet": "BBC News",
+    "region": "global",
+    "url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "be0c575ee4dc59e5",
+    "title": "Explosions dans une usine en Serbie : les équipes de France Télévisions se sont rendues au cœur de la zone dévastée",
+    "publishedAt": "2026-12-13T22:27:33Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/explosions-dans-une-usine-en-serbie-les-equipes-de-france-televisions-se-sont-rendues-au-c-ur-de-la-zone-devastee_8328027.html"
+  },
+  {
+    "id": "769b78209e8d0d04",
+    "title": "La préfecture de police de Paris interdit « tout rassemblement non déclaré à proximité » de 16 lycées",
+    "publishedAt": "2026-12-13T21:39:13Z",
+    "outlet": "Ouest-France",
+    "region": "fr",
+    "url": "https://www.ouest-france.fr/economie/social/la-prefecture-de-police-de-paris-interdit-tout-rassemblement-non-declare-a-proximite-de-16-lycees-f79058b8-f73a-11f1-b219-3f5f3696a494"
+  },
+  {
+    "id": "4b5cd585382174cd",
     "title": "Woolworths suffers $180m hit after cyber-attack as supermarket warns of further losses",
     "publishedAt": "2026-12-14T00:01:50Z",
     "outlet": "The Guardian",
@@ -56,15 +88,7 @@
     "url": "https://www.theguardian.com/business/2026/dec/14/woolworths-suffers-180m-hit-after-cyber-attack-as-supermarket-warns-of-further-losses"
   },
   {
-    "id": "fb206d651f6866f7",
-    "title": "Active shooter reported at College Mall near Indiana University's Bloomington campus",
-    "publishedAt": "2026-12-13T22:43:47Z",
-    "outlet": "Fox News",
-    "region": "global",
-    "url": "https://www.foxnews.com/us/active-shooter-reported-college-mall-near-indiana-universitys-bloomington-campus"
-  },
-  {
-    "id": "591e0a666ca53a02",
+    "id": "69dc5e6486a6f97c",
     "title": "Inside Rubio's presidential tease as 2028 looms",
     "publishedAt": "2026-12-13T22:50:09Z",
     "outlet": "Axios",
@@ -72,12 +96,28 @@
     "url": "https://www.axios.com/2026/12/13/marco-rubio-president-tease-20289"
   },
   {
-    "id": "9646467a1e877ab5",
-    "title": "\"Il fait du bien\" : à Lyon, le pari libéral de David Lisnard séduit les déçus de LR",
-    "publishedAt": "2026-12-13T21:34:44Z",
+    "id": "bf91f4c8ea28b6e4",
+    "title": "Democratic socialist Nithya Raman becomes Los Angeles mayor ahead of 2028 Olympics",
+    "publishedAt": "2026-12-14T00:34:13Z",
     "outlet": "France 24",
-    "region": "fr",
-    "url": "https://www.lefigaro.fr/elections/presidentielles/melenchon-en-martinique-le-pen-a-mayotte-lisnard-en-meeting-suivez-l-actualite-politique-de-ce-dimanche-20261213"
+    "region": "global",
+    "url": "https://nypost.com/2026/12/13/us-news/nithya-raman-outlines-her-top-priorities-for-los-angeles-as-she-takes-over-as-mayor"
+  },
+  {
+    "id": "3e7f9f943ff5d648",
+    "title": "White House counsel clears Grenell of wrongdoing in pay-for-play Kennedy Center case",
+    "publishedAt": "2026-12-14T02:05:29Z",
+    "outlet": "Axios",
+    "region": "global",
+    "url": "https://www.axios.com/2026/12/14/grenell-habba-kennedy-center-case"
+  },
+  {
+    "id": "28bfabbbfaa5100f",
+    "title": "Israel's Eisenkot expected to meet Trump in Florida later this month",
+    "publishedAt": "2026-12-13T21:07:59Z",
+    "outlet": "France 24",
+    "region": "global",
+    "url": "https://www.aljazeera.com/news/2026/12/14/trump-to-host-israeli-prime-minister-gadi-eisenkot-at-mar-a-lago-next-week?traffic_source=rss"
   },
   {
     "id": "8fa817e1ba9c2704",
@@ -88,20 +128,28 @@
     "url": "https://www.cbsnews.com/news/serbia-explosives-factory-explosion"
   },
   {
-    "id": "f2125e42269502fd",
-    "title": "La préfecture de police de Paris interdit « tout rassemblement non déclaré à proximité » de 16 lycées",
-    "publishedAt": "2026-12-13T21:39:13Z",
-    "outlet": "Ouest-France",
-    "region": "fr",
-    "url": "https://www.ouest-france.fr/economie/social/la-prefecture-de-police-de-paris-interdit-tout-rassemblement-non-declare-a-proximite-de-16-lycees-f79058b8-f73a-11f1-b219-3f5f3696a494"
+    "id": "65b77a832ceb428a",
+    "title": "Stock futures rise following a losing week for traders: Live updates",
+    "publishedAt": "2026-12-14T01:42:08Z",
+    "outlet": "CNBC",
+    "region": "global",
+    "url": "https://www.cnbc.com/2026/12/13/stock-market-today-live-updates.html"
   },
   {
-    "id": "6b799136d5645f00",
-    "title": "Israel's Eisenkot expected to meet Trump in Florida later this month",
-    "publishedAt": "2026-12-13T21:07:59Z",
+    "id": "b9aaef320e455d9a",
+    "title": "Les automobilistes seront-ils les « vaches à lait » du bras de fer entre l’État et les gestionnaires d’autoroutes ?",
+    "publishedAt": "2026-12-13T21:09:52Z",
+    "outlet": "20 Minutes",
+    "region": "fr",
+    "url": "https://www.20minutes.fr/societe/4269714-20261213-automobilistes-vaches-lait-bras-fer-entre-etat-gestionnaires-autoroutes?at_medium=display&at_campaign=149"
+  },
+  {
+    "id": "21379d2e57ffec3d",
+    "title": "Présidentielle 2027 : \"Pour l'instant David Lisnard a tout intérêt à rester flou\"",
+    "publishedAt": "2026-12-13T23:31:55Z",
     "outlet": "France 24",
-    "region": "global",
-    "url": "https://www.cbsnews.com/news/trump-israeli-prime-minister-gadi-eisenkot-expected-meeting-florida"
+    "region": "fr",
+    "url": "https://www.france24.com/fr/vid%C3%A9o/20261213-pr%C3%A9sidentielle-2027-pour-l-instant-david-lisnard-a-tout-int%C3%A9r%C3%AAt-%C3%A0-rester-flou"
   },
   {
     "id": "02b292048b6bb9a2",
@@ -112,20 +160,20 @@
     "url": "https://www.foxnews.com/media/mikie-sherrill-warns-furious-2028-democratic-presidential-lineup-all-straight-white-men"
   },
   {
-    "id": "039ffac0528d15c1",
+    "id": "49ac4cbfe6a3f4d8",
+    "title": "Jake Reiner speaks out 1 year after Rob and Michele Reiner’s deaths",
+    "publishedAt": "2026-12-14T00:17:34Z",
+    "outlet": "NBC News",
+    "region": "global",
+    "url": "https://pagesix.com/2026/12/13/celebrity-news/rob-and-michele-reiners-son-jake-denies-there-was-a-fight-with-nick-at-conan-obriens-party"
+  },
+  {
+    "id": "c39cd7b7dfdbaba9",
     "title": "Putin warns Europe, touts ‘Satan 2’ nuclear missile on 'combat duty' as leaders arrive for G20",
     "publishedAt": "2026-12-13T21:15:05Z",
     "outlet": "Fox News",
     "region": "global",
     "url": "https://www.foxnews.com/world/putin-warns-europe-touts-satan-2-nuclear-missile-combat-duty-leaders-arrive-g20"
-  },
-  {
-    "id": "29ec972dffcd9c67",
-    "title": "What to know as Trump prepares to host G20 summit at Doral resort",
-    "publishedAt": "2026-12-14T00:24:53Z",
-    "outlet": "CBS News",
-    "region": "global",
-    "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin"
   },
   {
     "id": "02b5953b35e53c9a",
@@ -136,20 +184,20 @@
     "url": "https://www.bbc.co.uk/news/articles/cm4gn5dd5w29o?at_medium=RSS&at_campaign=rss"
   },
   {
-    "id": "acc9d1e8ec0a1aeb",
-    "title": "Jake Reiner speaks out 1 year after Rob and Michele Reiner’s deaths",
-    "publishedAt": "2026-12-14T00:17:34Z",
-    "outlet": "NBC News",
+    "id": "369a748387b77fde",
+    "title": "Ray Davis' 49-yard kick return places Bills inside Packers' territory to start their second drive",
+    "publishedAt": "2026-12-14T02:04:00Z",
+    "outlet": "NFL.com",
     "region": "global",
-    "url": "https://www.nbcnews.com/nightly-news/video/jake-reiner-speaks-out-1-year-after-rob-and-michele-reiner-s-deaths-275204165758"
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUHdaakh6REd5dzVMVS1yVlNEOEQwZ2t0WHVRT3JvODlHZVlXMHZfWFRqOUxJV3JuaEEydjg1SEI0dHpnclVjMlgxM0tPVWVEQUVfQnNITU95WmM0SUhtWHlscHFHd0ZQQTg0ckVwaFhNME1CaGZRUXI3a2VEOGN3SjhTYVNPcnpjajZKV3Vad3dlVElkWEpMc3NsUnZob3dkdXVQLWc0VkpVMThsamdsZ2t1eDktWkNhVFhIWHc1U1IxUVdJa2I2aEhhOHNrUQ?oc=5"
   },
   {
-    "id": "8ca44c7684602ee4",
-    "title": "Présidentielle 2027 : La promesse de Marine Le Pen et Marine Tondelier range sa veste verte",
-    "publishedAt": "2026-12-13T18:54:13Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.20minutes.fr/politique/4269707-20261213-presidentielle-2027-promesse-marine-pen-marine-tondelier-range-veste-verte?at_medium=display&at_campaign=149"
+    "id": "f5f7bdc1e1aa1adc",
+    "title": "PATH service resumes as signal issues disrupt weekend travel",
+    "publishedAt": "2026-12-14T01:48:00Z",
+    "outlet": "Gothamist",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQTlPUWlhdE81ZVB1QTc3eUh2aGtYeVJSTXBCY3JNM0Zod185V3k4NGg3bmY0bzA2aS02NmI2ZUJZc014c2JTY2N0bDloWDJza2tCX3JuYlFrZC1qZWhhdzNFT2w3WENQNUhxQ3Z1TjBCY1UxM0dCaXhwbWoxVHFjVllNYzg4ZjU0V0NqRWhhWG9CRFRsMUdpcW1hMU1DY01WcnFic2NoaF9LSnk4MnFHMGdsbWw?oc=5"
   },
   {
     "id": "dc4c893c617c8ded",
@@ -158,6 +206,22 @@
     "outlet": "20 Minutes",
     "region": "fr",
     "url": "https://www.lemonde.fr/societe/article/2026/12/13/plusieurs-lignes-de-rer-et-trains-de-l-ouest-francilien-fortement-perturbees-lundi-14-decembre-par-une-greve-contre-la-concurrence_6821420_3224.html"
+  },
+  {
+    "id": "92a6a104493e9638",
+    "title": "Vietnam to cut tariffs on US industrial goods to zero, US trade chief says",
+    "publishedAt": "2026-12-14T01:18:41Z",
+    "outlet": "Reuters",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNY3Fra2lfZkx4YU5Ub3JwNUIwSDhMXzhFR1dTYkc5cC1tWnBQWUkzcHFxclcyVUt5azhTTXdOdGpJQkpPMXBTLTFiak5HYmlTM1lmanZkSGhaMkxuZHJEaFBHZEUxMTB2bG1PdGJha3YtZ0FVQ2NjSnFYQVdxclFXSG9yMTN3M19UNTdncFV6RzVwUVhEOWZaWnl4WXBqbEZ6MmRHODlsNmFhblFoaUVudDk3WGExd1lrdGRR?oc=5"
+  },
+  {
+    "id": "e326d926b553388a",
+    "title": "SpaceX Sales Seen Nearly Quadrupling in 2027, Ahead of Anthropic and Nvidia",
+    "publishedAt": "2026-12-14T01:13:04Z",
+    "outlet": "BeInCrypto",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAwQ29nR2V6YkxsamM1bHRoTFdodG50OVEteVowaXYyTGFOU2EtZUxyeUdVZlhJbHJzZm1abHZBRWkyZk1mcUlURWYxZnc0WXNqUGVSZTRoWlBEcXVIR2ViTks0eUYxdzFzQTNtQlZKSlpKR2M?oc=5"
   },
   {
     "id": "929c6ad55452bf54",
@@ -176,20 +240,132 @@
     "url": "https://www.theguardian.com/us-news/2026/dec/13/woman-killed-off-duty-border-patrol-officer-san-francisco"
   },
   {
-    "id": "2bf0449397466a42",
-    "title": "Guerre en Ukraine : Zelensky rappelle « qui est l’agresseur », le missile russe « Satan 2 » est opérationnel",
-    "publishedAt": "2026-12-13T17:32:05Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.20minutes.fr/monde/ukraine/4269706-20261213-guerre-ukraine-zelensky-rappelle-agresseur-missile-russe-satan-2-operationnel?at_medium=display&at_campaign=149"
+    "id": "b3d472ac998f1d76",
+    "title": "In a battle between Mahomes and Burrow, the Bengals’ new defense saved the day",
+    "publishedAt": "2026-12-13T23:24:49Z",
+    "outlet": "NBC News",
+    "region": "global",
+    "url": "https://www.nbcnews.com/sports/nfl/mahomes-burrow-bengals-chiefs-defense-nfl-results-rcna614377"
   },
   {
-    "id": "7ac24dfae88cc0c1",
+    "id": "d89b8b201c99ef2a",
+    "title": "Mom who lost son to AI sextortion calls out Congress as child safety bill stalls",
+    "publishedAt": "2026-12-14T02:18:10Z",
+    "outlet": "Fox News",
+    "region": "global",
+    "url": "https://www.foxnews.com/politics/mom-who-lost-son-ai-sextortion-calls-out-congress-child-safety-bill-stalls"
+  },
+  {
+    "id": "94fd469e465689e5",
+    "title": "Bondi anniversary latest updates: Albanese defends G20 trip during Bondi anniversary; five NSW police officers receive awards for ‘exceptional bravery’",
+    "publishedAt": "2026-12-14T02:10:21Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/australia-news/live/2026/dec/14/bondi-beach-terror-attack-one-year-anniversary-ntwnfb"
+  },
+  {
+    "id": "4619c7e936a89078",
+    "title": "Présidentielle 2027 : La promesse de Marine Le Pen et Marine Tondelier range sa veste verte",
+    "publishedAt": "2026-12-13T18:54:13Z",
+    "outlet": "20 Minutes",
+    "region": "fr",
+    "url": "https://www.20minutes.fr/politique/4269707-20261213-presidentielle-2027-promesse-marine-pen-marine-tondelier-range-veste-verte?at_medium=display&at_campaign=149"
+  },
+  {
+    "id": "f95fb96bfda933b3",
+    "title": "Mamdani says Milwaukee mosque shooting has prompted ‘silence’ among Republicans",
+    "publishedAt": "2026-12-13T18:51:30Z",
+    "outlet": "The Hill",
+    "region": "global",
+    "url": "https://www.foxnews.com/media/nyc-mayor-zohran-mamdani-calls-out-republican-party-silence-after-milwaukee-mosque-shooting"
+  },
+  {
+    "id": "53738b5959ecd622",
+    "title": "Fed's Warsh may not be able to avoid the Cook case much longer",
+    "publishedAt": "2026-12-13T22:47:31Z",
+    "outlet": "CNBC",
+    "region": "global",
+    "url": "https://www.cnbc.com/2026/12/13/lisa-cook-white-house-hearing-kevin-warsh-fed.html"
+  },
+  {
+    "id": "6fd0d2903423c341",
+    "title": "Moscou va intensifier ses attaques hybrides contre l'Otan",
+    "publishedAt": "2026-12-14T00:25:39Z",
+    "outlet": "Le Figaro",
+    "region": "fr",
+    "url": "https://www.lefigaro.fr/international/moscou-va-intensifier-ses-attaques-hybrides-contre-l-otan-20261214"
+  },
+  {
+    "id": "b12bda2d8bb2c72c",
+    "title": "Scoop: Saudi defense minister lobbies Trump for deescalation in Iran",
+    "publishedAt": "2026-12-14T01:48:59Z",
+    "outlet": "Axios",
+    "region": "global",
+    "url": "https://www.axios.com/2026/12/13/saudi-defense-minister-meet-trump-deescalation-iran"
+  },
+  {
+    "id": "1722791af3764f58",
+    "title": "Nacc finds ‘serious corrupt conduct’ after federal agency head gave $77,000 contract to friend",
+    "publishedAt": "2026-12-14T01:30:19Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/14/nacc-corruption-aged-care-head-gave-77000-dollar-contract-to-friend-ntwnfb"
+  },
+  {
+    "id": "2b176f250a061613",
+    "title": "Violences sexuelles sur mineurs à Riaumont : ouverture ce lundi du procès de six religieux de la communauté catholique",
+    "publishedAt": "2026-12-14T01:49:51Z",
+    "outlet": "Ouest-France",
+    "region": "fr",
+    "url": "https://www.ouest-france.fr/faits-divers/pedocriminalite/le-proces-de-six-religieux-de-la-communaute-de-riaumont-accuses-de-violences-sur-mineurs-souvre-lundi-17d6c1d4-f75e-11f1-b219-3f5f3696a494"
+  },
+  {
+    "id": "d7fcad54b5fecf67",
+    "title": "Live: Recap: Jaxon Smith-Njigba’s three TDs lead Seahawks to win over Giants",
+    "publishedAt": "2026-12-14T00:41:59Z",
+    "outlet": "The Seattle Times",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPSWJBekstZVExWHZMYVFHY0lKaHVnSGtxZmpWTGx0Y3pGSjNkWmZGLUVCcXFvOTdoX0taUllvR0NZOXIxa2dfbHpMX2c5bnhkdjMwYl9aYUxFa2ppZVFaZVg3cHozZVVMWGhORDJGdXl5TW5KNF8tS2lRN3ZSczI0cks4b2c5cjZ4SFBwUlRZOEwzdV9VeFVzNkFVZVd3OFVWY3MtQ0gtblplek5RMTVVV282NA?oc=5"
+  },
+  {
+    "id": "3a5836b7a2421dfb",
+    "title": "Police blast Netanyahu ally's face with water cannon as ousted PM urges Israelis to 'rise up'",
+    "publishedAt": "2026-12-14T01:18:27Z",
+    "outlet": "Fox News",
+    "region": "global",
+    "url": "https://www.foxnews.com/world/israeli-police-blast-ben-gvir-water-cannon-netanyahu-urges-protesters-rise"
+  },
+  {
+    "id": "62fa40840ee55bce",
+    "title": "L'acteur américain Lee Majors, connu pour la série \"L'homme qui valait trois milliards\", est mort à l'âge de 87 ans",
+    "publishedAt": "2026-12-13T16:36:24Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.liberation.fr/culture/series/lee-majors-lhomme-qui-valait-trois-milliards-est-mort-a-87-ans-20261213_DFHLZECW4NEFHLBLOWHBEBTVU4"
+  },
+  {
+    "id": "14ad93aef4e88ae8",
+    "title": "Nvidia says in delayed 10-Q that SEC, DOJ and Commerce are investigating matters related to Megaspeed and others",
+    "publishedAt": "2026-12-13T23:47:00Z",
+    "outlet": "CNBC",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUDRNOUFpSTQwcl9OREZMa1VjUGMxY1QtSXg1T0lDeVhyVE5QN2RYQnBVMUN2aldKZUVZY1laUVVSLWVUbE5GN0p6VURUUDVqcFpObExWVXNja0ItTm41bkZkdXMxN096R2M1QTlsOWQtU2U0R3hhRDhrRmxQblpzc3lpSTdoblVZTk4xVW5fSzQ1c3EwMVNiYjZDbmRrY3JLSHZKeGxaYw?oc=5"
+  },
+  {
+    "id": "4293f371b708f6d1",
+    "title": "Australian supermarket Woolworths using ‘manual procedures’ to get food into stores after cyberattacks",
+    "publishedAt": "2026-12-14T01:08:39Z",
+    "outlet": "The Register",
+    "region": "global",
+    "url": "https://www.theregister.com/security/2026/12/14/australian-supermarket-woolworths-using-manual-procedures-to-get-food-into-stores-after-cyberattacks/5316291"
+  },
+  {
+    "id": "476202faed678e08",
     "title": "TV actor Lee Majors dies aged 87",
     "publishedAt": "2026-12-13T16:43:12Z",
     "outlet": "BBC News",
     "region": "global",
-    "url": "https://www.nbcnews.com/news/obituaries/lee-majors-star-six-million-dollar-man-dies-87-rcna614302"
+    "url": "https://www.nytimes.com/2026/12/13/obituaries/lee-majors-dead.html"
   },
   {
     "id": "ad274c0641d71383",
@@ -200,15 +376,7 @@
     "url": "https://www.carbonbrief.org/analysis-how-a-surprise-downturn-in-coal-to-chemicals-helped-cut-chinas-co2"
   },
   {
-    "id": "3e3fecb1c213c097",
-    "title": "L'acteur américain Lee Majors, connu pour la série \"L'homme qui valait trois milliards\", est mort à l'âge de 87 ans",
-    "publishedAt": "2026-12-13T16:36:24Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.liberation.fr/culture/series/lee-majors-lhomme-qui-valait-trois-milliards-est-mort-a-87-ans-20261213_DFHLZECW4NEFHLBLOWHBEBTVU4"
-  },
-  {
-    "id": "a561ab76fbaf90bb",
+    "id": "dc504e8d2cb4bd97",
     "title": "L'OM frappe un grand coup en s'imposant à Lyon en Ligue 1 et devient seul dauphin du PSG",
     "publishedAt": "2026-12-13T21:54:58Z",
     "outlet": "Franceinfo",
@@ -224,44 +392,12 @@
     "url": "https://www.foxnews.com/politics/james-talarico-claims-ice-would-lock-up-baby-jesus-texas-holy-family-came-america-today"
   },
   {
-    "id": "9475124e14c65405",
-    "title": "Nîmes : L’extrême droite organise une marche non autorisée pour Valentin malgré l’opposition de la famille",
-    "publishedAt": "2026-12-13T21:38:23Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.20minutes.fr/societe/4269716-20261213-nimes-extreme-droite-organise-marche-non-autorisee-valentin-malgre-opposition-famille?at_medium=display&at_campaign=149"
-  },
-  {
-    "id": "716afa017337bfda",
-    "title": "Josh Allen goes for first win — and first points — at Lambeau Field",
-    "publishedAt": "2026-12-14T00:09:45Z",
-    "outlet": "NBC Sports",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPazcwd29IOHpCTWxZbFI1WDh4Nm16TC1aYVhOc2d1ODZtVHpQN1hiOTJMMUFmZFk5TWZKWW1nMDAxUDIyZ2QwUjVVUDY2QW1jZjdzSmk1UWhrUzVFOXZQQm5VdU9yVzdKd1AwSkg1NG1NdmhEbFBVaU0zZHNXTndMQTEtbV96eWhTN1Q4Y0ZfNktld2xuZldROVBhLVpZQWZPd1FvZktCT1NOSjlrTk9lUUxSZHhzQTdSVXpHV3ZET0YwOWc?oc=5"
-  },
-  {
     "id": "ef9ffdd1a3ea4be4",
     "title": "AI giants urged to deliver cyber-attacks ‘solution’ as world leaders arrive for G20",
     "publishedAt": "2026-12-14T00:49:41Z",
     "outlet": "The Guardian",
     "region": "global",
     "url": "https://www.theguardian.com/us-news/2026/dec/13/ai-leaders-g20-meeting-miami-cyberattacks"
-  },
-  {
-    "id": "c8744e783a4de06f",
-    "title": "Serbia tightens security as death toll from blasts rises to 14",
-    "publishedAt": "2026-12-13T23:17:56Z",
-    "outlet": "CNBC",
-    "region": "global",
-    "url": "https://www.cnbc.com/2026/12/12/around-700-injured-others-killed-in-serbian-defense-facility-blast.html"
-  },
-  {
-    "id": "94fd469e465689e5",
-    "title": "Bondi anniversary latest updates: wreaths laid for victims at Bondi Pavilion; Tehan says Albanese missing commemorations ‘great shame’",
-    "publishedAt": "2026-12-14T00:38:08Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/australia-news/live/2026/dec/14/bondi-beach-terror-attack-one-year-anniversary-ntwnfb"
   },
   {
     "id": "64e24b0c15d0cab4",
@@ -272,39 +408,23 @@
     "url": "https://reason.com/volokh/2026/12/13/expulsion-of-job-corps-students-for-nazi-salutes-apparently-intended-to-analogize-israel-to-nazi-germany"
   },
   {
-    "id": "1e76b4489a3a3033",
-    "title": "Stock Futures Are Rising Ahead of Oracle, Micron Earnings",
-    "publishedAt": "2026-12-13T23:05:00Z",
-    "outlet": "Barron's",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE93UGprMWUyX1VQdjNLazNGTTJkMlk2VllTOWZfMDA5RkVvVThhZ0ZuSUNZZDFoQlhCTjF3U05laTZVb1UyQUlEZFVid2N5cnR1TWNoazJ6dWZIcTVFa2ZwazFrSzJRZURndlZrWUVQUFd0SDB5c3R0Ym5B?oc=5"
-  },
-  {
-    "id": "80df27414b5c09cd",
-    "title": "Maryland set NCAA record as they shut out Mount St Mary’s for entire first-half",
-    "publishedAt": "2026-12-13T20:48:15Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/sport/2026/dec/13/maryland-set-ncaa-record-as-they-shut-out-mount-st-marys-for-entire-first-half"
-  },
-  {
-    "id": "f44b051dd1c08f0a",
-    "title": "U.S.-China AI dialogue stalls amid semiconductor restrictions",
+    "id": "e4db4eab02a1bb17",
+    "title": "Matches To Make After UFC 335",
     "publishedAt": "2026-12-13T23:00:00Z",
-    "outlet": "Chosunbiz",
+    "outlet": "MMA Mania",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPNDVNMFpzbF9sUTJ6czk5bFdJdHZYNHQ0dnF3dU1JMVFCNE15RExVQzJyeTEzeGJFZEpvVkxzemxwRFNKVlkzLXlrcDJOWTE0OHU2ZzhZckFHSUJDZDJXRUd5aWFBOGFwN1VwVkRWdUVINE1hTUd6UWZDSGhSYnJ0NXp0Q1RsWXNZZTVyOEx4dmh2clZZc1h6WDJoNzBNS3RLT3pHczUyWUp5eW11eFc0MUlQUkVhTXlrc0FMSmxIcUgyZVZ4Ykh4NG9ZS0JVOUR5Q21FTzJVc0UySWlUSHVGUk1YckRiUlVhTnB1ZXJfMkI5OGVlRkZ3djJEMy1MSDA?oc=5"
+  },
+  {
+    "id": "02709c52aba7e4a5",
+    "title": "AI’s First Commandment: Do Not Kill Humans",
+    "publishedAt": "2026-12-13T23:00:00Z",
+    "outlet": "The Astana Times",
     "region": "global",
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRzNGZ0NyVlpES01pQnpldktkRktHNzR1Tk5QWHduYVgwdXZrUU42LVg1YWxYRFFJdnVfYnlYZXlJVFZSaVZkdjM3UzRmZnQ2RFEwQlFHWGlBNGRPODdEMEJIT2xjdmFnMDU3SXRHUElieTl0SGVQckJybmFFMUtuMjhfdzhYbGE0T2dEcmc5a3FYU19hQU1GM1FVXzRYNUhWQlI0UGNBY2sydWFodmo1NTVEWllmdw?oc=5"
   },
   {
-    "id": "7842e966ed76e02e",
-    "title": "NFL week 14: 49ers clinch AFC West with win over Rams after Bengals beat Chiefs – as it happened",
-    "publishedAt": "2026-12-14T00:33:24Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/sport/live/2026/dec/13/nfl-week-14-bengals-v-chiefs-lions-v-titans-and-more-live"
-  },
-  {
-    "id": "ea509af73220b5b4",
+    "id": "dfe3bad9fe882187",
     "title": "U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz",
     "publishedAt": "2026-12-13T21:13:06Z",
     "outlet": "CNBC",
@@ -312,23 +432,23 @@
     "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html"
   },
   {
-    "id": "b7085476881634e1",
-    "title": "Trump working with Xi Jinping to help family of Jacky Liang visit US for funeral",
-    "publishedAt": "2026-12-13T17:30:47Z",
-    "outlet": "Fox News",
-    "region": "global",
-    "url": "https://www.foxnews.com/politics/trump-working-xi-jinping-help-family-jacky-liang-visit-us-funeral"
+    "id": "057c57dc6638b7e6",
+    "title": "Buckingham s’était inquiété en 2019 des liens financiers de l’ex-prince Andrew avec la Corée du Nord",
+    "publishedAt": "2026-12-13T17:02:07Z",
+    "outlet": "20 Minutes",
+    "region": "fr",
+    "url": "https://www.lemonde.fr/international/article/2026/12/13/le-palais-de-buckingham-s-etait-inquiete-en-2019-des-liens-financiers-de-l-ex-prince-andrew-selon-la-bbc_6821409_3210.html"
   },
   {
-    "id": "e18e05b1cfb01fdc",
-    "title": "Wayne County teen dies in Ohio’s first measles-associated death in decades, health officials announced",
-    "publishedAt": "2026-12-13T22:42:00Z",
-    "outlet": "WKYC",
+    "id": "332210e6d426738a",
+    "title": "In 2027, Apple could launch smart glasses and so many iPhones",
+    "publishedAt": "2026-12-13T21:51:05Z",
+    "outlet": "TechCrunch",
     "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOeDdoRXljMTdFQkJvcHF4UUNnV3poS0FvZ3llR1JVR29sdDlSeEw1T3BPajZwWVlZT3RqMzEwZVAwNEZwOWg3RGFGRmtrSHZlcHphWEhDV1VQcVBNLXF5dHVVMHRTT2F1d3c5cnl1MUhmeVVQRWNDOFJ3VGRKQW85c0cxa3Q4RmxjZkw1NDZlVkp2cGlvRERZX3Vfb09JbVdreng4VzIySU1JcXRMQ0lCamhRQ0xFa0czbnpPTTU1eUNkYmpPV3ViaHFuZ3JYQlg4b2VyVjFxVTBpMGFBNW9meXRzWkdQX1VxQ0Q5eks2ZlhQRDAtMFVtWkFFSUYzdjNpR0Z4XzdnUVJ2dw?oc=5"
+    "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones"
   },
   {
-    "id": "684931938df829ff",
+    "id": "fd3ee5aa45fe0e07",
     "title": "Une pluie d’étoiles filantes, les Géminides, sera visible dans la nuit ce dimanche",
     "publishedAt": "2026-12-13T22:04:04Z",
     "outlet": "Ouest-France",
@@ -352,52 +472,20 @@
     "url": "https://www.rfi.fr/fr/podcasts/chronique-des-mati%C3%A8res-premi%C3%A8res/20261213-pourquoi-les-compagnies-mini%C3%A8res-h%C3%A9sitent-%C3%A0-investir-%C3%A0-long-terme"
   },
   {
-    "id": "9f41ae3e305fd39c",
-    "title": "Buckingham s’était inquiété en 2019 des liens financiers de l’ex-prince Andrew avec la Corée du Nord",
-    "publishedAt": "2026-12-13T17:02:07Z",
+    "id": "21838990b5d45f8e",
+    "title": "Guerre en Ukraine : Zelensky rappelle « qui est l’agresseur », le missile russe « Satan 2 » est opérationnel",
+    "publishedAt": "2026-12-13T17:32:05Z",
     "outlet": "20 Minutes",
     "region": "fr",
-    "url": "https://www.lemonde.fr/international/article/2026/12/13/le-palais-de-buckingham-s-etait-inquiete-en-2019-des-liens-financiers-de-l-ex-prince-andrew-selon-la-bbc_6821409_3210.html"
+    "url": "https://www.20minutes.fr/monde/ukraine/4269706-20261213-guerre-ukraine-zelensky-rappelle-agresseur-missile-russe-satan-2-operationnel?at_medium=display&at_campaign=149"
   },
   {
-    "id": "008466c374347487",
-    "title": "UK says 'highly likely' Russia will intensify war in Ukraine and ramp up attacks on Europe",
-    "publishedAt": "2026-12-13T22:20:00Z",
-    "outlet": "Sky News",
-    "region": "global",
-    "url": "https://www.ft.com/content/030c23f5-0a5e-46db-85ee-fc7304444635?syn-25a6b1a6=1"
-  },
-  {
-    "id": "fe12b8af9c6fb13b",
-    "title": "NFL Week 14: Big takeaways, questions and fantasy spin from Sunday's games",
-    "publishedAt": "2026-12-13T22:55:00Z",
-    "outlet": "ESPN",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMTNaQUp0RG5KdVVIbzl0a0E5em9ES21oOUFPZ1FtY0k1N1NieVgtaE54WlJMUENiQUxydFRDTkJCMTdITkhhdGo4YnRNQVBCQlhRRnJxTTRKeTR3RjlLWkNCQkFvQWhnR3hHV0pmTHVGTElENXNaa0JMbmxjMkdoVkcwMHpnMDk2SW8ycXRZR1ZpSjRF?oc=5"
-  },
-  {
-    "id": "cdeb8d828e22b351",
-    "title": "Judge blocks Trump’s attempt to redesign historic public golf course",
-    "publishedAt": "2026-12-13T14:53:51Z",
-    "outlet": "Financial Times",
-    "region": "global",
-    "url": "https://www.aljazeera.com/news/2026/12/13/us-judge-blocks-trumps-plans-to-redevelop-east-potomac-golf-course?traffic_source=rss"
-  },
-  {
-    "id": "8b036705bafc64ba",
+    "id": "d1a166b085c328eb",
     "title": "Le pape annonce la création de sept nouveaux cardinaux, dont l'archevêque de Paris",
     "publishedAt": "2026-12-13T15:17:24Z",
     "outlet": "Franceinfo",
     "region": "fr",
     "url": "https://www.liberation.fr/societe/larcheveque-de-paris-laurent-ulrich-nomme-cardinal-in-extremis-20261213_PNG4WH7WL5BKJOBE7OFFOMQ6CI"
-  },
-  {
-    "id": "4f0f8ec9d7305406",
-    "title": "Texas teen and sister found shot and buried under concrete in Mexico after vanishing on ATV ride: officials",
-    "publishedAt": "2026-12-13T23:17:31Z",
-    "outlet": "Fox News",
-    "region": "global",
-    "url": "https://www.foxnews.com/world/texas-teen-sister-found-shot-buried-under-concrete-mexico-after-vanishing-atv-ride-officials"
   },
   {
     "id": "31bc99b7f0cb2336",
@@ -408,39 +496,23 @@
     "url": "https://www.rfi.fr/fr/podcasts/reportage-international/20261213-en-moldavie-un-tiers-des-foyers-encore-priv%C3%A9s-d-eau-courante"
   },
   {
-    "id": "160bf9f604fc0cad",
-    "title": "In 2027, Apple could launch smart glasses and so many iPhones",
-    "publishedAt": "2026-12-13T21:51:05Z",
-    "outlet": "TechCrunch",
-    "region": "global",
-    "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones"
-  },
-  {
-    "id": "f5f7bdc1e1aa1adc",
-    "title": "PATH service resumes as signal issues disrupt weekend travel",
-    "publishedAt": "2026-12-13T21:38:00Z",
-    "outlet": "Gothamist",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQTlPUWlhdE81ZVB1QTc3eUh2aGtYeVJSTXBCY3JNM0Zod185V3k4NGg3bmY0bzA2aS02NmI2ZUJZc014c2JTY2N0bDloWDJza2tCX3JuYlFrZC1qZWhhdzNFT2w3WENQNUhxQ3Z1TjBCY1UxM0dCaXhwbWoxVHFjVllNYzg4ZjU0V0NqRWhhWG9CRFRsMUdpcW1hMU1DY01WcnFic2NoaF9LSnk4MnFHMGdsbWw?oc=5"
-  },
-  {
-    "id": "c1b5041c76a145d3",
-    "title": "Tarifs des péages d’autoroute : + 61,8 % dans le Sud, + 29,5 % dans l’Ouest… Les augmentations délirantes envisagées en 2027",
-    "publishedAt": "2026-12-13T21:24:16Z",
-    "outlet": "Le Parisien",
+    "id": "243c7801d0e02e5e",
+    "title": "Liga. Le Real Madrid avec Kylian Mbappé buteur inflige une « manita » à Osasuna et reste à 8 points du FC Barcelone",
+    "publishedAt": "2026-12-13T21:46:17Z",
+    "outlet": "Ouest-France",
     "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxPZDFiNmVlNUJ6SWdUMGRMSmQzYmEtaWQwa0pxWVRMYXFrMloyWjllbG9xVURtQTRDY3BzSnBXY0g4VWJZZl9rSWFWV2dZa2t6cUh5cmhVRWxKb1hjX3BvRnBhaHJLcEh2bFVabXYtTUpMWnV5ZUNuQm5nY25nbFdfQWcteExNbjRiY1Z0Y25tblJyZGE3NlM3WUNwTERCRlZ5WnR2UnNVZ0RFRzBwZld1a1M0cVNfak1WVFo1SkRURWN1M0kwZmc5TU9sRWEyQ0RQaWRlYmJmQVRvWmlUZ1h0NHBZS29HVDZPd0pVZGlyaFV0Vmw3bjhoaTJRaVczWkx1Sk9NV3g4Q1p3MHp3VGZIOFZxZS1kQm9mR2QwWW50aFJzMXRYYmc?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYXpsUGRieGNLRXA5eXNEbm5ieUQ4eS1kYVBpYTFxSGxsNUZIS00xYWxvNWNYTkR4OE53VUMwSHZrd1MySXg0Qm5DbnNWRHZmNnVfN0tpM1FYRld1V1lGdHdpOV8tMGtyQ2FRY1NsaFMwNXhSaXBZVFc3MHRjV1R0QjN5bmUwOXRJY2hYNEVJY2hscm41TEZLaE44NHB1bm1K?oc=5"
   },
   {
-    "id": "0f1606fdb69206f4",
-    "title": "Paul Martin, Canadian Prime Minister in the 2000s, Dies at 88",
-    "publishedAt": "2026-12-14T00:39:37Z",
-    "outlet": "The New York Times",
-    "region": "global",
-    "url": "https://www.nytimes.com/2026/12/13/obituaries/paul-martin-dead.html"
+    "id": "ccf67d60583ab29b",
+    "title": "Décès de Paul Martin : suivez notre couverture en direct",
+    "publishedAt": "2026-12-14T02:22:08Z",
+    "outlet": "Radio-Canada",
+    "region": "fr",
+    "url": "https://ici.radio-canada.ca/info/en-direct/1014725/paul-martin-mort-deces"
   },
   {
-    "id": "85fac8d5620c7546",
+    "id": "93b49b8730281faf",
     "title": "Les dirigeants du G20 arrivent à Miami, Poutine attendu en visioconférence",
     "publishedAt": "2026-12-13T19:04:47Z",
     "outlet": "Radio-Canada",
@@ -448,12 +520,12 @@
     "url": "https://ici.radio-canada.ca/article/info/2307034/dirigeants-g20-miami-poutine"
   },
   {
-    "id": "ae8ef69676ea9426",
-    "title": "Unions warn Dems weighing 2028 campaigns: Don't ban data centers",
-    "publishedAt": "2026-12-13T22:40:08Z",
-    "outlet": "Axios",
-    "region": "global",
-    "url": "https://www.axios.com/2026/12/13/unions-democrats-data-centers"
+    "id": "4042c791accb7633",
+    "title": "Mort de Valentin à Nîmes : plusieurs centaines de personnes participent à un hommage interdit par la préfecture",
+    "publishedAt": "2026-12-13T19:17:20Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.20minutes.fr/societe/4269716-20261213-nimes-extreme-droite-organise-marche-non-autorisee-valentin-malgre-opposition-famille?at_medium=display&at_campaign=149"
   },
   {
     "id": "ff3cede670d2e9cf",
@@ -464,23 +536,7 @@
     "url": "https://www.lemonde.fr/international/article/2026/12/13/changement-de-ton-de-la-diplomatie-israelienne-sous-l-impulsion-du-nouveau-gouvernement-qui-reconnait-la-tragedie-humaine-a-gaza_6821417_3210.html"
   },
   {
-    "id": "9f5962c2b71409bf",
-    "title": "Présidentielle 2027 : Laurent Nuñez réunira mardi les partis politiques pour une \"nouvelle consultation\" sur les dates du scrutin",
-    "publishedAt": "2026-12-13T21:09:57Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-laurent-nunez-recevra-mardi-les-formations-politiques-pour-une-consultation-sur-les-dates-du-scrutin_AD-202612130457.html"
-  },
-  {
-    "id": "367d62765e0ae77d",
-    "title": "Scoop: Beshear starts hiring for expected '28 campaign",
-    "publishedAt": "2026-12-13T22:30:10Z",
-    "outlet": "Axios",
-    "region": "global",
-    "url": "https://www.axios.com/2026/12/13/beshear-hiring-staff-2028-campaign"
-  },
-  {
-    "id": "507713d5cf0e25c5",
+    "id": "66c85ef7355ce54d",
     "title": "Emmanuel Macron de retour à Saint-Martin, neuf ans après l'ouragan Irma qui avait dévasté l'île des Caraïbes",
     "publishedAt": "2026-12-13T19:19:58Z",
     "outlet": "Franceinfo",
@@ -496,36 +552,12 @@
     "url": "https://www.bfmtv.com/culture/livres-bd/asterix-fabcaro-et-didier-conrad-devoilent-de-premiers-indices-sur-l-histoire-du-42e-album_AN-202612130321.html"
   },
   {
-    "id": "969c71192a235fe7",
-    "title": "5 cheap and easy habits to ward off blood sugar spikes",
-    "publishedAt": "2026-12-13T22:23:12Z",
-    "outlet": "Fox News",
-    "region": "global",
-    "url": "https://www.foxnews.com/health/5-cheap-habits-ward-off-blood-sugar-spikes"
-  },
-  {
-    "id": "658406b11d0646af",
-    "title": "Microsoft has broken its own cloud again – this time Azure storage, and a dozen downstream services",
-    "publishedAt": "2026-12-13T22:22:10Z",
-    "outlet": "The Register",
-    "region": "global",
-    "url": "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267"
-  },
-  {
-    "id": "4c3df3df99c4ceba",
-    "title": "Mamdani says Milwaukee mosque shooting has prompted ‘silence’ among Republicans",
-    "publishedAt": "2026-12-13T18:51:30Z",
-    "outlet": "The Hill",
-    "region": "global",
-    "url": "https://www.foxnews.com/media/nyc-mayor-zohran-mamdani-calls-out-republican-party-silence-after-milwaukee-mosque-shooting"
-  },
-  {
-    "id": "ccf67d60583ab29b",
-    "title": "Décès de Paul Martin : suivez notre couverture en direct",
-    "publishedAt": "2026-12-14T00:54:37Z",
-    "outlet": "Radio-Canada",
+    "id": "3609c94014e7ecc2",
+    "title": "L'Union européenne est \"prête à relancer\" les relations avec Israël après l'arrivée au pouvoir de Gadi Eisenkot, affirme Ursula von der Leyen",
+    "publishedAt": "2026-12-13T18:03:23Z",
+    "outlet": "Franceinfo",
     "region": "fr",
-    "url": "https://ici.radio-canada.ca/info/en-direct/1014725/paul-martin-mort-deces"
+    "url": "https://www.bfmtv.com/international/moyen-orient/israel/un-nouveau-chapitre-ursula-von-der-leyen-affirme-que-l-union-europeenne-est-prete-a-relancer-les-relations-avec-israel_AD-202612130440.html"
   },
   {
     "id": "2afa803003c0997d",
@@ -536,20 +568,36 @@
     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOS0pFZnhHSE9ZRWhaVUN6ZG5GUi1IdTRGd0pEc1prdFh4cmc2V3ZuTEg3bjN5Q2FWNXpVYmtBU0E2SnAwWTRuVjAtQjlsdFlBRlZ2MXVQYlNFWi1CbGJxM0Jrd2MzWGRYTXVLS3JjM3JEOEh0ejI1anc3dTdnMDhqTFllenIxM2lMWElvcWhDeG53WVItMFJjZWRRbTNGS1ZsOEd4T1M1aXpKcmtNczNjMEI5RnlHT1JKbmlmbWV4SzVCcnowaUlfVUM0OU9uR0VKdllsTGJfVURYdTFGMGg0Nk5TbF9XdnlmTHlTbWhnbS0?oc=5"
   },
   {
-    "id": "2507f7d30205d4a8",
-    "title": "Les automobilistes seront-ils les « vaches à lait » du bras de fer entre l’État et les gestionnaires d’autoroutes ?",
-    "publishedAt": "2026-12-13T21:09:52Z",
-    "outlet": "20 Minutes",
+    "id": "2d33084479a743a2",
+    "title": "Les entreprises se préparent à l’IA. Sont-elles prêtes pour les procès ?",
+    "publishedAt": "2027-12-08T09:00:00Z",
+    "outlet": "Challenges",
     "region": "fr",
-    "url": "https://www.20minutes.fr/societe/4269714-20261213-automobilistes-vaches-lait-bras-fer-entre-etat-gestionnaires-autoroutes?at_medium=display&at_campaign=149"
+    "url": "https://www.challenges.fr/partenaires/vision-dexperts/les-entreprises-se-preparent-a-lia-sont-elles-pretes-pour-les-proces_647403"
   },
   {
-    "id": "d8637a68dc07e85a",
-    "title": "L'Union européenne est \"prête à relancer\" les relations avec Israël après l'arrivée au pouvoir de Gadi Eisenkot, affirme Ursula von der Leyen",
-    "publishedAt": "2026-12-13T18:03:23Z",
+    "id": "819f4e5c4b414e02",
+    "title": "«Nous ne savons pas ce qu'il se passe à l'intérieur» des IA, prévient le patron d'Anthropic",
+    "publishedAt": "2026-12-14T02:23:54Z",
+    "outlet": "Le Figaro",
+    "region": "fr",
+    "url": "https://www.lefigaro.fr/secteur/high-tech/nous-ne-savons-pas-ce-qu-il-se-passe-a-l-interieur-des-ia-previent-le-patron-d-anthropic-20261214"
+  },
+  {
+    "id": "a9e78a652d5b8ed0",
+    "title": "Un Français arrêté en Colombie, soupçonné de coordonner des expéditions de cocaïne vers la Martinique et l'Europe",
+    "publishedAt": "2026-12-13T16:08:34Z",
     "outlet": "Franceinfo",
     "region": "fr",
-    "url": "https://www.bfmtv.com/international/moyen-orient/israel/un-nouveau-chapitre-ursula-von-der-leyen-affirme-que-l-union-europeenne-est-prete-a-relancer-les-relations-avec-israel_AD-202612130440.html"
+    "url": "https://www.20minutes.fr/monde/4269735-20261214-colombie-soupconne-etre-gros-trafiquant-cocaine-francais-arrete?at_medium=display&at_campaign=149"
+  },
+  {
+    "id": "88621f32922ab902",
+    "title": "Violences sexistes et sexuelles : jugement attendu pour le navigateur Kévin Escoffier poursuivi pour agressions sexuelles",
+    "publishedAt": "2026-12-14T02:15:15Z",
+    "outlet": "Ouest-France",
+    "region": "fr",
+    "url": "https://www.ouest-france.fr/faits-divers/violence-sexuelle/jugement-attendu-pour-le-navigateur-kevin-escoffier-poursuivi-pour-agressions-sexuelles-9a92b8d6-f75d-11f1-b219-3f5f3696a494"
   },
   {
     "id": "56671eaa961f1f53",
@@ -558,6 +606,14 @@
     "outlet": "Franceinfo",
     "region": "fr",
     "url": "https://www.lemonde.fr/sport/article/2026/12/13/a-l-euro-feminin-de-handball-les-bleues-subissent-leur-premiere-defaite-du-tournoi-contre-l-allemagne_6821414_3242.html"
+  },
+  {
+    "id": "a96182f96c905fcc",
+    "title": "Présidentielle 2027 : Laurent Nuñez réunira mardi les partis politiques pour une \"nouvelle consultation\" sur les dates du scrutin",
+    "publishedAt": "2026-12-13T21:09:57Z",
+    "outlet": "Franceinfo",
+    "region": "fr",
+    "url": "https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-laurent-nunez-recevra-mardi-les-formations-politiques-pour-une-consultation-sur-les-dates-du-scrutin_AD-202612130457.html"
   },
   {
     "id": "8ca24490f015de91",
@@ -584,28 +640,52 @@
     "url": "https://www.lemonde.fr/international/article/2026/12/13/gaza-quatre-morts-dont-une-fillette-de-sept-ans-dans-des-tirs-israeliens_6821404_3210.html"
   },
   {
-    "id": "79a5690fcdc30795",
-    "title": "Une juge bloque pour une durée indéterminée la fermeture d’un parc convoité par Trump",
-    "publishedAt": "2026-12-13T16:56:19Z",
-    "outlet": "Radio-Canada",
-    "region": "fr",
-    "url": "https://ici.radio-canada.ca/article/info/2307049/juge-bloque-fermeture-parc-trump"
+    "id": "0f1606fdb69206f4",
+    "title": "Paul Martin, Canadian Prime Minister in the 2000s, Dies at 88",
+    "publishedAt": "2026-12-14T00:39:37Z",
+    "outlet": "The New York Times",
+    "region": "global",
+    "url": "https://www.nytimes.com/2026/12/13/obituaries/paul-martin-dead.html"
   },
   {
-    "id": "ee6d882272f24b29",
-    "title": "Les collectionneurs LEGO sont devenus fous depuis que la Fnac a renfloué les stocks de ces 5 sets exclusifs ce dimanche 13 décembre",
-    "publishedAt": "2026-12-13T19:17:00Z",
-    "outlet": "Ouest-France",
-    "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQTc3V25yVzZTUGx3dWlTaXFNUUd3ZTlNckdsdkRpbmNkWUdrRV9HZWpWU1VuWUptbTVuNE1PXzdRZmF4X1BrMGhnTWkzMzRjekZJMWVsY1ZHQl9GQUJuR2RzbGY3d1hsNjlCN0U0c1oxc0NBTHZRc0dUc1pGMk1wUWFqeEg5WWxDSDRwTF9kMjBWTGVrbngzUkJ5RnZKSWxZU1JtUlRRd1N2Wkc5cEhzeWtSNzdUN1ExclVhTUs1MzMzWU0?oc=5"
+    "id": "94fd469e465689e5",
+    "title": "Bondi anniversary latest updates: wreaths laid for victims at Bondi Pavilion; Tehan says Albanese missing commemorations ‘great shame’",
+    "publishedAt": "2026-12-14T00:38:08Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/australia-news/live/2026/dec/14/bondi-beach-terror-attack-one-year-anniversary-ntwnfb"
   },
   {
-    "id": "988d341bd5e4b866",
-    "title": "La Sécu coûte un « pognon de dingue » et smicardise la France",
-    "publishedAt": "2026-12-13T19:55:29Z",
-    "outlet": "Contrepoints",
-    "region": "fr",
-    "url": "https://contrepoints.org/la-secu-coute-un-pognon-de-dingue-et-smicardise-la-france"
+    "id": "6082672e7dc07f50",
+    "title": "Democratic socialist Nithya Raman Nithya Raman sworn in as Los Angeles mayor",
+    "publishedAt": "2026-12-14T00:34:13Z",
+    "outlet": "France 24",
+    "region": "global",
+    "url": "https://www.nytimes.com/2026/12/13/us/raman-mayor-los-angeles.html"
+  },
+  {
+    "id": "7842e966ed76e02e",
+    "title": "NFL week 14: 49ers clinch AFC West with win over Rams after Bengals beat Chiefs – as it happened",
+    "publishedAt": "2026-12-14T00:33:24Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/sport/live/2026/dec/13/nfl-week-14-bengals-v-chiefs-lions-v-titans-and-more-live"
+  },
+  {
+    "id": "29ec972dffcd9c67",
+    "title": "What to know as Trump prepares to host G20 summit at Doral resort",
+    "publishedAt": "2026-12-14T00:24:53Z",
+    "outlet": "CBS News",
+    "region": "global",
+    "url": "https://www.cbsnews.com/news/trump-g20-summit-doral-xi-jinping-vladimir-putin"
+  },
+  {
+    "id": "716afa017337bfda",
+    "title": "Josh Allen goes for first win — and first points — at Lambeau Field",
+    "publishedAt": "2026-12-14T00:09:45Z",
+    "outlet": "NBC Sports",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPazcwd29IOHpCTWxZbFI1WDh4Nm16TC1aYVhOc2d1ODZtVHpQN1hiOTJMMUFmZFk5TWZKWW1nMDAxUDIyZ2QwUjVVUDY2QW1jZjdzSmk1UWhrUzVFOXZQQm5VdU9yVzdKd1AwSkg1NG1NdmhEbFBVaU0zZHNXTndMQTEtbV96eWhTN1Q4Y0ZfNktld2xuZldROVBhLVpZQWZPd1FvZktCT1NOSjlrTk9lUUxSZHhzQTdSVXpHV3ZET0YwOWc?oc=5"
   },
   {
     "id": "cc96df1ee74e7859",
@@ -616,14 +696,6 @@
     "url": "https://www.rfi.fr/fr/podcasts/invit%C3%A9-culture/20261213-simon-edelstein-ou-la-passion-des-belles-salles-de-cin%C3%A9ma-dans-le-monde"
   },
   {
-    "id": "2d33084479a743a2",
-    "title": "Les entreprises se préparent à l’IA. Sont-elles prêtes pour les procès ?",
-    "publishedAt": "2027-12-08T09:00:00Z",
-    "outlet": "Challenges",
-    "region": "fr",
-    "url": "https://www.challenges.fr/partenaires/vision-dexperts/les-entreprises-se-preparent-a-lia-sont-elles-pretes-pour-les-proces_647403"
-  },
-  {
     "id": "72222dd4c680b03a",
     "title": "France: les Restos du cœur face à des sans-abri toujours plus nombreux",
     "publishedAt": "2026-12-13T23:26:34Z",
@@ -632,12 +704,100 @@
     "url": "https://www.rfi.fr/fr/podcasts/reportage-france/20261213-en-france-les-restos-du-c%C5%93ur-face-%C3%A0-des-sans-abri-toujours-plus-nombreux"
   },
   {
-    "id": "0310a5ffb154191c",
-    "title": "Impôts : Qui est concerné par la hausse de la CSG le 1er janvier 2027 ?",
-    "publishedAt": "2026-12-13T16:28:39Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.20minutes.fr/societe/4269702-20261213-impots-concerne-hausse-csg-1er-janvier-2027?at_medium=display&at_campaign=149"
+    "id": "c8744e783a4de06f",
+    "title": "Serbia tightens security as death toll from blasts rises to 14",
+    "publishedAt": "2026-12-13T23:17:56Z",
+    "outlet": "CNBC",
+    "region": "global",
+    "url": "https://www.cnbc.com/2026/12/12/around-700-injured-others-killed-in-serbian-defense-facility-blast.html"
+  },
+  {
+    "id": "4f0f8ec9d7305406",
+    "title": "Texas teen and sister found shot and buried under concrete in Mexico after vanishing on ATV ride: officials",
+    "publishedAt": "2026-12-13T23:17:31Z",
+    "outlet": "Fox News",
+    "region": "global",
+    "url": "https://www.foxnews.com/world/texas-teen-sister-found-shot-buried-under-concrete-mexico-after-vanishing-atv-ride-officials"
+  },
+  {
+    "id": "1e76b4489a3a3033",
+    "title": "Stock Futures Are Rising Ahead of Oracle, Micron Earnings",
+    "publishedAt": "2026-12-13T23:05:00Z",
+    "outlet": "Barron's",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE93UGprMWUyX1VQdjNLazNGTTJkMlk2VllTOWZfMDA5RkVvVThhZ0ZuSUNZZDFoQlhCTjF3U05laTZVb1UyQUlEZFVid2N5cnR1TWNoazJ6dWZIcTVFa2ZwazFrSzJRZURndlZrWUVQUFd0SDB5c3R0Ym5B?oc=5"
+  },
+  {
+    "id": "f44b051dd1c08f0a",
+    "title": "U.S.-China AI dialogue stalls amid semiconductor restrictions",
+    "publishedAt": "2026-12-13T23:00:00Z",
+    "outlet": "Chosunbiz",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRzNGZ0NyVlpES01pQnpldktkRktHNzR1Tk5QWHduYVgwdXZrUU42LVg1YWxYRFFJdnVfYnlYZXlJVFZSaVZkdjM3UzRmZnQ2RFEwQlFHWGlBNGRPODdEMEJIT2xjdmFnMDU3SXRHUElieTl0SGVQckJybmFFMUtuMjhfdzhYbGE0T2dEcmc5a3FYU19hQU1GM1FVXzRYNUhWQlI0UGNBY2sydWFodmo1NTVEWllmdw?oc=5"
+  },
+  {
+    "id": "fe12b8af9c6fb13b",
+    "title": "NFL Week 14: Big takeaways, questions and fantasy spin from Sunday's games",
+    "publishedAt": "2026-12-13T22:55:00Z",
+    "outlet": "ESPN",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMTNaQUp0RG5KdVVIbzl0a0E5em9ES21oOUFPZ1FtY0k1N1NieVgtaE54WlJMUENiQUxydFRDTkJCMTdITkhhdGo4YnRNQVBCQlhRRnJxTTRKeTR3RjlLWkNCQkFvQWhnR3hHV0pmTHVGTElENXNaa0JMbmxjMkdoVkcwMHpnMDk2SW8ycXRZR1ZpSjRF?oc=5"
+  },
+  {
+    "id": "fb206d651f6866f7",
+    "title": "Active shooter reported at College Mall near Indiana University's Bloomington campus",
+    "publishedAt": "2026-12-13T22:43:47Z",
+    "outlet": "Fox News",
+    "region": "global",
+    "url": "https://www.foxnews.com/us/active-shooter-reported-college-mall-near-indiana-universitys-bloomington-campus"
+  },
+  {
+    "id": "e18e05b1cfb01fdc",
+    "title": "Wayne County teen dies in Ohio’s first measles-associated death in decades, health officials announced",
+    "publishedAt": "2026-12-13T22:42:00Z",
+    "outlet": "WKYC",
+    "region": "global",
+    "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOeDdoRXljMTdFQkJvcHF4UUNnV3poS0FvZ3llR1JVR29sdDlSeEw1T3BPajZwWVlZT3RqMzEwZVAwNEZwOWg3RGFGRmtrSHZlcHphWEhDV1VQcVBNLXF5dHVVMHRTT2F1d3c5cnl1MUhmeVVQRWNDOFJ3VGRKQW85c0cxa3Q4RmxjZkw1NDZlVkp2cGlvRERZX3Vfb09JbVdreng4VzIySU1JcXRMQ0lCamhRQ0xFa0czbnpPTTU1eUNkYmpPV3ViaHFuZ3JYQlg4b2VyVjFxVTBpMGFBNW9meXRzWkdQX1VxQ0Q5eks2ZlhQRDAtMFVtWkFFSUYzdjNpR0Z4XzdnUVJ2dw?oc=5"
+  },
+  {
+    "id": "ae8ef69676ea9426",
+    "title": "Unions warn Dems weighing 2028 campaigns: Don't ban data centers",
+    "publishedAt": "2026-12-13T22:40:08Z",
+    "outlet": "Axios",
+    "region": "global",
+    "url": "https://www.axios.com/2026/12/13/unions-democrats-data-centers"
+  },
+  {
+    "id": "367d62765e0ae77d",
+    "title": "Scoop: Beshear starts hiring for expected '28 campaign",
+    "publishedAt": "2026-12-13T22:30:10Z",
+    "outlet": "Axios",
+    "region": "global",
+    "url": "https://www.axios.com/2026/12/13/beshear-hiring-staff-2028-campaign"
+  },
+  {
+    "id": "969c71192a235fe7",
+    "title": "5 cheap and easy habits to ward off blood sugar spikes",
+    "publishedAt": "2026-12-13T22:23:12Z",
+    "outlet": "Fox News",
+    "region": "global",
+    "url": "https://www.foxnews.com/health/5-cheap-habits-ward-off-blood-sugar-spikes"
+  },
+  {
+    "id": "658406b11d0646af",
+    "title": "Microsoft has broken its own cloud again – this time Azure storage, and a dozen downstream services",
+    "publishedAt": "2026-12-13T22:22:10Z",
+    "outlet": "The Register",
+    "region": "global",
+    "url": "https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267"
+  },
+  {
+    "id": "008466c374347487",
+    "title": "UK says 'highly likely' Russia will intensify war in Ukraine and ramp up attacks on Europe",
+    "publishedAt": "2026-12-13T22:20:00Z",
+    "outlet": "Sky News",
+    "region": "global",
+    "url": "https://www.ft.com/content/030c23f5-0a5e-46db-85ee-fc7304444635?syn-25a6b1a6=1"
   },
   {
     "id": "2c5fcae4303ef2ee",
@@ -664,6 +824,30 @@
     "url": "https://www.theguardian.com/australia-news/live/2026/dec/14/bondi-beach-terror-attack-one-year-anniversary-ntwnfb"
   },
   {
+    "id": "9475124e14c65405",
+    "title": "Nîmes : L’extrême droite organise une marche non autorisée pour Valentin malgré l’opposition de la famille",
+    "publishedAt": "2026-12-13T21:38:23Z",
+    "outlet": "20 Minutes",
+    "region": "fr",
+    "url": "https://www.20minutes.fr/societe/4269716-20261213-nimes-extreme-droite-organise-marche-non-autorisee-valentin-malgre-opposition-famille?at_medium=display&at_campaign=149"
+  },
+  {
+    "id": "9646467a1e877ab5",
+    "title": "\"Il fait du bien\" : à Lyon, le pari libéral de David Lisnard séduit les déçus de LR",
+    "publishedAt": "2026-12-13T21:34:44Z",
+    "outlet": "France 24",
+    "region": "fr",
+    "url": "https://www.lefigaro.fr/elections/presidentielles/melenchon-en-martinique-le-pen-a-mayotte-lisnard-en-meeting-suivez-l-actualite-politique-de-ce-dimanche-20261213"
+  },
+  {
+    "id": "c1b5041c76a145d3",
+    "title": "Tarifs des péages d’autoroute : + 61,8 % dans le Sud, + 29,5 % dans l’Ouest… Les augmentations délirantes envisagées en 2027",
+    "publishedAt": "2026-12-13T21:24:16Z",
+    "outlet": "Le Parisien",
+    "region": "fr",
+    "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxPZDFiNmVlNUJ6SWdUMGRMSmQzYmEtaWQwa0pxWVRMYXFrMloyWjllbG9xVURtQTRDY3BzSnBXY0g4VWJZZl9rSWFWV2dZa2t6cUh5cmhVRWxKb1hjX3BvRnBhaHJLcEh2bFVabXYtTUpMWnV5ZUNuQm5nY25nbFdfQWcteExNbjRiY1Z0Y25tblJyZGE3NlM3WUNwTERCRlZ5WnR2UnNVZ0RFRzBwZld1a1M0cVNfak1WVFo1SkRURWN1M0kwZmc5TU9sRWEyQ0RQaWRlYmJmQVRvWmlUZ1h0NHBZS29HVDZPd0pVZGlyaFV0Vmw3bjhoaTJRaVczWkx1Sk9NV3g4Q1p3MHp3VGZIOFZxZS1kQm9mR2QwWW50aFJzMXRYYmc?oc=5"
+  },
+  {
     "id": "ba027da944367564",
     "title": "Netanyahu could get first chance to topple Israel’s new government and return as prime minister in just 111 days",
     "publishedAt": "2026-12-13T21:04:55Z",
@@ -678,6 +862,14 @@
     "outlet": "Mother Jones",
     "region": "global",
     "url": "https://www.motherjones.com/politics/2026/12/speaker-mike-johnson-has-no-regrets"
+  },
+  {
+    "id": "80df27414b5c09cd",
+    "title": "Maryland set NCAA record as they shut out Mount St Mary’s for entire first-half",
+    "publishedAt": "2026-12-13T20:48:15Z",
+    "outlet": "The Guardian",
+    "region": "global",
+    "url": "https://www.theguardian.com/sport/2026/dec/13/maryland-set-ncaa-record-as-they-shut-out-mount-st-marys-for-entire-first-half"
   },
   {
     "id": "e49e418b02f23f97",
@@ -768,6 +960,14 @@
     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPNWxZTk8wb3FJZmFrQnBkWFpIQzMxaXdaMVZwY2w1T05JSnJPdnByNEliN181dWZxa2Y4OTN3OFBPTmFPRGFhVjNxSVhyVXRtNnNCLUp6bFZ6Rm02UGgzTGYtMEc5N090MEc2OGU0Wi1IMmFQNmxYWTM4ZTdRalBwcW9feWFGaTJoX19hbHR4enBoNmc3SmFSaTRnUTZtbXJqSVFPdEhPOXFCOVd6b3V4RFd1Qzd2bjE0Mkx4cTRNbVYtVkxGZjh4UnkzaDU2QkFEQm1QM3dLRUxPV1RIcDdJWnlYdUlybC1i?oc=5"
   },
   {
+    "id": "988d341bd5e4b866",
+    "title": "La Sécu coûte un « pognon de dingue » et smicardise la France",
+    "publishedAt": "2026-12-13T19:55:29Z",
+    "outlet": "Contrepoints",
+    "region": "fr",
+    "url": "https://contrepoints.org/la-secu-coute-un-pognon-de-dingue-et-smicardise-la-france"
+  },
+  {
     "id": "f6705b526cd8fd18",
     "title": "Lions safety Chuck Clark ejected after throwing punches, then flips birds, chair",
     "publishedAt": "2026-12-13T19:51:06Z",
@@ -832,12 +1032,12 @@
     "url": "https://www.20minutes.fr/sport/ski/4269710-20261213-ski-romane-miradoli-evacuee-barquette-apres-lourde-chute-beaver-creek?at_medium=display&at_campaign=149"
   },
   {
-    "id": "7dd9c4af1bc9fba5",
-    "title": "Mort de Valentin à Nîmes : plusieurs centaines de personnes participent à un hommage interdit par la préfecture",
-    "publishedAt": "2026-12-13T19:17:20Z",
-    "outlet": "Franceinfo",
+    "id": "ee6d882272f24b29",
+    "title": "Les collectionneurs LEGO sont devenus fous depuis que la Fnac a renfloué les stocks de ces 5 sets exclusifs ce dimanche 13 décembre",
+    "publishedAt": "2026-12-13T19:17:00Z",
+    "outlet": "Ouest-France",
     "region": "fr",
-    "url": "https://www.20minutes.fr/societe/4269716-20261213-nimes-extreme-droite-organise-marche-non-autorisee-valentin-malgre-opposition-famille?at_medium=display&at_campaign=149"
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQTc3V25yVzZTUGx3dWlTaXFNUUd3ZTlNckdsdkRpbmNkWUdrRV9HZWpWU1VuWUptbTVuNE1PXzdRZmF4X1BrMGhnTWkzMzRjekZJMWVsY1ZHQl9GQUJuR2RzbGY3d1hsNjlCN0U0c1oxc0NBTHZRc0dUc1pGMk1wUWFqeEg5WWxDSDRwTF9kMjBWTGVrbngzUkJ5RnZKSWxZU1JtUlRRd1N2Wkc5cEhzeWtSNzdUN1ExclVhTUs1MzMzWU0?oc=5"
   },
   {
     "id": "1474d4403b19e8b0",
@@ -1136,6 +1336,14 @@
     "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPM19MY0toam9FMmgtemctWGxBZXJCOTFQRGlNTFBPNXAwU0RaSkYtWFB5R0dUeGVQaHZpaEFLSzF4Unp0OFRfel93c0ZLRXVZR2hDNm1nZHd3bmhlZ09IeTBTWjY5Rm44SEs5c18zV2hJb2htV3BjVGJzSmdwSmpaOTc2OEdvVVRPazlVNUJ2UXpneEQxU2FIeW90ODUtY0lLOGNWM0RGWm9nRS1TQlpVTWxCMDMxUmVxLVJZWTZxcmlTXzVsdzIySm9OTTNFOEVtb3JXX0dJT0oyakZQM09tQXZCWVlRVGo5TU9yX3ZWZDBqQUVoNWNfVWx6ZktONUFGN0t2TzJuMlNNZV9vYWV0M3RDMVlFSEM1eFFiRQ?oc=5"
   },
   {
+    "id": "b7085476881634e1",
+    "title": "Trump working with Xi Jinping to help family of Jacky Liang visit US for funeral",
+    "publishedAt": "2026-12-13T17:30:47Z",
+    "outlet": "Fox News",
+    "region": "global",
+    "url": "https://www.foxnews.com/politics/trump-working-xi-jinping-help-family-jacky-liang-visit-us-funeral"
+  },
+  {
     "id": "387a9e30adae7b8c",
     "title": "Perte d’identité, déficit d’apprentissage, érosion du collectif… Les effets secondaires de l’IA constatés en entreprise",
     "publishedAt": "2026-12-13T17:30:00Z",
@@ -1238,6 +1446,14 @@
     "outlet": "L'Humanité",
     "region": "fr",
     "url": "https://www.humanite.fr/monde/chine/droits-de-douane-guerres-en-ukraine-et-en-iran-nvidia-pour-son-dernier-g20-a-domicile-donald-trump-face-a-ses-fiascos"
+  },
+  {
+    "id": "79a5690fcdc30795",
+    "title": "Une juge bloque pour une durée indéterminée la fermeture d’un parc convoité par Trump",
+    "publishedAt": "2026-12-13T16:56:19Z",
+    "outlet": "Radio-Canada",
+    "region": "fr",
+    "url": "https://ici.radio-canada.ca/article/info/2307049/juge-bloque-fermeture-parc-trump"
   },
   {
     "id": "3ef7a04179558015",
@@ -1350,6 +1566,14 @@
     "outlet": "Le Monde",
     "region": "fr",
     "url": "https://www.lefigaro.fr/elections/presidentielles/de-la-ou-je-serai-aux-antilles-emmanuel-macron-a-la-recherche-d-un-adieu-20261213"
+  },
+  {
+    "id": "0310a5ffb154191c",
+    "title": "Impôts : Qui est concerné par la hausse de la CSG le 1er janvier 2027 ?",
+    "publishedAt": "2026-12-13T16:28:39Z",
+    "outlet": "20 Minutes",
+    "region": "fr",
+    "url": "https://www.20minutes.fr/societe/4269702-20261213-impots-concerne-hausse-csg-1er-janvier-2027?at_medium=display&at_campaign=149"
   },
   {
     "id": "99cb4faed96d1536",
@@ -1558,6 +1782,14 @@
     "outlet": "Franceinfo",
     "region": "fr",
     "url": "https://www.franceinfo.fr/replay-jt/france-2/13-heures/le-pere-de-marion-wagon-en-appelle-a-emmanuel-macron-pour-lui-demander-de-debloquer-la-situation_8327703.html"
+  },
+  {
+    "id": "cdeb8d828e22b351",
+    "title": "Judge blocks Trump’s attempt to redesign historic public golf course",
+    "publishedAt": "2026-12-13T14:53:51Z",
+    "outlet": "Financial Times",
+    "region": "global",
+    "url": "https://www.aljazeera.com/news/2026/12/13/us-judge-blocks-trumps-plans-to-redevelop-east-potomac-golf-course?traffic_source=rss"
   },
   {
     "id": "4a305a3c4b0bbc24",
@@ -3766,237 +3998,5 @@
     "outlet": "The Guardian",
     "region": "global",
     "url": "https://www.theguardian.com/us-news/2026/dec/12/trump-zelenskyy-phone-call-ukraine-russia"
-  },
-  {
-    "id": "081d3aae535c5ece",
-    "title": "\"Présipauté\", humour subversif, reportages absurdes… Cinq séquences cultes de l'émission satirique \"Groland\", qui va disparaître le 12 décembre",
-    "publishedAt": "2026-12-12T19:49:36Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUjZZSk1Pc3hjSW1tSzdERVg1NkJyT2tRRXVVclRWQ1RFVkY0cWZlVlVMc3p3eHJIWl9FWENMWTl6ZVdZbkFkU1ZEQ0NjRF93bkUycnk0TzdXTVk2MXNidHFBWVVlQkU4ZFlrNm5WX2hxSF9tQXZ4WDRlUHFhdVJ0bW8xN2ZsUXlCRjFIZ2swa2wwSWIyNS13YTZadjR3c2xxR1ZSc2lYTk81SGFqZllCbTVrbG1tQ210QXc?oc=5"
-  },
-  {
-    "id": "997a72f26c07b1a3",
-    "title": "Eisenkot appoints Ron Prosor as Israel's new U.S. ambassador",
-    "publishedAt": "2026-12-12T19:29:10Z",
-    "outlet": "Axios",
-    "region": "global",
-    "url": "https://www.axios.com/2026/12/12/eisenkot-ron-prosor-israel-ambassador-us"
-  },
-  {
-    "id": "7e70bca29ca1c8c7",
-    "title": "Champions Cup : vainqueur à l’arraché chez les Saracens, le Stade Rochelais est en course pour les huitièmes de finale",
-    "publishedAt": "2026-12-12T19:24:00Z",
-    "outlet": "Sud Ouest",
-    "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQeVdra3NsY04wMTM1U1VwMXFUcGV0N1ptRmtlUGtnYjZsY2FDRUFZcFhWcjYxU3V3Yk5vY2hZc3B1ei13VFlnYUhiTFp1X2kzYll5OHgyUUFhTW1XUTdPaWJuOTQxU0JPelczZkozZ3pCRThUYjNyUlNqS0VDeGhxdi0wWmU0ZEVXeFh6MmVEcnRjY085SlhSZFU5TzBLZG1oMjRCTW5kOTNSR1VwVGJTbjFnbTBoRV83b0pDUHU3MnFxZw?oc=5"
-  },
-  {
-    "id": "7e4fce38b1fc88ed",
-    "title": "EN DIRECT, guerre en Ukraine : les dernières informations",
-    "publishedAt": "2026-12-12T19:18:19Z",
-    "outlet": "Le Monde",
-    "region": "fr",
-    "url": "https://www.lemonde.fr/international/live/2026/12/12/en-direct-guerre-en-ukraine-les-dernieres-informations_6818765_3210.html"
-  },
-  {
-    "id": "1ee8f0a317d0af91",
-    "title": "DIRECT. Explosions dans une usine en Serbie : le gouvernement décrète trois jours de deuil national, au moins 11 morts selon le dernier bilan",
-    "publishedAt": "2026-12-12T19:17:11Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.franceinfo.fr/monde/direct-explosions-dans-une-usine-en-serbie-l-union-europeenne-est-prete-a-apporter-toute-l-aide-necessaire-promet-ursula-von-der-leyen_8326452.html"
-  },
-  {
-    "id": "892b0400efa29a05",
-    "title": "Blasts at Serbian explosives plant kill 11, injure more than 1,700",
-    "publishedAt": "2026-12-12T19:16:55Z",
-    "outlet": "CNBC",
-    "region": "global",
-    "url": "https://www.cnbc.com/2026/12/12/around-700-injured-others-killed-in-serbian-defense-facility-blast.html"
-  },
-  {
-    "id": "bb1ce67e52f409bb",
-    "title": "Researchers derailed AI cyberattacks with video games",
-    "publishedAt": "2026-12-12T19:13:02Z",
-    "outlet": "The Verge",
-    "region": "global",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
-  },
-  {
-    "id": "4454bb0b6125241d",
-    "title": "Jake Dickert won't coach Wake Forest in CFP after Michigan move",
-    "publishedAt": "2026-12-12T19:10:50Z",
-    "outlet": "ESPN",
-    "region": "global",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbnYzZkJUdFFpT21UUy1rTVh3dkRNRFJRUUNramg1U1o4Wno3NENaOVZsS3VTNHJLU25Ka1lQdWJKVzU5VzFrSzN1b1hsRnZmbl9WS0pVb2hDak90U2FiSzdDUWNMdTUzQTdSX2lvakxmRHUwTHNOUDhjR2lVdGpBMFFDSmJRSUwtcEFOaXFtUmNLN0lFbEFiV3p6dWQ2SmJ6U2hyU3dPdUM?oc=5"
-  },
-  {
-    "id": "7d4221ecb099037f",
-    "title": "Donald Trump se dit confiant dans le fait que Vladimir Poutine va cesser d'intensifier la guerre en Ukraine",
-    "publishedAt": "2026-12-12T19:07:28Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/donald-trump-se-dit-confiant-dans-le-fait-que-vladimir-poutine-va-cesser-d-intensifier-la-guerre-en-ukraine_8326995.html"
-  },
-  {
-    "id": "23b193b28917db22",
-    "title": "Belgium's prime minister resigns after failed budget negotiations",
-    "publishedAt": "2026-12-12T19:03:04Z",
-    "outlet": "BBC News",
-    "region": "global",
-    "url": "https://www.bbc.co.uk/news/articles/c9772g3v4ng6o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "d4d916737561a51e",
-    "title": "Adelaide University accuses Joanna Howe of making ‘harmful’ comments about Muslim and transgender people, court told",
-    "publishedAt": "2026-12-12T19:00:44Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/world/2026/dec/13/adelaide-university-accuses-joanna-howe-of-making-harmful-comments-about-muslim-and-transgender-people-court-told-ntwnfb"
-  },
-  {
-    "id": "58c8ffdc6f030429",
-    "title": "Etiquette expert calls out Nicky Hilton for judging her nanny’s lobster salad order",
-    "publishedAt": "2026-12-12T19:00:26Z",
-    "outlet": "Fox News",
-    "region": "global",
-    "url": "https://www.foxnews.com/media/etiquette-expert-calls-out-nicky-hilton-judging-her-nannys-lobster-salad-order"
-  },
-  {
-    "id": "0b98219b8ad22d32",
-    "title": "Man allegedly confessed to Navy vet’s killing and walked free – until old recording caught up with him",
-    "publishedAt": "2026-12-12T19:00:23Z",
-    "outlet": "Fox News",
-    "region": "global",
-    "url": "https://www.foxnews.com/us/man-allegedly-confessed-navy-vets-killing-walked-free-until-old-recording-caught-him"
-  },
-  {
-    "id": "f033482886e1ae0a",
-    "title": "Fears Loom Among American Muslims After Mosque Shooting in Milwaukee",
-    "publishedAt": "2026-12-12T19:00:01Z",
-    "outlet": "The New York Times",
-    "region": "global",
-    "url": "https://www.nytimes.com/2026/12/12/us/muslims-reaction-violence-milwaukee-shooting.html"
-  },
-  {
-    "id": "3faa9d4977edf5e5",
-    "title": "Serbie: que sait-on de Prva Iskra, l'usine d'explosifs dévastée par une explosion?",
-    "publishedAt": "2026-12-12T18:57:08Z",
-    "outlet": "RFI",
-    "region": "fr",
-    "url": "https://www.rfi.fr/fr/europe/20261212-serbie-que-sait-on-de-prva-iskra-l-usine-d-explosifs-d%C3%A9vast%C3%A9e-par-une-explosion"
-  },
-  {
-    "id": "b00bb3160fb206c6",
-    "title": "En Belgique, le roi Philippe a accepté la démission du Premier ministre Bart De Wever, après l'échec de discussions budgétaires, plongeant le pays dans la crise",
-    "publishedAt": "2026-12-12T18:54:21Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.franceinfo.fr/monde/europe/belgique/en-belgique-le-roi-philippe-a-accepte-la-demission-du-premier-ministre-bart-de-wever-apres-l-echec-de-discussions-budgetaires-plongeant-le-pays-dans-la-crise_8326737.html"
-  },
-  {
-    "id": "2166c866da198a5b",
-    "title": "DIRECT. Miss France 2027: Miss Nord-pas-de-Calais et Miss Île-de France favorites... qui succédera à Hinaupoko Devèze?",
-    "publishedAt": "2026-12-12T18:53:16Z",
-    "outlet": "BFMTV",
-    "region": "fr",
-    "url": "https://www.bfmtv.com/people/direct-miss-france-2027-miss-nord-pas-de-calais-et-miss-ile-de-france-favorites-qui-succedera-a-hinaupoko-deveze_LN-202612120343.html"
-  },
-  {
-    "id": "c76c52c7d03ab2c5",
-    "title": "Tarifs des autoroutes : Les prix au péage vont-ils exploser en 2027 avec les demandes de Vinci ?",
-    "publishedAt": "2026-12-12T18:49:31Z",
-    "outlet": "20 Minutes",
-    "region": "fr",
-    "url": "https://www.20minutes.fr/societe/4269607-20261212-tarifs-autoroutes-prix-peage-vont-exploser-2027-demandes-vinci?at_medium=display&at_campaign=149"
-  },
-  {
-    "id": "178fe6853af94a97",
-    "title": "Les pilotes d'Air France lèvent leur préavis de grève de Noël après l'abandon de la fiscalisation des indemnités de fin de carrière",
-    "publishedAt": "2026-12-12T18:47:43Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.franceinfo.fr/france/14-juillet/les-pilotes-d-air-france-levent-leur-preavis-de-greve-de-noel-apres-l-abandon-de-la-fiscalisation-des-indemnites-de-fin-de-carriere_8326998.html"
-  },
-  {
-    "id": "a6ef339f493a448c",
-    "title": "Cruise passengers erupt at entitled vacationer’s extreme ‘chair hogging’ by the pool",
-    "publishedAt": "2026-12-12T18:45:40Z",
-    "outlet": "New York Post",
-    "region": "global",
-    "url": "https://nypost.com/2026/12/12/lifestyle/cruise-passengers-erupt-when-entitled-vacationer-hoards-prime-poolside-deck-space"
-  },
-  {
-    "id": "5c85bbda22116ca9",
-    "title": "\"Une figure qui a marqué l'histoire du club\": ancien président du Nîmes Olympique, Jean Bousquet est mort",
-    "publishedAt": "2026-12-12T18:41:18Z",
-    "outlet": "RMC Sport",
-    "region": "fr",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWVNfYll0c1RxMzYyVFZzaDk3WHVaM3l4M1pOU1paMjZfSGNfVFN5RmVBZnhyc0htZTJUZnhyRVdZbGY1WE9Wb2R6N2xXc0hwVWJ5SzJaMFhna09nRVNGQ2JwaUpOa0NBY3VuTHhxMElSNVkyUDU5OTllc2o1VXh4bGY3eXZNcjFmQlVmRnVEU3V4T1BNX0hjMUVRSFZNYzhWWEd4SzdxR18wUVBxc0V0NnhvLWk?oc=5"
-  },
-  {
-    "id": "efb2c34d35acadf9",
-    "title": "Belgian government resigns after failure to agree cost-cutting budget",
-    "publishedAt": "2026-12-12T18:38:29Z",
-    "outlet": "The Guardian",
-    "region": "global",
-    "url": "https://www.theguardian.com/world/2026/dec/12/belgium-government-resigns-failure-agree-cost-cutting-budget"
-  },
-  {
-    "id": "c26b667c32ec46b7",
-    "title": "Senate passes funding bill to avert US government shutdown",
-    "publishedAt": "2026-12-12T18:35:31Z",
-    "outlet": "BBC News",
-    "region": "global",
-    "url": "https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "3614477efe3d5f43",
-    "title": "À Mayotte, Marine Le Pen en terrain (quasi) conquis",
-    "publishedAt": "2026-12-12T18:35:22Z",
-    "outlet": "La Croix",
-    "region": "fr",
-    "url": "https://www.la-croix.com/politique/a-mayotte-marine-le-pen-en-terrain-quasi-conquis-20261212"
-  },
-  {
-    "id": "e2e5753529be76e6",
-    "title": "L'Etat relève le quota de loups qu'il sera possible d'abattre en 2026",
-    "publishedAt": "2026-12-12T18:34:03Z",
-    "outlet": "Franceinfo",
-    "region": "fr",
-    "url": "https://www.lefigaro.fr/actualite-france/pour-lutter-la-proliferation-des-loups-il-sera-possible-d-en-abattre-davantage-en-2027-20261212"
-  },
-  {
-    "id": "9fcfae66377b4cb8",
-    "title": "Aux Antilles, Emmanuel Macron inaugure le CHU de Guadeloupe et annonce une réunion à la mi-janvier au sujet de l’eau potable",
-    "publishedAt": "2026-12-12T18:25:24Z",
-    "outlet": "Le Monde",
-    "region": "fr",
-    "url": "https://www.lefigaro.fr/elections/presidentielles/emmanuel-macron-et-jean-luc-melenchon-aux-antilles-le-pen-a-mayotte-david-lisnard-et-natacha-polony-en-meeting-suivez-l-actualite-politique-du-week-end-20261212"
-  },
-  {
-    "id": "e7cab6c7dc5b1868",
-    "title": "DAVID MARCUS: Blue Virginia’s new gun restrictions have West Virginia seeing red.",
-    "publishedAt": "2026-12-12T18:24:06Z",
-    "outlet": "Fox News",
-    "region": "global",
-    "url": "https://www.foxnews.com/opinion/david-marcus-blue-virginias-new-gun-restrictions-west-virginia-seeing-red"
-  },
-  {
-    "id": "0a5f6352f4ae2886",
-    "title": "El-Sayed warns Democrats not to 'stand in the way' of healthcare deal bearing Trump's name",
-    "publishedAt": "2026-12-12T18:23:27Z",
-    "outlet": "Fox News",
-    "region": "global",
-    "url": "https://www.foxnews.com/media/el-sayed-warns-democrats-not-stand-way-health-care-deal-bearing-trumps-name"
-  },
-  {
-    "id": "dda53b96c79f6839",
-    "title": "Nationwide rallies to honor Jacky Liang, Chinese chef killed in the New York subway",
-    "publishedAt": "2026-12-12T18:21:24Z",
-    "outlet": "NPR",
-    "region": "global",
-    "url": "https://www.npr.org/2026/12/12/nx-s1-6076840/jacky-liang-death-rally"
   }
 ]
