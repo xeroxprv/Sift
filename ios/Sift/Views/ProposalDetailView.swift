@@ -298,22 +298,16 @@ struct ProposalDetailView: View {
                         label: row.label,
                         value: row.value
                     )
-                    .padding(.horizontal, 15)
-                    .padding(.vertical, 13)
+                    .padding(.vertical, 12)
 
                     if index < rows.count - 1 {
                         Divider()
                             .overlay(EditorialTheme.hairline)
-                            .padding(.leading, 52)
                     }
                 }
             }
-            .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-            )
+            .overlay(alignment: .top) { Divider().overlay(EditorialTheme.hairline) }
+            .overlay(alignment: .bottom) { Divider().overlay(EditorialTheme.hairline) }
         }
     }
 
@@ -324,37 +318,43 @@ struct ProposalDetailView: View {
             timelinePillMetric(from: proposal.feasibility.timeline)
         ]
 
-        return HStack(alignment: .top, spacing: 8) {
-            ForEach(Array(pills.enumerated()), id: \.offset) { _, pill in
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(pill.title)
-                        .font(.system(size: 10.5, weight: .semibold))
-                        .foregroundStyle(EditorialTheme.secondaryInk)
+        return HStack(alignment: .top, spacing: 0) {
+            ForEach(Array(pills.enumerated()), id: \.offset) { idx, pill in
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(pill.title.uppercased())
+                        .font(.system(size: 9.5, weight: .semibold))
+                        .tracking(0.6)
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
 
                     HStack(spacing: 5) {
                         Circle()
                             .fill(pill.signal.dotColor)
-                            .frame(width: 7, height: 7)
+                            .frame(width: 6, height: 6)
 
                         Text(pill.statusLabel)
-                            .font(.system(size: 11.5, weight: .semibold))
+                            .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(EditorialTheme.ink)
                             .lineLimit(1)
                             .minimumScaleFactor(0.85)
                     }
                 }
-                .padding(.horizontal, 10)
                 .padding(.vertical, 9)
+                .padding(.horizontal, idx == 0 ? 0 : 10)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(EditorialTheme.elevatedSurface)
-                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 9, style: .continuous)
-                        .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-                )
+
+                if idx < pills.count - 1 {
+                    Divider()
+                        .overlay(EditorialTheme.hairline)
+                }
             }
+        }
+        .overlay(alignment: .top) {
+            Rectangle().fill(EditorialTheme.ink).frame(height: 1)
+        }
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(EditorialTheme.ink).frame(height: 1)
         }
     }
 
@@ -682,42 +682,27 @@ struct ProposalDetailView: View {
         text: String
     ) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+            Rectangle()
                 .fill(accentColor)
-                .frame(width: 3)
+                .frame(width: 2.5)
                 .padding(.vertical, 2)
 
-            VStack(alignment: .leading, spacing: 7) {
-                HStack(spacing: 7) {
-                    Image(systemName: icon)
-                        .font(.system(size: 11.5, weight: .semibold))
-                        .foregroundStyle(accentColor)
-                        .frame(width: 22, height: 22)
-                        .background(accentColor.opacity(0.11))
-                        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-
-                    Text(title)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(EditorialTheme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+            VStack(alignment: .leading, spacing: 5) {
+                Text(title.uppercased())
+                    .font(.system(size: 10.5, weight: .bold))
+                    .tracking(0.7)
+                    .foregroundStyle(accentColor)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 Text(text)
                     .font(.system(size: 14.5, weight: .regular))
-                    .foregroundStyle(EditorialTheme.ink.opacity(0.88))
+                    .foregroundStyle(EditorialTheme.ink.opacity(0.9))
                     .lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 14)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-        )
+        .padding(.vertical, 4)
     }
 
     private func normativeVerdictPill(_ verdict: String) -> some View {
@@ -725,21 +710,13 @@ struct ProposalDetailView: View {
         return HStack(spacing: 5) {
             Circle()
                 .fill(color)
-                .frame(width: 6.5, height: 6.5)
+                .frame(width: 6, height: 6)
 
             Text(verdict)
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(size: 11.5, weight: .semibold))
                 .foregroundStyle(color)
                 .lineLimit(1)
         }
-        .padding(.horizontal, 9)
-        .padding(.vertical, 4)
-        .background(color.opacity(0.10))
-        .clipShape(Capsule())
-        .overlay(
-            Capsule()
-                .stroke(color.opacity(0.28), lineWidth: 0.6)
-        )
     }
 
     private func verdictAccentColor(for verdict: String) -> Color {
@@ -836,16 +813,11 @@ struct ProposalDetailView: View {
                 if index < sources.count - 1 {
                     Divider()
                         .overlay(EditorialTheme.hairline)
-                        .padding(.horizontal, 14)
                 }
             }
         }
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-        )
+        .overlay(alignment: .top) { Divider().overlay(EditorialTheme.hairline) }
+        .overlay(alignment: .bottom) { Divider().overlay(EditorialTheme.hairline) }
     }
 
     private func sourceKindTint(_ kind: String) -> Color {

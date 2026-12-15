@@ -25,12 +25,12 @@ struct PoliticsView: View {
     @State private var partyAId: String = ""
     @State private var partyBId: String = ""
     @State private var activeSafariURL: PoliticsIdentifiableURL?
-    @State private var showingFeedback = false
 
     enum ViewMode: String, CaseIterable, Identifiable {
-        case byParty = "Par Parti"
-        case byTheme = "Par Thème"
+        case byParty = "Partis"
+        case byTheme = "Thèmes"
         case compare = "Comparer"
+        case analyses = "Analyses"
 
         var id: String { rawValue }
     }
@@ -45,18 +45,19 @@ struct PoliticsView: View {
                             .padding(.bottom, 12)
 
                         modeToggleBar
-                            .padding(.horizontal, 20)
-                            .padding(.bottom, 10)
+                            .padding(.bottom, 8)
 
-                        HStack(spacing: 8) {
+                        HStack(spacing: 12) {
                             politicsSearchBar
                             savedFilterPill
                         }
                         .padding(.horizontal, 20)
-                        .padding(.bottom, 10)
+                        .padding(.bottom, 8)
 
-                        themeFilterStrip
-                            .padding(.bottom, 8)
+                        if viewMode == .byTheme || viewMode == .compare {
+                            themeFilterStrip
+                                .padding(.bottom, 4)
+                        }
 
                         Divider()
                             .overlay(EditorialTheme.hairline)
@@ -72,15 +73,6 @@ struct PoliticsView: View {
                         if politicsStore.parties.isEmpty && politicsStore.thinkers.isEmpty {
                             emptyState
                         } else {
-                            if !politicsStore.thinkers.isEmpty {
-                                thinkersSection
-
-                                Divider()
-                                    .overlay(EditorialTheme.hairline)
-                                    .padding(.horizontal, 20)
-                                    .padding(.top, 8)
-                            }
-
                             switch viewMode {
                             case .byParty:
                                 byPartyContent
@@ -88,23 +80,9 @@ struct PoliticsView: View {
                                 byThemeContent
                             case .compare:
                                 compareContent
+                            case .analyses:
+                                analysesContent
                             }
-
-                            Button {
-                                showingFeedback = true
-                            } label: {
-                                HStack(spacing: 8) {
-                                    Image(systemName: "bubble.left.and.exclamationmark.bubble.right")
-                                        .font(.system(size: 13))
-                                    Text(store.t("Notice an error or missing study? Send feedback", "Une erreur ou une étude manquante ? Envoyer un retour"))
-                                        .font(EditorialTheme.caption())
-                                }
-                                .foregroundStyle(EditorialTheme.secondaryInk)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.horizontal, 20)
-                                .padding(.top, 16)
-                            }
-                            .buttonStyle(.plain)
                         }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -131,218 +109,183 @@ struct PoliticsView: View {
                 SafariView(url: item.url, entersReaderIfAvailable: false)
                     .ignoresSafeArea()
             }
-            .sheet(isPresented: $showingFeedback) {
-                FeedbackSheet(context: FeedbackContext(id: "politics", type: "politics", title: "Politique 2027"))
-            }
         }
         .environmentObject(politicsStore)
     }
 
-    // MARK: - Thinkers & Economic Research
+    // MARK: - Analyses (Cahier Idées)
 
-    private var thinkersSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("PENSEURS & RECHERCHE ÉCONOMIQUE")
-                    .font(EditorialTheme.metaLabel())
-                    .tracking(1.2)
-                    .foregroundStyle(EditorialTheme.secondaryInk)
+    @ViewBuilder
+    private var analysesContent: some View {
+        let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let thinkers = politicsStore.thinkers.filter { thinker in
+            if showSavedOnly {
+                return thinker.coreIdeas.contains { politicsStore.isSaved($0) }
+            }
+            guard !q.isEmpty else { return true }
+            return thinker.name.lowercased().contains(q)
+                || thinker.role.lowercased().contains(q)
+                || thinker.bio.lowercased().contains(q)
+                || thinker.coreIdeas.contains { $0.title.lowercased().contains(q) }
+        }
 
-                Spacer()
+        if thinkers.isEmpty {
+            noMatchingProposalsState
+        } else {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("CAHIER IDÉES · RECHERCHE ÉCONOMIQUE")
+                        .font(.system(size: 10.5, weight: .bold))
+                        .tracking(1.1)
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                    Spacer()
+                    Text("\(thinkers.count) \(thinkers.count == 1 ? "dossier" : "dossiers")")
+                        .font(.system(size: 11, weight: .medium))
+                        .monospacedDigit()
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                }
+                .padding(.bottom, 7)
 
-                Text("\(politicsStore.thinkers.count) \(politicsStore.thinkers.count == 1 ? "DOSSIER" : "DOSSIERS")")
-                    .font(.system(size: 10, weight: .semibold))
-                    .tracking(1.0)
-                    .monospacedDigit()
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                Rectangle()
+                    .fill(EditorialTheme.ink)
+                    .frame(height: 1)
+
+                ForEach(thinkers) { thinker in
+                    NavigationLink(value: thinker) {
+                        thinkerRow(thinker)
+                    }
+                    .buttonStyle(EditorialPressButtonStyle())
+
+                    Divider()
+                        .overlay(EditorialTheme.hairline)
+                }
             }
             .padding(.horizontal, 20)
             .padding(.top, 16)
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: 12) {
-                    ForEach(politicsStore.thinkers) { thinker in
-                        NavigationLink(value: thinker) {
-                            thinkerCard(thinker)
-                                .frame(width: 268, alignment: .topLeading)
-                        }
-                        .buttonStyle(EditorialPressButtonStyle())
-                    }
-                }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 2)
-            }
         }
-        .padding(.bottom, 12)
     }
 
-    private func thinkerCard(_ thinker: ThinkerProfile) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .center, spacing: 6) {
-                Text(thinker.focusLabel)
+    private func thinkerRow(_ thinker: ThinkerProfile) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Text(thinker.focusLabel.uppercased())
                     .font(.system(size: 10, weight: .semibold))
-                    .tracking(0.4)
+                    .tracking(0.8)
                     .foregroundStyle(EditorialTheme.secondaryInk)
-                    .lineLimit(1)
-
-                Spacer(minLength: 6)
-
                 if thinker.videos.first != nil {
-                    HStack(spacing: 3.5) {
-                        Image(systemName: "play.fill")
-                            .font(.system(size: 8, weight: .bold))
-                            .foregroundStyle(EditorialTheme.biasRight)
-                        Text("INTERVIEW")
-                            .font(.system(size: 9, weight: .semibold))
-                            .tracking(0.6)
-                            .foregroundStyle(EditorialTheme.ink)
-                    }
-                    .padding(.horizontal, 7)
-                    .padding(.vertical, 3)
-                    .background(EditorialTheme.canvas)
-                    .clipShape(Capsule())
-                    .overlay(
-                        Capsule()
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-                    )
-                    .fixedSize()
+                    Text("· Entretien vidéo")
+                        .font(.system(size: 10.5, weight: .medium))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
                 }
+                Spacer()
             }
 
-            VStack(alignment: .leading, spacing: 2.5) {
-                Text(thinker.name)
-                    .font(.system(size: 18, weight: .semibold, design: .serif))
-                    .foregroundStyle(EditorialTheme.ink)
-                    .lineLimit(1)
+            Text(thinker.name)
+                .font(.system(size: 20, weight: .semibold, design: .serif))
+                .foregroundStyle(EditorialTheme.ink)
 
-                Text(thinker.role)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(EditorialTheme.secondaryInk)
-                    .lineSpacing(1.5)
-                    .lineLimit(2)
-                    .frame(height: 33, alignment: .topLeading)
-            }
+            Text(thinker.role)
+                .font(.system(size: 12.5))
+                .foregroundStyle(EditorialTheme.secondaryInk)
 
             Text(thinker.bio)
-                .font(.system(size: 13))
-                .foregroundStyle(EditorialTheme.ink.opacity(0.84))
+                .font(.system(size: 13.5))
+                .foregroundStyle(EditorialTheme.ink.opacity(0.86))
                 .lineSpacing(2.5)
                 .lineLimit(3)
                 .multilineTextAlignment(.leading)
-                .frame(height: 54, alignment: .topLeading)
 
-            Divider()
-                .overlay(EditorialTheme.hairline.opacity(0.8))
-
-            HStack(spacing: 5) {
-                Text("\(thinker.coreIdeas.count) idées")
+            HStack {
+                Text("\(thinker.coreIdeas.count) idées · \(thinker.studies.count) études")
                     .monospacedDigit()
-                Text("·")
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
-                Text("\(thinker.studies.count) études")
-                    .monospacedDigit()
-                if !thinker.videos.isEmpty {
-                    Text("·")
-                        .foregroundStyle(EditorialTheme.tertiaryInk)
-                    Text("\(thinker.videos.count) vidéo")
-                        .monospacedDigit()
-                }
-
-                Spacer(minLength: 4)
-
-                HStack(spacing: 3) {
-                    Text("Dossier")
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 10, weight: .semibold))
-                }
-                .foregroundStyle(EditorialTheme.ink)
+                Spacer()
+                Text("Lire le dossier →")
             }
-            .font(.system(size: 11, weight: .medium))
+            .font(.system(size: 11.5, weight: .medium))
             .foregroundStyle(EditorialTheme.secondaryInk)
+            .padding(.top, 2)
         }
-        .padding(14)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.75)
-        )
+        .padding(.vertical, 14)
+        .contentShape(Rectangle())
     }
 
     // MARK: - Header & Controls
 
     private var mastheadHeader: some View {
-        HStack(alignment: .bottom) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text("FRANCE · PROGRAMMES & FAISABILITÉ")
-                    .font(EditorialTheme.metaLabel())
-                    .tracking(1.4)
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
+        VStack(spacing: 0) {
+            Rectangle()
+                .fill(EditorialTheme.ink)
+                .frame(height: 1.5)
 
+            Text("DOSSIER PRÉSIDENTIELLE 2027")
+                .font(.system(size: 10.5, weight: .semibold))
+                .tracking(1.2)
+                .foregroundStyle(EditorialTheme.secondaryInk)
+                .padding(.top, 9)
+
+            HStack {
+                Spacer()
                 Text("Politique")
-                    .font(EditorialTheme.mastheadTitle())
+                    .font(.system(size: 34, weight: .bold, design: .serif))
+                    .tracking(-0.6)
                     .foregroundStyle(EditorialTheme.ink)
+                Spacer()
             }
-
-            Spacer()
-
-            if politicsStore.isRefreshing {
-                ProgressView()
-                    .controlSize(.small)
-                    .tint(EditorialTheme.secondaryInk)
-                    .padding(.bottom, 6)
-            } else if !politicsStore.parties.isEmpty {
-                Text("\(politicsStore.parties.count) CANDIDATS")
-                    .font(.system(size: 10, weight: .semibold))
-                    .tracking(1.0)
-                    .monospacedDigit()
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
-                    .padding(.bottom, 6)
+            .overlay(alignment: .trailing) {
+                if politicsStore.isRefreshing {
+                    ProgressView()
+                        .controlSize(.small)
+                        .tint(EditorialTheme.secondaryInk)
+                }
             }
+            .padding(.top, 2)
+            .padding(.bottom, 10)
+
+            Rectangle()
+                .fill(EditorialTheme.ink)
+                .frame(height: 1.25)
+
+            Rectangle()
+                .fill(EditorialTheme.hairline)
+                .frame(height: 0.5)
+                .padding(.top, 2.5)
         }
     }
 
     private var modeToggleBar: some View {
-        HStack(spacing: 4) {
-            ForEach(ViewMode.allCases) { mode in
-                let isSelected = viewMode == mode
-                Button {
-                    if reduceMotion {
-                        viewMode = mode
-                    } else {
-                        withAnimation(EditorialMotion.spring) {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 22) {
+                ForEach(ViewMode.allCases) { mode in
+                    let isSelected = viewMode == mode
+                    Button {
+                        if reduceMotion {
                             viewMode = mode
-                        }
-                    }
-                } label: {
-                    Text(mode.rawValue)
-                        .font(.system(size: 13.5, weight: isSelected ? .semibold : .medium))
-                        .foregroundStyle(isSelected ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8.5)
-                        .background {
-                            if isSelected {
-                                Capsule()
-                                    .fill(EditorialTheme.ink)
-                                    .matchedGeometryEffect(id: "politicsMode", in: modeNamespace)
+                        } else {
+                            withAnimation(EditorialMotion.spring) {
+                                viewMode = mode
                             }
                         }
+                    } label: {
+                        VStack(spacing: 5) {
+                            Text(mode.rawValue)
+                                .font(.system(size: 13.5, weight: isSelected ? .semibold : .regular))
+                                .foregroundStyle(isSelected ? EditorialTheme.ink : EditorialTheme.secondaryInk)
+                            Rectangle()
+                                .fill(isSelected ? EditorialTheme.ink : Color.clear)
+                                .frame(height: 1.5)
+                        }
+                    }
+                    .buttonStyle(EditorialPressButtonStyle())
                 }
-                .buttonStyle(EditorialPressButtonStyle())
             }
+            .padding(.horizontal, 20)
+            .padding(.top, 4)
         }
-        .padding(3.5)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(Capsule())
-        .overlay(
-            Capsule()
-                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-        )
     }
 
     private var themeFilterStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: 18) {
                 ForEach(PoliticsTheme.allCases) { theme in
                     let isSelected = selectedTheme == theme
                     Button {
@@ -354,31 +297,15 @@ struct PoliticsView: View {
                             }
                         }
                     } label: {
-                        HStack(spacing: 5) {
-                            Image(systemName: theme.systemImage)
-                                .font(.system(size: 11, weight: .semibold))
+                        VStack(spacing: 4) {
                             Text(theme.displayName)
-                                .font(.system(size: 12.5, weight: isSelected ? .semibold : .medium))
+                                .font(.system(size: 13, weight: isSelected ? .semibold : .regular))
+                                .foregroundStyle(isSelected ? EditorialTheme.ink : EditorialTheme.secondaryInk)
                                 .lineLimit(1)
+                            Rectangle()
+                                .fill(isSelected ? EditorialTheme.ink : Color.clear)
+                                .frame(height: 1.5)
                         }
-                        .fixedSize(horizontal: true, vertical: false)
-                        .foregroundStyle(isSelected ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
-                        .background {
-                            if isSelected {
-                                Capsule()
-                                    .fill(EditorialTheme.ink)
-                                    .matchedGeometryEffect(id: "politicsTheme", in: themeNamespace)
-                            } else {
-                                Capsule()
-                                    .fill(EditorialTheme.elevatedSurface)
-                            }
-                        }
-                        .overlay(
-                            Capsule()
-                                .stroke(EditorialTheme.hairline, lineWidth: isSelected ? 0 : 0.6)
-                        )
                     }
                     .buttonStyle(EditorialPressButtonStyle())
                 }
@@ -389,37 +316,34 @@ struct PoliticsView: View {
     }
 
     private var politicsSearchBar: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass")
-                .font(.system(size: 13.5, weight: .medium))
-                .foregroundStyle(EditorialTheme.tertiaryInk)
+        VStack(spacing: 5) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 13, weight: .regular))
+                    .foregroundStyle(EditorialTheme.tertiaryInk)
 
-            TextField("Rechercher un candidat ou une mesure…", text: $searchText)
-                .font(.system(size: 14))
-                .foregroundStyle(EditorialTheme.ink)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.search)
+                TextField("Rechercher un candidat ou une mesure…", text: $searchText)
+                    .font(.system(size: 14))
+                    .foregroundStyle(EditorialTheme.ink)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .submitLabel(.search)
 
-            if !searchText.isEmpty {
-                Button {
-                    searchText = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 14))
-                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                if !searchText.isEmpty {
+                    Button {
+                        searchText = ""
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.system(size: 13))
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
+            Rectangle()
+                .fill(EditorialTheme.hairline)
+                .frame(height: 0.75)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8.5)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-        )
     }
 
     private var savedFilterPill: some View {
@@ -433,36 +357,19 @@ struct PoliticsView: View {
                 }
             }
         } label: {
-            HStack(spacing: 5) {
-                Image(systemName: showSavedOnly ? "bookmark.fill" : "bookmark")
-                    .font(.system(size: 11.5, weight: .semibold))
-                Text("Favoris")
-                    .font(.system(size: 12.5, weight: showSavedOnly ? .semibold : .medium))
-                if savedCount > 0 {
-                    Text("\(savedCount)")
-                        .font(.system(size: 10.5, weight: .semibold))
+            VStack(spacing: 5) {
+                HStack(spacing: 4) {
+                    Image(systemName: showSavedOnly ? "bookmark.fill" : "bookmark")
+                        .font(.system(size: 11.5, weight: .medium))
+                    Text(savedCount > 0 ? "Favoris (\(savedCount))" : "Favoris")
+                        .font(.system(size: 12.5, weight: showSavedOnly ? .semibold : .regular))
                         .monospacedDigit()
-                        .padding(.horizontal, 5)
-                        .padding(.vertical, 1)
-                        .background(
-                            showSavedOnly
-                                ? EditorialTheme.canvas.opacity(0.2)
-                                : EditorialTheme.canvas
-                        )
-                        .clipShape(Capsule())
                 }
+                .foregroundStyle(showSavedOnly ? EditorialTheme.ink : EditorialTheme.secondaryInk)
+                Rectangle()
+                    .fill(showSavedOnly ? EditorialTheme.ink : Color.clear)
+                    .frame(height: 1.5)
             }
-            .foregroundStyle(showSavedOnly ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
-            .padding(.horizontal, 11)
-            .padding(.vertical, 8.5)
-            .background(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(showSavedOnly ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: showSavedOnly ? 0 : 0.6)
-            )
             .fixedSize()
         }
         .buttonStyle(EditorialPressButtonStyle())
@@ -532,84 +439,56 @@ struct PoliticsView: View {
     }
 
     private func partyCard(party: PoliticalParty, proposals: [PolicyProposal]) -> some View {
-        let showsDistinctShortName = party.shortName.caseInsensitiveCompare(party.name) != .orderedSame
+        NavigationLink(value: party) {
+            VStack(spacing: 0) {
+                HStack(alignment: .center, spacing: 12) {
+                    Rectangle()
+                        .fill(hemicycleColor(for: party))
+                        .frame(width: 3, height: 42)
 
-        return NavigationLink(value: party) {
-            VStack(alignment: .leading, spacing: 8) {
-                // Top metadata bar: spectrum + tabular proposal count
-                HStack(spacing: 6) {
-                    Circle()
-                        .fill(spectrumColor(for: party.spectrumLabel))
-                        .frame(width: 6, height: 6)
+                    VStack(alignment: .leading, spacing: 2.5) {
+                        Text(party.spectrumLabel.uppercased())
+                            .font(.system(size: 10, weight: .semibold))
+                            .tracking(0.8)
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                            .lineLimit(1)
 
-                    Text(party.spectrumLabel)
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(EditorialTheme.secondaryInk)
-                        .lineLimit(1)
-
-                    Spacer(minLength: 8)
-
-                    Text("\(proposals.count) \(proposals.count == 1 ? "mesure" : "mesures")")
-                        .font(.system(size: 11.5, weight: .semibold))
-                        .monospacedDigit()
-                        .foregroundStyle(EditorialTheme.tertiaryInk)
-                        .fixedSize()
-                }
-
-                // Identity row: party name + short code + prominent leader + chevron
-                HStack(alignment: .center, spacing: 10) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        HStack(alignment: .firstTextBaseline, spacing: 7) {
-                            Text(party.name)
-                                .font(.system(size: 18.5, weight: .semibold, design: .serif))
-                                .foregroundStyle(EditorialTheme.ink)
-                                .multilineTextAlignment(.leading)
-                                .fixedSize(horizontal: false, vertical: true)
-
-                            if showsDistinctShortName {
-                                Text(party.shortName)
-                                    .font(.system(size: 10, weight: .semibold))
-                                    .tracking(0.6)
-                                    .foregroundStyle(EditorialTheme.secondaryInk)
-                                    .padding(.horizontal, 6.5)
-                                    .padding(.vertical, 2)
-                                    .background(EditorialTheme.canvas)
-                                    .clipShape(Capsule())
-                                    .overlay(
-                                        Capsule()
-                                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-                                    )
-                                    .fixedSize()
-                            }
-                        }
+                        Text(party.name)
+                            .font(.system(size: 18, weight: .semibold, design: .serif))
+                            .foregroundStyle(EditorialTheme.ink)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
 
                         Text(party.leader)
-                            .font(.system(size: 13.5, weight: .medium))
+                            .font(.system(size: 13))
                             .foregroundStyle(EditorialTheme.secondaryInk)
                             .lineLimit(1)
                     }
 
-                    Spacer(minLength: 6)
+                    Spacer(minLength: 8)
 
-                    MiniHemicyclePictogram(
-                        leaning: party.resolvedLeaning,
-                        accentColor: hemicycleColor(for: party),
-                        width: 46
-                    )
+                    HStack(spacing: 10) {
+                        Text("\(proposals.count) \(proposals.count == 1 ? "mesure" : "mesures")")
+                            .font(.system(size: 11.5, weight: .medium))
+                            .monospacedDigit()
+                            .foregroundStyle(EditorialTheme.secondaryInk)
 
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 11.5, weight: .semibold))
-                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                        MiniHemicyclePictogram(
+                            leaning: party.resolvedLeaning,
+                            accentColor: hemicycleColor(for: party),
+                            width: 44
+                        )
+
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                    }
                 }
+                .padding(.vertical, 13)
+
+                Divider()
+                    .overlay(EditorialTheme.hairline)
             }
-            .padding(.horizontal, 15)
-            .padding(.vertical, 13)
-            .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-            )
             .contentShape(Rectangle())
         }
         .buttonStyle(EditorialPressButtonStyle())
@@ -680,86 +559,62 @@ struct PoliticsView: View {
     private func themeProposalCard(party: PoliticalParty, proposal: PolicyProposal) -> some View {
         let resolvedTheme = resolvePoliticsTheme(for: proposal)
 
-        return VStack(alignment: .leading, spacing: 9) {
-            HStack(spacing: 7) {
-                Text(party.shortName)
-                    .font(.system(size: 10.5, weight: .semibold))
-                    .tracking(0.6)
-                    .foregroundStyle(EditorialTheme.canvas)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(EditorialTheme.ink)
-                    .clipShape(Capsule())
-                    .fixedSize()
+        return VStack(spacing: 0) {
+            HStack(alignment: .top, spacing: 12) {
+                Rectangle()
+                    .fill(hemicycleColor(for: party))
+                    .frame(width: 2.5)
 
-                Text(party.leader)
-                    .font(.system(size: 12.5, weight: .medium))
-                    .foregroundStyle(EditorialTheme.secondaryInk)
-                    .lineLimit(1)
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack(spacing: 5) {
+                        Text(party.shortName.uppercased())
+                            .font(.system(size: 10.5, weight: .bold))
+                            .tracking(0.7)
+                            .foregroundStyle(EditorialTheme.ink)
+                        Text("· \(party.leader)")
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                            .lineLimit(1)
+                        Text("· \((resolvedTheme?.displayName ?? proposal.theme).uppercased())")
+                            .font(.system(size: 10, weight: .semibold))
+                            .tracking(0.6)
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                            .lineLimit(1)
+                        Spacer()
+                    }
+                    .padding(.trailing, 24)
 
-                Spacer(minLength: 6)
+                    Text(proposal.title)
+                        .font(.system(size: 17.5, weight: .semibold, design: .serif))
+                        .foregroundStyle(EditorialTheme.ink)
+                        .lineSpacing(2)
+                        .multilineTextAlignment(.leading)
 
-                HStack(spacing: 5) {
-                    Circle()
-                        .fill(spectrumColor(for: party.spectrumLabel))
-                        .frame(width: 5.5, height: 5.5)
-                    Text(shortSpectrumLabel(party.spectrumLabel))
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                    Text(proposal.summary)
+                        .font(EditorialTheme.summaryCopy())
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .lineSpacing(2)
+                        .lineLimit(3)
+                        .multilineTextAlignment(.leading)
+
+                    HStack {
+                        Text("\(proposal.sources.count) sources · Faisabilité & études")
+                            .font(EditorialTheme.caption())
+                            .monospacedDigit()
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                        Spacer()
+                        Text("→")
+                            .font(.system(size: 12))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                    }
+                    .padding(.top, 2)
                 }
-                .fixedSize()
-                .padding(.trailing, 28)
             }
-
-            HStack(spacing: 5) {
-                if let theme = resolvedTheme {
-                    Image(systemName: theme.systemImage)
-                        .font(.system(size: 10, weight: .semibold))
-                }
-                Text((resolvedTheme?.displayName ?? proposal.theme).uppercased())
-                    .font(.system(size: 10, weight: .semibold))
-                    .tracking(0.8)
-            }
-            .foregroundStyle(EditorialTheme.tertiaryInk)
-
-            Text(proposal.title)
-                .font(.system(size: 17.5, weight: .semibold, design: .serif))
-                .foregroundStyle(EditorialTheme.ink)
-                .lineSpacing(2)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-
-            Text(proposal.summary)
-                .font(EditorialTheme.summaryCopy())
-                .foregroundStyle(EditorialTheme.secondaryInk)
-                .lineSpacing(2.5)
-                .lineLimit(3)
-                .multilineTextAlignment(.leading)
+            .padding(.vertical, 13)
 
             Divider()
-                .overlay(EditorialTheme.hairline.opacity(0.75))
-                .padding(.top, 1)
-
-            HStack {
-                Text("\(proposal.sources.count) sources · Faisabilité & Preuves")
-                    .font(EditorialTheme.caption())
-                    .monospacedDigit()
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
-
-                Spacer()
-
-                Image(systemName: "arrow.right")
-                    .font(.system(size: 11.5, weight: .semibold))
-                    .foregroundStyle(EditorialTheme.secondaryInk)
-            }
+                .overlay(EditorialTheme.hairline)
         }
-        .padding(15)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-        )
     }
 
     // MARK: - Compare
@@ -971,13 +826,13 @@ struct PoliticsView: View {
     }
 
     private func compareProposalCard(party: PoliticalParty, proposal: PolicyProposal) -> some View {
-        VStack(alignment: .leading, spacing: 7) {
+        VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 5) {
                 Circle()
                     .fill(spectrumColor(for: party.spectrumLabel))
                     .frame(width: 5, height: 5)
                 Text(party.shortName)
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 10, weight: .bold))
                     .tracking(0.6)
                     .foregroundStyle(EditorialTheme.secondaryInk)
                 Spacer(minLength: 20)
@@ -996,7 +851,7 @@ struct PoliticsView: View {
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 3) {
                 compactFeasibilityBadge(
                     icon: "eurosign.circle",
                     text: proposal.feasibility.budget
@@ -1007,36 +862,25 @@ struct PoliticsView: View {
                 )
             }
             .padding(.top, 2)
+
+            Divider()
+                .overlay(EditorialTheme.hairline)
+                .padding(.top, 4)
         }
-        .padding(11)
+        .padding(.vertical, 6)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-        )
     }
 
     private func compactFeasibilityBadge(icon: String, text: String) -> some View {
         HStack(spacing: 4) {
             Image(systemName: icon)
-                .font(.system(size: 9.5, weight: .semibold))
-                .foregroundStyle(EditorialTheme.secondaryInk)
+                .font(.system(size: 9.5, weight: .medium))
+                .foregroundStyle(EditorialTheme.tertiaryInk)
             Text(text)
-                .font(.system(size: 10, weight: .medium))
+                .font(.system(size: 10.5))
                 .foregroundStyle(EditorialTheme.secondaryInk)
                 .lineLimit(1)
         }
-        .padding(.horizontal, 6.5)
-        .padding(.vertical, 3.5)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(EditorialTheme.canvas)
-        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                .stroke(EditorialTheme.hairline.opacity(0.8), lineWidth: 0.5)
-        )
     }
 
     private func bookmarkButton(for proposal: PolicyProposal) -> some View {
@@ -1381,13 +1225,13 @@ private struct AssembleeHemicycleCard: View {
                     .frame(maxWidth: .infinity, alignment: .center)
             }
         }
-        .padding(14)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-        )
+        .padding(.vertical, 14)
+        .overlay(alignment: .top) {
+            Divider().overlay(EditorialTheme.hairline)
+        }
+        .overlay(alignment: .bottom) {
+            Divider().overlay(EditorialTheme.hairline)
+        }
         .sheet(isPresented: $showingPlacementMethodology) {
             PartyPlacementMethodologySheet(parties: parties, colorProvider: colorProvider)
         }

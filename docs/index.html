@@ -28,6 +28,7 @@
   <meta name="twitter:title" content="Sift — Actualités multi-sources &amp; Politique 2027" />
   <meta name="twitter:description" content="Agrégateur d'actualités sans pub et comparateur des programmes 2027 (15 partis, 509 mesures), cadrage médiatique et études académiques." />
   <meta name="twitter:image" content="https://xeroxprv.github.io/Sift/og-card.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -45,27 +46,29 @@
     <!-- TODAY VIEW -->
     <main id="view-today" class="tab-view active">
       <header class="masthead">
-        <div>
-          <div id="today-date" class="meta-label tracked"></div>
-          <h1 class="masthead-title">Sift</h1>
+        <div class="masthead-bar">
+          <div id="today-date" class="masthead-dateline"></div>
+          <div class="masthead-actions">
+            <button id="refresh-btn" class="masthead-icon-btn" aria-label="Refresh feed" title="Refresh">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+            </button>
+            <button id="settings-btn" class="masthead-icon-btn" aria-label="Settings" title="Settings">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+                <circle cx="9" cy="6" r="2" fill="var(--canvas)" />
+                <circle cx="15" cy="12" r="2" fill="var(--canvas)" />
+                <circle cx="10" cy="18" r="2" fill="var(--canvas)" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <div class="masthead-actions">
-          <button id="refresh-btn" class="circle-btn" aria-label="Refresh feed" title="Refresh">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-              <polyline points="21 3 21 9 15 9" />
-            </svg>
-          </button>
-          <button id="settings-btn" class="circle-btn" aria-label="Settings" title="Settings">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <line x1="4" y1="6" x2="20" y2="6" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="18" x2="20" y2="18" />
-              <circle cx="9" cy="6" r="2" fill="var(--elevated)" />
-              <circle cx="15" cy="12" r="2" fill="var(--elevated)" />
-              <circle cx="10" cy="18" r="2" fill="var(--elevated)" />
-            </svg>
-          </button>
+        <div class="masthead-wordmark-row">
+          <h1 class="masthead-title">Sift</h1>
         </div>
       </header>
 
@@ -79,36 +82,34 @@
     <!-- POLITICS VIEW -->
     <main id="view-politics" class="tab-view">
       <header class="page-header politics-header">
-        <div>
-          <div class="meta-label tracked" style="color:var(--tertiary);" data-i18n-en="FRANCE · PROGRAMS &amp; FEASIBILITY" data-i18n-fr="FRANCE · PROGRAMMES &amp; FAISABILITÉ">FRANCE · PROGRAMS &amp; FEASIBILITY</div>
-          <h1 class="masthead-title" data-i18n-en="Politics" data-i18n-fr="Politique">Politics</h1>
-        </div>
-        <div id="politics-candidate-count" class="politics-candidate-count">12 CANDIDATES</div>
+        <div class="politics-rubric-eyebrow" data-i18n-en="SPECIAL DOSSIER · FRANCE 2027" data-i18n-fr="DOSSIER PRÉSIDENTIELLE 2027">DOSSIER PRÉSIDENTIELLE 2027</div>
+        <h1 class="masthead-title politics-title" data-i18n-en="Politics" data-i18n-fr="Politique">Politique</h1>
       </header>
-      <div class="politics-controls-wrap">
-        <div id="politics-mode-toggle" class="politics-mode-toggle" role="tablist">
-          <button class="politics-mode-btn active" data-mode="party" type="button" data-i18n-en="By Party" data-i18n-fr="Par Parti">By Party</button>
-          <button class="politics-mode-btn" data-mode="theme" type="button" data-i18n-en="By Theme" data-i18n-fr="Par Thème">By Theme</button>
-          <button class="politics-mode-btn" data-mode="compare" type="button" data-i18n-en="Compare" data-i18n-fr="Comparer">Compare</button>
-          <button class="politics-mode-btn" data-mode="quiz" type="button" data-i18n-en="Blind-Test" data-i18n-fr="Blind-Test">Blind-Test</button>
-        </div>
+      <nav id="politics-mode-toggle" class="politics-nav-tabs" role="tablist">
+        <button class="politics-mode-btn active" data-mode="party" type="button" data-i18n-en="Parties" data-i18n-fr="Partis">Partis</button>
+        <button class="politics-mode-btn" data-mode="theme" type="button" data-i18n-en="Themes" data-i18n-fr="Thèmes">Thèmes</button>
+        <button class="politics-mode-btn" data-mode="compare" type="button" data-i18n-en="Compare" data-i18n-fr="Comparer">Comparer</button>
+        <button class="politics-mode-btn" data-mode="analyses" type="button" data-i18n-en="Analysis" data-i18n-fr="Analyses">Analyses</button>
+        <button class="politics-mode-btn" data-mode="quiz" type="button" data-i18n-en="Blind-Test" data-i18n-fr="Blind-Test">Blind-Test</button>
+      </nav>
+      <div id="politics-search-wrap-bar" class="politics-controls-wrap">
         <div class="politics-search-row">
           <div class="search-input-wrap politics-search-wrap">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
               <circle cx="11" cy="11" r="7" />
               <line x1="16.5" y1="16.5" x2="21" y2="21" />
             </svg>
             <input id="politics-search-input" type="search" placeholder="Search candidates or proposals…" data-i18n-placeholder-en="Search candidates or proposals…" data-i18n-placeholder-fr="Chercher un candidat ou une mesure…" autocomplete="off" />
           </div>
           <button id="politics-saved-pill" class="politics-saved-pill" type="button" aria-pressed="false">
-            <svg viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
             </svg>
-            <span id="politics-saved-label" data-i18n-en="Saved" data-i18n-fr="Enregistrés">Saved</span>
+            <span id="politics-saved-label" data-i18n-en="Saved" data-i18n-fr="Favoris">Favoris</span>
           </button>
         </div>
       </div>
-      <div id="politics-theme-chips" class="filter-strip politics-theme-chips" role="tablist"></div>
+      <div id="politics-theme-chips" class="filter-strip politics-theme-chips hidden" role="tablist"></div>
       <div class="hairline-divider"></div>
       <section id="politics-list" class="politics-list"></section>
     </main>

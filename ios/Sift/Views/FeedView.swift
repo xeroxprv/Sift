@@ -10,9 +10,17 @@ struct FeedView: View {
 
     private var formattedToday: String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: store.appLanguage == .fr ? "fr_FR" : "en_US_POSIX")
-        formatter.dateFormat = store.appLanguage == .fr ? "EEEE d MMM" : "EEEE, MMM d"
-        return formatter.string(from: Date()).uppercased()
+        let isFr = store.appLanguage == .fr
+        formatter.locale = Locale(identifier: isFr ? "fr_FR" : "en_US_POSIX")
+        formatter.dateFormat = isFr ? "EEE d MMM" : "EEE, MMM d"
+        let datePart = formatter.string(from: Date()).replacingOccurrences(of: ".", with: "").uppercased()
+        if let gen = EditorialDateParser.parse(store.generatedAt) {
+            let tf = DateFormatter()
+            tf.dateFormat = isFr ? "HH'h'mm" : "HH:mm"
+            let timeStr = tf.string(from: gen)
+            return isFr ? "\(datePart) · ÉDITION \(timeStr)" : "\(datePart) · \(timeStr) EDITION"
+        }
+        return datePart
     }
 
     var body: some View {
@@ -155,50 +163,64 @@ struct FeedView: View {
     }
 
     private var mastheadHeader: some View {
-        HStack(alignment: .bottom) {
-            VStack(alignment: .leading, spacing: 2) {
+        VStack(spacing: 0) {
+            Rectangle()
+                .fill(EditorialTheme.ink)
+                .frame(height: 1.5)
+
+            HStack(alignment: .center) {
                 Text(formattedToday)
-                    .font(EditorialTheme.metaLabel())
-                    .tracking(1.5)
-                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                    .font(.system(size: 10.5, weight: .medium))
+                    .tracking(0.9)
+                    .monospacedDigit()
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                    .lineLimit(1)
 
-                Text("Sift")
-                    .font(EditorialTheme.mastheadTitle())
-                    .foregroundStyle(EditorialTheme.ink)
-            }
+                Spacer()
 
-            Spacer()
+                HStack(spacing: 12) {
+                    if store.isRefreshing {
+                        ProgressView()
+                            .controlSize(.small)
+                            .tint(EditorialTheme.secondaryInk)
+                    }
 
-            HStack(spacing: 12) {
-                if store.isRefreshing {
-                    ProgressView()
-                        .controlSize(.small)
-                        .tint(EditorialTheme.secondaryInk)
+                    Button {
+                        showingSettings = true
+                    } label: {
+                        Image(systemName: "slider.horizontal.3")
+                            .font(.system(size: 15, weight: .regular))
+                            .foregroundStyle(EditorialTheme.ink.opacity(0.82))
+                            .padding(4)
+                    }
+                    .buttonStyle(EditorialPressButtonStyle())
+                    .accessibilityLabel("Feed settings")
                 }
-
-                Button {
-                    showingSettings = true
-                } label: {
-                    Image(systemName: "slider.horizontal.3")
-                        .font(.system(size: 15, weight: .medium))
-                        .foregroundStyle(EditorialTheme.ink)
-                        .frame(width: 36, height: 36)
-                        .background(EditorialTheme.elevatedSurface)
-                        .clipShape(Circle())
-                        .overlay(
-                            Circle()
-                                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-                        )
-                }
-                .buttonStyle(EditorialPressButtonStyle())
-                .accessibilityLabel("Feed settings")
             }
+            .padding(.top, 7)
+
+            Text("Sift")
+                .font(.system(size: 38, weight: .bold, design: .serif))
+                .tracking(-0.8)
+                .foregroundStyle(EditorialTheme.ink)
+                .frame(maxWidth: .infinity, alignment: .center)
+                .padding(.top, 2)
+                .padding(.bottom, 10)
+
+            Rectangle()
+                .fill(EditorialTheme.ink)
+                .frame(height: 1.25)
+
+            Rectangle()
+                .fill(EditorialTheme.hairline)
+                .frame(height: 0.5)
+                .padding(.top, 2.5)
         }
     }
 
     private var filterStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(alignment: .center, spacing: 6) {
+            HStack(alignment: .center, spacing: 20) {
                 Button {
                     if reduceMotion {
                         store.forYouOnly.toggle()
@@ -208,27 +230,18 @@ struct FeedView: View {
                         }
                     }
                 } label: {
-                    Text(store.t("For You", "Pour vous"))
-                        .font(.system(size: 13, weight: store.forYouOnly ? .semibold : .medium))
-                    .foregroundStyle(store.forYouOnly ? EditorialTheme.canvas : EditorialTheme.ink)
-                    .padding(.horizontal, 12)
-                    .frame(height: 31)
-                    .background(store.forYouOnly ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
-                    .clipShape(Capsule())
-                    .overlay(
-                        Capsule()
-                            .stroke(EditorialTheme.hairline, lineWidth: store.forYouOnly ? 0 : 0.6)
-                    )
-                    .contentShape(Capsule())
+                    VStack(spacing: 5) {
+                        Text(store.t("For You", "Pour vous"))
+                            .font(.system(size: 13.5, weight: store.forYouOnly ? .semibold : .regular))
+                            .foregroundStyle(store.forYouOnly ? EditorialTheme.ink : EditorialTheme.secondaryInk)
+                        Rectangle()
+                            .fill(store.forYouOnly ? EditorialTheme.ink : Color.clear)
+                            .frame(height: 1.5)
+                    }
                 }
                 .buttonStyle(EditorialPressButtonStyle())
                 .accessibilityLabel("For You personalized filter")
                 .accessibilityAddTraits(store.forYouOnly ? .isSelected : [])
-
-                Rectangle()
-                    .fill(EditorialTheme.hairline)
-                    .frame(width: 1, height: 15)
-                    .padding(.horizontal, 2)
 
                 ForEach(store.availableFilters) { filter in
                     let isSelected = store.selectedFilter == filter
@@ -241,26 +254,21 @@ struct FeedView: View {
                             }
                         }
                     } label: {
-                        Text(filter.rawValue)
-                            .font(.system(size: 13, weight: isSelected ? .semibold : .medium))
-                            .foregroundStyle(isSelected ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
-                            .padding(.horizontal, 12.5)
-                            .frame(height: 31)
-                            .background {
-                                if isSelected {
-                                    Capsule()
-                                        .fill(EditorialTheme.ink)
-                                        .matchedGeometryEffect(id: "activeFilter", in: filterNamespace)
-                                }
-                            }
-                            .contentShape(Capsule())
+                        VStack(spacing: 5) {
+                            Text(filter.rawValue)
+                                .font(.system(size: 13.5, weight: isSelected ? .semibold : .regular))
+                                .foregroundStyle(isSelected ? EditorialTheme.ink : EditorialTheme.secondaryInk)
+                            Rectangle()
+                                .fill(isSelected ? EditorialTheme.ink : Color.clear)
+                                .frame(height: 1.5)
+                        }
                     }
                     .buttonStyle(EditorialPressButtonStyle())
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 4)
+            .padding(.top, 4)
         }
     }
 

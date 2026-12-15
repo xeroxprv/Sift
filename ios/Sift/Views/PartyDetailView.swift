@@ -452,14 +452,11 @@ struct PartyDetailView: View {
             .foregroundStyle(EditorialTheme.tertiaryInk)
             .padding(.top, 2)
         }
-        .padding(15)
+        .padding(.vertical, 13)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.65)
-        )
+        .overlay(alignment: .bottom) {
+            Divider().overlay(EditorialTheme.hairline)
+        }
         .contentShape(Rectangle())
     }
 
