@@ -2437,9 +2437,9 @@
 
   function getBriefEditionTitle() {
     const hr = new Date().getHours();
-    if (hr < 12) return tr("Morning Brief", "Brief du matin");
-    if (hr < 18) return tr("Afternoon Brief", "Brief de l’après-midi");
-    return tr("Evening Brief", "Brief du soir");
+    if (hr < 12) return tr("Morning Edition", "L’essentiel du matin");
+    if (hr < 18) return tr("Midday Edition", "L’essentiel de la mi-journée");
+    return tr("Evening Edition", "L’essentiel du soir");
   }
 
   function getBriefStories() {
@@ -2506,7 +2506,11 @@
     if (strip.dataset.filtersKey !== filtersKey) {
       strip.dataset.filtersKey = filtersKey;
       strip.innerHTML = `
-        <button id="for-you-pill" class="for-you-pill ${state.settings.forYouOnly ? "active" : ""}" type="button" aria-pressed="${state.settings.forYouOnly ? "true" : "false"}">${escapeHTML(tr("For You", "Pour vous"))}</button>
+        <button id="for-you-pill" class="for-you-tab ${state.settings.forYouOnly ? "active" : ""}" type="button" aria-pressed="${state.settings.forYouOnly ? "true" : "false"}">
+          <span class="for-you-dot" aria-hidden="true"></span>
+          <span>${escapeHTML(tr("For You", "Pour vous"))}</span>
+        </button>
+        <span class="filter-strip-sep" aria-hidden="true"></span>
         ${filters.map((f) => `
           <button class="filter-tab ${state.filter === f ? "active" : ""}" data-filter="${escapeHTML(f)}">${escapeHTML(filterLabelMap[f] || f)}</button>
         `).join("")}
@@ -2575,21 +2579,35 @@
     if (state.filter === "All" && briefList.length > 0) {
       const doneCount = briefList.filter((s) => state.briefReadIds.includes(s.id)).length;
       const caughtUp = doneCount >= briefList.length;
+      const previewItems = briefList.slice(0, 3);
+      const remainingCount = Math.max(0, briefList.length - previewItems.length);
+      const statusLabel = caughtUp
+        ? tr("Read", "Lu")
+        : (doneCount > 0 ? tr(`${doneCount}/${briefList.length} read`, `${doneCount}/${briefList.length} lus`) : tr(`${briefList.length} stories`, `${briefList.length} sujets`));
+
       briefWrap.classList.remove("hidden");
       briefWrap.innerHTML = `
         ${welcomeHTML}
         ${dietNudgeHTML}
-        <button id="open-brief-btn" class="brief-banner-card">
-          <div class="brief-banner-top">
-            <span>${caughtUp ? "✓ " : ""}${escapeHTML(getBriefEditionTitle().toUpperCase())}</span>
-            <span style="color:var(--tertiary);">${caughtUp ? tr("Caught up", "À jour") : tr(`${doneCount}/${briefList.length} read`, `${doneCount}/${briefList.length} lus`)}</span>
+        <button id="open-brief-btn" class="editorial-brief-box" type="button">
+          <div class="editorial-brief-head">
+            <span>${escapeHTML(getBriefEditionTitle().toUpperCase())}</span>
+            <span>${escapeHTML(statusLabel)}</span>
           </div>
-          <div class="brief-banner-main">
-            <span class="brief-banner-title">${caughtUp ? tr(`You’ve read today’s ${briefList.length} essential stories.`, `Vous avez lu les ${briefList.length} sujets essentiels du jour.`) : tr(`Today’s ${briefList.length} essential stories, summarized.`, `Les ${briefList.length} sujets essentiels du jour, résumés.`)}</span>
-            <span style="color:var(--secondary);font-size:14px;">→</span>
+          <div class="editorial-brief-index">
+            ${previewItems.map((item, idx) => {
+              const isRead = state.briefReadIds.includes(item.id);
+              return `
+                <div class="editorial-brief-item ${isRead ? "is-read" : ""}">
+                  <span class="editorial-brief-num">0${idx + 1}</span>
+                  <span class="editorial-brief-headline">${escapeHTML(item.title)}</span>
+                </div>
+              `;
+            }).join("")}
           </div>
-          <div class="brief-progress-bars">
-            ${briefList.map((item) => `<span class="brief-bar ${state.briefReadIds.includes(item.id) ? "done" : ""}"></span>`).join("")}
+          <div class="editorial-brief-foot">
+            <span class="editorial-brief-more">${remainingCount > 0 ? escapeHTML(tr(`+ ${remainingCount} more`, `+ ${remainingCount} autres sujets`)) : ""}</span>
+            <span class="editorial-brief-cta">${escapeHTML(caughtUp ? tr("Review edition →", "Relire l’édition →") : tr(`Read all ${briefList.length} stories →`, `Lire les ${briefList.length} sujets →`))}</span>
           </div>
         </button>
       `;

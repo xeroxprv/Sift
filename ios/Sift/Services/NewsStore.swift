@@ -189,9 +189,9 @@ final class NewsStore: ObservableObject {
 
     var briefEditionTitle: String {
         let hour = Calendar.current.component(.hour, from: Date())
-        if hour < 12 { return "Morning Brief" }
-        if hour < 18 { return "Afternoon Brief" }
-        return "Evening Brief"
+        if hour < 12 { return t("Morning Edition", "L’essentiel du matin") }
+        if hour < 18 { return t("Midday Edition", "L’essentiel de la mi-journée") }
+        return t("Evening Edition", "L’essentiel du soir")
     }
 
     var briefStories: [StoryItem] {

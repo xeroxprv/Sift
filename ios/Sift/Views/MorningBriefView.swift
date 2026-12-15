@@ -149,20 +149,14 @@ struct MorningBriefView: View {
 
                 Spacer()
 
-                HStack(spacing: 8) {
+                HStack(spacing: 12) {
                     Button {
                         showingSettings = true
                     } label: {
                         Image(systemName: "slider.horizontal.3")
-                            .font(.system(size: 13.5, weight: .medium))
-                            .foregroundStyle(EditorialTheme.ink)
-                            .frame(width: 34, height: 34)
-                            .background(EditorialTheme.elevatedSurface)
-                            .clipShape(Circle())
-                            .overlay(
-                                Circle()
-                                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-                            )
+                            .font(.system(size: 15, weight: .regular))
+                            .foregroundStyle(EditorialTheme.ink.opacity(0.82))
+                            .padding(4)
                     }
                     .buttonStyle(EditorialPressButtonStyle())
                     .accessibilityLabel("Customize Morning Brief")
@@ -171,15 +165,9 @@ struct MorningBriefView: View {
                         dismiss()
                     } label: {
                         Image(systemName: "xmark")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(EditorialTheme.ink)
-                            .frame(width: 34, height: 34)
-                            .background(EditorialTheme.elevatedSurface)
-                            .clipShape(Circle())
-                            .overlay(
-                                Circle()
-                                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-                            )
+                            .font(.system(size: 15, weight: .regular))
+                            .foregroundStyle(EditorialTheme.ink.opacity(0.82))
+                            .padding(4)
                     }
                     .buttonStyle(EditorialPressButtonStyle())
                     .accessibilityLabel("Close brief")
@@ -190,14 +178,14 @@ struct MorningBriefView: View {
                 ForEach(0..<max(1, stories.count), id: \.self) { idx in
                     let isRead = idx <= currentIndex
                     ZStack(alignment: .leading) {
-                        Capsule()
+                        Rectangle()
                             .fill(EditorialTheme.hairline)
-                        Capsule()
+                        Rectangle()
                             .fill(EditorialTheme.ink)
                             .scaleEffect(x: isRead ? 1 : 0, y: 1, anchor: .leading)
                             .animation(reduceMotion ? .none : EditorialMotion.snappy, value: currentIndex)
                     }
-                    .frame(height: 3)
+                    .frame(height: 1.5)
                     .padding(.vertical, 5)
                     .contentShape(Rectangle())
                     .onTapGesture {
@@ -215,17 +203,11 @@ struct MorningBriefView: View {
             VStack(spacing: 14) {
                 Spacer()
 
-                Image(systemName: "checkmark")
-                    .font(.system(size: 22, weight: .regular))
-                    .foregroundStyle(EditorialTheme.ink)
-                    .frame(width: 56, height: 56)
-                    .background(EditorialTheme.elevatedSurface)
-                    .clipShape(Circle())
-                    .overlay(
-                        Circle()
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-                    )
-                    .padding(.bottom, 4)
+                VStack(spacing: 2.5) {
+                    Rectangle().fill(EditorialTheme.ink).frame(width: 48, height: 1.25)
+                    Rectangle().fill(EditorialTheme.hairline).frame(width: 48, height: 0.5)
+                }
+                .padding(.bottom, 6)
 
                 Text(store.briefEditionTitle.uppercased())
                     .font(EditorialTheme.metaLabel())

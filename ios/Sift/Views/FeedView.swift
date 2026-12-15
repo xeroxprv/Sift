@@ -231,9 +231,14 @@ struct FeedView: View {
                     }
                 } label: {
                     VStack(spacing: 5) {
-                        Text(store.t("For You", "Pour vous"))
-                            .font(.system(size: 13.5, weight: store.forYouOnly ? .semibold : .regular))
-                            .foregroundStyle(store.forYouOnly ? EditorialTheme.ink : EditorialTheme.secondaryInk)
+                        HStack(spacing: 5) {
+                            Circle()
+                                .fill(store.forYouOnly ? EditorialTheme.ink : EditorialTheme.tertiaryInk.opacity(0.45))
+                                .frame(width: 5, height: 5)
+                            Text(store.t("For You", "Pour vous"))
+                                .font(.system(size: 13.5, weight: store.forYouOnly ? .semibold : .regular))
+                                .foregroundStyle(store.forYouOnly ? EditorialTheme.ink : EditorialTheme.secondaryInk)
+                        }
                         Rectangle()
                             .fill(store.forYouOnly ? EditorialTheme.ink : Color.clear)
                             .frame(height: 1.5)
@@ -242,6 +247,11 @@ struct FeedView: View {
                 .buttonStyle(EditorialPressButtonStyle())
                 .accessibilityLabel("For You personalized filter")
                 .accessibilityAddTraits(store.forYouOnly ? .isSelected : [])
+
+                Rectangle()
+                    .fill(EditorialTheme.hairline)
+                    .frame(width: 0.75, height: 13)
+                    .padding(.bottom, 5)
 
                 ForEach(store.availableFilters) { filter in
                     let isSelected = store.selectedFilter == filter
@@ -277,76 +287,84 @@ struct FeedView: View {
         let total = briefItems.count
         let done = store.briefCompletedCount
         let isCaughtUp = total > 0 && done >= total
+        let previewItems = Array(briefItems.prefix(3))
+        let remaining = max(0, total - previewItems.count)
+        let statusLabel = isCaughtUp
+            ? store.t("Read", "Lu")
+            : (done > 0 ? store.t("\(done)/\(total) read", "\(done)/\(total) lus") : store.t("\(total) stories", "\(total) sujets"))
 
         return Button {
             showingMorningBrief = true
         } label: {
-            VStack(alignment: .leading, spacing: 11) {
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(spacing: 6) {
-                        Image(systemName: isCaughtUp ? "checkmark.circle.fill" : "sun.horizon")
-                            .font(.system(size: 11.5, weight: .semibold))
-                            .foregroundStyle(isCaughtUp ? EditorialTheme.ink : EditorialTheme.secondaryInk)
-                        Text(store.briefEditionTitle.uppercased())
-                            .font(EditorialTheme.metaLabel())
-                            .tracking(1.3)
-                            .foregroundStyle(EditorialTheme.secondaryInk)
-                    }
+            VStack(alignment: .leading, spacing: 0) {
+                Rectangle()
+                    .fill(EditorialTheme.ink)
+                    .frame(height: 1.5)
+
+                HStack(alignment: .firstTextBaseline) {
+                    Text(store.briefEditionTitle.uppercased())
+                        .font(.system(size: 10.5, weight: .bold))
+                        .tracking(1.1)
+                        .foregroundStyle(EditorialTheme.secondaryInk)
 
                     Spacer(minLength: 8)
 
-                    Text(isCaughtUp ? store.t("Caught up", "À jour") : store.t("\(done)/\(total) read", "\(done)/\(total) lus"))
-                        .font(.system(size: 11.5, weight: .medium))
+                    Text(statusLabel)
+                        .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
-                        .foregroundStyle(isCaughtUp ? EditorialTheme.secondaryInk : EditorialTheme.tertiaryInk)
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                }
+                .padding(.top, 10)
+                .padding(.bottom, 8)
+
+                ForEach(Array(previewItems.enumerated()), id: \.element.id) { idx, item in
+                    let isRead = store.completedBriefIDs.contains(item.id)
+                    Divider()
+                        .overlay(EditorialTheme.hairline)
+
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text(String(format: "%02d", idx + 1))
+                            .font(.system(size: 12.5, weight: .regular, design: .serif))
+                            .italic()
+                            .monospacedDigit()
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                        Text(item.title)
+                            .font(.system(size: 15.5, weight: .medium, design: .serif))
+                            .foregroundStyle(isRead ? EditorialTheme.secondaryInk : EditorialTheme.ink)
+                            .lineLimit(1)
+                            .multilineTextAlignment(.leading)
+                    }
+                    .padding(.vertical, 7)
                 }
 
-                HStack(alignment: .center, spacing: 12) {
+                Divider()
+                    .overlay(EditorialTheme.hairline)
+
+                HStack {
+                    if remaining > 0 {
+                        Text(store.t("+ \(remaining) more", "+ \(remaining) autres sujets"))
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(EditorialTheme.tertiaryInk)
+                    }
+
+                    Spacer()
+
                     Text(
                         isCaughtUp
-                            ? store.t("You’ve read today’s \(total) essential stories.", "Vous avez lu les \(total) sujets essentiels du jour.")
-                            : store.t("Today’s \(total) essential stories, summarized.", "Les \(total) sujets essentiels du jour, résumés.")
+                            ? store.t("Review edition →", "Relire l’édition →")
+                            : store.t("Read all \(total) stories →", "Lire les \(total) sujets →")
                     )
-                    .font(.system(size: 16, weight: .medium, design: .serif))
+                    .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(EditorialTheme.ink)
-                    .lineSpacing(2)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                    Spacer(minLength: 4)
-
-                    Image(systemName: "arrow.right")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(EditorialTheme.ink)
-                        .frame(width: 26, height: 26)
-                        .background(EditorialTheme.canvas)
-                        .clipShape(Circle())
-                        .overlay(
-                            Circle()
-                                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-                        )
                 }
+                .padding(.top, 8)
+                .padding(.bottom, 10)
 
-                HStack(spacing: 4) {
-                    ForEach(Array(briefItems.enumerated()), id: \.element.id) { _, item in
-                        let read = store.completedBriefIDs.contains(item.id)
-                        Capsule()
-                            .fill(read ? EditorialTheme.ink : EditorialTheme.hairline)
-                            .frame(height: 3)
-                            .frame(maxWidth: .infinity)
-                    }
-                }
-                .animation(reduceMotion ? .none : EditorialMotion.snappy, value: done)
+                Divider()
+                    .overlay(EditorialTheme.hairline)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-            )
+            .contentShape(Rectangle())
         }
         .buttonStyle(EditorialPressButtonStyle())
     }
