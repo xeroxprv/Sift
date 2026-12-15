@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Sift" />
   <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -77,6 +77,7 @@
 
       <section id="brief-banner-wrap" class="brief-banner-wrap hidden"></section>
       <section id="today-list" class="story-list"></section>
+      <footer id="today-colophon" class="editorial-colophon"></footer>
     </main>
 
     <!-- POLITICS VIEW -->
@@ -116,8 +117,9 @@
 
     <!-- SAVED VIEW -->
     <main id="view-saved" class="tab-view">
-      <header class="page-header">
-        <h1 class="masthead-title" data-i18n-en="Saved" data-i18n-fr="Enregistrés">Saved</h1>
+      <header class="page-header rubric-header">
+        <div class="politics-rubric-eyebrow" data-i18n-en="READING LIST" data-i18n-fr="LISTE DE LECTURE">LISTE DE LECTURE</div>
+        <h1 class="masthead-title rubric-title" data-i18n-en="Saved" data-i18n-fr="Enregistrés">Saved</h1>
       </header>
       <section id="reading-balance-card" class="balance-card-wrap"></section>
       <div class="hairline-divider"></div>
@@ -126,18 +128,21 @@
 
     <!-- SEARCH VIEW -->
     <main id="view-search" class="tab-view">
-      <header class="page-header search-header">
-        <h1 class="masthead-title" data-i18n-en="Search" data-i18n-fr="Recherche">Search</h1>
-        <div class="search-input-wrap">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <header class="page-header rubric-header">
+        <div class="politics-rubric-eyebrow" data-i18n-en="ARCHIVE &amp; LIVE PRESS" data-i18n-fr="ARCHIVES &amp; PRESSE EN DIRECT">ARCHIVES &amp; PRESSE EN DIRECT</div>
+        <h1 class="masthead-title rubric-title" data-i18n-en="Search" data-i18n-fr="Recherche">Search</h1>
+      </header>
+      <div class="search-controls-bar">
+        <div class="search-input-wrap editorial-search-input">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
             <circle cx="11" cy="11" r="7" />
             <line x1="16.5" y1="16.5" x2="21" y2="21" />
           </svg>
           <input id="search-input" type="search" placeholder="Topics, headlines, or outlets" data-i18n-placeholder-en="Topics, headlines, or outlets" data-i18n-placeholder-fr="Sujets, titres ou médias…" autocomplete="off" />
           <button id="search-clear" class="search-clear hidden" aria-label="Clear search">×</button>
         </div>
-        <div id="search-pills" class="pill-strip"></div>
-      </header>
+        <div id="search-pills" class="pill-strip editorial-angle-tabs"></div>
+      </div>
       <div class="hairline-divider"></div>
       <section id="search-list" class="story-list"></section>
     </main>
@@ -232,6 +237,9 @@
           </button>
         </div>
       </header>
+      <div class="reading-progress-rail" aria-hidden="true">
+        <div id="detail-progress-bar" class="reading-progress-fill"></div>
+      </div>
       <div id="detail-scroll" class="detail-scroll"></div>
     </section>
 

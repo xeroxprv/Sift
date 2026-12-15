@@ -2350,7 +2350,7 @@
     return raw.toUpperCase();
   }
 
-  function renderStoryCardHTML(story, isHero = false, staggerIdx = -1) {
+  function renderStoryCardHTML(story, isHero = false, staggerIdx = -1, showThumb = false) {
     const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
     const leadBias = story.leadSource?.bias || "center";
     const cat = localizeCategoryUpper(story.category);
@@ -2385,20 +2385,44 @@
     const enterStyle = staggerIdx >= 0 && staggerIdx < 8 ? ` style="--stagger-delay:${staggerIdx * 45}ms"` : "";
     const readClass = isRead ? " is-read" : "";
 
+    const bodyHTML = `
+      <div class="story-meta">
+        <span>${escapeHTML(cat)}</span>
+        <span class="dot-sep">·</span>
+        <span class="time">${escapeHTML(rel)}</span>
+        ${blindspotTag}
+      </div>
+      <h2 class="story-headline">${escapeHTML(story.title)}</h2>
+      ${story.summary ? `<p class="story-summary">${escapeHTML(story.summary)}</p>` : ""}
+      <div class="story-footer">
+        <span>${escapeHTML(story.leadSource?.name || "")}</span>
+        ${biasIndicator}
+      </div>
+    `;
+
+    if (isHero) {
+      return `
+        <article class="story-card hero${readClass}${enterClass}"${enterStyle} data-story-id="${escapeHTML(story.id)}">
+          ${renderHeroImageHTML(story.imageUrl)}
+          <div class="story-hero-text">
+            ${bodyHTML}
+          </div>
+        </article>
+      `;
+    }
+
+    const hasThumb = showThumb && story.imageUrl && story.imageUrl.startsWith("https://");
+    const thumbHTML = hasThumb
+      ? `<div class="story-thumb-wrap"><img src="${escapeHTML(story.imageUrl)}" alt="" loading="lazy" onerror="this.parentElement.remove()" onload="if(this.naturalWidth && this.naturalWidth < 260){ this.parentElement.remove(); } else { this.classList.add('is-loaded'); }" /></div>`
+      : "";
+
     return `
-      <article class="story-card ${isHero ? "hero" : ""}${readClass}${enterClass}"${enterStyle} data-story-id="${escapeHTML(story.id)}">
-        ${isHero ? renderHeroImageHTML(story.imageUrl) : ""}
-        <div class="story-meta">
-          <span>${escapeHTML(cat)}</span>
-          <span class="dot-sep">·</span>
-          <span class="time">${escapeHTML(rel)}</span>
-          ${blindspotTag}
-        </div>
-        <h2 class="story-headline">${escapeHTML(story.title)}</h2>
-        ${story.summary ? `<p class="story-summary">${escapeHTML(story.summary)}</p>` : ""}
-        <div class="story-footer">
-          <span>${escapeHTML(story.leadSource?.name || "")}</span>
-          ${biasIndicator}
+      <article class="story-card${readClass}${enterClass}"${enterStyle} data-story-id="${escapeHTML(story.id)}">
+        <div class="${hasThumb ? "story-row-with-thumb" : ""}">
+          <div class="${hasThumb ? "story-row-text" : ""}">
+            ${bodyHTML}
+          </div>
+          ${thumbHTML}
         </div>
       </article>
     `;
@@ -2428,7 +2452,9 @@
     }
 
     container.innerHTML = stories.map((story, idx) => {
-      const card = renderStoryCardHTML(story, allowHero && idx === 0, animateStagger ? idx : -1);
+      const isHero = allowHero && idx === 0;
+      const showThumb = allowHero && idx >= 1 && idx <= 4;
+      const card = renderStoryCardHTML(story, isHero, animateStagger ? idx : -1, showThumb);
       const divider = idx < stories.length - 1 ? `<div class="story-divider"></div>` : "";
       return card + divider;
     }).join("");
@@ -2623,6 +2649,19 @@
       state.hasAnimatedInitialFeed = true;
       state.animateNextTodayList = false;
     }
+
+    const colophon = document.getElementById("today-colophon");
+    if (colophon) {
+      colophon.innerHTML = `
+        <div class="editorial-colophon-brand">Sift</div>
+        <div class="editorial-colophon-meta">${escapeHTML(tr("Independent, ad-free edition · 95 French & international newsrooms", "Édition indépendante, sans publicité · 95 rédactions françaises et internationales"))}</div>
+        <div class="editorial-colophon-links">
+          <button type="button" data-colophon-guide="1">${escapeHTML(tr("Methodology", "Méthodologie"))}</button>
+          <span>·</span>
+          <button type="button" data-colophon-feedback="1">${escapeHTML(tr("Report an issue", "Signaler une erreur"))}</button>
+        </div>
+      `;
+    }
   }
 
   function renderSaved() {
@@ -2633,7 +2672,7 @@
     const rShare = total ? Math.max(0, 100 - lShare - cShare) : 0;
 
     document.getElementById("reading-balance-card").innerHTML = `
-      <div class="surface-card">
+      <div class="editorial-balance-box">
         <div class="card-head-row">
           <span class="section-title">${escapeHTML(tr("YOUR READING BALANCE", "VOTRE DIÈTE MÉDIA"))}</span>
           ${total > 0 ? `<button id="reset-balance-btn" class="text-link-btn">${escapeHTML(tr("Reset", "Réinitialiser"))}</button>` : ""}
@@ -2851,7 +2890,7 @@
     ];
     const searchPills = document.getElementById("search-pills");
     searchPills.innerHTML = angles.map((a) => `
-      <button class="pill-btn ${state.searchAngle === a.key ? "active" : ""}" data-angle="${a.key}">${escapeHTML(a.label)}</button>
+      <button class="filter-tab search-angle-tab ${state.searchAngle === a.key ? "active" : ""}" data-angle="${a.key}">${escapeHTML(a.label)}</button>
     `).join("");
 
     const trimmedQ = state.searchQuery.trim();
@@ -3251,6 +3290,8 @@
 
     const overlay = document.getElementById("story-detail");
     const container = document.getElementById("detail-scroll");
+    const progressBar = document.getElementById("detail-progress-bar");
+    if (progressBar) progressBar.style.width = "0%";
     const articles = story.articles || [];
     const lead = articles[0] || null;
     const paragraphs = (story.resume && story.resume.length)
@@ -3524,11 +3565,12 @@
               const c = art.source?.country || inferCountry(art.source?.domain, art.source?.name, story.region);
               const artPaywalled = isArticlePaywalled(art);
               const artAccess = getArticleAccess(art);
-              const accessPillHTML = artPaywalled
-                ? `<span class="access-pill paywall">${escapeHTML(tr("PAYWALL", "ABONNÉS"))}</span>`
+              const accessLabel = artPaywalled
+                ? tr("Subscriber", "Abonnés")
                 : (artAccess === "metered"
-                  ? `<span class="access-pill metered">${escapeHTML(tr("METERED", "LIMITÉ"))}</span>`
-                  : `<span class="access-pill free">${escapeHTML(tr("FREE", "GRATUIT"))}</span>`);
+                  ? tr("Metered", "Limité")
+                  : tr("Free", "Accès libre"));
+              const accessPillHTML = `<span class="source-access-note">· ${escapeHTML(accessLabel)}</span>`;
               return `
               <a class="source-row" href="${escapeHTML(art.url)}" target="_blank" rel="noopener" data-read-bias="${escapeHTML(art.source?.bias || "center")}">
                 <div style="min-width:0;flex:1;">
@@ -6138,7 +6180,26 @@
       }
     });
 
+    const detailScrollEl = document.getElementById("detail-scroll");
+    if (detailScrollEl) {
+      detailScrollEl.addEventListener("scroll", () => {
+        const bar = document.getElementById("detail-progress-bar");
+        if (!bar) return;
+        const maxScroll = detailScrollEl.scrollHeight - detailScrollEl.clientHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (detailScrollEl.scrollTop / maxScroll) * 100)) : 0;
+        bar.style.width = `${pct.toFixed(1)}%`;
+      }, { passive: true });
+    }
+
     document.body.addEventListener("click", async (e) => {
+      if (e.target.closest("[data-colophon-guide]")) {
+        openBiasGuide(null);
+        return;
+      }
+      if (e.target.closest("[data-colophon-feedback]")) {
+        openFeedbackModal(null);
+        return;
+      }
       const startTour = e.target.closest("#welcome-start-tour");
       if (startTour) {
         state.showWelcomeBanner = false;

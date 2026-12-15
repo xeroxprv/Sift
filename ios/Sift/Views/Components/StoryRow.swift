@@ -5,6 +5,7 @@ struct StoryRow: View {
     let showBias: Bool
     var isHero: Bool = false
     var isRead: Bool = false
+    var showThumbnail: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: isHero ? 10 : 8) {
@@ -48,46 +49,44 @@ struct StoryRow: View {
                 Spacer(minLength: 6)
 
                 if isRead {
-                    HStack(spacing: 3) {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 8, weight: .bold))
-                        Text("READ")
-                            .font(.system(size: 9.5, weight: .semibold))
-                            .tracking(0.75)
-                    }
-                    .foregroundStyle(EditorialTheme.secondaryInk)
-                    .padding(.horizontal, 7)
-                    .padding(.vertical, 2.5)
-                    .background(EditorialTheme.elevatedSurface)
-                    .clipShape(Capsule())
-                    .overlay(
-                        Capsule()
-                            .stroke(EditorialTheme.secondaryInk.opacity(0.28), lineWidth: 0.6)
-                    )
-                    .fixedSize()
-                    .layoutPriority(3)
+                    Text("LU")
+                        .font(.system(size: 9.5, weight: .semibold))
+                        .tracking(0.8)
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                        .fixedSize()
+                        .layoutPriority(3)
                 }
             }
 
-            Text(story.title)
-                .font(isHero ? EditorialTheme.heroHeadline() : EditorialTheme.cardHeadline())
-                .tracking(isHero ? -0.2 : -0.1)
-                .foregroundStyle(EditorialTheme.ink.opacity(isRead ? 0.62 : 1.0))
-                .lineSpacing(isHero ? 2.5 : 2)
-                .lineLimit(isHero ? 4 : 3)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(story.title)
+                        .font(isHero ? EditorialTheme.heroHeadline() : EditorialTheme.cardHeadline())
+                        .tracking(isHero ? -0.25 : -0.1)
+                        .foregroundStyle(EditorialTheme.ink.opacity(isRead ? 0.62 : 1.0))
+                        .lineSpacing(isHero ? 2.5 : 2)
+                        .lineLimit(isHero ? 4 : 3)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
 
-            if !story.summary.isEmpty {
-                Text(story.summary)
-                    .font(EditorialTheme.summaryCopy())
-                    .foregroundStyle(EditorialTheme.secondaryInk.opacity(isRead ? 0.68 : 1.0))
-                    .lineSpacing(2.8)
-                    .lineLimit(isHero ? 3 : 2)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if !story.summary.isEmpty {
+                        Text(story.summary)
+                            .font(EditorialTheme.summaryCopy())
+                            .foregroundStyle(EditorialTheme.secondaryInk.opacity(isRead ? 0.68 : 1.0))
+                            .lineSpacing(2.8)
+                            .lineLimit(isHero ? 3 : 2)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+
+                if !isHero && showThumbnail, let imageString = story.imageUrl, let url = URL(string: imageString) {
+                    StoryHeroImage(url: url, height: 64, cornerRadius: 2)
+                        .frame(width: 86)
+                        .opacity(isRead ? 0.78 : 1.0)
+                }
             }
 
             footerLine
@@ -134,7 +133,7 @@ struct StoryHeroImage: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let url: URL
     var height: CGFloat = 204
-    var cornerRadius: CGFloat = 10
+    var cornerRadius: CGFloat = 2
 
     @State private var loadedImage: UIImage?
     @State private var isLoading = true

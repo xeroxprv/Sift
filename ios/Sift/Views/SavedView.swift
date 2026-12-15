@@ -7,16 +7,37 @@ struct SavedView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                        Text(store.t("Saved", "Enregistrés"))
-                            .font(EditorialTheme.mastheadTitle())
-                            .foregroundStyle(EditorialTheme.ink)
-                            .padding(.horizontal, 20)
-                            .padding(.top, 16)
-                            .padding(.bottom, 14)
+                        VStack(spacing: 0) {
+                            Rectangle()
+                                .fill(EditorialTheme.ink)
+                                .frame(height: 1.5)
+                            Text(store.t("READING LIST", "LISTE DE LECTURE"))
+                                .font(.system(size: 10.5, weight: .semibold))
+                                .tracking(1.2)
+                                .foregroundStyle(EditorialTheme.secondaryInk)
+                                .padding(.top, 9)
+                            Text(store.t("Saved", "Enregistrés"))
+                                .font(.system(size: 34, weight: .bold, design: .serif))
+                                .tracking(-0.6)
+                                .foregroundStyle(EditorialTheme.ink)
+                                .padding(.top, 2)
+                                .padding(.bottom, 10)
+                            Rectangle()
+                                .fill(EditorialTheme.ink)
+                                .frame(height: 1.25)
+                            Rectangle()
+                                .fill(EditorialTheme.hairline)
+                                .frame(height: 0.5)
+                                .padding(.top, 2.5)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.horizontal, 20)
+                        .padding(.top, 10)
+                        .padding(.bottom, 14)
 
                         readingBalanceCard
                             .padding(.horizontal, 20)
-                            .padding(.bottom, 18)
+                            .padding(.bottom, 14)
 
                         Divider()
                             .overlay(EditorialTheme.hairline)
@@ -110,12 +131,12 @@ struct SavedView: View {
                     .foregroundStyle(EditorialTheme.tertiaryInk)
             }
         }
-        .padding(14)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-        )
+        .padding(.vertical, 12)
+        .overlay(alignment: .top) {
+            Rectangle().fill(EditorialTheme.ink).frame(height: 1.5)
+        }
+        .overlay(alignment: .bottom) {
+            Divider().overlay(EditorialTheme.hairline)
+        }
     }
 }

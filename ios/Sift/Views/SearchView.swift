@@ -110,58 +110,78 @@ struct SearchView: View {
         NavigationStack(path: $navigationPath) {
             VStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Search")
-                        .font(EditorialTheme.mastheadTitle())
-                        .foregroundStyle(EditorialTheme.ink)
-
-                    HStack(spacing: 8) {
-                        Image(systemName: "magnifyingglass")
-                            .font(.system(size: 14))
-                            .foregroundStyle(EditorialTheme.tertiaryInk)
-
-                        TextField("Any topic, headline, or outlet", text: $query)
-                            .font(EditorialTheme.bodyCopy())
+                    VStack(spacing: 0) {
+                        Rectangle()
+                            .fill(EditorialTheme.ink)
+                            .frame(height: 1.5)
+                        Text(store.t("ARCHIVE & LIVE PRESS", "ARCHIVES & PRESSE EN DIRECT"))
+                            .font(.system(size: 10.5, weight: .semibold))
+                            .tracking(1.2)
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                            .padding(.top, 9)
+                        Text(store.t("Search", "Recherche"))
+                            .font(.system(size: 34, weight: .bold, design: .serif))
+                            .tracking(-0.6)
                             .foregroundStyle(EditorialTheme.ink)
-                            .autocorrectionDisabled()
-                            .submitLabel(.search)
-                            .onSubmit {
-                                triggerLiveSearch()
-                            }
+                            .padding(.top, 2)
+                            .padding(.bottom, 10)
+                        Rectangle()
+                            .fill(EditorialTheme.ink)
+                            .frame(height: 1.25)
+                        Rectangle()
+                            .fill(EditorialTheme.hairline)
+                            .frame(height: 0.5)
+                            .padding(.top, 2.5)
+                    }
+                    .frame(maxWidth: .infinity)
 
-                        if !query.isEmpty {
-                            Button {
-                                query = ""
-                                liveSearchError = nil
-                            } label: {
-                                Image(systemName: "xmark.circle.fill")
-                                    .font(.system(size: 14))
-                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                    VStack(spacing: 6) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "magnifyingglass")
+                                .font(.system(size: 14))
+                                .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                            TextField("Any topic, headline, or outlet", text: $query)
+                                .font(EditorialTheme.bodyCopy())
+                                .foregroundStyle(EditorialTheme.ink)
+                                .autocorrectionDisabled()
+                                .submitLabel(.search)
+                                .onSubmit {
+                                    triggerLiveSearch()
+                                }
+
+                            if !query.isEmpty {
+                                Button {
+                                    query = ""
+                                    liveSearchError = nil
+                                } label: {
+                                    Image(systemName: "xmark.circle.fill")
+                                        .font(.system(size: 14))
+                                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                                }
                             }
                         }
+                        Rectangle()
+                            .fill(EditorialTheme.hairline)
+                            .frame(height: 0.75)
                     }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
-                    .background(EditorialTheme.elevatedSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-                    )
+                    .padding(.vertical, 4)
 
                     ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
+                        HStack(spacing: 18) {
                             ForEach(AngleFilter.allCases) { angle in
                                 let active = selectedAngle == angle
                                 Button {
                                     selectedAngle = angle
                                 } label: {
-                                    Text(angle.rawValue)
-                                        .font(.system(size: 12, weight: active ? .semibold : .medium))
-                                        .foregroundStyle(active ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
-                                        .padding(.horizontal, 12)
-                                        .padding(.vertical, 6)
-                                        .background(active ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
-                                        .clipShape(Capsule())
+                                    VStack(spacing: 4) {
+                                        Text(angle.rawValue)
+                                            .font(.system(size: 13.5, weight: active ? .semibold : .regular))
+                                            .foregroundStyle(active ? EditorialTheme.ink : EditorialTheme.secondaryInk)
+                                        Rectangle()
+                                            .fill(active ? EditorialTheme.ink : Color.clear)
+                                            .frame(height: 1.5)
+                                    }
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -169,8 +189,8 @@ struct SearchView: View {
                     }
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 16)
-                .padding(.bottom, 12)
+                .padding(.top, 10)
+                .padding(.bottom, 6)
 
                 Divider()
                     .overlay(EditorialTheme.hairline)

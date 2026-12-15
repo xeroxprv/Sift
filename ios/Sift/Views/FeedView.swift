@@ -79,7 +79,8 @@ struct FeedView: View {
                                         story: story,
                                         showBias: store.showBiasInFeed,
                                         isHero: index == 0 && store.selectedFilter == .all,
-                                        isRead: store.isRead(story)
+                                        isRead: store.isRead(story),
+                                        showThumbnail: (index >= 1 && index <= 4) && store.selectedFilter == .all
                                     )
                                     .padding(.horizontal, 20)
                                 }
@@ -110,6 +111,23 @@ struct FeedView: View {
                                         .padding(.horizontal, 20)
                                 }
                             }
+
+                            VStack(spacing: 4) {
+                                Rectangle()
+                                    .fill(EditorialTheme.ink)
+                                    .frame(height: 1.25)
+                                    .padding(.bottom, 10)
+                                Text("Sift")
+                                    .font(.system(size: 18, weight: .bold, design: .serif))
+                                    .foregroundStyle(EditorialTheme.ink)
+                                Text(store.t("Independent, ad-free edition · 95 newsrooms", "Édition indépendante, sans publicité · 95 rédactions"))
+                                    .font(.system(size: 11.5))
+                                    .foregroundStyle(EditorialTheme.secondaryInk)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.horizontal, 20)
+                            .padding(.top, 20)
+                            .padding(.bottom, 8)
                         }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
