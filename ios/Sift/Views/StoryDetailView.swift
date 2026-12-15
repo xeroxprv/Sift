@@ -417,29 +417,25 @@ struct StoryDetailView: View {
                     }
                 }
 
-                HStack(spacing: 5.5) {
-                    Image(systemName: effectiveBriefIsFullText ? "checkmark.circle.fill" : "lock.fill")
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(statusTint)
+                if effectiveBriefIsFullText {
+                    Text(effectiveBriefSourceName)
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                } else {
+                    HStack(spacing: 5) {
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(statusTint)
 
-                    Text(
-                        effectiveBriefIsFullText
-                            ? store.t("Real text · \(effectiveBriefSourceName)", "Texte intégral · \(effectiveBriefSourceName)")
-                            : store.t("Public excerpt · \(effectiveBriefSourceName) · Paywall", "Extrait public · \(effectiveBriefSourceName) · Abonnés")
-                    )
-                    .font(.system(size: 11.5, weight: .medium))
-                    .foregroundStyle(EditorialTheme.secondaryInk)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
+                        Text("\(effectiveBriefSourceName) · \(store.t("Paywall", "Abonnés"))")
+                            .font(.system(size: 11.5, weight: .medium))
+                            .foregroundStyle(EditorialTheme.secondaryInk)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                    }
                 }
-                .padding(.horizontal, 9)
-                .padding(.vertical, 4.5)
-                .background(statusTint.opacity(0.08))
-                .clipShape(Capsule())
-                .overlay(
-                    Capsule()
-                        .stroke(statusTint.opacity(0.18), lineWidth: 0.5)
-                )
             }
 
             if !displayedParagraphs.isEmpty {

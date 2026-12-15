@@ -318,7 +318,7 @@ private struct RealTextPreview: View {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(freeGreen)
-                Text("Real full text · The Conversation")
+                Text("The Conversation")
                     .font(.system(size: 11.5, weight: .semibold))
                     .foregroundStyle(EditorialTheme.ink)
                     .lineLimit(1)

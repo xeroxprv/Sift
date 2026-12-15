@@ -61,6 +61,9 @@ USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36
 FEED_TIMEOUT_SECONDS = 8
 MAX_ARTICLE_AGE_HOURS = 48
 MAX_OUTPUT_STORIES = 80
+FR_TARGET_SLOTS = 50
+GLOBAL_TARGET_SLOTS = 30
+FR_DOMESTIC_FLOOR = 36
 
 DEFAULT_GEMINI_MODEL = (
     os.environ.get("SIFT_GEMINI_MODEL", "gemini-3.1-flash-lite").strip()
@@ -325,6 +328,8 @@ class RawArticle:
     region: str
     gnews_cluster_id: str | None = None
     gnews_is_lead: bool = False
+    is_une: bool = False
+    une_rank: int | None = None
     rss_paragraphs: list[str] = field(default_factory=list)
     rss_paywall_cue: bool = False
 
@@ -519,13 +524,16 @@ def fetch_single_feed(source: dict[str, Any], now: datetime) -> tuple[str, list[
         "access": source.get("access") or infer_access(source.get("domain", ""), source.get("name", "")),
     }
 
-    for entry in parsed.entries[:30]:
+    is_une_source = bool(source.get("isUne"))
+    for entry_idx, entry in enumerate(parsed.entries[:30]):
         title = clean_html(entry.get("title"))
         link = (entry.get("link") or "").strip()
         if not title or not link.startswith("http"):
             continue
 
         published_dt = parse_entry_datetime(entry) or now
+        if published_dt > now + timedelta(minutes=30):
+            published_dt = now
         if published_dt < cutoff:
             continue
 
@@ -578,6 +586,8 @@ def fetch_single_feed(source: dict[str, Any], now: datetime) -> tuple[str, list[
                 source=source_summary,
                 category=source["category"],
                 region=source["region"],
+                is_une=is_une_source and entry_idx < 10,
+                une_rank=(entry_idx + 1) if (is_une_source and entry_idx < 10) else None,
                 rss_paragraphs=rss_paragraphs,
                 rss_paywall_cue=rss_paywall_cue,
             )
@@ -761,6 +771,8 @@ def fetch_google_news_cluster_feed(
 
     for entry in parsed.entries[:40]:
         published_dt = parse_entry_datetime(entry) or now
+        if published_dt > now + timedelta(minutes=30):
+            published_dt = now
         if published_dt < cutoff:
             continue
 
@@ -835,6 +847,14 @@ def deduplicate_articles(articles: list[RawArticle]) -> list[RawArticle]:
             if existing.gnews_cluster_id is None and art.gnews_cluster_id is not None:
                 existing.gnews_cluster_id = art.gnews_cluster_id
                 existing.gnews_is_lead = existing.gnews_is_lead or art.gnews_is_lead
+            if art.is_une:
+                existing.is_une = True
+                if art.une_rank is not None:
+                    existing.une_rank = (
+                        art.une_rank
+                        if existing.une_rank is None
+                        else min(existing.une_rank, art.une_rank)
+                    )
             continue
         seen_urls.add(art.url)
         if norm_title:
@@ -1993,6 +2013,7 @@ def declutter_stories_with_free_ai(
             "id": s["id"],
             "r": s["region"],
             "s": s["biasBreakdown"]["totalSources"],
+            "fp": bool(s.get("isFrontPage")),
             "t": (s["title"] or "")[:115],
         }
         for s in unseen_stories
@@ -2004,6 +2025,7 @@ def declutter_stories_with_free_ai(
         '2) Celebrity/influencer gossip, TV/movie/album promos, horoscopes, quizzes, lotteries\n'
         '3) Trivial clickbait, lifestyle tips ("why rubbing eyes is bad"), animal oddities, or disguised shopping/price-comparison promos\n'
         '4) Redundant duplicate of a higher-source (`s`) cluster in the SAME region (`r`) covering the exact same event.\n'
+        'Do NOT drop serious national/international front-page stories (fp=true) covering politics, justice, diplomacy, economy, or public controversy; only drop fp=true items if they are pure sports scores, celebrity gossip, or exact duplicates.\n'
         'Keep all substantive politics, geopolitics, economy, business, tech, science, society, and major world events.\n\n'
         f'Candidates:\n{json.dumps(compact, ensure_ascii=False, separators=(",", ":"))}'
     )
@@ -3517,11 +3539,12 @@ def build_story_timelines(
             archive_entries = []
 
     cutoff_14d = now - timedelta(days=14)
+    max_future = now + timedelta(hours=2)
     fresh_archive: list[dict[str, Any]] = []
     for entry in archive_entries:
         try:
             dt = datetime.strptime(entry["publishedAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-            if dt >= cutoff_14d:
+            if cutoff_14d <= dt <= max_future:
                 entry["_dt"] = dt
                 entry["_toks"] = _tokens_for_resume(entry.get("title", ""))
                 fresh_archive.append(entry)
@@ -3591,39 +3614,149 @@ def build_story_timelines(
         else:
             story["timeline"] = None
 
-    # Update rolling archive
-    seen_titles: set[str] = set()
-    updated_archive: list[dict[str, Any]] = []
+
+def update_rolling_archive(
+    stories: list[dict[str, Any]],
+    archive_path: Path,
+    now: datetime,
+) -> None:
+    archive_entries: list[dict[str, Any]] = []
+    if archive_path.exists():
+        try:
+            loaded = json.loads(archive_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                archive_entries = loaded
+        except Exception:
+            archive_entries = []
+
+    cutoff_14d = now - timedelta(days=14)
+    max_future = now + timedelta(hours=2)
+    fresh_archive: list[dict[str, Any]] = []
+    for entry in archive_entries:
+        if not isinstance(entry, dict) or not entry.get("title") or not entry.get("publishedAt"):
+            continue
+        try:
+            dt = datetime.strptime(entry["publishedAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            if cutoff_14d <= dt <= max_future:
+                entry["_dt"] = dt
+                fresh_archive.append(entry)
+        except Exception:
+            continue
+
+    candidates: list[tuple[datetime, dict[str, Any]]] = []
     for story in stories:
-        norm_t = re.sub(r"[^a-z0-9à-ÿ]+", " ", story["title"].lower()).strip()
-        if norm_t and norm_t not in seen_titles:
-            seen_titles.add(norm_t)
-            updated_archive.append({
+        try:
+            sdt = datetime.strptime(story["publishedAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except Exception:
+            sdt = now
+        if sdt > max_future:
+            sdt = now
+        if sdt < cutoff_14d:
+            continue
+        bb = story.get("biasBreakdown") or {}
+        lead = story.get("leadSource") or {}
+        arts = story.get("articles") or []
+        compact_sources = [
+            {
+                "t": (a.get("title") or "")[:140],
+                "o": (a.get("source") or {}).get("name", ""),
+                "b": (a.get("source") or {}).get("bias", "center"),
+                "u": a.get("url", ""),
+            }
+            for a in arts[:4]
+            if isinstance(a, dict) and a.get("url")
+        ]
+        lead_url = arts[0]["url"] if arts and isinstance(arts[0], dict) and arts[0].get("url") else ""
+        candidates.append((
+            sdt,
+            {
                 "id": story["id"],
                 "title": story["title"],
-                "publishedAt": story["publishedAt"],
-                "outlet": story["leadSource"]["name"],
-                "region": story["region"],
-                "url": (story["articles"][0]["url"] if story.get("articles") else ""),
-            })
+                "summary": (story.get("summary") or "")[:220],
+                "tldr": (story.get("tldr") or "")[:280],
+                "publishedAt": sdt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "category": story.get("category", "world"),
+                "region": story.get("region", "global"),
+                "outlet": lead.get("name", ""),
+                "bias": lead.get("bias", "center"),
+                "totalSources": int(bb.get("totalSources") or len(arts) or 1),
+                "leftShare": int(bb.get("leftShare") or 0),
+                "centerShare": int(bb.get("centerShare") or 0),
+                "rightShare": int(bb.get("rightShare") or 0),
+                "uneCount": int(story.get("uneCount") or 0),
+                "url": lead_url,
+                "sources": compact_sources,
+            },
+        ))
 
     for arch in sorted(fresh_archive, key=lambda e: e["_dt"], reverse=True):
-        norm_t = re.sub(r"[^a-z0-9à-ÿ]+", " ", arch.get("title", "").lower()).strip()
-        if norm_t and norm_t not in seen_titles:
-            seen_titles.add(norm_t)
-            updated_archive.append({
-                "id": arch.get("id", ""),
-                "title": arch["title"],
-                "publishedAt": arch["publishedAt"],
-                "outlet": arch.get("outlet"),
-                "region": arch.get("region", "global"),
-                "url": arch.get("url", ""),
-            })
-        if len(updated_archive) >= 500:
+        dt = arch.pop("_dt")
+        cleaned = {
+            "id": arch.get("id", ""),
+            "title": arch["title"],
+            "publishedAt": arch["publishedAt"],
+            "outlet": arch.get("outlet") or "",
+            "region": arch.get("region", "global"),
+            "url": arch.get("url", ""),
+        }
+        for opt_key in (
+            "summary", "tldr", "category", "bias",
+            "totalSources", "leftShare", "centerShare", "rightShare",
+            "uneCount", "sources",
+        ):
+            if opt_key in arch and arch[opt_key] not in (None, "", []):
+                cleaned[opt_key] = arch[opt_key]
+        candidates.append((dt, cleaned))
+
+    updated_archive: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    seen_urls: set[str] = set()
+    seen_titles: set[str] = set()
+    kept_sigs: list[tuple[datetime, str, set[str]]] = []
+
+    for dt, entry in candidates:
+        eid = str(entry.get("id") or "").strip()
+        eurl = str(entry.get("url") or "").strip()
+        norm_t = re.sub(r"[^a-z0-9à-ÿ]+", " ", entry["title"].lower()).strip()
+        if not norm_t:
+            continue
+        if eid and eid in seen_ids:
+            continue
+        if eurl and "news.google.com" not in eurl and eurl in seen_urls:
+            continue
+        if norm_t in seen_titles:
+            continue
+
+        toks = _tokens_for_resume(entry["title"])
+        reg = entry.get("region", "global")
+        is_near_dup = False
+        if len(toks) >= 3:
+            for kdt, kreg, ktoks in kept_sigs:
+                if kreg != reg:
+                    continue
+                if abs((kdt - dt).total_seconds()) > 36 * 3600:
+                    continue
+                inter = len(toks & ktoks)
+                union = len(toks | ktoks)
+                if inter >= 3 and union > 0 and (inter / union) >= 0.62:
+                    is_near_dup = True
+                    break
+        if is_near_dup:
+            continue
+
+        if eid:
+            seen_ids.add(eid)
+        if eurl and "news.google.com" not in eurl:
+            seen_urls.add(eurl)
+        seen_titles.add(norm_t)
+        kept_sigs.append((dt, reg, toks))
+        updated_archive.append(entry)
+        if len(updated_archive) >= 1200:
             break
 
     archive_path.parent.mkdir(parents=True, exist_ok=True)
-    archive_path.write_text(json.dumps(updated_archive, indent=2, ensure_ascii=False), encoding="utf-8")
+    archive_path.write_text(json.dumps(updated_archive, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    print(f"[info] Updated rolling 14d archive: {len(updated_archive)} unique stories ({archive_path.stat().st_size // 1024} KB)")
 
 
 def build_stories(
@@ -3705,11 +3838,33 @@ def build_stories(
             multi_boost = 3.2
         else:
             multi_boost = 0.25
+
+        une_outlets = {
+            a.source["name"]
+            for a in sorted_cluster
+            if a.is_une and (a.une_rank is not None and a.une_rank <= 10)
+        }
+        une_count = len(une_outlets)
+        has_top5_une = any(a.is_une and a.une_rank is not None and a.une_rank <= 5 for a in sorted_cluster)
+        is_front_page = une_count >= 2
+        if une_count >= 4:
+            une_boost = 2.15
+        elif une_count == 3:
+            une_boost = 1.85
+        elif une_count == 2:
+            une_boost = 1.50
+        elif has_top5_une:
+            une_boost = 1.22
+        else:
+            une_boost = 1.0
+
+        decay_hours = 24.0 if is_front_page else 14.0
         rank_score = (
-            math.exp(-age_hours / 14.0)
+            math.exp(-age_hours / decay_hours)
             * (1.0 + 0.35 * math.log2(max(1, total_src)))
             * open_boost
             * multi_boost
+            * une_boost
         )
 
         stories.append(
@@ -3732,6 +3887,8 @@ def build_stories(
                 "articles": articles_json,
                 "biasBreakdown": breakdown,
                 "perspective": perspective,
+                "uneCount": une_count,
+                "isFrontPage": is_front_page,
                 "visionComparison": None,
                 "timeline": None,
                 "framingComparison": None,
@@ -3765,35 +3922,55 @@ def build_stories(
             if suppressed:
                 stories = [s for idx, s in enumerate(stories) if idx not in suppressed]
 
-    # Prioritize multi-source (>=2 sources) clusters; emit ~104 candidates so free AI declutter can prune noise before trimming to 80.
-    candidate_cap = MAX_OUTPUT_STORIES + 24
-    trimmed: list[dict[str, Any]] = []
-    single_fallbacks: list[dict[str, Any]] = []
-    region_counts: Counter[str] = Counter()
-    deferred: list[dict[str, Any]] = []
-    max_cand_per_region = candidate_cap // 2 + 2
+    # Prioritize multi-source (>=2 sources) clusters; reserve 66 FR (incl. >=44 domestic France) + 42 Global candidates
+    # so free AI declutter can prune noise before trimming to 50 FR / 30 Global = 80.
+    candidate_cap = MAX_OUTPUT_STORIES + 28
+    fr_cand_cap = FR_TARGET_SLOTS + 16
+    global_cand_cap = GLOBAL_TARGET_SLOTS + 12
+    fr_domestic_cand_floor = FR_DOMESTIC_FLOOR + 8
 
-    for s in stories:
+    trimmed: list[dict[str, Any]] = []
+    used_ids: set[str] = set()
+    multi_pool = [s for s in stories if s["biasBreakdown"]["totalSources"] >= 2]
+    single_fallbacks = [s for s in stories if s["biasBreakdown"]["totalSources"] < 2]
+
+    # 1. Guarantee French domestic/national front-page & political candidates first
+    fr_count = 0
+    for s in multi_pool:
+        if fr_count >= fr_domestic_cand_floor or len(trimmed) >= candidate_cap:
+            break
+        if s["region"] == "fr" and s.get("category") == "france":
+            trimmed.append(s)
+            used_ids.add(s["id"])
+            fr_count += 1
+
+    # 2. Fill remaining FR & Global candidate quotas in score order
+    region_counts: Counter[str] = Counter({"fr": fr_count, "global": 0})
+    deferred: list[dict[str, Any]] = []
+    for s in multi_pool:
+        if s["id"] in used_ids:
+            continue
         if len(trimmed) >= candidate_cap:
             break
-        if s["biasBreakdown"]["totalSources"] < 2:
-            single_fallbacks.append(s)
-            continue
         reg = s["region"]
-        if region_counts[reg] >= max_cand_per_region:
+        cap = fr_cand_cap if reg == "fr" else global_cand_cap
+        if region_counts[reg] >= cap:
             deferred.append(s)
             continue
         region_counts[reg] += 1
         trimmed.append(s)
+        used_ids.add(s["id"])
 
     if len(trimmed) < candidate_cap:
         for s in deferred + single_fallbacks:
+            if s["id"] in used_ids:
+                continue
             if len(trimmed) >= candidate_cap:
                 break
             trimmed.append(s)
+            used_ids.add(s["id"])
 
-    for s in trimmed:
-        s.pop("_score", None)
+    trimmed.sort(key=lambda s: s["_score"], reverse=True)
     return trimmed, rss_data_by_article_id
 
 
@@ -3954,25 +4131,47 @@ def main() -> int:
 
     stories, rss_data_by_article_id = build_stories(clusters, now)
     declutter_stories_with_free_ai(stories, approved_urls)
-    # Trim cleanly to MAX_OUTPUT_STORIES balanced across FR and Global before scraping HTML
+    # Trim cleanly to 50 FR (with >=36 strict France domestic floor) + 30 Global = 80 before scraping HTML
     if len(stories) > MAX_OUTPUT_STORIES:
-        balanced: list[dict[str, Any]] = []
-        overflow: list[dict[str, Any]] = []
-        reg_c: Counter[str] = Counter()
-        per_reg_cap = MAX_OUTPUT_STORIES // 2 + 2
+        selected: list[dict[str, Any]] = []
+        selected_ids: set[str] = set()
+        fr_dom_count = 0
         for s in stories:
-            if len(balanced) >= MAX_OUTPUT_STORIES:
+            if fr_dom_count >= FR_DOMESTIC_FLOOR or len(selected) >= MAX_OUTPUT_STORIES:
                 break
-            if reg_c[s["region"]] >= per_reg_cap:
+            if s["region"] == "fr" and s.get("category") == "france":
+                selected.append(s)
+                selected_ids.add(s["id"])
+                fr_dom_count += 1
+
+        reg_c: Counter[str] = Counter({"fr": fr_dom_count, "global": 0})
+        overflow: list[dict[str, Any]] = []
+        for s in stories:
+            if s["id"] in selected_ids:
+                continue
+            if len(selected) >= MAX_OUTPUT_STORIES:
+                break
+            reg = s["region"]
+            cap = FR_TARGET_SLOTS if reg == "fr" else GLOBAL_TARGET_SLOTS
+            if reg_c[reg] >= cap:
                 overflow.append(s)
                 continue
-            reg_c[s["region"]] += 1
-            balanced.append(s)
+            reg_c[reg] += 1
+            selected.append(s)
+            selected_ids.add(s["id"])
+
         for s in overflow:
-            if len(balanced) >= MAX_OUTPUT_STORIES:
+            if len(selected) >= MAX_OUTPUT_STORIES:
                 break
-            balanced.append(s)
-        stories = balanced
+            if s["id"] not in selected_ids:
+                selected.append(s)
+                selected_ids.add(s["id"])
+
+        selected.sort(key=lambda s: s.get("_score", 0.0), reverse=True)
+        stories = selected
+
+    for s in stories:
+        s.pop("_score", None)
 
     all_paragraphs_by_story, primary_links_by_story = populate_story_resumes(stories, rss_data_by_article_id)
     verify_story_resumes_with_gemini(stories, all_paragraphs_by_story, prev_stories_by_id)
@@ -4005,6 +4204,7 @@ def main() -> int:
     for story in stories:
         story.pop("_articleExcerpts", None)
     finalize_story_resumes_and_twins(stories)
+    update_rolling_archive(stories, archive_path, now)
 
     models_used = ", ".join(GEMINI_USAGE["models"]) or DEFAULT_GEMINI_MODEL
     rate_in, rate_out = 0.25, 1.50

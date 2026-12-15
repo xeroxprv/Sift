@@ -315,6 +315,155 @@ struct PrimarySourceItem: Codable, Hashable, Identifiable {
     let isDirectLink: Bool
 }
 
+struct ArchiveSourceItem: Codable, Hashable {
+    let t: String?
+    let o: String?
+    let b: String?
+    let u: String?
+}
+
+struct ArchiveStoryItem: Codable, Identifiable, Hashable {
+    var id: String { rawId ?? "\(title)|\(publishedAt)" }
+    let rawId: String?
+    let title: String
+    let summary: String?
+    let tldr: String?
+    let publishedAt: String
+    let category: String?
+    let region: String?
+    let outlet: String?
+    let bias: String?
+    let totalSources: Int?
+    let leftShare: Double?
+    let centerShare: Double?
+    let rightShare: Double?
+    let uneCount: Int?
+    let url: String?
+    let sources: [ArchiveSourceItem]?
+
+    enum CodingKeys: String, CodingKey {
+        case rawId = "id"
+        case title, summary, tldr, publishedAt, category, region
+        case outlet, bias, totalSources, leftShare, centerShare, rightShare
+        case uneCount, url, sources
+    }
+
+    var parsedDate: Date {
+        EditorialDateParser.parse(publishedAt) ?? .distantPast
+    }
+
+    var relativeTime: String {
+        EditorialDateParser.relativeString(from: publishedAt)
+    }
+
+    func toStoryItem() -> StoryItem {
+        let leadBias = BiasRating(rawValue: bias ?? "center") ?? .center
+        let leadName = outlet ?? "Archive"
+        let regionCode = region ?? "global"
+        let mappedArticles: [ArticleItem] = (sources ?? []).enumerated().compactMap { idx, src in
+            guard let srcURL = src.u, !srcURL.isEmpty else { return nil }
+            let srcBias = BiasRating(rawValue: src.b ?? bias ?? "center") ?? leadBias
+            return ArticleItem(
+                id: "\(id)-src-\(idx)",
+                title: src.t ?? title,
+                summary: "",
+                url: srcURL,
+                publishedAt: publishedAt,
+                imageUrl: nil,
+                source: SourceSummary(
+                    id: "arch-src-\(idx)",
+                    name: src.o ?? leadName,
+                    domain: "",
+                    bias: srcBias,
+                    factuality: .mostlyFactual,
+                    ownership: nil,
+                    country: regionCode == "fr" ? "France" : "US",
+                    access: "free"
+                ),
+                isPaywalled: false
+            )
+        }
+        let articles: [ArticleItem]
+        if !mappedArticles.isEmpty {
+            articles = mappedArticles
+        } else if let url, !url.isEmpty {
+            articles = [
+                ArticleItem(
+                    id: "\(id)-src-0",
+                    title: title,
+                    summary: summary ?? "",
+                    url: url,
+                    publishedAt: publishedAt,
+                    imageUrl: nil,
+                    source: SourceSummary(
+                        id: "arch-src-0",
+                        name: leadName,
+                        domain: "",
+                        bias: leadBias,
+                        factuality: .mostlyFactual,
+                        ownership: nil,
+                        country: regionCode == "fr" ? "France" : "US",
+                        access: "free"
+                    ),
+                    isPaywalled: false
+                )
+            ]
+        } else {
+            articles = []
+        }
+
+        let ls = leftShare ?? (leadBias.bucket == .left ? 100 : 0)
+        let cs = centerShare ?? (leadBias.bucket == .center ? 100 : 0)
+        let rs = rightShare ?? (leadBias.bucket == .right ? 100 : 0)
+        let summaryText = (summary?.isEmpty == false ? summary! : (tldr ?? ""))
+        let tldrArr = (tldr?.isEmpty == false) ? [tldr!] : nil
+
+        return StoryItem(
+            id: id,
+            title: title,
+            summary: summaryText,
+            tldr: tldrArr,
+            resume: summaryText.isEmpty ? nil : [summaryText],
+            category: category ?? (regionCode == "fr" ? "france" : "world"),
+            region: regionCode,
+            publishedAt: publishedAt,
+            imageUrl: nil,
+            leadSource: SourceSummary(
+                id: "archive-lead",
+                name: leadName,
+                domain: "",
+                bias: leadBias,
+                factuality: .mostlyFactual,
+                ownership: nil,
+                country: regionCode == "fr" ? "France" : "US",
+                access: "free"
+            ),
+            articles: articles,
+            biasBreakdown: BiasBreakdown(
+                leftCount: 0,
+                centerCount: 0,
+                rightCount: 0,
+                leftShare: ls,
+                centerShare: cs,
+                rightShare: rs,
+                totalSources: totalSources ?? max(1, articles.count),
+                isBlindspot: false,
+                blindspotLabel: nil
+            ),
+            perspective: PerspectiveSummary(
+                neutralOverview: tldr ?? summaryText,
+                leftAngle: nil,
+                centerAngle: nil,
+                rightAngle: nil
+            ),
+            visionComparison: nil,
+            timeline: nil,
+            briefSourceName: leadName,
+            briefIsFullText: true
+        )
+    }
+}
+
 enum ImageURLUpgrader {
     static func upgrade(_ raw: String?) -> String? {
         guard let raw else { return nil }

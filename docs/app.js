@@ -105,6 +105,9 @@
     filter: "All",
     searchQuery: "",
     searchAngle: "All",
+    archiveScope: "all",
+    archiveDays: 14,
+    archiveVisibleCount: 25,
     isGeneratingLive: false,
     liveSearchError: "",
     researchLoadingId: null,
@@ -2311,7 +2314,7 @@
       case "Tech":
         return dedupeCrossRegionForLanguage(regional.filter((s) => (s.category || "").toLowerCase() === state.filter.toLowerCase()));
       case "France":
-        return regional.filter((s) => (s.category || "").toLowerCase() === "france" || s.region === "fr");
+        return regional.filter((s) => (s.category || "").toLowerCase() === "france");
       default:
         return dedupeCrossRegionForLanguage(regional);
     }
@@ -2645,6 +2648,171 @@
     }
   }
 
+  function normalizeSearchText(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
+  function archiveItemId(a) {
+    if (!a) return "";
+    if (a.id) return String(a.id);
+    const base = `${a.title || ""}|${a.publishedAt || ""}`;
+    let h = 0;
+    for (let i = 0; i < base.length; i += 1) {
+      h = ((h << 5) - h + base.charCodeAt(i)) | 0;
+    }
+    return `arch-${Math.abs(h)}`;
+  }
+
+  function formatArchiveDayLabel(iso) {
+    if (!iso) return tr("Earlier", "Plus tôt");
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return tr("Earlier", "Plus tôt");
+    const now = new Date();
+    const todayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+    const yest = new Date(now.getTime() - 86400000);
+    const yestKey = `${yest.getFullYear()}-${yest.getMonth()}-${yest.getDate()}`;
+    const twoDays = new Date(now.getTime() - 2 * 86400000);
+    const twoKey = `${twoDays.getFullYear()}-${twoDays.getMonth()}-${twoDays.getDate()}`;
+    const dtKey = `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`;
+    if (dtKey === todayKey) return tr("Today", "Aujourd’hui");
+    if (dtKey === yestKey) return tr("Yesterday", "Hier");
+    if (dtKey === twoKey) return tr("2 days ago", "Avant-hier");
+    return dt.toLocaleDateString(state.settings?.language === "fr" ? "fr-FR" : "en-US", {
+      weekday: "short",
+      day: "numeric",
+      month: "short"
+    });
+  }
+
+  function archiveEntryToStory(a) {
+    const id = archiveItemId(a);
+    const outletName = a.outlet || "Archive";
+    const bias = a.bias || "center";
+    const srcList = Array.isArray(a.sources) ? a.sources : [];
+    const articles = srcList.length
+      ? srcList.map((s, idx) => ({
+          id: `${id}-src-${idx}`,
+          title: s.t || a.title,
+          summary: "",
+          url: s.u || a.url || "",
+          publishedAt: a.publishedAt,
+          imageUrl: null,
+          source: {
+            id: `arch-src-${idx}`,
+            name: s.o || outletName,
+            domain: "",
+            bias: s.b || bias,
+            factuality: "mostly_factual",
+            country: a.region === "fr" ? "France" : "US",
+            access: "free"
+          },
+          isPaywalled: false
+        })).filter((x) => x.url)
+      : (a.url
+        ? [{
+            id: `${id}-src-0`,
+            title: a.title,
+            summary: a.summary || "",
+            url: a.url,
+            publishedAt: a.publishedAt,
+            imageUrl: null,
+            source: {
+              id: "arch-src-0",
+              name: outletName,
+              domain: "",
+              bias,
+              factuality: "mostly_factual",
+              country: a.region === "fr" ? "France" : "US",
+              access: "free"
+            },
+            isPaywalled: false
+          }]
+        : []);
+    const totalSources = Number(a.totalSources) || Math.max(1, articles.length);
+    const leftShare = Number(a.leftShare) || 0;
+    const centerShare = Number(a.centerShare) || 0;
+    const rightShare = Number(a.rightShare) || 0;
+    const hasShares = (leftShare + centerShare + rightShare) > 0;
+    const bucket = biasBucket(bias);
+    return {
+      id,
+      isArchived: true,
+      title: a.title || "",
+      summary: a.summary || a.tldr || "",
+      tldr: a.tldr ? [a.tldr] : null,
+      resume: a.summary ? [a.summary] : (a.tldr ? [a.tldr] : []),
+      briefSourceName: outletName,
+      briefIsFullText: null,
+      category: a.category || (a.region === "fr" ? "france" : "world"),
+      region: a.region || "global",
+      publishedAt: a.publishedAt,
+      imageUrl: null,
+      leadSource: {
+        id: "archive-lead",
+        name: outletName,
+        domain: "",
+        bias,
+        factuality: "mostly_factual",
+        country: a.region === "fr" ? "France" : "US",
+        access: "free"
+      },
+      articles,
+      biasBreakdown: {
+        leftCount: 0,
+        centerCount: 0,
+        rightCount: 0,
+        leftShare: hasShares ? leftShare : (bucket === "left" ? 100 : 0),
+        centerShare: hasShares ? centerShare : (bucket === "center" ? 100 : 0),
+        rightShare: hasShares ? rightShare : (bucket === "right" ? 100 : 0),
+        totalSources,
+        isBlindspot: false,
+        blindspotLabel: null
+      },
+      perspective: {
+        neutralOverview: a.tldr || a.summary || a.title || "",
+        leftAngle: null,
+        centerAngle: null,
+        rightAngle: null
+      },
+      visionComparison: null,
+      timeline: null,
+      framingComparison: null,
+      countryPerspectives: null,
+      primarySources: null
+    };
+  }
+
+  function renderArchiveRowHTML(a) {
+    const id = archiveItemId(a);
+    const totalSources = Number(a.totalSources) || (Array.isArray(a.sources) ? a.sources.length : 1) || 1;
+    const leftS = Number(a.leftShare) || 0;
+    const centerS = Number(a.centerShare) || 0;
+    const rightS = Number(a.rightShare) || 0;
+    const sumS = leftS + centerS + rightS;
+    const snippet = a.tldr || a.summary || "";
+    const biasBar = sumS > 0
+      ? `<span class="archive-bias-mini" aria-hidden="true">${leftS > 0 ? `<span style="width:${leftS}%;background:var(--bias-left);"></span>` : ""}${centerS > 0 ? `<span style="width:${centerS}%;background:var(--bias-center);"></span>` : ""}${rightS > 0 ? `<span style="width:${rightS}%;background:var(--bias-right);"></span>` : ""}</span>`
+      : "";
+    return `
+      <button type="button" class="archive-result-row" data-archive-id="${escapeHTML(id)}">
+        <div style="min-width:0;flex:1;">
+          <div class="archive-row-meta">
+            ${a.outlet ? `<span style="font-weight:600;color:var(--ink);">${escapeHTML(a.outlet)}</span>` : ""}
+            ${totalSources > 1 ? `<span>·</span><span>${escapeHTML(tr(`${totalSources} sources`, `${totalSources} sources`))}</span>` : ""}
+            ${biasBar}
+            <span style="margin-left:auto;">${escapeHTML(relativeTime(a.publishedAt))}</span>
+          </div>
+          <div class="archive-row-title">${escapeHTML(a.title)}</div>
+          ${snippet ? `<div class="archive-snippet">${escapeHTML(snippet)}</div>` : ""}
+        </div>
+        <span style="color:var(--tertiary);font-size:13px;align-self:center;">→</span>
+      </button>
+    `;
+  }
+
   function renderSearch() {
     const angles = [
       { key: "All", label: tr("All", "Tout") },
@@ -2658,7 +2826,7 @@
     `).join("");
 
     const trimmedQ = state.searchQuery.trim();
-    const q = trimmedQ.toLowerCase();
+    const q = normalizeSearchText(trimmedQ);
     const base = state.stories.filter((s) => state.settings.includeFrenchNews || s.region !== "fr");
     const angled = base.filter((s) => {
       if (state.searchAngle === "All") return true;
@@ -2667,19 +2835,20 @@
     });
 
     const results = !q ? angled : angled.filter((s) => {
-      const hay = [
+      const hay = normalizeSearchText([
         s.title,
         s.summary,
+        ...(Array.isArray(s.tldr) ? s.tldr : [s.tldr || ""]),
         ...(s.resume || []),
         s.leadSource?.name,
         ...(s.articles || []).map((a) => a.source?.name)
-      ].join(" ").toLowerCase();
+      ].join(" "));
       return hay.includes(q);
     });
 
     const liveMatches = !q
       ? state.liveStories
-      : state.liveStories.filter((s) => (`${s.title} ${s.summary}`).toLowerCase().includes(q));
+      : state.liveStories.filter((s) => normalizeSearchText(`${s.title} ${s.summary}`).includes(q));
 
     const list = document.getElementById("search-list");
     let html = "";
@@ -2710,60 +2879,104 @@
       html += liveMatches.map((s) => renderStoryCardHTML(s, false) + `<div class="story-divider"></div>`).join("");
     }
 
-    if (!results.length && !liveMatches.length && trimmedQ.length < 2) {
+    if (!results.length && trimmedQ.length >= 2) {
       html += `
-        <div class="empty-state">
-          <h3>${escapeHTML(tr("Search any topic", "Cherchez n’importe quel sujet"))}</h3>
-          <p>${escapeHTML(tr(
-            "Type any subject—even if it isn’t in today’s feed—to build a live Sift brief with bias, framing, and sources.",
-            "Saisissez un thème — même absent du fil du jour — pour consulter les archives ou générer un dossier en direct."
-          ))}</p>
-        </div>
-      `;
-    } else if (!results.length && trimmedQ.length >= 2) {
-      html += `
-        <div class="empty-state" style="padding:36px 24px;">
+        <div class="empty-state" style="padding:28px 20px;">
           <h3>${escapeHTML(tr("Not in today’s edition", "Absent de l’édition du jour"))}</h3>
           <p>${escapeHTML(tr(
-            `Tap above to pull live press coverage and build an instant brief for “${trimmedQ}”.`,
-            `Touchez le bouton ci-dessus pour analyser la presse en direct sur « ${trimmedQ} ».`
+            `Tap above to pull live press coverage or check the 14-day archive below for “${trimmedQ}”.`,
+            `Touchez ci-dessus pour un dossier en direct ou consultez les archives 14 jours ci-dessous pour « ${trimmedQ} ».`
           ))}</p>
         </div>
       `;
-    } else {
-      html += results.map((s, idx) => renderStoryCardHTML(s, false) + (idx < results.length - 1 ? `<div class="story-divider"></div>` : "")).join("");
+    } else if (results.length) {
+      const displayResults = trimmedQ.length >= 2 ? results : results.slice(0, 12);
+      html += displayResults.map((s, idx) => renderStoryCardHTML(s, false) + (idx < displayResults.length - 1 ? `<div class="story-divider"></div>` : "")).join("");
     }
 
     let archiveHTML = "";
-    if (trimmedQ.length >= 2 && Array.isArray(state.archiveStories) && state.archiveStories.length > 0) {
-      const activeIds = new Set(results.map((s) => s.id));
-      const activeTitles = new Set(results.map((s) => String(s.title || "").toLowerCase()));
-      const archMatches = state.archiveStories.filter((a) => {
-        if (!a || !a.title) return false;
-        if ( !state.settings.includeFrenchNews && a.region === "fr") return false;
-        if (activeIds.has(a.id) || activeTitles.has(String(a.title).toLowerCase())) return false;
-        return (`${a.title} ${a.outlet || ""}`).toLowerCase().includes(q);
-      }).slice(0, 12);
+    const archList = Array.isArray(state.archiveStories) ? state.archiveStories : [];
+    const activeIds = new Set(results.map((s) => s.id));
+    const activeUrls = new Set(results.flatMap((s) => (s.articles || []).map((x) => x.url).filter(Boolean)));
+    const activeTitles = new Set(results.map((s) => normalizeSearchText(s.title)));
+    const nowMs = Date.now();
+    const maxAgeMs = state.archiveDays * 86400000;
+
+    const filteredArchive = archList.filter((a) => {
+      if (!a || !a.title) return false;
+      if (!state.settings.includeFrenchNews && a.region === "fr") return false;
+      if (state.archiveScope === "fr" && a.region !== "fr") return false;
+      if (state.archiveScope === "global" && a.region === "fr") return false;
+      if (a.publishedAt) {
+        const dtMs = Date.parse(a.publishedAt);
+        if (!Number.isNaN(dtMs)) {
+          if (dtMs > nowMs + 7200000) return false;
+          if (nowMs - dtMs > maxAgeMs) return false;
+        }
+      }
+      if (state.searchAngle !== "All") {
+        const target = state.searchAngle.toLowerCase();
+        const shareKey = target === "left" ? "leftShare" : (target === "right" ? "rightShare" : "centerShare");
+        const hasShare = Number(a[shareKey] || 0) > 0;
+        const hasSource = Array.isArray(a.sources) && a.sources.some((s) => biasBucket(s.b) === target);
+        const matchesLead = biasBucket(a.bias) === target;
+        if (!hasShare && !hasSource && !matchesLead) return false;
+      }
+      const normT = normalizeSearchText(a.title);
+      if (trimmedQ.length >= 2) {
+        if (activeIds.has(a.id) || (a.url && activeUrls.has(a.url)) || activeTitles.has(normT)) return false;
+        const srcText = Array.isArray(a.sources) ? a.sources.map((s) => `${s.o || ""} ${s.t || ""}`).join(" ") : "";
+        const hay = normalizeSearchText(`${a.title} ${a.tldr || ""} ${a.summary || ""} ${a.outlet || ""} ${srcText}`);
+        return hay.includes(q);
+      }
+      if (activeIds.has(a.id) || activeTitles.has(normT)) return false;
+      return true;
+    });
+
+    if (trimmedQ.length >= 2) {
+      const archMatches = filteredArchive.slice(0, 30);
       if (archMatches.length > 0) {
         archiveHTML = `
           <div class="live-subhead" style="margin-top:18px;">${escapeHTML(tr(`14-DAY ARCHIVE (${archMatches.length})`, `ARCHIVES 14 JOURS (${archMatches.length})`))}</div>
-          <div>
-            ${archMatches.map((a) => `
-              <button type="button" class="archive-result-row" data-archive-title="${escapeHTML(a.title)}" data-archive-url="${escapeHTML(a.url || "")}">
-                <div style="min-width:0;flex:1;">
-                  <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px;color:var(--secondary);">
-                    <span class="archive-badge">ARCHIVE</span>
-                    ${a.outlet ? `<span>${escapeHTML(a.outlet)}</span><span>·</span>` : ""}
-                    <span>${escapeHTML(relativeTime(a.publishedAt))}</span>
-                  </div>
-                  <div style="font-size:14px;font-weight:600;line-height:1.35;color:var(--ink);">${escapeHTML(a.title)}</div>
-                </div>
-                <span style="color:var(--tertiary);font-size:13px;">${a.url ? "↗" : "→"}</span>
-              </button>
-            `).join("")}
-          </div>
+          <div>${archMatches.map(renderArchiveRowHTML).join("")}</div>
         `;
       }
+    } else {
+      const scopeBtns = [
+        { k: "all", l: tr("All", "Tout") },
+        { k: "fr", l: tr("France", "France") },
+        { k: "global", l: tr("World", "Monde") }
+      ].map((x) => `<button type="button" class="archive-chip ${state.archiveScope === x.k ? "active" : ""}" data-archive-scope="${x.k}">${escapeHTML(x.l)}</button>`).join("");
+      const dayBtns = [7, 14].map((d) => `<button type="button" class="archive-chip ${state.archiveDays === d ? "active" : ""}" data-archive-days="${d}">${d}${tr("d", "j")}</button>`).join("");
+
+      const visible = filteredArchive.slice(0, state.archiveVisibleCount);
+      let groupedRows = "";
+      let lastDay = "";
+      for (const a of visible) {
+        const dayLbl = formatArchiveDayLabel(a.publishedAt);
+        if (dayLbl !== lastDay) {
+          groupedRows += `<div class="archive-day-heading">${escapeHTML(dayLbl)}</div>`;
+          lastDay = dayLbl;
+        }
+        groupedRows += renderArchiveRowHTML(a);
+      }
+      const hasMore = filteredArchive.length > visible.length;
+      archiveHTML = `
+        <div class="live-subhead" style="margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span>${escapeHTML(tr(`HISTORY · LAST ${state.archiveDays} DAYS`, `HISTORIQUE · ${state.archiveDays} DERNIERS JOURS`))}</span>
+          <span style="color:var(--tertiary);font-weight:500;">${filteredArchive.length}</span>
+        </div>
+        <div class="archive-controls">
+          <div class="archive-chip-group">${scopeBtns}</div>
+          <div class="archive-chip-group">${dayBtns}</div>
+        </div>
+        ${visible.length
+          ? `<div>${groupedRows}</div>`
+          : `<p style="padding:14px 2px;font-size:13px;color:var(--secondary);">${escapeHTML(
+              state.archiveStories ? tr("No archived stories for this filter.", "Aucune archive pour ce filtre.") : tr("Loading 14-day history…", "Chargement de l’historique 14 jours…")
+            )}</p>`}
+        ${hasMore ? `<button type="button" id="archive-load-more" class="archive-load-more-btn">${escapeHTML(tr(`Show more (${filteredArchive.length - visible.length} older)`, `Afficher plus (${filteredArchive.length - visible.length} plus anciens)`))}</button>` : ""}
+      `;
     }
 
     list.innerHTML = html + archiveHTML;
@@ -2800,9 +3013,15 @@
   }
 
   function findStory(id) {
-    return state.stories.find((s) => s.id === id)
+    const direct = state.stories.find((s) => s.id === id)
       || state.liveStories.find((s) => s.id === id)
       || state.savedStories.find((s) => s.id === id);
+    if (direct) return direct;
+    if (Array.isArray(state.archiveStories)) {
+      const arch = state.archiveStories.find((a) => archiveItemId(a) === id);
+      if (arch) return archiveEntryToStory(arch);
+    }
+    return null;
   }
 
   function uniqueOutletsForBucket(story, bucket) {
@@ -3230,17 +3449,12 @@
     const briefArt = articles.find((a) => a.source?.name === briefSource) || lead;
     const briefSourcePaywalled = briefArt ? isArticlePaywalled(briefArt) : leadIsPaywalled;
     let briefAttributionHTML = "";
-    if (story.briefIsFullText === true) {
+    if (briefSource) {
+      const isExcerptPaywalled = story.briefIsFullText === false && briefSourcePaywalled;
+      const suffix = isExcerptPaywalled ? tr(" (Paywall)", " (Abonnés)") : "";
       briefAttributionHTML = `
-        <div class="brief-attribution full-text">
-          <span>${escapeHTML(tr("✓ Real full text", "✓ Texte intégral"))}${briefSource ? ` · ${escapeHTML(briefSource)}` : ""}</span>
-        </div>
-      `;
-    } else if (story.briefIsFullText === false || briefSourcePaywalled) {
-      const paywallSuffix = briefSourcePaywalled ? tr(" (Paywall)", " (Abonnés)") : "";
-      briefAttributionHTML = `
-        <div class="brief-attribution excerpt${briefSourcePaywalled ? " paywalled" : ""}">
-          <span>${escapeHTML(tr("Public excerpt", "Extrait public"))}${briefSource ? ` · ${escapeHTML(briefSource)}` : ""}${escapeHTML(paywallSuffix)}</span>
+        <div class="brief-attribution${isExcerptPaywalled ? " excerpt paywalled" : ""}">
+          <span>${escapeHTML(briefSource)}${escapeHTML(suffix)}</span>
         </div>
       `;
     }
@@ -3325,6 +3539,7 @@
     container.innerHTML = `
       <div class="story-meta">
         ${story.isLiveSearch ? `<span class="live-badge">${escapeHTML(tr("PRESS DOSSIER", "DOSSIER PRESSE"))}</span>` : ""}
+        ${story.isArchived ? `<span class="archive-badge">${escapeHTML(tr("ARCHIVE", "ARCHIVE"))}</span>` : ""}
         <span>${escapeHTML(localizeCategoryUpper(story.category))}</span>
         <span class="dot-sep">·</span>
         <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
@@ -3354,6 +3569,12 @@
       </div>
 
       ${readActionsHTML}
+      ${story.isArchived ? `
+        <button type="button" id="archive-refresh-live-btn" class="read-original-btn" data-archive-refresh-title="${escapeHTML(story.title)}" style="margin-top:8px;">
+          <span>${escapeHTML(tr("Refresh with a Live Brief", "Actualiser avec un dossier en direct"))}</span>
+          <span>→</span>
+        </button>
+      ` : ""}
 
       <div class="hairline-divider"></div>
 
@@ -6031,13 +6252,36 @@
         renderToday();
         return;
       }
-      const archBtn = e.target.closest("[data-archive-title]");
+      const archBtn = e.target.closest("[data-archive-id]");
       if (archBtn) {
-        const url = archBtn.dataset.archiveUrl;
-        const title = archBtn.dataset.archiveTitle;
-        if (url) {
-          window.open(url, "_blank", "noopener");
-        } else if (title) {
+        openStory(archBtn.dataset.archiveId, true);
+        return;
+      }
+      const archScopeBtn = e.target.closest("[data-archive-scope]");
+      if (archScopeBtn) {
+        state.archiveScope = archScopeBtn.dataset.archiveScope;
+        state.archiveVisibleCount = 25;
+        renderSearch();
+        return;
+      }
+      const archDaysBtn = e.target.closest("[data-archive-days]");
+      if (archDaysBtn) {
+        state.archiveDays = Number(archDaysBtn.dataset.archiveDays) || 14;
+        state.archiveVisibleCount = 25;
+        renderSearch();
+        return;
+      }
+      if (e.target.closest("#archive-load-more")) {
+        state.archiveVisibleCount += 25;
+        renderSearch();
+        return;
+      }
+      const archRefreshBtn = e.target.closest("#archive-refresh-live-btn");
+      if (archRefreshBtn) {
+        const title = archRefreshBtn.dataset.archiveRefreshTitle || "";
+        if (title) {
+          closeStory();
+          switchTab("search");
           state.searchQuery = title;
           const inp = document.getElementById("search-input");
           if (inp) inp.value = title;

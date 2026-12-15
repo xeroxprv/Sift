@@ -126,22 +126,6 @@ struct StoryRow: View {
                         .accessibilityLabel("\(story.leadSource.bias.label) leaning outlet")
                 }
             }
-
-            Spacer(minLength: 6)
-
-            if story.briefIsFullText == true {
-                Text("FREE TEXT")
-                    .font(.system(size: 9.5, weight: .semibold))
-                    .tracking(0.65)
-                    .foregroundStyle(EditorialTheme.secondaryInk.opacity(0.85))
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .overlay(
-                        Capsule()
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-                    )
-                    .fixedSize()
-            }
         }
     }
 }

@@ -7,6 +7,16 @@ struct SearchView: View {
     @State private var navigationPath = NavigationPath()
     @State private var isGeneratingLiveBrief = false
     @State private var liveSearchError: String?
+    @State private var archiveScope: ArchiveScope = .all
+    @State private var archiveDays: Int = 14
+    @State private var archiveVisibleCount: Int = 25
+
+    enum ArchiveScope: String, CaseIterable, Identifiable {
+        case all = "All"
+        case france = "France"
+        case world = "World"
+        var id: String { rawValue }
+    }
 
     enum AngleFilter: String, CaseIterable, Identifiable {
         case all = "All"
@@ -21,11 +31,15 @@ struct SearchView: View {
         query.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    private func normalized(_ text: String) -> String {
+        text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+    }
+
     private var matchingLiveStories: [StoryItem] {
         guard !trimmedQuery.isEmpty else { return store.liveSearchStories }
+        let q = normalized(trimmedQuery)
         return store.liveSearchStories.filter {
-            $0.title.localizedCaseInsensitiveContains(trimmedQuery)
-                || $0.summary.localizedCaseInsensitiveContains(trimmedQuery)
+            normalized($0.title).contains(q) || normalized($0.summary).contains(q)
         }
     }
 
@@ -45,13 +59,50 @@ struct SearchView: View {
         }
 
         guard !trimmedQuery.isEmpty else { return angleFiltered }
+        let q = normalized(trimmedQuery)
 
         return angleFiltered.filter { story in
-            story.title.localizedCaseInsensitiveContains(trimmedQuery)
-                || story.summary.localizedCaseInsensitiveContains(trimmedQuery)
-                || (story.resume ?? []).joined(separator: " ").localizedCaseInsensitiveContains(trimmedQuery)
-                || story.leadSource.name.localizedCaseInsensitiveContains(trimmedQuery)
-                || story.articles.contains { $0.source.name.localizedCaseInsensitiveContains(trimmedQuery) }
+            let hay = ([
+                story.title,
+                story.summary,
+                story.leadSource.name
+            ] + (story.tldr ?? []) + (story.resume ?? []) + story.articles.map(\.source.name))
+                .joined(separator: " ")
+            return normalized(hay).contains(q)
+        }
+    }
+
+    private var filteredArchive: [ArchiveStoryItem] {
+        let activeIDs = Set(results.map(\.id))
+        let activeTitles = Set(results.map { normalized($0.title) })
+        let cutoff = Date().addingTimeInterval(-Double(archiveDays) * 86400)
+        let q = normalized(trimmedQuery)
+
+        return store.archiveStories.filter { item in
+            if !store.includeFrenchNews && item.region == "fr" { return false }
+            if archiveScope == .france && item.region != "fr" { return false }
+            if archiveScope == .world && item.region == "fr" { return false }
+            if item.parsedDate < cutoff { return false }
+            if selectedAngle != .all {
+                let target = selectedAngle.rawValue.lowercased()
+                let shareOK: Bool = {
+                    switch selectedAngle {
+                    case .left: return (item.leftShare ?? 0) > 0
+                    case .center: return (item.centerShare ?? 0) > 0
+                    case .right: return (item.rightShare ?? 0) > 0
+                    case .all: return true
+                    }
+                }()
+                let biasOK = (BiasRating(rawValue: item.bias ?? "center")?.bucket.rawValue == target)
+                let srcOK = (item.sources ?? []).contains { (BiasRating(rawValue: $0.b ?? "center")?.bucket.rawValue == target) }
+                if !shareOK && !biasOK && !srcOK { return false }
+            }
+            let normTitle = normalized(item.title)
+            if activeIDs.contains(item.id) || activeTitles.contains(normTitle) { return false }
+            guard trimmedQuery.count >= 2 else { return true }
+            let srcHay = (item.sources ?? []).map { "\($0.o ?? "") \($0.t ?? "")" }.joined(separator: " ")
+            let hay = "\(item.title) \(item.tldr ?? "") \(item.summary ?? "") \(item.outlet ?? "") \(srcHay)"
+            return normalized(hay).contains(q)
         }
     }
 
@@ -187,8 +238,9 @@ struct SearchView: View {
                                 .padding(.horizontal, 28)
                                 .padding(.vertical, 36)
                             } else {
+                                let visibleToday = trimmedQuery.count >= 2 ? results : Array(results.prefix(12))
                                 LazyVStack(spacing: 0) {
-                                    ForEach(Array(results.enumerated()), id: \.element.id) { index, story in
+                                    ForEach(Array(visibleToday.enumerated()), id: \.element.id) { index, story in
                                         NavigationLink(value: story) {
                                             StoryRow(
                                                 story: story,
@@ -198,7 +250,7 @@ struct SearchView: View {
                                         }
                                         .buttonStyle(.plain)
 
-                                        if index < results.count - 1 {
+                                        if index < visibleToday.count - 1 {
                                             Divider()
                                                 .overlay(EditorialTheme.hairline)
                                                 .padding(.horizontal, 20)
@@ -206,6 +258,8 @@ struct SearchView: View {
                                     }
                                 }
                             }
+
+                            archiveSection
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.bottom, 24)
@@ -213,6 +267,9 @@ struct SearchView: View {
             }
             .background(EditorialTheme.canvas.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
+            .task {
+                await store.loadArchiveIfNeeded()
+            }
             .navigationDestination(for: StoryItem.self) { story in
                 StoryDetailView(story: story)
             }
@@ -281,6 +338,159 @@ struct SearchView: View {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .stroke(EditorialTheme.hairline, lineWidth: 0.75)
         )
+    }
+
+    @ViewBuilder
+    private var archiveSection: some View {
+        let items = trimmedQuery.count >= 2
+            ? Array(filteredArchive.prefix(30))
+            : Array(filteredArchive.prefix(archiveVisibleCount))
+
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text(
+                    trimmedQuery.count >= 2
+                        ? store.t("14-DAY ARCHIVE (\(items.count))", "ARCHIVES 14 JOURS (\(items.count))")
+                        : store.t("HISTORY · LAST \(archiveDays) DAYS", "HISTORIQUE · \(archiveDays) DERNIERS JOURS")
+                )
+                .font(EditorialTheme.metaLabel())
+                .tracking(1.2)
+                .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                Spacer()
+
+                if trimmedQuery.count < 2 {
+                    Text("\(filteredArchive.count)")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 20)
+            .padding(.bottom, 8)
+
+            if trimmedQuery.count < 2 {
+                HStack(spacing: 8) {
+                    ForEach(ArchiveScope.allCases) { scope in
+                        let active = archiveScope == scope
+                        Button {
+                            archiveScope = scope
+                            archiveVisibleCount = 25
+                        } label: {
+                            Text(store.t(scope.rawValue, scope == .all ? "Tout" : (scope == .world ? "Monde" : "France")))
+                                .font(.system(size: 11.5, weight: active ? .semibold : .medium))
+                                .foregroundStyle(active ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(active ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    Spacer()
+
+                    ForEach([7, 14], id: \.self) { days in
+                        let active = archiveDays == days
+                        Button {
+                            archiveDays = days
+                            archiveVisibleCount = 25
+                        } label: {
+                            Text("\(days)\(store.t("d", "j"))")
+                                .font(.system(size: 11.5, weight: active ? .semibold : .medium))
+                                .foregroundStyle(active ? EditorialTheme.canvas : EditorialTheme.secondaryInk)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 5)
+                                .background(active ? EditorialTheme.ink : EditorialTheme.elevatedSurface)
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 10)
+            }
+
+            if items.isEmpty {
+                if store.isLoadingArchive {
+                    ProgressView()
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 16)
+                } else if trimmedQuery.count < 2 {
+                    Text(store.t("No archived stories for this filter.", "Aucune archive pour ce filtre."))
+                        .font(EditorialTheme.summaryCopy())
+                        .foregroundStyle(EditorialTheme.secondaryInk)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 12)
+                }
+            } else {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(items) { item in
+                        NavigationLink(value: item.toStoryItem()) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack(spacing: 6) {
+                                    if let outlet = item.outlet, !outlet.isEmpty {
+                                        Text(outlet)
+                                            .font(.system(size: 11.5, weight: .semibold))
+                                            .foregroundStyle(EditorialTheme.ink)
+                                    }
+                                    if let total = item.totalSources, total > 1 {
+                                        Text("· \(total) sources")
+                                            .font(.system(size: 11))
+                                            .foregroundStyle(EditorialTheme.secondaryInk)
+                                    }
+                                    Spacer()
+                                    Text(item.relativeTime)
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(EditorialTheme.tertiaryInk)
+                                }
+
+                                Text(item.title)
+                                    .font(.system(size: 14.5, weight: .semibold))
+                                    .foregroundStyle(EditorialTheme.ink)
+                                    .lineLimit(2)
+
+                                let snippet = (item.tldr?.isEmpty == false ? item.tldr : item.summary) ?? ""
+                                if !snippet.isEmpty {
+                                    Text(snippet)
+                                        .font(.system(size: 12.5))
+                                        .foregroundStyle(EditorialTheme.secondaryInk)
+                                        .lineLimit(2)
+                                }
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 12)
+                        }
+                        .buttonStyle(.plain)
+
+                        Divider()
+                            .overlay(EditorialTheme.hairline)
+                            .padding(.horizontal, 20)
+                    }
+
+                    if trimmedQuery.count < 2 && filteredArchive.count > items.count {
+                        Button {
+                            archiveVisibleCount += 25
+                        } label: {
+                            Text(store.t("Show more (\(filteredArchive.count - items.count) older)", "Afficher plus (\(filteredArchive.count - items.count) plus anciens)"))
+                                .font(.system(size: 12.5, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.ink)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 10)
+                                .background(EditorialTheme.elevatedSurface)
+                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .stroke(EditorialTheme.hairline, lineWidth: 0.6)
+                                )
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 20)
+                        .padding(.top, 12)
+                    }
+                }
+            }
+        }
     }
 
     private func triggerLiveSearch() {

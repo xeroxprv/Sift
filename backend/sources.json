@@ -10,7 +10,8 @@
     "factuality": "high",
     "ownership": "Public broadcaster (UK Charter)",
     "country": "UK",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "npr-news",
@@ -23,7 +24,8 @@
     "factuality": "high",
     "ownership": "Non-profit public media",
     "country": "US",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "pbs-world",
@@ -36,7 +38,8 @@
     "factuality": "high",
     "ownership": "Non-profit public media",
     "country": "US",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "aljazeera",
@@ -49,7 +52,8 @@
     "factuality": "mostly_factual",
     "ownership": "Qatar Media Corp.",
     "country": "Qatar",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "dw-world",
@@ -62,7 +66,8 @@
     "factuality": "high",
     "ownership": "Public broadcaster (Germany)",
     "country": "Germany",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "france24-en",
@@ -75,7 +80,8 @@
     "factuality": "high",
     "ownership": "Service public (France Médias Monde)",
     "country": "France",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "guardian-world",
@@ -88,7 +94,8 @@
     "factuality": "high",
     "ownership": "Scott Trust (Non-profit)",
     "country": "UK",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "guardian-us",
@@ -101,7 +108,8 @@
     "factuality": "high",
     "ownership": "Scott Trust (Non-profit)",
     "country": "UK",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "nyt-world",
@@ -114,7 +122,8 @@
     "factuality": "high",
     "ownership": "New York Times Co.",
     "country": "US",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "nyt-home",
@@ -127,7 +136,8 @@
     "factuality": "high",
     "ownership": "New York Times Co.",
     "country": "US",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "propublica",
@@ -153,7 +163,8 @@
     "factuality": "high",
     "ownership": "Murdoch family (News Corp)",
     "country": "US",
-    "access": "paywall"
+    "access": "paywall",
+    "isUne": true
   },
   {
     "id": "cbs-world",
@@ -166,7 +177,8 @@
     "factuality": "high",
     "ownership": "Paramount Global",
     "country": "US",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "nbc-news",
@@ -179,7 +191,8 @@
     "factuality": "high",
     "ownership": "Comcast (NBCUniversal)",
     "country": "US",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "abc-intl",
@@ -192,7 +205,8 @@
     "factuality": "high",
     "ownership": "Walt Disney Co.",
     "country": "US",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "sky-world",
@@ -205,7 +219,8 @@
     "factuality": "high",
     "ownership": "Comcast (Sky Group)",
     "country": "UK",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "independent-world",
@@ -231,7 +246,8 @@
     "factuality": "high",
     "ownership": "Alpac Capital",
     "country": "EU",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "axios",
@@ -244,7 +260,8 @@
     "factuality": "high",
     "ownership": "Cox Enterprises",
     "country": "US",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "time-mag",
@@ -283,7 +300,8 @@
     "factuality": "high",
     "ownership": "Axel Springer",
     "country": "US",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "vox",
@@ -387,7 +405,8 @@
     "factuality": "mixed",
     "ownership": "Murdoch family (Fox Corp.)",
     "country": "US",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "fox-politics",
@@ -400,7 +419,8 @@
     "factuality": "mixed",
     "ownership": "Murdoch family (Fox Corp.)",
     "country": "US",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "fox-latest",
@@ -452,7 +472,8 @@
     "factuality": "high",
     "ownership": "Comcast (NBCUniversal)",
     "country": "US",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "ft-world",
@@ -465,7 +486,8 @@
     "factuality": "high",
     "ownership": "Nikkei Inc.",
     "country": "UK",
-    "access": "paywall"
+    "access": "paywall",
+    "isUne": true
   },
   {
     "id": "wsj-business",
@@ -478,7 +500,8 @@
     "factuality": "high",
     "ownership": "Murdoch family (News Corp)",
     "country": "US",
-    "access": "paywall"
+    "access": "paywall",
+    "isUne": true
   },
   {
     "id": "economist-intl",
@@ -491,7 +514,8 @@
     "factuality": "high",
     "ownership": "Economist Group (Exor / Rothschild)",
     "country": "UK",
-    "access": "paywall"
+    "access": "paywall",
+    "isUne": true
   },
   {
     "id": "marketwatch",
@@ -634,20 +658,22 @@
     "factuality": "high",
     "ownership": "Groupe Le Monde (Niel, Křetínský)",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "le-monde-intl",
     "name": "Le Monde",
     "domain": "lemonde.fr",
     "rssUrl": "https://www.lemonde.fr/international/rss_full.xml",
-    "category": "france",
+    "category": "world",
     "region": "fr",
     "bias": "lean_left",
     "factuality": "high",
     "ownership": "Groupe Le Monde (Niel, Křetínský)",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": false
   },
   {
     "id": "le-monde-pol",
@@ -660,7 +686,8 @@
     "factuality": "high",
     "ownership": "Groupe Le Monde (Niel, Křetínský)",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "franceinfo",
@@ -673,20 +700,22 @@
     "factuality": "high",
     "ownership": "Service public (France Télévisions)",
     "country": "France",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "franceinfo-monde",
     "name": "Franceinfo",
     "domain": "francetvinfo.fr",
     "rssUrl": "https://www.francetvinfo.fr/monde.rss",
-    "category": "france",
+    "category": "world",
     "region": "fr",
     "bias": "center",
     "factuality": "high",
     "ownership": "Service public (France Télévisions)",
     "country": "France",
-    "access": "free"
+    "access": "free",
+    "isUne": false
   },
   {
     "id": "le-figaro",
@@ -699,20 +728,22 @@
     "factuality": "high",
     "ownership": "Groupe Dassault",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "le-figaro-intl",
     "name": "Le Figaro",
     "domain": "lefigaro.fr",
     "rssUrl": "https://www.lefigaro.fr/rss/figaro_international.xml",
-    "category": "france",
+    "category": "world",
     "region": "fr",
     "bias": "right",
     "factuality": "high",
     "ownership": "Groupe Dassault",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": false
   },
   {
     "id": "le-figaro-pol",
@@ -725,7 +756,8 @@
     "factuality": "high",
     "ownership": "Groupe Dassault",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "liberation",
@@ -751,33 +783,36 @@
     "factuality": "high",
     "ownership": "Groupe Bayard",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "rfi-fr",
     "name": "RFI",
     "domain": "rfi.fr",
     "rssUrl": "https://www.rfi.fr/fr/rss",
-    "category": "france",
+    "category": "world",
     "region": "fr",
     "bias": "center",
     "factuality": "high",
     "ownership": "Service public (France Médias Monde)",
     "country": "France",
-    "access": "free"
+    "access": "free",
+    "isUne": false
   },
   {
     "id": "france24-fr",
     "name": "France 24",
     "domain": "france24.com",
     "rssUrl": "https://www.france24.com/fr/rss",
-    "category": "france",
+    "category": "world",
     "region": "fr",
     "bias": "center",
     "factuality": "high",
     "ownership": "Service public (France Médias Monde)",
     "country": "France",
-    "access": "free"
+    "access": "free",
+    "isUne": false
   },
   {
     "id": "bfmtv",
@@ -790,7 +825,8 @@
     "factuality": "mostly_factual",
     "ownership": "CMA CGM (Rodolphe Saadé)",
     "country": "France",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "20minutes",
@@ -803,7 +839,8 @@
     "factuality": "mostly_factual",
     "ownership": "Groupe Rossel · SIPA",
     "country": "France",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "ouest-france",
@@ -816,7 +853,8 @@
     "factuality": "high",
     "ownership": "Association SIPA (Indépendant)",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "marianne",
@@ -829,7 +867,8 @@
     "factuality": "mostly_factual",
     "ownership": "CMI France (Daniel Křetínský)",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "humanite",
@@ -842,7 +881,8 @@
     "factuality": "mostly_factual",
     "ownership": "Société des lecteurs de l’Humanité",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "numerama",
@@ -946,7 +986,8 @@
     "factuality": "high",
     "ownership": "Service public (Sénat)",
     "country": "France",
-    "access": "free"
+    "access": "free",
+    "isUne": true
   },
   {
     "id": "basta-media",
@@ -992,26 +1033,28 @@
     "name": "RTBF Info",
     "domain": "rtbf.be",
     "rssUrl": "https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml",
-    "category": "france",
+    "category": "world",
     "region": "fr",
     "bias": "center",
     "factuality": "high",
     "ownership": "Public broadcaster (Belgium)",
     "country": "Belgium",
-    "access": "free"
+    "access": "free",
+    "isUne": false
   },
   {
     "id": "radio-canada",
     "name": "Radio-Canada",
     "domain": "ici.radio-canada.ca",
     "rssUrl": "https://ici.radio-canada.ca/rss/4159",
-    "category": "france",
+    "category": "world",
     "region": "fr",
     "bias": "center",
     "factuality": "high",
     "ownership": "Public broadcaster (Canada)",
     "country": "Canada",
-    "access": "free"
+    "access": "free",
+    "isUne": false
   },
   {
     "id": "the-intercept",
@@ -1076,7 +1119,8 @@
     "factuality": "high",
     "ownership": "Groupe Altice / Alain Weill",
     "country": "France",
-    "access": "metered"
+    "access": "metered",
+    "isUne": true
   },
   {
     "id": "challenges",
@@ -1128,19 +1172,119 @@
     "factuality": "high",
     "ownership": "The Economist Group (Exor / Rothschild)",
     "country": "UK",
-    "access": "paywall"
+    "access": "paywall",
+    "isUne": true
   },
   {
-    "id": "reason",
-    "name": "Reason",
-    "domain": "reason.com",
-    "rssUrl": "https://reason.com/feed/",
-    "category": "world",
-    "region": "global",
-    "bias": "lean_right",
+    "id": "liberation-une",
+    "name": "Libération",
+    "domain": "liberation.fr",
+    "rssUrl": "https://www.liberation.fr/arc/outboundfeeds/rss-all/collection/accueil-une/?outputType=xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "left",
+    "factuality": "mostly_factual",
+    "ownership": "Fonds de dotation (Altice / Saadé)",
+    "country": "France",
+    "access": "metered",
+    "isUne": true
+  },
+  {
+    "id": "liberation-pol",
+    "name": "Libération",
+    "domain": "liberation.fr",
+    "rssUrl": "https://www.liberation.fr/arc/outboundfeeds/rss-all/category/politique/?outputType=xml",
+    "category": "france",
+    "region": "fr",
+    "bias": "left",
+    "factuality": "mostly_factual",
+    "ownership": "Fonds de dotation (Altice / Saadé)",
+    "country": "France",
+    "access": "metered",
+    "isUne": true
+  },
+  {
+    "id": "franceinfo-pol",
+    "name": "Franceinfo",
+    "domain": "francetvinfo.fr",
+    "rssUrl": "https://www.francetvinfo.fr/politique.rss",
+    "category": "france",
+    "region": "fr",
+    "bias": "center",
     "factuality": "high",
-    "ownership": "Reason Foundation",
-    "country": "US",
-    "access": "free"
+    "ownership": "Service public (France Télévisions)",
+    "country": "France",
+    "access": "free",
+    "isUne": true
+  },
+  {
+    "id": "bfmtv-pol",
+    "name": "BFMTV",
+    "domain": "bfmtv.com",
+    "rssUrl": "https://www.bfmtv.com/rss/politique/",
+    "category": "france",
+    "region": "fr",
+    "bias": "right",
+    "factuality": "mostly_factual",
+    "ownership": "CMA CGM (Rodolphe Saadé)",
+    "country": "France",
+    "access": "free",
+    "isUne": true
+  },
+  {
+    "id": "le-parisien-pol",
+    "name": "Le Parisien",
+    "domain": "leparisien.fr",
+    "rssUrl": "https://feeds.leparisien.fr/leparisien/rss/politique",
+    "category": "france",
+    "region": "fr",
+    "bias": "center",
+    "factuality": "mostly_factual",
+    "ownership": "LVMH",
+    "country": "France",
+    "access": "metered",
+    "isUne": true
+  },
+  {
+    "id": "mediapart",
+    "name": "Mediapart",
+    "domain": "mediapart.fr",
+    "rssUrl": "https://www.mediapart.fr/articles/feed",
+    "category": "france",
+    "region": "fr",
+    "bias": "left",
+    "factuality": "high",
+    "ownership": "Fonds pour une presse libre (Indépendant)",
+    "country": "France",
+    "access": "paywall",
+    "isUne": true
+  },
+  {
+    "id": "valeurs-actuelles",
+    "name": "Valeurs actuelles",
+    "domain": "valeursactuelles.com",
+    "rssUrl": "https://www.valeursactuelles.com/feed",
+    "category": "france",
+    "region": "fr",
+    "bias": "right",
+    "factuality": "mostly_factual",
+    "ownership": "Privinvest Médias (Iskandar Safa)",
+    "country": "France",
+    "access": "metered",
+    "isUne": false
+  },
+  {
+    "id": "la-tribune",
+    "name": "La Tribune",
+    "domain": "latribune.fr",
+    "rssUrl": "https://www.latribune.fr/feed.xml",
+    "category": "business",
+    "region": "fr",
+    "bias": "center",
+    "factuality": "high",
+    "ownership": "CMA CGM (Rodolphe Saadé)",
+    "country": "France",
+    "access": "metered",
+    "isUne": true
   }
 ]

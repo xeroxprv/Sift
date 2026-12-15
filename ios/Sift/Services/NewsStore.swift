@@ -10,6 +10,8 @@ final class NewsStore: ObservableObject {
     @Published var selectedFilter: FeedFilter = .all
     @Published var savedStories: [StoryItem] = []
     @Published var liveSearchStories: [StoryItem] = []
+    @Published var archiveStories: [ArchiveStoryItem] = []
+    @Published var isLoadingArchive: Bool = false
     @Published var readingBalance: ReadingBalance = ReadingBalance()
     @Published var completedBriefIDs: Set<String> = []
     @Published var deepLinkedStory: StoryItem?
@@ -428,7 +430,7 @@ final class NewsStore: ObservableObject {
         case .tech:
             categoryFiltered = dedupeCrossRegionForLanguage(regionFiltered.filter { $0.category.lowercased() == "tech" })
         case .france:
-            categoryFiltered = regionFiltered.filter { $0.category.lowercased() == "france" || $0.region == "fr" }
+            categoryFiltered = regionFiltered.filter { $0.category.lowercased() == "france" }
         }
         let personalized = personalizedStories(from: categoryFiltered)
         if forYouOnly {
@@ -470,6 +472,47 @@ final class NewsStore: ObservableObject {
         } else if stories.isEmpty {
             lastError = "Unable to refresh feeds right now."
         }
+    }
+
+    func loadArchiveIfNeeded() async {
+        guard archiveStories.isEmpty, !isLoadingArchive else { return }
+        isLoadingArchive = true
+        defer { isLoadingArchive = false }
+
+        let archiveURLString: String
+        let trimmedCloud = cloudFeedURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmedCloud.isEmpty, trimmedCloud.hasSuffix("feed.json") {
+            archiveURLString = String(trimmedCloud.dropLast("feed.json".count)) + "archive.json"
+        } else {
+            archiveURLString = "https://xeroxprv.github.io/Sift/archive.json"
+        }
+        guard let url = URL(string: archiveURLString), url.scheme == "https" else { return }
+
+        do {
+            var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+            request.setValue("SiftNews/1.0", forHTTPHeaderField: "User-Agent")
+            let (data, response) = try await URLSession.shared.data(for: request)
+            if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
+                throw URLError(.badServerResponse)
+            }
+            let decoded = try JSONDecoder().decode([ArchiveStoryItem].self, from: data)
+            let now = Date()
+            archiveStories = decoded.filter { $0.parsedDate <= now.addingTimeInterval(7200) }
+            if let cacheURL = archiveCacheURL {
+                try? data.write(to: cacheURL, options: .atomic)
+            }
+        } catch {
+            if let cacheURL = archiveCacheURL,
+               let cached = try? Data(contentsOf: cacheURL),
+               let decoded = try? JSONDecoder().decode([ArchiveStoryItem].self, from: cached) {
+                archiveStories = decoded
+            }
+        }
+    }
+
+    private var archiveCacheURL: URL? {
+        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
+            .appendingPathComponent("sift_archive.json")
     }
 
     func isSaved(_ story: StoryItem) -> Bool {
