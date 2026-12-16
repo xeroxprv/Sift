@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import gzip
 import hashlib
 import json
 import math
@@ -19,9 +20,11 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 import warnings
+import zlib
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
@@ -2802,6 +2805,7 @@ class ExtractedArticle:
     meta_description: str
     is_promo: bool = False
     verified_free: bool = False
+    fetch_error: str | None = None
 
 
 def _iter_jsonld_nodes(obj: Any) -> list[dict[str, Any]]:
@@ -2856,6 +2860,8 @@ SITE_BODY_SELECTORS: list[tuple[str, tuple[str, ...]]] = [
     ("franceinfo.fr", (".c-body", ".article__body")),
     ("lemonde.fr", (".article__content",)),
     ("liberation.fr", (".article-body", "[class*='article-body']")),
+    ("huffingtonpost.fr", (".entry__content", ".article-body")),
+    ("europe1.fr", (".article-content", ".content")),
     ("theguardian.com", (".article-body-commercial-selector", "#maincontent")),
     ("bbc.com", ("[data-component='text-block']",)),
     ("bbc.co.uk", ("[data-component='text-block']",)),
@@ -2911,13 +2917,27 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
             "User-Agent": USER_AGENT,
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7",
+            "Accept-Encoding": "gzip, deflate",
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=4.5) as resp:
+        with urllib.request.urlopen(req, timeout=7.0) as resp:
             raw = resp.read()
-    except Exception:
-        return ExtractedArticle([], None, [], is_paywalled=False, meta_description="")
+            enc = (resp.headers.get("Content-Encoding") or "").lower()
+            if "gzip" in enc:
+                try:
+                    raw = gzip.decompress(raw)
+                except Exception:
+                    pass
+            elif "deflate" in enc:
+                try:
+                    raw = zlib.decompress(raw)
+                except Exception:
+                    pass
+    except urllib.error.HTTPError as exc:
+        return ExtractedArticle([], None, [], is_paywalled=False, meta_description="", fetch_error=f"HTTP {exc.code}")
+    except Exception as exc:
+        return ExtractedArticle([], None, [], is_paywalled=False, meta_description="", fetch_error=type(exc).__name__)
 
     html = raw.decode("utf-8", errors="ignore")
     soup = BeautifulSoup(html, "html.parser")
@@ -3326,6 +3346,15 @@ def populate_story_resumes(
             for fut in as_completed(future_map):
                 url = future_map[fut]
                 fetched_by_url[url] = fut.result()
+
+        err_counts: Counter[tuple[str, str]] = Counter()
+        for url, ext in fetched_by_url.items():
+            if ext.fetch_error:
+                host = urllib.parse.urlparse(url).netloc.lower().removeprefix("www.")
+                err_counts[(host, ext.fetch_error)] += 1
+        if err_counts:
+            summary_str = ", ".join(f"{h}({err})={c}" for (h, err), c in err_counts.most_common(12))
+            print(f"[info] Article fetch errors by domain: {summary_str}")
 
     all_paragraphs_by_story: dict[str, list[str]] = {}
     primary_links_by_story: dict[str, list[dict[str, Any]]] = {}
