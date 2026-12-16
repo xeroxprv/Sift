@@ -260,6 +260,10 @@ PROMO_OUTLET_BLOCKLIST = {
     "espn", "cbs sports", "nbc sports", "fox sports", "sky sports", "nfl.com",
     "nba.com", "mlb.com", "nhl.com", "packers.com", "l'équipe", "lequipe",
     "rmc sport", "foot mercato", "so foot", "eurosport", "maxifoot",
+    "facebook", "instagram", "tiktok", "youtube", "twitter", "x.com", "reddit", "linkedin",
+    "la france insoumise", "rassemblement national", "les républicains", "parti socialiste",
+    "renaissance", "reconquête", "wikipédia", "wikipedia", "bourse direct",
+    "amazon", "fnac", "cdiscount",
 }
 
 PROMO_URL_SUBSTRINGS = (
@@ -278,6 +282,9 @@ PROMO_URL_SUBSTRINGS = (
     "/mercato/", "/ligue-1/", "/champions-league/",
     "/lifestyle/", "/lifeandstyle/", "/wellness/", "/bien-etre/",
     "/insolite/", "/odd-news/", "/weird-news/", "/recipes/", "/recettes/",
+    "facebook.com", "instagram.com", "tiktok.com", "twitter.com", "x.com/", "reddit.com",
+    "lafranceinsoumise.fr", "rassemblementnational.fr", "parti-socialiste.fr",
+    "wikipedia.org", "boursedirect.fr",
 )
 
 _AFFILIATE_QUERY_RE = re.compile(r"(?:^|[?&])(aff_id|awc|ranmid|tag)=", re.IGNORECASE)
@@ -1338,6 +1345,10 @@ ENRICH_RESPONSE_SCHEMA: dict[str, Any] = {
             "id": {"type": "STRING"},
             "neutralTitle": {"type": "STRING"},
             "neutralOverview": {"type": "STRING"},
+            "category": {
+                "type": "STRING",
+                "enum": ["france", "world", "business", "tech"],
+            },
             "tldr": {"type": "ARRAY", "items": {"type": "STRING"}},
             "visionComparison": {
                 "type": "OBJECT",
@@ -1762,6 +1773,11 @@ def _apply_cached_enrichment(story: dict[str, Any], cached: dict[str, Any]) -> N
         story["title"] = cached["title"]
     if cached.get("summary"):
         story["summary"] = cached["summary"]
+    cached_cat = str(cached.get("category") or "").strip().lower()
+    if cached_cat in ("france", "world", "business", "tech"):
+        story["category"] = cached_cat
+    else:
+        story["category"] = refine_story_category(story)
     raw_tldr = cached.get("tldr")
     if isinstance(raw_tldr, list):
         cleaned_tldr = [str(x).strip() for x in raw_tldr if str(x).strip()]
@@ -1879,6 +1895,7 @@ def _build_enrichment_prompt(batch: list[dict[str, Any]], lang: str = "en", wrap
         "- id: exact cluster id\n"
         "- neutralTitle: factual newspaper headline (max 14 words, no clickbait)\n"
         "- neutralOverview: 2 crisp sentences stating the shared factual core confirmed across outlets\n"
+        "- category: one of france|world|business|tech ('france' ONLY for French domestic politics/society/justice/public policy; use 'world' for international/foreign events even if reported in French, 'business' for economy/markets/central banks, 'tech' for AI/space/software)\n"
         "- tldr: array of max 2 short chapô sentences (<=18 words each, no bullet prefixes)\n"
         "- visionComparison: {placedBias: left|lean_left|center|lean_right|right for lead article, "
         "placementReason: 1 crisp sentence citing specific tone/framing/vocab from lead article, "
@@ -2008,6 +2025,16 @@ def declutter_stories_with_free_ai(
         print("[info] Free AI declutter: all candidates already verified in cache (0 API calls).")
         return
 
+    unseen_ids = {s["id"] for s in unseen_stories}
+    already_kept = [
+        {
+            "r": s["region"],
+            "s": s["biasBreakdown"]["totalSources"],
+            "t": (s["title"] or "")[:100],
+        }
+        for s in stories
+        if s["id"] not in unseen_ids
+    ][:45]
     compact = [
         {
             "id": s["id"],
@@ -2020,13 +2047,14 @@ def declutter_stories_with_free_ai(
     ]
     prompt = (
         'Declutter a serious international & French newspaper feed (like Le Monde / FT / Economist).\n'
-        'Return ONLY a JSON object {"dropIds": ["..."]} listing IDs of items that are:\n'
+        'Return ONLY a JSON object {"dropIds": ["..."]} listing IDs from Candidates (NEVER from AlreadyKept) that are:\n'
         '1) Sports match scores/recaps/transfers (NFL, NBA, football, Ligue 1, tennis, F1, etc.)\n'
         '2) Celebrity/influencer gossip, TV/movie/album promos, horoscopes, quizzes, lotteries\n'
         '3) Trivial clickbait, lifestyle tips ("why rubbing eyes is bad"), animal oddities, or disguised shopping/price-comparison promos\n'
-        '4) Redundant duplicate of a higher-source (`s`) cluster in the SAME region (`r`) covering the exact same event.\n'
-        'Do NOT drop serious national/international front-page stories (fp=true) covering politics, justice, diplomacy, economy, or public controversy; only drop fp=true items if they are pure sports scores, celebrity gossip, or exact duplicates.\n'
+        '4) Redundant duplicate or secondary angle of ANY higher-source story in Candidates OR AlreadyKept in the SAME region (`r`) covering the same event, summit, or ceremony.\n'
+        'Do NOT drop serious national/international front-page stories (fp=true) covering politics, justice, diplomacy, economy, or public controversy unless they are duplicates of a higher-source story on the exact same event, pure sports scores, or celebrity gossip.\n'
         'Keep all substantive politics, geopolitics, economy, business, tech, science, society, and major world events.\n\n'
+        f'AlreadyKept (reference only, do not list):\n{json.dumps(already_kept, ensure_ascii=False, separators=(",", ":"))}\n\n'
         f'Candidates:\n{json.dumps(compact, ensure_ascii=False, separators=(",", ":"))}'
     )
 
@@ -2323,6 +2351,7 @@ def enrich_top_stories_with_gemini(
                     "buckets": list(_populated_bias_buckets(story)),
                     "title": story["title"],
                     "summary": story["summary"],
+                    "category": story.get("category", "world"),
                     "tldr": story.get("tldr") or [],
                     "visionComparison": story["visionComparison"],
                 }
@@ -2563,6 +2592,11 @@ def enrich_top_stories_with_gemini(
                 story["title"] = cand_title
             if cand_overview:
                 story["summary"] = cand_overview
+            cand_cat = str(item.get("category") or "").strip().lower()
+            if cand_cat in ("france", "world", "business", "tech"):
+                story["category"] = cand_cat
+            else:
+                story["category"] = refine_story_category(story)
             raw_tldr = item.get("tldr")
             if isinstance(raw_tldr, list):
                 cleaned_tldr = [str(x).strip() for x in raw_tldr if str(x).strip()][:2]
@@ -2594,6 +2628,7 @@ def enrich_top_stories_with_gemini(
                     "buckets": list(_populated_bias_buckets(story)),
                     "title": story["title"],
                     "summary": story["summary"],
+                    "category": story.get("category", "world"),
                     "tldr": story.get("tldr") or [],
                     "visionComparison": story["visionComparison"],
                 }
@@ -3057,10 +3092,10 @@ def populate_story_resumes(
 
         planned: list[tuple[str, str]] = []
         seen_urls: set[str] = set()
-        needs_hd_image = _looks_low_res_url(story.get("imageUrl"))
+        needs_hd_image = (not story.get("imageUrl")) or _looks_low_res_url(story.get("imageUrl"))
 
         if not has_rich_free_rss:
-            for art in direct_candidates[:3]:
+            for art in direct_candidates[:5]:
                 planned.append((art["url"], art["source"].get("access", "free")))
                 seen_urls.add(art["url"])
         elif needs_hd_image and direct_candidates:
@@ -3158,7 +3193,7 @@ def populate_story_resumes(
                 story.setdefault("_articleExcerpts", {})[art["id"]] = " ".join(chosen_paras[:2])[:260]
             all_story_paras.extend(chosen_paras)
 
-        if hd_images and _looks_low_res_url(story.get("imageUrl")):
+        if hd_images and ((not story.get("imageUrl")) or _looks_low_res_url(story.get("imageUrl"))):
             story["imageUrl"] = hd_images[0]
 
         all_paragraphs_by_story[story["id"]] = all_story_paras
@@ -3205,14 +3240,18 @@ def populate_story_resumes(
             )
             chosen_excerpt = ""
             chosen_outlet = story["leadSource"]["name"]
+            best_len = 0
             for art in excerpt_candidates:
                 pub_text = (art.get("summary") or meta_desc_by_article_id.get(art["id"]) or "").strip()
-                if pub_text and not has_paywall_cue(pub_text):
+                if pub_text and not has_paywall_cue(pub_text) and len(pub_text) > best_len:
                     chosen_excerpt = pub_text
                     chosen_outlet = art["source"]["name"]
-                    break
-            if not chosen_excerpt and story.get("summary") and not has_paywall_cue(story["summary"]):
-                chosen_excerpt = story["summary"].strip()
+                    best_len = len(pub_text)
+                    if best_len >= 180:
+                        break
+            if (not chosen_excerpt or len(chosen_excerpt) < 120) and story.get("summary") and not has_paywall_cue(story["summary"]):
+                if len(story["summary"].strip()) > len(chosen_excerpt):
+                    chosen_excerpt = story["summary"].strip()
             story["resume"] = [chosen_excerpt] if chosen_excerpt else []
             story["briefSourceName"] = chosen_outlet
             story["briefIsFullText"] = False
@@ -3658,22 +3697,24 @@ def update_rolling_archive(
         arts = story.get("articles") or []
         compact_sources = [
             {
-                "t": (a.get("title") or "")[:140],
+                "t": (a.get("title") or "")[:110],
                 "o": (a.get("source") or {}).get("name", ""),
                 "b": (a.get("source") or {}).get("bias", "center"),
                 "u": a.get("url", ""),
             }
-            for a in arts[:4]
+            for a in arts[:3]
             if isinstance(a, dict) and a.get("url")
         ]
         lead_url = arts[0]["url"] if arts and isinstance(arts[0], dict) and arts[0].get("url") else ""
+        raw_tldr_val = story.get("tldr")
+        tldr_str = " ".join(str(x).strip() for x in raw_tldr_val if str(x).strip()) if isinstance(raw_tldr_val, list) else str(raw_tldr_val or "").strip()
         candidates.append((
             sdt,
             {
                 "id": story["id"],
                 "title": story["title"],
-                "summary": (story.get("summary") or "")[:220],
-                "tldr": (story.get("tldr") or "")[:280],
+                "summary": (story.get("summary") or "")[:180],
+                "tldr": tldr_str[:240],
                 "publishedAt": sdt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "category": story.get("category", "world"),
                 "region": story.get("region", "global"),
@@ -3716,13 +3757,17 @@ def update_rolling_archive(
 
     for dt, entry in candidates:
         eid = str(entry.get("id") or "").strip()
-        eurl = str(entry.get("url") or "").strip()
+        entry_urls = {
+            str(u).strip()
+            for u in ([entry.get("url")] + [s.get("u") for s in (entry.get("sources") or []) if isinstance(s, dict)])
+            if isinstance(u, str) and str(u).strip() and "news.google.com" not in str(u)
+        }
         norm_t = re.sub(r"[^a-z0-9à-ÿ]+", " ", entry["title"].lower()).strip()
         if not norm_t:
             continue
         if eid and eid in seen_ids:
             continue
-        if eurl and "news.google.com" not in eurl and eurl in seen_urls:
+        if entry_urls and (entry_urls & seen_urls):
             continue
         if norm_t in seen_titles:
             continue
@@ -3730,15 +3775,15 @@ def update_rolling_archive(
         toks = _tokens_for_resume(entry["title"])
         reg = entry.get("region", "global")
         is_near_dup = False
-        if len(toks) >= 3:
+        if len(toks) >= 2:
             for kdt, kreg, ktoks in kept_sigs:
                 if kreg != reg:
                     continue
-                if abs((kdt - dt).total_seconds()) > 36 * 3600:
+                if abs((kdt - dt).total_seconds()) > 48 * 3600:
                     continue
                 inter = len(toks & ktoks)
                 union = len(toks | ktoks)
-                if inter >= 3 and union > 0 and (inter / union) >= 0.62:
+                if inter >= 2 and union > 0 and (inter / union) >= 0.45:
                     is_near_dup = True
                     break
         if is_near_dup:
@@ -3746,8 +3791,7 @@ def update_rolling_archive(
 
         if eid:
             seen_ids.add(eid)
-        if eurl and "news.google.com" not in eurl:
-            seen_urls.add(eurl)
+        seen_urls.update(entry_urls)
         seen_titles.add(norm_t)
         kept_sigs.append((dt, reg, toks))
         updated_archive.append(entry)
@@ -3757,6 +3801,43 @@ def update_rolling_archive(
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     archive_path.write_text(json.dumps(updated_archive, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     print(f"[info] Updated rolling 14d archive: {len(updated_archive)} unique stories ({archive_path.stat().st_size // 1024} KB)")
+
+
+_FR_DOMESTIC_RE = re.compile(
+    r"\b(france|fran[çc]ais(?:e|es)?|paris|macron|s[ée]nat|assembl[ée]e|matignon|[ée]lys[ée]e|"
+    r"le pen|m[ée]lenchon|lisnard|attal|philippe|retailleau|darmanin|barnier|bayrou|lecornu|"
+    r"lfi|rn|ps|lr|nu[ñn]ez|kolinka|grenoble|lyon|marseille|clichy|nanterre|lyc[ée]e|"
+    r"outre-mer|s[ée]curit[ée] sociale|bercy|pr[ée]sidentielle|municipales|d[ée]partement|"
+    r"pr[ée]fecture|gendarmerie|patrimoine|retraites|smic|ch[ôo]mage|imp[ôo]t|budget de l['’][ée]tat)\b",
+    re.IGNORECASE,
+)
+_INTL_NON_FR_RE = re.compile(
+    r"\b(trump|poutine|zelensky|ukraine|russie|russe|g20|mar-a-lago|gaza|isra[ëe]l|netanyahou|"
+    r"venezuela|raoni|br[ée]sil|lula|cor[ée]e du nord|londres|royaume-uni|britannique|chine|chinois|"
+    r"iran|ha[ïi]ti|serbie|saxe-anhalt|allemagne|allemand|inde|nvidia|jensen huang|wall street|"
+    r"fbi|pentagone|maison-blanche|maison blanche|états-unis|am[ée]ricain(?:e|s)?|mexique|canada|"
+    r"soudan|syrie|liban|y[ée]men|houthi|arabie saoudite)\b",
+    re.IGNORECASE,
+)
+_FR_TECH_RE = re.compile(r"\b(nvidia|intelligence artificielle|vols habit[ée]s|spatial|openai|google|apple|tesla)\b", re.IGNORECASE)
+_FR_BIZ_RE = re.compile(r"\b(bce|billets en euros|inflation|taux directeurs|bourse)\b", re.IGNORECASE)
+
+
+def refine_story_category(story: dict[str, Any]) -> str:
+    cat = str(story.get("category") or "world").lower()
+    if story.get("region") != "fr" or cat != "france":
+        return cat
+    text = f"{story.get('title') or ''} {story.get('summary') or ''}"
+    has_fr = bool(_FR_DOMESTIC_RE.search(text))
+    if has_fr:
+        return "france"
+    if _FR_TECH_RE.search(text):
+        return "tech"
+    if _FR_BIZ_RE.search(text):
+        return "business"
+    if _INTL_NON_FR_RE.search(text):
+        return "world"
+    return cat
 
 
 def build_stories(
@@ -3879,7 +3960,7 @@ def build_stories(
                 "briefIsFullText": False,
                 "freeArticleUrl": None,
                 "freeArticleSourceName": None,
-                "category": primary_category,
+                "category": refine_story_category({"category": primary_category, "region": lead.region, "title": lead.title, "summary": best_summary}),
                 "region": lead.region,
                 "publishedAt": lead_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "imageUrl": image_url,
@@ -3917,7 +3998,7 @@ def build_stories(
                         continue
                     sim = float(emb_sim[i, j])
                     shared_ents = ent_list[i] & ent_list[j]
-                    if sim >= 0.78 or (sim >= 0.70 and len(shared_ents) >= 2):
+                    if sim >= 0.74 or (sim >= 0.63 and len(shared_ents) >= 2):
                         suppressed.add(j)
             if suppressed:
                 stories = [s for idx, s in enumerate(stories) if idx not in suppressed]
@@ -4008,15 +4089,29 @@ def finalize_story_resumes_and_twins(stories: list[dict[str, Any]]) -> None:
     ep_list = [_ent_prefixes(s["title"]) for s in stories]
 
     # 1. Remove any post-enrichment same-region duplicates (e.g. two FR G20 Miami/Florida clusters)
+    # plus cap multi-card event splintering (max 2 cards per region sharing the same event entity anchor).
+    generic_ent_prefixes = {"fran", "euro", "etat", "état", "pres", "prés", "gouv", "mini", "mili", "pari", "mond"}
+    event_anchor_counts: Counter[tuple[str, str]] = Counter()
     suppressed: set[int] = set()
     for i in range(len(stories)):
         if i in suppressed:
             continue
+        reg = stories[i]["region"]
+        anchors_i = sorted(e for e in ep_list[i] if len(e) >= 3 and e not in generic_ent_prefixes)
+        pair_keys = [f"{a}|{b}" for idx_a, a in enumerate(anchors_i) for b in anchors_i[idx_a + 1:]]
+        if "g20" in anchors_i:
+            pair_keys.append("g20")
+        if any(event_anchor_counts[(reg, k)] >= 2 for k in pair_keys):
+            suppressed.add(i)
+            continue
+        for k in pair_keys:
+            event_anchor_counts[(reg, k)] += 1
+
         for j in range(i + 1, len(stories)):
             if j in suppressed or stories[i]["region"] != stories[j]["region"]:
                 continue
             sim = float(emb_sim[i, j])
-            if sim >= 0.78 or (sim >= 0.70 and len(ep_list[i] & ep_list[j]) >= 2):
+            if sim >= 0.74 or (sim >= 0.63 and len(ep_list[i] & ep_list[j]) >= 2):
                 suppressed.add(j)
 
     if suppressed:
