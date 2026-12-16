@@ -179,11 +179,24 @@ _BOILERPLATE_RE = re.compile(
     r"sign\s+in|log\s+in|join\s+now|get\s+unlimited|veuillez\s+rafraîchir|vous\s+souhaitez|"
     r"à\s+lire\s+aussi|lire\s+aussi|sur\s+le\s+même\s+sujet|voir\s+aussi|read\s+more\s*:|"
     r"related\s*:|more\s+from\s+|crédits?\s+photo|par\s+la\s+rédaction|publié\s+le\s+\d|"
-    r"mis\s+à\s+jour\s+le\s+\d)"
+    r"mis\s+à\s+jour\s+le\s+\d|"
+    r"(?:DIRECT|EN\s+DIRECT|VIDÉO|VIDEO|INFO\s+[A-ZÉÈÊÀ]+|EXCLUSIF|EXCLUSIVITÉ|PODCAST|LIVE)\s*[.:–—-])"
     r"|start\s+your\s+\w+\s+membership"
     r"|navigate\s+to\s+another\s+page\s+on\s+the\s+site"
     r"|to\s+read\s+or\s+reference\s+later"
+    r"|aller\s+au\s+contenu\s+principal"
+    r"|rechercher\s+du\s+contenu\s+sur\s+le\s+site"
+    r"|découvrez\s+l['’]ensemble\s+de\s+nos\s+applications"
+    r"|pour\s+sauvegarder\s+un\s+article"
+    r"|profitez\s+des\s+avantages\s+de\s+l['’]offre"
+    r"|tous\s+droits\s+réservés|site\s+édité\s+par"
     r")",
+    re.IGNORECASE,
+)
+
+_PHOTO_CAPTION_RE = re.compile(
+    r"(?:\s[-–—/]\s*(?:AFP|Reuters|AP|Getty(?:\s+Images)?|Hans\s+Lucas|Sipa|MaxPPP|Abaca|Bestimage|NurPhoto|LP/[A-Za-zÀ-ÿ\s.-]+)$"
+    r"|©\s*[A-ZÀ-Ÿ])",
     re.IGNORECASE,
 )
 
@@ -2673,6 +2686,14 @@ def _is_substantive_paragraph(text: str) -> bool:
         return False
     if has_paywall_cue(lower):
         return False
+    # Reject photo captions with agency credits or copyright when lacking normal sentence ending
+    stripped = text.strip()
+    ends_sentence = stripped.endswith((".", "!", "?", "»", '"', "”", "…"))
+    if len(stripped) < 220 and not ends_sentence and _PHOTO_CAPTION_RE.search(stripped):
+        return False
+    # Reject bare cross-article headline lines lacking terminal punctuation
+    if len(stripped) < 180 and not ends_sentence and (":" in stripped or "|" in stripped):
+        return False
     return True
 
 
@@ -2780,6 +2801,7 @@ class ExtractedArticle:
     is_paywalled: bool
     meta_description: str
     is_promo: bool = False
+    verified_free: bool = False
 
 
 def _iter_jsonld_nodes(obj: Any) -> list[dict[str, Any]]:
@@ -2810,6 +2832,50 @@ def _jsonld_marks_paywalled(node: dict[str, Any]) -> bool:
     return False
 
 
+def _jsonld_marks_free(node: dict[str, Any]) -> bool:
+    if _jsonld_marks_paywalled(node):
+        return False
+    val = node.get("isAccessibleForFree")
+    return val is True or (isinstance(val, str) and val.strip().lower() == "true")
+
+
+_BFMTV_DOSSIER_RE = re.compile(r"bfmtv\.com/.*_DN-\d+\.html", re.IGNORECASE)
+
+
+def _is_non_article_url(url: str) -> bool:
+    return bool(_BFMTV_DOSSIER_RE.search(url or ""))
+
+
+SITE_BODY_SELECTORS: list[tuple[str, tuple[str, ...]]] = [
+    ("leparisien.fr", (".article-section", "section.content")),
+    ("bfmtv.com", (".content_body",)),
+    ("20minutes.fr", ("article.o-paper__content", ".o-paper__content")),
+    ("lefigaro.fr", (".fig-content-body", ".fig-body")),
+    ("ouest-france.fr", (".su-content", "[itemprop='articleBody']")),
+    ("francetvinfo.fr", (".c-body", ".article__body")),
+    ("franceinfo.fr", (".c-body", ".article__body")),
+    ("lemonde.fr", (".article__content",)),
+    ("liberation.fr", (".article-body", "[class*='article-body']")),
+    ("theguardian.com", (".article-body-commercial-selector", "#maincontent")),
+    ("bbc.com", ("[data-component='text-block']",)),
+    ("bbc.co.uk", ("[data-component='text-block']",)),
+    ("apnews.com", (".RichTextStoryBody",)),
+    ("npr.org", ("#storytext",)),
+]
+
+
+def _is_standalone_link_paragraph(p_tag: Any) -> bool:
+    """Return True when a <p> is essentially a standalone cross-link card to another article."""
+    full_txt = re.sub(r"\s+", "", p_tag.get_text(" ", strip=True))
+    if not full_txt:
+        return True
+    anchors = p_tag.find_all("a")
+    if not anchors:
+        return False
+    link_txt = re.sub(r"\s+", "", "".join(a.get_text(" ", strip=True) for a in anchors))
+    return len(link_txt) / len(full_txt) >= 0.80
+
+
 _AFFILIATE_LINK_RE = re.compile(
     r"(amazon\.|amzn\.to|fnac\.com|cdiscount\.|darty\.com|boulanger\.com|"
     r"awin1\.com|rakuten\.|skimresources\.|[?&](?:tag|aff_id|ranmid|awc)=)",
@@ -2817,15 +2883,23 @@ _AFFILIATE_LINK_RE = re.compile(
 )
 _NOISY_NODE_RE = re.compile(
     r"(?:^|[-_\s])(promo|sponsor|advert|ad|ads|adslot|newsletter|subscribe|"
-    r"related|read-more|lire-aussi|a-lire-aussi|outbrain|taboola|podcast|"
-    r"callout|sidebar|widget|social|share|cookie|paywall|author-bio|"
-    r"disclaimer|affiliate|shopping|betting)(?:$|[-_\s])",
+    r"related|read-more|read-also|article-read-also|c-read-also|lire-aussi|a-lire-aussi|"
+    r"recirculation|most-read|plus-lus|card-most|carousel|three-columns-articles|"
+    r"fleuve|bandeau|breaking|encart|teaser|tooltip|app-banner|ad-content|inread|"
+    r"outstream|pub|banniere|breadcrumb|menu|sticky|sur-le-meme-sujet|voir-aussi|"
+    r"footer-links|offer-article|premium-mark|share-tool|"
+    r"outbrain|taboola|podcast|callout|sidebar|widget|social|share|cookie|paywall|"
+    r"author-bio|disclaimer|affiliate|shopping|betting)(?:$|[-_\s])",
+    re.IGNORECASE,
+)
+_PROTECTED_BODY_RE = re.compile(
+    r"(?:article-section|content_body|o-paper__content|fig-content-body|c-body|article__body|article__content|article-body)",
     re.IGNORECASE,
 )
 
 
 def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArticle:
-    if "news.google.com" in url:
+    if "news.google.com" in url or _is_non_article_url(url):
         return ExtractedArticle([], None, [], is_paywalled=(source_access == "paywall"), meta_description="")
     if source_access == "paywall":
         # Never fetch or scrape body text from hard-paywall outlets.
@@ -2860,6 +2934,7 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
         meta_description = ""
 
     is_paywalled = False
+    jsonld_explicitly_free = False
     jsonld_bodies: list[str] = []
     for script in soup.find_all("script", type="application/ld+json"):
         raw_json = script.string or ""
@@ -2874,10 +2949,27 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
         for node in _iter_jsonld_nodes(data):
             if _jsonld_marks_paywalled(node):
                 is_paywalled = True
+            elif _jsonld_marks_free(node):
+                jsonld_explicitly_free = True
             if isinstance(node.get("articleBody"), str):
                 body = re.sub(r"\s+", " ", node["articleBody"]).strip()
                 if body:
                     jsonld_bodies.append(body)
+
+    if is_paywalled:
+        jsonld_explicitly_free = False
+
+    if "bfmtv.com" in url.lower() and not soup.select_one(".content_body"):
+        if soup.select_one(".content_dossier, .fleuve_card"):
+            return ExtractedArticle([], hd_image, [], is_paywalled=False, meta_description=meta_description)
+
+    lp_chapo = ""
+    if "leparisien.fr" in url.lower():
+        chapo_tag = soup.select_one("p.lp-f-subtitle-01")
+        if chapo_tag:
+            cand_chapo = clean_html(chapo_tag.get_text(" ", strip=True))
+            if _is_substantive_paragraph(cand_chapo):
+                lp_chapo = cand_chapo
 
     # Strip chrome before checking in-article paywall teaser cues to avoid site-header false positives.
     primary_links: list[dict[str, Any]] = []
@@ -2915,12 +3007,36 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
         cls_val = tag.attrs.get("class")
         cls = " ".join(cls_val) if isinstance(cls_val, list) else str(cls_val or "")
         tid = str(tag.attrs.get("id") or "")
+        if cls and _PROTECTED_BODY_RE.search(cls):
+            continue
         if (cls and _NOISY_NODE_RE.search(cls)) or (tid and _NOISY_NODE_RE.search(tid)):
             tag.decompose()
 
-    container = soup.find("article") or soup.find("main") or soup
-    visible_text = container.get_text(" ", strip=True)
-    if has_paywall_cue(visible_text):
+    parsed_host = urllib.parse.urlparse(url).netloc.lower()
+    matched_blocks: list[Any] = []
+    for dom_hint, selectors in SITE_BODY_SELECTORS:
+        if dom_hint in parsed_host:
+            for sel in selectors:
+                found = soup.select(sel)
+                if found:
+                    matched_blocks = found
+                    break
+            if matched_blocks:
+                break
+
+    if matched_blocks:
+        body_visible_text = " ".join(b.get_text(" ", strip=True) for b in matched_blocks)
+        container = matched_blocks[0]
+    else:
+        container = (
+            soup.select_one("[itemprop='articleBody']")
+            or soup.find("article")
+            or soup.find("main")
+            or soup
+        )
+        body_visible_text = container.get_text(" ", strip=True)
+
+    if not jsonld_explicitly_free and has_paywall_cue(body_visible_text):
         is_paywalled = True
 
     if is_paywalled:
@@ -2931,45 +3047,87 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
             primary_links=[],
             is_paywalled=True,
             meta_description=meta_description,
+            verified_free=False,
         )
 
     paragraphs: list[str] = []
-    try:
-        import trafilatura
-        trafi_text = trafilatura.extract(
-            str(soup),
-            include_comments=False,
-            include_tables=False,
-            include_links=False,
-            favor_precision=True,
-            no_fallback=False,
-        )
-        if trafi_text:
-            for block in re.split(r"\n+", trafi_text):
-                txt = clean_html(block.strip())
-                if _is_substantive_paragraph(txt):
+    if lp_chapo:
+        paragraphs.append(lp_chapo)
+
+    if matched_blocks:
+        for block in matched_blocks:
+            for p in block.find_all("p"):
+                if _is_standalone_link_paragraph(p):
+                    continue
+                txt = clean_html(p.get_text(" ", strip=True))
+                if _is_substantive_paragraph(txt) and txt not in paragraphs:
                     paragraphs.append(txt)
                 if len(paragraphs) >= 18:
                     break
-    except Exception:
-        pass
-
-    if len(paragraphs) < 2:
-        paragraphs = []
-        for p in container.find_all("p"):
-            txt = clean_html(p.get_text(" ", strip=True))
-            if _is_substantive_paragraph(txt):
-                paragraphs.append(txt)
             if len(paragraphs) >= 18:
                 break
+        if len(paragraphs) < 2:
+            try:
+                import trafilatura
+                joined_html = "<div>" + "".join(str(b) for b in matched_blocks) + "</div>"
+                trafi_text = trafilatura.extract(
+                    joined_html,
+                    include_comments=False,
+                    include_tables=False,
+                    include_links=False,
+                    favor_precision=True,
+                    no_fallback=False,
+                )
+                if trafi_text:
+                    for block_txt in re.split(r"\n+", trafi_text):
+                        txt = clean_html(block_txt.strip())
+                        if _is_substantive_paragraph(txt) and txt not in paragraphs:
+                            paragraphs.append(txt)
+                        if len(paragraphs) >= 18:
+                            break
+            except Exception:
+                pass
+    else:
+        try:
+            import trafilatura
+            trafi_text = trafilatura.extract(
+                str(container),
+                include_comments=False,
+                include_tables=False,
+                include_links=False,
+                favor_precision=True,
+                no_fallback=False,
+            )
+            if trafi_text:
+                for block_txt in re.split(r"\n+", trafi_text):
+                    txt = clean_html(block_txt.strip())
+                    if _is_substantive_paragraph(txt) and txt not in paragraphs:
+                        paragraphs.append(txt)
+                    if len(paragraphs) >= 18:
+                        break
+        except Exception:
+            pass
 
-    if len(paragraphs) < 3 and container is not soup:
-        for p in soup.find_all("p"):
-            txt = clean_html(p.get_text(" ", strip=True))
-            if _is_substantive_paragraph(txt) and txt not in paragraphs:
-                paragraphs.append(txt)
-            if len(paragraphs) >= 18:
-                break
+        if len(paragraphs) < 2:
+            paragraphs = [lp_chapo] if lp_chapo else []
+            for p in container.find_all("p"):
+                if _is_standalone_link_paragraph(p):
+                    continue
+                txt = clean_html(p.get_text(" ", strip=True))
+                if _is_substantive_paragraph(txt) and txt not in paragraphs:
+                    paragraphs.append(txt)
+                if len(paragraphs) >= 18:
+                    break
+
+    if jsonld_explicitly_free and len(paragraphs) < 2 and has_paywall_cue(body_visible_text):
+        return ExtractedArticle(
+            paragraphs=[],
+            hd_image=hd_image,
+            primary_links=[],
+            is_paywalled=True,
+            meta_description=meta_description,
+            verified_free=False,
+        )
 
     if len(paragraphs) < 3 and jsonld_bodies:
         for body in jsonld_bodies:
@@ -2981,12 +3139,19 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
             if len(paragraphs) >= 18:
                 break
 
+    verified_free = (
+        source_access == "free"
+        or jsonld_explicitly_free
+        or (source_access == "metered" and len(paragraphs) >= 3 and sum(len(p) for p in paragraphs) >= 450)
+    )
+
     return ExtractedArticle(
         paragraphs=paragraphs,
         hd_image=hd_image,
         primary_links=primary_links,
         is_paywalled=False,
         meta_description=meta_description,
+        verified_free=verified_free,
     )
 
 
@@ -3026,6 +3191,34 @@ def _select_resume_paragraphs(
         if not is_dup:
             seen_sigs.add(sig)
             unique.append(clean)
+
+    # Boundary coherence filter: drop off-topic injected cards/headlines at start or end (up to 2 passes each).
+    if len(unique) >= 3:
+        base_anchor = _tokens_for_resume(title) | _tokens_for_resume(lead_summary)
+        for _ in range(2):
+            if len(unique) <= 2:
+                break
+            p0 = unique[0]
+            p0_toks = _tokens_for_resume(p0)
+            core_toks = set().union(*(_tokens_for_resume(x) for x in unique[1:]))
+            anchor = base_anchor | core_toks
+            p0_headline_stub = len(p0) < 200 and not p0.rstrip().endswith((".", "!", "?", "»", '"', "”", "…"))
+            if (len(p0_toks) >= 4 and len(p0_toks & anchor) == 0) or p0_headline_stub:
+                unique.pop(0)
+            else:
+                break
+        for _ in range(2):
+            if len(unique) <= 2:
+                break
+            plast = unique[-1]
+            plast_toks = _tokens_for_resume(plast)
+            core_toks = set().union(*(_tokens_for_resume(x) for x in unique[:-1]))
+            anchor = base_anchor | core_toks
+            plast_headline_stub = len(plast) < 200 and not plast.rstrip().endswith((".", "!", "?", "»", '"', "”", "…"))
+            if (len(plast_toks) >= 4 and len(plast_toks & anchor) == 0) or plast_headline_stub:
+                unique.pop()
+            else:
+                break
 
     # Preserve the journalist's natural inverted-pyramid paragraph order (4-6 paragraphs, up to ~1,800 chars).
     chosen: list[str] = []
@@ -3079,6 +3272,7 @@ def populate_story_resumes(
         direct_candidates = [
             a for a in articles
             if "news.google.com" not in a["url"]
+            and not _is_non_article_url(a["url"])
             and a["source"].get("access", "free") != "paywall"
             and not a.get("isPaywalled")
         ]
@@ -3155,6 +3349,8 @@ def populate_story_resumes(
                     continue
                 if fetched.is_paywalled:
                     art["isPaywalled"] = True
+                elif fetched.verified_free:
+                    art["_verifiedFree"] = True
                 if fetched.hd_image:
                     hd_images.append(fetched.hd_image)
                 if fetched.meta_description:
@@ -3199,12 +3395,17 @@ def populate_story_resumes(
         all_paragraphs_by_story[story["id"]] = all_story_paras
         primary_links_by_story[story["id"]] = collected_primary
 
-        # 2. Pick the highest-quality verbatim brief source: FREE full-text first, then open metered, else public excerpt
+        # 2. Pick the highest-quality verbatim brief source: FREE (or verified-free) full-text first, then open metered, else public excerpt
         def brief_candidate_rank(art: dict[str, Any]) -> tuple[int, int, int, int, int]:
             paras = paras_by_article_id.get(art["id"], [])
             char_count = sum(len(p) for p in paras)
+            access_tier = (
+                0
+                if (art["source"].get("access", "free") == "free" or art.get("_verifiedFree"))
+                else ACCESS_RANK.get(art["source"].get("access", "free"), 1)
+            )
             return (
-                ACCESS_RANK.get(art["source"].get("access", "free"), 1),
+                access_tier,
                 0 if (len(paras) >= 4 and char_count >= 750) else 1,
                 FACTUALITY_RANK.get(art["source"].get("factuality", "mostly_factual"), 1),
                 0 if art["source"]["name"] == story["leadSource"]["name"] else 1,
@@ -3291,6 +3492,7 @@ def populate_story_resumes(
     for s in stories:
         for a in s.get("articles") or []:
             a.pop("_isPromo", None)
+            a.pop("_verifiedFree", None)
 
     return all_paragraphs_by_story, primary_links_by_story
 
