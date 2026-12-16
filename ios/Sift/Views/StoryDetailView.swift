@@ -342,9 +342,11 @@ struct StoryDetailView: View {
     }
 
     private var sectionDivider: some View {
-        Divider()
-            .overlay(EditorialTheme.hairline)
-            .padding(.vertical, 2)
+        Rectangle()
+            .fill(EditorialTheme.ink)
+            .frame(height: 1.5)
+            .padding(.top, 6)
+            .padding(.bottom, 2)
     }
 
     private var headerSection: some View {
@@ -352,13 +354,9 @@ struct StoryDetailView: View {
             HStack(spacing: 6) {
                 if story.isLiveSearch == true {
                     Text("LIVE DOSSIER")
-                        .font(.system(size: 10, weight: .semibold))
-                        .tracking(1.0)
-                        .foregroundStyle(EditorialTheme.canvas)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 2.5)
-                        .background(EditorialTheme.ink)
-                        .clipShape(Capsule())
+                        .font(.system(size: 10, weight: .bold))
+                        .tracking(1.2)
+                        .foregroundStyle(EditorialTheme.ink)
                 }
 
                 Text(story.categoryDisplay)
@@ -386,7 +384,7 @@ struct StoryDetailView: View {
             .lineLimit(1)
 
             Text(story.title)
-                .font(EditorialTheme.detailHeadline())
+                .font(.system(size: 28, weight: .bold, design: .serif))
                 .foregroundStyle(EditorialTheme.ink)
                 .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
@@ -450,9 +448,9 @@ struct StoryDetailView: View {
                     VStack(alignment: .leading, spacing: 15) {
                         ForEach(Array(visibleParagraphs.enumerated()), id: \.offset) { _, paragraph in
                             Text(paragraph)
-                                .font(.system(size: 16.5, weight: .regular))
-                                .foregroundStyle(EditorialTheme.ink.opacity(0.92))
-                                .lineSpacing(5.5)
+                                .font(.system(size: 17.5, weight: .regular, design: .serif))
+                                .foregroundStyle(EditorialTheme.ink.opacity(0.94))
+                                .lineSpacing(6)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .transition(.opacity)
@@ -502,22 +500,14 @@ struct StoryDetailView: View {
                                     .font(.system(size: 11, weight: .semibold))
                                     .foregroundStyle(EditorialTheme.secondaryInk)
                                     .rotationEffect(.degrees(isBriefExpanded ? 180 : 0))
-                                    .frame(width: 24, height: 24)
-                                    .background(EditorialTheme.canvas)
-                                    .clipShape(Circle())
-                                    .overlay(
-                                        Circle()
-                                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-                                    )
                             }
-                            .padding(.horizontal, 13)
-                            .padding(.vertical, 9.5)
-                            .background(EditorialTheme.elevatedSurface)
-                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-                            )
+                            .padding(.vertical, 10)
+                            .overlay(alignment: .top) {
+                                Divider().overlay(EditorialTheme.hairline)
+                            }
+                            .overlay(alignment: .bottom) {
+                                Divider().overlay(EditorialTheme.hairline)
+                            }
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(EditorialPressButtonStyle())
@@ -547,7 +537,7 @@ struct StoryDetailView: View {
                         .padding(.horizontal, 14)
                         .padding(.vertical, 12.5)
                         .background(EditorialTheme.ink)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
                     }
                     .buttonStyle(EditorialPressButtonStyle())
 
@@ -568,11 +558,11 @@ struct StoryDetailView: View {
                             }
                             .padding(.horizontal, 14)
                             .padding(.vertical, 10.5)
-                            .background(EditorialTheme.elevatedSurface)
-                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            .background(Color.clear)
+                            .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
                             .overlay(
-                                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                                RoundedRectangle(cornerRadius: 2, style: .continuous)
+                                    .stroke(EditorialTheme.hairline, lineWidth: 1)
                             )
                         }
                         .buttonStyle(EditorialPressButtonStyle())
@@ -598,11 +588,11 @@ struct StoryDetailView: View {
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 11.5)
-                        .background(EditorialTheme.elevatedSurface)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .background(Color.clear)
+                        .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
                         .overlay(
-                            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                            RoundedRectangle(cornerRadius: 2, style: .continuous)
+                                .stroke(EditorialTheme.hairline, lineWidth: 1)
                         )
                     }
                     .buttonStyle(EditorialPressButtonStyle())
@@ -714,13 +704,10 @@ struct StoryDetailView: View {
                     )
                 }
             }
-            .padding(16)
-            .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-            )
+            .padding(.vertical, 8)
+            .overlay(alignment: .top) {
+                Divider().overlay(EditorialTheme.hairline)
+            }
         }
     }
 
@@ -845,13 +832,10 @@ struct StoryDetailView: View {
                     }
                 }
             }
-            .padding(16)
-            .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-            )
+            .padding(.vertical, 8)
+            .overlay(alignment: .top) {
+                Divider().overlay(EditorialTheme.hairline)
+            }
         }
     }
 
@@ -1023,13 +1007,10 @@ struct StoryDetailView: View {
                     )
                 }
             }
-            .padding(16)
-            .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-            )
+            .padding(.vertical, 8)
+            .overlay(alignment: .top) {
+                Divider().overlay(EditorialTheme.hairline)
+            }
             .onAppear {
                 guard !timelineRevealed else { return }
                 if reduceMotion {
@@ -1094,8 +1075,7 @@ struct StoryDetailView: View {
                                 .font(.system(size: 10.5, weight: .medium))
                                 .foregroundStyle(EditorialTheme.tertiaryInk)
                         }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 11.5)
+                        .padding(.vertical, 11)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(EditorialPressButtonStyle())
@@ -1103,16 +1083,15 @@ struct StoryDetailView: View {
                     if idx < items.count - 1 {
                         Divider()
                             .overlay(EditorialTheme.hairline)
-                            .padding(.horizontal, 14)
                     }
                 }
             }
-            .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-            )
+            .overlay(alignment: .top) {
+                Divider().overlay(EditorialTheme.hairline)
+            }
+            .overlay(alignment: .bottom) {
+                Divider().overlay(EditorialTheme.hairline)
+            }
         }
         .padding(.top, 2)
     }
@@ -1150,14 +1129,10 @@ struct StoryDetailView: View {
                                 .foregroundStyle(EditorialTheme.ink)
                                 .lineLimit(1)
                             Spacer()
-                            Text(item.framingCue)
-                                .font(.system(size: 10.5, weight: .medium))
+                            Text(item.framingCue.uppercased())
+                                .font(.system(size: 10, weight: .bold))
+                                .tracking(0.6)
                                 .foregroundStyle(EditorialTheme.secondaryInk)
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 2.5)
-                                .background(EditorialTheme.canvas)
-                                .clipShape(Capsule())
-                                .overlay(Capsule().stroke(EditorialTheme.hairline, lineWidth: 0.5))
                         }
 
                         Text("“\(item.quote)”")
@@ -1174,12 +1149,12 @@ struct StoryDetailView: View {
                                         .foregroundStyle(EditorialTheme.tertiaryInk)
                                     ForEach(item.highlightedTerms, id: \.self) { term in
                                         Text(term)
-                                            .font(.system(size: 10.5, weight: .medium))
+                                            .font(.system(size: 10.5, weight: .semibold))
                                             .foregroundStyle(item.bias.color)
-                                            .padding(.horizontal, 6.5)
+                                            .padding(.horizontal, 6)
                                             .padding(.vertical, 2)
                                             .background(item.bias.color.opacity(0.11))
-                                            .clipShape(Capsule())
+                                            .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
                                     }
                                 }
                             }
@@ -1192,13 +1167,10 @@ struct StoryDetailView: View {
                     }
                 }
             }
-            .padding(16)
-            .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-            )
+            .padding(.vertical, 8)
+            .overlay(alignment: .top) {
+                Divider().overlay(EditorialTheme.hairline)
+            }
         }
     }
 
@@ -1244,13 +1216,10 @@ struct StoryDetailView: View {
                     }
                 }
             }
-            .padding(16)
-            .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-            )
+            .padding(.vertical, 8)
+            .overlay(alignment: .top) {
+                Divider().overlay(EditorialTheme.hairline)
+            }
         }
     }
 
@@ -1513,13 +1482,10 @@ struct StoryDetailView: View {
                     }
                 }
             }
-            .padding(16)
-            .background(EditorialTheme.elevatedSurface)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-            )
+            .padding(.vertical, 8)
+            .overlay(alignment: .top) {
+                Divider().overlay(EditorialTheme.hairline)
+            }
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {

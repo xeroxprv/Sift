@@ -3521,10 +3521,14 @@
     let briefAttributionHTML = "";
     if (briefSource) {
       const isExcerptPaywalled = story.briefIsFullText === false && briefSourcePaywalled;
-      const suffix = isExcerptPaywalled ? tr(" (Paywall)", " (Abonnés)") : "";
+      const readMin = story.estimatedReadMinutes || Math.max(1, Math.round(paragraphs.join(" ").split(/\s+/).filter(Boolean).length / 200));
+      const bylineText = tr(`By ${briefSource}`, `Par ${briefSource}`);
+      const readText = tr(`${readMin} min read`, `${readMin} min de lecture`);
+      const suffix = isExcerptPaywalled ? tr(" · Subscriber", " · Abonnés") : "";
       briefAttributionHTML = `
         <div class="brief-attribution${isExcerptPaywalled ? " excerpt paywalled" : ""}">
-          <span>${escapeHTML(briefSource)}${escapeHTML(suffix)}</span>
+          <span>${escapeHTML(bylineText)}${escapeHTML(suffix)}</span>
+          <span style="color:var(--tertiary);">${escapeHTML(readText)}</span>
         </div>
       `;
     }
@@ -3631,7 +3635,7 @@
             <div id="brief-extra" hidden>
               ${paragraphs.slice(4).map((p) => `<p>${annotateGlossaryHTML(p)}</p>`).join("")}
             </div>
-            <button id="brief-expand-btn" class="text-link-btn" data-extra-count="${paragraphs.length - 4}" style="display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:600;color:var(--accent-green,#1d8348);">
+            <button id="brief-expand-btn" class="editorial-expand-btn" data-extra-count="${paragraphs.length - 4}">
               <span>${escapeHTML(tr(`Read full article (${paragraphs.length - 4} more paragraphs)`, `Lire tout l’article (${paragraphs.length - 4} paragraphes de plus)`))}</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.25s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
@@ -3806,7 +3810,7 @@
         <div class="brief-paragraphs">
           ${paragraphs.map((p) => `<p>${escapeHTML(p)}</p>`).join("")}
         </div>
-        <div class="surface-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div class="brief-analysis-strip">
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="subtle-pill"><span class="bias-dot" style="background:${biasColorVar(placedBias)}"></span>${escapeHTML(BIAS_LABELS[placedBias] || "Center")}</span>
             <button type="button" class="brief-guide-btn" data-brief-guide="${escapeHTML(story.id)}" aria-label="Classification details">i</button>

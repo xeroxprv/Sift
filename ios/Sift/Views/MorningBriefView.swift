@@ -237,7 +237,7 @@ struct MorningBriefView: View {
                         .padding(.horizontal, 28)
                         .padding(.vertical, 13)
                         .background(EditorialTheme.ink)
-                        .clipShape(Capsule())
+                        .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
                 }
                 .buttonStyle(EditorialPressButtonStyle())
                 .padding(.top, 10)
@@ -300,7 +300,7 @@ struct MorningBriefView: View {
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
                     .background(EditorialTheme.ink)
-                    .clipShape(Capsule())
+                    .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
                 }
                 .buttonStyle(EditorialPressButtonStyle())
             } else if currentIndex == stories.count - 1 {
@@ -317,7 +317,7 @@ struct MorningBriefView: View {
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
                     .background(EditorialTheme.ink)
-                    .clipShape(Capsule())
+                    .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
                 }
                 .buttonStyle(EditorialPressButtonStyle())
             }
@@ -404,8 +404,8 @@ private struct BriefStoryPage: View {
                         .lineLimit(1)
 
                         Text(story.title)
-                            .font(EditorialTheme.detailHeadline())
-                            .tracking(-0.25)
+                            .font(.system(size: 28, weight: .bold, design: .serif))
+                            .tracking(-0.3)
                             .foregroundStyle(EditorialTheme.ink)
                             .lineSpacing(3.5)
                             .fixedSize(horizontal: false, vertical: true)
@@ -436,8 +436,8 @@ private struct BriefStoryPage: View {
                     VStack(alignment: .leading, spacing: 16) {
                         ForEach(Array(displayedParagraphs.enumerated()), id: \.offset) { _, para in
                             Text(para)
-                                .font(.system(size: 16.5, weight: .regular))
-                                .foregroundStyle(EditorialTheme.ink.opacity(0.90))
+                                .font(.system(size: 17.5, weight: .regular, design: .serif))
+                                .foregroundStyle(EditorialTheme.ink.opacity(0.94))
                                 .lineSpacing(6)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -499,14 +499,13 @@ private struct BriefStoryPage: View {
                             .buttonStyle(EditorialPressButtonStyle())
                         }
                     }
-                    .padding(.horizontal, 16)
                     .padding(.vertical, 14)
-                    .background(EditorialTheme.elevatedSurface)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-                    )
+                    .overlay(alignment: .top) {
+                        Rectangle().fill(EditorialTheme.ink).frame(height: 1)
+                    }
+                    .overlay(alignment: .bottom) {
+                        Divider().overlay(EditorialTheme.hairline)
+                    }
                     .padding(.top, 4)
                 }
                 .padding(.horizontal, 20)
