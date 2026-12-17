@@ -28,12 +28,10 @@ struct FeedView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                         mastheadHeader
-                            .padding(.horizontal, 20)
-                            .padding(.top, 12)
-                            .padding(.bottom, 14)
+                            .padding(.bottom, 6)
 
                         filterStrip
-                            .padding(.bottom, 12)
+                            .padding(.bottom, 10)
 
                         Divider()
                             .overlay(EditorialTheme.hairline)
@@ -182,58 +180,67 @@ struct FeedView: View {
 
     private var mastheadHeader: some View {
         VStack(spacing: 0) {
-            Rectangle()
-                .fill(EditorialTheme.ink)
-                .frame(height: 1.5)
-
-            HStack(alignment: .center) {
-                Text(formattedToday)
-                    .font(.system(size: 10.5, weight: .medium))
-                    .tracking(0.9)
-                    .monospacedDigit()
-                    .foregroundStyle(EditorialTheme.secondaryInk)
-                    .lineLimit(1)
-
-                Spacer()
-
-                HStack(spacing: 12) {
+            HStack(spacing: 0) {
+                Button {
+                    Task { await store.refresh() }
+                } label: {
                     if store.isRefreshing {
                         ProgressView()
                             .controlSize(.small)
-                            .tint(EditorialTheme.secondaryInk)
+                            .tint(EditorialTheme.ink)
+                    } else {
+                        Image(systemName: "arrow.clockwise")
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundStyle(EditorialTheme.ink)
                     }
-
-                    Button {
-                        showingSettings = true
-                    } label: {
-                        Image(systemName: "slider.horizontal.3")
-                            .font(.system(size: 15, weight: .regular))
-                            .foregroundStyle(EditorialTheme.ink.opacity(0.82))
-                            .padding(4)
-                    }
-                    .buttonStyle(EditorialPressButtonStyle())
-                    .accessibilityLabel("Feed settings")
                 }
+                .frame(width: 48, height: 48)
+                .overlay(alignment: .trailing) {
+                    Rectangle().fill(EditorialTheme.inkBorder).frame(width: 1)
+                }
+
+                Spacer()
+
+                Text("Sift")
+                    .font(EditorialTheme.mastheadTitle())
+                    .tracking(-0.8)
+                    .foregroundStyle(EditorialTheme.ink)
+
+                Spacer()
+
+                Button {
+                    showingSettings = true
+                } label: {
+                    Image(systemName: "slider.horizontal.3")
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(EditorialTheme.ink)
+                }
+                .frame(width: 48, height: 48)
+                .overlay(alignment: .leading) {
+                    Rectangle().fill(EditorialTheme.inkBorder).frame(width: 1)
+                }
+                .accessibilityLabel("Feed settings")
             }
-            .padding(.top, 7)
+            .background(EditorialTheme.cardSurface)
+            .overlay(alignment: .bottom) {
+                Rectangle().fill(EditorialTheme.inkBorder).frame(height: 1)
+            }
 
-            Text("Sift")
-                .font(.system(size: 38, weight: .bold, design: .serif))
-                .tracking(-0.8)
-                .foregroundStyle(EditorialTheme.ink)
-                .frame(maxWidth: .infinity, alignment: .center)
-                .padding(.top, 2)
-                .padding(.bottom, 10)
-
-            Rectangle()
-                .fill(EditorialTheme.ink)
-                .frame(height: 1.25)
-
-            Rectangle()
-                .fill(EditorialTheme.hairline)
-                .frame(height: 0.5)
-                .padding(.top, 2.5)
+            Text(formattedToday)
+                .font(EditorialTheme.metaLabel())
+                .tracking(0.9)
+                .monospacedDigit()
+                .foregroundStyle(EditorialTheme.siftAccentInk)
+                .lineLimit(1)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 7)
+                .padding(.horizontal, 12)
+                .background(EditorialTheme.siftAccent)
+                .overlay(alignment: .bottom) {
+                    Rectangle().fill(EditorialTheme.inkBorder).frame(height: 1)
+                }
         }
+        .shadow(color: EditorialTheme.hardShadow, radius: 0, x: 0, y: 4)
     }
 
     private var filterStrip: some View {
@@ -284,11 +291,11 @@ struct FeedView: View {
                     } label: {
                         VStack(spacing: 5) {
                             Text(filter.rawValue)
-                                .font(.system(size: 13.5, weight: isSelected ? .semibold : .regular))
+                                .font(.system(size: 13.5, weight: isSelected ? .bold : .medium))
                                 .foregroundStyle(isSelected ? EditorialTheme.ink : EditorialTheme.secondaryInk)
                             Rectangle()
-                                .fill(isSelected ? EditorialTheme.ink : Color.clear)
-                                .frame(height: 1.5)
+                                .fill(isSelected ? EditorialTheme.siftAccentStrong : Color.clear)
+                                .frame(height: 2.5)
                         }
                     }
                     .buttonStyle(EditorialPressButtonStyle())

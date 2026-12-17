@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Sift" />
-  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F8F9FA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -28,7 +28,7 @@
   <meta name="twitter:title" content="Sift — Actualités multi-sources &amp; Politique 2027" />
   <meta name="twitter:description" content="Agrégateur d'actualités sans pub et comparateur des programmes 2027 (15 partis, 509 mesures), cadrage médiatique et études académiques." />
   <meta name="twitter:image" content="https://xeroxprv.github.io/Sift/og-card.png" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -46,29 +46,33 @@
     <!-- TODAY VIEW -->
     <main id="view-today" class="tab-view active">
       <header class="masthead">
-        <div class="masthead-bar">
-          <div id="today-date" class="masthead-dateline"></div>
-          <div class="masthead-actions">
+        <div class="blast-nav-main">
+          <div class="blast-nav-cell blast-nav-cell-left">
             <button id="refresh-btn" class="masthead-icon-btn" aria-label="Refresh feed" title="Refresh">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12a9 9 0 1 1-2.64-6.36" />
                 <polyline points="21 3 21 9 15 9" />
               </svg>
             </button>
+          </div>
+          <div class="masthead-wordmark-row">
+            <h1 class="masthead-title">Sift</h1>
+          </div>
+          <div class="blast-nav-cell blast-nav-cell-right">
             <button id="settings-btn" class="masthead-icon-btn" aria-label="Settings" title="Settings">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
                 <line x1="4" y1="6" x2="20" y2="6" />
                 <line x1="4" y1="12" x2="20" y2="12" />
                 <line x1="4" y1="18" x2="20" y2="18" />
-                <circle cx="9" cy="6" r="2" fill="var(--canvas)" />
-                <circle cx="15" cy="12" r="2" fill="var(--canvas)" />
-                <circle cx="10" cy="18" r="2" fill="var(--canvas)" />
+                <circle cx="9" cy="6" r="2" fill="var(--surface)" />
+                <circle cx="15" cy="12" r="2" fill="var(--surface)" />
+                <circle cx="10" cy="18" r="2" fill="var(--surface)" />
               </svg>
             </button>
           </div>
         </div>
-        <div class="masthead-wordmark-row">
-          <h1 class="masthead-title">Sift</h1>
+        <div class="blast-nav-baseline">
+          <div id="today-date" class="masthead-dateline"></div>
         </div>
       </header>
 

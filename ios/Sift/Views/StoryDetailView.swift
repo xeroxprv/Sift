@@ -128,21 +128,23 @@ struct StoryDetailView: View {
                     }()
 
                     if !chapoLines.isEmpty {
-                        HStack(alignment: .top, spacing: 12) {
-                            Rectangle()
-                                .fill(EditorialTheme.ink)
-                                .frame(width: 2)
-                            VStack(alignment: .leading, spacing: 6) {
-                                ForEach(Array(chapoLines.enumerated()), id: \.offset) { _, line in
-                                    Text(line)
-                                        .font(.system(size: 16, weight: .regular, design: .serif))
-                                        .foregroundStyle(EditorialTheme.ink)
-                                        .lineSpacing(4)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                }
+                        VStack(alignment: .leading, spacing: 6) {
+                            ForEach(Array(chapoLines.enumerated()), id: \.offset) { _, line in
+                                Text(line)
+                                    .font(.system(size: 16.5, weight: .bold, design: .default))
+                                    .foregroundStyle(EditorialTheme.ink)
+                                    .lineSpacing(4)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
                         }
-                        .padding(.vertical, 2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 14)
+                        .overlay(alignment: .top) {
+                            Rectangle().fill(EditorialTheme.siftAccent).frame(height: 4)
+                        }
+                        .overlay(alignment: .bottom) {
+                            Rectangle().fill(EditorialTheme.siftAccent).frame(height: 4)
+                        }
                     }
 
                     storyResumeSection
@@ -343,9 +345,9 @@ struct StoryDetailView: View {
 
     private var sectionDivider: some View {
         Rectangle()
-            .fill(EditorialTheme.ink)
-            .frame(height: 1.5)
-            .padding(.top, 6)
+            .fill(EditorialTheme.inkBorder)
+            .frame(height: 8)
+            .padding(.top, 8)
             .padding(.bottom, 2)
     }
 
@@ -384,9 +386,9 @@ struct StoryDetailView: View {
             .lineLimit(1)
 
             Text(story.title)
-                .font(.system(size: 28, weight: .bold, design: .serif))
+                .font(EditorialTheme.detailHeadline())
                 .foregroundStyle(EditorialTheme.ink)
-                .lineSpacing(3)
+                .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -525,19 +527,20 @@ struct StoryDetailView: View {
                     } label: {
                         HStack(spacing: 8) {
                             Text("Read Free Full Article at \(freeAlt.sourceName)")
-                                .font(.system(size: 13.5, weight: .semibold))
-                                .foregroundStyle(EditorialTheme.canvas)
+                                .font(.system(size: 13.5, weight: .bold))
+                                .foregroundStyle(EditorialTheme.siftAccentInk)
                                 .lineLimit(1)
                                 .truncationMode(.tail)
                             Spacer(minLength: 6)
                             Image(systemName: "arrow.up.right")
-                                .font(.system(size: 11.5, weight: .semibold))
-                                .foregroundStyle(EditorialTheme.canvas.opacity(0.85))
+                                .font(.system(size: 11.5, weight: .bold))
+                                .foregroundStyle(EditorialTheme.siftAccentInk)
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 12.5)
-                        .background(EditorialTheme.ink)
-                        .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
+                        .background(EditorialTheme.siftAccent)
+                        .overlay(Rectangle().stroke(EditorialTheme.inkBorder, lineWidth: 1))
+                        .shadow(color: EditorialTheme.hardShadow, radius: 0, x: 0, y: 4)
                     }
                     .buttonStyle(EditorialPressButtonStyle())
 
