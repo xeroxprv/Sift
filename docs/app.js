@@ -4161,18 +4161,24 @@
     const titleEl = document.getElementById("outlet-modal-title");
     if (titleEl) titleEl.textContent = `${countryFlag(country)} ${merged.name || outletName}`;
 
+    const accessMapFr = { FREE: "Accès libre", METERED: "Limité", PAYWALL: "Abonnés" };
+    const accessLabel = state.language === "fr" ? (accessMapFr[access] || access) : access;
+    const biasLabel = state.language === "fr"
+      ? ({ left: "Gauche", lean_left: "Centre gauche", center: "Centre", lean_right: "Centre droit", right: "Droite" }[bias] || "Centre")
+      : (BIAS_LABELS[bias] || "Center");
+
     const bodyEl = document.getElementById("outlet-modal-body");
     if (bodyEl) {
       bodyEl.innerHTML = `
-        <div class="surface-card" style="margin-bottom:14px;">
+        <div class="outlet-ownership-block">
           <div class="meta-label tracked" style="color:var(--tertiary);margin-bottom:4px;">${escapeHTML(tr("OWNERSHIP & SHAREHOLDERS", "ACTIONNARIAT & PROPRIÉTAIRE"))}</div>
-          <div style="font-size:15px;font-weight:600;color:var(--ink);">${escapeHTML(ownership)}</div>
+          <div style="font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.22;color:var(--ink);">${escapeHTML(ownership)}</div>
           ${merged.domain ? `<div style="font-size:12px;color:var(--secondary);margin-top:4px;">${escapeHTML(merged.domain)}</div>` : ""}
         </div>
         <div class="outlet-meta-grid">
           <div class="outlet-meta-box">
             <div class="outlet-meta-label">${escapeHTML(tr("Editorial Stand", "Positionnement"))}</div>
-            <div class="outlet-meta-val"><span class="bias-dot" style="background:${biasColorVar(bias)};margin-right:6px;"></span>${escapeHTML(BIAS_LABELS[bias] || "Center")}</div>
+            <div class="outlet-meta-val"><span class="bias-dot" style="background:${biasColorVar(bias)};margin-right:6px;"></span>${escapeHTML(biasLabel)}</div>
           </div>
           <div class="outlet-meta-box">
             <div class="outlet-meta-label">${escapeHTML(tr("Factuality", "Fiabilité factuelle"))}</div>
@@ -4180,7 +4186,7 @@
           </div>
           <div class="outlet-meta-box">
             <div class="outlet-meta-label">${escapeHTML(tr("Access Model", "Accès"))}</div>
-            <div class="outlet-meta-val">${escapeHTML(access)}</div>
+            <div class="outlet-meta-val">${escapeHTML(accessLabel)}</div>
           </div>
           <div class="outlet-meta-box">
             <div class="outlet-meta-label">${escapeHTML(tr("Country", "Pays"))}</div>
@@ -6899,6 +6905,8 @@
   function openHemicycleMethodology() {
     const contextEl = document.getElementById("guide-story-context");
     const methodEl = document.getElementById("guide-methodology");
+    const guideTitleEl = document.querySelector("#guide-modal .sheet-header h2");
+    if (guideTitleEl) guideTitleEl.textContent = tr("Hemicycle Methodology", "Méthodologie · Hémicycle");
     const parties = state.politicsData?.parties || [];
 
     if (contextEl) {
@@ -6946,6 +6954,8 @@
   function openBiasGuide(story = null) {
     const contextEl = document.getElementById("guide-story-context");
     const methodEl = document.getElementById("guide-methodology");
+    const guideTitleEl = document.querySelector("#guide-modal .sheet-header h2");
+    if (guideTitleEl) guideTitleEl.textContent = tr("Editorial Lenses", "Grilles de lecture");
     const fr = state.language === "fr";
     const biasLabelsFr = {
       left: "Gauche",
@@ -6991,7 +7001,9 @@
             <div class="micro-head">${tr("OUTLET EDITORIAL LINE", "LIGNE HABITUELLE DU MÉDIA")}</div>
             <div class="guide-context-row">
               <strong>${escapeHTML(sourceName)}</strong>
+              <span style="color:var(--tertiary);">·</span>
               <span class="subtle-pill"><span class="bias-dot" style="background:${biasColorVar(baselineBias)}"></span>${escapeHTML(labelFor(baselineBias))}</span>
+              <span style="color:var(--tertiary);">·</span>
               <span class="subtle-pill">${escapeHTML(FACTUALITY_LABELS[factuality] || "Mostly Factual")}</span>
             </div>
             ${ownership ? `<p class="guide-context-meta">${tr("Ownership", "Actionnariat")} : ${escapeHTML(ownership)}</p>` : ""}

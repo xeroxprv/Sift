@@ -14,15 +14,24 @@ struct VisionGuideSheet: View {
 
                     methodologyCard
 
+                    Rectangle()
+                        .fill(EditorialTheme.ink)
+                        .frame(height: 1.5)
+                        .padding(.top, 4)
+
                     Text("How Left, Center & Right See the News")
-                        .font(EditorialTheme.detailHeadline())
+                        .font(.system(size: 26, weight: .bold, design: .serif))
                         .foregroundStyle(EditorialTheme.ink)
                         .lineSpacing(3)
 
                     Text("News outlets rarely invent facts out of thin air—more often, they choose which facts to lead with, which values to prioritize, and which trade-offs matter most.")
-                        .font(EditorialTheme.bodyCopy())
+                        .font(.system(size: 16, weight: .regular, design: .serif))
                         .foregroundStyle(EditorialTheme.secondaryInk)
                         .lineSpacing(4)
+                        .padding(.bottom, 6)
+                        .overlay(alignment: .bottom) {
+                            Divider().overlay(EditorialTheme.hairline)
+                        }
 
                     lensCard(
                         title: "The Left",
@@ -97,9 +106,9 @@ struct VisionGuideSheet: View {
                 }
 
                 Text(reason)
-                    .font(EditorialTheme.bodyCopy())
+                    .font(.system(size: 15.5, weight: .regular, design: .serif))
                     .foregroundStyle(EditorialTheme.ink)
-                    .lineSpacing(3)
+                    .lineSpacing(4)
             }
 
             Divider()
@@ -129,14 +138,14 @@ struct VisionGuideSheet: View {
                 }
             }
         }
-        .padding(16)
+        .padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.6)
-        )
+        .overlay(alignment: .top) {
+            Rectangle().fill(EditorialTheme.ink).frame(height: 1.5)
+        }
+        .overlay(alignment: .bottom) {
+            Divider().overlay(EditorialTheme.hairline)
+        }
     }
 
     private var methodologyCard: some View {
@@ -157,13 +166,13 @@ struct VisionGuideSheet: View {
         blindspot: String
     ) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            RoundedRectangle(cornerRadius: 2)
+            Rectangle()
                 .fill(color)
-                .frame(width: 3)
+                .frame(width: 2)
 
             VStack(alignment: .leading, spacing: 8) {
                 Text(title)
-                    .font(.system(size: 16, weight: .semibold, design: .serif))
+                    .font(.system(size: 18, weight: .bold, design: .serif))
                     .foregroundStyle(EditorialTheme.ink)
 
                 detailLine(label: "Core Priorities", value: priorities)
@@ -171,14 +180,11 @@ struct VisionGuideSheet: View {
                 detailLine(label: "Common Blindspot", value: blindspot)
             }
         }
-        .padding(16)
+        .padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(EditorialTheme.elevatedSurface)
-        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
-        )
+        .overlay(alignment: .bottom) {
+            Divider().overlay(EditorialTheme.hairline)
+        }
     }
 
     private func detailLine(label: String, value: String) -> some View {
@@ -188,9 +194,9 @@ struct VisionGuideSheet: View {
                 .tracking(0.8)
                 .foregroundStyle(EditorialTheme.tertiaryInk)
             Text(value)
-                .font(.system(size: 13.5, weight: .regular))
-                .foregroundStyle(EditorialTheme.ink.opacity(0.9))
-                .lineSpacing(2.5)
+                .font(.system(size: 15.5, weight: .regular, design: .serif))
+                .foregroundStyle(EditorialTheme.ink.opacity(0.92))
+                .lineSpacing(3.5)
         }
     }
 }
