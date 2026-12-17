@@ -344,8 +344,41 @@
     }
   }
 
+  const SAFE_ENTITY_MAP = {
+    eacute: "é", egrave: "è", ecirc: "ê", euml: "ë",
+    agrave: "à", acirc: "â", auml: "ä",
+    igrave: "ì", icirc: "î", iuml: "ï",
+    ograve: "ò", ocirc: "ô", ouml: "ö",
+    ugrave: "ù", ucirc: "û", uuml: "ü",
+    ccedil: "ç", oelig: "œ", aelig: "æ",
+    Eacute: "É", Egrave: "È", Ecirc: "Ê", Agrave: "À", Ccedil: "Ç", OElig: "Œ",
+    laquo: "«", raquo: "»", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”",
+    nbsp: " ", hellip: "…", ndash: "–", mdash: "—",
+    quot: '"', apos: "'", amp: "&"
+  };
+
+  function decodeSafeEntities(str) {
+    let cur = String(str || "");
+    if (!cur.includes("&")) return cur;
+    for (let pass = 0; pass < 2; pass++) {
+      const next = cur
+        .replace(/&#(\d{2,5});/g, (m, code) => {
+          const n = Number(code);
+          return n >= 32 && n <= 1114111 ? String.fromCodePoint(n) : m;
+        })
+        .replace(/&#x([0-9a-fA-F]{2,5});/g, (m, hex) => {
+          const n = parseInt(hex, 16);
+          return n >= 32 && n <= 1114111 ? String.fromCodePoint(n) : m;
+        })
+        .replace(/&([a-zA-Z]{2,8});/g, (m, name) => (SAFE_ENTITY_MAP[name] !== undefined ? SAFE_ENTITY_MAP[name] : m));
+      if (next === cur) break;
+      cur = next;
+    }
+    return cur;
+  }
+
   function escapeHTML(str) {
-    return String(str || "")
+    return decodeSafeEntities(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")

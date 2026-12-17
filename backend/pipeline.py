@@ -13,6 +13,7 @@ import argparse
 import calendar
 import gzip
 import hashlib
+import html as html_lib
 import json
 import math
 import os
@@ -373,16 +374,41 @@ def extract_html_paragraphs(raw_html: str | None) -> list[str]:
     return paras
 
 
+def _unescape_html_entities(text: str) -> str:
+    if not text or "&" not in text:
+        return text
+    cur = text
+    for _ in range(3):
+        nxt = html_lib.unescape(cur)
+        if nxt == cur:
+            break
+        cur = nxt
+    return cur
+
+
+def _normalize_sentence_spacing(text: str) -> str:
+    if not text:
+        return ""
+    return re.sub(
+        r'(?<=[a-zà-ÿ»"”\)])([.!?][»"”\)]?)(?=[A-ZÀ-Ÿ«"“])',
+        r"\1 ",
+        text,
+    )
+
+
 def clean_html(raw: str | None) -> str:
     if not raw:
         return ""
-    soup1 = BeautifulSoup(raw, "html.parser")
+    pre = _unescape_html_entities(raw)
+    soup1 = BeautifulSoup(pre, "html.parser")
     text = soup1.get_text(" ", strip=True)
     if "<" in text and ">" in text:
         soup2 = BeautifulSoup(text, "html.parser")
         text = soup2.get_text(" ", strip=True)
+    text = _unescape_html_entities(text)
     text = re.sub(r"»\s*LIRE AUSSI\s*[-–—:]\s*[^.!?]+[.!?]?", " ", text, flags=re.IGNORECASE)
     text = re.sub(r"\bÀ lire aussi\s*[:–—-]\s*[^.!?]+[.!?]?", " ", text, flags=re.IGNORECASE)
+    text = re.sub(r"(?:>>|»)\s*Plus d['’]informations à suivre.*$", " ", text, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -2700,17 +2726,46 @@ def _is_substantive_paragraph(text: str) -> bool:
     return True
 
 
+def _dedupe_sentences(sentences: list[str]) -> list[str]:
+    kept: list[str] = []
+    kept_norms: list[str] = []
+    kept_toks: list[set[str]] = []
+    for raw_s in sentences:
+        s = raw_s.strip()
+        if not s or not re.search(r"[a-zA-ZÀ-ÿ0-9]", s):
+            continue
+        norm = re.sub(r"[^\w\s]", " ", s.lower())
+        norm = re.sub(r"\s+", " ", norm).strip()
+        toks = _tokens_for_resume(s)
+        is_dup = False
+        if len(norm) >= 28:
+            for kn, kt in zip(kept_norms, kept_toks):
+                if norm in kn:
+                    is_dup = True
+                    break
+                union = len(toks | kt)
+                if union > 0 and (len(toks & kt) / union) >= 0.72:
+                    is_dup = True
+                    break
+        if not is_dup:
+            kept.append(s)
+            kept_norms.append(norm)
+            kept_toks.append(toks)
+    return kept
+
+
 def _split_into_paragraphs(text: str) -> list[str]:
-    text = re.sub(r"\s+", " ", text).strip()
-    if len(text) <= 280:
-        return [text] if text else []
-    sentences = re.split(r"(?<=[.!?])\s+", text)
+    text = _normalize_sentence_spacing(clean_html(text))
+    if not text:
+        return []
+    raw_sentences = re.split(r'(?<=[.!?][»"”\)])\s+|(?<=[.!?])(?![»"”\)])\s+', text)
+    sentences = _dedupe_sentences(raw_sentences)
+    joined = " ".join(sentences)
+    if len(joined) <= 280:
+        return [joined] if joined else []
     chunks: list[str] = []
     buf = ""
     for sent in sentences:
-        sent = sent.strip()
-        if not sent:
-            continue
         if not buf:
             buf = sent
         elif len(buf) + len(sent) < 280:
@@ -2940,6 +2995,13 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
         return ExtractedArticle([], None, [], is_paywalled=False, meta_description="", fetch_error=type(exc).__name__)
 
     html = raw.decode("utf-8", errors="ignore")
+    html_lower = html[:8000].lower()
+    if (
+        "using a security service to protect itself" in html_lower
+        or "attention required! | cloudflare" in html_lower
+        or "cf-error-details" in html_lower
+    ):
+        return ExtractedArticle([], None, [], is_paywalled=False, meta_description="", fetch_error="Cloudflare")
     soup = BeautifulSoup(html, "html.parser")
 
     og_meta = soup.find("meta", attrs={"property": "og:image"}) or soup.find("meta", attrs={"name": "twitter:image"})
@@ -2972,7 +3034,7 @@ def _extract_article_data(url: str, source_access: str = "free") -> ExtractedArt
             elif _jsonld_marks_free(node):
                 jsonld_explicitly_free = True
             if isinstance(node.get("articleBody"), str):
-                body = re.sub(r"\s+", " ", node["articleBody"]).strip()
+                body = clean_html(node["articleBody"])
                 if body:
                     jsonld_bodies.append(body)
 
@@ -3192,7 +3254,10 @@ def _select_resume_paragraphs(
     seen_sigs: set[str] = set()
     norm_title = re.sub(r"\s+", " ", title).strip().lower()
     for para in candidates:
-        clean = re.sub(r"\s+", " ", para).strip()
+        clean = _normalize_sentence_spacing(clean_html(para))
+        if len(clean) >= 240:
+            deduped = _dedupe_sentences(re.split(r'(?<=[.!?][»"”\)])\s+|(?<=[.!?])(?![»"”\)])\s+', clean))
+            clean = " ".join(deduped)
         if not _is_substantive_paragraph(clean):
             continue
         if clean.lower() == norm_title:
