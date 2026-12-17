@@ -4534,6 +4534,11 @@
     if (state.activeTab === "politics") renderPolitics();
     if (state.activeProposal && state.activeProposal.proposalId === proposalId) {
       renderProposalDetail(state.activeProposal.partyId, state.activeProposal.proposalId);
+    } else if (state.activePartyView) {
+      const scroll = document.getElementById("proposal-detail-scroll");
+      const prevTop = scroll ? scroll.scrollTop : 0;
+      openParty(state.activePartyView.partyId, state.activePartyView.theme);
+      if (scroll) scroll.scrollTop = prevTop;
     }
   }
 
@@ -5076,12 +5081,32 @@
     `);
   }
 
-  function openParty(partyId, activeTheme = null) {
+  function setProposalOverlayChrome(mode) {
+    const overlay = document.getElementById("proposal-detail");
+    if (!overlay) return;
+    const labelEl = overlay.querySelector(".detail-topbar .meta-label");
+    if (labelEl) {
+      if (mode === "party") labelEl.textContent = tr("PARTY PROGRAM", "PROGRAMME");
+      else if (mode === "thinker") labelEl.textContent = tr("ECONOMIC RESEARCH", "CAHIER IDÉES");
+      else labelEl.textContent = tr("POLICY ANALYSIS", "ANALYSE DE MESURE");
+    }
+    const shareBtn = document.getElementById("proposal-share");
+    const cardBtn = document.getElementById("proposal-card-share");
+    if (shareBtn) shareBtn.classList.toggle("hidden", mode !== "proposal");
+    if (cardBtn) cardBtn.classList.toggle("hidden", mode !== "proposal");
+  }
+
+  function openParty(partyId, activeTheme = null, restoreFromChild = false) {
     const party = (state.politicsData?.parties || []).find((p) => p.id === partyId);
     const container = document.getElementById("proposal-detail-scroll");
     if (!party || !container) return;
 
     const chosenTheme = activeTheme !== null ? activeTheme : state.politicsTheme;
+    state.activeProposal = null;
+    state.activePartyView = { partyId, theme: chosenTheme };
+    state.activeThinkerView = null;
+    state.politicsOverlayParent = null;
+    setProposalOverlayChrome("party");
     const allProposals = party.proposals || [];
     const proposals = allProposals.filter(
       (pr) => chosenTheme === "All" || pr.theme === chosenTheme
@@ -5184,16 +5209,23 @@
       </div>
     `;
     const overlay = document.getElementById("proposal-detail");
-    if (activeTheme === null) {
+    if (activeTheme === null || restoreFromChild) {
       container.scrollTop = 0;
-      showAnimatedLayer(overlay);
+      if (!overlay.classList.contains("is-open")) {
+        showAnimatedLayer(overlay);
+      }
     }
   }
 
-  function openThinker(thinkerId) {
+  function openThinker(thinkerId, restoreFromChild = false) {
     const thinker = (state.politicsData?.thinkers || []).find((t) => t.id === thinkerId);
     const container = document.getElementById("proposal-detail-scroll");
     if (!thinker || !container) return;
+    state.activeProposal = null;
+    state.activePartyView = null;
+    state.activeThinkerView = thinkerId;
+    state.politicsOverlayParent = null;
+    setProposalOverlayChrome("thinker");
 
     const videosHTML = (thinker.videos || []).map((v) => `
       <div class="editorial-analysis-note" style="border-left-color:var(--ink);margin-bottom:16px;">
@@ -5254,13 +5286,25 @@
 
     const overlay = document.getElementById("proposal-detail");
     container.scrollTop = 0;
-    showAnimatedLayer(overlay);
+    if (!restoreFromChild || !overlay.classList.contains("is-open")) {
+      showAnimatedLayer(overlay);
+    }
   }
 
   function openProposal(partyId, proposalId, pushHistory = true) {
     const { party, proposal } = findPartyAndProposal(partyId, proposalId);
     if (!party || !proposal) return;
+    if (state.activePartyView) {
+      state.politicsOverlayParent = { type: "party", ...state.activePartyView };
+    } else if (state.activeThinkerView) {
+      state.politicsOverlayParent = { type: "thinker", id: state.activeThinkerView };
+    } else if (!state.activeProposal) {
+      state.politicsOverlayParent = null;
+    }
+    state.activePartyView = null;
+    state.activeThinkerView = null;
     state.activeProposal = { partyId, proposalId };
+    setProposalOverlayChrome("proposal");
     if (pushHistory) {
       const targetHash = `#proposal-${encodeURIComponent(partyId)}--${encodeURIComponent(proposalId)}`;
       if (location.hash !== targetHash) {
@@ -5271,13 +5315,34 @@
     const overlay = document.getElementById("proposal-detail");
     const scroll = document.getElementById("proposal-detail-scroll");
     if (scroll) scroll.scrollTop = 0;
-    showAnimatedLayer(overlay);
+    if (!overlay.classList.contains("is-open")) {
+      showAnimatedLayer(overlay);
+    }
   }
 
   function closeProposal(fromPopstate = false) {
+    if (!fromPopstate && state.activeProposal && state.politicsOverlayParent) {
+      const parent = state.politicsOverlayParent;
+      state.activeProposal = null;
+      state.politicsOverlayParent = null;
+      if (location.hash.startsWith("#proposal-")) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      if (parent.type === "party") {
+        openParty(parent.partyId, parent.theme, true);
+        return;
+      }
+      if (parent.type === "thinker") {
+        openThinker(parent.id, true);
+        return;
+      }
+    }
     const overlay = document.getElementById("proposal-detail");
     hideAnimatedLayer(overlay, 290);
     state.activeProposal = null;
+    state.activePartyView = null;
+    state.activeThinkerView = null;
+    state.politicsOverlayParent = null;
     if (!fromPopstate && location.hash.startsWith("#proposal-")) {
       history.back();
     }
@@ -6454,17 +6519,17 @@
           openParty(hemiOpen.dataset.partyId);
           return;
         }
-        const thinkerCard = e.target.closest(".politics-thinker-card");
+        const thinkerCard = e.target.closest(".editorial-thinker-row, .politics-thinker-card, [data-thinker-id]");
         if (thinkerCard) {
           openThinker(thinkerCard.dataset.thinkerId);
           return;
         }
-        const partyCard = e.target.closest(".politics-party-compact-card");
+        const partyCard = e.target.closest(".editorial-party-row, .politics-party-compact-card");
         if (partyCard) {
           openParty(partyCard.dataset.partyId);
           return;
         }
-        const row = e.target.closest(".politics-proposal-row");
+        const row = e.target.closest(".editorial-proposal-btn, .editorial-compare-btn, .politics-proposal-row");
         if (!row) return;
         openProposal(row.dataset.partyId, row.dataset.proposalId);
       });
@@ -6489,14 +6554,16 @@
           toggleProposalSaved(saveBtn.dataset.toggleProposalSave);
           return;
         }
-        const row = e.target.closest(".politics-proposal-row");
+        const btn = e.target.closest("#check-live-studies-btn");
+        if (btn) {
+          checkLiveStudiesForProposal(btn.dataset.partyId, btn.dataset.proposalId);
+          return;
+        }
+        const row = e.target.closest(".editorial-proposal-btn, .editorial-compare-btn, .politics-proposal-row");
         if (row) {
           openProposal(row.dataset.partyId, row.dataset.proposalId);
           return;
         }
-        const btn = e.target.closest("#check-live-studies-btn");
-        if (!btn) return;
-        checkLiveStudiesForProposal(btn.dataset.partyId, btn.dataset.proposalId);
       });
     }
   }
