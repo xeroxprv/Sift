@@ -61,7 +61,8 @@ struct SavedView: View {
                                     NavigationLink(value: story) {
                                         StoryRow(
                                             story: story,
-                                            showBias: store.showBiasInFeed
+                                            showBias: store.showBiasInFeed,
+                                            showThumbnail: true
                                         )
                                         .padding(.horizontal, 20)
                                     }

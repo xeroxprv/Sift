@@ -197,8 +197,8 @@
 
   function revealLoadedHeroImages(root) {
     if (!root) return;
-    root.querySelectorAll(".hero-img-wrap img").forEach((img) => {
-      if (img.complete && img.naturalWidth >= 440) {
+    root.querySelectorAll(".hero-img-wrap img, .card-feature-img-wrap img, .story-thumb-wrap img").forEach((img) => {
+      if (img.complete && img.naturalWidth >= 260) {
         img.classList.add("is-loaded");
       }
     });
@@ -2383,7 +2383,7 @@
     return raw.toUpperCase();
   }
 
-  function renderStoryCardHTML(story, isHero = false, staggerIdx = -1, showThumb = false) {
+  function renderStoryCardHTML(story, isHero = false, staggerIdx = -1, mediaMode = "thumb") {
     const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
     const leadBias = story.leadSource?.bias || "center";
     const cat = localizeCategoryUpper(story.category);
@@ -2444,7 +2444,24 @@
       `;
     }
 
-    const hasThumb = showThumb && story.imageUrl && story.imageUrl.startsWith("https://");
+    const hasImg = Boolean(story.imageUrl && story.imageUrl.startsWith("https://"));
+    if (hasImg && mediaMode === "feature") {
+      const featureImgHTML = `
+        <div class="card-feature-img-wrap">
+          <img src="${escapeHTML(story.imageUrl)}" alt="" loading="lazy"
+            onerror="this.parentElement.remove()"
+            onload="if(this.naturalWidth && this.naturalWidth < 320){ this.parentElement.remove(); } else { this.classList.add('is-loaded'); }" />
+        </div>
+      `;
+      return `
+        <article class="story-card${readClass}${enterClass}"${enterStyle} data-story-id="${escapeHTML(story.id)}">
+          ${featureImgHTML}
+          ${bodyHTML}
+        </article>
+      `;
+    }
+
+    const hasThumb = hasImg && mediaMode !== "none";
     const thumbHTML = hasThumb
       ? `<div class="story-thumb-wrap"><img src="${escapeHTML(story.imageUrl)}" alt="" loading="lazy" onerror="this.parentElement.remove()" onload="if(this.naturalWidth && this.naturalWidth < 260){ this.parentElement.remove(); } else { this.classList.add('is-loaded'); }" /></div>`
       : "";
@@ -2486,8 +2503,8 @@
 
     container.innerHTML = stories.map((story, idx) => {
       const isHero = allowHero && idx === 0;
-      const showThumb = allowHero && idx >= 1 && idx <= 4;
-      const card = renderStoryCardHTML(story, isHero, animateStagger ? idx : -1, showThumb);
+      const mediaMode = (allowHero && idx > 0 && idx % 4 === 0) ? "feature" : "thumb";
+      const card = renderStoryCardHTML(story, isHero, animateStagger ? idx : -1, mediaMode);
       const divider = idx < stories.length - 1 ? `<div class="story-divider"></div>` : "";
       return card + divider;
     }).join("");

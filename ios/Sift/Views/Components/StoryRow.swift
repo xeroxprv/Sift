@@ -4,14 +4,19 @@ struct StoryRow: View {
     let story: StoryItem
     let showBias: Bool
     var isHero: Bool = false
+    var isFeatured: Bool = false
     var isRead: Bool = false
     var showThumbnail: Bool = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: isHero ? 10 : 8) {
+        VStack(alignment: .leading, spacing: isHero ? 12 : 10) {
             if isHero, let imageString = story.imageUrl, let url = URL(string: imageString) {
-                StoryHeroImage(url: url, height: 204)
+                StoryHeroImage(url: url, height: 235)
                     .opacity(isRead ? 0.82 : 1.0)
+                    .padding(.bottom, 4)
+            } else if isFeatured, let imageString = story.imageUrl, let url = URL(string: imageString) {
+                StoryHeroImage(url: url, height: 185)
+                    .opacity(isRead ? 0.84 : 1.0)
                     .padding(.bottom, 4)
             }
 
@@ -58,13 +63,13 @@ struct StoryRow: View {
                 }
             }
 
-            HStack(alignment: .top, spacing: 12) {
-                VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .top, spacing: 14) {
+                VStack(alignment: .leading, spacing: 7) {
                     Text(story.title)
                         .font(isHero ? EditorialTheme.heroHeadline() : EditorialTheme.cardHeadline())
                         .tracking(isHero ? -0.25 : -0.1)
                         .foregroundStyle(EditorialTheme.ink.opacity(isRead ? 0.62 : 1.0))
-                        .lineSpacing(isHero ? 2.5 : 2)
+                        .lineSpacing(isHero ? 3 : 2.5)
                         .lineLimit(isHero ? 4 : 3)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
@@ -74,26 +79,26 @@ struct StoryRow: View {
                         Text(story.summary)
                             .font(EditorialTheme.summaryCopy())
                             .foregroundStyle(EditorialTheme.secondaryInk.opacity(isRead ? 0.68 : 1.0))
-                            .lineSpacing(2.8)
-                            .lineLimit(isHero ? 3 : 2)
+                            .lineSpacing(4)
+                            .lineLimit(3)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
 
-                if !isHero && showThumbnail, let imageString = story.imageUrl, let url = URL(string: imageString) {
-                    StoryHeroImage(url: url, height: 64, cornerRadius: 2)
-                        .frame(width: 86)
+                if !isHero && !isFeatured && showThumbnail, let imageString = story.imageUrl, let url = URL(string: imageString) {
+                    StoryHeroImage(url: url, height: 84, cornerRadius: 2)
+                        .frame(width: 112)
                         .opacity(isRead ? 0.78 : 1.0)
                 }
             }
 
             footerLine
-                .padding(.top, 3)
+                .padding(.top, 4)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, isHero ? 18 : 15)
+        .padding(.vertical, isHero ? 22 : 20)
         .contentShape(Rectangle())
     }
 

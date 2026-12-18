@@ -114,7 +114,7 @@ struct StoryDetailView: View {
                     headerSection
 
                     if let url = effectiveImageURL {
-                        StoryHeroImage(url: url)
+                        StoryHeroImage(url: url, height: 235)
                     }
 
                     let chapoLines: [String] = {
@@ -444,13 +444,13 @@ struct StoryDetailView: View {
                     ? Array(displayedParagraphs.prefix(previewLimit))
                     : displayedParagraphs
 
-                VStack(alignment: .leading, spacing: 14) {
-                    VStack(alignment: .leading, spacing: 15) {
+                VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 18) {
                         ForEach(Array(visibleParagraphs.enumerated()), id: \.offset) { _, paragraph in
                             Text(paragraph)
-                                .font(.system(size: 17.5, weight: .regular, design: .serif))
+                                .font(.system(size: 18, weight: .regular, design: .serif))
                                 .foregroundStyle(EditorialTheme.ink.opacity(0.94))
-                                .lineSpacing(6)
+                                .lineSpacing(6.5)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .transition(.opacity)

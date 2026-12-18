@@ -79,8 +79,9 @@ struct FeedView: View {
                                         story: story,
                                         showBias: store.showBiasInFeed,
                                         isHero: index == 0 && store.selectedFilter == .all,
+                                        isFeatured: index > 0 && index % 4 == 0 && store.selectedFilter == .all,
                                         isRead: store.isRead(story),
-                                        showThumbnail: (index >= 1 && index <= 4) && store.selectedFilter == .all
+                                        showThumbnail: true
                                     )
                                     .padding(.horizontal, 20)
                                 }

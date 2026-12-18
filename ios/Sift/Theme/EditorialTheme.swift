@@ -44,29 +44,29 @@ enum EditorialTheme {
     static let biasCenter = Color(red: 0.549, green: 0.545, blue: 0.522) // #8C8B85
     static let biasRight = Color(red: 0.710, green: 0.412, blue: 0.357)  // #B5695B
 
-    // Typography
+    // Typography (Le Monde-inspired editorial serif)
     static func mastheadTitle() -> Font {
-        .system(size: 32, weight: .bold, design: .serif)
+        .system(size: 38, weight: .bold, design: .serif)
     }
 
     static func heroHeadline() -> Font {
-        .system(size: 27, weight: .semibold, design: .serif)
+        .system(size: 28, weight: .bold, design: .serif)
     }
 
     static func cardHeadline() -> Font {
-        .system(size: 19, weight: .medium, design: .serif)
+        .system(size: 20, weight: .semibold, design: .serif)
     }
 
     static func detailHeadline() -> Font {
-        .system(size: 27, weight: .semibold, design: .serif)
+        .system(size: 29, weight: .bold, design: .serif)
     }
 
     static func bodyCopy() -> Font {
-        .system(size: 15, weight: .regular, design: .default)
+        .system(size: 17.5, weight: .regular, design: .serif)
     }
 
     static func summaryCopy() -> Font {
-        .system(size: 14, weight: .regular, design: .default)
+        .system(size: 15, weight: .regular, design: .serif)
     }
 
     static func metaLabel() -> Font {
