@@ -83,9 +83,8 @@ struct StoryRow: View {
                 }
 
                 if !isHero && showThumbnail, let imageString = story.imageUrl, let url = URL(string: imageString) {
-                    StoryHeroImage(url: url, height: 64, cornerRadius: 0)
+                    StoryHeroImage(url: url, height: 64, cornerRadius: 2)
                         .frame(width: 86)
-                        .overlay(Rectangle().stroke(EditorialTheme.inkBorder, lineWidth: 1))
                         .opacity(isRead ? 0.78 : 1.0)
                 }
             }
@@ -94,16 +93,7 @@ struct StoryRow: View {
                 .padding(.top, 3)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(isHero ? 18 : 15)
-        .background(EditorialTheme.cardSurface)
-        .overlay(alignment: .top) {
-            if isHero {
-                Rectangle().fill(EditorialTheme.inkBorder).frame(height: 8)
-            }
-        }
-        .overlay(Rectangle().stroke(EditorialTheme.inkBorder, lineWidth: 1))
-        .shadow(color: EditorialTheme.hardShadow, radius: 0, x: 0, y: 4)
-        .padding(.vertical, 6)
+        .padding(.vertical, isHero ? 18 : 15)
         .contentShape(Rectangle())
     }
 
@@ -143,7 +133,7 @@ struct StoryHeroImage: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let url: URL
     var height: CGFloat = 204
-    var cornerRadius: CGFloat = 0
+    var cornerRadius: CGFloat = 2
 
     @State private var loadedImage: UIImage?
     @State private var isLoading = true

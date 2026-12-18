@@ -15,14 +15,14 @@ struct VisionGuideSheet: View {
                     methodologyCard
 
                     Rectangle()
-                        .fill(EditorialTheme.inkBorder)
-                        .frame(height: 8)
+                        .fill(EditorialTheme.ink)
+                        .frame(height: 1.5)
                         .padding(.top, 4)
 
                     Text("How Left, Center & Right See the News")
-                        .font(EditorialTheme.detailHeadline())
+                        .font(.system(size: 26, weight: .bold, design: .serif))
                         .foregroundStyle(EditorialTheme.ink)
-                        .lineSpacing(2.5)
+                        .lineSpacing(3)
 
                     Text("News outlets rarely invent facts out of thin air—more often, they choose which facts to lead with, which values to prioritize, and which trade-offs matter most.")
                         .font(.system(size: 16, weight: .regular, design: .serif))
@@ -138,11 +138,14 @@ struct VisionGuideSheet: View {
                 }
             }
         }
-        .padding(14)
+        .padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(EditorialTheme.calloutSurface)
-        .overlay(Rectangle().stroke(EditorialTheme.inkBorder, lineWidth: 1))
-        .shadow(color: EditorialTheme.hardShadow, radius: 0, x: 4, y: 4)
+        .overlay(alignment: .top) {
+            Rectangle().fill(EditorialTheme.ink).frame(height: 1.5)
+        }
+        .overlay(alignment: .bottom) {
+            Divider().overlay(EditorialTheme.hairline)
+        }
     }
 
     private var methodologyCard: some View {

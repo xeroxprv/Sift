@@ -1,4 +1,4 @@
-const SHELL_CACHE = "sift-shell-v65";
+const SHELL_CACHE = "sift-shell-v66";
 const DATA_CACHE = "sift-data-v2";
 const SHELL_ASSETS = [
   "./",

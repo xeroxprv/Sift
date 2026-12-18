@@ -214,41 +214,42 @@ struct PoliticsView: View {
     private var mastheadHeader: some View {
         VStack(spacing: 0) {
             Rectangle()
-                .fill(EditorialTheme.inkBorder)
-                .frame(height: 8)
+                .fill(EditorialTheme.ink)
+                .frame(height: 1.5)
 
             Text("DOSSIER PRÉSIDENTIELLE 2027")
-                .font(.system(size: 10.5, weight: .semibold, design: .monospaced))
-                .tracking(1.1)
-                .foregroundStyle(EditorialTheme.siftAccentInk)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
-                .background(EditorialTheme.siftAccent)
-                .overlay(alignment: .bottom) {
-                    Rectangle().fill(EditorialTheme.inkBorder).frame(height: 1)
-                }
+                .font(.system(size: 10.5, weight: .semibold))
+                .tracking(1.2)
+                .foregroundStyle(EditorialTheme.secondaryInk)
+                .padding(.top, 9)
 
-            Text("Politique")
-                .font(.system(size: 32, weight: .heavy, design: .default))
-                .tracking(-0.7)
-                .foregroundStyle(EditorialTheme.ink)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity, alignment: .center)
-                .padding(.vertical, 14)
-                .overlay(alignment: .trailing) {
-                    if politicsStore.isRefreshing {
-                        ProgressView()
-                            .controlSize(.small)
-                            .tint(EditorialTheme.secondaryInk)
-                            .padding(.trailing, 14)
-                    }
+            HStack {
+                Spacer()
+                Text("Politique")
+                    .font(.system(size: 34, weight: .bold, design: .serif))
+                    .tracking(-0.6)
+                    .foregroundStyle(EditorialTheme.ink)
+                Spacer()
+            }
+            .overlay(alignment: .trailing) {
+                if politicsStore.isRefreshing {
+                    ProgressView()
+                        .controlSize(.small)
+                        .tint(EditorialTheme.secondaryInk)
                 }
+            }
+            .padding(.top, 2)
+            .padding(.bottom, 10)
+
+            Rectangle()
+                .fill(EditorialTheme.ink)
+                .frame(height: 1.25)
+
+            Rectangle()
+                .fill(EditorialTheme.hairline)
+                .frame(height: 0.5)
+                .padding(.top, 2.5)
         }
-        .background(EditorialTheme.cardSurface)
-        .overlay(
-            Rectangle().stroke(EditorialTheme.inkBorder, lineWidth: 1)
-        )
-        .shadow(color: EditorialTheme.hardShadow, radius: 0, x: 0, y: 4)
     }
 
     private var modeToggleBar: some View {
@@ -270,8 +271,8 @@ struct PoliticsView: View {
                                 .font(.system(size: 13.5, weight: isSelected ? .semibold : .regular))
                                 .foregroundStyle(isSelected ? EditorialTheme.ink : EditorialTheme.secondaryInk)
                             Rectangle()
-                                .fill(isSelected ? EditorialTheme.siftAccentStrong : Color.clear)
-                                .frame(height: 2.5)
+                                .fill(isSelected ? EditorialTheme.ink : Color.clear)
+                                .frame(height: 1.5)
                         }
                     }
                     .buttonStyle(EditorialPressButtonStyle())
@@ -302,8 +303,8 @@ struct PoliticsView: View {
                                 .foregroundStyle(isSelected ? EditorialTheme.ink : EditorialTheme.secondaryInk)
                                 .lineLimit(1)
                             Rectangle()
-                                .fill(isSelected ? EditorialTheme.siftAccentStrong : Color.clear)
-                                .frame(height: 2.5)
+                                .fill(isSelected ? EditorialTheme.ink : Color.clear)
+                                .frame(height: 1.5)
                         }
                     }
                     .buttonStyle(EditorialPressButtonStyle())

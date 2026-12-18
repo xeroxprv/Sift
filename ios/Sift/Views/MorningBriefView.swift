@@ -232,13 +232,12 @@ struct MorningBriefView: View {
                     dismiss()
                 } label: {
                     Text(store.t("Back to Today", "Retour à la une"))
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(EditorialTheme.siftAccentInk)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(EditorialTheme.canvas)
                         .padding(.horizontal, 28)
                         .padding(.vertical, 13)
-                        .background(EditorialTheme.siftAccent)
-                        .overlay(Rectangle().stroke(EditorialTheme.inkBorder, lineWidth: 1))
-                        .shadow(color: EditorialTheme.hardShadow, radius: 0, x: 0, y: 4)
+                        .background(EditorialTheme.ink)
+                        .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
                 }
                 .buttonStyle(EditorialPressButtonStyle())
                 .padding(.top, 10)
@@ -297,11 +296,11 @@ struct MorningBriefView: View {
                         Image(systemName: "chevron.right")
                             .font(.system(size: 12, weight: .semibold))
                     }
-                    .foregroundStyle(EditorialTheme.siftAccentInk)
+                    .foregroundStyle(EditorialTheme.canvas)
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
-                    .background(EditorialTheme.siftAccent)
-                    .overlay(Rectangle().stroke(EditorialTheme.inkBorder, lineWidth: 1))
+                    .background(EditorialTheme.ink)
+                    .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
                 }
                 .buttonStyle(EditorialPressButtonStyle())
             } else if currentIndex == stories.count - 1 {
@@ -310,15 +309,15 @@ struct MorningBriefView: View {
                 } label: {
                     HStack(spacing: 5) {
                         Text(store.t("Finish Brief", "Terminer"))
-                            .font(.system(size: 14, weight: .bold))
+                            .font(.system(size: 14, weight: .semibold))
                         Image(systemName: "checkmark")
-                            .font(.system(size: 12, weight: .bold))
+                            .font(.system(size: 12, weight: .semibold))
                     }
-                    .foregroundStyle(EditorialTheme.siftAccentInk)
+                    .foregroundStyle(EditorialTheme.canvas)
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
-                    .background(EditorialTheme.siftAccent)
-                    .overlay(Rectangle().stroke(EditorialTheme.inkBorder, lineWidth: 1))
+                    .background(EditorialTheme.ink)
+                    .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
                 }
                 .buttonStyle(EditorialPressButtonStyle())
             }
@@ -405,10 +404,10 @@ private struct BriefStoryPage: View {
                         .lineLimit(1)
 
                         Text(story.title)
-                            .font(EditorialTheme.detailHeadline())
+                            .font(.system(size: 28, weight: .bold, design: .serif))
                             .tracking(-0.3)
                             .foregroundStyle(EditorialTheme.ink)
-                            .lineSpacing(2.5)
+                            .lineSpacing(3.5)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
 
