@@ -7193,30 +7193,44 @@ html, body {
 }
 
 /* =========================================================
-   Editorial Summary Box (EN BREF · L'ESSENTIEL)
+   Editorial Summary Box (L'ESSENTIEL · RÉSUMÉ)
    ========================================================= */
 .editorial-chapo {
   background: var(--elevated);
-  border: none;
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1px solid var(--hairline);
-  border-radius: 2px;
-  padding: 14px 16px 15px;
-  margin: 18px 0 22px;
+  border: 0.5px solid var(--hairline);
+  border-left: 2.5px solid var(--ink);
+  border-radius: 3px;
+  padding: 16px 20px 16px;
+  margin: 20px 0 24px;
 }
 
 .editorial-chapo-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
   margin-bottom: 10px;
+  border-bottom: 0.5px solid var(--hairline);
 }
 
 .editorial-chapo-kicker {
-  display: block;
+  display: inline-block;
   font-family: var(--sans);
   font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--ink);
+}
+
+.editorial-chapo-tag {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tertiary);
 }
 
 .editorial-chapo-list {
@@ -7225,31 +7239,59 @@ html, body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
 .editorial-chapo-list li {
-  position: relative;
-  padding-left: 14px;
-  font-family: var(--serif);
-  font-size: 15.5px;
-  line-height: 1.55;
-  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 0.5px solid var(--hairline);
 }
 
-.editorial-chapo-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.56em;
-  width: 5px;
-  height: 5px;
-  background: var(--ink);
-  border-radius: 1px;
+.editorial-chapo-list li:first-child {
+  border-top: none;
+  padding-top: 2px;
+}
+
+.editorial-chapo-list li:last-child {
+  padding-bottom: 2px;
+}
+
+.editorial-chapo-num {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  min-width: 19px;
+}
+
+.editorial-chapo-text,
+.editorial-chapo-single {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.62;
+  color: var(--ink);
+  margin: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 @media (min-width: 900px) {
   .welcome-tour-header {
     padding: 10px 40px;
+  }
+
+  .editorial-chapo {
+    padding: 18px 24px 18px;
+  }
+
+  .editorial-chapo-text,
+  .editorial-chapo-single {
+    font-size: 16.5px;
+    line-height: 1.64;
   }
 }

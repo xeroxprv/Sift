@@ -3778,15 +3778,24 @@
     if (!chapoItems.length && displaySummary && String(displaySummary).trim() !== String(paragraphs[0] || "").trim()) {
       chapoItems = [String(displaySummary).trim()];
     }
+    const chapoBodyHTML = chapoItems.length === 1
+      ? `<p class="editorial-chapo-single">${annotateGlossaryHTML(chapoItems[0])}</p>`
+      : `<ol class="editorial-chapo-list">
+          ${chapoItems.map((item, idx) => `
+            <li>
+              <span class="editorial-chapo-num" aria-hidden="true">${String(idx + 1).padStart(2, "0")}</span>
+              <span class="editorial-chapo-text">${annotateGlossaryHTML(item)}</span>
+            </li>
+          `).join("")}
+        </ol>`;
     const chapoHTML = chapoItems.length
       ? `
-        <aside class="editorial-chapo" aria-label="${escapeHTML(tr("In brief", "En bref"))}">
+        <aside class="editorial-chapo" aria-label="${escapeHTML(tr("Summary", "Résumé"))}">
           <div class="editorial-chapo-header">
-            <span class="editorial-chapo-kicker">${escapeHTML(tr("IN BRIEF · KEY TAKEAWAYS", "EN BREF · L’ESSENTIEL"))}</span>
+            <span class="editorial-chapo-kicker">${escapeHTML(tr("KEY TAKEAWAYS", "L’ESSENTIEL"))}</span>
+            <span class="editorial-chapo-tag">${escapeHTML(tr("SUMMARY", "RÉSUMÉ"))}</span>
           </div>
-          <ul class="editorial-chapo-list">
-            ${chapoItems.map((item) => `<li>${annotateGlossaryHTML(item)}</li>`).join("")}
-          </ul>
+          ${chapoBodyHTML}
         </aside>
       `
       : "";

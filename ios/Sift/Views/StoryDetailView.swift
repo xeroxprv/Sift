@@ -135,38 +135,65 @@ struct StoryDetailView: View {
 
                     if !chapoLines.isEmpty {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text(store.t("IN BRIEF · KEY TAKEAWAYS", "EN BREF · L’ESSENTIEL"))
-                                .font(.system(size: 10.5, weight: .bold))
-                                .tracking(1.3)
-                                .foregroundStyle(EditorialTheme.ink)
+                            HStack(alignment: .firstTextBaseline) {
+                                Text(store.t("KEY TAKEAWAYS", "L’ESSENTIEL"))
+                                    .font(.system(size: 10.5, weight: .bold))
+                                    .tracking(1.3)
+                                    .foregroundStyle(EditorialTheme.ink)
+                                Spacer()
+                                Text(store.t("SUMMARY", "RÉSUMÉ"))
+                                    .font(.system(size: 10, weight: .medium))
+                                    .tracking(1.0)
+                                    .foregroundStyle(EditorialTheme.tertiaryInk)
+                            }
 
-                            VStack(alignment: .leading, spacing: 8) {
-                                ForEach(Array(chapoLines.enumerated()), id: \.offset) { _, line in
-                                    HStack(alignment: .firstTextBaseline, spacing: 9) {
-                                        RoundedRectangle(cornerRadius: 1)
-                                            .fill(EditorialTheme.ink)
-                                            .frame(width: 5, height: 5)
-                                            .offset(y: -2)
-                                        Text(line)
-                                            .font(.system(size: 15.5, weight: .regular, design: .serif))
-                                            .foregroundStyle(EditorialTheme.ink)
-                                            .lineSpacing(4)
-                                            .fixedSize(horizontal: false, vertical: true)
+                            Divider().overlay(EditorialTheme.hairline)
+
+                            if chapoLines.count == 1, let single = chapoLines.first {
+                                Text(single)
+                                    .font(.system(size: 16, weight: .regular, design: .serif))
+                                    .foregroundStyle(EditorialTheme.ink)
+                                    .lineSpacing(4.5)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            } else {
+                                VStack(alignment: .leading, spacing: 0) {
+                                    ForEach(Array(chapoLines.enumerated()), id: \.offset) { idx, line in
+                                        if idx > 0 {
+                                            Divider()
+                                                .overlay(EditorialTheme.hairline)
+                                                .padding(.vertical, 9)
+                                        }
+                                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                            Text(String(format: "%02d", idx + 1))
+                                                .font(.system(size: 14, weight: .semibold, design: .serif))
+                                                .italic()
+                                                .monospacedDigit()
+                                                .foregroundStyle(EditorialTheme.tertiaryInk)
+                                                .frame(width: 22, alignment: .leading)
+                                            Text(line)
+                                                .font(.system(size: 16, weight: .regular, design: .serif))
+                                                .foregroundStyle(EditorialTheme.ink)
+                                                .lineSpacing(4.5)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                        }
                                     }
                                 }
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(14)
+                        .padding(16)
                         .background(EditorialTheme.elevatedSurface)
-                        .overlay(alignment: .top) {
+                        .clipShape(RoundedRectangle(cornerRadius: 3, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 3, style: .continuous)
+                                .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                        )
+                        .overlay(alignment: .leading) {
                             Rectangle()
                                 .fill(EditorialTheme.ink)
-                                .frame(height: 1.5)
+                                .frame(width: 2.5)
                         }
-                        .overlay(alignment: .bottom) {
-                            Divider().overlay(EditorialTheme.hairline)
-                        }
+                        .clipShape(RoundedRectangle(cornerRadius: 3, style: .continuous))
                     }
 
                     storyResumeSection
