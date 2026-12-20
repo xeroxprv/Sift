@@ -370,9 +370,15 @@ private struct BriefStoryPage: View {
     @State private var showingVisionGuide = false
 
     private var displayedParagraphs: [String] {
-        if !paragraphs.isEmpty { return paragraphs }
-        if let pre = story.resume, !pre.isEmpty { return pre }
-        return story.summary.isEmpty ? [] : [story.summary]
+        let base: [String]
+        if !paragraphs.isEmpty {
+            base = paragraphs
+        } else if let pre = story.resume, !pre.isEmpty {
+            base = pre
+        } else {
+            base = story.summary.isEmpty ? [] : [story.summary]
+        }
+        return store.displayResume(for: story, fallback: base)
     }
 
     private var resolvedHeroURL: URL? {
@@ -403,7 +409,7 @@ private struct BriefStoryPage: View {
                         }
                         .lineLimit(1)
 
-                        Text(story.title)
+                        Text(store.displayTitle(for: story))
                             .font(.system(size: 28, weight: .bold, design: .serif))
                             .tracking(-0.3)
                             .foregroundStyle(EditorialTheme.ink)

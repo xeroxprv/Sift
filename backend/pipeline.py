@@ -1332,14 +1332,14 @@ def build_article_vision_comparison(
     center_vision = _summarize_bucket_articles(center_arts, region)
     right_vision = _summarize_bucket_articles(right_arts, region)
 
-    # Ensure the bucket where the lead article is placed always reflects what this article actually says
+    # Strict bucket lock: never invent a vision for a political bucket with 0 articles in this cluster.
     placed_bucket = bias_bucket(placed_bias)
-    if placed_bucket == "left" and not left_vision:
-        left_vision = f"{lead_source['name']} (« {title} ») : {lead_claim}" if region == "fr" else f"{lead_source['name']} (“{title}”) — {lead_claim}"
-    elif placed_bucket == "center" and not center_vision:
-        center_vision = f"{lead_source['name']} (« {title} ») : {lead_claim}" if region == "fr" else f"{lead_source['name']} (“{title}”) — {lead_claim}"
-    elif placed_bucket == "right" and not right_vision:
-        right_vision = f"{lead_source['name']} (« {title} ») : {lead_claim}" if region == "fr" else f"{lead_source['name']} (“{title}”) — {lead_claim}"
+    if not left_arts:
+        left_vision = None
+    if not center_arts:
+        center_vision = None
+    if not right_arts:
+        right_vision = None
 
     distinct_arts: list[dict[str, Any]] = []
     seen_outlets: set[str] = set()
@@ -1786,6 +1786,79 @@ def _looks_english_for_fr_story(text: str) -> bool:
     return (en_hits >= 2 and fr_hits == 0) or (en_hits >= 3 and en_hits > fr_hits)
 
 
+def _reconcile_story_bias_and_vision(story: dict[str, Any]) -> None:
+    """Single source of truth: recompute biasBreakdown from story['articles'] and null out empty vision buckets."""
+    articles = story.get("articles") or []
+    if articles:
+        left_count = 0
+        center_count = 0
+        right_count = 0
+        for art in articles:
+            b = bias_bucket(((art.get("source") or {}).get("bias") or "center"))
+            if b == "left":
+                left_count += 1
+            elif b == "right":
+                right_count += 1
+            else:
+                center_count += 1
+        total = len(articles)
+        left_share = round(left_count / total, 4) if total else 0.0
+        center_share = round(center_count / total, 4) if total else 0.0
+        right_share = round(right_count / total, 4) if total else 0.0
+        is_blindspot = False
+        blindspot_label: str | None = None
+        if total >= 4:
+            if left_share == 0.0 and right_share >= 0.5:
+                is_blindspot = True
+                blindspot_label = "Low Left Coverage"
+            elif right_share == 0.0 and left_share >= 0.5:
+                is_blindspot = True
+                blindspot_label = "Low Right Coverage"
+        story["biasBreakdown"] = {
+            "leftCount": left_count,
+            "centerCount": center_count,
+            "rightCount": right_count,
+            "leftShare": left_share,
+            "centerShare": center_share,
+            "rightShare": right_share,
+            "totalSources": total,
+            "isBlindspot": is_blindspot,
+            "blindspotLabel": blindspot_label,
+        }
+    else:
+        bd = story.get("biasBreakdown") or {}
+        left_count = int(bd.get("leftCount", 0) or 0)
+        center_count = int(bd.get("centerCount", 0) or 0)
+        right_count = int(bd.get("rightCount", 0) or 0)
+
+    vc = story.get("visionComparison")
+    if isinstance(vc, dict):
+        valid_biases = {"left", "lean_left", "center", "lean_right", "right"}
+        lead_bias = ((story.get("leadSource") or {}).get("bias") or "center")
+        if vc.get("placedBias") not in valid_biases:
+            vc["placedBias"] = lead_bias if lead_bias in valid_biases else "center"
+        if left_count == 0:
+            vc["leftVision"] = None
+        if center_count == 0:
+            vc["centerVision"] = None
+        if right_count == 0:
+            vc["rightVision"] = None
+
+
+def _story_outlet_names(story: dict[str, Any]) -> list[str]:
+    return sorted({
+        str((a.get("source") or {}).get("name") or "").strip()
+        for a in (story.get("articles") or [])
+        if str((a.get("source") or {}).get("name") or "").strip()
+    })
+
+
+def _meaningful_title_tokens(text: str) -> set[str]:
+    tokens = re.findall(r"[a-zA-ZÀ-ÿ0-9]{4,}", (text or "").lower())
+    stop = FR_STOP_WORDS | EN_STOP_WORDS
+    return {t for t in tokens if t not in stop}
+
+
 def _can_reuse_enrichment(
     story: dict[str, Any],
     cand_id: str,
@@ -1794,6 +1867,7 @@ def _can_reuse_enrichment(
     cand_buckets: tuple[bool, bool, bool],
     cand_vc: dict[str, Any] | None,
     cand_title: str = "",
+    cand_outlets: list[str] | None = None,
 ) -> bool:
     if not isinstance(cand_vc, dict) or cand_vc.get("isAIGenerated") is not True:
         return False
@@ -1802,11 +1876,30 @@ def _can_reuse_enrichment(
     curr_urls = set(_story_non_gnews_urls(story))
     if story["id"] != cand_id and not (curr_urls & cand_urls):
         return False
-    # Only invalidate on bias-bucket growth when a cluster expands to >=4 sources with a new side
-    curr_buckets = _populated_bias_buckets(story)
-    total_sources = (story.get("biasBreakdown") or {}).get("totalSources", 1)
-    if total_sources >= 4 and any(curr and not prev for curr, prev in zip(curr_buckets, cand_buckets)):
+    # Strict bucket parity: never reuse a cached visionComparison when populated Left/Center/Right buckets differ
+    if _populated_bias_buckets(story) != cand_buckets:
         return False
+    # Outlet compatibility check when cached entry records outlets
+    if cand_outlets:
+        curr_outlets = set(_story_outlet_names(story))
+        prev_outlets = {str(o).strip() for o in cand_outlets if str(o).strip()}
+        if curr_outlets and prev_outlets:
+            overlap_outlets = curr_outlets & prev_outlets
+            if not overlap_outlets:
+                return False
+            min_len = min(len(curr_outlets), len(prev_outlets))
+            if min_len >= 2 and len(overlap_outlets) * 2 < min_len:
+                return False
+    # Topic sanity check to prevent cross-topic cache collisions (e.g. URL/ID collision)
+    if cand_title:
+        cand_tokens = _meaningful_title_tokens(cand_title)
+        raw_titles = " ".join(
+            [str(story.get("title") or "")]
+            + [str(a.get("title") or "") for a in (story.get("articles") or [])]
+        )
+        curr_tokens = _meaningful_title_tokens(raw_titles)
+        if len(cand_tokens) >= 2 and len(curr_tokens) >= 2 and not (cand_tokens & curr_tokens):
+            return False
     return True
 
 
@@ -1833,7 +1926,8 @@ def _apply_cached_enrichment(story: dict[str, Any], cached: dict[str, Any]) -> N
         ]
         if fallback_tldr:
             story["tldr"] = fallback_tldr
-    story["visionComparison"] = cached["visionComparison"]
+    story["visionComparison"] = dict(cached["visionComparison"]) if isinstance(cached.get("visionComparison"), dict) else cached.get("visionComparison")
+    _reconcile_story_bias_and_vision(story)
 
 
 def _select_representative_articles(articles: list[dict[str, Any]], max_articles: int = 5) -> list[dict[str, Any]]:
@@ -1942,9 +2036,9 @@ def _build_enrichment_prompt(batch: list[dict[str, Any]], lang: str = "en", wrap
         "- visionComparison: {placedBias: left|lean_left|center|lean_right|right for lead article, "
         "placementReason: 1 crisp sentence citing specific tone/framing/vocab from lead article, "
         "keyDifference: 2 concrete sentences naming specific outlets in this cluster and contrasting what each emphasizes or omits, "
-        "leftVision: 1-2 grounded sentences citing Left/Lean-Left outlets present (or null if none), "
-        "centerVision: 1-2 grounded sentences citing Center outlets present (or null if none), "
-        "rightVision: 1-2 grounded sentences citing Right/Lean-Right outlets present (or null if none)}\n\n"
+        "leftVision: 1-2 grounded sentences citing ONLY Left/Lean-Left outlets present in `articles` (MUST be null if no Left/Lean-Left article is in `articles`), "
+        "centerVision: 1-2 grounded sentences citing ONLY Center outlets present in `articles` (MUST be null if no Center article is in `articles`), "
+        "rightVision: 1-2 grounded sentences citing ONLY Right/Lean-Right outlets present in `articles` (MUST be null if no Right/Lean-Right article is in `articles`). NEVER cite an outlet absent from `articles`.}\n\n"
         f"Clusters:\n{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}\n\n{lang_rule}"
     )
 
@@ -2383,6 +2477,7 @@ def enrich_top_stories_with_gemini(
                 _populated_bias_buckets(ps),
                 ps.get("visionComparison"),
                 str(ps.get("title") or ""),
+                _story_outlet_names(ps),
             ):
                 _apply_cached_enrichment(story, ps)
                 enrich_cache[_enrich_cache_key(story)] = {
@@ -2391,6 +2486,7 @@ def enrich_top_stories_with_gemini(
                     "leadUrl": _story_lead_url(story),
                     "urls": curr_urls,
                     "buckets": list(_populated_bias_buckets(story)),
+                    "outlets": _story_outlet_names(story),
                     "title": story["title"],
                     "summary": story["summary"],
                     "category": story.get("category", "world"),
@@ -2430,6 +2526,7 @@ def enrich_top_stories_with_gemini(
                 cand_buckets,
                 ce.get("visionComparison"),
                 str(ce.get("title") or ""),
+                ce.get("outlets") if isinstance(ce.get("outlets"), list) else None,
             ):
                 _apply_cached_enrichment(story, ce)
                 reused_cache += 1
@@ -2662,12 +2759,14 @@ def enrich_top_stories_with_gemini(
                     "rightVision": str(vc["rightVision"]).strip() if vc.get("rightVision") else None,
                     "isAIGenerated": True,
                 }
+                _reconcile_story_bias_and_vision(story)
                 enrich_cache[_enrich_cache_key(story)] = {
                     "ts": now_ts,
                     "id": story["id"],
                     "leadUrl": _story_lead_url(story),
                     "urls": _story_non_gnews_urls(story),
                     "buckets": list(_populated_bias_buckets(story)),
+                    "outlets": _story_outlet_names(story),
                     "title": story["title"],
                     "summary": story["summary"],
                     "category": story.get("category", "world"),
@@ -4441,6 +4540,403 @@ def finalize_story_resumes_and_twins(stories: list[dict[str, Any]]) -> None:
         paired.add(i)
         paired.add(j)
 
+    for s in stories:
+        _reconcile_story_bias_and_vision(s)
+
+
+def _fr_translation_cache_path() -> Path:
+    return Path(__file__).resolve().parent / "fr_translation_cache.json"
+
+
+def _load_fr_translation_cache(now_ts: int) -> dict[str, dict[str, Any]]:
+    path = _fr_translation_cache_path()
+    if not path.exists():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            return {}
+        cutoff = now_ts - 72 * 3600
+        return {
+            k: v for k, v in raw.items()
+            if isinstance(v, dict) and isinstance(v.get("ts"), (int, float)) and v["ts"] >= cutoff
+        }
+    except Exception:
+        return {}
+
+
+def _save_fr_translation_cache(cache: dict[str, dict[str, Any]]) -> None:
+    try:
+        _fr_translation_cache_path().write_text(
+            json.dumps(cache, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+    except Exception as exc:
+        print(f"[warn] Could not save fr_translation_cache.json: {exc}", file=sys.stderr)
+
+
+def _story_translation_hash(story: dict[str, Any]) -> str:
+    import hashlib
+    vc = story.get("visionComparison") or {}
+    payload = {
+        "title": story.get("title") or "",
+        "summary": story.get("summary") or "",
+        "tldr": story.get("tldr") or [],
+        "resume": story.get("resume") or [],
+        "vc": {
+            "placementReason": vc.get("placementReason") or "",
+            "keyDifference": vc.get("keyDifference") or "",
+            "leftVision": vc.get("leftVision") or "",
+            "centerVision": vc.get("centerVision") or "",
+            "rightVision": vc.get("rightVision") or "",
+        },
+    }
+    return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:24]
+
+
+def _translate_story_via_deepl(story: dict[str, Any], deepl_key: str) -> tuple[dict[str, Any] | None, bool, str]:
+    import httpx
+    texts: list[str] = []
+    slots: list[tuple[str, int]] = []
+
+    def _add(field: str, val: str, idx: int = 0) -> None:
+        clean = str(val or "").strip()
+        if clean:
+            texts.append(clean)
+            slots.append((field, idx))
+
+    _add("title", story.get("title") or "")
+    _add("summary", story.get("summary") or "")
+    for i, item in enumerate(story.get("tldr") or []):
+        _add("tldr", item, i)
+    for i, p in enumerate(story.get("resume") or []):
+        _add("resume", p, i)
+    vc = story.get("visionComparison") or {}
+    _add("vc_placementReason", vc.get("placementReason") or "")
+    _add("vc_keyDifference", vc.get("keyDifference") or "")
+    _add("vc_leftVision", vc.get("leftVision") or "")
+    _add("vc_centerVision", vc.get("centerVision") or "")
+    _add("vc_rightVision", vc.get("rightVision") or "")
+
+    if not texts:
+        return None, False, "empty"
+
+    endpoint = (
+        "https://api-free.deepl.com/v2/translate"
+        if deepl_key.endswith(":fx")
+        else "https://api.deepl.com/v2/translate"
+    )
+    try:
+        with httpx.Client(timeout=25.0) as hclient:
+            resp = hclient.post(
+                endpoint,
+                headers={
+                    "Authorization": f"DeepL-Auth-Key {deepl_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "text": texts,
+                    "source_lang": "EN",
+                    "target_lang": "FR",
+                },
+            )
+        if resp.status_code != 200:
+            trip = resp.status_code in (401, 403, 456, 429)
+            return None, trip, f"HTTP {resp.status_code}"
+        data = resp.json()
+        translations = data.get("translations") or []
+        if len(translations) != len(texts):
+            return None, False, "count_mismatch"
+    except Exception as exc:
+        return None, False, f"{type(exc).__name__}: {exc}"
+
+    out: dict[str, Any] = {
+        "title": "",
+        "summary": "",
+        "tldr": [],
+        "resume": [],
+        "visionComparison": {
+            "placementReason": None,
+            "keyDifference": None,
+            "leftVision": None,
+            "centerVision": None,
+            "rightVision": None,
+        },
+        "engine": "deepl",
+    }
+    for (field, _idx), tr_obj in zip(slots, translations):
+        txt = str((tr_obj or {}).get("text") or "").strip()
+        if field == "title":
+            out["title"] = txt
+        elif field == "summary":
+            out["summary"] = txt
+        elif field == "tldr":
+            out["tldr"].append(txt)
+        elif field == "resume":
+            out["resume"].append(txt)
+        elif field.startswith("vc_"):
+            out["visionComparison"][field[3:]] = txt or None
+
+    if not out["title"] or (len(out["title"]) > 15 and _looks_english_for_fr_story(out["title"])):
+        return None, False, "invalid_fr_title"
+    return out, False, ""
+
+
+def _build_fr_translation_prompt(batch: list[dict[str, Any]], wrap_object: bool = False) -> str:
+    payload = []
+    for s in batch:
+        vc = s.get("visionComparison") or {}
+        payload.append({
+            "id": s["id"],
+            "title": s.get("title") or "",
+            "summary": s.get("summary") or "",
+            "tldr": s.get("tldr") or [],
+            "resume": s.get("resume") or [],
+            "visionComparison": {
+                "placementReason": vc.get("placementReason"),
+                "keyDifference": vc.get("keyDifference"),
+                "leftVision": vc.get("leftVision"),
+                "centerVision": vc.get("centerVision"),
+                "rightVision": vc.get("rightVision"),
+            },
+        })
+    format_rule = (
+        'Retourne UNIQUEMENT un objet JSON {"items": [...]}'
+        if wrap_object
+        else "Retourne UNIQUEMENT un tableau JSON [...]"
+    )
+    return (
+        "Traducteur éditorial senior (Courrier international / Le Monde).\n"
+        "Traduis fidèlement chaque article de presse de l’anglais vers un français journalistique naturel, fluide et précis.\n"
+        "RÈGLES STRICTES :\n"
+        "- Ne résume pas et n’omets aucun paragraphe : conserve exactement le même nombre d’éléments dans `tldr` et `resume`.\n"
+        "- Conserve les noms propres, sigles, montants et citations.\n"
+        "- Garde à `null` tout champ de `visionComparison` qui est `null` en entrée.\n"
+        f"{format_rule} avec pour chaque item : "
+        "{id, title, summary, tldr, resume, visionComparison: {placementReason, keyDifference, leftVision, centerVision, rightVision}}.\n\n"
+        f"Articles:\n{json.dumps(payload, ensure_ascii=False, separators=(',', ':'))}"
+    )
+
+
+def _validate_fr_translation_item(story: dict[str, Any], item: dict[str, Any], engine: str) -> dict[str, Any] | None:
+    title = str(item.get("title") or "").strip()
+    if not title or (len(title) > 15 and _looks_english_for_fr_story(title)):
+        return None
+    summary = str(item.get("summary") or "").strip() or title
+    raw_tldr = item.get("tldr")
+    tldr = [str(x).strip() for x in raw_tldr if str(x).strip()] if isinstance(raw_tldr, list) else []
+    raw_resume = item.get("resume")
+    resume = [str(x).strip() for x in raw_resume if str(x).strip()] if isinstance(raw_resume, list) else []
+    orig_resume = story.get("resume") or []
+    if orig_resume and not resume:
+        return None
+
+    orig_vc = story.get("visionComparison") or {}
+    in_vc = item.get("visionComparison") if isinstance(item.get("visionComparison"), dict) else {}
+    vc_out = {
+        "placementReason": (str(in_vc.get("placementReason") or "").strip() or None) if orig_vc.get("placementReason") else None,
+        "keyDifference": (str(in_vc.get("keyDifference") or "").strip() or None) if orig_vc.get("keyDifference") else None,
+        "leftVision": (str(in_vc.get("leftVision") or "").strip() or None) if orig_vc.get("leftVision") else None,
+        "centerVision": (str(in_vc.get("centerVision") or "").strip() or None) if orig_vc.get("centerVision") else None,
+        "rightVision": (str(in_vc.get("rightVision") or "").strip() or None) if orig_vc.get("rightVision") else None,
+    }
+    return {
+        "title": title,
+        "summary": summary,
+        "tldr": tldr,
+        "resume": resume,
+        "visionComparison": vc_out,
+        "engine": engine,
+    }
+
+
+def translate_en_stories_to_fr(stories: list[dict[str, Any]]) -> dict[str, Any]:
+    """Pre-compute high-quality FR translations for EN stories at $0.00 (DeepL Free -> Free AI waterfall)."""
+    en_stories = [s for s in stories if s.get("region") != "fr"]
+    if not en_stories:
+        return {"translated": 0, "engine": "none"}
+
+    now_ts = int(time.time())
+    cache = _load_fr_translation_cache(now_ts)
+    to_translate: list[dict[str, Any]] = []
+    cache_hits = 0
+    engines_used: list[str] = []
+
+    for story in en_stories:
+        h = _story_translation_hash(story)
+        cached = cache.get(h)
+        if cached and isinstance(cached.get("fr"), dict) and cached["fr"].get("title"):
+            story["fr"] = cached["fr"]
+            cache_hits += 1
+            eng = str(cached["fr"].get("engine") or "cache")
+            if eng not in engines_used:
+                engines_used.append(eng)
+        else:
+            story["_tr_hash"] = h
+            to_translate.append(story)
+
+    translated_new = 0
+
+    # Priority 1: DeepL Free API (if DEEPL_API_KEY secret is configured)
+    deepl_key = os.environ.get("DEEPL_API_KEY", "").strip()
+    if deepl_key and to_translate:
+        remaining: list[dict[str, Any]] = []
+        deepl_dead = False
+        for story in to_translate:
+            if deepl_dead:
+                remaining.append(story)
+                continue
+            fr_obj, trip, err = _translate_story_via_deepl(story, deepl_key)
+            if fr_obj:
+                story["fr"] = fr_obj
+                h = story.pop("_tr_hash", _story_translation_hash(story))
+                cache[h] = {"ts": now_ts, "fr": fr_obj}
+                translated_new += 1
+                if "deepl" not in engines_used:
+                    engines_used.append("deepl")
+            else:
+                remaining.append(story)
+                if trip:
+                    deepl_dead = True
+                    print(f"[info] DeepL translation paused ({err}); falling back to free AI waterfall.")
+        to_translate = remaining
+
+    # Priority 2: Free-Tier AI Waterfall ONLY (NEVER paid Gemini calls!)
+    if to_translate:
+        free_gem_key = os.environ.get("GEMINI_FREE_API_KEY", "").strip()
+        groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+        or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+
+        free_gemini_client = None
+        gemini_types = None
+        if free_gem_key:
+            try:
+                from google import genai
+                from google.genai import types as g_types
+                gemini_types = g_types
+                free_gemini_client = genai.Client(api_key=free_gem_key, http_options=g_types.HttpOptions(timeout=35_000))
+            except Exception:
+                free_gemini_client = None
+
+        groq_disabled = not groq_key
+        custom_groq = os.environ.get("SIFT_GROQ_MODEL", "").strip()
+        groq_pool = list(dict.fromkeys(([custom_groq] if custom_groq else []) + list(GROQ_FREE_MODELS)))
+        groq_dead: set[str] = set()
+        or_disabled = not or_key
+        or_model = os.environ.get("SIFT_OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
+
+        # Small batches (2 stories) so full article bodies never truncate
+        batch_sz = 2
+        for b_idx, start in enumerate(range(0, len(to_translate), batch_sz), start=1):
+            batch = to_translate[start:start + batch_sz]
+            items: list[dict[str, Any]] | None = None
+            used_engine = "free-ai"
+
+            if items is None and free_gemini_client is not None and gemini_types is not None:
+                if b_idx > 1:
+                    time.sleep(4.2)
+                prompt_arr = _build_fr_translation_prompt(batch, wrap_object=False)
+                resp_txt = _call_gemini_json(
+                    free_gemini_client,
+                    gemini_types,
+                    prompt_arr,
+                    temperature=0.15,
+                    max_output_tokens=6000,
+                    label=f"Gemini Free-Tier FR translation batch {b_idx}",
+                    response_schema=None,
+                    is_free_tier=True,
+                )
+                if resp_txt:
+                    items = _extract_json_items(resp_txt)
+                    used_engine = "gemini-free"
+                else:
+                    free_gemini_client = None
+
+            if items is None and not groq_disabled:
+                avail_groq = [m for m in groq_pool if m not in groq_dead]
+                if not avail_groq:
+                    groq_disabled = True
+                else:
+                    if b_idx > 1:
+                        time.sleep(2.5)
+                    prompt_obj = _build_fr_translation_prompt(batch, wrap_object=True)
+                    for cand_groq in avail_groq:
+                        raw_res, trip_model, err_msg = _call_openai_compat_json(
+                            "https://api.groq.com/openai/v1/chat/completions",
+                            groq_key,
+                            cand_groq,
+                            prompt_obj,
+                            timeout=45,
+                            max_tokens=4096,
+                        )
+                        parsed_items = (
+                            [x for x in raw_res if isinstance(x, dict)]
+                            if isinstance(raw_res, list)
+                            else _extract_json_items(json.dumps(raw_res, ensure_ascii=False)) if isinstance(raw_res, dict) else None
+                        )
+                        if parsed_items:
+                            items = parsed_items
+                            GEMINI_USAGE["groq_calls"] += 1
+                            used_engine = f"groq:{cand_groq}"
+                            break
+                        if trip_model:
+                            groq_dead.add(cand_groq)
+                            if "HTTP 401" in err_msg or "HTTP 403" in err_msg:
+                                groq_disabled = True
+                                break
+
+            if items is None and not or_disabled:
+                prompt_obj = _build_fr_translation_prompt(batch, wrap_object=True)
+                raw_res, trip, _ = _call_openai_compat_json(
+                    "https://openrouter.ai/api/v1/chat/completions",
+                    or_key,
+                    or_model,
+                    prompt_obj,
+                    extra_headers={"HTTP-Referer": "https://xeroxprv.github.io/Sift/", "X-Title": "Sift News"},
+                    timeout=45,
+                    max_tokens=4096,
+                )
+                parsed_items = (
+                    [x for x in raw_res if isinstance(x, dict)]
+                    if isinstance(raw_res, list)
+                    else _extract_json_items(json.dumps(raw_res, ensure_ascii=False)) if isinstance(raw_res, dict) else None
+                )
+                if parsed_items:
+                    items = parsed_items
+                    GEMINI_USAGE["openrouter_calls"] += 1
+                    used_engine = "openrouter-free"
+                elif trip:
+                    or_disabled = True
+
+            if items:
+                by_id = {str(it.get("id")): it for it in items if isinstance(it, dict) and it.get("id")}
+                for story in batch:
+                    it = by_id.get(story["id"])
+                    if not it:
+                        continue
+                    fr_obj = _validate_fr_translation_item(story, it, used_engine)
+                    if fr_obj:
+                        story["fr"] = fr_obj
+                        h = story.pop("_tr_hash", _story_translation_hash(story))
+                        cache[h] = {"ts": now_ts, "fr": fr_obj}
+                        translated_new += 1
+                        if used_engine not in engines_used:
+                            engines_used.append(used_engine)
+
+    for story in stories:
+        story.pop("_tr_hash", None)
+
+    if translated_new or cache_hits:
+        _save_fr_translation_cache(cache)
+
+    total_translated = sum(1 for s in en_stories if isinstance(s.get("fr"), dict))
+    eng_label = ", ".join(engines_used) if engines_used else "none"
+    print(
+        f"[info] EN->FR translation: {total_translated}/{len(en_stories)} EN stories ready "
+        f"(new={translated_new}, cache_hits={cache_hits}, engines={eng_label})."
+    )
+    return {"translated": total_translated, "new": translated_new, "cacheHits": cache_hits, "engine": eng_label}
+
 
 def main() -> int:
     _reset_gemini_usage()
@@ -4595,6 +5091,7 @@ def main() -> int:
     for story in stories:
         story.pop("_articleExcerpts", None)
     finalize_story_resumes_and_twins(stories)
+    tr_telemetry = translate_en_stories_to_fr(stories)
     update_rolling_archive(stories, archive_path, now)
 
     models_used = ", ".join(GEMINI_USAGE["models"]) or DEFAULT_GEMINI_MODEL
@@ -4631,6 +5128,8 @@ def main() -> int:
                 "paidGeminiCalls": GEMINI_USAGE["calls"],
                 "cacheHits": GEMINI_USAGE["cache_hits"],
                 "enrichedStories": GEMINI_USAGE["enriched_total"],
+                "translatedEnStories": tr_telemetry.get("translated", 0),
+                "translationEngine": tr_telemetry.get("engine", "none"),
                 "estimatedPaidGeminiCostUsd": round(est_usd, 5),
             }
         },

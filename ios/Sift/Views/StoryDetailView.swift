@@ -51,6 +51,7 @@ struct StoryDetailView: View {
     @State private var showTimelineDrawer = false
     @State private var showPrimaryDrawer = false
     @State private var showResearchDrawer = false
+    @State private var overrideOriginalLang: Bool? = nil
 
     private var effectivePrimarySources: [PrimarySourceItem] {
         if let prebuilt = story.primarySources, !prebuilt.isEmpty {
@@ -68,13 +69,15 @@ struct StoryDetailView: View {
     }
 
     private var displayedParagraphs: [String] {
+        let base: [String]
         if !resumeParagraphs.isEmpty {
-            return resumeParagraphs
+            base = resumeParagraphs
+        } else if let prebuilt = story.resume, !prebuilt.isEmpty {
+            base = prebuilt
+        } else {
+            base = story.summary.isEmpty ? [] : [story.summary]
         }
-        if let prebuilt = story.resume, !prebuilt.isEmpty {
-            return prebuilt
-        }
-        return story.summary.isEmpty ? [] : [story.summary]
+        return store.displayResume(for: story, fallback: base, overrideOriginal: overrideOriginalLang)
     }
 
     private var effectiveBriefSourceName: String {
@@ -118,31 +121,52 @@ struct StoryDetailView: View {
                     }
 
                     let chapoLines: [String] = {
-                        if let t = story.tldr?.map({ $0.trimmingCharacters(in: .whitespacesAndNewlines) }).filter({ !$0.isEmpty }), !t.isEmpty {
+                        if let t = store.displayTldr(for: story, overrideOriginal: overrideOriginalLang)?
+                            .map({ $0.trimmingCharacters(in: .whitespacesAndNewlines) })
+                            .filter({ !$0.isEmpty }), !t.isEmpty {
                             return t
                         }
-                        if !story.summary.isEmpty, displayedParagraphs.count >= 2, displayedParagraphs.first != story.summary {
-                            return [story.summary]
+                        let sum = store.displaySummary(for: story, overrideOriginal: overrideOriginalLang)
+                        if !sum.isEmpty, displayedParagraphs.count >= 2, displayedParagraphs.first != sum {
+                            return [sum]
                         }
                         return []
                     }()
 
                     if !chapoLines.isEmpty {
-                        HStack(alignment: .top, spacing: 12) {
-                            Rectangle()
-                                .fill(EditorialTheme.ink)
-                                .frame(width: 2)
-                            VStack(alignment: .leading, spacing: 6) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(store.t("IN BRIEF · KEY TAKEAWAYS", "EN BREF · L’ESSENTIEL"))
+                                .font(.system(size: 10.5, weight: .bold))
+                                .tracking(1.3)
+                                .foregroundStyle(EditorialTheme.ink)
+
+                            VStack(alignment: .leading, spacing: 8) {
                                 ForEach(Array(chapoLines.enumerated()), id: \.offset) { _, line in
-                                    Text(line)
-                                        .font(.system(size: 16, weight: .regular, design: .serif))
-                                        .foregroundStyle(EditorialTheme.ink)
-                                        .lineSpacing(4)
-                                        .fixedSize(horizontal: false, vertical: true)
+                                    HStack(alignment: .firstTextBaseline, spacing: 9) {
+                                        RoundedRectangle(cornerRadius: 1)
+                                            .fill(EditorialTheme.ink)
+                                            .frame(width: 5, height: 5)
+                                            .offset(y: -2)
+                                        Text(line)
+                                            .font(.system(size: 15.5, weight: .regular, design: .serif))
+                                            .foregroundStyle(EditorialTheme.ink)
+                                            .lineSpacing(4)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
                                 }
                             }
                         }
-                        .padding(.vertical, 2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .background(EditorialTheme.elevatedSurface)
+                        .overlay(alignment: .top) {
+                            Rectangle()
+                                .fill(EditorialTheme.ink)
+                                .frame(height: 1.5)
+                        }
+                        .overlay(alignment: .bottom) {
+                            Divider().overlay(EditorialTheme.hairline)
+                        }
                     }
 
                     storyResumeSection
@@ -383,11 +407,42 @@ struct StoryDetailView: View {
             }
             .lineLimit(1)
 
-            Text(story.title)
+            Text(store.displayTitle(for: story, overrideOriginal: overrideOriginalLang))
                 .font(.system(size: 28, weight: .bold, design: .serif))
                 .foregroundStyle(EditorialTheme.ink)
                 .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
+
+            if store.hasFrenchTranslation(story) {
+                let isTranslated = store.shouldTranslate(story, overrideOriginal: overrideOriginalLang)
+                HStack(spacing: 6) {
+                    Text(
+                        isTranslated
+                            ? store.t("Translated from English", "Traduit de l’anglais")
+                            : store.t("Original English edition", "Version originale (EN)")
+                    )
+                    .font(.system(size: 12))
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+
+                    Text("·")
+                        .font(.system(size: 12))
+                        .foregroundStyle(EditorialTheme.tertiaryInk)
+
+                    Button {
+                        overrideOriginalLang = isTranslated
+                    } label: {
+                        Text(
+                            isTranslated
+                                ? store.t("View original (EN)", "Voir l’original (VO)")
+                                : store.t("Translate to French", "Traduire en français")
+                        )
+                        .font(.system(size: 12, weight: .semibold))
+                        .underline()
+                        .foregroundStyle(EditorialTheme.ink)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -603,7 +658,9 @@ struct StoryDetailView: View {
     }
 
     private var visionComparisonSection: some View {
-        let vision = visionComparison ?? VisionAnalysisService.fallbackVision(for: story, briefParagraphs: displayedParagraphs)
+        let baseVision = visionComparison ?? VisionAnalysisService.fallbackVision(for: story, briefParagraphs: displayedParagraphs)
+        let vision = store.displayVision(for: story, base: baseVision, overrideOriginal: overrideOriginalLang)
+        let bd = story.effectiveBiasBreakdown
         let leftOutlets = uniqueOutletNames(for: .left)
         let centerOutlets = uniqueOutletNames(for: .center)
         let rightOutlets = uniqueOutletNames(for: .right)
@@ -646,11 +703,11 @@ struct StoryDetailView: View {
             }
 
             VStack(alignment: .leading, spacing: 14) {
-                if story.biasBreakdown.totalSources >= 2 {
+                if bd.totalSources >= 2 {
                     CoverageSpectrumBar(
-                        leftShare: story.biasBreakdown.leftShare,
-                        centerShare: story.biasBreakdown.centerShare,
-                        rightShare: story.biasBreakdown.rightShare
+                        leftShare: bd.leftShare,
+                        centerShare: bd.centerShare,
+                        rightShare: bd.rightShare
                     )
                     Divider()
                         .overlay(EditorialTheme.hairline)
@@ -668,7 +725,7 @@ struct StoryDetailView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                if let lv = vision.leftVision, !lv.isEmpty {
+                if !leftOutlets.isEmpty, let lv = vision.leftVision, !lv.isEmpty {
                     Divider().overlay(EditorialTheme.hairline)
                     visionBlock(
                         label: store.t("LEFT", "GAUCHE"),
@@ -680,7 +737,7 @@ struct StoryDetailView: View {
                     )
                 }
 
-                if let cv = vision.centerVision, !cv.isEmpty {
+                if !centerOutlets.isEmpty, let cv = vision.centerVision, !cv.isEmpty {
                     Divider().overlay(EditorialTheme.hairline.opacity(0.7))
                     visionBlock(
                         label: store.t("CENTER", "CENTRE"),
@@ -692,7 +749,7 @@ struct StoryDetailView: View {
                     )
                 }
 
-                if let rv = vision.rightVision, !rv.isEmpty {
+                if !rightOutlets.isEmpty, let rv = vision.rightVision, !rv.isEmpty {
                     Divider().overlay(EditorialTheme.hairline.opacity(0.7))
                     visionBlock(
                         label: store.t("RIGHT", "DROITE"),

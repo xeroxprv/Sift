@@ -45,6 +45,7 @@
 
     <!-- TODAY VIEW -->
     <main id="view-today" class="tab-view active">
+      <div id="welcome-tour-header" class="welcome-tour-header hidden" role="region" aria-label="Welcome tour"></div>
       <header class="masthead">
         <div class="masthead-bar">
           <div id="today-date" class="masthead-dateline"></div>
@@ -291,6 +292,11 @@
             <label class="sheet-row toggle-row">
               <span data-i18n-en="Include French sources" data-i18n-fr="Inclure les sources françaises">Include French sources</span>
               <input id="toggle-french" type="checkbox" />
+            </label>
+            <div class="hairline-divider"></div>
+            <label class="sheet-row toggle-row">
+              <span data-i18n-en="Translate English articles to French" data-i18n-fr="Traduire les articles en anglais">Translate English articles to French</span>
+              <input id="toggle-translate-en" type="checkbox" />
             </label>
             <div class="hairline-divider"></div>
             <div class="sheet-row">

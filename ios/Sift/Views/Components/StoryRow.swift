@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct StoryRow: View {
+    @EnvironmentObject private var store: NewsStore
     let story: StoryItem
     let showBias: Bool
     var isHero: Bool = false
@@ -39,7 +40,8 @@ struct StoryRow: View {
                     .lineLimit(1)
                     .truncationMode(.tail)
 
-                if showBias && story.biasBreakdown.isBlindspot {
+                let bd = story.effectiveBiasBreakdown
+                if showBias && bd.isBlindspot {
                     Text("·")
                         .font(EditorialTheme.metaLabel())
                         .foregroundStyle(EditorialTheme.tertiaryInk)
@@ -65,7 +67,7 @@ struct StoryRow: View {
 
             HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 7) {
-                    Text(story.title)
+                    Text(store.displayTitle(for: story))
                         .font(isHero ? EditorialTheme.heroHeadline() : EditorialTheme.cardHeadline())
                         .tracking(isHero ? -0.25 : -0.1)
                         .foregroundStyle(EditorialTheme.ink.opacity(isRead ? 0.62 : 1.0))
@@ -75,8 +77,9 @@ struct StoryRow: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
 
-                    if !story.summary.isEmpty {
-                        Text(story.summary)
+                    let summaryText = store.displaySummary(for: story)
+                    if !summaryText.isEmpty {
+                        Text(summaryText)
                             .font(EditorialTheme.summaryCopy())
                             .foregroundStyle(EditorialTheme.secondaryInk.opacity(isRead ? 0.68 : 1.0))
                             .lineSpacing(4)
@@ -111,18 +114,19 @@ struct StoryRow: View {
                 .truncationMode(.tail)
 
             if showBias {
-                if story.biasBreakdown.totalSources >= 2 {
+                let bd = story.effectiveBiasBreakdown
+                if bd.totalSources >= 2 {
                     Text("·")
                         .font(EditorialTheme.caption())
                         .foregroundStyle(EditorialTheme.tertiaryInk)
 
-                    Text("\(story.biasBreakdown.totalSources) sources")
+                    Text("\(bd.totalSources) sources")
                         .font(EditorialTheme.caption())
                         .monospacedDigit()
                         .foregroundStyle(EditorialTheme.tertiaryInk)
                         .fixedSize()
 
-                    MicroSpectrumBar(breakdown: story.biasBreakdown, width: 38, height: 3.5)
+                    MicroSpectrumBar(breakdown: bd, width: 38, height: 3.5)
                 } else {
                     Circle()
                         .fill(story.leadSource.bias.color)

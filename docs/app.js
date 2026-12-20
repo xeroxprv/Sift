@@ -14,6 +14,7 @@
     readIds: "sift.pwa.readStoryIds.v1",
     whatsNewV15: "sift.pwa.seenUpdate.1.6.0",
     onboardingDone: "sift.pwa.onboardingDone.v1",
+    openCount: "sift.pwa.openCount.v1",
     politicsFr: "sift.pwa.politicsFr.v16",
     savedProposals: "sift.pwa.savedProposals.v1",
     anonId: "sift.pwa.anonInstallId.v1",
@@ -135,10 +136,14 @@
     readStoryIds: loadJSON(STORAGE_KEYS.readIds, []),
     savedStories: loadJSON(STORAGE_KEYS.saved, []),
     readingBalance: loadJSON(STORAGE_KEYS.balance, { left: 0, center: 0, right: 0 }),
+    openCount: 1,
+    welcomeHeaderDismissedSession: false,
+    storyOriginalOverrides: {},
     settings: Object.assign(
       {
         showBiasInFeed: true,
         includeFrenchNews: true,
+        translateEnglishToFrench: true,
         theme: "auto",
         language: "en",
         preferredCategories: [],
@@ -150,6 +155,143 @@
       loadJSON(STORAGE_KEYS.settings, {})
     )
   };
+
+  const WELCOME_HEADER_MAX_OPENS = 10;
+
+  function hasFrenchTranslation(story) {
+    return Boolean(story && story.region !== "fr" && story.fr && typeof story.fr.title === "string" && story.fr.title.trim());
+  }
+
+  function shouldTranslateStory(story) {
+    if (!hasFrenchTranslation(story)) return false;
+    if (Object.prototype.hasOwnProperty.call(state.storyOriginalOverrides, story.id)) {
+      return !state.storyOriginalOverrides[story.id];
+    }
+    return (state.settings?.language || "en") === "fr" && state.settings?.translateEnglishToFrench !== false;
+  }
+
+  function getStoryTitle(story) {
+    if (shouldTranslateStory(story) && story.fr?.title) return story.fr.title;
+    return story?.title || "";
+  }
+
+  function getStorySummary(story) {
+    if (shouldTranslateStory(story) && story.fr?.summary) return story.fr.summary;
+    return story?.summary || "";
+  }
+
+  function getStoryTldr(story) {
+    if (shouldTranslateStory(story) && Array.isArray(story.fr?.tldr) && story.fr.tldr.length) {
+      return story.fr.tldr;
+    }
+    return Array.isArray(story?.tldr) ? story.tldr : [];
+  }
+
+  function getStoryResume(story) {
+    if (shouldTranslateStory(story) && Array.isArray(story.fr?.resume) && story.fr.resume.length) {
+      return story.fr.resume;
+    }
+    if (Array.isArray(story?.resume) && story.resume.length) return story.resume;
+    const sum = getStorySummary(story);
+    return sum ? [sum] : [];
+  }
+
+  function getStoryVision(story) {
+    const baseVc = story?.visionComparison || {
+      placedBias: story?.leadSource?.bias || "center",
+      keyDifference: getStorySummary(story) || getStoryTitle(story),
+      leftVision: null,
+      centerVision: null,
+      rightVision: null
+    };
+    if (!shouldTranslateStory(story) || !story?.fr?.visionComparison) return baseVc;
+    const frVc = story.fr.visionComparison;
+    return {
+      placedBias: baseVc.placedBias,
+      placementReason: frVc.placementReason || baseVc.placementReason,
+      keyDifference: frVc.keyDifference || baseVc.keyDifference,
+      leftVision: baseVc.leftVision ? (frVc.leftVision || baseVc.leftVision) : null,
+      centerVision: baseVc.centerVision ? (frVc.centerVision || baseVc.centerVision) : null,
+      rightVision: baseVc.rightVision ? (frVc.rightVision || baseVc.rightVision) : null,
+      isAIGenerated: baseVc.isAIGenerated
+    };
+  }
+
+  function computeStoryBiasBreakdown(story) {
+    const articles = Array.isArray(story?.articles) ? story.articles : [];
+    if (articles.length > 0) {
+      let leftCount = 0;
+      let centerCount = 0;
+      let rightCount = 0;
+      for (const art of articles) {
+        const b = biasBucket(art?.source?.bias || "center");
+        if (b === "left") leftCount += 1;
+        else if (b === "right") rightCount += 1;
+        else centerCount += 1;
+      }
+      const total = articles.length;
+      const leftShare = leftCount / total;
+      const centerShare = centerCount / total;
+      const rightShare = rightCount / total;
+      let isBlindspot = false;
+      let blindspotLabel = null;
+      if (total >= 4) {
+        if (leftShare === 0 && rightShare >= 0.5) {
+          isBlindspot = true;
+          blindspotLabel = "Low Left Coverage";
+        } else if (rightShare === 0 && leftShare >= 0.5) {
+          isBlindspot = true;
+          blindspotLabel = "Low Right Coverage";
+        }
+      }
+      return { leftCount, centerCount, rightCount, leftShare, centerShare, rightShare, totalSources: total, isBlindspot, blindspotLabel };
+    }
+    const bd = story?.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
+    const sum = (bd.leftShare || 0) + (bd.centerShare || 0) + (bd.rightShare || 0);
+    if (sum > 2) {
+      return Object.assign({}, bd, {
+        leftShare: (bd.leftShare || 0) / sum,
+        centerShare: (bd.centerShare || 0) / sum,
+        rightShare: (bd.rightShare || 0) / sum
+      });
+    }
+    return bd;
+  }
+
+  function shouldShowWelcomeHeader() {
+    if (state.welcomeHeaderDismissedSession) return false;
+    if ((state.openCount || 1) > WELCOME_HEADER_MAX_OPENS) return false;
+    try {
+      if (localStorage.getItem(STORAGE_KEYS.onboardingDone) === "1") return false;
+    } catch {}
+    return true;
+  }
+
+  function renderWelcomeTourHeader() {
+    const el = document.getElementById("welcome-tour-header");
+    if (!el) return;
+    if (!shouldShowWelcomeHeader()) {
+      el.classList.add("hidden");
+      el.innerHTML = "";
+      return;
+    }
+    el.classList.remove("hidden");
+    el.innerHTML = `
+      <div class="welcome-tour-inner">
+        <div class="welcome-tour-copy">
+          <span class="welcome-tour-kicker">${escapeHTML(tr("WELCOME TO SIFT", "BIENVENUE SUR SIFT"))}</span>
+          <span class="welcome-tour-text">${escapeHTML(tr(
+            "See how we compare outlets across Left, Center & Right and track 2027 French programs.",
+            "Découvrez comment comparer Gauche, Centre & Droite et les programmes 2027."
+          ))}</span>
+        </div>
+        <div class="welcome-tour-actions">
+          <button id="welcome-header-start" type="button" class="welcome-tour-cta">${escapeHTML(tr("Take tour", "Découvrir Sift"))}</button>
+          <button id="welcome-header-close" type="button" class="welcome-tour-close" aria-label="${escapeHTML(tr("Hide for this session", "Masquer pour cette session"))}" title="${escapeHTML(tr("Hide for this session", "Masquer pour cette session"))}">×</button>
+        </div>
+      </div>
+    `;
+  }
 
   function tr(en, fr) {
     return (state.settings.language || "en") === "fr" ? fr : en;
@@ -183,6 +325,7 @@
     if (settingsTitle) settingsTitle.textContent = tr("Settings", "Réglages");
     const settingsClose = document.getElementById("settings-close");
     if (settingsClose) settingsClose.textContent = tr("Done", "OK");
+    renderWelcomeTourHeader();
   }
 
   function todayDateKey() {
@@ -308,7 +451,10 @@
       story?.title || "",
       story?.summary || "",
       story?.category || "",
-      ...(Array.isArray(story?.resume) ? story.resume : [])
+      ...(Array.isArray(story?.resume) ? story.resume : []),
+      story?.fr?.title || "",
+      story?.fr?.summary || "",
+      ...(Array.isArray(story?.fr?.resume) ? story.fr.resume : [])
     ].join(" ").toLowerCase();
   }
 
@@ -2347,10 +2493,10 @@
 
     switch (state.filter) {
       case "Perspectives":
-        return dedupeCrossRegionForLanguage(regional.filter((s) => (s.biasBreakdown?.totalSources || 1) >= 2));
+        return dedupeCrossRegionForLanguage(regional.filter((s) => (computeStoryBiasBreakdown(s).totalSources || 1) >= 2));
       case "Blindspots":
         return dedupeCrossRegionForLanguage(regional.filter((s) => {
-          const bd = s.biasBreakdown || {};
+          const bd = computeStoryBiasBreakdown(s);
           return Boolean(bd.isBlindspot) || ((bd.totalSources || 1) >= 3 && ((bd.leftShare || 0) === 0 || (bd.rightShare || 0) === 0));
         }));
       case "World":
@@ -2384,12 +2530,14 @@
   }
 
   function renderStoryCardHTML(story, isHero = false, staggerIdx = -1, mediaMode = "thumb") {
-    const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
+    const bd = computeStoryBiasBreakdown(story);
     const leadBias = story.leadSource?.bias || "center";
     const cat = localizeCategoryUpper(story.category);
     const rel = relativeTime(story.publishedAt);
     const readMins = estimateReadMinutes(story);
     const isRead = isStoryRead(story.id);
+    const displayTitle = getStoryTitle(story);
+    const displaySummary = getStorySummary(story);
     const blindspotTag = state.settings.showBiasInFeed && bd.isBlindspot
       ? `<span class="dot-sep">·</span><span>${escapeHTML(tr("BLINDSPOT", "ANGLE MORT"))}</span>`
       : "";
@@ -2425,8 +2573,8 @@
         <span class="time">${escapeHTML(rel)}</span>
         ${blindspotTag}
       </div>
-      <h2 class="story-headline">${escapeHTML(story.title)}</h2>
-      ${story.summary ? `<p class="story-summary">${escapeHTML(story.summary)}</p>` : ""}
+      <h2 class="story-headline">${escapeHTML(displayTitle)}</h2>
+      ${displaySummary ? `<p class="story-summary">${escapeHTML(displaySummary)}</p>` : ""}
       <div class="story-footer">
         <span>${escapeHTML(story.leadSource?.name || "")}</span>
         ${biasIndicator}
@@ -2602,27 +2750,10 @@
       });
     }
 
+    renderWelcomeTourHeader();
     const briefWrap = document.getElementById("brief-banner-wrap");
     const briefList = getBriefStories();
-    const welcomeHTML = state.showWelcomeBanner
-      ? `
-        <div id="inline-welcome-card" class="inline-welcome-card">
-          <div style="flex:1;min-width:0;">
-            <div class="meta-label tracked" style="color:var(--secondary);margin-bottom:4px;">${escapeHTML(tr("WELCOME TO SIFT", "BIENVENUE SUR SIFT"))}</div>
-            <div style="font-size:13.5px;line-height:1.45;color:var(--ink);">
-              ${escapeHTML(tr(
-                "Ad-free multi-source news & 2027 French election comparator backed by academic studies.",
-                "Agrégateur d’actualités sans pub & comparateur Politique 2027 adossé aux études académiques."
-              ))}
-            </div>
-            <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
-              <button id="welcome-start-tour" type="button" class="inline-welcome-cta">${escapeHTML(tr("Take quick tour (7 slides)", "Visite rapide (7 étapes)"))}</button>
-              <button id="welcome-dismiss-btn" type="button" class="text-link-btn" style="font-size:12px;color:var(--secondary);">${escapeHTML(tr("Dismiss", "Masquer"))}</button>
-            </div>
-          </div>
-        </div>
-      `
-      : "";
+    const welcomeHTML = "";
     let dietNudgeHTML = "";
     if (!state.dietNudgeDismissed && state.filter === "All") {
       const rb = state.readingBalance || {};
@@ -2676,7 +2807,7 @@
               return `
                 <div class="editorial-brief-item ${isRead ? "is-read" : ""}">
                   <span class="editorial-brief-num">0${idx + 1}</span>
-                  <span class="editorial-brief-headline">${escapeHTML(item.title)}</span>
+                  <span class="editorial-brief-headline">${escapeHTML(getStoryTitle(item))}</span>
                 </div>
               `;
             }).join("")}
@@ -3344,17 +3475,13 @@
     if (progressBar) progressBar.style.width = "0%";
     const articles = story.articles || [];
     const lead = articles[0] || null;
-    const paragraphs = (story.resume && story.resume.length)
-      ? story.resume
-      : (story.summary ? [story.summary] : []);
+    const isTranslated = shouldTranslateStory(story);
+    const hasTranslation = hasFrenchTranslation(story);
+    const displayTitle = getStoryTitle(story);
+    const displaySummary = getStorySummary(story);
+    const paragraphs = getStoryResume(story);
 
-    const vc = story.visionComparison || {
-      placedBias: story.leadSource?.bias || "center",
-      keyDifference: story.summary || story.title,
-      leftVision: null,
-      centerVision: null,
-      rightVision: null
-    };
+    const vc = getStoryVision(story);
     const placedBias = vc.placedBias || story.leadSource?.bias || "center";
     const placedBucket = biasBucket(placedBias);
 
@@ -3372,11 +3499,9 @@
     for (const b of bucketDefs) {
       const outlets = uniqueOutletsForBucket(story, b.bucket);
       const cleanTxt = String(b.text || "").trim();
-      if (cleanTxt) {
+      if (cleanTxt && outlets.length > 0) {
         const color = b.bucket === "left" ? "var(--bias-left)" : (b.bucket === "right" ? "var(--bias-right)" : "var(--bias-center)");
-        const outletText = outlets.length
-          ? `· ${outlets.slice(0, 3).join(", ")}${outlets.length > 3 ? ` +${outlets.length - 3}` : ""}`
-          : "";
+        const outletText = `· ${outlets.slice(0, 3).join(", ")}${outlets.length > 3 ? ` +${outlets.length - 3}` : ""}`;
         populatedVisionRows.push(`
           <div class="vision-block">
             <div class="vision-accent" style="background:${color};"></div>
@@ -3402,7 +3527,7 @@
         )}</p>`
       : "";
 
-    const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
+    const bd = computeStoryBiasBreakdown(story);
     const coverageHTML = bd.totalSources >= 2
       ? `
         <div class="full-spectrum-bar">
@@ -3649,14 +3774,39 @@
       `
       : "";
 
-    let chapoItems = Array.isArray(story.tldr) ? story.tldr.map((x) => String(x || "").trim()).filter(Boolean) : [];
-    if (!chapoItems.length && story.summary && String(story.summary).trim() !== String(paragraphs[0] || "").trim()) {
-      chapoItems = [String(story.summary).trim()];
+    let chapoItems = getStoryTldr(story).map((x) => String(x || "").trim()).filter(Boolean);
+    if (!chapoItems.length && displaySummary && String(displaySummary).trim() !== String(paragraphs[0] || "").trim()) {
+      chapoItems = [String(displaySummary).trim()];
     }
     const chapoHTML = chapoItems.length
       ? `
-        <div class="editorial-chapo">
-          ${chapoItems.map((item) => `<p>${annotateGlossaryHTML(item)}</p>`).join("")}
+        <aside class="editorial-chapo" aria-label="${escapeHTML(tr("In brief", "En bref"))}">
+          <div class="editorial-chapo-header">
+            <span class="editorial-chapo-kicker">${escapeHTML(tr("IN BRIEF · KEY TAKEAWAYS", "EN BREF · L’ESSENTIEL"))}</span>
+          </div>
+          <ul class="editorial-chapo-list">
+            ${chapoItems.map((item) => `<li>${annotateGlossaryHTML(item)}</li>`).join("")}
+          </ul>
+        </aside>
+      `
+      : "";
+
+    const translationBarHTML = hasTranslation
+      ? `
+        <div class="story-translation-bar">
+          <span class="story-translation-status">${escapeHTML(
+            isTranslated
+              ? tr("Translated from English", "Traduit de l’anglais")
+              : tr("Original English edition", "Version originale (EN)")
+          )}</span>
+          <span class="dot-sep">·</span>
+          <button type="button" class="story-translation-btn" data-toggle-story-lang="${escapeHTML(story.id)}">
+            ${escapeHTML(
+              isTranslated
+                ? tr("View original (EN)", "Voir l’original (VO)")
+                : tr("Translate to French", "Traduire en français")
+            )}
+          </button>
         </div>
       `
       : "";
@@ -3671,7 +3821,8 @@
         <span class="dot-sep">·</span>
         <button type="button" class="outlet-info-trigger" data-outlet-info="${escapeHTML(story.leadSource?.name || "")}">${escapeHTML(story.leadSource?.name || "")}${story.leadSource?.ownership ? ` · ${escapeHTML(story.leadSource.ownership)}` : ""} ⓘ</button>
       </div>
-      <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
+      <h1 class="detail-headline">${escapeHTML(displayTitle)}</h1>
+      ${translationBarHTML}
 
       ${renderHeroImageHTML(story.imageUrl)}
 
@@ -3840,9 +3991,10 @@
     nextBtn.style.display = "inline-block";
     nextBtn.textContent = idx === total - 1 ? tr("Finish Brief ✓", "Terminer ✓") : tr("Next Story ›", "Suivant ›");
 
-    const paragraphs = (story.resume && story.resume.length) ? story.resume : (story.summary ? [story.summary] : []);
-    const placedBias = story.visionComparison?.placedBias || story.leadSource?.bias || "center";
-    const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
+    const paragraphs = getStoryResume(story);
+    const vc = getStoryVision(story);
+    const placedBias = vc?.placedBias || story.leadSource?.bias || "center";
+    const bd = computeStoryBiasBreakdown(story);
 
     body.innerHTML = `
       <div class="brief-page-content ${dirClass}">
@@ -3851,7 +4003,7 @@
           <span class="dot-sep">·</span>
           <span class="time">${escapeHTML(relativeTime(story.publishedAt))}</span>
         </div>
-        <h1 class="detail-headline">${escapeHTML(story.title)}</h1>
+        <h1 class="detail-headline">${escapeHTML(getStoryTitle(story))}</h1>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 14px;">
           <strong style="font-size:12.5px;color:var(--secondary);">${escapeHTML(story.leadSource?.name || "")}</strong>
           ${story.leadSource?.ownership ? `<span class="ownership-label" style="margin:0;">${escapeHTML(story.leadSource.ownership)}</span>` : ""}
@@ -5894,7 +6046,7 @@
         const story = findStory(state.activeStoryId);
         if (!story) return;
         const siftUrl = `${location.origin}${location.pathname}#story-${encodeURIComponent(story.id)}`;
-        const bd = story.biasBreakdown || { leftShare: 0, centerShare: 1, rightShare: 0, totalSources: 1 };
+        const bd = computeStoryBiasBreakdown(story);
         shareVisualCard({
           kind: "story",
           eyebrow: `${(story.category || "world").toUpperCase()} · ${story.leadSource?.name || "Sift"}`,
@@ -6027,7 +6179,10 @@
     }
     const fbSubmit = document.getElementById("feedback-submit-btn");
     if (fbSubmit) fbSubmit.addEventListener("click", submitFeedbackTicket);
-    document.getElementById("onboarding-skip").addEventListener("click", completeOnboarding);
+    document.getElementById("onboarding-skip").addEventListener("click", () => {
+      const overlay = document.getElementById("onboarding-overlay");
+      if (overlay) hideAnimatedLayer(overlay, 280);
+    });
     document.getElementById("onboarding-prev").addEventListener("click", () => goToOnboardingSlide(onboardingIndex - 1));
     document.getElementById("onboarding-next").addEventListener("click", () => {
       const maxIndex = Math.max(0, document.querySelectorAll("#onboarding-track .onboarding-slide").length - 1);
@@ -6069,6 +6224,7 @@
 
     const toggleBias = document.getElementById("toggle-bias");
     const toggleFrench = document.getElementById("toggle-french");
+    const toggleTranslateEn = document.getElementById("toggle-translate-en");
     const themeSelect = document.getElementById("theme-select");
     const languageSelect = document.getElementById("language-select");
     const toggleForYou = document.getElementById("toggle-for-you");
@@ -6142,6 +6298,9 @@
 
     toggleBias.checked = state.settings.showBiasInFeed;
     toggleFrench.checked = state.settings.includeFrenchNews;
+    if (toggleTranslateEn) {
+      toggleTranslateEn.checked = state.settings.translateEnglishToFrench !== false;
+    }
     themeSelect.value = state.settings.theme || "auto";
     renderCustomizationSettings();
 
@@ -6155,6 +6314,15 @@
       saveJSON(STORAGE_KEYS.settings, state.settings);
       renderAll();
     });
+    if (toggleTranslateEn) {
+      toggleTranslateEn.addEventListener("change", () => {
+        state.settings.translateEnglishToFrench = toggleTranslateEn.checked;
+        state.storyOriginalOverrides = {};
+        saveJSON(STORAGE_KEYS.settings, state.settings);
+        renderAll();
+        if (state.activeStoryId) openStory(state.activeStoryId, false);
+      });
+    }
     themeSelect.addEventListener("change", () => {
       state.settings.theme = themeSelect.value;
       saveJSON(STORAGE_KEYS.settings, state.settings);
@@ -6325,18 +6493,31 @@
         openFeedbackModal(null);
         return;
       }
-      const startTour = e.target.closest("#welcome-start-tour");
+      const startTour = e.target.closest("#welcome-header-start, #welcome-start-tour");
       if (startTour) {
-        state.showWelcomeBanner = false;
-        renderToday();
+        state.welcomeHeaderDismissedSession = true;
+        renderWelcomeTourHeader();
         openOnboarding(0);
         return;
       }
-      const dismissWelcome = e.target.closest("#welcome-dismiss-btn");
+      const dismissWelcome = e.target.closest("#welcome-header-close, #welcome-dismiss-btn");
       if (dismissWelcome) {
-        state.showWelcomeBanner = false;
-        try { localStorage.setItem(STORAGE_KEYS.onboardingDone, "1"); } catch {}
-        renderToday();
+        state.welcomeHeaderDismissedSession = true;
+        renderWelcomeTourHeader();
+        return;
+      }
+      const toggleLangBtn = e.target.closest("[data-toggle-story-lang]");
+      if (toggleLangBtn) {
+        const sid = toggleLangBtn.dataset.toggleStoryLang;
+        const story = findStory(sid);
+        if (story) {
+          const currentlyTranslated = shouldTranslateStory(story);
+          state.storyOriginalOverrides[sid] = currentlyTranslated;
+          const scrollEl = document.getElementById("detail-scroll");
+          const prevScroll = scrollEl ? scrollEl.scrollTop : 0;
+          openStory(sid, false);
+          if (scrollEl) scrollEl.scrollTop = prevScroll;
+        }
         return;
       }
       const briefFb = e.target.closest("#brief-feedback-cta");
@@ -6676,6 +6857,7 @@
       localStorage.setItem(STORAGE_KEYS.onboardingDone, "1");
       localStorage.setItem(STORAGE_KEYS.whatsNewV15, "1");
     } catch {}
+    renderWelcomeTourHeader();
   }
 
   let historyIndex = 0;
@@ -7273,6 +7455,13 @@
     if (submitBtn) submitBtn.disabled = false;
   }
 
+  try {
+    const prevOpens = parseInt(localStorage.getItem(STORAGE_KEYS.openCount) || "0", 10) || 0;
+    state.openCount = prevOpens + 1;
+    localStorage.setItem(STORAGE_KEYS.openCount, String(state.openCount));
+  } catch {
+    state.openCount = 1;
+  }
   applyTheme();
   setupInstallBanner();
   wireEvents();
@@ -7283,13 +7472,12 @@
   try {
     if (localStorage.getItem(STORAGE_KEYS.onboardingDone) !== "1") {
       localStorage.setItem(STORAGE_KEYS.whatsNewV15, "1");
-      state.showWelcomeBanner = true;
-      renderToday();
     } else if (localStorage.getItem(STORAGE_KEYS.whatsNewV15) !== "1") {
       localStorage.setItem(STORAGE_KEYS.whatsNewV15, "1");
       openUpdateHistory(0);
     }
   } catch {}
+  renderWelcomeTourHeader();
   loadOutletDirectory();
   loadFeed(false);
   if (location.hash.startsWith("#politics") || location.hash.startsWith("#proposal-") || location.hash === "#quiz") {

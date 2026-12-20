@@ -4,6 +4,8 @@ struct RootView: View {
     @EnvironmentObject private var store: NewsStore
     @AppStorage("sift.hasCompletedOnboarding.v1") private var hasCompletedOnboarding = false
     @AppStorage("sift.seenUpdate.1.5") private var hasSeenV15 = false
+    @AppStorage("sift.appOpenCount.v1") private var appOpenCount = 0
+    @State private var hasCountedLaunch = false
     @State private var selectedTab: Tab = .today
     @State private var showingOnboarding = false
     @State private var showingWhatsNew = false
@@ -44,10 +46,12 @@ struct RootView: View {
         .tint(EditorialTheme.ink)
         .onAppear {
             TelemetryService.recordDailyActivePingIfNeeded()
+            if !hasCountedLaunch {
+                hasCountedLaunch = true
+                appOpenCount += 1
+            }
             guard !store.showMorningBriefFromLink && store.deepLinkedStory == nil else { return }
-            if !hasCompletedOnboarding {
-                showingOnboarding = true
-            } else if !hasSeenV15 {
+            if hasCompletedOnboarding && !hasSeenV15 {
                 showingWhatsNew = true
             }
         }

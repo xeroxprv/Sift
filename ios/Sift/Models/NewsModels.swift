@@ -518,6 +518,23 @@ enum ImageURLUpgrader {
     }
 }
 
+struct TranslatedVisionComparison: Codable, Hashable {
+    let placementReason: String?
+    let keyDifference: String?
+    let leftVision: String?
+    let centerVision: String?
+    let rightVision: String?
+}
+
+struct StoryFrenchTranslation: Codable, Hashable {
+    let title: String
+    let summary: String?
+    let tldr: [String]?
+    let resume: [String]?
+    let visionComparison: TranslatedVisionComparison?
+    let engine: String?
+}
+
 struct StoryItem: Codable, Identifiable, Hashable {
     let id: String
     let title: String
@@ -544,6 +561,7 @@ struct StoryItem: Codable, Identifiable, Hashable {
     let freeArticleSourceName: String?
     let estimatedReadMinutes: Int?
     let crossRegionPairId: String?
+    let fr: StoryFrenchTranslation?
 
     init(
         id: String,
@@ -570,7 +588,8 @@ struct StoryItem: Codable, Identifiable, Hashable {
         freeArticleUrl: String? = nil,
         freeArticleSourceName: String? = nil,
         estimatedReadMinutes: Int? = nil,
-        crossRegionPairId: String? = nil
+        crossRegionPairId: String? = nil,
+        fr: StoryFrenchTranslation? = nil
     ) {
         self.id = id
         self.title = title
@@ -597,6 +616,47 @@ struct StoryItem: Codable, Identifiable, Hashable {
         self.freeArticleSourceName = freeArticleSourceName
         self.estimatedReadMinutes = estimatedReadMinutes
         self.crossRegionPairId = crossRegionPairId
+        self.fr = fr
+    }
+
+    var effectiveBiasBreakdown: BiasBreakdown {
+        guard !articles.isEmpty else { return biasBreakdown }
+        var leftCount = 0
+        var centerCount = 0
+        var rightCount = 0
+        for art in articles {
+            switch art.source.bias.bucket {
+            case .left: leftCount += 1
+            case .center: centerCount += 1
+            case .right: rightCount += 1
+            }
+        }
+        let total = articles.count
+        let leftShare = Double(leftCount) / Double(total)
+        let centerShare = Double(centerCount) / Double(total)
+        let rightShare = Double(rightCount) / Double(total)
+        var isBlindspot = false
+        var blindspotLabel: String? = nil
+        if total >= 4 {
+            if leftCount == 0 && rightShare >= 0.5 {
+                isBlindspot = true
+                blindspotLabel = "Low Left Coverage"
+            } else if rightCount == 0 && leftShare >= 0.5 {
+                isBlindspot = true
+                blindspotLabel = "Low Right Coverage"
+            }
+        }
+        return BiasBreakdown(
+            leftCount: leftCount,
+            centerCount: centerCount,
+            rightCount: rightCount,
+            leftShare: leftShare,
+            centerShare: centerShare,
+            rightShare: rightShare,
+            totalSources: total,
+            isBlindspot: isBlindspot,
+            blindspotLabel: blindspotLabel
+        )
     }
 
     var parsedDate: Date {

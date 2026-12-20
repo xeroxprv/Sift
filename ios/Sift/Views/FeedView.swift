@@ -4,6 +4,9 @@ struct FeedView: View {
     @EnvironmentObject private var store: NewsStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var filterNamespace
+    @AppStorage("sift.hasCompletedOnboarding.v1") private var hasCompletedOnboarding = false
+    @AppStorage("sift.appOpenCount.v1") private var appOpenCount = 0
+    @State private var dismissedWelcomeHeaderSession = false
     @State private var showingSettings = false
     @State private var showingMorningBrief = false
     @State private var quickOpenArticle: ArticleItem?
@@ -27,6 +30,10 @@ struct FeedView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
+                        if !hasCompletedOnboarding && appOpenCount <= 10 && !dismissedWelcomeHeaderSession {
+                            welcomeTourHeader
+                        }
+
                         mastheadHeader
                             .padding(.horizontal, 20)
                             .padding(.top, 12)
@@ -178,6 +185,61 @@ struct FeedView: View {
                 store.showMorningBriefFromLink = false
                 store.deepLinkedStory = nil
             }
+        }
+    }
+
+    private var welcomeTourHeader: some View {
+        HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(store.t("WELCOME TO SIFT", "BIENVENUE SUR SIFT"))
+                    .font(.system(size: 10, weight: .bold))
+                    .tracking(1.1)
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                Text(store.t(
+                    "See how we compare Left, Center & Right and track 2027 programs.",
+                    "Découvrez comment comparer Gauche, Centre & Droite et les programmes 2027."
+                ))
+                .font(.system(size: 12))
+                .foregroundStyle(EditorialTheme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 4)
+
+            Button {
+                dismissedWelcomeHeaderSession = true
+                NotificationCenter.default.post(name: .siftReplayOnboardingTour, object: nil)
+            } label: {
+                Text(store.t("Take tour", "Découvrir Sift"))
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundStyle(EditorialTheme.canvas)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(EditorialTheme.ink)
+                    .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
+            }
+            .buttonStyle(EditorialPressButtonStyle())
+
+            Button {
+                dismissedWelcomeHeaderSession = true
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 11.5, weight: .medium))
+                    .foregroundStyle(EditorialTheme.secondaryInk)
+                    .frame(width: 26, height: 26)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 2, style: .continuous)
+                            .stroke(EditorialTheme.hairline, lineWidth: 0.5)
+                    )
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(store.t("Hide for this session", "Masquer pour cette session"))
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .background(EditorialTheme.elevatedSurface)
+        .overlay(alignment: .bottom) {
+            Divider().overlay(EditorialTheme.hairline)
         }
     }
 

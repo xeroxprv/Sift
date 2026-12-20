@@ -48,6 +48,15 @@ struct SettingsSheet: View {
                     languageControl
                         .listRowInsets(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
                         .listRowBackground(EditorialTheme.elevatedSurface)
+                        .listRowSeparatorTint(EditorialTheme.hairline)
+
+                    Toggle(isOn: $store.translateEnglishToFrench) {
+                        Text(store.t("Translate English articles to French", "Traduire les articles en anglais"))
+                            .font(.system(size: 14.5, weight: .medium))
+                            .foregroundStyle(EditorialTheme.ink)
+                    }
+                    .tint(EditorialTheme.ink)
+                    .listRowBackground(EditorialTheme.elevatedSurface)
                 } header: {
                     editorialSectionHeader(store.t("App Language", "Langue de l’application"))
                 }

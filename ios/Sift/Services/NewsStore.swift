@@ -103,9 +103,65 @@ final class NewsStore: ObservableObject {
     @Published var appLanguage: AppLanguage {
         didSet { defaults.set(appLanguage.rawValue, forKey: Keys.appLanguage) }
     }
+    @Published var translateEnglishToFrench: Bool {
+        didSet { defaults.set(translateEnglishToFrench, forKey: Keys.translateEnglishToFrench) }
+    }
 
     func t(_ en: String, _ fr: String) -> String {
         L10n.t(en, fr, lang: appLanguage)
+    }
+
+    func hasFrenchTranslation(_ story: StoryItem) -> Bool {
+        story.region != "fr" && !(story.fr?.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true)
+    }
+
+    func shouldTranslate(_ story: StoryItem, overrideOriginal: Bool? = nil) -> Bool {
+        guard hasFrenchTranslation(story) else { return false }
+        if let overrideOriginal { return !overrideOriginal }
+        return appLanguage == .fr && translateEnglishToFrench
+    }
+
+    func displayTitle(for story: StoryItem, overrideOriginal: Bool? = nil) -> String {
+        if shouldTranslate(story, overrideOriginal: overrideOriginal), let t = story.fr?.title, !t.isEmpty {
+            return t
+        }
+        return story.title
+    }
+
+    func displaySummary(for story: StoryItem, overrideOriginal: Bool? = nil) -> String {
+        if shouldTranslate(story, overrideOriginal: overrideOriginal), let s = story.fr?.summary, !s.isEmpty {
+            return s
+        }
+        return story.summary
+    }
+
+    func displayTldr(for story: StoryItem, overrideOriginal: Bool? = nil) -> [String]? {
+        if shouldTranslate(story, overrideOriginal: overrideOriginal), let list = story.fr?.tldr, !list.isEmpty {
+            return list
+        }
+        return story.tldr
+    }
+
+    func displayResume(for story: StoryItem, fallback: [String], overrideOriginal: Bool? = nil) -> [String] {
+        if shouldTranslate(story, overrideOriginal: overrideOriginal), let list = story.fr?.resume, !list.isEmpty {
+            return list
+        }
+        return fallback
+    }
+
+    func displayVision(for story: StoryItem, base: VisionComparison, overrideOriginal: Bool? = nil) -> VisionComparison {
+        guard shouldTranslate(story, overrideOriginal: overrideOriginal), let frVc = story.fr?.visionComparison else {
+            return base
+        }
+        return VisionComparison(
+            placedBias: base.placedBias,
+            placementReason: frVc.placementReason ?? base.placementReason,
+            keyDifference: frVc.keyDifference ?? base.keyDifference,
+            leftVision: base.leftVision != nil ? (frVc.leftVision ?? base.leftVision) : nil,
+            centerVision: base.centerVision != nil ? (frVc.centerVision ?? base.centerVision) : nil,
+            rightVision: base.rightVision != nil ? (frVc.rightVision ?? base.rightVision) : nil,
+            isAIGenerated: base.isAIGenerated
+        )
     }
 
     private let defaults = UserDefaults.standard
@@ -128,6 +184,7 @@ final class NewsStore: ObservableObject {
         static let briefReminderHour = "sift.briefReminderHour"
         static let briefReminderMinute = "sift.briefReminderMinute"
         static let appLanguage = "sift.appLanguage"
+        static let translateEnglishToFrench = "sift.translateEnglishToFrench.v1"
     }
 
     init() {
@@ -141,7 +198,8 @@ final class NewsStore: ObservableObject {
             Keys.briefReminderEnabled: false,
             Keys.briefReminderHour: 8,
             Keys.briefReminderMinute: 0,
-            Keys.appLanguage: AppLanguage.en.rawValue
+            Keys.appLanguage: AppLanguage.en.rawValue,
+            Keys.translateEnglishToFrench: true
         ])
 
         self.showBiasInFeed = defaults.bool(forKey: Keys.showBiasInFeed)
@@ -149,6 +207,7 @@ final class NewsStore: ObservableObject {
         self.includeFrenchNews = defaults.bool(forKey: Keys.includeFrenchNews)
         self.cloudFeedURL = defaults.string(forKey: Keys.cloudFeedURL) ?? ""
         self.appLanguage = AppLanguage(rawValue: defaults.string(forKey: Keys.appLanguage) ?? "en") ?? .en
+        self.translateEnglishToFrench = defaults.bool(forKey: Keys.translateEnglishToFrench)
         let rawCategories = defaults.stringArray(forKey: Keys.preferredCategories) ?? []
         self.preferredCategories = Set(rawCategories.compactMap(NewsCategory.init(rawValue:)))
         self.followedKeywords = defaults.stringArray(forKey: Keys.followedKeywords) ?? []
