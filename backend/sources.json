@@ -1468,33 +1468,5 @@
     "country": "US",
     "access": "free",
     "isUne": false
-  },
-  {
-    "id": "washingtontimes-news",
-    "name": "The Washington Times",
-    "domain": "washingtontimes.com",
-    "rssUrl": "https://www.washingtontimes.com/rss/headlines/news/",
-    "category": "world",
-    "region": "global",
-    "bias": "right",
-    "factuality": "mixed",
-    "ownership": "Operations Holdings (Unification Church)",
-    "country": "US",
-    "access": "free",
-    "isUne": false
-  },
-  {
-    "id": "spectator-world",
-    "name": "The Spectator",
-    "domain": "spectator.co.uk",
-    "rssUrl": "https://www.spectator.co.uk/feed/",
-    "category": "world",
-    "region": "global",
-    "bias": "lean_right",
-    "factuality": "mostly_factual",
-    "ownership": "Old Queen Street Ventures (Paul Marshall)",
-    "country": "UK",
-    "access": "metered",
-    "isUne": false
   }
 ]
