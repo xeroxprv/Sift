@@ -740,6 +740,27 @@ struct StoryDetailView: View {
                         .overlay(EditorialTheme.hairline)
                 }
 
+                if let pid = story.crossRegionPairId,
+                   let twinStory = store.stories.first(where: { $0.crossRegionPairId == pid && $0.id != story.id }) {
+                    let twinCount = max(1, twinStory.articles.count)
+                    NavigationLink(value: twinStory) {
+                        HStack(spacing: 6) {
+                            Text(
+                                twinStory.region == "fr"
+                                    ? store.t("See French coverage (\(twinCount) outlets)", "Voir la couverture française (\(twinCount) sources)")
+                                    : store.t("See international coverage (\(twinCount) outlets)", "Voir la couverture internationale (\(twinCount) sources)")
+                            )
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .underline()
+                            .foregroundStyle(EditorialTheme.ink)
+                            Image(systemName: "arrow.right")
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(EditorialTheme.ink)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+
                 ArticlePlacementTrack(
                     placedBias: vision.placedBias,
                     leadOutletName: story.leadSource.name

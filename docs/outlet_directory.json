@@ -1348,5 +1348,14 @@
     "ownership": "States Newsroom (Non-profit)",
     "country": "US",
     "access": "free"
+  },
+  "the spectator": {
+    "name": "The Spectator",
+    "domain": "spectator.co.uk",
+    "bias": "lean_right",
+    "factuality": "mostly_factual",
+    "ownership": "Old Queen Street Ventures (Paul Marshall)",
+    "country": "UK",
+    "access": "metered"
   }
 }

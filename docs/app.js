@@ -3528,6 +3528,18 @@
       : "";
 
     const bd = computeStoryBiasBreakdown(story);
+    const twinStory = story.crossRegionPairId
+      ? state.stories.find((s) => s.crossRegionPairId === story.crossRegionPairId && s.id !== story.id)
+      : null;
+    const twinLinkHTML = twinStory
+      ? (() => {
+          const twinCount = (twinStory.articles || []).length || twinStory.biasBreakdown?.totalSources || 1;
+          const twinLabel = twinStory.region === "fr"
+            ? tr(`See French coverage (${twinCount} outlets) →`, `Voir la couverture française (${twinCount} sources) →`)
+            : tr(`See international coverage (${twinCount} outlets) →`, `Voir la couverture internationale (${twinCount} sources) →`);
+          return `<div class="twin-coverage-row"><button type="button" class="twin-coverage-btn" data-open-related-story="${escapeHTML(twinStory.id)}">${escapeHTML(twinLabel)}</button></div>`;
+        })()
+      : "";
     const coverageHTML = bd.totalSources >= 2
       ? `
         <div class="full-spectrum-bar">
@@ -3541,6 +3553,7 @@
           <span class="legend-item"><span class="bias-dot bg-right"></span>${escapeHTML(tr("Right", "Droite"))} ${Math.round(bd.rightShare * 100)}%</span>
         </div>
         ${bd.blindspotLabel ? `<div style="margin-top:10px;font-size:12px;color:var(--secondary);">${escapeHTML(tr("Coverage note:", "Note de couverture :"))} ${escapeHTML(localizeBlindspotLabel(bd.blindspotLabel))}</div>` : ""}
+        ${twinLinkHTML}
       `
       : `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -3551,6 +3564,7 @@
           </div>
         </div>
         ${story.leadSource?.ownership ? `<div class="ownership-label" style="margin-top:8px;margin-bottom:0;">${escapeHTML(story.leadSource.ownership)}</div>` : ""}
+        ${twinLinkHTML}
       `;
 
     const timelineDrawerHTML = (story.timeline && story.timeline.length >= 2)
@@ -6831,8 +6845,15 @@
     });
     const prevBtn = document.getElementById("onboarding-prev");
     const nextBtn = document.getElementById("onboarding-next");
-    if (prevBtn) prevBtn.style.visibility = onboardingIndex > 0 ? "visible" : "hidden";
-    if (nextBtn) nextBtn.textContent = onboardingIndex >= maxIndex ? "Start Reading" : "Next";
+    if (prevBtn) {
+      prevBtn.style.visibility = onboardingIndex > 0 ? "visible" : "hidden";
+      prevBtn.textContent = tr("Back", "Retour");
+    }
+    if (nextBtn) {
+      nextBtn.textContent = onboardingIndex >= maxIndex
+        ? tr("Start Reading", "Commencer la lecture")
+        : tr("Next", "Suivant");
+    }
   }
 
   function openOnboarding(startIndex = 0) {

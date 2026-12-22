@@ -1478,16 +1478,32 @@ def _call_gemini_json(
             return response.text or "[]"
         except Exception as exc:
             err_str = str(exc).lower()
-            if attempt < len(GEMINI_FALLBACK_MODELS) - 1 and (
-                "429" in err_str
-                or "quota" in err_str
-                or "rate" in err_str
-                or "503" in err_str
-                or "404" in err_str
-                or "not found" in err_str
-            ):
-                time.sleep(1.0 * (attempt + 1))
+            is_transient = any(
+                k in err_str
+                for k in ("429", "quota", "rate", "503", "504", "deadline", "timed out", "timeout", "404", "not found")
+            )
+            if attempt < len(GEMINI_FALLBACK_MODELS) - 1 and is_transient:
+                time.sleep(2.0 * (attempt + 1))
                 continue
+            # One extra retry on the last fallback model if it's a transient 504/timeout/503
+            if is_transient and any(k in err_str for k in ("504", "deadline", "timed out", "timeout", "503")):
+                time.sleep(2.5)
+                try:
+                    response = client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                        config=config,
+                    )
+                    if is_free_tier:
+                        GEMINI_USAGE["free_tier_calls"] += 1
+                    else:
+                        GEMINI_USAGE["calls"] += 1
+                        GEMINI_USAGE["last_model"] = model_name
+                        if model_name not in GEMINI_USAGE["models"]:
+                            GEMINI_USAGE["models"].append(model_name)
+                    return response.text or "[]"
+                except Exception:
+                    pass
             print(f"[warn] {label} failed ({model_name}): {exc}", file=sys.stderr)
             return None
     return None
@@ -1786,7 +1802,104 @@ def _looks_english_for_fr_story(text: str) -> bool:
     return (en_hits >= 2 and fr_hits == 0) or (en_hits >= 3 and en_hits > fr_hits)
 
 
-def _reconcile_story_bias_and_vision(story: dict[str, Any]) -> None:
+_KNOWN_OUTLETS_CACHE: set[str] | None = None
+
+
+def _collect_known_outlet_names(stories: list[dict[str, Any]] | None = None) -> set[str]:
+    global _KNOWN_OUTLETS_CACHE
+    names: set[str] = set(_KNOWN_OUTLETS_CACHE or ())
+    if _KNOWN_OUTLETS_CACHE is None:
+        src_path = Path(__file__).resolve().parent / "sources.json"
+        if src_path.exists():
+            try:
+                for src in json.loads(src_path.read_text(encoding="utf-8")):
+                    n = str((src or {}).get("name") or "").strip()
+                    if len(n) >= 6:
+                        names.add(n)
+            except Exception:
+                pass
+        _KNOWN_OUTLETS_CACHE = set(names)
+    for s in stories or []:
+        for a in s.get("articles") or []:
+            n = str((a.get("source") or {}).get("name") or "").strip()
+            if len(n) >= 6:
+                names.add(n)
+    return names
+
+
+def _vc_cites_absent_outlet(
+    story: dict[str, Any],
+    vc: dict[str, Any] | None,
+    known_outlets: set[str],
+) -> list[str]:
+    if not isinstance(vc, dict) or not known_outlets:
+        return []
+    present = {
+        str((a.get("source") or {}).get("name") or "").strip()
+        for a in (story.get("articles") or [])
+    }
+    vc_text = " ".join(
+        str(vc.get(k) or "")
+        for k in ("keyDifference", "leftVision", "centerVision", "rightVision")
+    )
+    if not vc_text.strip():
+        return []
+    absent: list[str] = []
+    for o in known_outlets:
+        if len(o) >= 6 and o not in present and re.search(r"\b" + re.escape(o) + r"\b", vc_text):
+            absent.append(o)
+    return absent
+
+
+def _sanitize_phantom_outlet_mentions(story: dict[str, Any], known_outlets: set[str]) -> None:
+    vc = story.get("visionComparison")
+    if not isinstance(vc, dict) or not known_outlets:
+        return
+    present = {
+        str((a.get("source") or {}).get("name") or "").strip()
+        for a in (story.get("articles") or [])
+    }
+    articles = story.get("articles") or []
+    region = story.get("region", "global")
+
+    def _has_phantom(txt: str | None) -> bool:
+        if not txt:
+            return False
+        return any(
+            len(o) >= 6 and o not in present and re.search(r"\b" + re.escape(o) + r"\b", txt)
+            for o in known_outlets
+        )
+
+    for b_key, b_name in (("leftVision", "left"), ("centerVision", "center"), ("rightVision", "right")):
+        if _has_phantom(vc.get(b_key)):
+            b_arts = [a for a in articles if bias_bucket(((a.get("source") or {}).get("bias") or "center")) == b_name]
+            vc[b_key] = _summarize_bucket_articles(b_arts, region)
+
+    if _has_phantom(vc.get("keyDifference")):
+        distinct_arts: list[dict[str, Any]] = []
+        seen_o: set[str] = set()
+        for a in articles:
+            oname = str((a.get("source") or {}).get("name") or "").strip()
+            if oname and oname not in seen_o:
+                seen_o.add(oname)
+                distinct_arts.append(a)
+        if len(distinct_arts) >= 2:
+            a1, a2 = distinct_arts[0], distinct_arts[1]
+            if region == "fr":
+                vc["keyDifference"] = (
+                    f"{a1['source']['name']} met l’accent sur « {a1['title']} », "
+                    f"tandis que {a2['source']['name']} aborde le sujet sous l’angle « {a2['title']} »."
+                )
+            else:
+                vc["keyDifference"] = (
+                    f"{a1['source']['name']} leads with “{a1['title']}”, "
+                    f"whereas {a2['source']['name']} frames the story around “{a2['title']}”."
+                )
+        else:
+            vc["keyDifference"] = str(story.get("summary") or story.get("title") or "").strip()
+
+
+def _reconcile_story_bias_and_vision(story: dict[str, Any], known_outlets: set[str] | None = None) -> None:
     """Single source of truth: recompute biasBreakdown from story['articles'] and null out empty vision buckets."""
     articles = story.get("articles") or []
     if articles:
@@ -1843,6 +1956,8 @@ def _reconcile_story_bias_and_vision(story: dict[str, Any]) -> None:
             vc["centerVision"] = None
         if right_count == 0:
             vc["rightVision"] = None
+        if known_outlets:
+            _sanitize_phantom_outlet_mentions(story, known_outlets)
 
 
 def _story_outlet_names(story: dict[str, Any]) -> list[str]:
@@ -1868,6 +1983,7 @@ def _can_reuse_enrichment(
     cand_vc: dict[str, Any] | None,
     cand_title: str = "",
     cand_outlets: list[str] | None = None,
+    known_outlets: set[str] | None = None,
 ) -> bool:
     if not isinstance(cand_vc, dict) or cand_vc.get("isAIGenerated") is not True:
         return False
@@ -1900,10 +2016,17 @@ def _can_reuse_enrichment(
         curr_tokens = _meaningful_title_tokens(raw_titles)
         if len(cand_tokens) >= 2 and len(curr_tokens) >= 2 and not (cand_tokens & curr_tokens):
             return False
+    # Never reuse cached visionComparison if it cites outlets that are no longer in this cluster
+    if known_outlets and _vc_cites_absent_outlet(story, cand_vc, known_outlets):
+        return False
     return True
 
 
-def _apply_cached_enrichment(story: dict[str, Any], cached: dict[str, Any]) -> None:
+def _apply_cached_enrichment(
+    story: dict[str, Any],
+    cached: dict[str, Any],
+    known_outlets: set[str] | None = None,
+) -> None:
     if cached.get("title"):
         story["title"] = cached["title"]
     if cached.get("summary"):
@@ -1911,8 +2034,7 @@ def _apply_cached_enrichment(story: dict[str, Any], cached: dict[str, Any]) -> N
     cached_cat = str(cached.get("category") or "").strip().lower()
     if cached_cat in ("france", "world", "business", "tech"):
         story["category"] = cached_cat
-    else:
-        story["category"] = refine_story_category(story)
+    story["category"] = refine_story_category(story)
     raw_tldr = cached.get("tldr")
     if isinstance(raw_tldr, list):
         cleaned_tldr = [str(x).strip() for x in raw_tldr if str(x).strip()]
@@ -1927,7 +2049,7 @@ def _apply_cached_enrichment(story: dict[str, Any], cached: dict[str, Any]) -> N
         if fallback_tldr:
             story["tldr"] = fallback_tldr
     story["visionComparison"] = dict(cached["visionComparison"]) if isinstance(cached.get("visionComparison"), dict) else cached.get("visionComparison")
-    _reconcile_story_bias_and_vision(story)
+    _reconcile_story_bias_and_vision(story, known_outlets=known_outlets)
 
 
 def _select_representative_articles(articles: list[dict[str, Any]], max_articles: int = 5) -> list[dict[str, Any]]:
@@ -2031,7 +2153,7 @@ def _build_enrichment_prompt(batch: list[dict[str, Any]], lang: str = "en", wrap
         "- id: exact cluster id\n"
         "- neutralTitle: factual newspaper headline (max 14 words, no clickbait)\n"
         "- neutralOverview: 2 crisp sentences stating the shared factual core confirmed across outlets\n"
-        "- category: one of france|world|business|tech ('france' ONLY for French domestic politics/society/justice/public policy; use 'world' for international/foreign events even if reported in French, 'business' for economy/markets/central banks, 'tech' for AI/space/software)\n"
+        "- category: one of france|world|business|tech ('france' ONLY for French domestic politics/society/justice/public policy; NEVER use 'france' for US/UK/foreign domestic politics or international events — use 'world'; 'business' for economy/markets/central banks, 'tech' for AI/space/software)\n"
         "- tldr: array of max 2 short chapô sentences (<=18 words each, no bullet prefixes)\n"
         "- visionComparison: {placedBias: left|lean_left|center|lean_right|right for lead article, "
         "placementReason: 1 crisp sentence citing specific tone/framing/vocab from lead article, "
@@ -2061,6 +2183,51 @@ def _extract_json_items(raw_text: str) -> list[dict[str, Any]] | None:
             if isinstance(val, list):
                 return [x for x in val if isinstance(x, dict)]
     return None
+
+
+_DISCOVERED_GROQ_MODELS: list[str] | None = None
+
+
+def _discover_groq_models(groq_key: str) -> list[str]:
+    """Query Groq /v1/models once per run so deprecated model IDs never 404."""
+    global _DISCOVERED_GROQ_MODELS
+    if _DISCOVERED_GROQ_MODELS is not None:
+        return list(_DISCOVERED_GROQ_MODELS)
+    if not groq_key:
+        _DISCOVERED_GROQ_MODELS = list(GROQ_FREE_MODELS)
+        return list(_DISCOVERED_GROQ_MODELS)
+    try:
+        import httpx
+        with httpx.Client(timeout=10.0) as hclient:
+            resp = hclient.get(
+                "https://api.groq.com/openai/v1/models",
+                headers={"Authorization": f"Bearer {groq_key}", "Accept": "application/json"},
+            )
+        if resp.status_code == 200:
+            raw_ids = [
+                str(m.get("id") or "").strip()
+                for m in (resp.json().get("data") or [])
+                if isinstance(m, dict) and m.get("id")
+            ]
+            skip_tokens = ("whisper", "tts", "guard", "orpheus", "allam", "playai", "compound", "safeguard")
+            chat_ids = [mid for mid in raw_ids if not any(tok in mid.lower() for tok in skip_tokens)]
+            pref_order = ("llama-3.3", "llama-4", "qwen", "gpt-oss", "llama-3.1", "gemma", "mixtral")
+
+            def _rank(mid: str) -> tuple[int, str]:
+                low = mid.lower()
+                for idx, pref in enumerate(pref_order):
+                    if pref in low:
+                        return (idx, low)
+                return (len(pref_order), low)
+
+            chat_ids.sort(key=_rank)
+            if chat_ids:
+                _DISCOVERED_GROQ_MODELS = chat_ids[:6]
+                return list(_DISCOVERED_GROQ_MODELS)
+    except Exception:
+        pass
+    _DISCOVERED_GROQ_MODELS = list(GROQ_FREE_MODELS)
+    return list(_DISCOVERED_GROQ_MODELS)
 
 
 GROQ_FREE_MODELS: tuple[str, ...] = (
@@ -2450,6 +2617,7 @@ def enrich_top_stories_with_gemini(
                 cache_by_url.setdefault(u, []).append(entry)
 
     to_enrich: list[dict[str, Any]] = []
+    known_outlets = _collect_known_outlet_names(multi_source)
     reused_prev = 0
     reused_cache = 0
     for story in multi_source:
@@ -2478,8 +2646,9 @@ def enrich_top_stories_with_gemini(
                 ps.get("visionComparison"),
                 str(ps.get("title") or ""),
                 _story_outlet_names(ps),
+                known_outlets=known_outlets,
             ):
-                _apply_cached_enrichment(story, ps)
+                _apply_cached_enrichment(story, ps, known_outlets=known_outlets)
                 enrich_cache[_enrich_cache_key(story)] = {
                     "ts": now_ts,
                     "id": story["id"],
@@ -2527,8 +2696,9 @@ def enrich_top_stories_with_gemini(
                 ce.get("visionComparison"),
                 str(ce.get("title") or ""),
                 ce.get("outlets") if isinstance(ce.get("outlets"), list) else None,
+                known_outlets=known_outlets,
             ):
-                _apply_cached_enrichment(story, ce)
+                _apply_cached_enrichment(story, ce, known_outlets=known_outlets)
                 reused_cache += 1
                 reused = True
                 break
@@ -2557,7 +2727,7 @@ def enrich_top_stories_with_gemini(
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     groq_disabled = not groq_key
     custom_groq = os.environ.get("SIFT_GROQ_MODEL", "").strip()
-    groq_pool: list[str] = list(dict.fromkeys(([custom_groq] if custom_groq else []) + list(GROQ_FREE_MODELS)))
+    groq_pool: list[str] = list(dict.fromkeys(([custom_groq] if custom_groq else []) + _discover_groq_models(groq_key))) if groq_key else []
     groq_dead: set[str] = set()
 
     or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
@@ -2574,9 +2744,9 @@ def enrich_top_stories_with_gemini(
             from google.genai import types as g_types
             gemini_types = g_types
             if free_gem_key:
-                free_gemini_client = genai.Client(api_key=free_gem_key, http_options=g_types.HttpOptions(timeout=25_000))
+                free_gemini_client = genai.Client(api_key=free_gem_key, http_options=g_types.HttpOptions(timeout=45_000))
             if api_key:
-                gemini_client = genai.Client(api_key=api_key, http_options=g_types.HttpOptions(timeout=25_000))
+                gemini_client = genai.Client(api_key=api_key, http_options=g_types.HttpOptions(timeout=35_000))
         except Exception as exc:
             print(f"[warn] google-genai unavailable: {exc}", file=sys.stderr)
 
@@ -2603,6 +2773,7 @@ def enrich_top_stories_with_gemini(
     failed = 0
     batch_models: list[str] = []
     valid_biases = {"left", "lean_left", "center", "lean_right", "right"}
+    free_gem_consec_fails = 0
 
     for batch_idx, (lang, batch) in enumerate(lang_batches, start=1):
         items: list[dict[str, Any]] | None = None
@@ -2624,10 +2795,13 @@ def enrich_top_stories_with_gemini(
             )
             if response_text:
                 items = _extract_json_items(response_text)
+                free_gem_consec_fails = 0
                 if "gemini-free-tier" not in batch_models:
                     batch_models.append("gemini-free-tier")
             else:
-                free_gemini_client = None
+                free_gem_consec_fails += 1
+                if free_gem_consec_fails >= 2:
+                    free_gemini_client = None
 
         # Tier 1: Groq Free Tier ($0.00, fast open-weight models)
         if items is None and not groq_disabled:
@@ -2734,8 +2908,7 @@ def enrich_top_stories_with_gemini(
             cand_cat = str(item.get("category") or "").strip().lower()
             if cand_cat in ("france", "world", "business", "tech"):
                 story["category"] = cand_cat
-            else:
-                story["category"] = refine_story_category(story)
+            story["category"] = refine_story_category(story)
             raw_tldr = item.get("tldr")
             if isinstance(raw_tldr, list):
                 cleaned_tldr = [str(x).strip() for x in raw_tldr if str(x).strip()][:2]
@@ -2759,7 +2932,7 @@ def enrich_top_stories_with_gemini(
                     "rightVision": str(vc["rightVision"]).strip() if vc.get("rightVision") else None,
                     "isAIGenerated": True,
                 }
-                _reconcile_story_bias_and_vision(story)
+                _reconcile_story_bias_and_vision(story, known_outlets=known_outlets)
                 enrich_cache[_enrich_cache_key(story)] = {
                     "ts": now_ts,
                     "id": story["id"],
@@ -3020,7 +3193,16 @@ SITE_BODY_SELECTORS: list[tuple[str, tuple[str, ...]]] = [
     ("bbc.com", ("[data-component='text-block']",)),
     ("bbc.co.uk", ("[data-component='text-block']",)),
     ("apnews.com", (".RichTextStoryBody",)),
-    ("npr.org", ("#storytext",)),
+    ("npr.org", ("#storytext", ".storytext")),
+    ("france24.com", (".t-content__body", ".m-em-article-body")),
+    ("rfi.fr", (".t-content__body", ".m-em-article-body")),
+    ("radio-canada.ca", (".document-main-content", "[class*='DocumentContent']")),
+    ("rtbf.be", (".article-body", ".wysiwyg")),
+    ("cnbc.com", (".ArticleBody-articleBody", ".group")),
+    ("axios.com", ("[data-cy='story-body']", ".StoryBody")),
+    ("foxnews.com", (".article-body",)),
+    ("nypost.com", (".single__content", ".entry-content")),
+    ("washingtontimes.com", (".article-text", ".story-body")),
 ]
 
 
@@ -3452,7 +3634,11 @@ def populate_story_resumes(
                 has_rich_free_rss = True
                 break
 
-        # Sort direct, non-hard-paywall articles: free -> metered, then high factuality first.
+        # Sort direct, non-hard-paywall articles: non-403 free -> metered -> known-403, then high factuality first.
+        known_403_domains = {
+            "leparisien.fr", "france24.com", "rfi.fr", "liberation.fr",
+            "nytimes.com", "thehill.com",
+        }
         direct_candidates = [
             a for a in articles
             if "news.google.com" not in a["url"]
@@ -3460,8 +3646,13 @@ def populate_story_resumes(
             and a["source"].get("access", "free") != "paywall"
             and not a.get("isPaywalled")
         ]
+
+        def _cand_host(art_obj: dict[str, Any]) -> str:
+            return urllib.parse.urlparse(art_obj["url"]).netloc.lower().removeprefix("www.")
+
         direct_candidates.sort(
             key=lambda a: (
+                1 if _cand_host(a) in known_403_domains else 0,
                 ACCESS_RANK.get(a["source"].get("access", "free"), 1),
                 FACTUALITY_RANK.get(a["source"].get("factuality", "mostly_factual"), 1),
                 0 if a["url"] == lead_url else 1,
@@ -3473,7 +3664,7 @@ def populate_story_resumes(
         needs_hd_image = (not story.get("imageUrl")) or _looks_low_res_url(story.get("imageUrl"))
 
         if not has_rich_free_rss:
-            for art in direct_candidates[:5]:
+            for art in direct_candidates[:7]:
                 planned.append((art["url"], art["source"].get("access", "free")))
                 seen_urls.add(art["url"])
         elif needs_hd_image and direct_candidates:
@@ -4209,21 +4400,34 @@ _FR_DOMESTIC_RE = re.compile(
 _INTL_NON_FR_RE = re.compile(
     r"\b(trump|poutine|zelensky|ukraine|russie|russe|g20|mar-a-lago|gaza|isra[ëe]l|netanyahou|"
     r"venezuela|raoni|br[ée]sil|lula|cor[ée]e du nord|londres|royaume-uni|britannique|chine|chinois|"
-    r"iran|ha[ïi]ti|serbie|saxe-anhalt|allemagne|allemand|inde|nvidia|jensen huang|wall street|"
+    r"iran|irak|ha[ïi]ti|serbie|saxe-anhalt|allemagne|allemand|inde|nvidia|jensen huang|wall street|"
     r"fbi|pentagone|maison-blanche|maison blanche|états-unis|am[ée]ricain(?:e|s)?|mexique|canada|"
-    r"soudan|syrie|liban|y[ée]men|houthi|arabie saoudite)\b",
+    r"soudan|syrie|liban|libanais(?:e|es)?|beyrouth|y[ée]men|houthi|arabie saoudite|onu)\b",
     re.IGNORECASE,
 )
-_FR_TECH_RE = re.compile(r"\b(nvidia|intelligence artificielle|vols habit[ée]s|spatial|openai|google|apple|tesla)\b", re.IGNORECASE)
-_FR_BIZ_RE = re.compile(r"\b(bce|billets en euros|inflation|taux directeurs|bourse)\b", re.IGNORECASE)
+_US_POLITICS_RE = re.compile(
+    r"\b(congress|senate|house of representatives|white house|jd vance|vance|boebert|turning point|"
+    r"pacific northwest|seattle|washington,?\s*d\.?c\.?|trump|biden|gop|republicans|democrats|pentagon)\b",
+    re.IGNORECASE,
+)
+_FR_TECH_RE = re.compile(r"\b(nvidia|intelligence artificielle|vols habit[ée]s|spatial|openai|google|apple|tesla|semiconductor|starship|spacex|anthropic)\b", re.IGNORECASE)
+_FR_BIZ_RE = re.compile(r"\b(bce|billets en euros|inflation|taux directeurs|bourse|stocks?|wall street|markets?|tariff)\b", re.IGNORECASE)
 
 
 def refine_story_category(story: dict[str, Any]) -> str:
     cat = str(story.get("category") or "world").lower()
-    if story.get("region") != "fr" or cat != "france":
+    if cat != "france":
         return cat
     text = f"{story.get('title') or ''} {story.get('summary') or ''}"
     has_fr = bool(_FR_DOMESTIC_RE.search(text))
+    if story.get("region") != "fr":
+        if has_fr and not _US_POLITICS_RE.search(text):
+            return "france"
+        if _FR_TECH_RE.search(text):
+            return "tech"
+        if _FR_BIZ_RE.search(text):
+            return "business"
+        return "world"
     if has_fr:
         return "france"
     if _FR_TECH_RE.search(text):
@@ -4526,7 +4730,7 @@ def finalize_story_resumes_and_twins(stories: list[dict[str, Any]]) -> None:
                 continue
             sim = float(emb_sim[i, j])
             shared = ep_list[i] & ep_list[j]
-            if sim >= 0.80 or (sim >= 0.74 and len(shared) >= 1):
+            if sim >= 0.73 or (sim >= 0.65 and len(shared) >= 2) or (sim >= 0.69 and len(shared) >= 1):
                 cand_pairs.append((sim, i, j))
 
     cand_pairs.sort(reverse=True)
@@ -4540,8 +4744,10 @@ def finalize_story_resumes_and_twins(stories: list[dict[str, Any]]) -> None:
         paired.add(i)
         paired.add(j)
 
+    known_outlets = _collect_known_outlet_names(stories)
     for s in stories:
-        _reconcile_story_bias_and_vision(s)
+        s["category"] = refine_story_category(s)
+        _reconcile_story_bias_and_vision(s, known_outlets=known_outlets)
 
 
 def _fr_translation_cache_path() -> Path:
@@ -4814,19 +5020,20 @@ def translate_en_stories_to_fr(stories: list[dict[str, Any]]) -> dict[str, Any]:
                 from google import genai
                 from google.genai import types as g_types
                 gemini_types = g_types
-                free_gemini_client = genai.Client(api_key=free_gem_key, http_options=g_types.HttpOptions(timeout=35_000))
+                free_gemini_client = genai.Client(api_key=free_gem_key, http_options=g_types.HttpOptions(timeout=45_000))
             except Exception:
                 free_gemini_client = None
 
         groq_disabled = not groq_key
         custom_groq = os.environ.get("SIFT_GROQ_MODEL", "").strip()
-        groq_pool = list(dict.fromkeys(([custom_groq] if custom_groq else []) + list(GROQ_FREE_MODELS)))
+        groq_pool = list(dict.fromkeys(([custom_groq] if custom_groq else []) + _discover_groq_models(groq_key))) if groq_key else []
         groq_dead: set[str] = set()
         or_disabled = not or_key
         or_model = os.environ.get("SIFT_OPENROUTER_MODEL", "openrouter/free").strip() or "openrouter/free"
 
         # Small batches (2 stories) so full article bodies never truncate
         batch_sz = 2
+        free_gem_consec_fails = 0
         for b_idx, start in enumerate(range(0, len(to_translate), batch_sz), start=1):
             batch = to_translate[start:start + batch_sz]
             items: list[dict[str, Any]] | None = None
@@ -4848,9 +5055,12 @@ def translate_en_stories_to_fr(stories: list[dict[str, Any]]) -> dict[str, Any]:
                 )
                 if resp_txt:
                     items = _extract_json_items(resp_txt)
+                    free_gem_consec_fails = 0
                     used_engine = "gemini-free"
                 else:
-                    free_gemini_client = None
+                    free_gem_consec_fails += 1
+                    if free_gem_consec_fails >= 2:
+                        free_gemini_client = None
 
             if items is None and not groq_disabled:
                 avail_groq = [m for m in groq_pool if m not in groq_dead]
