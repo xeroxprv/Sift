@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T21:51:26.295Z",
+  "generatedAt": "2026-12-28T04:36:38.326Z",
   "timelines": {
     "last24h": {
       "total": 145,
@@ -29,12 +29,6 @@
   },
   "ticketsTotal": 3,
   "dailySeries": [
-    {
-      "date": "2026-11-28",
-      "total": 0,
-      "ios": 0,
-      "pwa": 0
-    },
     {
       "date": "2026-11-29",
       "total": 0,
@@ -205,6 +199,12 @@
     },
     {
       "date": "2026-12-27",
+      "total": 0,
+      "ios": 0,
+      "pwa": 0
+    },
+    {
+      "date": "2026-12-28",
       "total": 0,
       "ios": 0,
       "pwa": 0
